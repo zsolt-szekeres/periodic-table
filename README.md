@@ -13,6 +13,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 - `index.html`: page, styles and code
 - `data.js`: element data
 - `hu.js`: Hungarian texts
+- `lattice.js`: crystal lattices and the 3D viewer
 - `photos.js`: photo list with author, licence and source
 - `img/`: photos, with cropped thumbnails in `img/t/` (elements) and `img/a/` (allotropes)
 

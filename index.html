@@ -22,7 +22,7 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0;font-weight:800;lett
 header p{margin:4px 0 0;color:var(--mute)}
 .bar0{max-width:1640px;margin:0 auto;padding:4px max(16px,3vw) 6px}
 .seg{display:flex;flex-wrap:wrap;background:var(--panel);border-radius:12px;padding:4px;gap:2px}
-.seg button{border:0;background:none;color:var(--ink);font:500 14px Figtree,sans-serif;padding:0 10px;min-height:40px;border-radius:9px;cursor:pointer}
+.seg button{border:0;background:none;color:var(--ink);font:500 14px Figtree,sans-serif;padding:0 8px;min-height:40px;border-radius:9px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4b7bff;outline-offset:2px}
 #q{font:16px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:250px}
@@ -119,6 +119,11 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #allo button[aria-pressed=true]{border-color:var(--ink)}
 #allo button:focus-visible{outline:3px solid #4b7bff}
 #allo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:4px}
+#lat{display:block;width:100%;height:280px;border-radius:12px;background:var(--bg);touch-action:pan-y;cursor:grab}
+#lat:active{cursor:grabbing}
+#lat:focus-visible{outline:3px solid #4b7bff}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.sm[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #credits{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--mute);font-size:13px}
 #credits summary{cursor:pointer;min-height:32px;color:var(--ink)}
 #credits ul{columns:3 280px;padding-left:18px;margin:8px 0 0}
@@ -136,7 +141,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
 </header>
 <div class="bar0">
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
+    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
   </div>
 </div>
 <main>
@@ -148,6 +153,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
 <script src="data.js"></script>
 <script src="photos.js"></script>
 <script src="hu.js"></script>
+<script src="lattice.js"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -324,7 +330,8 @@ const E=RAW.split('\n').map((r,i)=>{
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null;
+let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,latFill=false,view=[.45,.28];
+const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try{mode=localStorage.getItem('pt-mode')||mode}catch(e){}
@@ -403,6 +410,8 @@ const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${gr
 const MODES={
   cat:{key:()=>`<h2>${tr('Element categories')}</h2><div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${tr('Tap a category to pick it out.')}</p>`,
     col:e=>`var(--${e.cat})`,val:e=>e.name},
+  lat:{key:()=>`<h2>${tr('Crystal lattice')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p>`,
+    col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
   state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>`,
     col:e=>STATE[state(e,T)],val:e=>tr(state(e,T))},
   photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo. Hatched ones were never made in visible amounts, or no free photo exists. Click any element for its photos in each phase.',Object.keys(PH).length)}</p>`,
@@ -450,6 +459,7 @@ function drawKey(){
   key.innerHTML=MODES[mode].key();
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
+  key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
 }
 
@@ -539,6 +549,43 @@ function alloFig(e){
   const A=ALLO[e.s];if(!A)return'';
   return`<h3>${tr('Allotropes')}</h3><div id="allo">${A.map(([n,f],i)=>`<button id="al${i}" data-a="${i}" aria-pressed="${al===i}"><img src="${esc(f)}" alt="">${tr(n)}</button>`).join('')}</div>`;
 }
+function latFig(e){
+  const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
+  if(!A)return`<section class="full">${H}</h3><p class="note">${tr('Unknown: not even calculations agree.')}</p></section>`;
+  const o=A[lv]||A[0],T0=LT.TYPE[o.t],name=o.none?tr('No regular lattice'):tr(o.sys||(T0&&T0.sys)||LT.KIND[LT.kind(o)][0]);
+  const pm=v=>Math.round(v*100)+' pm',f=o.t&&LT.facts(o);
+  return`<section class="full">${H} <small>${name}${o.pred?' · '+tr('calculated'):''}</small></h3>
+  ${A.length>1?`<div class="row">${A.map((v,i)=>`<button class="sm" id="lv${i}" data-v="${i}" aria-pressed="${A[lv]?lv===i:!i}">${tr(v.name)}</button>`).join('')}</div>`:''}
+  ${o.t?`<canvas id="lat" tabindex="0" role="img" aria-label="${tr('Crystal lattice of {0}: {1}. Drag or use the arrow keys to turn it.',e.name,name)}"></canvas>
+  <div class="row"><button class="sm" id="lf0" aria-pressed="${!latFill}">${tr('Balls and bonds')}</button><button class="sm" id="lf1" aria-pressed="${latFill}">${tr('Filling space')}</button></div>`:''}
+  <p style="margin:0">${[T0&&T0.n,o.note].filter(Boolean).map(t=>tr(t)).join(' ')}</p>
+  ${f?`<dl><dt>${tr('Cell edges')}</dt><dd>a = ${pm(f.a)}${f.b!==f.a?`, b = ${pm(f.b)}`:''}${f.c!==f.a?`, c = ${pm(f.c)}`:''}</dd>
+   <dt>${tr('Closest neighbours')}</dt><dd>${f.cn} × ${pm(f.nn)}</dd>
+   <dt>${tr('Atoms in the cell')}</dt><dd>${f.n}</dd>
+   <dt>${tr('Space filled')}</dt><dd>${Math.round(f.pack*100)}%</dd></dl>
+  <p class="note">${f.hex?tr('The prism shows three cells side by side, so the symmetry is visible.')+' ':''}${T0.alt&&T0.alt(1)+T0.alt(2)+T0.alt(4)===0?'':tr('Both colours are the same element; they only mark different positions.')}</p>`:''}</section>`;
+}
+let latM=null;
+function latDraw(){
+  const cv=$('lat');if(!cv||!latM)return;
+  const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--'+E[sel-1].cat);
+  LT.draw(cv,latM,view,latFill,hex2(c.fillStyle),getComputedStyle(cv).color);
+}
+function latWire(e){
+  const A=LT.D[e.s]||[],o=A[lv]||A[0],cv=$('lat');latM=cv?LT.model(o):null;
+  info.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{lv=+b.dataset.v;const i=(ALLO[e.s]||[]).findIndex(a=>a[0]===A[lv].name);if(i>=0){al=i;hero=ALLO[e.s][i][2]}show()});
+  if(!cv)return;
+  $('lf0').onclick=()=>{latFill=false;show()};$('lf1').onclick=()=>{latFill=true;show()};
+  const turn=(x,y)=>{view=[view[0]+x,clamp(view[1]+y,-1.57,1.57)];latDraw()};
+  let last=null;
+  cv.onpointerdown=v=>{last=[v.clientX,v.clientY];cv.setPointerCapture(v.pointerId)};
+  cv.onpointermove=v=>{if(!last)return;turn((v.clientX-last[0])*.01,(v.clientY-last[1])*.01);last=[v.clientX,v.clientY]};
+  cv.onpointerup=cv.onpointercancel=()=>{last=null};
+  cv.onkeydown=v=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[v.key];if(d){v.preventDefault();turn(...d)}};
+  latDraw();
+}
+window.addEventListener('resize',()=>latDraw());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>latDraw());
 function show(){
   const P=PH[E[sel-1].s]||[];
   const e=E[sel-1],tc=(mode==='state'||mode==='look')?T:298;
@@ -547,6 +594,7 @@ function show(){
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}<h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div><p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
+  ${latFig(e)}
   <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
@@ -571,11 +619,12 @@ function show(){
   $('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;show()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
-  info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];show()});
+  info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
+  latWire(e);
   if(foc&&$(foc))$(foc).focus();
 }
 function pick(z,focus){
-  if(z<1||z>118)return;sel=z;hero=null;al=null;paint();show();
+  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;paint();show();
   try{history.replaceState(null,'','#'+E[z-1].nameEn.toLowerCase())}catch(x){}
   if(focus)tiles[z-1].focus();
 }
@@ -592,7 +641,7 @@ $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(
 q.addEventListener('input',paint);
 q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.value.trim());if(!qs)return;const e=E.find(e=>e.s.toLowerCase()===qs||String(e.z)===qs)||E.find(e=>norm(e.name).startsWith(qs))||E.find(e=>norm(e.nameEn).startsWith(qs))||E.find(e=>norm(e.name).includes(qs))||E.find(e=>norm(e.nameEn).includes(qs));if(e)pick(e.z)});
 
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e&&sel!==e.z){sel=e.z;hero=null;al=null}}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}}
 window.addEventListener('hashchange',()=>{fromHash();paint();show()});
 if(!MODES[mode])mode='photo';
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
