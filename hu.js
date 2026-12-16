@@ -322,6 +322,8 @@ window.HU_UI={
 "Never measured: this is what calculations predict.":"Sosem mérték: ezt jósolják a számítások.",
 'Allotropes':'Allotróp módosulatok','White':'Fehér','Red':'Vörös','Violet':'Ibolya','Black':'Fekete','Grey':'Szürke','Graphite':'Grafit','Diamond':'Gyémánt','Fullerene (C₆₀)':'Fullerén (C₆₀)','Glassy carbon':'Üvegszén','Rhombic':'Rombos','Monoclinic':'Monoklin','White (β)':'Fehér (β)','Grey (α)':'Szürke (α)','Crystalline':'Kristályos','Amorphous':'Amorf','Oxygen (O₂)':'Oxigén (O₂)','Ozone (O₃)':'Ózon (O₃)',
 'In each phase':'Halmazállapotonként','{0} at {1}':'{1}: {0}','Structure':'Szerkezet','Configuration':'Elektronszerkezet','Shells':'Héjak','Group · period · block':'Csoport · periódus · mező','Oxidation states':'Oxidációs számok',
-'+3 to +7':'+3-tól +7-ig','+3 to +6':'+3-tól +6-ig',
+'common':'gyakori','rare':'ritka','Filled: common. Outlined: known, but rare.':'Színezett: gyakori. Bekeretezett: ismert, de ritka.','No compound has been made, so none is known.':'Még nem állítottak elő vegyületet belőle, ezért egy sem ismert.',
+'Coloured by the highest common state. Tap a number to see which elements can take it.':'A szín a legnagyobb gyakori oxidációs számot mutatja. Koppints egy számra, és kiderül, mely elemek vehetik fel.',
+'{0}: common in {1} elements (full colour), rare but known in {2} more (pale).':'{0}: {1} elemnél gyakori (élénk szín), további {2} elemnél ritka, de ismert (halvány).',
 'Properties':'Tulajdonságok','Atomic mass':'Atomtömeg','Covalent radius':'Kovalens sugár','Boiling point':'Forráspont',"Earth's crust":'Földkéreg','Made in':'Keletkezés','Discovered':'Felfedezés éve',
 'Where you meet it':'Hol találkozhatsz vele?','Research only':'Csak kutatás'};

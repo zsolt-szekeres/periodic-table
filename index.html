@@ -124,6 +124,12 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #lat:focus-visible{outline:3px solid #4b7bff}
 .row{display:flex;flex-wrap:wrap;gap:6px}
 .sm[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.oxk{gap:4px}.oxk .chip{padding:4px 0;min-width:34px;text-align:center}
+.chip.ltc{color:#fff}
+.oxr{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;list-style:none;margin:0;padding:0}
+.oxr li{height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute);opacity:.45}
+.oxr li.r{opacity:1;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mute)}
+.oxr li.k{opacity:1;color:var(--tink);font-weight:800;font-size:13px}.oxr li.k.w{color:#fff}
 #credits{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--mute);font-size:13px}
 #credits summary{cursor:pointer;min-height:32px;color:var(--ink)}
 #credits ul{columns:3 280px;padding-left:18px;margin:8px 0 0}
@@ -141,7 +147,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
 </header>
 <div class="bar0">
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
+    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
   </div>
 </div>
 <main>
@@ -310,7 +316,8 @@ function config(z){
 function shells(z){const f=fill(z),out=[];for(const k in f){const n=+k[0];out[n-1]=(out[n-1]||0)+f[k]}return out}
 
 const BOUNDS=[0,2,10,18,36,54,86,118];
-const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' ');
+const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' '),OXA=(window.PTOX||'').split(';');
+const oxs=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const E=RAW.split('\n').map((r,i)=>{
   const [s,name,mass,cat,en,mp,bp,d,yr]=r.split(','),z=i+1;
   const per=BOUNDS.findIndex(b=>z<=b),start=BOUNDS[per-1]+1,k=z-start;
@@ -324,14 +331,14 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),ox:f[5]||'',org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
 });
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,latMode=0,view=[.45,.28];
+let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,latMode=0,view=[.45,.28];
 const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -362,6 +369,7 @@ function bb(T){ // black-body colour, Tanner Helland approximation
 const glowA=T=>clamp((T-700)/1600,0,.8);
 const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 
+const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
 const STATE={solid:'#9fb6ff',liquid:'#5fd3c2',gas:'#ffd36b',unknown:'var(--u)'};
 function state(e,t){
   if(e.bp!=null&&t>=e.bp)return'gas';
@@ -419,6 +427,10 @@ const MODES={
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#0000 35%,#000c),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk.')}</p>`,
     tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'?'unseen':p)}},
+  ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tap a number to see which elements can take it.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
+    col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
+    val:e=>{const c=e.oxC,l=c.map(oxs);return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):c.length<3?l.join(' '):`${l[0]}…${l[l.length-1]}`},
+    dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
   redox:H({t:'Standard reduction potential, volts',S:DIV,get:e=>e.E0,f:v=>(v+3.1)/6,lo:'−3.04 lithium: gives electrons away',hi:'+2.87 fluorine: grabs them',note:'Each element can reduce the oxidised forms of those to its right and oxidise the reduced forms of those to its left. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.',fmt:sgn}),
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',note:'Rises to the upper right; grey means no value.',fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
@@ -462,6 +474,7 @@ function drawKey(){
   key.innerHTML=MODES[mode].key();
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
+  key.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{oxF=oxF===+b.dataset.o?null:+b.dataset.o;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
 }
@@ -552,6 +565,10 @@ function alloFig(e){
   const A=ALLO[e.s];if(!A)return'';
   return`<h3>${tr('Allotropes')}</h3><div id="allo">${A.map(([n,f],i)=>`<button id="al${i}" data-a="${i}" aria-pressed="${al===i}"><img src="${esc(f)}" alt="">${tr(n)}</button>`).join('')}</div>`;
 }
+function oxFig(e){
+  const none=!e.oxC.length&&!e.oxA.length;
+  return`<section class="full"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return`<li class="${k?'k'+(v>5?' w':''):a?'r':''}"${k?` style="background:${OXC(v)}"`:''}${a?` aria-label="${oxs(v)}, ${tr(k?'common':'rare')}"`:' aria-hidden="true"'}>${oxs(v)}</li>`}).join('')}</ul><p class="note">${tr('Filled: common. Outlined: known, but rare.')}</p>`}</section>`;
+}
 function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
   if(!A)return`<section class="full">${H}</h3><p class="note">${tr('Unknown: not even calculations agree.')}</p></section>`;
@@ -596,15 +613,15 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  ${mode==='lat'?latFig(e):''}
+  ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${mode==='lat'?'':latFig(e)}
   <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div><p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
-   <dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd>
-   <dt>${tr("Oxidation states")}</dt><dd>${tr(e.ox)||'—'}</dd></dl></section>
+   <dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd></dl></section>
+  ${mode==='ox'?'':oxFig(e)}
   ${redox(e)}
   <section><h3>${tr('Properties')}</h3><dl>
    <dt>${tr("Atomic mass")}</dt><dd>${dec(e.mass)} u</dd>
