@@ -166,6 +166,11 @@ dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-hei
 .in{display:flex;align-items:baseline;gap:10px}.in b{font-size:26px;line-height:1.1}.in sup{font-size:.6em}.in span{color:var(--mute)}
 .lk{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lk sup,.ic sup{line-height:0}
 .ch{line-height:1.8!important}.ch>span{color:var(--mute)}.nb{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:1px}.nl{margin:0;font-size:14px;line-height:1.7}
+.sn{position:sticky;top:-18px;z-index:4;display:flex;justify-content:space-between;gap:2px;margin:0 -18px;padding:4px 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.sn button{flex:none;border:0;background:none;color:var(--mute);font:500 13px Figtree,sans-serif;padding:0 5px;min-height:38px;border-bottom:2px solid transparent;cursor:pointer}
+.sn button:hover{color:var(--ink)}.sn button[aria-current=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}.sn button:disabled{opacity:.35;cursor:default}
+aside section{scroll-margin-top:60px}
+@media(max-width:1180px){aside{overflow:visible}.sn{top:0}}
 .story>div>h4{margin:0 0 2px;font-size:14px;font-weight:700}.story>div>p{margin:0;font-size:15px;line-height:1.5}
 .tl{font-size:12px;color:var(--mute);line-height:1.3}
 .tb{position:relative;display:grid;gap:2px;padding:4px 0;background:var(--bg);border-radius:4px;overflow:hidden}
@@ -204,7 +209,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
   <aside id="info" aria-live="polite"></aside>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Isotope data are from NUBASE2020. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
+<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Isotope data are from NUBASE2020, and from NUBASE2026 (via CIAAW) for the longest-lived isotopes of radioactive elements. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js"></script>
 <script src="photos.js"></script>
@@ -388,7 +393,7 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
 });
@@ -441,11 +446,14 @@ const condS=e=>e.rho?sig3(1000/e.rho):null; // MS/m
 const ISO=(window.ISO||'').split('\n').map(l=>l.split(' ').map(t=>{
   const[,a,T,D,n]=t.match(/^(\d+):([\d.]*(?:e-?\d+)?)([^%]*)(?:%(.*))?$/);
   return{a:+a,t:T?+T:null,d:[...D.matchAll(/([a-z])([\d.]*)/g)].map(x=>[x[1],x[2]?+x[2]:null]),n:n?+n:null}}));
+// half-life and bracketed mass number of each element follow from this one table
+E.forEach(e=>{const L=ISO[e.z-1];if(L.every(i=>i.t!=null)){const b=L.reduce((x,y)=>y.t>x.t?y:x);e.hl=b.t;if(e.mass[0]==='[')e.mass=`[${b.a}]`}});
 const stab=e=>ISO[e.z-1].filter(i=>i.t==null).length;
 let isoAll=false,isoSel=null;
 // decay kinds: name, colour, change of atomic number, change of mass number
 const DEC={b:['β⁻ decay','#6fa8ff',1,0],c:['β⁺ decay or electron capture','#ff9b8a',-1,0],a:['α decay','#ffc84a',-2,-4],f:['spontaneous fission','#7fd6a0'],
  p:['proton emission','#c7a6ff',-1,-1],q:['two-proton emission','#c7a6ff',-2,-2],r:['three-proton emission','#c7a6ff',-3,-3],n:['neutron emission','#c7a6ff',0,-1],m:['two-neutron emission','#c7a6ff',0,-2],l:['three-neutron emission','#c7a6ff',0,-3],k:['four-neutron emission','#c7a6ff',0,-4],
+ u:['type not given in the source','#a9b0bd'],
  d:['double β⁻ decay','#6fa8ff',2,0],e:['double electron capture','#ff9b8a',-2,0]};
 const STATE={solid:'#9fb6ff',liquid:'#5fd3c2',gas:'#ffd36b',unknown:'var(--u)'};
 // With no known boiling point, call an element liquid only up to this multiple of its melting point.
@@ -458,6 +466,8 @@ function state(e,t){
   if(e.bp!=null)return'liquid';
   return'unknown';
 }
+// true when the state rests on an estimate: no known boiling point, or (from fermium on) an estimated melting point
+const stateEst=(e,t)=>{const s=state(e,t);return s!=='unknown'&&(e.z>=100||(s==='liquid'&&e.bp==null))};
 const fmt=(v,d=2)=>v==null?'—':(+v.toFixed(d)).toLocaleString(lang);
 const fmtD=v=>v==null?'—':v<0.01?dec(v.toExponential(2)).replace(/e(-?)(\d+)/,(m,s,n)=>`×10<sup>${s?'−':''}${n}</sup>`):fmt(v,3);
 const yrS=y=>y===0?tr('Ancient'):String(y);
@@ -465,7 +475,7 @@ const sgn=v=>(v>0?'+':v<0?'−':'')+dec(Math.abs(v).toFixed(2));
 function crustS(v){if(v==null)return tr('none');if(v>=1e4)return fmt(v/1e4,1)+'%';if(v>=1)return fmt(v,v<10?1:0)+' ppm';if(v>=1e-3)return fmt(v*1000,v<0.01?1:0)+' ppb';return tr('trace')}
 function timeS(s){
   if(s==null)return tr('stable');const y=s/31557600;
-  if(s<1)return fmt(s*1000,s<0.01?1:0)+' ms';if(s<60)return fmt(s,1)+' s';if(s<3600)return Math.round(s/60)+' '+tr('min');if(s<86400)return fmt(s/3600,1)+' '+tr('h');
+  if(s<1)return fmt(s*1000,s<0.01?1:0)+' ms';if(s<60)return fmt(s,1)+' s';if(s<3600)return fmt(s/60,s<600?1:0)+' '+tr('min');if(s<86400)return fmt(s/3600,1)+' '+tr('h');
   if(y<1)return Math.round(s/86400)+' '+tr('d');if(y<1e6)return fmt(y,y<100?1:0)+' '+tr('y');if(y<1e9)return fmt(y/1e6,1)+' '+tr('million y');if(y<1e12)return fmt(y/1e9,2)+' '+tr('billion y');
   return dec(y.toExponential(1)).replace(/e\+?(\d+)/,'×10<sup>$1</sup>')+' '+tr('y');
 }
@@ -492,7 +502,7 @@ function lookBg(e,t){
 const tempKey=t=>`<h2><span id="tt">${t}</span></h2><div class="range"><input id="t" type="range" min="0" max="6000" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[77,'Liquid nitrogen'],[298,'Room'],[1500,'Lava'],[5772,"Sun's surface"]].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div>`;
 const tLab=()=>`${T} K (${Math.round(T-273.15)} °C)`;
 const tTitle=()=>tr(mode==='state'?'State of matter at {0}':'How each element looks at {0}',tLab());
-const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chip" style="background:${STATE[s]}">${cap1(tr(s))} ${E.filter(e=>state(e,T)===s).length}</span>`).join('');
+const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chip" style="background:${STATE[s]}">${cap1(tr(s))} ${E.filter(e=>state(e,T)===s).length}</span>`).join('')+(n=>n?`<span class="chip" style="background:repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),#c3c9d6">${tr('striped: estimate')} ${n}</span>`:'')(E.filter(e=>stateEst(e,T)).length);
 const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${grad(o.S||HEAT)}"></div><div class="scale"><span>${tr(o.lo)}</span><span>${tr(o.hi)}</span></div><p class="note">${tr(o.note)}</p>`,
   col:e=>{const v=o.get(e);return v==null?null:(o.S===DIV?divc:heat)(o.f(v))},val:e=>{const v=o.get(e);return v==null?'—':o.fmt(v)}});
 
@@ -502,7 +512,7 @@ const MODES={
   lat:{key:()=>`<h2>${tr('Crystal lattice')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p>`,
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
   state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>`,
-    col:e=>STATE[state(e,T)],val:e=>tr(state(e,T))},
+    tile:e=>({bg:stateEst(e,T)?`repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),${STATE[state(e,T)]}`:STATE[state(e,T)],cls:''}),val:e=>tr(state(e,T))+(stateEst(e,T)?'?':'')},
   photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo. Hatched ones were never made in visible amounts, or no free photo exists. Click any element for its photos in each phase.',Object.keys(PH).length)}</p>`,
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.')}</p>`,
@@ -525,7 +535,7 @@ const MODES={
   mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
     col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
-  iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of known isotopes':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All known')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Every isotope with a measured half-life, even if it lasts a fraction of a second. Click an element to explore them.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
+  iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in NUBASE2020':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short. Later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
@@ -552,8 +562,9 @@ const UNIT={ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo')return'';
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} known',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
+  if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'&&e.z>=100)||(mode==='ea'&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
 }
@@ -683,7 +694,7 @@ function alloFig(e){
 }
 function oxFig(e){
   const none=!e.oxC.length&&!e.oxA.length;
-  return`<section class="full"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'rare')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: rare. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}</p>`}</section>`;
+  return`<section class="full oxid"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'rare')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: rare. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}</p>`}</section>`;
 }
 // formula text to markup: digits after a symbol or bracket go down, the charge after ^ goes up
 const chem=f=>{return esc(f).replace(/([A-Za-z)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+-])/g,(m,n,q)=>`<sup>${n}${q==='-'?'−':q}</sup>`)};
@@ -775,7 +786,7 @@ function isoNext(z,a,k=0){const i=ISO[z-1].find(i=>i.a===a),d=i&&i.d[k]&&DEC[i.d
 const isoCol=i=>i.t==null?'var(--ink)':DEC[i.d[0][0]][1];
 function isoFig(e){
   const L=ISO[e.z-1],n=stab(e);
-  return`<section class="full iso"><h3>${tr('Isotopes')} <small>${tr('{0} stable, {1} known',n,L.length)}</small></h3><div id="iso"></div></section>`;
+  return`<section class="full iso"><h3>${tr('Isotopes')} <small>${tr('{0} stable, {1} in all',n,L.length)}</small></h3><div id="iso"></div></section>`;
 }
 function isoDraw(e){
   const box=$('iso');if(!box)return;
@@ -786,13 +797,13 @@ function isoDraw(e){
   const line=(t,l)=>`<path d="M0 ${(H+8-hy(t)).toFixed(1)}H${W-G+4}" class="g"/><text x="${W-G+8}" y="${(H+11.5-hy(t)).toFixed(1)}">${l}</text>`;
   const step=N>30?10:N>12?5:1,tick=L.filter(i=>i.a%step===0).map(i=>`<text x="${(x0+(i.a-a0+.5)*w).toFixed(1)}" y="${H+29}" text-anchor="middle">${i.a}</text>`).join('');
   const sx=x0+(s.a-a0+.5)*w,kinds=[...new Map(L.filter(i=>i.t!=null).map(i=>[DEC[i.d[0][0]][1],i.d[0][0]])).entries()],nat=L.filter(i=>i.n).sort((x,y)=>y.n-x.n);
-  const short={'#6fa8ff':'β⁻','#ff9b8a':tr('β⁺ or electron capture'),'#ffc84a':'α','#7fd6a0':tr('fission'),'#c7a6ff':tr('loses protons or neutrons')};
+  const short={'#6fa8ff':'β⁻','#ff9b8a':tr('β⁺ or electron capture'),'#ffc84a':'α','#7fd6a0':tr('fission'),'#c7a6ff':tr('loses protons or neutrons'),'#a9b0bd':tr('not given')};
   const note=(window.ISO_NOTE||{})[`${e.s}-${s.a}`],go=p=>p?`<button type="button" class="lk" data-iz="${p[0]}" data-ia="${p[1]}">${isoN(...p)}</button>`:'';
   const dec1=s.d.map((d,k)=>{const p=isoNext(e.z,s.a,k);return`${tr(DEC[d[0]][0])}${d[1]?` (${fmt(d[1],1)}%)`:''}${p?' → '+go(p):''}`}).join('<br>');
   const chain=[];for(let p=isoNext(e.z,s.a);p&&chain.length<20;p=isoNext(...p))chain.push(p);
   box.innerHTML=`<svg id="isoc" viewBox="0 0 ${W} ${H+33}" tabindex="0" role="slider" aria-label="${tr('Isotopes of {0}',e.name)}" aria-valuemin="${a0}" aria-valuemax="${a1}" aria-valuenow="${s.a}" aria-valuetext="${isoN(e.z,s.a)}, ${plain(isoT(s.t))}">${line(1,tr('1 second'))}${line(31557600,tr('1 year'))}${line(31557600e9,tr('1 billion years'))}${bars}<path class="pt" d="M${sx.toFixed(1)} ${H+10}l5 7h-10z"/><rect class="sl" x="${(sx-w/2-1).toFixed(1)}" y="${(H+6-hy(s.t)).toFixed(1)}" width="${(w+2).toFixed(1)}" height="${(hy(s.t)+3).toFixed(1)}" rx="3"/><g class="tk2">${tick}</g></svg>
   <div class="tk">${L.some(i=>i.t==null)?`<span><i style="background:var(--ink)"></i>${tr('stable')}</span>`:''}${kinds.map(([c])=>`<span><i style="background:${c}"></i>${short[c]}</span>`).join('')}</div>
-  <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')}</p>
+  <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')} ${tr(stab(e)?'Source: NUBASE2020.':'Source: NUBASE2020; longest-lived isotopes: NUBASE2026, via CIAAW.')}</p>
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
    <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z)}</dd>
    <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}</dd>
@@ -823,10 +834,10 @@ function storyFig(e){
 }
 function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
-  if(!A)return`<section class="full">${H}</h3><p class="note">${tr('Unknown: not even calculations agree.')}</p></section>`;
+  if(!A)return`<section class="full lattice">${H}</h3><p class="note">${tr('Unknown: not even calculations agree.')}</p></section>`;
   const o=A[lv]||A[0],T0=LT.TYPE[o.t],name=o.none?tr('No regular lattice'):tr(o.sys||(T0&&T0.sys)||LT.KIND[LT.kind(o)][0]);
   const pm=v=>Math.round(v*100)+' pm',draw=o.t||o.x||o.m,f=draw&&LT.facts(o),one=draw&&!o.t&&LT.molecule(o),M=[[0,'Balls and bonds'],...(o.t&&LT.kind(o)!=='mol'?[[1,'Filling space']]:[]),...(one&&!o.m?[[2,'One molecule']]:[])],md=M.some(m=>m[0]===latMode)?latMode:0;
-  return`<section class="full">${H} <small>${name}${o.pred?' · '+tr('calculated'):''}</small></h3>
+  return`<section class="full lattice">${H} <small>${name}${o.pred?' · '+tr('calculated'):''}</small></h3>
   ${A.length>1?`<div class="row">${A.map((v,i)=>`<button class="sm" id="lv${i}" data-v="${i}" aria-pressed="${A[lv]?lv===i:!i}">${tr(v.name)}</button>`).join('')}</div>`:''}
   ${draw?`<canvas id="lat" tabindex="0" role="img" aria-label="${tr('Crystal lattice of {0}: {1}. Drag or use the arrow keys to turn it.',e.name,name)}"></canvas>
   ${M.length>1?`<div class="row">${M.map(([k,n])=>`<button class="sm" id="lf${k}" data-f="${k}" aria-pressed="${md===k}">${tr(e.s==='B'&&k===2?'One cage':n)}</button>`).join('')}</div>`:''}`:''}
@@ -865,19 +876,20 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
+  <nav class="sn full" aria-label="${tr('Sections')}">${SECT.map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${storyFig(e)}
   ${mode==='lat'?'':latFig(e)}
-  <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
-  <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
+  <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
+  <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
    <dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd></dl></section>
   ${mode==='ox'?'':oxFig(e)}
   ${redox(e)}
   ${mode==='iso'?'':isoFig(e)}
-  <section><h3>${tr('Properties')}</h3><dl>
+  <section class="props"><h3>${tr('Properties')}</h3><dl>
    <dt>${tr("Atomic mass")}</dt><dd>${dec(e.mass)} u</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
@@ -895,15 +907,30 @@ function show(){
    <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
-  $('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);
+  const step=d=>{pick(sel+d);if(!inner())info.scrollIntoView({block:'start'})};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;show()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
-  latWire(e);oxWire(e);isoWire(e);
+  latWire(e);oxWire(e);isoWire(e);secWire();
   if(foc&&$(foc))$(foc).focus();
 }
+const SECT=[['story','Story'],['lattice','Lattice'],['atom','Atom'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
+const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
+function secMark(){
+  const nav=info.querySelector('.sn');if(!nav)return;
+  const y=nav.getBoundingClientRect().bottom+32;let cur=null,best=-1e9;
+  for(const[s]of SECT){const n=secOf(s);if(!n)continue;const t=n.getBoundingClientRect().top;if(t<=y&&t>best){best=t;cur=s}}
+  if(inner()&&info.scrollTop>0&&info.scrollTop+info.clientHeight>=info.scrollHeight-4)cur=SECT[SECT.length-1][0]; // the last section cannot reach the top
+  nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===cur));
+}
+function secWire(){
+  info.querySelectorAll('.sn button').forEach(b=>{const n=secOf(b.dataset.s);b.disabled=!n;b.onclick=()=>n&&n.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+  secMark();
+}
+info.addEventListener('scroll',secMark,{passive:true});addEventListener('scroll',secMark,{passive:true});
+const panelTop=()=>{info.scrollTop=0;secMark()};
 function pick(z,focus){
-  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;paint();show();
+  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;paint();show();panelTop();
   try{history.replaceState(null,'','#'+E[z-1].nameEn.toLowerCase())}catch(x){}
   if(focus)tiles[z-1].focus();
 }
@@ -926,7 +953,7 @@ pt.addEventListener('keydown',ev=>{
   for(const o of E){const dx=o.x-e.x,dy=o.y-e.y;if(d[0]&&(dy!==0||Math.sign(dx)!==d[0]))continue;if(d[1]&&(dx!==0||Math.sign(dy)!==d[1]))continue;const dist=Math.abs(dx)+Math.abs(dy);if(dist<bd){bd=dist;best=o}}
   if(best)pick(best.z,true);
 });
-function setMode(m){mode=m;try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show()}
+function setMode(m){mode=m;try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
 $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));
 q.addEventListener('input',paint);

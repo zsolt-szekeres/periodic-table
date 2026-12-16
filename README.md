@@ -13,7 +13,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 - `index.html`: page, styles and code
 - `data.js`: element data
 - `hu.js`: Hungarian texts
-- `isotopes.js`: isotopes with half-life, decay and natural share (NUBASE2020)
+- `isotopes.js`: isotopes with half-life, decay and natural share (NUBASE2020, with NUBASE2026 values from CIAAW for the longest-lived isotopes of radioactive elements)
 - `compounds.js`: example compounds for each oxidation state
 - `structures.js`: structural drawings of the example compounds
 - `stories-en.js`, `stories-hu.js`: the story of each element in English and Hungarian

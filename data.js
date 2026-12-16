@@ -1,6 +1,6 @@
 // Extra element data, one line per element in atomic-number order.
 // Fields: symbol | 1st ionisation energy kJ/mol | covalent radius pm | crust abundance mg/kg |
-// half-life of longest-lived isotope in seconds (empty = stable) | common oxidation states |
+// (unused: half-lives come from isotopes.js) | common oxidation states |
 // main cosmic origins (B big bang, C cosmic rays, L low-mass stars, M massive stars, W white dwarfs,
 // N neutron-star mergers, R radioactive decay, H human-made) | reduction couple | E° volts |
 // more couples (couple:E;...) | solid colour | liquid colour | gas colour | metallic 1/0 | appearance | uses
@@ -47,7 +47,7 @@ Y|600|190|33||+3|L|Y³⁺ + 3e⁻ → Y|-2.37||#c4c6c9|||1|Silvery metal.|LED ph
 Zr|640|175|165||+4|L|Zr⁴⁺ + 4e⁻ → Zr|-1.45||#bfbdb6|||1|Lustrous grey-white, corrosion-proof metal.|Nuclear fuel cladding, ceramics, cubic zirconia
 Nb|652|164|20||+5|L|Nb³⁺ + 3e⁻ → Nb|-1.10||#a9adb6|||1|Grey metal that anodises to vivid colours.|Superconducting magnets, steel, jewellery
 Mo|684|154|1.2||+4, +6|L M|Mo³⁺ + 3e⁻ → Mo|-0.20||#a8abaf|||1|Silvery-grey metal with a very high melting point.|High-strength steel, catalysts, enzymes
-Tc|702|147||1.33e14|+4, +7|R|Tc²⁺ + 2e⁻ → Tc|0.40||#b0b2b5|||1|Silvery-grey radioactive metal, the lightest element with no stable isotope.|Medical imaging (Tc-99m)
+Tc|702|147|||+4, +7|R|Tc²⁺ + 2e⁻ → Tc|0.40||#b0b2b5|||1|Silvery-grey radioactive metal, the lightest element with no stable isotope.|Medical imaging (Tc-99m)
 Ru|710|146|0.001||+3, +4|N L|Ru²⁺ + 2e⁻ → Ru|0.46||#b5b8bb|||1|Hard, white platinum-group metal.|Hard-disk layers, electrical contacts
 Rh|720|142|0.001||+3|N|Rh³⁺ + 3e⁻ → Rh|0.76||#d0d2d4|||1|Silvery, highly reflective metal.|Catalytic converters, mirrors
 Pd|804|139|0.015||+2, +4|N L|Pd²⁺ + 2e⁻ → Pd|0.95||#c9c8c4|||1|Silvery-white metal that soaks up hydrogen like a sponge.|Catalytic converters, dentistry
@@ -65,7 +65,7 @@ La|538|207|39||+3|L|La³⁺ + 3e⁻ → La|-2.38||#c4c4bf|||1|Soft silvery-white
 Ce|534|204|66.5||+3, +4|L|Ce³⁺ + 3e⁻ → Ce|-2.34|Ce⁴⁺ + e⁻ → Ce³⁺:1.72|#c2c0b6|||1|Iron-grey metal that throws sparks when scratched.|Lighter flints, glass polishing, catalysts
 Pr|527|203|9.2||+3|L N|Pr³⁺ + 3e⁻ → Pr|-2.35||#c1c3b6|||1|Silvery metal that grows a green oxide coat.|Magnets, welders' goggles
 Nd|533|201|41.5||+3|L N|Nd³⁺ + 3e⁻ → Nd|-2.32||#bfc0bc|||1|Silvery metal that tarnishes quickly.|The strongest permanent magnets, lasers
-Pm|540|199||5.59e8|+3|R|Pm³⁺ + 3e⁻ → Pm|-2.30||#c0c0bc|||1|Radioactive metal; its salts glow pale blue-green.|Nuclear batteries, luminous paint
+Pm|540|199|||+3|R|Pm³⁺ + 3e⁻ → Pm|-2.30||#c0c0bc|||1|Radioactive metal; its salts glow pale blue-green.|Nuclear batteries, luminous paint
 Sm|545|198|7.05||+2, +3|N L|Sm³⁺ + 3e⁻ → Sm|-2.30||#c7c6bd|||1|Silvery metal.|Samarium-cobalt magnets, cancer treatment
 Eu|547|198|2||+2, +3|N|Eu³⁺ + 3e⁻ → Eu|-1.99|Eu³⁺ + e⁻ → Eu²⁺:-0.36|#cfcabb|||1|Soft silvery metal, the most reactive lanthanide.|Red phosphors, anti-forgery ink on euro notes
 Gd|593|196|6.2||+3|N|Gd³⁺ + 3e⁻ → Gd|-2.28||#c1c2bf|||1|Silvery-white metal, magnetic just below room temperature.|MRI contrast agents, neutron shielding
@@ -87,42 +87,42 @@ Au|890|136|0.004||+1, +3|N|Au³⁺ + 3e⁻ → Au|1.50|Au⁺ + e⁻ → Au:1.69|
 Hg|1007|132|0.085||+1, +2|L N|Hg²⁺ + 2e⁻ → Hg|0.85|Hg₂²⁺ + 2e⁻ → 2Hg:0.80|#c9ccd1|||1|Heavy, silvery liquid metal at room temperature.|Fluorescent lamps; once thermometers
 Tl|589|145|0.85||+1, +3|L|Tl⁺ + e⁻ → Tl|-0.34|Tl³⁺ + 2e⁻ → Tl⁺:1.25|#b5b8bc|||1|Soft, bluish-grey metal.|Infrared optics, heart scans
 Pb|716|146|14||+2, +4|L|Pb²⁺ + 2e⁻ → Pb|-0.13|PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O:1.69|#8e939b|||1|Soft, dull blue-grey heavy metal.|Car batteries, radiation shielding
-Bi|703|148|0.0085|6.34e26|+3|L N|Bi³⁺ + 3e⁻ → Bi|0.31||#c9b9bf|||1|Silvery-pink metal that grows iridescent stair-step crystals.|Stomach remedies, lead-free solder
-Po|812|140|2e-10|3.91e9|−2, +2, +4|R|Po²⁺ + 2e⁻ → Po|0.37||#b8b8b8|||1|Silvery radioactive metal that glows blue from its own radiation.|Static eliminators, space heat sources
-At|899|150|3e-20|29160|−1, +1|R||||?|||0|Never seen in bulk: any visible amount would vaporise from its own radioactive heat.|Research into targeted alpha cancer therapy
-Rn|1037|150|4e-13|330000|0, +2|R||||#f0c93a|#d8e6ee||0|Colourless gas; the solid glows yellow, then orange-red as it is cooled further.|Radiotherapy; a lung-cancer hazard in homes
-Fr|393|260|1e-18|1320|+1|R|Fr⁺ + e⁻ → Fr|-2.9||?|||1|Never seen in bulk: at most a few hundred thousand atoms have been held at once.|Research only
-Ra|509|221|9e-7|5.05e10|+2|R|Ra²⁺ + 2e⁻ → Ra|-2.80||#e6e8ea|||1|Pure white metal that blackens in air; its compounds glow faintly blue.|Cancer therapy (Ra-223); once luminous dials
-Ac|499|215|5.5e-10|6.87e8|+3|R|Ac³⁺ + 3e⁻ → Ac|-2.20||#d6d7d9|||1|Soft silvery-white metal that glows pale blue in the dark.|Targeted alpha therapy, neutron sources
-Th|587|206|9.6|4.43e17|+4|N|Th⁴⁺ + 4e⁻ → Th|-1.90||#b7b6ae|||1|Silvery metal that slowly tarnishes black.|Gas mantles, possible reactor fuel
-Pa|568|200|1.4e-6|1.03e12|+5|R||||#c3c4c4|||1|Bright silvery radioactive metal.|Research; dating ocean sediments
-U|598|196|2.7|1.41e17|+4, +6|N|U³⁺ + 3e⁻ → U|-1.80||#9fa1a3|||1|Dense silvery-grey metal that tarnishes dark.|Nuclear fuel, armour-piercing shells
-Np|605|190|3e-12|6.75e13|+5|H|Np³⁺ + 3e⁻ → Np|-1.86||#a9aaab|||1|Silvery radioactive metal.|Neutron detectors, making Pu-238
-Pu|585|187|3e-11|2.52e15|+4|H|Pu³⁺ + 3e⁻ → Pu|-2.03||#9c9a96|||1|Silvery metal that tarnishes yellow-olive and feels warm from its own decay.|Nuclear weapons, spacecraft power (Pu-238)
-Am|578|180||2.33e11|+3|H|Am³⁺ + 3e⁻ → Am|-2.05||#c2c4c6|||1|Soft silvery-white radioactive metal.|Smoke detectors
-Cm|581|169||4.92e14|+3|H|Cm³⁺ + 3e⁻ → Cm|-2.04||#b9babc|||1|Silvery metal that glows purple-red from its own radiation.|X-ray spectrometers on Mars rovers
-Bk|601|||4.36e10|+3, +4|H||||#bfc0c2|||1|Silvery radioactive metal, made a few milligrams at a time.|Target for making heavier elements
-Cf|608|||2.83e10|+3|H||||#c3c4c5|||1|Silvery metal; only milligrams have ever been isolated.|Neutron sources for reactor start-up and ore analysis
-Es|619|||4.08e7|+3|H||||#c9cacc|||1|Silvery metal that glows blue and damages its own crystal lattice with radiation.|Research only
-Fm|627|||8.68e6|+3|H||||?|||1||
-Md|635|||4.45e6|+2, +3|H||||?|||1||
-No|642|||3480|+2|H||||?|||1||
-Lr|479|||79200|+3|H||||?|||1||
-Rf||||9000|+4|H||||?|||1||
-Db||||104000|+5|H||||?|||1||
-Sg||||300|+6|H||||?|||1||
-Bh||||228|+7|H||||?|||1||
-Hs||||16|+8|H||||?|||1||
-Mt||||9||H||||?|||1||
-Ds||||12.7||H||||?|||1||
-Rg||||130||H||||?|||1||
-Cn||||28||H||||?|||1||
-Nh||||12||H||||?|||1||
-Fl||||1.9||H||||?|||1||
-Mc||||0.84||H||||?|||1||
-Lv||||0.057||H||||?|||1||
-Ts||||0.07||H||||?|||1||
-Og||||0.0007||H||||?|||0||`;
+Bi|703|148|0.0085||+3|L N|Bi³⁺ + 3e⁻ → Bi|0.31||#c9b9bf|||1|Silvery-pink metal that grows iridescent stair-step crystals.|Stomach remedies, lead-free solder
+Po|812|140|2e-10||−2, +2, +4|R|Po²⁺ + 2e⁻ → Po|0.37||#b8b8b8|||1|Silvery radioactive metal that glows blue from its own radiation.|Static eliminators, space heat sources
+At|899|150|3e-20||−1, +1|R||||?|||0|Never seen in bulk: any visible amount would vaporise from its own radioactive heat.|Research into targeted alpha cancer therapy
+Rn|1037|150|4e-13||0, +2|R||||#f0c93a|#d8e6ee||0|Colourless gas; the solid glows yellow, then orange-red as it is cooled further.|Radiotherapy; a lung-cancer hazard in homes
+Fr|393|260|1e-18||+1|R|Fr⁺ + e⁻ → Fr|-2.9||?|||1|Never seen in bulk: at most a few hundred thousand atoms have been held at once.|Research only
+Ra|509|221|9e-7||+2|R|Ra²⁺ + 2e⁻ → Ra|-2.80||#e6e8ea|||1|Pure white metal that blackens in air; its compounds glow faintly blue.|Cancer therapy (Ra-223); once luminous dials
+Ac|499|215|5.5e-10||+3|R|Ac³⁺ + 3e⁻ → Ac|-2.20||#d6d7d9|||1|Soft silvery-white metal that glows pale blue in the dark.|Targeted alpha therapy, neutron sources
+Th|587|206|9.6||+4|N|Th⁴⁺ + 4e⁻ → Th|-1.90||#b7b6ae|||1|Silvery metal that slowly tarnishes black.|Gas mantles, possible reactor fuel
+Pa|568|200|1.4e-6||+5|R||||#c3c4c4|||1|Bright silvery radioactive metal.|Research; dating ocean sediments
+U|598|196|2.7||+4, +6|N|U³⁺ + 3e⁻ → U|-1.80||#9fa1a3|||1|Dense silvery-grey metal that tarnishes dark.|Nuclear fuel, armour-piercing shells
+Np|605|190|3e-12||+5|H|Np³⁺ + 3e⁻ → Np|-1.86||#a9aaab|||1|Silvery radioactive metal.|Neutron detectors, making Pu-238
+Pu|585|187|3e-11||+4|H|Pu³⁺ + 3e⁻ → Pu|-2.03||#9c9a96|||1|Silvery metal that tarnishes yellow-olive and feels warm from its own decay.|Nuclear weapons, spacecraft power (Pu-238)
+Am|578|180|||+3|H|Am³⁺ + 3e⁻ → Am|-2.05||#c2c4c6|||1|Soft silvery-white radioactive metal.|Smoke detectors
+Cm|581|169|||+3|H|Cm³⁺ + 3e⁻ → Cm|-2.04||#b9babc|||1|Silvery metal that glows purple-red from its own radiation.|X-ray spectrometers on Mars rovers
+Bk|601||||+3, +4|H||||#bfc0c2|||1|Silvery radioactive metal, made a few milligrams at a time.|Target for making heavier elements
+Cf|608||||+3|H||||#c3c4c5|||1|Silvery metal; only milligrams have ever been isolated.|Neutron sources for reactor start-up and ore analysis
+Es|619||||+3|H||||#c9cacc|||1|Silvery metal that glows blue and damages its own crystal lattice with radiation.|Research only
+Fm|627||||+3|H||||?|||1||
+Md|635||||+2, +3|H||||?|||1||
+No|642||||+2|H||||?|||1||
+Lr|479||||+3|H||||?|||1||
+Rf|||||+4|H||||?|||1||
+Db|||||+5|H||||?|||1||
+Sg|||||+6|H||||?|||1||
+Bh|||||+7|H||||?|||1||
+Hs|||||+8|H||||?|||1||
+Mt||||||H||||?|||1||
+Ds||||||H||||?|||1||
+Rg||||||H||||?|||1||
+Cn||||||H||||?|||1||
+Nh||||||H||||?|||1||
+Fl||||||H||||?|||1||
+Mc||||||H||||?|||1||
+Lv||||||H||||?|||1||
+Ts||||||H||||?|||1||
+Og||||||H||||?|||0||`;
 // Electron affinity in kJ/mol (energy released when a free atom gains an electron); ~ estimated or calculated, - no value
 window.PTEA='72.8 ~-48 59.6 ~-48 27.0 121.8 -6.8 141.0 328.2 ~-116 52.9 ~-40 41.8 134.1 72.0 200.4 348.6 ~-96 48.4 2.4 17.3 7.3 50.9 65.2 ~-50 14.8 63.9 111.7 119.2 ~-58 29.1 118.9 77.6 195.0 324.5 ~-96 46.9 5.0 30.0 41.8 88.5 72.1 ~53 101.0 110.3 54.2 125.9 ~-68 37.0 107.3 101.1 190.2 295.2 ~-77 45.5 14.0 53.8 57.9 10.5 9.4 12.5 15.6 11.2 20.5 12.7 1.5 32.6 30.1 99 ~-1.9 23.0 17.2 31.7 78.8 5.8 104.0 150.9 205.0 222.7 ~-48 30.9 34.4 90.9 ~136 233.1 ~-68 ~46.9 ~9.6 ~33.8 58.6 ~53 30.4 ~46 ~-48 ~10 ~27 ~-165 ~-97 ~-29 ~34 ~94 ~-223 ~-30 - - - - - - - ~151 - ~67 - ~35 ~75 ~166 ~8';
 // All oxidation states known from compounds, common and rare; the common ones are in PTX
