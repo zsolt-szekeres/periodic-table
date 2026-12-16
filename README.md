@@ -14,6 +14,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 - `data.js`: element data
 - `hu.js`: Hungarian texts
 - `lattice.js`: crystal lattices and the 3D viewer
+- `cells.js`: atom positions of the larger cells, after the AFLOW Library of Crystallographic Prototypes
 - `photos.js`: photo list with author, licence and source
 - `img/`: photos, with cropped thumbnails in `img/t/` (elements) and `img/a/` (allotropes)
 

@@ -153,6 +153,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
 <script src="data.js"></script>
 <script src="photos.js"></script>
 <script src="hu.js"></script>
+<script src="cells.js"></script>
 <script src="lattice.js"></script>
 <script>
 {
@@ -250,7 +251,7 @@ Pa,Protactinium,231.04,c,1.5,1841,4300,15.37,1913
 U,Uranium,238.03,c,1.38,1405.3,4404,19.1,1789
 Np,Neptunium,[237],c,1.36,912,4447,20.45,1940
 Pu,Plutonium,[244],c,1.28,912.5,3505,19.85,1940
-Am,Americium,[243],c,1.3,1449,2880,12,1944
+Am,Americium,[243],c,1.3,1449,2880,13.67,1944
 Cm,Curium,[247],c,1.3,1613,3383,13.51,1944
 Bk,Berkelium,[247],c,1.3,1259,2900,14.78,1949
 Cf,Californium,[251],c,1.3,1173,1743,15.1,1950
@@ -330,7 +331,7 @@ const E=RAW.split('\n').map((r,i)=>{
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,latFill=false,view=[.45,.28];
+let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,latMode=0,view=[.45,.28];
 const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -553,29 +554,29 @@ function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
   if(!A)return`<section class="full">${H}</h3><p class="note">${tr('Unknown: not even calculations agree.')}</p></section>`;
   const o=A[lv]||A[0],T0=LT.TYPE[o.t],name=o.none?tr('No regular lattice'):tr(o.sys||(T0&&T0.sys)||LT.KIND[LT.kind(o)][0]);
-  const pm=v=>Math.round(v*100)+' pm',f=o.t&&LT.facts(o);
+  const pm=v=>Math.round(v*100)+' pm',draw=o.t||o.x||o.m,f=draw&&LT.facts(o),one=draw&&!o.t&&LT.molecule(o),M=[[0,'Balls and bonds'],...(o.t&&LT.kind(o)!=='mol'?[[1,'Filling space']]:[]),...(one&&!o.m?[[2,'One molecule']]:[])],md=M.some(m=>m[0]===latMode)?latMode:0;
   return`<section class="full">${H} <small>${name}${o.pred?' · '+tr('calculated'):''}</small></h3>
   ${A.length>1?`<div class="row">${A.map((v,i)=>`<button class="sm" id="lv${i}" data-v="${i}" aria-pressed="${A[lv]?lv===i:!i}">${tr(v.name)}</button>`).join('')}</div>`:''}
-  ${o.t?`<canvas id="lat" tabindex="0" role="img" aria-label="${tr('Crystal lattice of {0}: {1}. Drag or use the arrow keys to turn it.',e.name,name)}"></canvas>
-  <div class="row"><button class="sm" id="lf0" aria-pressed="${!latFill}">${tr('Balls and bonds')}</button><button class="sm" id="lf1" aria-pressed="${latFill}">${tr('Filling space')}</button></div>`:''}
+  ${draw?`<canvas id="lat" tabindex="0" role="img" aria-label="${tr('Crystal lattice of {0}: {1}. Drag or use the arrow keys to turn it.',e.name,name)}"></canvas>
+  ${M.length>1?`<div class="row">${M.map(([k,n])=>`<button class="sm" id="lf${k}" data-f="${k}" aria-pressed="${md===k}">${tr(e.s==='B'&&k===2?'One cage':n)}</button>`).join('')}</div>`:''}`:''}
   <p style="margin:0">${[T0&&T0.n,o.note].filter(Boolean).map(t=>tr(t)).join(' ')}</p>
   ${f?`<dl><dt>${tr('Cell edges')}</dt><dd>a = ${pm(f.a)}${f.b!==f.a?`, b = ${pm(f.b)}`:''}${f.c!==f.a?`, c = ${pm(f.c)}`:''}</dd>
-   <dt>${tr('Closest neighbours')}</dt><dd>${f.cn} × ${pm(f.nn)}</dd>
+   <dt>${tr('Closest neighbours')}</dt><dd>${/^\d+$/.test(f.cn)?`${f.cn} × ${pm(f.nn)}`:`${f.cn}, ${tr('from {0}',pm(f.nn))}`}</dd>
    <dt>${tr('Atoms in the cell')}</dt><dd>${f.n}</dd>
-   <dt>${tr('Space filled')}</dt><dd>${Math.round(f.pack*100)}%</dd></dl>
-  <p class="note">${f.hex?tr('The prism shows three cells side by side, so the symmetry is visible.')+' ':''}${T0.alt&&T0.alt(1)+T0.alt(2)+T0.alt(4)===0?'':tr('Both colours are the same element; they only mark different positions.')}</p>`:''}</section>`;
+   ${f.pack&&LT.kind(o)!=='mol'?`<dt>${tr('Space filled')}</dt><dd>${Math.round(f.pack*100)}%</dd>`:''}</dl>
+  <p class="note">${f.hex?tr('The prism shows three cells side by side, so the symmetry is visible.')+' ':''}${(o.x&&o.x!=='Mn')||(T0&&T0.alt&&T0.alt(1)+T0.alt(2)+T0.alt(4)===0)?'':tr('Both colours are the same element; they only mark different positions.')}</p>`:draw?`<p class="note">${tr('The drawing shows a single molecule.')}</p>`:''}</section>`;
 }
 let latM=null;
 function latDraw(){
   const cv=$('lat');if(!cv||!latM)return;
   const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--'+E[sel-1].cat);
-  LT.draw(cv,latM,view,latFill,hex2(c.fillStyle),getComputedStyle(cv).color);
+  LT.draw(cv,latM,view,latM.fill,hex2(c.fillStyle),getComputedStyle(cv).color);
 }
 function latWire(e){
-  const A=LT.D[e.s]||[],o=A[lv]||A[0],cv=$('lat');latM=cv?LT.model(o):null;
+  const A=LT.D[e.s]||[],o=A[lv]||A[0],cv=$('lat');cv0=latMode===2&&!!o&&!!o.x&&!!LT.molecule(o);latM=cv?LT.model(o,cv0):null;latM&&(latM.fill=latMode===1&&!!o.t&&LT.kind(o)!=='mol');
   info.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{lv=+b.dataset.v;const i=(ALLO[e.s]||[]).findIndex(a=>a[0]===A[lv].name);if(i>=0){al=i;hero=ALLO[e.s][i][2]}show()});
   if(!cv)return;
-  $('lf0').onclick=()=>{latFill=false;show()};$('lf1').onclick=()=>{latFill=true;show()};
+  info.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{latMode=+b.dataset.f;show()});
   const turn=(x,y)=>{view=[view[0]+x,clamp(view[1]+y,-1.57,1.57)];latDraw()};
   let last=null;
   cv.onpointerdown=v=>{last=[v.clientX,v.clientY];cv.setPointerCapture(v.pointerId)};
