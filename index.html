@@ -594,8 +594,10 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  <section class="full">${heroFig(e,P,tc)}${alloFig(e)}<h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div><p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
-  ${latFig(e)}
+  ${mode==='lat'?latFig(e):''}
+  <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
+  ${mode==='lat'?'':latFig(e)}
+  <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div><p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
