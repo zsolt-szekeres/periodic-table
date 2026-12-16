@@ -24,26 +24,36 @@ header p{margin:4px 0 0;color:var(--mute)}
 .seg{display:flex;flex-wrap:wrap;background:var(--panel);border-radius:12px;padding:4px;gap:2px}
 .seg button{border:0;background:none;color:var(--ink);font:500 14px Figtree,sans-serif;padding:0 8px;min-height:40px;border-radius:9px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#modes{padding-left:0;overflow:hidden}.mg{display:grid;padding:2px 10px 0 7px;border-left:1px solid var(--line);margin-left:-1px}
+.mg>span{font-size:12px;line-height:1.2;color:var(--mute);padding:2px 8px 0}.mg>div{display:flex;flex-wrap:wrap;gap:2px}
+#modepick{display:none;align-items:center;gap:10px;font-weight:500}
+#modepick select{flex:1;font:500 16px Figtree,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:700px){#modes{display:none}#modepick{display:flex}#nores{order:3}}
+#nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4b7bff;outline-offset:2px}
 #q{font:16px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:250px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px max(16px,3vw) 32px;max-width:1640px;margin:0 auto;align-items:start}
 @media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}}
 .wrap{overflow-x:auto;padding:4px 2px 8px}
-#pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 14px auto auto;gap:3px;min-width:700px}
+#pt{display:grid;grid-template-columns:14px repeat(18,minmax(0,1fr));grid-template-rows:auto repeat(7,auto) 14px auto auto;gap:3px;min-width:717px}
+.ax{align-self:center;text-align:center;font-size:12px;line-height:16px;color:var(--mute);border-radius:4px}
+.ax.on{background:var(--ink);color:var(--bg);font-weight:700}
 .tile{position:relative;aspect-ratio:1/1.12;border:0;border-radius:6px;padding:3px 4px;background:var(--u);color:var(--tink);font-family:inherit;cursor:pointer;text-align:left;container-type:inline-size;transition:opacity .2s,transform .15s;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 0 0 1px #0000000f}
 .tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px #0004}
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
 .tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@container (max-width:35px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
+@container (max-width:32px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
 .tile.lt{color:#fff}
+.tile.lt{text-shadow:0 1px 2px #000a}
 .tile.gas{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .tile.gas span{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
 .ph{display:flex;align-items:center;justify-content:center;border-radius:6px;border:2px dashed var(--line);color:var(--mute);font-size:12px;text-align:center}
-#key{grid-column:3/13;grid-row:1/4;align-self:stretch;padding:4px 10px 10px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#key{grid-column:4/14;grid-row:2/5;align-self:stretch;padding:4px 10px 10px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 #key h2{margin:0;font-size:clamp(15px,1.6vw,20px);line-height:1.15}
 .note{margin:0;color:var(--mute);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -135,6 +145,7 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip{position:fixed;z-index:20;max-width:min(300px,calc(100vw - 24px));padding:10px 14px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;box-shadow:0 6px 24px #0005;pointer-events:none}
 #tip[hidden]{display:none}
 #tip b{display:block;font-size:13px;font-weight:500;opacity:.75;margin-bottom:2px}
+#tip strong{display:block;font-size:17px;line-height:1.3}#tip>span{display:block}
 #tip ul{list-style:none;margin:0;padding:0;font-size:17px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 #tip sub,#tip sup{font-size:.68em;line-height:0}
 dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.35}
@@ -151,19 +162,25 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
     <p data-i>118 elements. Click one for its details, or recolour the table to see a trend.</p>
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
+  <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
 </header>
 <div class="bar0">
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
+    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="rad" data-i>Atomic radius</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
   </div>
+  <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
 <main>
-  <div class="wrap"><div id="pt" role="grid" aria-label="Periodic table"></div></div>
+  <div class="wrap"><div id="pt" role="group" aria-label="Periodic table"></div></div>
   <aside id="info" aria-live="polite"></aside>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<footer data-i>Masses in u (bracketed: most stable isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
+<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js"></script>
 <script src="photos.js"></script>
@@ -354,10 +371,13 @@ const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try{mode=localStorage.getItem('pt-mode')||mode}catch(e){}
 
-pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:${e.x};grid-row:${e.y}" aria-label="${e.name}, ${e.z}"><span class="z">${e.z}</span><span class="s">${e.s}</span><span class="v"></span></button>`).join('')
- +`<div class="ph" style="grid-column:3;grid-row:6">57–71</div><div class="ph" style="grid-column:3;grid-row:7">89–103</div><div id="key"></div>`;
+pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:${e.x+1};grid-row:${e.y+1}" tabindex="-1"><span class="z">${e.z}</span><span class="s">${e.s}</span><span class="v"></span></button>`).join('')
+ +`<div class="ph" style="grid-column:4;grid-row:7">57–71</div><div class="ph" style="grid-column:4;grid-row:8">89–103</div><div id="key"></div>`
+ +[...Array(18)].map((_,i)=>`<span class="ax" data-g="${i+1}" style="grid-column:${i+2};grid-row:1" aria-hidden="true">${i+1}</span>`).join('')
+ +[1,2,3,4,5,6,7,9,10].map(y=>`<span class="ax" data-p="${y}" style="grid-column:1;grid-row:${y+1}" aria-hidden="true">${y>7?y-3:y}</span>`).join('');
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key');
+const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
 // colour helpers
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -381,9 +401,12 @@ const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 
 const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
 const STATE={solid:'#9fb6ff',liquid:'#5fd3c2',gas:'#ffd36b',unknown:'var(--u)'};
+// With no known boiling point, call an element liquid only up to this multiple of its melting point.
+// Every metal here with both values known stays liquid beyond it (the lowest is thulium, 1.22).
+const LIQMAX=1.1;
 function state(e,t){
   if(e.bp!=null&&t>=e.bp)return'gas';
-  if(e.mp!=null&&t>=e.mp)return'liquid';
+  if(e.mp!=null&&t>=e.mp)return e.bp==null&&t>=e.mp*LIQMAX?'unknown':'liquid';
   if(e.mp!=null)return'solid';
   if(e.bp!=null)return'liquid';
   return'unknown';
@@ -434,9 +457,9 @@ const MODES={
   state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>`,
     col:e=>STATE[state(e,T)],val:e=>tr(state(e,T))},
   photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo. Hatched ones were never made in visible amounts, or no free photo exists. Click any element for its photos in each phase.',Object.keys(PH).length)}</p>`,
-    tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#0000 35%,#000c),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
-  look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk.')}</p>`,
-    tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'?'unseen':p)}},
+    tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
+  look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.')}</p>`,
+    tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
   ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=e.oxC,l=c.map(oxs);return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):c.length<3?l.join(' '):`${l[0]}…${l[l.length-1]}`},
@@ -447,10 +470,10 @@ const MODES={
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'The densest metals cluster around osmium and iridium.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
-  mp:H({t:'Melting point, K',get:e=>e.mp,f:v=>v/3915,lo:'14 hydrogen',hi:'3695 tungsten',note:'Carbon and arsenic sublime; their sublimation point is used. Where there are several allotropes: white phosphorus, monoclinic sulfur, grey selenium, white tin, graphite.',fmt:v=>Math.round(v)}),
+  mp:H({t:'Melting point, K',get:e=>e.mp,f:v=>v/3915,lo:'14 hydrogen',hi:'3915 carbon (sublimes)',note:'Carbon and arsenic sublime; their sublimation point is used. Where there are several allotropes: white phosphorus, monoclinic sulfur, grey selenium, white tin, graphite.',fmt:v=>Math.round(v)}),
   bp:H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. For phosphorus the white form is shown.',fmt:v=>Math.round(v)}),
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
-  hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
+  hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
   org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Simplified from J. A. Johnson (2019).')}</p>`,
     col:e=>{const c=e.org.map(o=>ORG[o][1]),n=c.length;return n<2?c[0]:`linear-gradient(135deg,${c.map((x,i)=>`${x} ${i/n*100}% ${(i+1)/n*100}%`).join(',')})`},val:e=>tr(ORG[e.org[0]][0])},
@@ -459,9 +482,33 @@ const MODES={
 };
 
 const q=$('q');
+// other spellings and old names, by atomic number
+const ALIAS={11:'natrium',13:'aluminum',16:'sulphur',19:'kalium',26:'ferrum',29:'cuprum',41:'columbium',47:'argentum',50:'stannum',51:'stibium',55:'cesium',74:'wolfram',79:'aurum',80:'quicksilver hydrargyrum',82:'plumbum'};
+// how well an element matches the search: 0 no match, higher is better
+function rank(e,qs){
+  if(e.s.toLowerCase()===qs||String(e.z)===qs)return 5;
+  const own=norm(e.name),oth=[e.nameEn,(HEL[e.z-1]||[''])[0],...(ALIAS[e.z]||'').split(' ')].map(norm).filter(Boolean);
+  if(own===qs||oth.includes(qs))return 4;
+  if(own.startsWith(qs))return 3;
+  if(qs.length>2&&oth.some(n=>n.startsWith(qs)))return 2;
+  return own.includes(qs)?1:0;
+}
+// the value shown on a tile, spelled out with its unit, for the hover card and screen readers
+const UNIT={ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³'};
+function fact(e){
+  const M=MODES[mode];if(mode==='photo')return'';
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):M.val(e);
+  if(v==='—')return tr(mode==='crust'?'none':'no data');
+  if((mode==='mp'&&e.z>=100)||(mode==='ea'&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
+  return v+(UNIT[mode]||'');
+}
+const modeName=()=>tr(EN_MODE[mode]);
 function paint(){
-  const M=MODES[mode],qs=norm(q.value.trim());
-  for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
+  const M=MODES[mode],qs=norm(q.value.trim()),hits=qs?E.map(e=>rank(e,qs)):null,none=!!hits&&!hits.some(Boolean);
+  for(const b of modeBtns)b.setAttribute('aria-pressed',b.dataset.m===mode);
+  $('modesel').value=mode;pt.dataset.mode=mode;
+  $('nores').hidden=!none;$('noresT').textContent=none?tr('No matching elements'):'';
+  const cur=E[sel-1];pt.querySelectorAll('.ax').forEach(a=>a.classList.toggle('on',a.dataset.g?+a.dataset.g===cur.grp:+a.dataset.p===cur.y));
   tiles.forEach((t,i)=>{
     const e=E[i];let bg,cls='';
     if(M.tile)({bg,cls}=M.tile(e));
@@ -469,7 +516,9 @@ function paint(){
     t.style.background=bg;
     t.classList.toggle('lt',cls==='lt');t.classList.toggle('gas',cls==='gas');
     t.querySelector('.v').textContent=M.val(e);
-    const hit=!qs||norm(e.name).includes(qs)||norm(e.nameEn).includes(qs)||e.s.toLowerCase()===qs||String(e.z)===qs;
+    const hit=!hits||none||hits[i],say=fact(e);
+    t.tabIndex=e.z===sel?0:-1;
+    t.setAttribute('aria-label',`${e.name}, ${e.z}${say?`, ${modeName()}: ${plain(say)}`:''}`);
     t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))));
     t.classList.toggle('sel',e.z===sel);
   });
@@ -517,7 +566,7 @@ function phasePic(e,ph,t){
 function phases(e,t,P){
   const now=state(e,t),K=v=>v==null?'?':Math.round(v)+' K';
   const rng={solid:e.mp!=null?tr('below {0}',K(e.mp)):e.z===2?tr('needs pressure'):tr('unknown'),
-    liquid:e.mp!=null&&e.bp!=null?(e.mp===e.bp?tr('sublimes'):tr('{0} to {1}',K(e.mp),K(e.bp))):e.z===2?tr('below {0}',K(e.bp)):tr('unknown'),
+    liquid:e.mp!=null&&e.bp!=null?(e.mp===e.bp?tr('sublimes'):tr('{0} to {1}',K(e.mp),K(e.bp))):e.z===2?tr('below {0}',K(e.bp)):e.mp!=null?tr('above {0}',K(e.mp)):tr('unknown'),
     gas:e.bp!=null?tr('above {0}',K(e.bp)):tr('unknown')};
   const at=ph=>{ if(now===ph)return t; if(ph==='solid')return Math.min(298,(e.mp??1e4)-1); if(ph==='liquid')return e.mp??e.bp??298; return e.bp??298};
   return['solid','liquid','gas'].map(ph=>{
@@ -587,7 +636,10 @@ function oxTip(b,e){
   const v=+b.dataset.x,hit=((window.OXEX||{})[e.s]||'').split(';').map(t=>t.trim().split(' ')).find(t=>t[0]===String(v)),F=hit?hit.slice(1):[];
   const pure=v===0&&e.oxC.includes(0);
   tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>`:`<span>${tr(pure?'The free element; it hardly ever forms compounds.':'Known only from a few unusual compounds.')}</span>`);
-  tip.hidden=false;b.setAttribute('aria-expanded','true');
+  b.setAttribute('aria-expanded','true');place(b);
+}
+function place(b){
+  const tip=$('tip');tip.hidden=false;
   const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
   tip.style.left=clamp(r.left+r.width/2-w/2,12,Math.max(12,innerWidth-w-12))+'px';
   tip.style.top=(r.top-h-10>8?r.top-h-10:r.bottom+10)+'px';
@@ -660,7 +712,7 @@ function show(){
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${mode==='lat'?'':latFig(e)}
-  <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div>${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
+  <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
@@ -696,19 +748,32 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
+// hover card: full name, mass and the property being shown (mouse only; the panel has it all)
+pt.addEventListener('pointerover',ev=>{
+  const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
+  const e=E[+t.dataset.z-1],f=fact(e);
+  $('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Atomic mass')}: ${dec(e.mass)} u</span>${f?`<span>${modeName()}: ${f}</span>`:''}`;place(t);
+});
+pt.addEventListener('pointerout',ev=>{if(ev.pointerType==='mouse'&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest('.tile')))$('tip').hidden=true});
 pt.addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(t)pick(+t.dataset.z)});
 pt.addEventListener('keydown',ev=>{
   const t=ev.target.closest('.tile');if(!t)return;
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];if(!d)return;
   ev.preventDefault();const e=E[+t.dataset.z-1];let best=null,bd=1e9;
+  // left and right follow atomic number through the two rows below, and down leads into them
+  const hop=d[0]>0?{56:57,71:72,88:89,103:104}[e.z]:d[0]<0?{57:56,72:71,89:88,104:103}[e.z]:0;if(hop)return pick(hop,true);
+  if(d[1]>0&&e.y===7&&e.x<3)return pick(57,true);
   for(const o of E){const dx=o.x-e.x,dy=o.y-e.y;if(d[0]&&(dy!==0||Math.sign(dx)!==d[0]))continue;if(d[1]&&(dx!==0||Math.sign(dy)!==d[1]))continue;const dist=Math.abs(dx)+Math.abs(dy);if(dist<bd){bd=dist;best=o}}
   if(best)pick(best.z,true);
 });
-$('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show()});
+function setMode(m){mode=m;try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show()}
+$('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)});
+$('modesel').addEventListener('change',ev=>setMode(ev.target.value));
 q.addEventListener('input',paint);
-q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.value.trim());if(!qs)return;const e=E.find(e=>e.s.toLowerCase()===qs||String(e.z)===qs)||E.find(e=>norm(e.name).startsWith(qs))||E.find(e=>norm(e.nameEn).startsWith(qs))||E.find(e=>norm(e.name).includes(qs))||E.find(e=>norm(e.nameEn).includes(qs));if(e)pick(e.z)});
+$('noresB').addEventListener('click',()=>{q.value='';paint();q.focus()});
+q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.value.trim());if(!qs)return;const e=E.map(e=>[rank(e,qs),e]).filter(c=>c[0]).sort((a,b)=>b[0]-a[0]||a[1].z-b[1].z).map(c=>c[1])[0];if(e)pick(e.z)});
 
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}}
+function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(x){}const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}}
 window.addEventListener('hashchange',()=>{fromHash();paint();show()});
 if(!MODES[mode])mode='photo';
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
@@ -718,9 +783,9 @@ function setLang(l){
     e.lookEn??=e.look;e.useEn??=e.use;
     const h=lang==='hu'&&HEL[i]||[];
     e.name=h[0]||e.nameEn;e.look=h[1]||e.lookEn;e.use=h[2]||tr(e.useEn);
-    tiles[i].setAttribute('aria-label',`${e.name}, ${e.z}`);
   });
   I18N.forEach(([n,t])=>n.textContent=tr(t));
+  $('modesel').innerHTML=[...$('modes').children].map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
   q.placeholder=tr('Name, symbol or number');q.setAttribute('aria-label',tr('Search elements'));
   pt.setAttribute('aria-label',tr('Periodic table'));$('modes').setAttribute('aria-label',tr('Colour by'));$('lang').setAttribute('aria-label',tr('Language'));
   for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang);
