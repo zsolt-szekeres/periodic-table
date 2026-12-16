@@ -218,6 +218,10 @@ window.HU_UI={
 'Photo':'Fotó','Unknown author':'Ismeretlen szerző','Unspecified':'Nincs megadva','Public domain':'Közkincs','Attribution':'Forrásmegjelöléssel',
 'estimate':'becslés','Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.':'Eddig csak kevés atomot állítottak elő belőle, ezért még senki sem látta. A leghosszabb életű izotópjának felezési ideje körülbelül {0}.',
 
+'Electron affinity':'Elektronaffinitás','Electron affinity, kJ/mol':'Elektronaffinitás, kJ/mol','0 or below: no stable negative ion':'0 vagy az alatt: nincs stabil negatív ion','349 chlorine':'349 klór',
+'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.':'Az az energia, amely akkor szabadul fel, amikor egy különálló atom felvesz egy elektront. A halogéneknél a legnagyobb; a nemesgázoknál és a lezárt alhéjú atomoknál nincs energianyereség.',
+'below zero, no stable negative ion':'nulla alatti, nincs stabil negatív ion',
+'Boiling point, K':'Forráspont, K','4 helium':'4 hélium','6203 tungsten':'6203 volfrám','At normal pressure. Carbon and arsenic sublime; their sublimation point is used.':'Normál nyomáson. A szén és az arzén szublimál; náluk a szublimációs pont szerepel.',
 // crystal lattices
 'Monoclinic, Se₈ rings':'Monoklin, Se₈-gyűrűk','from {0}':'{0}-től','One molecule':'Egy molekula','One cage':'Egy kalitka','The drawing shows a single molecule.':'Az ábra egyetlen molekulát mutat.',
 "Crystal lattice":"Kristályrács",

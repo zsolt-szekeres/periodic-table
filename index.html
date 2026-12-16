@@ -35,8 +35,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 .tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px #0004}
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.tile .v{font-size:clamp(8px,16cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@container (max-width:46px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
+.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:35px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
 .tile.lt{color:#fff}
@@ -141,7 +141,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
 </header>
 <div class="bar0">
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
+    <button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="rad" data-i>Atomic radius</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button>
   </div>
 </div>
 <main>
@@ -310,7 +310,7 @@ function config(z){
 function shells(z){const f=fill(z),out=[];for(const k in f){const n=+k[0];out[n-1]=(out[n-1]||0)+f[k]}return out}
 
 const BOUNDS=[0,2,10,18,36,54,86,118];
-const X=(window.PTX||'').split('\n');
+const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' ');
 const E=RAW.split('\n').map((r,i)=>{
   const [s,name,mass,cat,en,mp,bp,d,yr]=r.split(','),z=i+1;
   const per=BOUNDS.findIndex(b=>z<=b),start=BOUNDS[per-1]+1,k=z-start;
@@ -324,7 +324,7 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),ox:f[5]||'',org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),ox:f[5]||'',org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
 });
@@ -422,9 +422,11 @@ const MODES={
   redox:H({t:'Standard reduction potential, volts',S:DIV,get:e=>e.E0,f:v=>(v+3.1)/6,lo:'−3.04 lithium: gives electrons away',hi:'+2.87 fluorine: grabs them',note:'Each element can reduce the oxidised forms of those to its right and oxidise the reduced forms of those to its left. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.',fmt:sgn}),
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',note:'Rises to the upper right; grey means no value.',fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
+  ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'The densest metals cluster around osmium and iridium.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
   mp:H({t:'Melting point, K',get:e=>e.mp,f:v=>v/3915,lo:'14 hydrogen',hi:'3695 tungsten',note:'Carbon and arsenic sublime; their sublimation point is used.',fmt:v=>Math.round(v)}),
+  bp:H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon and arsenic sublime; their sublimation point is used.',fmt:v=>Math.round(v)}),
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
@@ -608,6 +610,7 @@ function show(){
    <dt>${tr("Atomic mass")}</dt><dd>${dec(e.mass)} u</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
+   <dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>
    <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}</dd>
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?est:''}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}</dd>
