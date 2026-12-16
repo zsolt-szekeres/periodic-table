@@ -274,9 +274,8 @@ window.HU_UI={
 "ferromagnetic below about {0}":"kb. {0} alatt ferromágneses",
 "antiferromagnetic below about {0}":"kb. {0} alatt antiferromágneses",
 // allotrope notes and compound popups
-"Point at or tap a number for example compounds. Filled: common; outlined: known, but rare. The pure element is always 0.":"Vidd az egeret egy számra, vagy koppints rá, és példavegyületeket látsz. Színezett: gyakori; bekeretezett: ismert, de ritka. Az elemi állapot mindig 0.",
+"Point at or tap a number for example compounds. Filled: common; outlined: rare. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.":"Vidd az egeret egy számra, vagy koppints rá, és példavegyületeket látsz. Színezett: gyakori; bekeretezett: ritka. Minden példában van olyan atom, amelynek tényleg ennyi az oxidációs száma, nem csak átlagosan. Az elemi állapot mindig 0.",
 "The free element; it hardly ever forms compounds.":"Maga a szabad elem; szinte soha nem alkot vegyületet.",
-"Known only from a few unusual compounds.":"Csak néhány különleges vegyületből ismert.",
 "The temperatures refer to {0}.":"A hőmérsékletek erre a módosulatra vonatkoznak: {0}.",
 "the liquid is the same whichever form was melted":"a folyadék ugyanaz, bármelyik módosulat olvadt meg",
 "β-boron":"β-bór",

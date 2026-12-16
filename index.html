@@ -346,6 +346,8 @@ function shells(z){const f=fill(z),out=[];for(const k in f){const n=+k[0];out[n-
 
 const BOUNDS=[0,2,10,18,36,54,86,118];
 const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' '),OXA=(window.PTOX||'').split(';'),CPS=(window.PTCP||'').split(' '),RHO=(window.PTRHO||'').split(' ');
+// example compounds of element s in oxidation state v; a state with no example is not shown
+const oxEx=(s,v)=>(((window.OXEX||{})[s]||'').split(';').map(t=>t.trim().split(' ')).find(t=>t[0]===String(v))||[]).slice(1);
 const oxs=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const E=RAW.split('\n').map((r,i)=>{
   const [s,name,mass,cat,en,mp,bp,d,yr]=r.split(','),z=i+1;
@@ -360,7 +362,7 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number):[],org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
 });
@@ -642,16 +644,15 @@ function alloFig(e){
 }
 function oxFig(e){
   const none=!e.oxC.length&&!e.oxA.length;
-  return`<section class="full"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'rare')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: known, but rare. The pure element is always 0.')}</p>`}</section>`;
+  return`<section class="full"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'rare')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: rare. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}</p>`}</section>`;
 }
 // formula text to markup: digits after a symbol or bracket go down, the charge after ^ goes up
-const chem=f=>{const[m,q]=f.split('^');return esc(m).replace(/([A-Za-z)\]])(\d+)/g,'$1<sub>$2</sub>')+(q?`<sup>${q.replace('-','−')}</sup>`:'')};
+const chem=f=>{return esc(f).replace(/([A-Za-z)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+-])/g,(m,n,q)=>`<sup>${n}${q==='-'?'−':q}</sup>`)};
 function oxTip(b,e){
   const tip=$('tip');info.querySelectorAll('[data-x]').forEach(x=>x.removeAttribute('aria-expanded'));
   if(!b){tip.hidden=true;return}
-  const v=+b.dataset.x,hit=((window.OXEX||{})[e.s]||'').split(';').map(t=>t.trim().split(' ')).find(t=>t[0]===String(v)),F=hit?hit.slice(1):[];
-  const pure=v===0&&e.oxC.includes(0);
-  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>`:`<span>${tr(pure?'The free element; it hardly ever forms compounds.':'Known only from a few unusual compounds.')}</span>`);
+  const v=+b.dataset.x,F=oxEx(e.s,v);
+  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>`:`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`);
   b.setAttribute('aria-expanded','true');place(b);
 }
 function place(b){
