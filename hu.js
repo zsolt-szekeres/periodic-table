@@ -222,6 +222,15 @@ window.HU_UI={
 'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.':'Az az energia, amely akkor szabadul fel, amikor egy különálló atom felvesz egy elektront. A halogéneknél a legnagyobb; a nemesgázoknál és a lezárt alhéjú atomoknál nincs energianyereség.',
 'below zero, no stable negative ion':'nulla alatti, nincs stabil negatív ion',
 'Boiling point, K':'Forráspont, K','4 helium':'4 hélium','6203 tungsten':'6203 volfrám','At normal pressure. Carbon and arsenic sublime; their sublimation point is used.':'Normál nyomáson. A szén és az arzén szublimál; náluk a szublimációs pont szerepel.',
+// stories
+'Its story':'A története',
+'Birth':'Születés',
+'Through history':'A történelemben',
+'Health':'Egészség',
+'Sun and Earth':'Nap és Föld',
+'Made by: {0}':'Így keletkezett: {0}',
+'General knowledge, written by Claude. Not medical advice.':'Általános ismeretek, Claude írta. Nem orvosi tanács.',
+'Today':'Ma',
 // structural drawings
 'crystal, no separate molecules':'kristály, nincs külön molekula','the ion {0}':'az ion: {0}','the molecule {0}':'a molekula: {0}',
 // search, groups, hover card

@@ -159,6 +159,12 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip .st small{max-width:120px;text-align:center;font-size:12px;font-weight:400;opacity:.8}
 #tip sub,#tip sup{font-size:.68em;line-height:0}
 dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.35}
+.story>div>h4{margin:0 0 2px;font-size:14px;font-weight:700}.story>div>p{margin:0;font-size:15px;line-height:1.5}
+.tl{font-size:12px;color:var(--mute);line-height:1.3}
+.tb{position:relative;display:grid;gap:2px;padding:4px 0;background:var(--bg);border-radius:4px;overflow:hidden}
+.tb i{display:block;height:7px;border-radius:4px}.tb u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.tx{position:relative;display:flex;justify-content:space-between;margin-top:3px}.tx span:nth-child(2){position:absolute;transform:translateX(-50%)}
+.tk{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px}.tk span{display:inline-flex;align-items:center;gap:5px}.tk i{width:9px;height:9px;border-radius:50%}
 #credits{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--mute);font-size:13px}
 #credits summary{cursor:pointer;min-height:32px;color:var(--ink)}
 #credits ul{columns:3 280px;padding-left:18px;margin:8px 0 0}
@@ -198,6 +204,8 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
 <script src="hu.js"></script>
 <script src="compounds.js"></script>
 <script src="structures.js"></script>
+<script src="stories-en.js"></script>
+<script src="stories-hu.js"></script>
 <script src="cells.js"></script>
 <script src="lattice.js"></script>
 <script>
@@ -731,6 +739,19 @@ const small=t=>t?`<small>${t}</small>`:'';
 const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
 const magN=e=>{const o=MAGT[e.s],t=o&&+o.slice(1),k=o&&`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`;return small(FORM2.mag[e.s]?tr(FORM2.mag[e.s]):!o?'':'FA'.includes(e.mag)?tr('paramagnetic above about {0}',k):tr(o[0]==='C'?'ferromagnetic below about {0}':'antiferromagnetic below about {0}',k))};
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
+// the element's story: four short chapters and a timeline of when the universe has been making it
+const STORY={en:[(window.STORY_EN||'').split('\n'),window.STORY_EN_DEFAULT],hu:[(window.STORY_HU||'').split('\n'),window.STORY_HU_DEFAULT]};
+const AGE=13.8,SINCE={B:0,C:.3,M:.2,L:1,W:1,N:.5,R:.5,H:AGE}; // billion years after the Big Bang when each source got going
+function storyFig(e){
+  const[S,D]=STORY[lang],c=(S[e.z-1]||'').split('|').slice(1);if(c.length<4)return'';
+  const X=v=>(v/AGE*100).toFixed(2),H=[tr('Birth'),tr('Through history'),tr('Today'),tr('Health')];
+  const rows=e.org.map(o=>{const a=SINCE[o],w=o==='B'||o==='H'?1.6:100-X(a);return`<i style="margin-left:${o==='H'?98.4:X(a)}%;width:${w}%;background:${ORG[o][1]}" title="${tr(ORG[o][0])}"></i>`}).join('');
+  return`<section class="full story"><h3>${tr('Its story')}</h3>
+  <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
+  <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
+  ${c.map((t,i)=>`<div><h4>${H[i]}</h4><p>${(t==='='?D[i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
+  <p class="note">${tr('General knowledge, written by Claude. Not medical advice.')}</p></section>`;
+}
 function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
   if(!A)return`<section class="full">${H}</h3><p class="note">${tr('Unknown: not even calculations agree.')}</p></section>`;
@@ -777,6 +798,7 @@ function show(){
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
+  ${storyFig(e)}
   ${mode==='lat'?'':latFig(e)}
   <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
@@ -801,7 +823,6 @@ function show(){
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
    <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>
-  <section class="full"><h3>${tr('Where you meet it')}</h3><p style="margin:0">${e.use}</p></section>
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
   $('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);

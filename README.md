@@ -15,6 +15,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 - `hu.js`: Hungarian texts
 - `compounds.js`: example compounds for each oxidation state
 - `structures.js`: structural drawings of the example compounds
+- `stories-en.js`, `stories-hu.js`: the story of each element in English and Hungarian
 - `lattice.js`: crystal lattices and the 3D viewer
 - `cells.js`: atom positions of the larger cells, after the AFLOW Library of Crystallographic Prototypes
 - `photos.js`: photo list with author, licence and source
