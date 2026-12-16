@@ -262,7 +262,7 @@ window.HU_UI={
 'Natural mix':'Természetes keverék',
 // stories
 'Its story':'A története',
-'Birth':'Születés',
+'Birth':'Születés','First bonds':'Első kötések',
 'Through history':'A történelemben',
 'Health':'Egészség',
 'Sun and Earth':'Nap és Föld',

@@ -808,17 +808,17 @@ function isoDraw(e){
 }
 const isoWire=e=>isoDraw(e);
 
-// the element's story: four short chapters and a timeline of when the universe has been making it
+// the element's story: five short chapters and a timeline of when the universe has been making it
 const STORY={en:[(window.STORY_EN||'').split('\n'),window.STORY_EN_DEFAULT],hu:[(window.STORY_HU||'').split('\n'),window.STORY_HU_DEFAULT]};
 const AGE=13.8,SINCE={B:0,C:.3,M:.2,L:1,W:1,N:.5,R:.5,H:AGE}; // billion years after the Big Bang when each source got going
 function storyFig(e){
-  const[S,D]=STORY[lang],c=(S[e.z-1]||'').split('|').slice(1);if(c.length<4)return'';
-  const X=v=>(v/AGE*100).toFixed(2),H=[tr('Birth'),tr('Through history'),tr('Today'),tr('Health')];
+  const[S,D]=STORY[lang],c=(S[e.z-1]||'').split('|').slice(1);if(c.length<5)return'';
+  const X=v=>(v/AGE*100).toFixed(2),H=[tr('Birth'),tr('First bonds'),tr('Through history'),tr('Today'),tr('Health')];
   const rows=e.org.map(o=>{const a=SINCE[o],w=o==='B'||o==='H'?1.6:100-X(a);return`<i style="margin-left:${o==='H'?98.4:X(a)}%;width:${w}%;background:${ORG[o][1]}" title="${tr(ORG[o][0])}"></i>`}).join('');
   return`<section class="full story"><h3>${tr('Its story')}</h3>
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>`<div><h4>${H[i]}</h4><p>${(t==='='?D[i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
+  ${c.map((t,i)=>`<div><h4>${H[i]}</h4><p>${(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
   <p class="note">${tr('General knowledge, written by Claude. Not medical advice.')}</p></section>`;
 }
 function latFig(e){
