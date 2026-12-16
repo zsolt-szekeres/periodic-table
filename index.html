@@ -30,6 +30,7 @@ header .made{font-size:14px}
 #modepick{display:none;align-items:center;gap:10px;font-weight:500}
 #modepick select{flex:1;font:500 16px Figtree,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 @media(max-width:700px){#modes{display:none}#modepick{display:flex}#nores{order:3}}
+#share{min-height:44px;border-radius:12px;font-size:14px}
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4b7bff;outline-offset:2px}
@@ -180,7 +181,14 @@ aside section{scroll-margin-top:60px}
 #credits{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--mute);font-size:13px}
 #credits summary{cursor:pointer;min-height:32px;color:var(--ink)}
 #credits ul{columns:3 280px;padding-left:18px;margin:8px 0 0}
-footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--mute);font-size:13px}
+.tile.hov{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+#trend{min-width:717px;margin-top:22px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
+#trend svg text{font:500 11.5px Figtree,sans-serif;fill:var(--mute)}#trend .nm{font-weight:700;fill:var(--ink)}#trend .nm.s{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
+#trend circle{stroke:#0003;stroke-width:.8}#trend circle.sel{stroke:var(--ink);stroke-width:2.5}#trend circle.dim{opacity:.2}#thov circle{fill:none;stroke:var(--ink);stroke-width:2}#thov .hl{stroke:var(--ink);stroke-width:1;opacity:.4}#trend .note{margin-top:4px}
+#about{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 12px;font-size:15px;line-height:1.55;scroll-margin-top:12px}
+#about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt ul{padding-left:20px}#abt a{color:inherit}
+#abt dt,#abt dd{margin:0;padding:3px 0;line-height:1.5}#abt dt{font-weight:700}#abt dd{font-weight:400}.made .lk{font-size:inherit;font-weight:500;min-height:24px}
 </style>
 </head>
 <body>
@@ -188,9 +196,10 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
   <div>
     <h1 data-i>Periodic table</h1>
     <p data-i>118 elements. Click one for its details, or recolour the table to see a trend.</p>
-    <p class="made" data-i>Made by Claude Opus 5.5, reviewed by GPT Astra 6.3 and Gemini Neon. It may still contain errors.</p>
+    <p class="made"><span data-i>Made by Claude Opus 5.5, reviewed by GPT Astra 6.3 and Gemini Neon. It may still contain errors.</span> <button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
+  <button type="button" class="sm" id="share" data-i>Copy link</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
 </header>
@@ -205,15 +214,16 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
 <main>
-  <div class="wrap"><div id="pt" role="group" aria-label="Periodic table"></div></div>
+  <div class="wrap"><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info" aria-live="polite"></aside>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Isotope data are from NUBASE2020, and from NUBASE2026 (via CIAAW) for the longest-lived isotopes of radioactive elements. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
+<details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js"></script>
 <script src="photos.js"></script>
 <script src="hu.js"></script>
+<script src="about.js"></script>
 <script src="isotopes.js"></script>
 <script src="compounds.js"></script>
 <script src="structures.js"></script>
@@ -588,7 +598,46 @@ function paint(){
     t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))));
     t.classList.toggle('sel',e.z===sel);
   });
+  trendDraw();sync();
 }
+// Trend graph: the value shown on the tiles against atomic number. Each entry: value, logarithmic?, estimated?
+const TREND={redox:[e=>e.E0],en:[e=>e.en],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>e.z>=100],bp:[e=>e.bp],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
+ crust:[e=>e.crust||null,1],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
+const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
+function trendDraw(){
+  const box=$('trend'),D=TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
+  const[get,log,est]=D,f=v=>log?Math.log10(v):v,P=E.map(e=>{const v=get(e);return v==null?null:f(v)}),V=P.filter(v=>v!=null);
+  const W=Math.max(700,pt.clientWidth),Hh=230,L=66,R=12,Tp=24,B=30,tx=z=>L+(z-.5)*(W-L-R)/118;
+  let lo=Math.min(...V),hi=Math.max(...V);const ticks=[];
+  const pad=(hi-lo)*.04;
+  if(mode==='hl'){const Y=31557600;lo-=pad;hi+=pad;for(const[s,l]of[[1e-3,'1 ms'],[1,'1 s'],[3600,'1 '+tr('h')],[Y,tr('1 year')],[Y*1e6,'1 '+tr('million y')],[Y*1e9,'1 '+tr('billion y')],[Y*1e15,pow10(15)+' '+tr('y')]])ticks.push([Math.log10(s),l])}
+  else if(log){lo-=pad;hi+=pad;const s=Math.ceil((hi-lo)/6);for(let k=Math.ceil(lo);k<=hi;k+=s)ticks.push([k,tLabel(10**k,k,1)])}
+  else{
+    if(lo>0&&mode!=='year')lo=0;else lo-=pad;hi+=pad;
+    const raw=(hi-lo)/5,m=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].map(k=>k*m).find(k=>k>=raw);
+    for(let k=Math.ceil(lo/s);k*s<=hi;k++)ticks.push([k*s,tLabel(+(k*s).toPrecision(6))]);
+  }
+  const ty=v=>Tp+(hi-v)/(hi-lo)*(Hh-Tp-B),M=MODES[mode];
+  const per=BOUNDS.slice(1).map((b,i)=>{const a=BOUNDS[i],x0=tx(a+.5),x1=tx(b+.5);return`<rect x="${x0.toFixed(1)}" y="${Tp}" width="${(x1-x0).toFixed(1)}" height="${Hh-Tp-B}" class="${i%2?'b1':'b0'}"/><text x="${((x0+x1)/2).toFixed(1)}" y="${Tp-8}" text-anchor="middle">${i+1}</text>`}).join('');
+  let d='',on=false;P.forEach((v,i)=>{if(v==null){on=false;return}d+=`${on?'L':'M'}${tx(i+1).toFixed(1)} ${ty(v).toFixed(1)}`;on=true});
+  // name the highest point of every period
+  const top=BOUNDS.slice(1).map((b,i)=>{let m=null;for(let k=BOUNDS[i];k<b;k++)if(P[k]!=null&&(m==null||P[k]>P[m]))m=k;return m}).filter(m=>m!=null);
+  const dots=P.map((v,i)=>{if(v==null)return'';const e=E[i],c=M.col(e)||'var(--u)',h=est&&est(e);return`<circle data-t="${e.z}" cx="${tx(e.z).toFixed(1)}" cy="${ty(v).toFixed(1)}" r="${e.z===sel?6:3.6}" fill="${h?'var(--bg)':c}" class="${e.z===sel?'sel':''}${tiles[i].classList.contains('dim')?' dim':''}" ${h?`style="stroke:${c};stroke-width:2"`:''}/>`}).join('');
+  const lab=(i,c)=>{const x=tx(i+1),y=ty(P[i]),side=y<Tp+16;return`<text x="${(x+(side?9:0)).toFixed(1)}" y="${(side?y+4.5:y-(c?11:8)).toFixed(1)}" text-anchor="${side?'start':'middle'}" class="nm${c?' s':''}">${E[i].s}</text>`};
+  box.innerHTML=`<h2>${tr('Trend: {0}',mode==='year'?tr('Year of discovery'):key.querySelector('h2').textContent)}</h2><svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${tr('Graph of the values on the tiles by atomic number')}">
+  ${per}${ticks.map(([k,l])=>`<path d="M${L} ${ty(k).toFixed(1)}H${W-R}" class="g"/><text x="${L-7}" y="${(ty(k)+4).toFixed(1)}" text-anchor="end">${l}</text>`).join('')}
+  ${[1,20,40,60,80,100,118].map(z=>`<text x="${tx(z).toFixed(1)}" y="${Hh-B+16}" text-anchor="middle">${z}</text>`).join('')}
+  <path d="${d}" class="ln"/>${dots}${top.filter(i=>i!==sel-1).map(i=>lab(i)).join('')}${P[sel-1]!=null?lab(sel-1,1):''}<g id="thov"></g></svg>
+  <p class="note">${tr('Across: atomic number; the bands are the periods. Point at or tap a dot to see its element.')}${est?' '+tr('Hollow dots are estimates.'):''}${mode==='year'?' '+tr('Elements known since ancient times are left out.'):''}</p>`;
+  const svg=box.querySelector('svg'),near=v=>{const r=svg.getBoundingClientRect(),z=((v.clientX-r.left)*W/r.width-L)/((W-L-R)/118)+.5;let b=null;for(let i=0;i<118;i++)if(P[i]!=null&&(b==null||Math.abs(i+1-z)<Math.abs(b+1-z)))b=i;return Math.abs(b+1-z)<4?b:null};
+  trendMark=i=>{const g=$('thov');if(!g)return;tiles.forEach((t,k)=>t.classList.toggle('hov',k===i));g.innerHTML=i==null||P[i]==null?'':`<path d="M${tx(i+1).toFixed(1)} ${Tp}V${Hh-B}" class="hl"/><circle cx="${tx(i+1).toFixed(1)}" cy="${ty(P[i]).toFixed(1)}" r="6.5"/>`};
+  svg.onpointermove=v=>{if(v.pointerType!=='mouse')return;const i=near(v);trendMark(i);if(i==null)return void($('tip').hidden=true);tileTip(E[i],svg.querySelector(`[data-t="${i+1}"]`))};
+  svg.onpointerleave=()=>{trendMark(null);$('tip').hidden=true};
+  svg.onclick=v=>{const i=near(v);if(i!=null)pick(i+1)};
+}
+let trendMark=()=>{};
+addEventListener('resize',()=>{clearTimeout(trendDraw.t);trendDraw.t=setTimeout(trendDraw,150)});
 function setT(v){
   T=v;const tt=$('tt');if(tt)tt.textContent=tTitle();
   const sc=$('sc');if(sc)sc.innerHTML=stateChips();
@@ -790,6 +839,7 @@ function isoFig(e){
 }
 function isoDraw(e){
   const box=$('iso');if(!box)return;
+  sync();
   const L=ISO[e.z-1];if(!isoSel||isoSel[0]!==e.z||!L.some(i=>i.a===isoSel[1]))isoSel=[e.z,isoBest(e).a];
   const s=L.find(i=>i.a===isoSel[1]),a0=L[0].a,a1=L[L.length-1].a,N=a1-a0+1,W=364,G=74,w=Math.min(26,(W-G-8)/N),x0=8+(W-G-8-w*N)/2,H=118; // G: room for the scale labels
   const hy=t=>t==null?H:clamp((Math.log10(t)+6)/24,.03,.93)*H; // 1 µs at the bottom, 10^18 s at the top
@@ -908,7 +958,7 @@ function show(){
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
   const step=d=>{pick(sel+d);if(!inner())info.scrollIntoView({block:'start'})};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-  const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;show()};
+  const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;pairSet=true;show();sync()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
   latWire(e);oxWire(e);isoWire(e);secWire();
@@ -931,17 +981,16 @@ info.addEventListener('scroll',secMark,{passive:true});addEventListener('scroll'
 const panelTop=()=>{info.scrollTop=0;secMark()};
 function pick(z,focus){
   if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;paint();show();panelTop();
-  try{history.replaceState(null,'','#'+E[z-1].nameEn.toLowerCase())}catch(x){}
   if(focus)tiles[z-1].focus();
 }
 
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Atomic mass')}: ${dec(e.mass)} u</span>${f?`<span>${modeName()}: ${f}</span>`:''}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
-  const e=E[+t.dataset.z-1],f=fact(e);
-  $('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Atomic mass')}: ${dec(e.mass)} u</span>${f?`<span>${modeName()}: ${f}</span>`:''}`;place(t);
+  trendMark(+t.dataset.z-1);tileTip(E[+t.dataset.z-1],t);
 });
-pt.addEventListener('pointerout',ev=>{if(ev.pointerType==='mouse'&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest('.tile')))$('tip').hidden=true});
+pt.addEventListener('pointerout',ev=>{if(ev.pointerType==='mouse'&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest('.tile'))){$('tip').hidden=true;trendMark(null)}});
 pt.addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(t)pick(+t.dataset.z)});
 pt.addEventListener('keydown',ev=>{
   const t=ev.target.closest('.tile');if(!t)return;
@@ -960,8 +1009,52 @@ q.addEventListener('input',paint);
 $('noresB').addEventListener('click',()=>{q.value='';paint();q.focus()});
 q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.value.trim());if(!qs)return;const e=E.map(e=>[rank(e,qs),e]).filter(c=>c[0]).sort((a,b)=>b[0]-a[0]||a[1].z-b[1].z).map(c=>c[1])[0];if(e)pick(e.z)});
 
-function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(x){}const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}}
-window.addEventListener('hashchange',()=>{fromHash();paint();show()});
+// The address after # holds the whole view, such as #sulfur&view=state&t=1500 (older links with only an element still work)
+const SITE='https://zsolt-szekeres.github.io/periodic-table/';
+let pairSet=false;
+function toHash(){
+  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
+  if(mode==='state'||mode==='look')o.push('t='+T);
+  if(mode==='year')o.push('year='+YEAR);
+  if(f!=null)o.push('only='+f);
+  if(mode==='iso'&&isoAll)o.push('all=1');
+  if(isoSel&&isoSel[0]===sel&&isoSel[1]!==isoBest(e).a)o.push('isotope='+isoSel[1]);
+  if(pairSet&&e.E0!=null)o.push('pair='+E[pair-1].nameEn.toLowerCase());
+  return'#'+o.join('&');
+}
+let syncT=0,touched=false; // the address changes only after the visitor has done something
+for(const ev of['pointerdown','keydown'])addEventListener(ev,()=>touched=true,{capture:true,once:true});
+function sync(){if(!touched)return;clearTimeout(syncT);syncT=setTimeout(()=>{try{history.replaceState(null,'',toHash())}catch(x){}},250)}
+const find=h=>h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);
+function fromHash(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(x){}
+  const P={};let name='';
+  for(const t of h.split('&')){const i=t.indexOf('=');if(i<0)name=name||t;else P[t.slice(0,i)]=t.slice(i+1)}
+  const e=find(name),n=(k,a,b)=>/^\d+$/.test(P[k]||'')?Math.min(b,Math.max(a,+P[k])):null;
+  if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}
+  if(Object.hasOwn(MODES,P.view||'')){
+    mode=P.view;catF=latF=oxF=magF=null;isoAll=mode==='iso'&&P.all==='1';
+    const o=P.only;
+    if(o!=null){
+      if(mode==='cat'&&Object.hasOwn(CATS,o))catF=o;
+      if(mode==='lat')latF=Object.keys(LT.KIND).find(k=>k.toLowerCase()===o)??null;
+      if(mode==='ox'&&/^-?\d$/.test(o)&&+o>=-5)oxF=+o;
+      if(mode==='mag'&&Object.hasOwn(MAG,o.toUpperCase()))magF=o.toUpperCase();
+    }
+  }
+  T=n('t',0,6000)??T;YEAR=n('year',1600,2026)??YEAR;
+  const i=n('isotope',1,400);if(i!=null)isoSel=[sel,i];
+  const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
+}
+window.addEventListener('hashchange',()=>{fromHash();drawKey();paint();show();panelTop()});
+$('share').addEventListener('click',async()=>{
+  const u=SITE+toHash(),b=$('share');let ok=false;
+  try{await navigator.clipboard.writeText(u);ok=true}catch(x){
+    const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){}t.remove()}
+  if(!ok)return void prompt(tr('Copy this link:'),u);
+  b.textContent=tr('Link copied');$('noresT').textContent=tr('Link copied');setTimeout(()=>{b.textContent=tr('Copy link');$('noresT').textContent=''},2000);
+});
+$('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
 if(!MODES[mode])mode='photo';
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
 function setLang(l){
@@ -972,6 +1065,7 @@ function setLang(l){
     e.name=h[0]||e.nameEn;e.look=h[1]||e.lookEn;e.use=h[2]||tr(e.useEn);
   });
   I18N.forEach(([n,t])=>n.textContent=tr(t));
+  $('abt').innerHTML=(window.ABOUT||{})[lang]||'';
   $('modesel').innerHTML=[...$('modes').children].map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
   q.placeholder=tr('Name, symbol or number');q.setAttribute('aria-label',tr('Search elements'));
   pt.setAttribute('aria-label',tr('Periodic table'));$('modes').setAttribute('aria-label',tr('Colour by'));$('lang').setAttribute('aria-label',tr('Language'));

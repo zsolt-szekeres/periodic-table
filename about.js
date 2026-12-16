@@ -1,0 +1,73 @@
+// The About section, in both languages.
+window.ABOUT={en:`
+<h3>What this is</h3>
+<p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It is free, and its code and data are public on <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHub</a>.</p>
+<h3>Who made it</h3>
+<p>Zsolt Szekeres directed the project. Claude Opus 5.5, an AI model, wrote the code, the texts and most of the data. Two other AI models reviewed it: GPT Astra 6.3 tested the live page and its data for consistency; Gemini Neon could only read the page's text, not run it. No chemist or physicist has checked it as a whole, so please do not use it as your only source for anything that matters.</p>
+<h3>Where the data come from</h3>
+<dl>
+<dt>Isotopes and half-lives</dt><dd>NUBASE2020, through the Python library mendeleev. The longest-lived isotopes of radioactive elements follow NUBASE2026, as listed by the <a href="https://ciaaw.org/radioactive-elements.htm" target="_blank" rel="noopener">IUPAC commission CIAAW</a>.</dd>
+<dt>Specific heat, electrical resistivity</dt><dd>Mostly CRC Handbook values, from Wikipedia's data pages on <a href="https://en.wikipedia.org/wiki/Heat_capacities_of_the_elements_(data_page)" target="_blank" rel="noopener">heat capacity</a> and <a href="https://en.wikipedia.org/wiki/Electrical_resistivities_of_the_elements_(data_page)" target="_blank" rel="noopener">resistivity</a>.</dd>
+<dt>Magnetism</dt><dd>An online table, completed and in places corrected by Claude.</dd>
+<dt>Crystal lattices</dt><dd>The larger cells follow the AFLOW Library of Crystallographic Prototypes; the rest is general knowledge.</dd>
+<dt>Cosmic origins</dt><dd>Simplified from J. A. Johnson's chart of 2019.</dd>
+<dt>Photos</dt><dd>Wikimedia Commons. Each is credited beside it and in the list below.</dd>
+<dt>Everything else</dt><dd>Masses, melting and boiling points, density, electronegativity, ionisation energy, electron affinity, radii, abundance, redox potentials, oxidation states, example compounds, discovery dates and the stories: compiled by Claude from general knowledge. These values were not checked one by one against a reference.</dd>
+</dl>
+<h3>How to read the values</h3>
+<ul>
+<li>Masses are in u; a number in brackets is the mass number of the longest-lived isotope.</li>
+<li>Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode.</li>
+<li>Radii are covalent radii. Abundance is by mass in the continental crust.</li>
+<li>Where an element has several forms, the panel says which one a value belongs to.</li>
+<li>Oxidation states are shown only with an example compound in which an atom really has that state. The numbers in the drawings were calculated from the bonds, or from the charges of the ligands.</li>
+<li>Colours are illustrative. Hot solids and liquids are tinted by the glow of a black body.</li>
+</ul>
+<h3>Known limits</h3>
+<ul>
+<li>From about fermium on, most values are estimates or unknown, and electron configurations from rutherfordium on are predicted. Striped tiles and question marks point out estimates.</li>
+<li>If a boiling point is not known, the state counts as unknown from 10% above the melting point.</li>
+<li>The isotope list does not include discoveries made after 2020.</li>
+<li>Structural drawings show which atom is bonded to which, not the true shape.</li>
+<li>The health chapters are general information, not medical advice.</li>
+</ul>
+<h3>Privacy</h3>
+<p>The page sets no cookies and collects nothing. It remembers your language and last view in your own browser. Its typeface is loaded from Google Fonts.</p>
+<h3>Found a mistake?</h3>
+<p>Please <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">report it on GitHub</a>. Data last revised in December 2026.</p>`,
+hu:`
+<h3>Mi ez?</h3>
+<p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Ingyenes, a kódja és az adatai nyilvánosak a <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHubon</a>.</p>
+<h3>Ki készítette?</h3>
+<p>A projektet Szekeres Zsolt irányította. A kódot, a szövegeket és az adatok zömét a Claude Opus 5.5 nevű mesterséges intelligencia írta. Két másik MI-modell nézte át: a GPT Astra 6.3 az élő oldalt és az adatok összhangját vizsgálta, a Gemini Neon csak a szövegét tudta elolvasni, futtatni nem. Egészében sem kémikus, sem fizikus nem ellenőrizte, ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
+<h3>Honnan vannak az adatok?</h3>
+<dl>
+<dt>Izotópok és felezési idők</dt><dd>NUBASE2020, a mendeleev nevű Python-könyvtárból. A radioaktív elemek leghosszabb életű izotópjainál a NUBASE2026, az <a href="https://ciaaw.org/radioactive-elements.htm" target="_blank" rel="noopener">IUPAC CIAAW bizottságának</a> listája szerint.</dd>
+<dt>Fajhő, fajlagos ellenállás</dt><dd>Többnyire a CRC-kézikönyv értékei, a Wikipédia <a href="https://en.wikipedia.org/wiki/Heat_capacities_of_the_elements_(data_page)" target="_blank" rel="noopener">hőkapacitás-</a> és <a href="https://en.wikipedia.org/wiki/Electrical_resistivities_of_the_elements_(data_page)" target="_blank" rel="noopener">ellenállás-táblázatából</a>.</dd>
+<dt>Mágnesesség</dt><dd>Egy online táblázat, amelyet Claude kiegészített és helyenként javított.</dd>
+<dt>Kristályrácsok</dt><dd>A nagyobb cellák az AFLOW kristályprototípus-gyűjteményét követik, a többi általános ismeret.</dd>
+<dt>Kozmikus eredet</dt><dd>J. A. Johnson 2019-es ábrájának egyszerűsített változata.</dd>
+<dt>Fényképek</dt><dd>Wikimedia Commons. A szerző a kép mellett és a lenti listában is szerepel.</dd>
+<dt>Minden más</dt><dd>Tömeg, olvadás- és forráspont, sűrűség, elektronegativitás, ionizációs energia, elektronaffinitás, sugár, gyakoriság, redoxpotenciál, oxidációs számok, példavegyületek, felfedezési évek és a történetek: Claude állította össze általános ismeretek alapján. Ezeket az értékeket senki sem vetette össze egyenként referenciával.</dd>
+</dl>
+<h3>Hogyan olvasd az értékeket?</h3>
+<ul>
+<li>A tömegek u-ban értendők; a szögletes zárójelben lévő szám a leghosszabb életű izotóp tömegszáma.</li>
+<li>A redoxpotenciálok 25 °C-os standard értékek, elemenként egy jellemző párra, a hidrogénelektródhoz képest.</li>
+<li>A sugarak kovalens sugarak. A gyakoriság a kontinentális kéregben mért tömegarány.</li>
+<li>Ha egy elemnek több módosulata van, a panel megmondja, melyikre vonatkozik az érték.</li>
+<li>Oxidációs szám csak olyan példavegyülettel szerepel, amelyben egy atom tényleg abban az állapotban van. A rajzokon lévő számokat a kötésekből vagy a ligandumok töltéséből számoltuk.</li>
+<li>A színek szemléltetők. A forró szilárd anyagokat és folyadékokat a feketetest-sugárzás színezi.</li>
+</ul>
+<h3>Ismert korlátok</h3>
+<ul>
+<li>Nagyjából a fermiumtól a legtöbb érték becslés vagy ismeretlen, a rutherfordiumtól pedig az elektronszerkezet is csak jóslat. A becslést csíkos csempe és kérdőjel jelzi.</li>
+<li>Ha a forráspont nem ismert, a halmazállapot az olvadáspont felett 10%-kal már ismeretlennek számít.</li>
+<li>Az izotópok listájából hiányoznak a 2020 utáni felfedezések.</li>
+<li>A szerkezeti rajzok azt mutatják, melyik atom melyikhez kötődik, nem a valódi térbeli alakot.</li>
+<li>Az egészségről szóló részek általános tájékoztatást adnak, nem orvosi tanácsot.</li>
+</ul>
+<h3>Adatvédelem</h3>
+<p>Az oldal nem használ sütiket, és semmit sem gyűjt. A nyelvet és az utolsó nézetet a saját böngésződ jegyzi meg. A betűtípust a Google Fontsról tölti be.</p>
+<h3>Hibát találtál?</h3>
+<p>Kérlek, <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">jelezd a GitHubon</a>. Az adatok utolsó átnézése: 2026. december.</p>`};

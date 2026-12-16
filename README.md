@@ -8,10 +8,15 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 - Click an element for photos, a Bohr diagram, a galvanic cell builder and its properties.
 - Plain static files with no build step: open `index.html` or serve the folder.
 
+## Links
+
+The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`.
+
 ## Files
 
 - `index.html`: page, styles and code
 - `data.js`: element data
+- `about.js`: the About section in English and Hungarian
 - `hu.js`: Hungarian texts
 - `isotopes.js`: isotopes with half-life, decay and natural share (NUBASE2020, with NUBASE2026 values from CIAAW for the longest-lived isotopes of radioactive elements)
 - `compounds.js`: example compounds for each oxidation state

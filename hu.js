@@ -173,7 +173,6 @@ window.HU_UI={
 'Name, symbol or number':'Név, vegyjel vagy rendszám',
 'Search elements':'Elemek keresése','Colour by':'Színezés','Language':'Nyelv',
 'Photos':'Fotók','Category':'Kategória','State':'Halmazállapot','Appearance':'Megjelenés','Redox potential':'Redoxpotenciál','Electronegativity':'Elektronegativitás','Ionisation energy':'Ionizációs energia','Atomic radius':'Atomsugár','Density':'Sűrűség','Melting point':'Olvadáspont','Abundance':'Gyakoriság','Half-life':'Felezési idő','Cosmic origin':'Kozmikus eredet','Discovery':'Felfedezés',
-"Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Isotope data are from NUBASE2020, and from NUBASE2026 (via CIAAW) for the longest-lived isotopes of radioactive elements. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.":'A tömegek u-ban értendők (szögletes zárójelben: a leghosszabb életű izotóp tömegszáma). A redoxpotenciálok 25 °C-ra vonatkozó standard értékek a hidrogénelektródhoz képest, elemenként egy jellemző redoxipárra. A színek szemléltető jellegűek; a forró szilárd anyagokat és folyadékokat a feketetest-sugárzás színezi. A sugarak kovalens sugarak; a gyakoriság a kontinentális kéregben mért tömegarány; a fajhők és a fajlagos ellenállások többnyire a CRC-kézikönyv értékei a Wikipédia adattábláiból; a kozmikus eredet J. A. Johnson 2019-es ábrájának egyszerűsített változata. Nagyjából a fermiumon túl az értékek becsültek vagy ismeretlenek, a rutherfordiumtól kezdve az elektronszerkezetek számítottak. Az izotópok adatai a NUBASE2020-ból, a radioaktív elemek leghosszabb életű izotópjaié a NUBASE2026-ból (CIAAW) valók. A fotók a Wikimedia Commonsról származnak; a forrás a képek mellett és az alábbi listában olvasható. Az elemek között a nyílbillentyűkkel is mozoghatsz.',
 'Photo credits':'Fotók forrásai',
 // categories and origins
 'Alkali metal':'Alkálifém','Alkaline earth metal':'Alkáliföldfém','Transition metal':'Átmenetifém','Post-transition metal':'Egyéb fém','Metalloid':'Félfém','Reactive nonmetal':'Reakcióképes nemfém','Halogen':'Halogén','Noble gas':'Nemesgáz','Lanthanide':'Lantanoida','Actinide':'Aktinoida',
@@ -232,6 +231,18 @@ window.HU_UI={
 'striped: estimate':'csíkos: becslés',
 'Source: NUBASE2020.':'Forrás: NUBASE2020.',
 'Source: NUBASE2020; longest-lived isotopes: NUBASE2026, via CIAAW.':'Forrás: NUBASE2020; a leghosszabb életűek: NUBASE2026, CIAAW.',
+// links, trend graph, about
+'About this page: sources, methods and limits':'Az oldalról: források, módszerek, korlátok',
+'About and sources':'Az oldalról és a forrásokról',
+'Copy link':'Link másolása',
+'Link copied':'Link kimásolva',
+'Copy this link:':'Másold ki ezt a linket:',
+'Trend: {0}':'Trend: {0}',
+'Year of discovery':'A felfedezés éve',
+'Graph of the values on the tiles by atomic number':'A csempéken látható értékek grafikonja a rendszám szerint',
+'Across: atomic number; the bands are the periods. Point at or tap a dot to see its element.':'Vízszintesen a rendszám; a sávok a periódusok. Mutass egy pontra, vagy koppints rá, és megjelenik az eleme.',
+'Hollow dots are estimates.':'Az üres karikák becslések.',
+'Elements known since ancient times are left out.':'Az ókor óta ismert elemek hiányoznak.',
 // isotopes
 'Isotopes':'Izotópok',
 'Number of isotopes in NUBASE2020':'Izotópok száma a NUBASE2020-ban',
@@ -275,7 +286,7 @@ window.HU_UI={
 'Birth':'Születés','First bonds':'Első kötések',
 'Through history':'A történelemben',
 'Health':'Egészség',
-'Sun and Earth':'Nap és Föld',
+'Sun and Earth':'Nap és Föld','Today':'Ma',
 'Made by: {0}':'Így keletkezett: {0}',
 'General knowledge, written by Claude. Not medical advice.':'Általános ismeretek, Claude írta. Nem orvosi tanács.',
 // structural drawings
