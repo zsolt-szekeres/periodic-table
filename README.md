@@ -1,0 +1,21 @@
+# Interactive periodic table · Interaktív periódusos rendszer
+
+An interactive periodic table of all 118 elements, in English and Hungarian.
+
+Live page: https://zsolt-szekeres.github.io/periodic-table/
+
+- Colour the table by category, state, redox potential, electronegativity, density, half-life, cosmic origin and more.
+- Click an element for photos, a Bohr diagram, a galvanic cell builder and its properties.
+- Plain static files with no build step: open `index.html` or serve the folder.
+
+## Files
+
+- `index.html`: page, styles and code
+- `data.js`: element data
+- `hu.js`: Hungarian texts
+- `photos.js`: photo list with author, licence and source
+- `img/`: photos, with thumbnails in `img/t/`
+
+## Photo credits
+
+The photos come from Wikimedia Commons and keep their own licences, which differ from photo to photo. Author, licence and source are listed for each one in `photos.js` and on the page itself.
