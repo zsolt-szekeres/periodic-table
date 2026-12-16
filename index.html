@@ -159,6 +159,13 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip .st small{max-width:120px;text-align:center;font-size:12px;font-weight:400;opacity:.8}
 #tip sub,#tip sup{font-size:.68em;line-height:0}
 dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.35}
+.iso svg{display:block;width:100%;cursor:pointer;touch-action:manipulation}.iso svg text{font:500 10.5px Figtree,sans-serif;fill:var(--mute)}.iso svg .g{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.iso svg .sl{fill:none;stroke:var(--ink);stroke-width:1.6}.iso svg .pt{fill:var(--ink)}.iso .tk2{opacity:.9}
+.iso .tk{font-size:12px;color:var(--mute)}.iso .tk i,.iso .nl i{display:inline-block;width:9px;height:9px;border-radius:50%}
+#iso{display:grid;gap:8px}.ic{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px}.ic p{margin:0;font-size:15px;line-height:1.45}
+.in{display:flex;align-items:baseline;gap:10px}.in b{font-size:26px;line-height:1.1}.in sup{font-size:.6em}.in span{color:var(--mute)}
+.lk{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lk sup,.ic sup{line-height:0}
+.ch{line-height:1.8!important}.ch>span{color:var(--mute)}.nb{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:1px}.nl{margin:0;font-size:14px;line-height:1.7}
 .story>div>h4{margin:0 0 2px;font-size:14px;font-weight:700}.story>div>p{margin:0;font-size:15px;line-height:1.5}
 .tl{font-size:12px;color:var(--mute);line-height:1.3}
 .tb{position:relative;display:grid;gap:2px;padding:4px 0;background:var(--bg);border-radius:4px;overflow:hidden}
@@ -188,7 +195,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="rad" data-i>Atomic radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
@@ -197,11 +204,12 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
   <aside id="info" aria-live="polite"></aside>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
+<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Isotope data are from NUBASE2020. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js"></script>
 <script src="photos.js"></script>
 <script src="hu.js"></script>
+<script src="isotopes.js"></script>
 <script src="compounds.js"></script>
 <script src="structures.js"></script>
 <script src="stories-en.js"></script>
@@ -429,6 +437,16 @@ const MAGT={Fe:'C1043',Co:'C1388',Ni:'C627',Gd:'C293',Tb:'C222',Dy:'C85',Ho:'C20
 const SEMI='#b5dcc3',INSUL='#e3e8ef';
 const sig3=v=>dec(+v.toPrecision(3));
 const condS=e=>e.rho?sig3(1000/e.rho):null; // MS/m
+// isotopes of each element: mass number a, half-life t in seconds (null = stable), decays [[kind, share]], natural share n in %
+const ISO=(window.ISO||'').split('\n').map(l=>l.split(' ').map(t=>{
+  const[,a,T,D,n]=t.match(/^(\d+):([\d.]*(?:e-?\d+)?)([^%]*)(?:%(.*))?$/);
+  return{a:+a,t:T?+T:null,d:[...D.matchAll(/([a-z])([\d.]*)/g)].map(x=>[x[1],x[2]?+x[2]:null]),n:n?+n:null}}));
+const stab=e=>ISO[e.z-1].filter(i=>i.t==null).length;
+let isoAll=false,isoSel=null;
+// decay kinds: name, colour, change of atomic number, change of mass number
+const DEC={b:['β⁻ decay','#6fa8ff',1,0],c:['β⁺ decay or electron capture','#ff9b8a',-1,0],a:['α decay','#ffc84a',-2,-4],f:['spontaneous fission','#7fd6a0'],
+ p:['proton emission','#c7a6ff',-1,-1],q:['two-proton emission','#c7a6ff',-2,-2],r:['three-proton emission','#c7a6ff',-3,-3],n:['neutron emission','#c7a6ff',0,-1],m:['two-neutron emission','#c7a6ff',0,-2],l:['three-neutron emission','#c7a6ff',0,-3],k:['four-neutron emission','#c7a6ff',0,-4],
+ d:['double β⁻ decay','#6fa8ff',2,0],e:['double electron capture','#ff9b8a',-2,0]};
 const STATE={solid:'#9fb6ff',liquid:'#5fd3c2',gas:'#ffd36b',unknown:'var(--u)'};
 // With no known boiling point, call an element liquid only up to this multiple of its melting point.
 // Every metal here with both values known stays liquid beyond it (the lowest is thulium, 1.22).
@@ -507,6 +525,8 @@ const MODES={
   mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
     col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
+  iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of known isotopes':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All known')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Every isotope with a measured half-life, even if it lasts a fraction of a second. Click an element to explore them.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
+    col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
   org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Simplified from J. A. Johnson (2019).')}</p>`,
@@ -532,7 +552,7 @@ const UNIT={ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo')return'';
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} known',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
   if((mode==='mp'&&e.z>=100)||(mode==='ea'&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
@@ -569,6 +589,7 @@ function drawKey(){
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
   key.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{oxF=oxF===+b.dataset.o?null:+b.dataset.o;drawKey();paint()});
+  key.querySelectorAll('[data-iso]').forEach(b=>b.onclick=()=>{isoAll=b.dataset.iso==='1';drawKey();paint()});
   key.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{magF=magF===b.dataset.g?null:b.dataset.g;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
@@ -739,6 +760,54 @@ const small=t=>t?`<small>${t}</small>`:'';
 const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
 const magN=e=>{const o=MAGT[e.s],t=o&&+o.slice(1),k=o&&`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`;return small(FORM2.mag[e.s]?tr(FORM2.mag[e.s]):!o?'':'FA'.includes(e.mag)?tr('paramagnetic above about {0}',k):tr(o[0]==='C'?'ferromagnetic below about {0}':'antiferromagnetic below about {0}',k))};
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
+// isotopes: a chart of all of them, and a card for the one picked
+const sup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const isoN=(z,a)=>`${E[z-1].name}-${a}`;
+const isoBest=e=>{const L=ISO[e.z-1],n=L.filter(i=>i.n);return n.length?n.reduce((x,y)=>y.n>x.n?y:x):L.reduce((x,y)=>(y.t??1e99)>(x.t??1e99)?y:x)};
+function isoT(s){
+  if(s==null)return tr('stable');
+  const y=s/31557600,pow=v=>dec(v.toExponential(1)).replace(/e([+-])(\d+)/,(m,g,n)=>`×10<sup>${g==='-'?'−':''}${n}</sup>`);
+  if(s<1e-9)return pow(s)+' s';if(s<1e-6)return fmt(s*1e9,0)+' ns';if(s<1e-3)return fmt(s*1e6,s<1e-5?1:0)+' µs';
+  return y>=1e12?pow(y)+' '+tr('y'):timeS(s);
+}
+// what is left after the main decay, or null when the nucleus splits or the product is not in the table
+function isoNext(z,a,k=0){const i=ISO[z-1].find(i=>i.a===a),d=i&&i.d[k]&&DEC[i.d[k][0]];if(!d||d[2]==null)return null;const Z=z+d[2],A=a+d[3];return ISO[Z-1]&&ISO[Z-1].some(j=>j.a===A)?[Z,A]:null}
+const isoCol=i=>i.t==null?'var(--ink)':DEC[i.d[0][0]][1];
+function isoFig(e){
+  const L=ISO[e.z-1],n=stab(e);
+  return`<section class="full iso"><h3>${tr('Isotopes')} <small>${tr('{0} stable, {1} known',n,L.length)}</small></h3><div id="iso"></div></section>`;
+}
+function isoDraw(e){
+  const box=$('iso');if(!box)return;
+  const L=ISO[e.z-1];if(!isoSel||isoSel[0]!==e.z||!L.some(i=>i.a===isoSel[1]))isoSel=[e.z,isoBest(e).a];
+  const s=L.find(i=>i.a===isoSel[1]),a0=L[0].a,a1=L[L.length-1].a,N=a1-a0+1,W=364,G=74,w=Math.min(26,(W-G-8)/N),x0=8+(W-G-8-w*N)/2,H=118; // G: room for the scale labels
+  const hy=t=>t==null?H:clamp((Math.log10(t)+6)/24,.03,.93)*H; // 1 µs at the bottom, 10^18 s at the top
+  const bars=L.map(i=>`<rect x="${(x0+(i.a-a0)*w+w*.1).toFixed(1)}" y="${(H+8-hy(i.t)).toFixed(1)}" width="${(w*.8).toFixed(1)}" height="${hy(i.t).toFixed(1)}" rx="${Math.min(2,w*.2)}" fill="${isoCol(i)}"/>`).join('');
+  const line=(t,l)=>`<path d="M0 ${(H+8-hy(t)).toFixed(1)}H${W-G+4}" class="g"/><text x="${W-G+8}" y="${(H+11.5-hy(t)).toFixed(1)}">${l}</text>`;
+  const step=N>30?10:N>12?5:1,tick=L.filter(i=>i.a%step===0).map(i=>`<text x="${(x0+(i.a-a0+.5)*w).toFixed(1)}" y="${H+29}" text-anchor="middle">${i.a}</text>`).join('');
+  const sx=x0+(s.a-a0+.5)*w,kinds=[...new Map(L.filter(i=>i.t!=null).map(i=>[DEC[i.d[0][0]][1],i.d[0][0]])).entries()],nat=L.filter(i=>i.n).sort((x,y)=>y.n-x.n);
+  const short={'#6fa8ff':'β⁻','#ff9b8a':tr('β⁺ or electron capture'),'#ffc84a':'α','#7fd6a0':tr('fission'),'#c7a6ff':tr('loses protons or neutrons')};
+  const note=(window.ISO_NOTE||{})[`${e.s}-${s.a}`],go=p=>p?`<button type="button" class="lk" data-iz="${p[0]}" data-ia="${p[1]}">${isoN(...p)}</button>`:'';
+  const dec1=s.d.map((d,k)=>{const p=isoNext(e.z,s.a,k);return`${tr(DEC[d[0]][0])}${d[1]?` (${fmt(d[1],1)}%)`:''}${p?' → '+go(p):''}`}).join('<br>');
+  const chain=[];for(let p=isoNext(e.z,s.a);p&&chain.length<20;p=isoNext(...p))chain.push(p);
+  box.innerHTML=`<svg id="isoc" viewBox="0 0 ${W} ${H+33}" tabindex="0" role="slider" aria-label="${tr('Isotopes of {0}',e.name)}" aria-valuemin="${a0}" aria-valuemax="${a1}" aria-valuenow="${s.a}" aria-valuetext="${isoN(e.z,s.a)}, ${plain(isoT(s.t))}">${line(1,tr('1 second'))}${line(31557600,tr('1 year'))}${line(31557600e9,tr('1 billion years'))}${bars}<path class="pt" d="M${sx.toFixed(1)} ${H+10}l5 7h-10z"/><rect class="sl" x="${(sx-w/2-1).toFixed(1)}" y="${(H+6-hy(s.t)).toFixed(1)}" width="${(w+2).toFixed(1)}" height="${(hy(s.t)+3).toFixed(1)}" rx="3"/><g class="tk2">${tick}</g></svg>
+  <div class="tk">${L.some(i=>i.t==null)?`<span><i style="background:var(--ink)"></i>${tr('stable')}</span>`:''}${kinds.map(([c])=>`<span><i style="background:${c}"></i>${short[c]}</span>`).join('')}</div>
+  <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')}</p>
+  <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
+   <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z)}</dd>
+   <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}</dd>
+   ${s.d.length?`<dt>${tr('Decay')}</dt><dd>${dec1}</dd>`:''}
+   <dt>${tr('In nature')}</dt><dd>${s.n?dec(+s.n.toPrecision(4))+'%':tr('none, or only traces')}</dd></dl>
+   ${note?`<p>${note[lang==='hu'?1:0]}</p>`:''}
+   ${chain.length>1?`<p class="ch"><span>${tr('Decay chain')}:</span> ${chain.map(p=>`<button type="button" class="lk" data-iz="${p[0]}" data-ia="${p[1]}" aria-label="${isoN(...p)}"><sup>${p[1]}</sup>${E[p[0]-1].s}</button>`).join(' → ')}</p>`:''}</div>
+  ${nat.length>1?`<div class="nb" aria-hidden="true">${nat.map((i,k)=>`<i style="flex:${i.n} 0 0;background:${heat(.15+.7*k/nat.length)}"></i>`).join('')}</div><p class="nl">${tr('Natural mix')}: ${nat.map((i,k)=>`<button type="button" class="lk" data-iz="${e.z}" data-ia="${i.a}"><i style="background:${heat(.15+.7*k/nat.length)}"></i><sup>${i.a}</sup>${e.s}</button> ${dec(+i.n.toPrecision(3))}%`).join(', ')}</p>`:''}`;
+  const c=$('isoc'),pickA=a=>{isoSel=[e.z,a];const f=document.activeElement===c;isoDraw(e);if(f)$('isoc').focus()};
+  c.onclick=v=>{const r=c.getBoundingClientRect(),x=(v.clientX-r.left)/r.width*W,a=a0+(x-x0)/w-.5;pickA(L.reduce((p,q)=>Math.abs(q.a-a)<Math.abs(p.a-a)?q:p).a)};
+  c.onkeydown=v=>{const k=L.indexOf(s),d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[v.key];if(!d)return;v.preventDefault();const n=L[k+d];if(n)pickA(n.a)};
+  box.querySelectorAll('[data-iz]').forEach(b=>b.onclick=()=>{const z=+b.dataset.iz,a=+b.dataset.ia;isoSel=[z,a];if(z===e.z)return isoDraw(e);pick(z);isoSel=[z,a];isoDraw(E[z-1]);info.querySelector('.iso').scrollIntoView({block:'nearest'})});
+}
+const isoWire=e=>isoDraw(e);
+
 // the element's story: four short chapters and a timeline of when the universe has been making it
 const STORY={en:[(window.STORY_EN||'').split('\n'),window.STORY_EN_DEFAULT],hu:[(window.STORY_HU||'').split('\n'),window.STORY_HU_DEFAULT]};
 const AGE=13.8,SINCE={B:0,C:.3,M:.2,L:1,W:1,N:.5,R:.5,H:AGE}; // billion years after the Big Bang when each source got going
@@ -796,7 +865,7 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):''}
+  ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${storyFig(e)}
   ${mode==='lat'?'':latFig(e)}
@@ -807,6 +876,7 @@ function show(){
    <dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd></dl></section>
   ${mode==='ox'?'':oxFig(e)}
   ${redox(e)}
+  ${mode==='iso'?'':isoFig(e)}
   <section><h3>${tr('Properties')}</h3><dl>
    <dt>${tr("Atomic mass")}</dt><dd>${dec(e.mass)} u</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}</dd>
@@ -829,7 +899,7 @@ function show(){
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;show()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
-  latWire(e);oxWire(e);
+  latWire(e);oxWire(e);isoWire(e);
   if(foc&&$(foc))$(foc).focus();
 }
 function pick(z,focus){
