@@ -172,7 +172,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
     <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="rad" data-i>Atomic radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
@@ -182,7 +182,7 @@ footer{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 28px;color:var(--m
   <aside id="info" aria-live="polite"></aside>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
+<footer data-i>Masses in u (bracketed: mass number of the longest-lived isotope). Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode. Colours are illustrative; hot solids and liquids are tinted by black-body glow. Radii are covalent radii; abundances are by mass in the continental crust; specific heats and resistivities are mostly CRC Handbook values, taken from Wikipedia's data pages; cosmic origins are simplified from J. A. Johnson's 2019 chart. Values beyond about fermium are estimates or unknown, and configurations from rutherfordium on are predicted. Photos come from Wikimedia Commons; each is credited beside it and in the list below. Arrow keys move between elements.</footer>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js"></script>
 <script src="photos.js"></script>
@@ -345,7 +345,7 @@ function config(z){
 function shells(z){const f=fill(z),out=[];for(const k in f){const n=+k[0];out[n-1]=(out[n-1]||0)+f[k]}return out}
 
 const BOUNDS=[0,2,10,18,36,54,86,118];
-const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' '),OXA=(window.PTOX||'').split(';');
+const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' '),OXA=(window.PTOX||'').split(';'),CPS=(window.PTCP||'').split(' '),RHO=(window.PTRHO||'').split(' ');
 const oxs=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const E=RAW.split('\n').map((r,i)=>{
   const [s,name,mass,cat,en,mp,bp,d,yr]=r.split(','),z=i+1;
@@ -360,14 +360,14 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number):[],org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:num(f[4]),oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
 });
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,latMode=0,view=[.45,.28];
+let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,magF=null,latMode=0,view=[.45,.28];
 const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -402,6 +402,13 @@ const glowA=T=>clamp((T-700)/1600,0,.8);
 const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 
 const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
+// magnetic types: name, short name, colour
+const MAG={F:['Ferromagnetic','ferro','#ff9d8f'],A:['Antiferromagnetic','antiferro','#c9b3ff'],P:['Paramagnetic','para','#ffdb8f'],D:['Diamagnetic','dia','#a5cdf7']};
+// temperature in K at which magnetic order is lost: C = ferromagnetic below it (Curie), N = antiferromagnetic below it (Néel)
+const MAGT={Fe:'C1043',Co:'C1388',Ni:'C627',Gd:'C293',Tb:'C222',Dy:'C85',Ho:'C20',Er:'C20',Cr:'N311',Mn:'N95',Ce:'N12.5',Nd:'N19',Sm:'N14.8',Eu:'N90'};
+const SEMI='#b5dcc3',INSUL='#e3e8ef';
+const sig3=v=>dec(+v.toPrecision(3));
+const condS=e=>e.rho?sig3(1000/e.rho):null; // MS/m
 const STATE={solid:'#9fb6ff',liquid:'#5fd3c2',gas:'#ffd36b',unknown:'var(--u)'};
 // With no known boiling point, call an element liquid only up to this multiple of its melting point.
 // Every metal here with both values known stays liquid beyond it (the lowest is thulium, 1.22).
@@ -474,6 +481,11 @@ const MODES={
   dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
   mp:H({t:'Melting point, K',get:e=>e.mp,f:v=>v/3915,lo:'14 hydrogen',hi:'3915 carbon (sublimes)',note:'Carbon and arsenic sublime; their sublimation point is used. Where there are several allotropes: white phosphorus, monoclinic sulfur, grey selenium, white tin, graphite.',fmt:v=>Math.round(v)}),
   bp:H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. For phosphorus the white form is shown.',fmt:v=>Math.round(v)}),
+  cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
+  cond:{key:()=>`<h2>${tr('Electrical conductivity, MS/m (log scale)')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${tr('0.07 carbon (graphite)')}</span><span>${tr('63 silver')}</span></div><div class="chips"><span class="chip" style="background:${SEMI}">${tr('Semiconductor')}</span><span class="chip" style="background:${INSUL}">${tr('Insulator')}</span></div><p class="note">${tr('Around room temperature. Silver, copper and gold lead. Forms: graphite, white phosphorus, white tin.')}</p>`,
+    col:e=>e.rho?heat((Math.log10(1000/e.rho)+1.2)/3):e.rhoF==='s'?SEMI:e.rhoF==='i'?INSUL:null,val:e=>condS(e)||(e.rhoF==='s'?tr('semi'):e.rhoF==='i'?tr('insul.'):'—')},
+  mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
+    col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
@@ -496,10 +508,11 @@ function rank(e,qs){
   return own.includes(qs)?1:0;
 }
 // the value shown on a tile, spelled out with its unit, for the hover card and screen readers
-const UNIT={ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³'};
+const UNIT={ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
+const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo')return'';
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
   if((mode==='mp'&&e.z>=100)||(mode==='ea'&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
@@ -536,6 +549,7 @@ function drawKey(){
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
   key.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{oxF=oxF===+b.dataset.o?null:+b.dataset.o;drawKey();paint()});
+  key.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{magF=magF===b.dataset.g?null:b.dataset.g;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
 }
@@ -666,6 +680,14 @@ const FORM={
  As:['grey arsenic','grey arsenic, sublimation point; it melts only under pressure','grey arsenic, sublimation point','grey'],
  Se:['grey selenium','grey selenium; the red and black forms turn grey when heated',LIQ,'grey'],
  Sn:['white tin','white (β) tin; the grey form is stable only below 13 °C',LIQ,'white (β); grey is 5.77']};
+// the same for specific heat, conductivity and magnetism
+const FORM2={
+ cp:{C:'graphite; diamond is 0.509',P:'white; red is 0.684',S:'rhombic; monoclinic is 0.724',Sn:'white (β); grey is 0.217'},
+ cond:{C:'graphite, varies with grade; diamond is an insulator',P:'white; black phosphorus is a semiconductor',As:'grey',Se:'grey',Sn:'white (β), measured at 0 °C; grey tin is a semiconductor'},
+ mag:{O:'O₂; liquid oxygen visibly sticks to a magnet',Sn:'white (β); grey tin is diamagnetic'}};
+const small=t=>t?`<small>${t}</small>`:'';
+const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
+const magN=e=>{const o=MAGT[e.s],t=o&&+o.slice(1),k=o&&`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`;return small(FORM2.mag[e.s]?tr(FORM2.mag[e.s]):!o?'':'FA'.includes(e.mag)?tr('paramagnetic above about {0}',k):tr(o[0]==='C'?'ferromagnetic below about {0}':'antiferromagnetic below about {0}',k))};
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
 function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
@@ -730,6 +752,9 @@ function show(){
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?est:''}${formN(e,1)}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${formN(e,2)}</dd>
    <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${formN(e,3)}</dd>
+   <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
+   <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
+   <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[e.mag][0]).toLowerCase():'—'}${magN(e)}</dd>
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
