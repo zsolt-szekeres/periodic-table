@@ -427,7 +427,7 @@ const MODES={
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#0000 35%,#000c),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk.')}</p>`,
     tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'?'unseen':p)}},
-  ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tap a number to see which elements can take it.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
+  ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=e.oxC,l=c.map(oxs);return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):c.length<3?l.join(' '):`${l[0]}…${l[l.length-1]}`},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
@@ -567,7 +567,7 @@ function alloFig(e){
 }
 function oxFig(e){
   const none=!e.oxC.length&&!e.oxA.length;
-  return`<section class="full"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return`<li class="${k?'k'+(v>5?' w':''):a?'r':''}"${k?` style="background:${OXC(v)}"`:''}${a?` aria-label="${oxs(v)}, ${tr(k?'common':'rare')}"`:' aria-hidden="true"'}>${oxs(v)}</li>`}).join('')}</ul><p class="note">${tr('Filled: common. Outlined: known, but rare.')}</p>`}</section>`;
+  return`<section class="full"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return`<li class="${k?'k'+(v>5?' w':''):a?'r':''}"${k?` style="background:${OXC(v)}"`:''}${a?` aria-label="${oxs(v)}, ${tr(k?'common':'rare')}"`:' aria-hidden="true"'}>${oxs(v)}</li>`}).join('')}</ul><p class="note">${tr('Filled: common in compounds. Outlined: known, but rare. The pure element is always 0.')}</p>`}</section>`;
 }
 function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;
