@@ -155,6 +155,7 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip .st svg>path,#tip .st .q{stroke:currentColor;stroke-width:1.6;fill:none}#tip .st .q{stroke-width:1}
 #tip .st text{text-anchor:middle;font:700 14px Figtree,sans-serif;stroke:none}#tip .st .b{fill:currentColor}#tip .st .a{font-size:12.5px}#tip .st .o{font-size:9.5px}
 @media(max-width:640px){#tip .st{gap:6px 12px}#tip .st li{max-width:calc(50% - 6px)}}
+#tip .cr{display:block;font-size:12px;opacity:.8}
 #tip .st small{max-width:120px;text-align:center;font-size:12px;font-weight:400;opacity:.8}
 #tip sub,#tip sup{font-size:.68em;line-height:0}
 dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.35}
@@ -657,19 +658,22 @@ function oxFig(e){
 }
 // formula text to markup: digits after a symbol or bracket go down, the charge after ^ goes up
 const chem=f=>{return esc(f).replace(/([A-Za-z)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+-])/g,(m,n,q)=>`<sup>${n}${q==='-'?'−':q}</sup>`)};
-// structural drawing of an example; the atoms of element s in state v are coloured and carry the number
-const STRUCT_EL=['C','N','O','P','S','Cl'];
+// structural drawing of an example; the atoms of element s in state v are coloured and carry the number.
+// Returns 'L' for a crystal without separate molecules and '' when there is no drawing.
 function structFig(f,s,v){
-  const S=STRUCT_EL.includes(s)?(window.STRUCT||{})[f]:null;
-  if(S===0)return`<small>${tr('crystal, no separate molecules')}</small>`;
+  const S=(window.STRUCT||{})[f];
+  if(S===0)return'L';
   if(!S)return'';
-  const A=S[1].split(' ').map(t=>{const[q,x,y,o,m]=t.split(',');return{q,x:+x,y:+y,o:+o,m,on:q===s&&+o===v}}),L=A.length>9?31:36,R=13;
+  const A=S[1].split(' ').map(t=>{const[q,x,y,o,m]=t.split(',');return{q:q.replace(/^[<>]/,''),g:/^[<>]/.test(q)?q[0]:'',x:+x,y:+y,o,m,on:q===s&&+o===v}}),L=A.length>9?31:36,R=13;
+  if(!A.some(a=>a.on))return'L'; // the element is only the counter-ion of the ion drawn
+  // width of a ligand label; its first (last) letter sits on the end of the bond
+  const wid=a=>[...a.q].reduce((w,c)=>w+(/\d/.test(c)?6:/[()]/.test(c)?5:10),0);
   for(const a of A){a.x*=L;a.y*=L}
   const X=[],Y=[],box=(x,y,r)=>{X.push(x-r,x+r);Y.push(y-r,y+r)};
-  A.forEach(a=>box(a.x,a.y,a.on?R+1:10));
+  A.forEach(a=>{box(a.x,a.y,a.on?R+1:10);if(a.g)box(a.x+(a.g==='>'?1:-1)*(wid(a)-14),a.y,10)});
   const B=(S[2]?S[2].split(' '):[]).map(t=>{
     const[i,j,n]=t.split('-').map(Number),a=A[i],b=A[j],d=Math.hypot(b.x-a.x,b.y-a.y),ux=(b.x-a.x)/d,uy=(b.y-a.y)/d,ra=a.on?R:8,rb=b.on?R:8;
-    return(n===1?[0]:n===2?[-2.6,2.6]:[-4.2,0,4.2]).map(k=>`M${(a.x+ux*ra-uy*k).toFixed(1)} ${(a.y+uy*ra+ux*k).toFixed(1)}L${(b.x-ux*rb-uy*k).toFixed(1)} ${(b.y-uy*rb+ux*k).toFixed(1)}`).join('')}).join('');
+    return(n===1?[0]:n===2?[-2.6,2.6]:n===3?[-4.2,0,4.2]:[-6,-2,2,6]).map(k=>`M${(a.x+ux*ra-uy*k).toFixed(1)} ${(a.y+uy*ra+ux*k).toFixed(1)}L${(b.x-ux*rb-uy*k).toFixed(1)} ${(b.y-uy*rb+ux*k).toFixed(1)}`).join('')}).join('');
   const T=A.map((a,i)=>{
     // the formal charge (or unpaired electron) sits where the atom has most room
     let mark='';
@@ -680,15 +684,15 @@ const r=a.on?R+5.5:13;
       mark=[...a.m].map((c,k,all)=>{
         const g=best+(all.length>1?(k?.45:-.45):0),x=+(a.x+Math.cos(g)*r).toFixed(1),y=+(a.y+Math.sin(g)*r).toFixed(1);box(x,y,6);
         return c==='.'?`<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`:`<g class="q"><circle cx="${x}" cy="${y}" r="4.2"/><path d="M${x-2.2} ${y}h4.4${c==='+'?`M${x} ${y-2.2}v4.4`:''}"/></g>`}).join('')}
-    return(a.on?`<circle cx="${a.x}" cy="${a.y}" r="${R}" fill="${OXC(v)}"/><g fill="${v>5?'#fff':'#16181c'}"><text x="${a.x}" y="${a.y+1}" class="a">${a.q}</text><text x="${a.x}" y="${a.y+9.5}" class="o">${oxs(v)}</text></g>`:`<text x="${a.x}" y="${a.y+4.6}" class="b">${a.q}</text>`)+mark}).join('');
+    return(a.on?`<circle cx="${a.x}" cy="${a.y}" r="${R}" fill="${OXC(v)}"/><g fill="${v>5?'#fff':'#16181c'}"><text x="${a.x}" y="${a.y+1}" class="a">${a.q}</text><text x="${a.x}" y="${a.y+9.5}" class="o">${oxs(v)}</text></g>`:a.g?`<text x="${a.x+(a.g==='>'?-5:5)}" y="${a.y+4.6}" class="b" style="text-anchor:${a.g==='>'?'start':'end'}">${a.q.replace(/(\d+)(.?)/g,(m,n,c)=>`<tspan dy="3" font-size="9.5">${n}</tspan>${c?`<tspan dy="-3">${c}</tspan>`:''}`)}</text>`:`<text x="${a.x}" y="${a.y+4.6}" class="b">${a.q}</text>`)+mark}).join('');
   const x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0;
-  return`<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" aria-hidden="true"><path d="${B}"/>${T}</svg>${S[0]?`<small>${tr('the ion {0}',chem(S[0]))}</small>`:''}`;
+  return`<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" aria-hidden="true"><path d="${B}"/>${T}</svg>${S[0]?`<small>${tr(S[0].includes('^')?'the ion {0}':'the molecule {0}',chem(S[0]))}</small>`:''}`;
 }
 function oxTip(b,e){
   const tip=$('tip');info.querySelectorAll('[data-x]').forEach(x=>x.removeAttribute('aria-expanded'));
   if(!b){tip.hidden=true;return}
   const v=+b.dataset.x,F=oxEx(e.s,v);
-  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?`<ul class="${STRUCT_EL.includes(e.s)?'st':''}">${F.map(f=>`<li><span>${chem(f)}</span>${structFig(f,e.s,v)}</li>`).join('')}</ul>`:`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`);
+  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`);
   b.setAttribute('aria-expanded','true');place(b);
 }
 function place(b){
