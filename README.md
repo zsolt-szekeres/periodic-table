@@ -14,7 +14,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 - `data.js`: element data
 - `hu.js`: Hungarian texts
 - `photos.js`: photo list with author, licence and source
-- `img/`: photos, with thumbnails in `img/t/`
+- `img/`: photos, with cropped thumbnails in `img/t/` (elements) and `img/a/` (allotropes)
 
 ## Photo credits
 

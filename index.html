@@ -114,6 +114,11 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 .phb{all:unset;cursor:pointer;display:block;width:100%;border-radius:10px}
 .phb:focus-visible{outline:3px solid #4b7bff}
 .pimg{width:100%;max-width:110px;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin:0 auto 4px}
+#allo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#allo button{all:unset;box-sizing:border-box;cursor:pointer;padding:4px 4px 6px;border-radius:12px;border:2px solid transparent;background:var(--bg);text-align:center;font-size:13px;font-weight:500;line-height:1.25}
+#allo button[aria-pressed=true]{border-color:var(--ink)}
+#allo button:focus-visible{outline:3px solid #4b7bff}
+#allo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:4px}
 #credits{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--mute);font-size:13px}
 #credits summary{cursor:pointer;min-height:32px;color:var(--ink)}
 #credits ul{columns:3 280px;padding-left:18px;margin:8px 0 0}
@@ -319,8 +324,8 @@ const E=RAW.split('\n').map((r,i)=>{
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null;
-const PH=window.PHOTOS||{};
+let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null;
+const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try{mode=localStorage.getItem('pt-mode')||mode}catch(e){}
 
@@ -528,7 +533,11 @@ function heroFig(e,P,tc){
   if(!P.length)return`<div class="nophoto">${e.z>=100?tr('No photograph exists: only a handful of atoms have ever been made.'):e.z===87?tr('No photograph exists: francium has never been gathered in visible amounts.'):tr('No freely licensed photograph found.')}</div>`;
   const now=state(e,tc);let i=hero!=null&&P[hero]?hero:P.findIndex(p=>p.ph===now);if(i<0)i=Math.max(0,P.findIndex(p=>p.main));
   const p=P[i];
-  return`<figure class="hero"><img src="${esc(p.f)}" alt="${esc(capt(e,p))}"><figcaption>${esc(capt(e,p))}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${tr('Photo')}: ${esc(tr(p.by))} · ${esc(tr(p.lic))}</a></figcaption></figure>`;
+  return`<figure class="hero"><img${al!=null?' style="object-fit:contain"':''} src="${esc(p.f)}" alt="${esc(capt(e,p))}"><figcaption>${esc(capt(e,p))}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${tr('Photo')}: ${esc(tr(p.by))} · ${esc(tr(p.lic))}</a></figcaption></figure>`;
+}
+function alloFig(e){
+  const A=ALLO[e.s];if(!A)return'';
+  return`<h3>${tr('Allotropes')}</h3><div id="allo">${A.map(([n,f],i)=>`<button id="al${i}" data-a="${i}" aria-pressed="${al===i}"><img src="${esc(f)}" alt="">${tr(n)}</button>`).join('')}</div>`;
 }
 function show(){
   const P=PH[E[sel-1].s]||[];
@@ -537,7 +546,7 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  <section class="full">${heroFig(e,P,tc)}<h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div><p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
+  <section class="full">${heroFig(e,P,tc)}${alloFig(e)}<h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}</small></h3><div class="phases">${phases(e,tc,P)}</div><p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
@@ -561,11 +570,12 @@ function show(){
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
   $('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;show()};
-  info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;show()});
+  info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
+  info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];show()});
   if(foc&&$(foc))$(foc).focus();
 }
 function pick(z,focus){
-  if(z<1||z>118)return;sel=z;hero=null;paint();show();
+  if(z<1||z>118)return;sel=z;hero=null;al=null;paint();show();
   try{history.replaceState(null,'','#'+E[z-1].nameEn.toLowerCase())}catch(x){}
   if(focus)tiles[z-1].focus();
 }
@@ -582,7 +592,7 @@ $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(
 q.addEventListener('input',paint);
 q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.value.trim());if(!qs)return;const e=E.find(e=>e.s.toLowerCase()===qs||String(e.z)===qs)||E.find(e=>norm(e.name).startsWith(qs))||E.find(e=>norm(e.nameEn).startsWith(qs))||E.find(e=>norm(e.name).includes(qs))||E.find(e=>norm(e.nameEn).includes(qs));if(e)pick(e.z)});
 
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e)sel=e.z}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const e=h&&E.find(e=>norm(e.nameEn)===norm(h)||norm((HEL[e.z-1]||[''])[0])===norm(h)||e.s.toLowerCase()===h);if(e&&sel!==e.z){sel=e.z;hero=null;al=null}}
 window.addEventListener('hashchange',()=>{fromHash();paint();show()});
 if(!MODES[mode])mode='photo';
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);

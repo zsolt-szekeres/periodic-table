@@ -33,7 +33,7 @@ Cink|Kékesezüst fém, hidegen rideg.|Horganyzás, sárgaréz, elemek
 Gallium|Puha, ezüstös fém, amely 30 °C-on a kézben is megolvad.|LED-ek, félvezetők, hőmérők
 Germánium|Rideg, fényes, szürkésfehér félfém.|Száloptika, infravörös lencsék, tranzisztorok
 Arzén|Rideg, fémesszürke kristályok; sárga módosulata is van. 887 K-en közvetlenül gőzzé alakul.|Gallium-arzenid chipek; régen faanyagvédelem
-Szelén|Szürke, fémes kristályok vagy vörös por; fényben jobban vezeti az áramot.|Üveg színtelenítése, fénymásolók, létfontosságú nyomelem
+Szelén|Szürke, fémes kristályok, vörös por vagy fekete, üveges anyag; a szürke módosulat fényben jobban vezeti az áramot.|Üveg színtelenítése, fénymásolók, létfontosságú nyomelem
 Bróm|Sötét vörösbarna, füstölgő folyadék; szobahőmérsékleten csak két elem folyékony, ez az egyik.|Égésgátlók, vízkezelés
 Kripton|Színtelen gáz; kisülésben füstös fehér fénnyel világít.|Fényképezőgép-vakuk, hőszigetelő ablakok
 Rubídium|Nagyon puha, ezüstfehér fém, amely levegőn meggyullad.|Atomórák, kutatás
@@ -136,7 +136,16 @@ window.HU_CAP={
 'Molten copper being poured':'Olvadt réz öntése',
 'Red phosphorus':'Vörösfoszfor',
 'Lithium under argon in an ampoule':'Lítium argon alatt, ampullában',
-'Grey and red selenium':'Szürke és vörös szelén',
+'Black (glassy) and red selenium':'Fekete (üveges) és vörös szelén',
+'White phosphorus with a fresh yellow cut':'Fehérfoszfor friss, sárga vágásfelülettel',
+'Red (left) and violet (right) phosphorus in an ampoule':'Vörös (balra) és ibolya (jobbra) foszfor ampullában',
+'Black phosphorus crystals in a sealed ampoule':'Feketefoszfor-kristályok lezárt ampullában',
+'Fullerene (C₆₀) crystals':'Fullerénkristályok (C₆₀)',
+'Glassy carbon with a 1 cm³ graphite cube':'Üvegszén, mellette 1 cm³-es grafitkocka',
+'Needles of monoclinic sulfur around a volcanic vent':'Monoklin kén tűkristályai egy vulkáni gázkilépésnél',
+'Black, grey and red selenium, from left to right':'Balról jobbra fekete, szürke és vörös szelén',
+'Amorphous boron powder in a jar':'Amorf bór por alakban, üvegben',
+'Liquid ozone in a test tube':'Folyékony ózon kémcsőben',
 'Native sulfur crystals':'Terméskén-kristályok',
 'A puddle of burning molten sulfur':'Égő olvadt kén tócsája',
 'Gold crystals':'Aranykristályok',
@@ -208,6 +217,7 @@ window.HU_UI={
 'No photograph exists: only a handful of atoms have ever been made.':'Nincs róla fénykép: eddig csak maroknyi atomot állítottak elő.','No photograph exists: francium has never been gathered in visible amounts.':'Nincs róla fénykép: franciumot még sosem gyűjtöttek össze látható mennyiségben.','No freely licensed photograph found.':'Nem találtunk szabadon felhasználható fényképet.',
 'Photo':'Fotó','Unknown author':'Ismeretlen szerző','Unspecified':'Nincs megadva','Public domain':'Közkincs','Attribution':'Forrásmegjelöléssel',
 'estimate':'becslés','Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.':'Eddig csak kevés atomot állítottak elő belőle, ezért még senki sem látta. A leghosszabb életű izotópjának felezési ideje körülbelül {0}.',
+'Allotropes':'Allotróp módosulatok','White':'Fehér','Red':'Vörös','Violet':'Ibolya','Black':'Fekete','Grey':'Szürke','Graphite':'Grafit','Diamond':'Gyémánt','Fullerene (C₆₀)':'Fullerén (C₆₀)','Glassy carbon':'Üvegszén','Rhombic':'Rombos','Monoclinic':'Monoklin','White (β)':'Fehér (β)','Grey (α)':'Szürke (α)','Crystalline':'Kristályos','Amorphous':'Amorf','Oxygen (O₂)':'Oxigén (O₂)','Ozone (O₃)':'Ózon (O₃)',
 'In each phase':'Halmazállapotonként','{0} at {1}':'{1}: {0}','Structure':'Szerkezet','Configuration':'Elektronszerkezet','Shells':'Héjak','Group · period · block':'Csoport · periódus · mező','Oxidation states':'Oxidációs számok',
 '+3 to +7':'+3-tól +7-ig','+3 to +6':'+3-tól +6-ig',
 'Properties':'Tulajdonságok','Atomic mass':'Atomtömeg','Covalent radius':'Kovalens sugár','Boiling point':'Forráspont',"Earth's crust":'Földkéreg','Made in':'Keletkezés','Discovered':'Felfedezés éve',

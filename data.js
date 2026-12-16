@@ -38,7 +38,7 @@ Zn|906|122|70||+2|M|Zn²⁺ + 2e⁻ → Zn|-0.76||#b5bcc4|||1|Bluish-silver meta
 Ga|579|122|19||+3|M L|Ga³⁺ + 3e⁻ → Ga|-0.53||#c3c7cc|||1|Soft silvery metal that melts in your hand at 30 °C.|LEDs, semiconductors, thermometers
 Ge|762|120|1.5||+2, +4|M L|Ge²⁺ + 2e⁻ → Ge|0.24||#b4b6b8|||1|Brittle, lustrous grey-white metalloid.|Fibre optics, infrared lenses, transistors
 As|947|119|1.8||−3, +3, +5|M|H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O|0.24||#8d8f92|-||1|Brittle metallic-grey crystals, plus a yellow form. Turns straight to vapour at 887 K.|Gallium arsenide chips; once wood preservative
-Se|941|120|0.05||−2, +4, +6|M|Se + 2H⁺ + 2e⁻ → H₂Se|-0.40||#7a7e85|#3a2628||0|Grey metallic crystals or a red powder; conducts better in light.|Glass decolouring, photocopiers, essential nutrient
+Se|941|120|0.05||−2, +4, +6|M|Se + 2H⁺ + 2e⁻ → H₂Se|-0.40||#7a7e85|#3a2628||0|Grey metallic crystals, a red powder or a black glass; the grey form conducts better in light.|Glass decolouring, photocopiers, essential nutrient
 Br|1140|120|2.4||−1, +1, +5|M|Br₂ + 2e⁻ → 2Br⁻|1.07||#5a1a12|#7d1e12|#b8502a|0|Dark red-brown fuming liquid, one of only two elements liquid at room temperature.|Flame retardants, water treatment
 Kr|1351|116|0.0001||0, +2|M L||||#f2f4f5|#d8e6ee||0|Colourless gas; glows smoky white in a discharge.|Photo flash lamps, insulating windows
 Rb|403|220|90||+1|L M|Rb⁺ + e⁻ → Rb|-2.98||#d0cec8|||1|Very soft silvery-white metal that ignites in air.|Atomic clocks, research
