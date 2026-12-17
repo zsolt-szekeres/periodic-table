@@ -1,5 +1,5 @@
 // Sources of the "Today" chapter in the stories, sentence by sentence: the names point to the list U. 0 means general knowledge, not confirmed yet.
-// Elements that are missing here have not been sourced yet. The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
+// The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
 window.TODAY_SRC=(()=>{const U={
  r1:'https://periodic-table.rsc.org/element/1/hydrogen',
  r2:'https://periodic-table.rsc.org/element/2/helium',
@@ -40,6 +40,21 @@ window.TODAY_SRC=(()=>{const U={
  r48:'https://periodic-table.rsc.org/element/48/cadmium',
  r49:'https://periodic-table.rsc.org/element/49/indium',
  r50:'https://periodic-table.rsc.org/element/50/tin',
+ r81:'https://periodic-table.rsc.org/element/81/thallium',
+ r82:'https://periodic-table.rsc.org/element/82/lead',
+ r83:'https://periodic-table.rsc.org/element/83/bismuth',
+ r84:'https://periodic-table.rsc.org/element/84/polonium',
+ r85:'https://periodic-table.rsc.org/element/85/astatine',
+ r86:'https://periodic-table.rsc.org/element/86/radon',
+ r87:'https://periodic-table.rsc.org/element/87/francium',
+ r88:'https://periodic-table.rsc.org/element/88/radium',
+ r89:'https://periodic-table.rsc.org/element/89/actinium',
+ r90:'https://periodic-table.rsc.org/element/90/thorium',
+ r91:'https://periodic-table.rsc.org/element/91/protactinium',
+ r93:'https://periodic-table.rsc.org/element/93/neptunium',
+ r94:'https://periodic-table.rsc.org/element/94/plutonium',
+ r95:'https://periodic-table.rsc.org/element/95/americium',
+ r98:'https://periodic-table.rsc.org/element/98/californium',
  r55:'https://periodic-table.rsc.org/element/55/caesium',
  r56:'https://periodic-table.rsc.org/element/56/barium',
  r57:'https://periodic-table.rsc.org/element/57/lanthanum',
@@ -135,7 +150,34 @@ window.TODAY_SRC=(()=>{const U={
  rew:'https://en.wikipedia.org/wiki/Rhenium',
  osw:'https://en.wikipedia.org/wiki/Osmium',
  irw:'https://en.wikipedia.org/wiki/Iridium',
- hgf:'https://en.wikipedia.org/wiki/Mercury_in_fish'};
+ hgf:'https://en.wikipedia.org/wiki/Mercury_in_fish',
+ vph:'https://wwwn.cdc.gov/TSp/PHS/PHS.aspx?phsid=274&toxid=50',
+ nif:'https://doi.org/10.1007/BF01043419',
+ pbw:'https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health',
+ biw:'https://en.wikipedia.org/wiki/Bismuth',
+ pot:'https://doi.org/10.1016/S0265-931X(03)00118-8',
+ atw:'https://en.wikipedia.org/wiki/Astatine',
+ frw:'https://en.wikipedia.org/wiki/Francium',
+ ram:'https://doi.org/10.1097/01.hp.0000154007.12917.88',
+ ran:'https://doi.org/10.1111/nbu.12717',
+ ac5:'https://en.wikipedia.org/wiki/Actinium-225',
+ paw:'https://en.wikipedia.org/wiki/Protactinium',
+ wna:'https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today',
+ wnh:'https://world-nuclear.org/our-association/publications/world-nuclear-performance-report/hungary-world-nuclear-performance-report',
+ bfr:'https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/uranium-useful-information-on-sources-of-exposure-effects-on-the-body-and-legal-regulations/',
+ npw:'https://en.wikipedia.org/wiki/Neptunium',
+ rps:'https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/radioisotope-power-systems-faq/',
+ rtg:'https://en.wikipedia.org/wiki/Radioisotope_thermoelectric_generator',
+ apx:'https://www.scientificamerican.com/article/touchy-feely-curiosity-rover-prepares-to-make-first-contact-with-mars-rock/',
+ apm:'https://en.wikipedia.org/wiki/Alpha_particle_X-ray_spectrometer',
+ bkw:'https://en.wikipedia.org/wiki/Berkelium',
+ cfs:'https://doi.org/10.1016/s0969-8043(00)00214-1',
+ esw:'https://en.wikipedia.org/wiki/Einsteinium',
+ fmw:'https://en.wikipedia.org/wiki/Fermium',
+ mdw:'https://en.wikipedia.org/wiki/Mendelevium',
+ now:'https://en.wikipedia.org/wiki/Nobelium',
+ lrw:'https://en.wikipedia.org/wiki/Lawrencium',
+ shw:'https://en.wikipedia.org/wiki/Superheavy_element'};
 const S=`
 H r1 / r1
 He r2 / r2
@@ -159,12 +201,12 @@ K ok / r19
 Ca oca / caw cco
 Sc alsc scw / 0
 Ti tio / tiw / tio
-V vw / 0
+V vw / vph
 Cr crw cor
 Mn mnw / omn
-Fe few / ofe / 0
+Fe few / ofe / ofe
 Co cow / cow chl
-Ni niw str / 0
+Ni niw str / nif
 Cu cuw / ocu
 Zn znw zno / ozn
 Ga r31 / r31
@@ -216,5 +258,43 @@ Os osw
 Ir irw
 Pt r78 / r78
 Au r79 / r79 / r79
-Hg r80 / hgf`;
+Hg r80 / hgf
+Tl r81 / r81
+Pb r82 / pbw
+Bi r83 / biw
+Po r84 / pot
+At r85 atw
+Rn r86 / r86
+Fr r87 / r87 frw
+Ra r88 / ram ran
+Ac r89 / ac5
+Th r90 / r90
+Pa r91 / paw
+U wna wnh / bfr
+Np r93 / npw
+Pu r94 / rps / rtg
+Am r95 / r95
+Cm apx apm
+Bk bkw
+Cf cfs r98
+Es esw / esw
+Fm fmw
+Md mdw / mdw
+No now / now
+Lr lrw / lrw
+Rf shw / shw
+Db shw / shw
+Sg shw / shw
+Bh shw / shw
+Hs shw / shw
+Mt shw / shw
+Ds shw / shw
+Rg shw / shw
+Cn shw / shw
+Nh shw / shw
+Fl shw / shw
+Mc shw / shw
+Lv shw / shw
+Ts shw / shw
+Og shw / shw`;
 return Object.fromEntries(S.trim().split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1).split(' / ').map(x=>x==='0'?[]:x.split(' ').map(k=>U[k]))]}))})();
