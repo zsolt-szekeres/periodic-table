@@ -125,15 +125,15 @@ def test_source_button_opens_the_right_entry(open_page, mode, heading):
     assert page.evaluate('document.activeElement.textContent') == heading
 
 
-@pytest.mark.parametrize('name, chapter', [('BIRTH_SRC', 0), ('BONDS_SRC', 1), ('HISTORY_SRC', 2)])
+@pytest.mark.parametrize('name, chapter', [('BIRTH_SRC', 0), ('BONDS_SRC', 1), ('HISTORY_SRC', 2), ('TODAY_SRC', 3)])
 @pytest.mark.parametrize('lang', ['en', 'hu'])
 def test_chapter_sources_stand_after_their_sentences(open_page, lang, name, chapter):
-    """The label beside the chapter counts as many sentences as birth.js, bonds.js or history.js lists, and every listed link is there."""
+    """The label beside the chapter counts as many sentences as birth.js, bonds.js, history.js or today.js lists, and every listed link is there."""
     page = open_page('#lead&view=story', lang)
     rows = page.evaluate('''([name,chapter])=>Object.entries(window[name]).map(([s,L])=>{const e=TEST.E.find(e=>e.s===s);document.querySelector(`.tile[data-z="${e.z}"]`).click();
       const d=[...document.querySelectorAll('#sto .story>div')].filter(x=>x.querySelector('h4 .mk0'))[chapter];
       return[s,(d.querySelector('.mk0').textContent.match(/\\d+/g)||[]).map(Number).sort((a,b)=>a-b),d.querySelectorAll('sup').length,d.querySelectorAll('sup a').length,L.length,L.filter(x=>x.length).length,L.flat().length]})''', [name, chapter])
-    assert len(rows) == 118
+    assert len(rows) == (30 if name == 'TODAY_SRC' else 118)
     for symbol, label, marks, links, sentences, sourced, listed in rows:
         assert (symbol, marks, links) == (symbol, sourced, listed)
         assert (symbol, label) == (symbol, [] if sourced in (0, sentences) else [sourced, sentences])
