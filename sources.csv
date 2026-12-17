@@ -122,7 +122,7 @@ Z,symbol,property,value,unit,status,source,note
 9,F,electron affinity,328.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 9,F,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 9,F,standard reduction potential,2.87,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",F₂ + 2e⁻ → 2F⁻
-9,F,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314 H270
+9,F,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314 H270
 10,Ne,relative atomic mass,20.180,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 10,Ne,melting point,24.56,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 10,Ne,boiling point,27.1,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -210,7 +210,7 @@ Z,symbol,property,value,unit,status,source,note
 15,P,electron affinity,72.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 15,P,year of discovery,1669,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 15,P,standard reduction potential,-0.06,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",P + 3H⁺ + 3e⁻ → PH₃
-15,P,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H314 H250
+15,P,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H314 H250
 16,S,relative atomic mass,32.06,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 16,S,electronegativity,2.58,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 16,S,melting point,388.36,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -540,7 +540,7 @@ Z,symbol,property,value,unit,status,source,note
 35,Br,electron affinity,324.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 35,Br,year of discovery,1826,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 35,Br,standard reduction potential,1.07,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Br₂ + 2e⁻ → 2Br⁻
-35,Br,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314
+35,Br,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314
 36,Kr,relative atomic mass,83.798,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 36,Kr,electronegativity,3,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 36,Kr,melting point,115.78,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",

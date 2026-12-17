@@ -12,7 +12,8 @@ LEFTOVER = r'/\bNaN\b(?![₀-₉])|undefined|Infinity|\[object/'
 def test_every_view(open_page, level, lang):
     page = open_page(f'#copper&view=cat&level={level}', lang)
     seen, bad = page.evaluate('''()=>{const bad=[],m=[...document.querySelectorAll('#modes button')].filter(b=>!b.hidden);
-      for(const b of m){b.click();for(const id of['pt','key','trend','ana']){const n=document.getElementById(id);if(n&&%s.test(n.textContent))bad.push([b.dataset.m,id])}
+      for(const b of m){b.click();for(const id of['pt','key','trend','ana']){const n=document.getElementById(id);if(n&&%s.test(n.textContent+[...n.querySelectorAll('[aria-label]')].map(x=>x.getAttribute('aria-label')).join(' ')))bad.push([b.dataset.m,id])}
+        if([...document.querySelectorAll('#trend circle')].some(c=>/gradient/.test(c.getAttribute('fill'))))bad.push([b.dataset.m,'gradient in a graph']);
         if(b.getAttribute('aria-pressed')!=='true')bad.push([b.dataset.m,'not selected'])}
       return[m.length,bad]}''' % LEFTOVER)
     assert seen >= 15
@@ -58,3 +59,40 @@ def test_nothing_sticks_out_sideways(open_page, width, lang):
     page = open_page('#copper&view=mp&level=advanced', lang, width, 900, touch=width < 1100)
     wide = page.evaluate('''()=>[...document.querySelectorAll('#modes button')].filter(b=>{b.click();return document.documentElement.scrollWidth>innerWidth}).map(b=>b.dataset.m)''')
     assert not wide
+
+
+@pytest.mark.parametrize('level', LEVELS)
+def test_estimates_are_marked_in_the_panel(open_page, level):
+    page = open_page(f'#protactinium&view=cat&level={level}')
+    assert 'estimate' in page.inner_text('#info .props')
+    page = open_page(f'#iron&view=cat&level={level}')
+    assert 'estimate' not in page.inner_text('#info .props')
+
+
+def test_tungsten_can_boil(open_page):
+    page = open_page('#tungsten&view=state&t=6400')
+    assert page.evaluate("document.getElementById('t').value") == '6400'
+    assert 'gas' in page.evaluate("document.querySelector('.tile[data-z=\"74\"]').getAttribute('aria-label')")
+
+
+def test_semimetals_are_not_called_metals(open_page):
+    for name in ('arsenic', 'antimony'):
+        assert 'for a metal' not in open_page(f'#{name}').inner_text('#info')
+
+
+def test_photo_count_matches_the_tiles(open_page):
+    page = open_page('#iron&view=photo')
+    assert int(page.inner_text('#key .note').split()[0]) == page.evaluate("[...document.querySelectorAll('#pt .tile')].filter(t=>/img\\/t\\//.test(t.style.background||t.style.backgroundImage)).length")
+
+
+def test_story_keeps_the_focus_on_a_phone(open_page):
+    page = open_page('#gold&view=story', width=390, height=800, touch=True)
+    assert page.get_attribute('#sto', 'aria-modal') == 'true'
+    page.focus('#stoX')
+    inside = []
+    for _ in range(12):
+        page.keyboard.press('Tab')
+        inside.append(page.evaluate("document.getElementById('sto').contains(document.activeElement)"))
+    page.keyboard.press('Shift+Tab')
+    assert all(inside) and page.evaluate("document.getElementById('sto').contains(document.activeElement)")
+    assert open_page('#gold&view=story').get_attribute('#sto', 'aria-modal') == 'false'

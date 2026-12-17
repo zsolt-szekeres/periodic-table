@@ -104,8 +104,8 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 sup{font-size:.7em}
 .ev{font-size:30px;font-weight:800;line-height:1;margin:0}
 .cpl{margin:0;font-weight:500}
-.more{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute);display:grid;gap:3px}
-.more b{color:var(--ink)}
+.rcp{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute);display:grid;gap:3px}
+.rcp b{color:var(--ink)}
 .lad{position:relative;height:58px;margin:6px 6px 0}
 .lad .ax{position:absolute;left:0;right:0;top:30px;height:8px;border-radius:4px}
 .lad i{position:absolute;top:28px;width:1px;height:12px;background:var(--ink);opacity:.35}
@@ -192,7 +192,7 @@ aside section{scroll-margin-top:60px}
 .qr i{width:34px;height:32px;border:1.5px solid var(--c);border-radius:5px;display:grid;grid-auto-flow:column;place-content:center;background:color-mix(in srgb,var(--c) 16%,var(--bg));font-style:normal}.qr i svg{width:30px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .qt{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.qt>b{font-size:34px;line-height:1.1;font-weight:700}.qt sup,.qt sub{font-size:.55em;line-height:0}
 .qs{display:block;width:100%;height:auto}.qs text{font:500 12px Figtree,sans-serif;fill:var(--mute)}.qs .g{stroke:var(--line);fill:none}.qs .m{fill:none;stroke-width:2.2}.qs .o{fill:none;stroke-width:1;opacity:.6}.qs .nr{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
-.lad g{cursor:pointer}.lad g path{stroke-width:4}.lad g text{fill:var(--ink);font-weight:600}.lad .on rect{stroke:var(--ink);stroke-width:1.5;rx:4}
+.qlad g{cursor:pointer}.qlad g path{stroke-width:4}.qlad g text{fill:var(--ink);font-weight:600}.qlad .on rect{stroke:var(--ink);stroke-width:1.5;rx:4}
 .lev g{cursor:pointer}.lev text{fill:var(--ink);font-size:13px}.lev>text{fill:var(--mute);font-size:12px}.lev .t{font-weight:700}.lev .h{fill:transparent}.lev g:hover .h{fill:var(--bg)}.lev .on .h{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
 .lev .l{stroke-width:3.5}.lev .l.yes{stroke:#f2743a}.lev .l.weak{stroke:#c79a2b}.lev .l.no{stroke:#7b8494}.lev .f{stroke:var(--mute);opacity:.35}.lev .c{stroke:var(--mute);opacity:.6;fill:none}
 #qls{width:100%;font:500 15px Figtree,sans-serif;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -272,7 +272,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 </div>
 <main>
   <div class="wrap"><section id="ana" hidden></section><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
-  <aside id="info" aria-live="polite"></aside>
+  <aside id="info"></aside>
   <section id="sto" role="dialog" aria-labelledby="stoH" tabindex="-1" hidden></section>
 </main>
 <div id="tip" role="tooltip" hidden></div>
@@ -280,23 +280,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=f0e263c9"></script>
-<script src="about.js?v=aa26ffce"></script>
+<script src="hu.js?v=3df408aa"></script>
+<script src="about.js?v=485547be"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=af3dc63f"></script>
-<script src="economy.js?v=b99f82a3"></script>
-<script src="biology.js?v=6c638ad5"></script>
+<script src="stories-en.js?v=99590efb"></script>
+<script src="economy.js?v=6694c9a9"></script>
+<script src="biology.js?v=b4625af2"></script>
 <script src="stories-hu.js?v=db6b21c1"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=93503579"></script>
+<script src="quantum.js?v=8ffae9dc"></script>
 <script src="radii.js?v=f0902182"></script>
-<script src="hazard.js?v=0c6aed4e"></script>
+<script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="analysis.js?v=1bff096f"></script>
+<script src="analysis.js?v=561c9185"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -553,7 +553,8 @@ const fmt=(v,d=2)=>v==null?'—':(+v.toFixed(d)).toLocaleString(lang);
 const fmtD=v=>v==null?'—':v<0.01?dec(v.toExponential(2)).replace(/e(-?)(\d+)/,(m,s,n)=>`×10<sup>${s?'−':''}${n}</sup>`):fmt(v,3);
 const yrS=y=>y===0?tr('Ancient'):String(y);
 const sgn=v=>(v>0?'+':v<0?'−':'')+dec(Math.abs(v).toFixed(2));
-function crustS(v){if(v==null)return tr('none');if(v>=1e4)return fmt(v/1e4,1)+'%';if(v>=1)return fmt(v,v<10?1:0)+' ppm';if(v>=1e-3)return fmt(v*1000,v<0.01?1:0)+' ppb';return tr('trace')}
+const TRACE=/^(Tc|Pm)$/; // only traces from the decay of uranium, never measured as a share of the crust
+function crustS(v,e){if(v==null)return tr(e&&TRACE.test(e.s)?'trace':'none');if(v>=1e4)return fmt(v/1e4,1)+'%';if(v>=1)return fmt(v,v<10?1:0)+' ppm';if(v>=1e-3)return fmt(v*1000,v<0.01?1:0)+' ppb';return tr('trace')}
 function timeS(s){
   if(s==null)return tr('stable');const y=s/31557600;
   if(s<1)return fmt(s*1000,s<0.01?1:0)+' ms';if(s<60)return fmt(s,1)+' s';if(s<3600)return fmt(s/60,s<600?1:0)+' '+tr('min');if(s<86400)return fmt(s/3600,1)+' '+tr('h');
@@ -580,7 +581,7 @@ function lookBg(e,t){
   return{bg,cls:lum(c)<120?'lt':''};
 }
 
-const tempKey=t=>`<h2><span id="tt">${t}</span></h2><div class="range"><input id="t" type="range" min="0" max="6000" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[77,'Liquid nitrogen'],[298,'Room'],[1500,'Lava'],[5772,"Sun's surface"]].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div>`;
+const tempKey=t=>`<h2><span id="tt">${t}</span></h2><div class="range"><input id="t" type="range" min="0" max="6500" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[77,'Liquid nitrogen'],[298,'Room'],[1500,'Lava'],[5772,"Sun's surface"]].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div>`;
 const tLab=()=>`${T} K (${Math.round(T-273.15)} °C)`;
 const tTitle=()=>tr(mode==='state'?'State of matter at {0}':'How each element looks at {0}',tLab());
 const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chip" style="background:${STATE[s]}">${cap1(tr(s))} ${E.filter(e=>state(e,T)===s).length}</span>`).join('')+(n=>n?`<span class="chip" style="background:repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),#c3c9d6">${tr('striped: estimate')} ${n}</span>`:'')(E.filter(e=>stateEst(e,T)).length);
@@ -619,7 +620,7 @@ const MODES={
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
   state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>`,
     tile:e=>({bg:stateEst(e,T)?`repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),${STATE[state(e,T)]}`:STATE[state(e,T)],cls:''}),val:e=>tr(state(e,T))+(stateEst(e,T)?'?':'')},
-  photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo. Hatched ones were never made in visible amounts, or no free photo exists. Click any element for its photos in each phase.',Object.keys(PH).length)}</p>`,
+  photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo of the element itself. Hatched ones were never made in visible amounts, or no such free photo exists. Click any element for its photos in each phase.',E.filter(e=>(PH[e.s]||[]).some(p=>p.main)).length)}</p>`,
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
     tile:e=>MODES.photo.tile(e),val:e=>e.name},
@@ -640,7 +641,7 @@ const MODES={
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   ...Object.fromEntries(['scat','bond','sim'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
   mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: the mass number of the longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
-  mohs:(b=>({...b,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
+  mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
   dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
@@ -653,7 +654,7 @@ const MODES={
     col:e=>hz(e)?HZ.K[hz(e).c][2]:null,val:e=>hz(e)?HZ.K[hz(e).c][lang==='hu'?5:4]:'—',dim:e=>hazF&&(!hz(e)||hz(e).c!==hazF)},
   mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
     col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
-  crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
+  crust:(b=>({...b,val:e=>e.crust==null&&TRACE.test(e.s)?tr('trace'):b.val(e)}))(H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:v=>crustS(v)})),
   iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in this dataset':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short, after NUBASE2020; for the longest-lived ones of radioactive elements newer values are used. Other later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
@@ -684,9 +685,9 @@ const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCa
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim')return AN.text(mode,e);
   let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
-  if(v==='—')return tr(mode==='crust'?'none':'no data');
+  if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
-  if(estV(mode,e)||(mode==='vdw'&&e.vdwF)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
+  if(estV(mode,e)||(mode==='vdw'&&e.vdwF)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+(UNIT[mode]||'')+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
 }
 const modeName=()=>tr(EN_MODE[mode]);
@@ -729,9 +730,9 @@ function econFig(e){
 }
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
 // values that are estimates, besides everything from fermium on
-const ESTV={mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
+const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
 const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en,0,e=>estV('en',e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
- crust:[e=>e.crust||null,1],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
+ crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
 function trendDraw(){
@@ -752,7 +753,7 @@ function trendDraw(){
   let d='',on=false;P.forEach((v,i)=>{if(v==null){on=false;return}d+=`${on?'L':'M'}${tx(i+1).toFixed(1)} ${ty(v).toFixed(1)}`;on=true});
   // name the highest point of every period
   const top=BOUNDS.slice(1).map((b,i)=>{let m=null;for(let k=BOUNDS[i];k<b;k++)if(P[k]!=null&&(m==null||P[k]>P[m]))m=k;return m}).filter(m=>m!=null);
-  const dots=P.map((v,i)=>{if(v==null)return'';const e=E[i],c=M.col(e)||'var(--u)',h=est&&est(e);return`<circle data-t="${e.z}" cx="${tx(e.z).toFixed(1)}" cy="${ty(v).toFixed(1)}" r="${e.z===sel?6:3.6}" fill="${h?'var(--bg)':c}" class="${e.z===sel?'sel':''}${tiles[i].classList.contains('dim')?' dim':''}" ${h?`style="stroke:${c};stroke-width:2"`:''}/>`}).join('');
+  const dots=P.map((v,i)=>{if(v==null)return'';const e=E[i],c=(M.dot||M.col)(e)||'var(--u)',h=est&&est(e);return`<circle data-t="${e.z}" cx="${tx(e.z).toFixed(1)}" cy="${ty(v).toFixed(1)}" r="${e.z===sel?6:3.6}" fill="${h?'var(--bg)':c}" class="${e.z===sel?'sel':''}${tiles[i].classList.contains('dim')?' dim':''}" ${h?`style="stroke:${c};stroke-width:2"`:''}/>`}).join('');
   const lab=(i,c)=>{const x=tx(i+1),y=ty(P[i]),side=y<Tp+16;return`<text x="${(x+(side?9:0)).toFixed(1)}" y="${(side?y+4.5:y-(c?11:8)).toFixed(1)}" text-anchor="${side?'start':'middle'}" class="nm${c?' s':''}">${E[i].s}</text>`};
   box.innerHTML=`<h2>${tr('Trend: {0}',mode==='year'?tr('Year of discovery'):key.querySelector('h2').textContent)}</h2><svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${tr('Graph of the values on the tiles by atomic number')}">
   ${per}${ticks.map(([k,l])=>`<path d="M${L} ${ty(k).toFixed(1)}H${W-R}" class="g"/><text x="${L-7}" y="${(ty(k)+4).toFixed(1)}" text-anchor="end">${l}</text>`).join('')}
@@ -842,7 +843,7 @@ function redox(e){
   const opts=E.filter(x=>x.E0!=null&&x.z!==e.z).sort((a,b)=>a.E0-b.E0).map(x=>`<option value="${x.z}"${x.z===pair?' selected':''}>${x.name} (${sgn(x.E0)} V)</option>`).join('');
   return`<section class="full"><h3>${tr('Redox')} <small>${tr('standard reduction potential')}</small></h3>
   <p class="ev">${sgn(e.E0)} V</p><p class="cpl">${e.couple}</p>
-  ${e.more.length?`<ul class="more">${e.more.map(([c,v])=>`<li>${c} <b>${sgn(v)} V</b></li>`).join('')}</ul>`:''}
+  ${e.more.length?`<ul class="rcp">${e.more.map(([c,v])=>`<li>${c} <b>${sgn(v)} V</b></li>`).join('')}</ul>`:''}
   <p class="note">${redoxNote(e)}</p>
   ${ladder(e,p)}
   <label for="pair">${tr('Pair it with another electrode')}</label>
@@ -1042,7 +1043,7 @@ function latDraw(){
   LT.draw(cv,latM,view,latM.fill,hex2(c.fillStyle),getComputedStyle(cv).color);
 }
 function latWire(e){
-  const A=LT.D[e.s]||[],o=A[lv]||A[0],cv=$('lat');cv0=latMode===2&&!!o&&!!o.x&&!!LT.molecule(o);latM=cv?LT.model(o,cv0):null;latM&&(latM.fill=latMode===1&&!!o.t&&LT.kind(o)!=='mol');
+  const A=LT.D[e.s]||[],o=A[lv]||A[0],cv=$('lat'),cv0=latMode===2&&!!o&&!!o.x&&!!LT.molecule(o);latM=cv?LT.model(o,cv0):null;latM&&(latM.fill=latMode===1&&!!o.t&&LT.kind(o)!=='mol');
   info.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{lv=+b.dataset.v;const i=(ALLO[e.s]||[]).findIndex(a=>a[0]===A[lv].name);if(i>=0){al=i;hero=ALLO[e.s][i][2]}show()});
   if(!cv)return;
   info.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{latMode=+b.dataset.f;show()});
@@ -1062,19 +1063,19 @@ const rockS=g=>g>=1?tr('{0} grams in a tonne of rock',fmt(+g.toPrecision(2),g<10
 // beginner's facts: everyday comparisons instead of bare numbers
 function plainProps(e){
   const C=v=>`${Math.round(v-273.15).toString().replace('-','−')} °C`,rows=[],add=(a,b,c)=>rows.push(`<dt>${tr(a)}</dt><dd>${b}${c?`<small>${c}</small>`:''}</dd>`);
-  const st=state(e,298),est=e.z>=100?' ('+tr('estimate')+')':'';
+  const st=state(e,298),est=k=>estV(k,e)?' ('+tr('estimate')+')':'';
   add('At room temperature',tr(st)+(stateEst(e,298)?` (${tr('estimate')})`:''));
-  if(e.mp!=null&&e.mp===e.bp)add('Turns straight into gas at',C(e.mp)+est,tr('it skips the liquid state'));
-  else{if(e.mp!=null)add('Melts at',C(e.mp)+est,tr(e.mp<90?'colder than liquid nitrogen':e.mp<273?'below the freezing point of water':e.mp<373?'cooler than boiling water':e.mp<700?'a kitchen oven or a little more is enough':e.mp<1400?'a hot fire can melt it':e.mp<2200?'needs a furnace':'among the hardest to melt'));
-   if(e.bp!=null)add('Boils at',C(e.bp))}
+  if(e.mp!=null&&e.mp===e.bp)add('Turns straight into gas at',C(e.mp)+est('mp'),tr('it skips the liquid state'));
+  else{if(e.mp!=null)add('Melts at',C(e.mp)+est('mp'),tr(e.mp<90?'colder than liquid nitrogen':e.mp<273?'below the freezing point of water':e.mp<373?'cooler than boiling water':e.mp<700?'a kitchen oven or a little more is enough':e.mp<1400?'a hot fire can melt it':e.mp<2200?'needs a furnace':'among the hardest to melt'));
+   if(e.bp!=null)add('Boils at',C(e.bp)+est('bp'))}
   if(e.d!=null){const x=e.d;add('Density',x<.01?tr('{0} g per litre',dec(+(x*1000).toPrecision(3))):fmtD(x)+' g/cm³',x<.01?tr(x<.0011?'a gas lighter than air':x<.00135?'a gas about as heavy as air':'a gas heavier than air'):x<.98?tr(e.cat==='a'?'it would float on water, if it did not react with it at once':'it would float on water'):tr('{0} times as heavy as the same amount of water',dec(x<10?x.toFixed(1):String(Math.round(x)))))}
   if(pr(e))add('Price',priceRow(e));
   if(e.mohs!=null)add('Hardness (Mohs)',mohsS(e),tr(e.s==='C'?'graphite marks paper, diamond scratches everything':e.mohs<=.6?'a knife cuts it like cold butter':e.mohs<2.5?'a fingernail can scratch it':e.mohs<5.5?'a steel knife can scratch it':e.mohs<7?'it can scratch glass':'it scratches glass with ease'));
-  if(e.rhoF||e.rho)add('Conducts electricity',tr(e.rho?(e.rho<30?'very well':e.rho<250?'yes':e.metal?'yes, but poorly for a metal':'yes, but less well than metals'):e.rhoF==='s'?'a little (semiconductor)':'no'));
+  if(e.rhoF||e.rho)add('Conducts electricity',tr(e.rho?(e.rho<30?'very well':e.rho<250?'yes':'aetplc'.includes(e.cat)?'yes, but poorly for a metal':'yes, but less well than metals'):e.rhoF==='s'?'a little (semiconductor)':'no'));
   if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
-  if(e.en!=null)add('Pull on shared electrons',tr(e.en>=3?'very strong':e.en>=2.3?'strong':e.en>=1.6?'medium':'only weakly')+` (${dec(e.en)})`,tr('fluorine pulls hardest (3.98), caesium among the least (0.79)'));
+  if(e.en!=null)add('Pull on shared electrons',tr(e.en>=3?'very strong':e.en>=2.3?'strong':e.en>=1.6?'medium':'only weakly')+` (${dec(e.en)}${estV('en',e)?', '+tr('estimate'):''})`,tr('fluorine pulls hardest (3.98), caesium among the least (0.79)'));
   {const D=DAILY[e.s],c=[...new Set((e.oxC.some(v=>v)?e.oxC:e.oxA).filter(v=>v).flatMap((v,i,a)=>oxEx(e.s,v).slice(0,a.length>2?1:2)))].slice(0,3);if(D)add('Some of its compounds',D.map(([f,a,b])=>`${chem(f)} (${lang==='hu'?b:a})`).join('<br>'));else if(c.length)add('Some of its compounds',c.map(chem).join(', '));else if(e.cat==='g'&&e.z<118)add('Some of its compounds',tr('none under normal conditions'))}
-  if(e.crust!=null)add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust));
+  if(e.crust!=null||TRACE.test(e.s))add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust,e));
   add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
   add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr('averaged over the natural isotopes; hydrogen weighs 1'));
   return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl></section>`;
@@ -1085,7 +1086,7 @@ const moreBox=()=>level>2?'':`<section class="full more"><p>${tr(level<2?'Want t
 function show(){
   const P=PH[E[sel-1].s]||[];
   const e=E[sel-1],tc=(mode==='state'||mode==='look')?T:298;
-  const K=v=>v==null?'—':`${fmt(v,2)} K <span style="color:var(--mute)">(${fmt(v-273.15,1)} °C)</span>`,est=e.z>=100?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'';
+  const K=v=>v==null?'—':`${fmt(v,2)} K <span style="color:var(--mute)">(${fmt(v-273.15,1)} °C)</span>`,estT=k=>estV(k,e)?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'';
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
@@ -1104,7 +1105,7 @@ function show(){
   ${mode==='iso'||level<2?'':isoFig(e)}
   ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3><dl>
    <dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
-   <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}</dd>
+   <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}
    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}</dd>
@@ -1112,8 +1113,8 @@ function show(){
    ${e.met==null?'':`<dt>${tr("Metallic radius")}</dt><dd>${e.met} pm</dd>`}
    ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>`${ionT(e,q)} ${dec(r)} pm`).join('<br>')}</dd>`}
    ${e.vdw==null?'':`<dt>${tr("Van der Waals radius")}</dt><dd>${e.vdw} pm${e.vdwF?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</dd>`}
-   <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?est:''}${formN(e,1)}</dd>
-   <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${formN(e,2)}</dd>
+   <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
+   <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>
    <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${formN(e,3)}</dd>
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
@@ -1121,7 +1122,7 @@ function show(){
    <dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>
    <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
    <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[e.mag][0]).toLowerCase():'—'}${magN(e)}</dd>
-   <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust)}</dd>
+   <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
    <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>`}
@@ -1142,6 +1143,7 @@ function stoDraw(){
   const s=$('sto'),on=mode==='story'&&stoOpen,was=!s.hidden,foc=s.contains(document.activeElement)?document.activeElement.id:null;
   const b=$('stoB');if(b){b.textContent=tr('Read: {0}',E[sel-1].name);b.onclick=()=>{stoOpen=true;stoDraw();s.focus()}}
   s.hidden=!on;if(!on)return;
+  s.setAttribute('aria-modal',matchMedia('(max-width:700px)').matches); // on a phone it covers everything
   const e=E[sel-1];
   s.innerHTML=`<div class="sh"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b></div><div><h2 id="stoH">${e.name}</h2><p>${tr(CATS[e.cat])}</p></div><button class="sm" id="stoX" aria-label="${tr('Close')}">✕</button></div>
   <div class="sb"><div class="sp">${heroFig(e,PH[e.s]||[],298)}</div>${storyFig(e)}</div>
@@ -1151,7 +1153,10 @@ function stoDraw(){
   if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});else if(foc)s.focus({preventScroll:true});
 }
 function stoClose(){const inside=$('sto').contains(document.activeElement);stoOpen=false;stoDraw();if(inside)tiles[sel-1].focus({preventScroll:true})}
-document.addEventListener('keydown',v=>{if(v.key==='Escape'&&stoOpen&&mode==='story')stoClose()});
+document.addEventListener('keydown',v=>{if(!stoOpen||mode!=='story')return;if(v.key==='Escape')return stoClose();
+  const s=$('sto');if(v.key!=='Tab'||s.getAttribute('aria-modal')!=='true')return;
+  const f=[...s.querySelectorAll('button:not(:disabled),a[href],summary')].filter(n=>n.offsetParent),a=document.activeElement,i=f.indexOf(a);
+  if(v.shiftKey?i<=0:i<0||i===f.length-1){v.preventDefault();f[v.shiftKey?f.length-1:0].focus()}});
 const SECLV={lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
 const SECT=[['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
@@ -1171,7 +1176,7 @@ function secWire(){
 info.addEventListener('scroll',secMark,{passive:true});addEventListener('scroll',secMark,{passive:true});
 const panelTop=()=>{info.scrollTop=0;secMark()};
 function pick(z,focus){
-  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;if(mode==='story')stoOpen=true;paint();show();panelTop();
+  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;if(mode==='story')stoOpen=true;paint();show();panelTop();$('noresT').textContent=E[z-1].name; // said aloud by screen readers instead of the whole panel
   if(focus)tiles[z-1].focus();
 }
 
@@ -1225,7 +1230,8 @@ $('noresB').addEventListener('click',()=>{q.value='';paint();q.focus()});
 q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.value.trim());if(!qs)return;const e=E.map(e=>[rank(e,qs),e]).filter(c=>c[0]).sort((a,b)=>b[0]-a[0]||a[1].z-b[1].z).map(c=>c[1])[0];if(e)pick(e.z)});
 
 // The address after # holds the whole view, such as #sulfur&view=state&t=1500 (older links with only an element still work)
-const SITE='https://zsolt-szekeres.github.io/periodic-table/';
+// links point to this copy where it has an address of its own, otherwise to the public page
+const SITE=/(^localhost|^127\.0\.0\.1|\.github\.io)$/.test(location.hostname)?location.origin+location.pathname:'https://zsolt-szekeres.github.io/periodic-table/';
 let pairSet=false;
 function toHash(){
   const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];
@@ -1265,7 +1271,7 @@ function fromHash(){
     }
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
-  T=n('t',0,6000)??T;YEAR=n('year',1600,2026)??YEAR;
+  T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
   const i=n('isotope',1,400);if(i!=null)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }

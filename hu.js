@@ -184,7 +184,7 @@ window.HU_UI={
 // keys
 'Element categories':'Elemkategóriák','Tap a category to pick it out.':'Koppints egy kategóriára a kiemeléséhez.',
 'Photographs of the elements':'Az elemek fényképei',
-'{0} of 118 elements have a freely licensed photo. Hatched ones were never made in visible amounts, or no free photo exists. Click any element for its photos in each phase.':'A 118 elemből {0} elemről van szabadon felhasználható fotó. A csíkozottakat sosem állították elő látható mennyiségben, vagy nincs róluk szabad kép. Kattints egy elemre a különböző halmazállapotú fotóiért.',
+'{0} of 118 elements have a freely licensed photo of the element itself. Hatched ones were never made in visible amounts, or no such free photo exists. Click any element for its photos in each phase.':'A 118 elemből {0} elemről van szabadon felhasználható fotó, amelyen maga az elem látszik. A csíkozottakat sosem állították elő látható mennyiségben, vagy nincs róluk ilyen szabad kép. Kattints egy elemre a különböző halmazállapotú fotóiért.',
 'Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.':'A pöttyös csempék gázok; a forró szilárd anyagok és folyadékok izzanak. Csíkozott: nagyobb mennyiségben még senki sem látta, vagy nem ismert a halmazállapota.',
 'Standard reduction potential, volts':'Standardpotenciál, volt','−3.04 lithium: gives electrons away':'−3,04 lítium: leadja az elektronokat','+2.87 fluorine: grabs them':'+2,87 fluor: magához rántja őket',
 'Each element can reduce the oxidised forms of those to its right and oxidise the reduced forms of those to its left. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.':'A skálán minden elem redukálja a tőle jobbra állók oxidált alakját, és oxidálja a tőle balra állók redukált alakját. Kék: erős redukálószerek, piros: erős oxidálószerek. Szürke: nincs egyszerű redoxipár.',
@@ -609,7 +609,7 @@ window.HU_UI={
 "Hardness (Mohs)":"Keménység (Mohs)",
 "Chemical hardness, eV":"Kémiai keménység, eV",
 "1.008 hydrogen":"1,008 hidrogén",
-"295 oganesson":"295 oganesszon",
+"295 oganesson":"295 oganeszon",
 "0.2 caesium":"0,2 cézium",
 "10 diamond":"10 gyémánt",
 "1.7 caesium":"1,7 cézium",

@@ -99,7 +99,7 @@ function cum(P){const c=[0];for(let i=1;i<GN;i++)c.push(c[i-1]+(P[i]**2*rAt(i)+P
 function rOf(c,u){let i=c.findIndex(v=>v>=u);if(i<1)i=1;const f=(u-c[i-1])/((c[i]-c[i-1])||1);return Math.exp(GA+GS*(i-1+f))}
 const subs=e=>Object.keys(D.O[e.z]||{}).sort(key);
 let loading=false;
-function need(){if(window.ORBITALS||loading)return;loading=true;const s=document.createElement('script');s.src='orbitals.js';s.onload=()=>{loading=false;again()};s.onerror=()=>{loading=false;s.remove();const c=document.getElementById('qerr');if(c)c.textContent=tr('The orbitals could not be loaded.')};document.head.append(s)}
+function need(){if(window.ORBITALS||loading)return;loading=true;const s=document.createElement('script');s.src='orbitals.js?v=19898700';s.onload=()=>{loading=false;again()};s.onerror=()=>{loading=false;s.remove();const c=document.getElementById('qerr');if(c)c.textContent=tr('The orbitals could not be loaded.')};document.head.append(s)}
 const pm=v=>{const p=v*A0;return(p<1?dec(p.toFixed(2)):p<10?dec(p.toFixed(1)):Math.round(p))+' pm'};
 function orbTab(e){
   const K=subs(e);if(!orb||!K.includes(orb))orb=e.z===1?'1s':blockSub(e);if(!K.includes(orb))orb=K[K.length-1];
@@ -132,7 +132,7 @@ function radFig(e){
 function ladFig(e){
   const K=subs(e),W=364,H=e.z===1?150:190,v=k=>{const o=D.O[e.z][k],l=LN.indexOf(k[1]);return(o.e.length>1?(o.e[0]*l+o.e[1]*(l+1))/(2*l+1):o.e[0])*-HA},V=K.map(v),lo=Math.log10(Math.min(...V))-.12,hi=Math.log10(Math.max(...V))+.12,y=x=>8+(Math.log10(x)-lo)/(hi-lo)*(H-34),cw=(W-50)/4,T=[];
   for(let k=Math.ceil(lo);k<=hi;k++)T.push(k);
-  const lab=[];return`<h4>${tr('Orbital energies')}</h4><svg class="qs lad" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Orbital energies of {0}',e.name)}">
+  const lab=[];return`<h4>${tr('Orbital energies')}</h4><svg class="qs qlad" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Orbital energies of {0}',e.name)}">
   ${T.map(k=>`<path d="M46 ${y(10**k).toFixed(1)}H${W}" class="g"/><text x="41" y="${(y(10**k)+4).toFixed(1)}" text-anchor="end">−${k<0?dec(10**k):k<4?10**k:'10'+supN(k)}</text>`).join('')}
   ${K.map((k,i)=>{const c=LN.indexOf(k[1]),x=50+c*cw,Y=y(V[i]),near=lab.find(q=>q[0]===c&&Math.abs(q[1]-Y)<11);lab.push([c,Y]);return`<g data-qo="${k}" class="${k===orb?'on':''}"><rect x="${x}" y="${(Y-7).toFixed(1)}" width="${cw-6}" height="14" fill="transparent"/><path d="M${x} ${Y.toFixed(1)}h${cw-34}" style="stroke:${BC[k[1]]}"/><text x="${x+cw-29+(near?0:0)}" y="${(Y+(near&&near[1]<Y?8:near?-1:4)).toFixed(1)}">${k}</text></g>`}).join('')}
   ${[...LN].map((s,c)=>K.some(k=>k[1]===s)?`<text x="${50+c*cw+(cw-34)/2}" y="${H-6}" text-anchor="middle">${s}</text>`:'').join('')}</svg><p class="note">${tr('In eV below a free electron, logarithmic scale. Deepest at the bottom; tap one to see it.')}</p>`;

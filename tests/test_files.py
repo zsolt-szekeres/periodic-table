@@ -30,3 +30,14 @@ def test_source_table_is_well_formed():
     assert all(r['value'] and r['symbol'] and 1 <= int(r['Z']) <= 118 for r in rows)
     keys = [(r['Z'], r['property'], r['note'] if r['property'] == 'standard reduction potential' else '') for r in rows]
     assert len(set(keys)) == len(keys), 'the same property is listed twice for an element'
+
+
+def test_orbitals_stamp_is_current():
+    """quantum.js loads orbitals.js on demand, with the same kind of stamp."""
+    stamp = re.search(r"orbitals\.js\?v=(\w+)", (ROOT / 'quantum.js').read_text(encoding='utf-8'))[1]
+    assert stamp == hashlib.sha1((ROOT / 'orbitals.js').read_bytes()).hexdigest()[:8], 'run python3 tools/stamp.py'
+
+
+def test_one_spelling_of_sulfur():
+    names = [p.name for p in ROOT.glob('*.js') if re.search('sulph', p.read_text(encoding='utf-8'), re.I)]
+    assert not names

@@ -7,6 +7,12 @@ tag = re.compile(r'<script src="([\w-]+\.js)(?:\?v=\w+)?">')
 def stamp(m):
     h = hashlib.sha1((root / m[1]).read_bytes()).hexdigest()[:8]
     return f'<script src="{m[1]}?v={h}">'
+# quantum.js loads orbitals.js itself, so that link is stamped first
+quantum = root / 'quantum.js'
+old = quantum.read_text(encoding='utf-8')
+new = re.sub(r"orbitals\.js\?v=\w+", 'orbitals.js?v=' + hashlib.sha1((root / 'orbitals.js').read_bytes()).hexdigest()[:8], old)
+if new != old:
+    quantum.write_text(new, encoding='utf-8')
 text = page.read_text(encoding='utf-8')
 new = tag.sub(stamp, text)
 if new != text:

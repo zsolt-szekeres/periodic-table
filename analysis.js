@@ -28,7 +28,7 @@ const PR={
  cm:['Molar heat capacity','J/(mol·K)',e=>e.cp?e.cp*mass(e):null,0,null,['cp','mass']],
  cond:['Electrical conductivity','MS/m',e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
  mohs:['Mohs hardness','',e=>e.mohs],
- crust:['Abundance','mg/kg',e=>pos(e.crust),1],
+ crust:['Abundance','mg/kg',e=>pos(e.crust),1,e=>A.est('crust',e)],
  price:['Price, Dec 2026','USD/kg',e=>A.price(e),1,e=>A.priceOld(e)],
  year:['Year of discovery','',e=>e.yr||null]};
 const KEYS=Object.keys(PR),canLog=k=>!['z','redox','year','ea','mohs','en'].includes(k);
@@ -57,7 +57,7 @@ let S={q:0,x:'crust',y:'price',c:'type',s:'',lx:1,ly:1,fit:0},pickSet=null,cls=n
 const setQ=i=>{const q=QS[i];S={...S,q:i,x:q.x,y:q.y,c:q.c,s:'',lx:+!!PR[q.x][3],ly:+!!PR[q.y][3]};pickSet=cls=null};
 const val=(k,e)=>{const v=PR[k][2](e);return v==null||Number.isNaN(v)?null:v};
 const ok=e=>{const x=val(S.x,e),y=val(S.y,e);return x!=null&&y!=null&&(!S.lx||x>0)&&(!S.ly||y>0)&&!(S.q!=null&&y<QS[S.q].min)};
-const nm=k=>tr(PR[k][0]),show=(k,e)=>{const v=val(k,e);if(v==null)return'—';const n=k==='year'||k==='z'?String(v):Math.abs(v)>=1000?Math.round(v).toLocaleString(A.lang()):dec(+v.toPrecision(3)).replace('-','−').replace(/e.(\d+)$/,'·10⁻$1');return n+(PR[k][1]?' '+PR[k][1]:'')+(PR[k][4]&&PR[k][4](e)?` (${tr('estimate')})`:'')};
+const nm=k=>tr(PR[k][0]),show=(k,e)=>{const v=val(k,e);if(v==null)return'—';const n=k==='year'||k==='z'?String(v):Math.abs(v)>=1000?Math.round(v).toLocaleString(A.lang()):dec(+v.toPrecision(3)).replace('-','−').replace(/e.(\d+)$/,(m,n)=>'·'+A.pow10(-n));return n+(PR[k][1]?' '+PR[k][1]:'')+(PR[k][4]&&PR[k][4](e)?` (${tr('estimate')})`:'')};
 const rank=v=>{const i=v.map((x,k)=>[x,k]).sort((a,b)=>a[0]-b[0]),r=[];for(let a=0;a<i.length;){let b=a;while(b+1<i.length&&i[b+1][0]===i[a][0])b++;for(let k=a;k<=b;k++)r[i[k][1]]=(a+b)/2;a=b+1}return r};
 const corr=(a,b)=>{const n=a.length,m=v=>v.reduce((s,x)=>s+x,0)/n,p=m(a),q=m(b);let u=0,v=0,w=0;a.forEach((x,i)=>{u+=(x-p)*(b[i]-q);v+=(x-p)**2;w+=(b[i]-q)**2});return u/Math.sqrt(v*w)};
 function ticks(lo,hi,log){
@@ -77,14 +77,14 @@ function scat(box){
   const X=P.map(e=>fx(val(S.x,e))),Y=P.map(e=>fy(val(S.y,e)));
   const rng=(v,extra)=>{let a=Math.min(...v,...extra),z=Math.max(...v,...extra);const p=(z-a)*.045||1;return[a-p,z+p]};
   const q=S.q!=null&&QS[S.q],ref=q&&q.ref;
-  const[x0,x1]=rng(X,[]),[y0,y1]=rng(Y,ref?[0]:[]),px=v=>l+(v-x0)/(x1-x0)*(W-l-r),py=v=>t+(y1-v)/(y1-y0)*(Hh-t-b);
+  const[x0,x1]=rng(X,[]),[y0,y1]=rng(Y,ref?[...(S.ly?[]:[0]),fy(ref)]:[]),px=v=>l+(v-x0)/(x1-x0)*(W-l-r),py=v=>t+(y1-v)/(y1-y0)*(Hh-t-b);
   let rad=()=>R,nos=()=>false;if(S.s){const g=e=>{const v=val(S.s,e);return v==null?null:PR[S.s][3]&&v>0?Math.log10(v):v},V=P.map(g).filter(v=>v!=null&&isFinite(v)),a=Math.min(...V),z=Math.max(...V);rad=e=>{const v=g(e);return v==null||!isFinite(v)?4.5:R*.75+R*1.35*Math.sqrt((v-a)/(z-a||1))};nos=e=>{const v=g(e);return v==null||!isFinite(v)}}
   geo={W,Hh,l,r,t,b,P,pts:P.map((e,i)=>[px(X[i]),py(Y[i])])};
   const xy=i=>geo.pts[i].map(v=>v.toFixed(1)),ord=P.map((e,i)=>i).sort((a,b)=>(P[a].z===A.sel())-(P[b].z===A.sel())||off(P[b])-off(P[a])||rad(P[b])-rad(P[a]));
   let line='';if(q&&q.line){let d='',last=-1;P.forEach((e,i)=>{d+=(e.z===last+1?'L':'M')+xy(i).join(' ');last=e.z});line=`<path d="${d}" class="ln"/>`}
   if(S.fit&&P.length>2){const n=P.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let u=0,v=0;X.forEach((x,i)=>{u+=(x-mx)*(Y[i]-my);v+=(x-mx)**2});const k=u/v,f=x=>my+k*(x-mx);line+=`<path d="M${px(x0)} ${py(f(x0))}L${px(x1)} ${py(f(x1))}" class="fit" clip-path="url(#anc)"/>`}
-  if(ref)line+=`<path d="M${l} ${py(ref)}H${W-r}" class="fit"/><text x="${W-r-4}" y="${py(ref)-6}" text-anchor="end" class="rf">3R</text>`;
-  if(q&&q.eq)line+=`<path d="M${px(Math.max(x0,y0))} ${py(Math.max(x0,y0))}L${px(Math.min(x1,y1))} ${py(Math.min(x1,y1))}" class="fit"/><text x="${px(Math.min(x1,y1))-36}" y="${py(Math.min(x1,y1))+14}" text-anchor="end" class="rf">${L2('same size','egyforma')}</text>`;
+  if(ref)line+=`<path d="M${l} ${py(fy(ref))}H${W-r}" class="fit"/><text x="${W-r-4}" y="${py(fy(ref))-6}" text-anchor="end" class="rf">3R</text>`;
+  if(q&&q.eq&&!S.lx===!S.ly)line+=`<path d="M${px(Math.max(x0,y0))} ${py(Math.max(x0,y0))}L${px(Math.min(x1,y1))} ${py(Math.min(x1,y1))}" class="fit"/><text x="${px(Math.min(x1,y1))-36}" y="${py(Math.min(x1,y1))+14}" text-anchor="end" class="rf">${L2('same size','egyforma')}</text>`;
   const lb=new Set(),got=[];[...ord].reverse().forEach(i=>{if(off(P[i])||nos(P[i]))return;const[x,y]=geo.pts[i];if(got.some(g=>Math.abs(g[0]-x)<R*1.75&&Math.abs(g[1]-y)<R*1.75))return;got.push([x,y]);lb.add(i)});
   ord.sort((a,b)=>lb.has(a)-lb.has(b));
   const dots=ord.map(i=>{const e=P[i],h=PR[S.x][4]&&PR[S.x][4](e)||PR[S.y][4]&&PR[S.y][4](e),c=colOf(e),k=rad(e),s=e.z===A.sel(),[x,y]=xy(i);const st=h?`fill:var(--bg);stroke:${c};stroke-width:2.2`:`fill:${c}`,d=s?7:5.5;return`<g data-z="${e.z}" class="${off(e)?'dim':''}${s?' sel':''}${lb.has(i)?'':' nl'}${nos(e)?' ns':''}">${nos(e)?`<path d="M${x} ${y-d}L${+x+d} ${y}L${x} ${+y+d}L${x-d} ${y}Z" style="${st}"/>`:`<circle cx="${x}" cy="${y}" r="${(s?k+2:k).toFixed(1)}" style="${st}"/>`}<text x="${x}" y="${(+y+3.6).toFixed(1)}" class="${h?'h':''}">${e.s}</text></g>`}).join('');
@@ -211,7 +211,7 @@ function bond(box){
   const inPair=c=>p.x!=null&&(c.a===p.a&&c.b===p.b||c.a===p.b&&c.b===p.a);
   const lab=BD.map((c,i)=>i).sort((i,j)=>inPair(BD[j])-inPair(BD[i])||!!BD[j].ne-!!BD[i].ne).map(i=>{const c=BD[i],[x,y]=geo.pts[i],w=c.f.length*7+2;for(const[dx,dy]of[[0,-R-5],[0,R+12],[w/2+R+2,4],[-w/2-R-2,4]]){const X=x+dx,Y=y+dy;if(X-w/2<l||X+w/2>W-2||hitB(X,Y-4,w))continue;used.push([X,Y-4,w]);return`<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" text-anchor="middle" class="fl${kind&&c.k!==kind?' dim':''}">${svgF(c.f)}</text>`}return''}).join('');
   const gr=(id,[x,y],c)=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${(W-l-r)*.62}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
-  const bl=[[1.45,lim(1.45)],[3.12,lim(3.12)]];
+  const bl=[(.3+1.58)/1.4,(7.96-.3)/2.6].map(a=>[a,lim(a)]); // where it meets the sides y=2(x−0.79) and y=2(3.98−x)
   box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(tr('Map of bond types: average electronegativity across, difference up'))}"><defs>${gr('gm',M,'#ffd24a')}${gr('gc',C,'#5aa7ff')}${gr('gi',I,'#ff6f5e')}</defs>
   ${[0,1,2,3].map(k=>`<path d="M${l} ${py(k)}H${W-r}" class="g"/><text x="${l-7}" y="${py(k)+4}" text-anchor="end">${k}</text>`).join('')}${[1,2,3,4].map(k=>`<text x="${px(k)}" y="${Hh-b+16}" text-anchor="middle">${k}</text>`).join('')}
   <path d="${tri}" fill="url(#gm)"/><path d="${tri}" fill="url(#gc)"/><path d="${tri}" fill="url(#gi)"/><path d="${tri}" class="tri"/>
@@ -233,7 +233,7 @@ function bondInfo(){
     h=`<p><b>${p.a===p.b?p.a.name:`${p.a.name} + ${p.b.name}`}:</b> ${tr('average {0}, difference {1}. By its place on the map the bond is {2}; the ionic share is roughly {3}% (Pauling’s estimate).',f(p.x),f(p.y),`<b>${tr(VD[v][0])}</b>`,Math.round(100*(1-Math.exp(-p.y*p.y/4))))}</p>`
      +real.map(c=>`<p>${tr('In reality:')} <b>${chem(c.f)}</b>, ${L2(c.en,c.hu)}: ${tr(KD[c.k][0]).toLowerCase()}. ${c.ne?L2(c.ne,c.nh):''}</p>`).join('')}
   return`<div class="chips">${Object.keys(KD).map(k=>`<button class="chip" data-kd="${k}" aria-pressed="${kind===k}" style="background:${KD[k][1]}">${tr(KD[k][0])} ${BD.filter(c=>c.k===k).length}</button>`).join('')}</div>${h}
-  <p class="note">${tr('Dots are real substances, coloured by how they really behave. The dashed line and the colours of the background are a rule of thumb, which is right for {0} of these {1}. Two metals count as metallic unless they differ by more than 1.7. There is no sharp border, and the map ignores how many atoms of each element take part.',n,BD.length)} ${tr('In the table below, each element shows the bond it would form with {0}.',p.a.name)}</p>`;
+  <p class="note">${tr('Dots are real substances, coloured by how they really behave. The dashed line and the colours of the background are a rule of thumb, which is right for {0} of these {1}. Two metals count as metallic unless they differ by more than 1.7. There is no sharp border, and the map ignores how many atoms of each element take part.',n,BD.length)} ${p.a.en==null?'':tr('In the table below, each element shows the bond it would form with {0}.',p.a.name)}</p>`;
 }
 /* ---------- shared ---------- */
 const SM=window.SIMILAR({...A,show:(k,e)=>show(k,e),name:k=>nm(k)});
@@ -285,8 +285,8 @@ return{draw,BD,agree,QS,KEYS,
   val:(m,e)=>m==='sim'?SM.val(e):'',
   text:(m,e)=>{if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
   dim:(m,e)=>m==='sim'?false:m==='scat'?off(e):bv(e)==null,
-  hash:m=>m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],S.q==null&&(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
-  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||'');if(/^[1-9]$/.test(P.question||''))setQ(P.question-1);else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(P.x));S.ly=+(P.log.includes('y')&&canLog(P.y))}pickSet=cls=null}
+  hash:m=>m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
+  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||''),setL=()=>{if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(S.x));S.ly=+(P.log.includes('y')&&canLog(S.y))}};if(/^[1-9]$/.test(P.question||'')){setQ(P.question-1);setL()}else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};setL();pickSet=cls=null}
      if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');return S.q==null||S.s||S.fit?3:2}
      if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z}return 2},
   // the intermediate level has only the questions

@@ -47,3 +47,41 @@ def test_a_property_is_never_compared_with_itself(open_page):
 def test_weak_correlation_is_not_called_no_link(open_page):
     text = open_page('#iron&view=scat&x=z&y=ea&level=advanced').inner_text('#ana')
     assert 'no steady trend' in text and 'repeating pattern' in text
+
+
+def test_reference_line_follows_the_log_scale(open_page):
+    """Dulong and Petit's 3R stays among the dots, and the scales survive in the link."""
+    page = open_page('#iron&view=scat&level=advanced&question=7&log=y')
+    assert page.get_attribute('#ana [data-a=ly]', 'aria-pressed') == 'true'
+    top, bottom, line = page.evaluate("()=>{const y=[...document.querySelectorAll('#ana svg circle')].map(c=>+c.getAttribute('cy'));return[Math.min(...y),Math.max(...y),+document.querySelector('#ana svg .fit').getAttribute('d').match(/ ([\\d.-]+)H/)[1]]}")
+    assert top < line < bottom
+    page.click('#ana [data-a=lx]')
+    page.wait_for_function("location.hash.includes('log=xy')")
+
+
+def test_same_size_line_needs_equal_scales(open_page):
+    page = open_page('#iron&view=scat&level=advanced&question=9')
+    assert page.locator('#ana svg .fit').count() == 1
+    page.click('#ana [data-a=lx]')
+    assert page.locator('#ana svg .fit').count() == 0
+    page.click('#ana [data-a=ly]')
+    assert page.locator('#ana svg .fit').count() == 1
+
+
+def test_powers_of_ten_are_raised(open_page):
+    page = open_page('#astatine&view=scat&level=advanced&x=z&y=crust')
+    page.locator('#ana svg g[data-z="85"] circle').scroll_into_view_if_needed()
+    spot = page.evaluate("()=>{const g=document.querySelector('#ana svg g[data-z=\"85\"] circle').getBoundingClientRect();return[g.x+g.width/2,g.y+g.height/2]}")
+    page.mouse.move(5, 5)
+    page.mouse.move(*spot)
+    page.wait_for_function("document.getElementById('tip').textContent")
+    assert '10⁻²⁰' in page.inner_text('#tip')
+
+
+def test_dashed_border_stays_inside_the_bond_triangle(open_page):
+    page = open_page('#sodium&view=bond&level=intermediate')
+    inside = page.evaluate("""()=>{const p=[...document.querySelectorAll('#ana svg path')],n=d=>(d.match(/-?[\\d.]+/g)||[]).map(Number),
+      t=p.map(x=>x.getAttribute('d')).find(d=>/Z$/.test(d)&&n(d).length===6),l=p.find(x=>x.classList.contains('fit')||getComputedStyle(x).strokeDasharray!=='none');
+      const [ax,ay,bx,by,cx,cy]=n(t),side=(x,y)=>[[ax,ay,cx,cy],[bx,by,cx,cy]].map(([a,b,c,d])=>Math.abs((c-a)*(y-b)-(d-b)*(x-a))/Math.hypot(c-a,d-b)),q=n(l.getAttribute('d'));
+      return[Math.min(...side(q[0],q[1])),Math.min(...side(q.at(-2),q.at(-1)))]}""")
+    assert max(inside) < 1.5
