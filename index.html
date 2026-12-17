@@ -281,15 +281,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
 <script src="hu.js?v=1e7f885e"></script>
-<script src="about.js?v=72dd6f35"></script>
+<script src="about.js?v=7f960f25"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=31d6ce90"></script>
+<script src="stories-en.js?v=8e9a9d99"></script>
 <script src="economy.js?v=6694c9a9"></script>
+<script src="history.js?v=e7a26742"></script>
 <script src="health.js?v=88a605d2"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=b52675a6"></script>
+<script src="stories-hu.js?v=8175893e"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -724,9 +725,9 @@ const priceRow=e=>{const p=pr(e);return p?`${prNow(p)?'':'~'}${priceL(p[0])}<sma
 // is the chapter checked against linked sources, or general knowledge? Shown beside its title
 const mark=(n,all)=>`<small class="mk0${n?' ok':''}">${!n?tr('general knowledge'):n<all?tr('{0} of {1} sentences sourced',n,all):tr('sourced')}</small>`;
 const srcN=(s,k0=0)=>s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${tr('Source')} ${k0+i+1}">${k0+i+1}</a>`).join(', ');
-// the health chapter, with the sources after each sentence (health.js)
-const sentences=t=>t.split(/(?<=[.!?]) (?=[A-ZÁÉÍÓÖŐÚÜŰ])/);
-function healthP(e,t){const H=(window.HEALTH_SRC||{})[e.s];if(!H)return[t,mark(0)];let k=0;const L=sentences(t),n=L.filter((_,i)=>(H[i]||[]).length).length;
+// a chapter with the sources after each sentence (health.js, history.js)
+const sentences=t=>t.split(/(?<=[.!?])(?<! [IVX]+\.) (?=[A-ZÁÉÍÓÖŐÚÜŰ])|(?<=[a-záéíóöőúüű]{3}[.!?]) (?=\d)/);
+function srcP(S,e,t){const H=(S||{})[e.s];if(!H)return[t,mark(0)];let k=0;const L=sentences(t),n=L.filter((_,i)=>(H[i]||[]).length).length;
   return[L.map((x,i)=>{const s=H[i]||[];if(!s.length)return x;const r=`${x}<sup class="rf0">${srcN(s,k)}</sup>`;k+=s.length;return r}).join(' '),mark(n,L.length)]}
 function bioFig(e){
   const B=window.BIO;if(!B)return'';const s=B.src[e.s]||[];
@@ -1035,7 +1036,7 @@ function storyFig(e){
   return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?healthP(e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
+  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
   <p class="note">${tr('Written by Claude from general knowledge, except where a source is linked. Not medical advice.')}</p></section>`;
 }
 function latFig(e){

@@ -123,3 +123,16 @@ def test_source_button_opens_the_right_entry(open_page, mode, heading):
     page = open_page(f'#iron&view={mode}&level=advanced')
     page.evaluate("document.getElementById('srcb').click()")
     assert page.evaluate('document.activeElement.textContent') == heading
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_history_sources_stand_after_their_sentences(open_page, lang):
+    """The label beside the chapter counts as many sentences as history.js lists, and every listed link is there."""
+    page = open_page('#lead&view=story', lang)
+    rows = page.evaluate('''()=>Object.entries(window.HISTORY_SRC).map(([s,L])=>{const e=TEST.E.find(e=>e.s===s);document.querySelector(`.tile[data-z="${e.z}"]`).click();
+      const d=[...document.querySelectorAll('#sto .story>div')].filter(x=>x.querySelector('h4 .mk0'))[2];
+      return[s,(d.querySelector('.mk0').textContent.match(/\\d+/g)||[]).map(Number).sort((a,b)=>a-b),d.querySelectorAll('sup').length,d.querySelectorAll('sup a').length,L.length,L.filter(x=>x.length).length,L.flat().length]})''')
+    assert len(rows) == 20
+    for symbol, label, marks, links, sentences, sourced, listed in rows:
+        assert (symbol, marks, links) == (symbol, sourced, listed)
+        assert (symbol, label) == (symbol, [] if sourced == sentences else [sourced, sentences])
