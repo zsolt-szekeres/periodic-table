@@ -96,3 +96,19 @@ def test_story_keeps_the_focus_on_a_phone(open_page):
     page.keyboard.press('Shift+Tab')
     assert all(inside) and page.evaluate("document.getElementById('sto').contains(document.activeElement)")
     assert open_page('#gold&view=story').get_attribute('#sto', 'aria-modal') == 'false'
+
+
+def test_health_sources_stand_after_their_sentences(open_page):
+    """Both languages have as many sentences as health.js has entries; only the Hungarian text has a remark on arsenic in local wells."""
+    found = {}
+    for lang in ('en', 'hu'):
+        page = open_page('#lead&view=story', lang)
+        found[lang] = page.evaluate('''()=>{const o={};for(const s of Object.keys(window.HEALTH_SRC)){const e=TEST.E.find(e=>e.s===s);document.querySelector(`.tile[data-z="${e.z}"]`).click();
+          const p=[...document.querySelectorAll('#sto .story>div')].pop().querySelector('p');
+          o[s]=[p.textContent.replace(/\\d\\.\\d/g,'0').split(/[.!?][\\d, ]*(?: |$)/).filter(x=>x.trim()).length,p.querySelectorAll('sup a').length,window.HEALTH_SRC[s].length,window.HEALTH_SRC[s].flat().length]}return o}''')
+    wrong = []
+    for lang, rows in found.items():
+        for symbol, (sentences, links, entries, listed) in rows.items():
+            if links != listed or (sentences != entries and not (symbol == 'As' and lang == 'en')):
+                wrong.append((lang, symbol, sentences, entries, links, listed))
+    assert not wrong

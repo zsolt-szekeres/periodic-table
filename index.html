@@ -204,7 +204,7 @@ aside section{scroll-margin-top:60px}
 #sto:focus{outline:none}#sto:focus-visible{outline:3px solid #4b7bff;outline-offset:-3px}
 .sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--panel);margin:0 -26px;padding:16px 26px 14px;border-bottom:1px solid var(--line)}
 .sh .bt{width:62px;height:62px;padding:6px 8px;border-radius:12px;font-size:12px}.sh .bt b{font-size:26px}.sh h2{margin:0;font-size:30px;line-height:1.1}.sh p{margin:2px 0 0;color:var(--mute)}.sh>button{margin-left:auto;width:46px;min-height:46px;font-size:18px;padding:0}
-.sb{display:grid;gap:22px;padding:20px 0 24px}.sb .hero{margin:0}.sb .story{display:grid;gap:18px}.sb .story>div>h4{font-size:17px;margin-bottom:4px}.eco p+p{margin-top:6px!important}.sb .story>div>p{font-size:17px;line-height:1.6;max-width:62ch}
+.mk0{font-weight:500;font-size:12px;color:var(--mute);white-space:nowrap;margin-left:4px}.mk0.ok::before{content:'✓ '}.mk0.ok{color:var(--ink)}.rf0{font-size:11px;line-height:0;margin-left:2px}.rf0 a{color:inherit;padding:4px 2px}.sb{display:grid;gap:22px;padding:20px 0 24px}.sb .hero{margin:0}.sb .story{display:grid;gap:18px}.sb .story>div>h4{font-size:17px;margin-bottom:4px}.eco p+p{margin-top:6px!important}.sb .story>div>p{font-size:17px;line-height:1.6;max-width:62ch}
 @container(min-width:680px){.sb{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.sp{position:sticky;top:112px}.sb .hero img{aspect-ratio:4/5;max-height:none}}
 @media(max-width:700px){#sto{inset:0;width:auto;border:0;border-radius:0;padding:0 16px 20px}.sh{margin:0 -16px;padding:10px 16px}html:has(#sto:not([hidden])){overflow:hidden}}
 #stoB{justify-self:start}#sto>.nav{position:sticky;bottom:-22px;z-index:2;background:var(--panel);margin:0 -26px -22px;padding:12px 26px 16px;border-top:1px solid var(--line)}@media(max-width:700px){#sto>.nav{bottom:-20px;margin:0 -16px -20px;padding:10px 16px 14px}}
@@ -280,15 +280,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=5df98d7f"></script>
-<script src="about.js?v=92c47264"></script>
+<script src="hu.js?v=1e7f885e"></script>
+<script src="about.js?v=41a8da1f"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=99590efb"></script>
+<script src="stories-en.js?v=131d153f"></script>
 <script src="economy.js?v=6694c9a9"></script>
+<script src="health.js?v=287e98bb"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=db6b21c1"></script>
+<script src="stories-hu.js?v=e13ec624"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -720,9 +721,16 @@ const priceL=v=>fmt(v,v<.1?3:v<10?2:v<100?1:0)+' USD/kg';
 const prD=d=>{const[y,m,k]=d.split('-');return m?new Intl.DateTimeFormat(lang==='hu'?'hu':'en-GB',{year:'numeric',month:'long',...(k?{day:'numeric'}:{}),timeZone:'UTC'}).format(new Date(Date.UTC(+y,m-1,+(k||1)))):y==='2026'?y:tr('{0} average',y)};
 const prSrc=n=>{const u=(window.PRICE_SRC||{})[n];return u?`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${n}</a>`:n};
 const priceRow=e=>{const p=pr(e);return p?`${prNow(p)?'':'~'}${priceL(p[0])}<small>${tr(p[1])}, ${prSrc(p[2])}, ${prD(p[3])}${p[4]?`; ${tr('in China: {0}',priceL(p[4]))}`:''}</small>`:`— <small>${tr('no public market price found')}</small>`};
+// is the chapter checked against linked sources, or general knowledge? Shown beside its title
+const mark=(n,all)=>`<small class="mk0${n?' ok':''}">${!n?tr('general knowledge'):n<all?tr('{0} of {1} sentences sourced',n,all):tr('sourced')}</small>`;
+const srcN=(s,k0=0)=>s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${tr('Source')} ${k0+i+1}">${k0+i+1}</a>`).join(', ');
+// the health chapter, with the sources after each sentence (health.js)
+const sentences=t=>t.split(/(?<=[.!?]) (?=[A-ZÁÉÍÓÖŐÚÜŰ])/);
+function healthP(e,t){const H=(window.HEALTH_SRC||{})[e.s];if(!H)return[t,mark(0)];let k=0;const L=sentences(t),n=L.filter((_,i)=>(H[i]||[]).length).length;
+  return[L.map((x,i)=>{const s=H[i]||[];if(!s.length)return x;const r=`${x}<sup class="rf0">${srcN(s,k)}</sup>`;k+=s.length;return r}).join(' '),mark(n,L.length)]}
 function bioFig(e){
   const B=window.BIO;if(!B)return'';const s=B.src[e.s]||[];
-  return`<div class="bio"><h4>${tr('In the living world')}</h4><p>${(B[lang][e.s]||B[lang]['=']).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}${s.length?` <small>${tr('Sources')}: ${s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(', ')}</small>`:''}</p></div>`;
+  return`<div class="bio"><h4>${tr('In the living world')} ${s.length?`<small class="mk0 ok">${tr('main claim sourced')}</small>`:mark(0)}</h4><p>${(B[lang][e.s]||B[lang]['=']).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}${s.length?` <small>${tr('Sources')}: ${s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(', ')}</small>`:''}</p></div>`;
 }
 function econFig(e){
   const C=window.ECON&&window.ECON[lang];if(!C)return'';const t=C[e.s]||'=',p=pr(e);
@@ -775,7 +783,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:7,ion:8,vdw:9,met:10,vol:10,crust:11,redox:12,ox:13,year:14,cp:15,cond:15,price:16,mohs:17,eta:17,mag:18,lat:19,spin:20,blk:20,exc:20,rel:20,pol:20,bond:21,sim:22,org:23,haz:27,photo:24,look:25,story:25};
+const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:7,ion:8,vdw:9,met:10,vol:10,crust:11,redox:12,ox:13,year:14,cp:15,cond:15,price:16,mohs:17,eta:17,mag:18,lat:19,spin:20,blk:20,exc:20,rel:20,pol:20,bond:21,sim:22,org:23,haz:28,photo:24,look:25,story:25};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 function drawKey(){
@@ -1027,7 +1035,7 @@ function storyFig(e){
   return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]}</h4><p>${(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
+  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?healthP(e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
   <p class="note">${tr('Written by Claude from general knowledge, except where a source is linked. Not medical advice.')}</p></section>`;
 }
 function latFig(e){
