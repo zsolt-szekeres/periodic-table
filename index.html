@@ -182,6 +182,21 @@ aside section{scroll-margin-top:60px}
 #credits summary{cursor:pointer;min-height:32px;color:var(--ink)}
 #credits ul{columns:3 280px;padding-left:18px;margin:8px 0 0}
 .tile.hov{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+#qcv{display:block;width:100%;height:270px;border-radius:12px;background:var(--bg);touch-action:pan-y;cursor:grab}#qcv:active{cursor:grabbing}#qcv:focus-visible{outline:3px solid #4b7bff}
+.qw{height:270px;display:grid;place-items:center;color:var(--mute);background:var(--bg);border-radius:12px;padding:0 20px}
+.qbody{display:grid;gap:12px;margin-top:12px}.qbody p{margin:0}.qbody h4{margin:6px 0 -4px;font-size:15px}.qbody dd small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.qbody dl{grid-template-columns:1fr;gap:0}.qbody dt{margin-top:9px;font-size:14px}.qbody dd{font-weight:600}.qbody dd small{font-weight:400}
+.qn{gap:4px}.qn .sm{min-height:38px;padding:0 8px}.qo .sm{border-bottom:3px solid var(--c);min-width:40px}
+.qb{display:grid;gap:5px}.qc{font-weight:600}.qr{display:grid;grid-template-columns:30px 1fr;align-items:center;font-weight:700}.qr>div{display:flex;gap:3px}
+.qr i{width:34px;height:32px;border:1.5px solid var(--c);border-radius:5px;display:grid;grid-auto-flow:column;place-content:center;background:color-mix(in srgb,var(--c) 16%,var(--bg));font-style:normal}.qr i svg{width:30px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qt{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.qt>b{font-size:34px;line-height:1.1;font-weight:700}.qt sup,.qt sub{font-size:.55em;line-height:0}
+.qs{display:block;width:100%;height:auto}.qs text{font:500 12px Figtree,sans-serif;fill:var(--mute)}.qs .g{stroke:var(--line);fill:none}.qs .m{fill:none;stroke-width:2.2}.qs .o{fill:none;stroke-width:1;opacity:.6}.qs .nr{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.lad g{cursor:pointer}.lad g path{stroke-width:4}.lad g text{fill:var(--ink);font-weight:600}.lad .on rect{stroke:var(--ink);stroke-width:1.5;rx:4}
+.lev g{cursor:pointer}.lev text{fill:var(--ink);font-size:13px}.lev>text{fill:var(--mute);font-size:12px}.lev .t{font-weight:700}.lev .h{fill:transparent}.lev g:hover .h{fill:var(--bg)}.lev .on .h{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.lev .l{stroke-width:3.5}.lev .l.yes{stroke:#f2743a}.lev .l.weak{stroke:#c79a2b}.lev .l.no{stroke:#7b8494}.lev .f{stroke:var(--mute);opacity:.35}.lev .c{stroke:var(--mute);opacity:.6;fill:none}
+#qls{width:100%;font:500 15px Figtree,sans-serif;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.qx{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:12px}.sw{display:inline-block;width:26px;height:13px;border-radius:4px;vertical-align:-1px}
+.qk{border-radius:6px;padding:1px 7px;color:#16181c}.qk.yes{background:#ffb48a}.qk.weak{background:#f0cf6a}.qk.no{background:#c9ccd3}
 #trend{min-width:717px;margin-top:22px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
 #trend svg text{font:500 11.5px Figtree,sans-serif;fill:var(--mute)}#trend .nm{font-weight:700;fill:var(--ink)}#trend .nm.s{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
@@ -210,6 +225,7 @@ aside section{scroll-margin-top:60px}
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
@@ -231,6 +247,8 @@ aside section{scroll-margin-top:60px}
 <script src="stories-hu.js"></script>
 <script src="cells.js"></script>
 <script src="lattice.js"></script>
+<script src="quantum-data.js"></script>
+<script src="quantum.js"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -383,6 +401,7 @@ function config(z){
   const rest=Object.keys(full).filter(k=>!cm[k]||cm[k]!==full[k]).sort(sortK);
   return (core?`[${E[core-1].s}]`:'')+rest.map(k=>`${k}<sup>${full[k]-(cm[k]||0)}</sup>`).join(' ');
 }
+function plainFill(z){const m={};let left=z;for(const[n,l]of ORDER){if(!left)break;const k=Math.min(left,2*(2*l+1));m[n+L[l]]=k;left-=k}return m}
 function shells(z){const f=fill(z),out=[];for(const k in f){const n=+k[0];out[n-1]=(out[n-1]||0)+f[k]}return out}
 
 const BOUNDS=[0,2,10,18,36,54,86,118];
@@ -516,7 +535,16 @@ const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chi
 const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${grad(o.S||HEAT)}"></div><div class="scale"><span>${tr(o.lo)}</span><span>${tr(o.hi)}</span></div><p class="note">${tr(o.note)}</p>`,
   col:e=>{const v=o.get(e);return v==null?null:(o.S===DIV?divc:heat)(o.f(v))},val:e=>{const v=o.get(e);return v==null?'—':o.fmt(v)}});
 
+const QU=window.QUANTUM({tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
+const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
+  spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
+    col:e=>heat(QU.unp(e)/8.6),val:e=>String(QU.unp(e))},
+  blk:{key:()=>`<h2>${tr('Which kind of orbital is being filled')}</h2><div class="chips">${Object.entries(BLK).map(([k,n])=>`<span class="chip" style="background:${QU.BC[k]}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Tap an element to see its orbitals.')}</p>`,
+    col:e=>QU.BC[e.block],val:e=>{const k=QU.blockSub(e),n=fill(e.z)[k];return k+(n>1?sup(n):'')}},
+  exc:H({t:'Energy of the first excited state, eV (log scale)',get:e=>QU.gap(e),f:v=>(Math.log10(v)+1.6)/2.95,lo:'0.03 nickel',hi:'19.8 helium',note:'From the ground state to the next different state of the single atom (NIST). Noble gases hold out longest; many metals have states crowded together. Splitting of the ground state itself is left out.',fmt:v=>v<1?dec(v.toFixed(2)):dec(+v.toPrecision(3))}),
+  rel:H({t:'Relativistic shrinking of the outermost s orbital, %',get:e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)},f:v=>Math.sqrt(v/QRM),lo:'0 light atoms',get hi(){return`${Math.round(QRM)} ${QRT.name.toLowerCase()}`},note:'Near a heavy nucleus electrons move close to the speed of light, and s orbitals shrink. This gives gold its colour and keeps mercury liquid. Calculated for this page.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
+  pol:H({t:'Polarisability, atomic units (log scale)',get:e=>QU.pol(e),f:v=>(Math.log10(v)-.14)/2.47,lo:'1.4 helium',hi:'401 caesium',note:'How easily an electric field distorts the electron cloud. Large, loosely held atoms are the softest, which strengthens the weak attraction between molecules.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   cat:{key:()=>`<h2>${tr('Element categories')}</h2><div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${tr('Tap a category to pick it out.')}</p>`,
     col:e=>`var(--${e.cat})`,val:e=>e.name},
   lat:{key:()=>`<h2>${tr('Crystal lattice')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p>`,
@@ -555,6 +583,7 @@ const MODES={
     col:e=>e.yr<=YEAR?(e.yr===0?heat(0):heat((e.yr-1600)/426)):null,val:e=>yrS(e.yr),dim:e=>e.yr>YEAR}
 };
 
+const QRT=E.reduce((a,b)=>-(QU.contr(a)??0)>-(QU.contr(b)??0)?a:b),QRM=-QU.contr(QRT);
 const q=$('q');
 // other spellings and old names, by atomic number
 const ALIAS={11:'natrium',13:'aluminum',16:'sulphur',19:'kalium',26:'ferrum',29:'cuprum',41:'columbium',47:'argentum',50:'stannum',51:'stibium',55:'cesium',74:'wolfram',79:'aurum',80:'quicksilver hydrargyrum',82:'plumbum'};
@@ -568,11 +597,11 @@ function rank(e,qs){
   return own.includes(qs)?1:0;
 }
 // the value shown on a tile, spelled out with its unit, for the hover card and screen readers
-const UNIT={ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
+const UNIT={exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo')return'';
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'&&e.z>=100)||(mode==='ea'&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
@@ -601,7 +630,7 @@ function paint(){
   trendDraw();sync();
 }
 // Trend graph: the value shown on the tiles against atomic number. Each entry: value, logarithmic?, estimated?
-const TREND={redox:[e=>e.E0],en:[e=>e.en],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>e.z>=100],bp:[e=>e.bp],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
+const TREND={spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>e.z>=100],bp:[e=>e.bp],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
  crust:[e=>e.crust||null,1],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
@@ -927,7 +956,7 @@ function show(){
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
   <nav class="sn full" aria-label="${tr('Sections')}">${SECT.map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
-  ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):''}
+  ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${storyFig(e)}
   ${mode==='lat'?'':latFig(e)}
@@ -936,6 +965,7 @@ function show(){
    <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
    <dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd></dl></section>
+  ${QU.on(mode)?'':QU.fig(e)}
   ${mode==='ox'?'':oxFig(e)}
   ${redox(e)}
   ${mode==='iso'?'':isoFig(e)}
@@ -961,10 +991,10 @@ function show(){
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;pairSet=true;show();sync()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
-  latWire(e);oxWire(e);isoWire(e);secWire();
+  latWire(e);oxWire(e);QU.wire(e);isoWire(e);secWire();
   if(foc&&$(foc))$(foc).focus();
 }
-const SECT=[['story','Story'],['lattice','Lattice'],['atom','Atom'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
+const SECT=[['story','Story'],['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
 function secMark(){
   const nav=info.querySelector('.sn');if(!nav)return;
@@ -1002,7 +1032,7 @@ pt.addEventListener('keydown',ev=>{
   for(const o of E){const dx=o.x-e.x,dy=o.y-e.y;if(d[0]&&(dy!==0||Math.sign(dx)!==d[0]))continue;if(d[1]&&(dx!==0||Math.sign(dy)!==d[1]))continue;const dist=Math.abs(dx)+Math.abs(dy);if(dist<bd){bd=dist;best=o}}
   if(best)pick(best.z,true);
 });
-function setMode(m){mode=m;try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
+function setMode(m){mode=m;QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
 $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));
 q.addEventListener('input',paint);
@@ -1018,6 +1048,7 @@ function toHash(){
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');
+  o.push(...QU.hash(mode));
   if(isoSel&&isoSel[0]===sel&&isoSel[1]!==isoBest(e).a)o.push('isotope='+isoSel[1]);
   if(pairSet&&e.E0!=null)o.push('pair='+E[pair-1].nameEn.toLowerCase());
   return'#'+o.join('&');
@@ -1042,6 +1073,7 @@ function fromHash(){
       if(mode==='mag'&&Object.hasOwn(MAG,o.toUpperCase()))magF=o.toUpperCase();
     }
   }
+  QU.from(mode,P,sel);
   T=n('t',0,6000)??T;YEAR=n('year',1600,2026)??YEAR;
   const i=n('isotope',1,400);if(i!=null)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}

@@ -4,13 +4,14 @@ An interactive periodic table of all 118 elements, in English and Hungarian.
 
 Live page: https://zsolt-szekeres.github.io/periodic-table/
 
-- Colour the table by category, state, redox potential, electronegativity, density, specific heat, electrical conductivity, magnetism, half-life, cosmic origin and more.
+- Colour the table by category, state, redox potential, electronegativity, density, specific heat, electrical conductivity, magnetism, half-life, cosmic origin, excitation energy, relativistic effect and more.
 - Click an element for photos, a Bohr diagram, a galvanic cell builder and its properties.
+- The Quantum section shows orbital boxes, term symbols, 3D orbitals, excited states, spectra and notes for calculations.
 - Plain static files with no build step: open `index.html` or serve the folder.
 
 ## Links
 
-The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`.
+The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`.
 
 ## Files
 
@@ -19,6 +20,8 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 - `about.js`: the About section in English and Hungarian
 - `hu.js`: Hungarian texts
 - `isotopes.js`: isotopes with half-life, decay and natural share (NUBASE2020, with NUBASE2026 values from CIAAW for the longest-lived isotopes of radioactive elements)
+- `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook), and calculated radial functions (loaded when first needed)
+- `tools/`: the atomic LDA solver (Schrödinger and Dirac) that produced the orbitals
 - `compounds.js`: example compounds for each oxidation state
 - `structures.js`: structural drawings of the example compounds
 - `stories-en.js`, `stories-hu.js`: the story of each element in English and Hungarian

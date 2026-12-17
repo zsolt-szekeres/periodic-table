@@ -1,0 +1,247 @@
+// The Quantum section: ground state, orbitals, excited states, and notes for calculations.
+// Data: quantum-data.js (levels, spectra, energies) and orbitals.js (radial functions, loaded when first needed).
+window.QUANTUM=A=>{
+const{tr,E,dec,fmt,fill,esc,hex,info,again}=A,D=window.QDATA||{L:{},S:{},R:{},O:{},X:{}},HA=27.211386,A0=52.9177,HC=1239.84198,CM=1.239841984e-4;
+const BC={s:'#ff9b8a',p:'#ffc84a',d:'#6fa8ff',f:'#7fd6a0'},LN='spdf',NG=[2,10,18,36,54,86],SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉';
+const supN=n=>String(n).replace(/\d/g,c=>SUP[c]),CAP=k=>2*(2*LN.indexOf(k[1])+1),key=(a,b)=>a[0]-b[0]||LN.indexOf(a[1])-LN.indexOf(b[1]);
+let tab='ground',orb=null,ang=0,lev=0,cv=[.6,-.35],noRel=false,pts=null,last=0;
+
+// --- reading the spectroscopic labels
+const occOf=c=>{const o={};for(const t of c.replace(/\([^)]*\)|<[^>]*>|\?/g,'').split(/[.\s]+/)){const m=/^(\d+)([spdf])(\d*)$/.exec(t);if(m&&+m[1]<10)o[m[1]+m[2]]=(o[m[1]+m[2]]||0)+(+m[3]||1);else if(t&&/\d/.test(t))return null}return o};
+const cfgS=c=>{const o=occOf(c);return o?Object.entries(o).map(([k,n])=>k+(n>1?supN(n):'')).join(' '):esc(c.replace(/\.?\([^)]*\)|<[^>]*>/g,'').replace(/\./g,' '))};
+const ls=t=>{const m=/^(\d+)([A-Z])(\*?)$/.exec(t);return m&&{S:(m[1]-1)/2,m:+m[1],L:'SPDFGHIKLMNOQ'.indexOf(m[2]),l:m[2],odd:!!m[3]}};
+const termH=(t,J)=>{const m=/^(\d+)(\[.*\]|[A-Z])(\*?)$/.exec(t),j=J!=null?`<sub>${J}</sub>`:'';return m?`<sup>${m[1]}</sup>${m[2]}${m[3]?'°':''}${j}`:t.replace('*','°')+j};
+const termT=t=>{const m=/^(\d+)(\[.*\]|[A-Z])(\*?)$/.exec(t);return m?supN(m[1])+m[2]+(m[3]?'°':''):t.replace('*','°')};
+const levels=e=>D.L[e.s]||[];
+const ground=e=>levels(e)[0]||null;
+const eV=v=>dec(v<.01?+v.toPrecision(2):v<10?+v.toFixed(3):+v.toFixed(2));
+// all electrons of a state: the ground state's configuration with the shells named in the label replaced
+function full(e,i){
+  const g=fill(e.z);if(!i)return{...g};
+  const l=levels(e),a=occOf(l[0][0]),b=occOf(l[i][0]);if(!a||!b)return null;
+  // some labels leave out a closed shell that the ground state's label names, so try again with it kept
+  for(const keep of[0,1]){
+    const o={...g};let ok=true;for(const k in a)if(!(keep&&!(k in b)&&a[k]===CAP(k)))o[k]=(o[k]||0)-a[k];for(const k in b)o[k]=(o[k]||0)+b[k];
+    for(const k in o){if(o[k]<0||o[k]>CAP(k))ok=false;if(!o[k])delete o[k]}
+    if(ok&&Object.values(o).reduce((x,y)=>x+y,0)===e.z)return o;
+  }
+  return null;
+}
+// how many electrons sit alone in their orbital when every subshell follows Hund's rule
+const single=o=>Object.entries(o).reduce((s,[k,n])=>s+Math.min(n,CAP(k)-n),0);
+const unp=e=>single(fill(e.z));
+const gap=e=>{const l=levels(e);return l.length>1?l[1][2][0][1]:null};
+const blockSub=e=>{const o=fill(e.z),k=(e.block==='s'||e.block==='p'?e.per:e.block==='d'?e.per-1:e.per-2)+e.block;return o[k]?k:Object.keys(o).filter(x=>x[0]>=4&&'df'.includes(x[1])&&o[x]<CAP(x)).sort(key).pop()||Object.keys(o).pop()};
+const outerS=e=>Object.keys(fill(e.z)).filter(k=>k[1]==='s').sort(key).pop();
+const contr=e=>{const s=D.O[e.z]&&D.O[e.z][outerS(e)];return e.z===46||!s?null:(s.r[0]/s.n-1)*100};
+
+// --- orbital boxes
+function boxes(e,i){
+  const o=full(e,i);if(!o)return'';
+  const core=[...NG].reverse().find(n=>{if(n>=e.z)return false;const c=fill(n);return Object.keys(c).every(k=>o[k]===c[k])}),cf=core?fill(core):{};
+  let K=Object.keys(o).filter(k=>!cf[k]).sort(key);
+  const sh=K.filter(k=>o[k]===CAP(k)&&K.length>3&&k[0]<e.per-('f'===k[1]?2:1)),q=ls((levels(e)[i]||[0,''])[1]);
+  K=K.filter(k=>!sh.includes(k));
+  // turn over as many lone spins as the total spin asks for, starting from the outermost
+  let flip=0;const lone=K.reduce((s,k)=>s+Math.min(o[k],CAP(k)-o[k]),0);if(q)flip=Math.max(0,Math.round((lone-2*q.S)/2));
+  const plan={};let f=flip;for(const k of [...K].sort((a,b)=>Math.min(o[a],CAP(a)-o[a])-Math.min(o[b],CAP(b)-o[b])||key(b,a))){const n=Math.min(o[k],CAP(k)-o[k]);plan[k]=Math.min(f,n);f-=plan[k]}
+  const say=K.map(k=>`${k}: ${o[k]}`).join(', ');
+  return`<div class="qb" role="img" aria-label="${tr('Orbital boxes')}: ${say}"><div class="qc">${core?`[${E[core-1].s}]`:''}${sh.map(k=>` ${k}${supN(o[k])}`).join('')}</div>${K.reverse().map(k=>{
+    const w=CAP(k)/2,n=o[k],pair=Math.max(0,n-w),solo=n-2*pair;let c='';
+    for(let j=0;j<w;j++){const two=j<pair,one=!two&&j<pair+solo,dn=one&&j>=pair+solo-plan[k];c+=`<i><svg viewBox="0 0 30 26">${two||(one&&!dn)?`<path d="M${two?10:15} 22V5m-4 5l4-5 4 5"/>`:''}${two||(one&&dn)?`<path d="M${two?20:15} 4V21m-4-5l4 5 4-5"/>`:''}</svg></i>`}
+    return`<div class="qr"><span>${k}</span><div style="--c:${BC[k[1]]}">${c}</div></div>`}).join('')}</div>`;
+}
+
+// --- tab 1: ground state
+const LW=['S','P','D','F','G','H','I','K','L'];
+function groundTab(e){
+  const g=ground(e),q=g&&ls(g[1]),u=unp(e),x=D.X[e.z]||{},J=g&&g[2][0][0],so=g&&g[2].length>1?g[2].reduce((a,b)=>b[1]>a[1]?b:a):null;
+  const std=E[e.z-1]&&A.plainFill(e.z),o=fill(e.z),odd=Object.keys({...std,...o}).some(k=>(std[k]||0)!==(o[k]||0));
+  const diff=odd?Object.keys({...std,...o}).filter(k=>(std[k]||0)!==(o[k]||0)).sort(key):[];
+  return`${boxes(e,0)}
+  ${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
+  ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
+  ${q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
+  <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>
+  ${so?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
+  ${x.z?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>
+  ${ionFig(e,x.i||[])}`;
+}
+function ionFig(e,I){
+  if(I.length<2)return'';
+  const n=I.length,W=364,H=120,L=44,B=20,hi=Math.log10(Math.max(...I))+.1,lo=Math.log10(Math.min(...I))-.15,w=(W-L-4)/n,y=v=>6+(hi-Math.log10(v))/(hi-lo)*(H-6-B);
+  const T=[];for(let k=Math.ceil(lo);k<=hi;k++)T.push(k);
+  return`<h4>${tr('Taking the electrons off one by one')}</h4><svg class="qs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Energy to remove each electron in turn, from {0} to {1} eV',eV(I[0]),Math.round(I[n-1]))}">
+  ${T.map(k=>`<path d="M${L} ${y(10**k).toFixed(1)}H${W-4}" class="g"/><text x="${L-5}" y="${(y(10**k)+4).toFixed(1)}" text-anchor="end">${k<4?10**k:'10'+supN(k)}</text>`).join('')}
+  ${I.map((v,k)=>{const left=e.z-k;return`<rect x="${(L+k*w+w*.12).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(w*.76).toFixed(1)}" height="${(H-B-y(v)).toFixed(1)}" fill="${left<=2?'#ff9b8a':left<=10?'#ffc84a':'#8fa3bf'}"><title>${k+1}: ${eV(v)} eV</title></rect>`}).join('')}
+  <text x="${L}" y="${H-5}">1</text><text x="${W-4}" y="${H-5}" text-anchor="end">${n}</text><text x="${(W+L)/2}" y="${H-5}" text-anchor="middle">${tr('electron removed')}</text></svg>
+  <p class="note">${tr('Energy of each step in eV, logarithmic scale (NIST; partly estimated for heavy atoms).')} ${e.z>10?tr('Yellow: second shell; red: the two innermost electrons. Each new shell is a step up.'):e.z>2?tr('Red: the two innermost electrons, much harder to remove.'):''}</p>`;
+}
+
+// --- tab 2: orbitals
+const SH={s:[['',()=>1]],p:[['z',(x,y,z)=>z],['x',x=>x],['y',(x,y)=>y]],
+ d:[['z²',(x,y,z)=>(3*z*z-1)/2],['x²−y²',(x,y)=>.866*(x*x-y*y)],['xy',(x,y)=>1.732*x*y],['xz',(x,y,z)=>1.732*x*z],['yz',(x,y,z)=>1.732*y*z]],
+ f:[['z³',(x,y,z)=>z*(5*z*z-3)/2],['xz²',(x,y,z)=>.612*x*(5*z*z-1)],['yz²',(x,y,z)=>.612*y*(5*z*z-1)],['xyz',(x,y,z)=>3.873*x*y*z],['z(x²−y²)',(x,y,z)=>1.936*z*(x*x-y*y)],['x(x²−3y²)',(x,y)=>.79*x*(x*x-3*y*y)],['y(3x²−y²)',(x,y)=>.79*y*(3*x*x-y*y)]]};
+const GN=96,GA=Math.log(1e-3),GS=(Math.log(40)-GA)/(GN-1),AB='!#%&()*+,-./0123456789<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{}~',AN=AB.length;
+const memo={};
+function radial(z,k){ // P(r)=r·R(r) on a logarithmic grid, in units where the largest value is 1
+  const id=z+k;if(memo[id])return memo[id];
+  const t=(window.ORBITALS||[])[z-1];if(!t)return null;
+  const s=t.split(' ').find(x=>x.startsWith(k+':'));if(!s)return null;
+  const[,a,d]=s.split(':'),P=new Float64Array(GN);
+  for(let i=0;i*2<d.length;i++)P[+a+i]=(AB.indexOf(d[2*i])*AN+AB.indexOf(d[2*i+1]))/((AN*AN-1)/2)-1;
+  return memo[id]=P;
+}
+const rAt=i=>Math.exp(GA+GS*i);
+function at(P,r){const u=(Math.log(Math.max(r,1e-9))-GA)/GS;if(u<=0)return P[0]*r/1e-3;if(u>=GN-1)return 0;const i=Math.floor(u),f=u-i,a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(GN-1,i+2)];return b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)))}
+function cum(P){const c=[0];for(let i=1;i<GN;i++)c.push(c[i-1]+(P[i]**2*rAt(i)+P[i-1]**2*rAt(i-1))/2*GS);const t=c[GN-1];return c.map(v=>v/t)}
+function rOf(c,u){let i=c.findIndex(v=>v>=u);if(i<1)i=1;const f=(u-c[i-1])/((c[i]-c[i-1])||1);return Math.exp(GA+GS*(i-1+f))}
+const subs=e=>Object.keys(D.O[e.z]||{}).sort(key);
+let loading=false;
+function need(){if(window.ORBITALS||loading)return;loading=true;const s=document.createElement('script');s.src='orbitals.js';s.onload=()=>{loading=false;again()};s.onerror=()=>{loading=false;s.remove();const c=document.getElementById('qerr');if(c)c.textContent=tr('The orbitals could not be loaded.')};document.head.append(s)}
+const pm=v=>{const p=v*A0;return(p<1?dec(p.toFixed(2)):p<10?dec(p.toFixed(1)):Math.round(p))+' pm'};
+function orbTab(e){
+  const K=subs(e);if(!orb||!K.includes(orb))orb=e.z===1?'1s':blockSub(e);if(!K.includes(orb))orb=K[K.length-1];
+  const o=D.O[e.z][orb],l=LN.indexOf(orb[1]),n=+orb[0],S=SH[orb[1]];if(ang>=S.length)ang=0;
+  const mean=(o.r[0]*2*l+(o.r[1]??o.r[0])*(2*l+2))/(4*l+2),en=o.e.map(x=>x*HA),rel=o.n?(mean/o.n-1)*100:0,split=en.length>1?en[1]-en[0]:0;
+  const E1=v=>'−'+dec(Math.abs(v)<100?Math.abs(v).toFixed(2):String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+$)/g,'\u00a0'))+' eV';
+  return`<div class="row qo" role="group" aria-label="${tr('Orbital')}">${K.map(k=>`<button class="sm" id="qo${k}" data-qo="${k}" aria-pressed="${k===orb}" style="--c:${BC[k[1]]}">${k}</button>`).join('')}</div>
+  ${window.ORBITALS?`<canvas id="qcv" tabindex="0" role="img" aria-label="${tr('Cloud picture of the {0} orbital. Drag or use the arrow keys to turn it.',orb+(S[ang][0]?' '+S[ang][0]:''))}"></canvas>`:`<div class="qw" id="qerr">${tr('Loading…')}</div>`}
+  ${S.length>1?`<div class="row" role="group" aria-label="${tr('Direction')}">${S.map(([t],i)=>`<button class="sm" id="qa${i}" data-qa="${i}" aria-pressed="${i===ang}">${t}</button>`).join('')}</div>`:''}
+  <p class="note">${tr('Each dot is one place where the electron could be found; dense means likely. Orange and blue: the wave is positive or negative. Where they meet, the electron is never found.')}</p>
+  <p>${tr('Nodes, where the wave is zero: {0} through the nucleus (flat or cone-shaped) and {1} spherical.',l,n-l-1)}${e.z===1&&orb!=='1s'?' '+tr('In hydrogen this orbital is empty unless the atom is excited.'):''}</p>
+  ${window.ORBITALS?radFig(e):''}
+  <dl><dt>${tr('Electrons in it')}</dt><dd>${e.z===1?(orb==='1s'?'1':'0'):fill(e.z)[orb]} / ${CAP(orb)}<small>${tr('in the whole {0} subshell',orb)}</small></dd>
+  <dt>${tr('Energy')}</dt><dd>${E1(en.length>1?(en[0]*l+en[1]*(l+1))/(2*l+1):en[0])}${split>.02?`<small>${tr('split by spin–orbit coupling into {0} and {1}',E1(en[0]),E1(en[1]))}</small>`:''}</dd>
+  <dt>${tr('Average distance from the nucleus')}</dt><dd>${pm(mean)}${Math.abs(rel)>=1?`<small>${tr(rel<0?'{0}% closer because of relativity':'{0}% farther because of relativity',dec(Math.abs(rel).toFixed(Math.abs(rel)<10?1:0)))}</small>`:''}</dd></dl>
+  ${ladFig(e)}
+  <p class="note">${e.z===1?tr('Hydrogen is solved exactly.'):tr('Calculated for this page with a relativistic average-field method (LDA), checked against NIST reference values for H to U. Energies of the outer electrons come out smaller than the measured ionisation energies.')}${split>1.5&&l?' '+tr('With splitting this strong, the simple shapes are only a guide.'):''}</p>`;
+}
+function radFig(e){
+  const P=radial(e.z,orb);if(!P)return'';
+  const W=364,H=130,B=20,c=cum(P),R=rOf(c,.995)*1.12,X=r=>r/R*W,N=180,K=subs(e).filter(k=>e.z>1||k===orb);
+  const dens=k=>{const p=radial(e.z,k),q=cum(p),f=[];let a=0;for(let i=1;i<GN;i++)a+=(p[i]**2*rAt(i)+p[i-1]**2*rAt(i-1))/2*GS;for(let i=0;i<=N;i++)f.push(at(p,R*i/N)**2/a);return f};
+  const me=dens(orb),mx=Math.max(...me)*1.15,path=f=>f.map((v,i)=>`${i?'L':'M'}${(W*i/N).toFixed(1)} ${(H-B-Math.min(1.2,v/mx)*(H-B-8)).toFixed(1)}`).join('');
+  const hasN=orb===outerS(e)&&e.z>20&&radial(e.z,'n'),st=[10,20,25,50,100,200,250,500,1000].find(s=>R*A0/s<5.5)||1000,small=R*A0<30?(R*A0<3?.5:R*A0<8?1:5):st,T=[];for(let v=0;v<=R*A0;v+=small)T.push(v);
+  return`<h4>${tr('How far out: chance of finding the electron at each distance')}</h4><svg class="qs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Radial distribution of the {0} orbital',orb)}"><defs><clipPath id="qclip"><rect width="${W}" height="${H-B}"/></clipPath></defs>
+  <g clip-path="url(#qclip)">${K.filter(k=>k!==orb).map(k=>`<path d="${path(dens(k))}" class="o" style="stroke:${BC[k[1]]}"/>`).join('')}${hasN?`<path d="${path(dens('n'))}" class="nr"/>`:''}<path d="${path(me)}L${W} ${H-B}L0 ${H-B}Z" style="fill:${BC[orb[1]]};fill-opacity:.28"/><path d="${path(me)}" class="m" style="stroke:${BC[orb[1]]}"/></g><path d="M0 ${H-B}H${W}" class="g"/>
+  ${T.map((v,i)=>X(v/A0)<W-26?`<text x="${X(v/A0).toFixed(1)}" y="${H-5}" text-anchor="${i?'middle':'start'}">${i?dec(+v.toFixed(1)):0}</text>`:'').join('')}<text x="${W}" y="${H-5}" text-anchor="end">pm</text></svg>
+  <p class="note">${tr('Filled: {0}.',orb)} ${K.length>1?tr('Thin lines: the other orbitals.'):''} ${hasN?tr('Dashed: the same orbital if relativity is left out.'):''}</p>`;
+}
+function ladFig(e){
+  const K=subs(e),W=364,H=e.z===1?150:190,v=k=>{const o=D.O[e.z][k],l=LN.indexOf(k[1]);return(o.e.length>1?(o.e[0]*l+o.e[1]*(l+1))/(2*l+1):o.e[0])*-HA},V=K.map(v),lo=Math.log10(Math.min(...V))-.12,hi=Math.log10(Math.max(...V))+.12,y=x=>8+(Math.log10(x)-lo)/(hi-lo)*(H-34),cw=(W-50)/4,T=[];
+  for(let k=Math.ceil(lo);k<=hi;k++)T.push(k);
+  const lab=[];return`<h4>${tr('Orbital energies')}</h4><svg class="qs lad" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Orbital energies of {0}',e.name)}">
+  ${T.map(k=>`<path d="M46 ${y(10**k).toFixed(1)}H${W}" class="g"/><text x="41" y="${(y(10**k)+4).toFixed(1)}" text-anchor="end">−${k<0?dec(10**k):k<4?10**k:'10'+supN(k)}</text>`).join('')}
+  ${K.map((k,i)=>{const c=LN.indexOf(k[1]),x=50+c*cw,Y=y(V[i]),near=lab.find(q=>q[0]===c&&Math.abs(q[1]-Y)<11);lab.push([c,Y]);return`<g data-qo="${k}" class="${k===orb?'on':''}"><rect x="${x}" y="${(Y-7).toFixed(1)}" width="${cw-6}" height="14" fill="transparent"/><path d="M${x} ${Y.toFixed(1)}h${cw-34}" style="stroke:${BC[k[1]]}"/><text x="${x+cw-29+(near?0:0)}" y="${(Y+(near&&near[1]<Y?8:near?-1:4)).toFixed(1)}">${k}</text></g>`}).join('')}
+  ${[...LN].map((s,c)=>K.some(k=>k[1]===s)?`<text x="${50+c*cw+(cw-34)/2}" y="${H-6}" text-anchor="middle">${s}</text>`:'').join('')}</svg><p class="note">${tr('In eV below a free electron, logarithmic scale. Deepest at the bottom; tap one to see it.')}</p>`;
+}
+function cloud(e){
+  const P=radial(e.z,orb),f=SH[orb[1]][ang][1],c=cum(P),id=e.z+orb+ang;if(pts&&pts.id===id)return;
+  let mx=0;const dir=()=>{const z=2*Math.random()-1,a=Math.random()*2*Math.PI,s=Math.sqrt(1-z*z);return[s*Math.cos(a),s*Math.sin(a),z]};
+  for(let i=0;i<3000;i++){const d=dir();mx=Math.max(mx,f(...d)**2)}
+  const N=5200,q=new Float32Array(N*4);
+  for(let i=0;i<N;){const d=dir(),v=f(...d);if(Math.random()*mx>v*v)continue;const r=rOf(c,Math.random());q.set([d[0]*r,d[1]*r,d[2]*r,v*at(P,r)>0?1:-1],4*i++)}
+  pts={id,q,R:rOf(c,.97)};
+}
+function paintCloud(){
+  const el=document.getElementById('qcv');if(!el||!pts)return;
+  const w=el.clientWidth,h=el.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;el.width=w*d;el.height=h*d;
+  const g=el.getContext('2d');g.scale(d,d);const s=(Math.min(w,h)/2-14)/pts.R,[a,b]=cv,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  const pr=(x,y,z)=>{const u=x*ca-y*sa,v=x*sa+y*ca;return[w/2+u*s,h/2-(z*cb+v*sb)*s,v*cb-z*sb]};
+  const ink=getComputedStyle(el).color;g.strokeStyle=ink;g.fillStyle=ink;g.globalAlpha=.35;g.lineWidth=1;g.font='600 12px Figtree,sans-serif';
+  for(const[n,x,y,z]of[['x',1,0,0],['y',0,1,0],['z',0,0,1]]){const k=pts.R*1.02,p=pr(x*k,y*k,z*k),m=pr(-x*k,-y*k,-z*k);g.beginPath();g.moveTo(m[0],m[1]);g.lineTo(p[0],p[1]);g.stroke();g.fillText(n,p[0]+4,p[1]-3)}
+  const q=pts.q,B=[[[],[]],[[],[]]];for(let i=0;i<q.length;i+=4){const p=pr(q[i],q[i+1],q[i+2]);B[p[2]>0?0:1][q[i+3]>0?0:1].push(p[0],p[1])}
+  B.forEach((r,far)=>r.forEach((L,sg)=>{g.globalAlpha=far?.85:.5;g.fillStyle=sg?'#3f86ff':'#f2743a';for(let i=0;i<L.length;i+=2)g.fillRect(L[i]-.8,L[i+1]-.8,1.7,1.7)}));
+  g.globalAlpha=.8;g.fillStyle=ink;const W=pts.R*A0,u=[.1,.2,.5,1,2,5,10,20,50,100,200,500].filter(x=>x<W*.75).pop()||.1,px=u/A0*s;g.fillRect(12,h-14,px,2);g.fillText(dec(u)+' pm',12,h-20);
+}
+
+// --- tab 3: excited states
+const air=v=>v>200?v/(1+2.735182e-4+131.4182/(v*10)**2+2.76249e8/(v*10)**4):v;
+function wl(nm){ // approximate screen colour of a wavelength
+  let r=0,g=0,b=0;nm=Math.max(380,Math.min(750,nm));if(nm<440){r=(440-nm)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=(510-nm)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=(645-nm)/65}else r=1;
+  const f=nm<420?.35+.65*(nm-380)/40:nm>700?.35+.65*(750-nm)/50:1;return`rgb(${[r,g,b].map(c=>Math.round(255*(c*f)**.8)).join(',')})`}
+function rule(e,i){ // can ordinary light reach this state directly from the ground state?
+  const l=levels(e),a=l[0],b=l[i],p=ls(a[1]),q=ls(b[1]),oa=a[1].endsWith('*'),ob=b[1].endsWith('*');
+  const f=s=>/\//.test(s)?s.split('/')[0]/2:+s,J0=f(a[2][0][0]);
+  if(oa===ob)return['no',tr('Light cannot cause this jump directly from the ground state: it would have to change the symmetry (parity) of the atom, and these two states have the same.')];
+  if(!b[2].some(([J])=>{const x=f(J);return Math.abs(x-J0)<=1&&x+J0>0}))return['no',tr('Light cannot cause this jump directly from the ground state: J may change by at most 1.')];
+  if(p&&q){if(p.S!==q.S)return['weak',tr('A direct jump by light is hard: a spin would have to flip. In heavy atoms it happens weakly.')];if(Math.abs(p.L-q.L)>1)return['weak',tr('A direct jump by light is weak: L would have to change by more than 1.')];return['yes',tr('Light of the right wavelength can cause this jump directly from the ground state.')]}
+  return['yes',tr('Parity and J allow a direct jump by light from the ground state.')];
+}
+function excTab(e){
+  const l=levels(e);if(l.length<2)return`<p>${tr(e.z>99?'No excited state has been listed by NIST. Only single atoms are available to measure.':'NIST lists no excited states for this atom.')}</p>`;
+  if(lev>=l.length)lev=0;
+  const W=364,n=l.length,H=Math.max(190,n*25+16),top=l[n-1][2][0][1]*1.05,y=v=>H-14-v/top*(H-28);
+  let Y=l.map(t=>y(t[2][0][1]));const ly=[...Y];for(let i=1;i<n;i++)ly[i]=Math.min(ly[i],ly[i-1]-24);const over=12-ly[n-1];if(over>0){ly[n-1]=12;for(let i=n-2;i>=0;i--)ly[i]=Math.max(ly[i],ly[i+1]+24)}
+  const g=l[lev],v=g[2][0][1],nm=v?air(HC/v):0,r=lev?rule(e,lev):null,b=boxes(e,lev),q=ls(g[1]);
+  return`<svg class="qs lev" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M44 8V${H-10}" class="g"/>
+  ${l.map((t,i)=>{const c=rule0(e,i);return`<g data-ql="${i}" class="${i===lev?'on':''}"><rect x="40" y="${(ly[i]-12).toFixed(1)}" width="${W-44}" height="24" rx="6" class="h"/>${t[2].map(([J,x])=>x<=top?`<path d="M48 ${y(x).toFixed(1)}h62" class="f"/>`:'').join('')}<path d="M48 ${Y[i].toFixed(1)}h62" class="l ${c}"/><path d="M110 ${Y[i].toFixed(1)}L134 ${ly[i].toFixed(1)}" class="c"/><text x="138" y="${(ly[i]+4.5).toFixed(1)}" class="t">${termT(t[1])}</text><text x="${W-8}" y="${(ly[i]+4.5).toFixed(1)}" text-anchor="end">${eV(t[2][0][1])}</text><text x="196" y="${(ly[i]+4.5).toFixed(1)}">${cfgS(t[0])}</text></g>`}).join('')}
+  <text x="38" y="${H-10}" text-anchor="end">0</text><text x="38" y="14" text-anchor="end">eV</text></svg>
+  <label for="qls">${tr('State of the atom')}</label><select id="qls">${l.map((t,i)=>`<option value="${i}"${i===lev?' selected':''}>${i?'':tr('Ground state')+': '}${termT(t[1])} · ${cfgS(t[0])} · ${eV(t[2][0][1])} eV</option>`).join('')}</select>
+  <div class="qx"><div class="qt"><b>${termH(g[1],g[2][0][0])}</b><p>${lev?tr('{0} eV above the ground state.',eV(v))+' '+(nm<1e4?tr('That is the energy of light at {0} nm ({1}).',dec(nm<1e3?nm.toFixed(0):Math.round(nm)),tr(nm<380?'ultraviolet':nm>750?'infrared':'visible')):tr('That is the energy of far infrared light.')):tr('The ground state: where the atom sits when nothing disturbs it.')}${nm>380&&nm<750?` <i class="sw" style="background:${wl(nm)}"></i>`:''}</p></div>
+  ${r?`<p><b class="qk ${r[0]}">${tr({yes:'allowed',weak:'weak',no:'forbidden'}[r[0]])}</b> ${r[1]}</p>`:''}
+  ${b}${b?`<p class="note">${q||!lev?tr('One possible arrangement of the spins.'):tr('This state has no single total spin, so the arrows are only schematic.')}</p>`:''}
+  ${g[2].length>1?`<p class="note">${tr('Fine structure')}: ${g[2].map(([J,x])=>`J = ${J}: ${eV(x)} eV`).join('; ')}</p>`:''}</div>
+  <p class="note">${tr('The lowest states of the single atom, measured (NIST). Higher up, some are left out.')}</p>
+  ${specFig(e)}`;
+}
+const rule0=(e,i)=>i?rule(e,i)[0]:'yes';
+function specFig(e){
+  const s=D.S[e.s],r=D.R[e.s];if(!s&&!r)return'';
+  const W=364,X=w=>(w-380)/370*W;
+  return`${s?`<h4>${tr('The light it gives off')}</h4><svg class="qs spec" viewBox="0 0 ${W} 62" role="img" aria-label="${tr('Visible spectral lines of {0}, strongest: {1} nm',e.name,s.slice(0,3).map(x=>dec(x[0])).join(', '))}"><rect width="${W}" height="44" rx="6" fill="#0b0d12"/>${[...s].reverse().map(([w,a])=>`<path d="M${X(w).toFixed(1)} 2V42" style="stroke:${wl(w)};stroke-width:${(1+a*1.4).toFixed(1)};stroke-opacity:${a}"/>`).join('')}${[400,500,600,700].map(w=>`<text x="${X(w)}" y="58" text-anchor="middle">${w}</text>`).join('')}<text x="${W}" y="58" text-anchor="end">nm</text></svg>
+  <p class="note">${tr('Its strongest visible lines as a glowing gas. Each line is a jump from a higher state to a lower one.')}</p>`:''}
+  ${r?`<p>${tr('It absorbs light best at {0} nm, jumping to {1}.',dec(r[0]),`<b>${cfgS(r[2])}${r[3]?' '+termH(r[3],r[4]||null):''}</b>`)} ${tr('Oscillator strength: {0}.',dec(r[1]))}</p>`:''}`;
+}
+
+// --- tab 4: for calculations
+function calcTab(e){
+  const g=ground(e),q=g&&ls(g[1]),u=unp(e),x=D.X[e.z]||{},c=contr(e),d=gap(e),s=outerS(e),I=e.ie?e.ie/96.48533:null,a=e.ea==null?null:Math.max(0,e.ea)/96.48533,m=q?q.m:u+1;
+  const bas=x.d?`def2-TZVP: ${tr('{0} functions',x.d[0])}<small>${x.d[1]?tr('its {0} inner electrons are replaced by a core potential, which also covers relativity',x.d[1]):tr('all electrons included')}</small>`:x.a?`ANO-RCC-VTZP: ${tr('{0} functions',x.a[0])}<small>${tr('all electrons, for relativistic calculations; def2 does not cover this element')}</small>`:tr('none of the common sets checked covers it');
+  return`<dl>
+  <dt>${tr('Spin multiplicity')}</dt><dd>${m}${!q?' '+tr('(expected)'):''}<small>${e.z===58?tr('an open-shell singlet: two lone electrons with opposite spins'):u?tr('open shell: {0} unpaired, so use an unrestricted or open-shell method',u):tr('closed shell: a restricted method will do')}</small></dd>
+  ${d!=null?`<dt>${tr('Gap to the next state')}</dt><dd>${eV(d)} eV<small>${tr(d<1?'small: several states compete, so one configuration may not describe the atom well; check with a multireference method':d<3?'moderate':'large: one configuration describes the atom well')}</small></dd>`:''}
+  ${c!=null?`<dt>${tr('Relativity')}</dt><dd>${c>-.05?tr('negligible'):tr('{0} shrinks by {1}%',s,dec(Math.abs(c).toFixed(1)))}<small>${tr(e.z<=18?'can be left out for most purposes':e.z<=36?'small but worth including for accurate energies':e.z<=86?'must be included, through a core potential or a relativistic Hamiltonian':'dominant, spin–orbit coupling included')}</small></dd>`:e.z===46?`<dt>${tr('Relativity')}</dt><dd>${tr('must be included')}<small>${tr('its 5s orbital is empty, so there is no outer s orbital to compare')}</small></dd>`:''}
+  <dt>${tr('Triple-zeta basis set')}</dt><dd>${bas}</dd>
+  ${I&&a!=null?`<dt>${tr('Chemical hardness')}</dt><dd>${dec(((I-a)/2).toFixed(2))} eV<small>${tr('half of ionisation energy minus electron affinity; hard atoms hold their electrons tightly')}</small></dd><dt>${tr('Mulliken electronegativity')}</dt><dd>${dec(((I+a)/2).toFixed(2))} eV${e.eaEst?`<small>${tr('estimate')}</small>`:''}</dd>`:''}
+  ${x.p?`<dt>${tr('Polarisability')}</dt><dd>${dec(x.p)}${x.u?' ± '+dec(x.u):''} ${tr('atomic units')}<small>${tr('how easily an electric field distorts the atom; helium has 1.4, caesium 401')}</small></dd>`:''}</dl>
+  ${c!=null&&c<-3&&window.ORBITALS?(o=>{orb=s;const f=radFig(e);orb=o;return f})(orb):''}
+  <p class="note">${tr('All of this is for the single, neutral atom. In a molecule or crystal the spin and the charge differ, so treat it as a starting point.')}</p>`;
+}
+
+const TABS=[['ground','Ground state',groundTab],['orbitals','Orbitals',orbTab],['excited','Excited states',excTab],['calc','Calculation',calcTab]];
+function fig(e){
+  if(last!==e.z){last=e.z;orb=null;lev=0;ang=0}
+  const g=ground(e);
+  return`<section class="full quantum"><h3>${tr('Quantum')} ${g?`<small>${A.config(e.z)}, ${termH(g[1],g[2][0][0])}</small>`:`<small>${A.config(e.z)}</small>`}</h3>
+  <div class="row qn" role="group" aria-label="${tr('Quantum')}">${TABS.map(([k,n])=>`<button class="sm" id="qn${k}" data-qn="${k}" aria-pressed="${k===tab}">${tr(n)}</button>`).join('')}</div>
+  <div class="qbody" id="qbody">${TABS.find(t=>t[0]===tab)[2](e)}</div></section>`;
+}
+function draw(e){const b=document.getElementById('qbody');if(!b)return;const f=document.activeElement&&b.contains(document.activeElement)?document.activeElement.id:null;b.innerHTML=TABS.find(t=>t[0]===tab)[2](e);bind(e);if(f&&document.getElementById(f))document.getElementById(f).focus()}
+function bind(e){
+  const b=document.getElementById('qbody');if(!b)return;
+  if(tab==='orbitals'||tab==='calc')need();
+  b.querySelectorAll('[data-qo]').forEach(x=>x.onclick=()=>{orb=x.dataset.qo;ang=0;draw(e);A.sync()});
+  b.querySelectorAll('[data-qa]').forEach(x=>x.onclick=()=>{ang=+x.dataset.qa;draw(e)});
+  b.querySelectorAll('[data-ql]').forEach(x=>x.onclick=()=>{lev=+x.dataset.ql;draw(e)});
+  const s=document.getElementById('qls');if(s)s.onchange=()=>{lev=+s.value;draw(e)};
+  const c=document.getElementById('qcv');if(!c)return;
+  cloud(e);paintCloud();let p=null;const turn=(x,y)=>{cv=[cv[0]+x,Math.max(-1.57,Math.min(1.57,cv[1]+y))];paintCloud()};
+  c.onpointerdown=v=>{p=[v.clientX,v.clientY];c.setPointerCapture(v.pointerId)};
+  c.onpointermove=v=>{if(!p)return;turn((v.clientX-p[0])*.01,(v.clientY-p[1])*-.01);p=[v.clientX,v.clientY]};
+  c.onpointerup=c.onpointercancel=()=>{p=null};
+  c.onkeydown=v=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15]}[v.key];if(d){v.preventDefault();turn(...d)}};
+}
+function wire(e){
+  info.querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{tab=b.dataset.qn;info.querySelectorAll('[data-qn]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(e);A.sync()});
+  bind(e);
+}
+addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
+const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc'};
+return{fig,wire,unp,gap,contr,blockSub,ground,termT,BC,eV,
+  pol:e=>(D.X[e.z]||{}).p??null,
+  mode:m=>{if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
+  hash:m=>TAB[m]?[...(tab!==TAB[m]?['quantum='+tab]:[]),...(tab==='orbitals'&&orb?['orbital='+orb]:[])]:[],
+  from:(m,P,z)=>{if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}}};
+};

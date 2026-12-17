@@ -10,6 +10,7 @@ window.ABOUT={en:`
 <dt>Specific heat, electrical resistivity</dt><dd>Mostly CRC Handbook values, from Wikipedia's data pages on <a href="https://en.wikipedia.org/wiki/Heat_capacities_of_the_elements_(data_page)" target="_blank" rel="noopener">heat capacity</a> and <a href="https://en.wikipedia.org/wiki/Electrical_resistivities_of_the_elements_(data_page)" target="_blank" rel="noopener">resistivity</a>.</dd>
 <dt>Magnetism</dt><dd>An online table, completed and in places corrected by Claude.</dd>
 <dt>Crystal lattices</dt><dd>The larger cells follow the AFLOW Library of Crystallographic Prototypes; the rest is general knowledge.</dd>
+<dt>Quantum section</dt><dd>Term symbols, energy levels and spectral lines: <a href="https://physics.nist.gov/asd" target="_blank" rel="noopener">NIST Atomic Spectra Database</a> and NIST Handbook of Basic Atomic Spectroscopic Data, partly through a public copy on GitHub. Orbitals, their energies and relativistic effects: calculated for this page (LDA, Dirac equation); for 18 elements from helium to uranium the energies were compared with NIST's reference values and agree within 0.0005 hartree. Successive ionisation energies (NIST), polarisabilities and Clementi screening: the Python library mendeleev. Basis set sizes: Basis Set Exchange.</dd>
 <dt>Cosmic origins</dt><dd>Simplified from J. A. Johnson's chart of 2019.</dd>
 <dt>Photos</dt><dd>Wikimedia Commons. Each is credited beside it and in the list below.</dd>
 <dt>Everything else</dt><dd>Masses, melting and boiling points, density, electronegativity, ionisation energy, electron affinity, radii, abundance, redox potentials, oxidation states, example compounds, discovery dates and the stories: compiled by Claude from general knowledge. These values were not checked one by one against a reference.</dd>
@@ -28,6 +29,7 @@ window.ABOUT={en:`
 <li>From about fermium on, most values are estimates or unknown, and electron configurations from rutherfordium on are predicted. Striped tiles and question marks point out estimates.</li>
 <li>If a boiling point is not known, the state counts as unknown from 10% above the melting point.</li>
 <li>The isotope list does not include discoveries made after 2020.</li>
+<li>The calculated orbitals use an average field: they ignore how electrons dodge each other one by one. NIST lists no excited states for astatine or beyond einsteinium.</li>
 <li>Structural drawings show which atom is bonded to which, not the true shape.</li>
 <li>The health chapters are general information, not medical advice.</li>
 </ul>
@@ -46,6 +48,7 @@ hu:`
 <dt>Fajhő, fajlagos ellenállás</dt><dd>Többnyire a CRC-kézikönyv értékei, a Wikipédia <a href="https://en.wikipedia.org/wiki/Heat_capacities_of_the_elements_(data_page)" target="_blank" rel="noopener">hőkapacitás-</a> és <a href="https://en.wikipedia.org/wiki/Electrical_resistivities_of_the_elements_(data_page)" target="_blank" rel="noopener">ellenállás-táblázatából</a>.</dd>
 <dt>Mágnesesség</dt><dd>Egy online táblázat, amelyet Claude kiegészített és helyenként javított.</dd>
 <dt>Kristályrácsok</dt><dd>A nagyobb cellák az AFLOW kristályprototípus-gyűjteményét követik, a többi általános ismeret.</dd>
+<dt>Kvantum rész</dt><dd>Termszimbólumok, energiaszintek és színképvonalak: <a href="https://physics.nist.gov/asd" target="_blank" rel="noopener">NIST atomi színképadatbázisa</a> és spektroszkópiai kézikönyve, részben egy nyilvános GitHub-másolatból. A pályák, az energiájuk és a relativisztikus hatások: ehhez az oldalhoz számolva (LDA, Dirac-egyenlet); 18 elemnél a héliumtól az uránig összevetettük az energiákat a NIST referenciaértékeivel, az eltérés 0,0005 hartree-n belül van. Egymás utáni ionizációs energiák (NIST), polarizálhatóság és Clementi-féle árnyékolás: a mendeleev Python-könyvtár. Bázisméretek: Basis Set Exchange.</dd>
 <dt>Kozmikus eredet</dt><dd>J. A. Johnson 2019-es ábrájának egyszerűsített változata.</dd>
 <dt>Fényképek</dt><dd>Wikimedia Commons. A szerző a kép mellett és a lenti listában is szerepel.</dd>
 <dt>Minden más</dt><dd>Tömeg, olvadás- és forráspont, sűrűség, elektronegativitás, ionizációs energia, elektronaffinitás, sugár, gyakoriság, redoxpotenciál, oxidációs számok, példavegyületek, felfedezési évek és a történetek: Claude állította össze általános ismeretek alapján. Ezeket az értékeket senki sem vetette össze egyenként referenciával.</dd>
@@ -64,6 +67,7 @@ hu:`
 <li>Nagyjából a fermiumtól a legtöbb érték becslés vagy ismeretlen, a rutherfordiumtól pedig az elektronszerkezet is csak jóslat. A becslést csíkos csempe és kérdőjel jelzi.</li>
 <li>Ha a forráspont nem ismert, a halmazállapot az olvadáspont felett 10%-kal már ismeretlennek számít.</li>
 <li>Az izotópok listájából hiányoznak a 2020 utáni felfedezések.</li>
+<li>A számított pályák átlagos térrel dolgoznak: nem veszik figyelembe, ahogy az elektronok egyenként kitérnek egymás elől. Az asztáciumhoz és az einsteiniumon túli elemekhez a NIST nem közöl gerjesztett állapotot.</li>
 <li>A szerkezeti rajzok azt mutatják, melyik atom melyikhez kötődik, nem a valódi térbeli alakot.</li>
 <li>Az egészségről szóló részek általános tájékoztatást adnak, nem orvosi tanácsot.</li>
 </ul>
