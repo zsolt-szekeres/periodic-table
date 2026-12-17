@@ -213,7 +213,7 @@ aside section{scroll-margin-top:60px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
 #trend circle{stroke:#0003;stroke-width:.8}#trend circle.sel{stroke:var(--ink);stroke-width:2.5}#trend circle.dim{opacity:.2}#thov circle{fill:none;stroke:var(--ink);stroke-width:2}#thov .hl{stroke:var(--ink);stroke-width:1;opacity:.4}#trend .note{margin-top:4px}
 #about{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 12px;font-size:15px;line-height:1.55;scroll-margin-top:12px}
-#about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt ul{padding-left:20px}#abt a{color:inherit}
+#about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt ul{padding-left:20px}#abt a,.srcl a{color:inherit}.srcl .lk{font-size:inherit;font-weight:500}#abt dt{scroll-margin:80px}
 #abt dt,#abt dd{margin:0;padding:3px 0;line-height:1.5}#abt dt{font-weight:700}#abt dd{font-weight:400}.made .lk{font-size:inherit;font-weight:500;min-height:24px}
 #ana{display:grid;gap:10px;margin-bottom:16px}.ac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.af{display:grid;gap:2px;font-size:13px;color:var(--mute)}.af select{font-size:15px;min-width:130px}.ac .row{align-items:center}
 .av svg{display:block;max-width:100%;height:auto;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.av.on svg{touch-action:none;cursor:crosshair}
@@ -278,24 +278,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js"></script>
-<script src="photos.js"></script>
-<script src="hu.js"></script>
-<script src="about.js"></script>
-<script src="isotopes.js"></script>
-<script src="compounds.js"></script>
-<script src="structures.js"></script>
-<script src="stories-en.js"></script>
-<script src="economy.js"></script>
-<script src="biology.js"></script>
-<script src="stories-hu.js"></script>
-<script src="cells.js"></script>
-<script src="lattice.js"></script>
-<script src="quantum-data.js"></script>
-<script src="quantum.js"></script>
-<script src="radii.js"></script>
-<script src="similar.js"></script>
-<script src="analysis.js"></script>
+<script src="data.js?v=092c0486"></script>
+<script src="photos.js?v=2071dfa2"></script>
+<script src="hu.js?v=d3a78d5a"></script>
+<script src="about.js?v=ce038444"></script>
+<script src="isotopes.js?v=1ab7ff44"></script>
+<script src="compounds.js?v=6133bfa7"></script>
+<script src="structures.js?v=3130862b"></script>
+<script src="stories-en.js?v=af3dc63f"></script>
+<script src="economy.js?v=50a5b1c1"></script>
+<script src="biology.js?v=28e51619"></script>
+<script src="stories-hu.js?v=df6e407b"></script>
+<script src="cells.js?v=3b541360"></script>
+<script src="lattice.js?v=7a96e40f"></script>
+<script src="quantum-data.js?v=27afe16f"></script>
+<script src="quantum.js?v=93503579"></script>
+<script src="radii.js?v=f0902182"></script>
+<script src="similar.js?v=86ed09e3"></script>
+<script src="analysis.js?v=3489a06e"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -598,7 +598,7 @@ function sizeFig(e){
   return`<figure class="szf"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L.map(([n,r])=>`${tr(n)}: ${r} pm`).join(', ')}">${L.map(([n,r,c,t])=>{const R=r*k,X=x+R;x+=2*R+g;return`<circle cx="${X.toFixed(1)}" cy="${(82-R).toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/>${t?`<text x="${X.toFixed(1)}" y="${(86-R).toFixed(1)}" text-anchor="middle" class="t">${t}</text>`:''}<text x="${X.toFixed(1)}" y="97" text-anchor="middle">${tr(n)}</text><text x="${X.toFixed(1)}" y="112" text-anchor="middle" class="v">${dec(r)} pm</text>`}).join('')}</svg><figcaption class="note">${tr('One atom, several sizes, drawn to the same scale. An atom has no sharp edge, so its size depends on what it touches.')}</figcaption></figure>`}
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
 const AN=window.ANALYSIS({E,tr,dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
-  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
+  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
@@ -638,7 +638,7 @@ const MODES={
   mohs:(b=>({...b,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
-  dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
+  dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
   mp:H({t:'Melting point, K',get:e=>e.mp,f:v=>v/4098,lo:'14 hydrogen',hi:'4098 carbon (sublimes)',note:'Carbon and arsenic sublime; their sublimation point is used. Where there are several allotropes: white phosphorus, monoclinic sulfur, grey selenium, white tin, graphite.',fmt:v=>Math.round(v)}),
   bp:H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. For phosphorus the white form is shown.',fmt:v=>Math.round(v)}),
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
@@ -766,8 +766,13 @@ function setT(v){
   const r=$('t');if(r&&+r.value!==T)r.value=T;
   paint();show();
 }
+// source line under the legend: entry of the About list, and a direct link where one paper gives the values
+const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:7,ion:8,vdw:9,met:10,vol:10,crust:11,redox:12,ox:13,year:14,cp:15,cond:15,price:16,mohs:17,eta:17,mag:18,lat:19,spin:20,blk:20,exc:20,rel:20,pol:20,bond:21,sim:22,org:23,photo:24,look:25,story:25};
+const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
+const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 function drawKey(){
-  key.innerHTML=MODES[mode].key();
+  key.innerHTML=MODES[mode].key()+srcLine();
+  const sb=$('srcb');if(sb)sb.onclick=()=>{$('about').open=true;const d=$('abt').querySelectorAll('dt')[SRCI[mode]];d.tabIndex=-1;d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
   key.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{oxF=oxF===+b.dataset.o?null:+b.dataset.o;drawKey();paint()});
@@ -941,6 +946,8 @@ const FORM2={
 const small=t=>t?`<small>${t}</small>`:'';
 const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
 const magN=e=>{const o=MAGT[e.s],t=o&&+o.slice(1),k=o&&`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`;return small(FORM2.mag[e.s]?tr(FORM2.mag[e.s]):!o?'':'FA'.includes(e.mag)?tr('paramagnetic above about {0}',k):tr(o[0]==='C'?'ferromagnetic below about {0}':'antiferromagnetic below about {0}',k))};
+// conditions a density belongs to
+const densAt=e=>e.d<.02?dec('0 °C, 1 atm'):'20–25 °C, 1 atm';
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
 // isotopes: a chart of all of them, and a card for the one picked
 const sup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
@@ -1099,7 +1106,7 @@ function show(){
    ${e.vdw==null?'':`<dt>${tr("Van der Waals radius")}</dt><dd>${e.vdw} pm${e.vdwF?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</dd>`}
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?est:''}${formN(e,1)}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${formN(e,2)}</dd>
-   <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${formN(e,3)}</dd>
+   <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${formN(e,3)}</dd>
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
    <dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>
