@@ -282,8 +282,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=23bd6636"></script>
-<script src="about.js?v=f8849204"></script>
+<script src="hu.js?v=55f8c77d"></script>
+<script src="about.js?v=ec09a7ee"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -598,6 +598,10 @@ const RED_P=689;
 const twoForms=(L,_,b)=>{const S=L.match(/[A-Z][a-z]?/g),cut=(a,c)=>`linear-gradient(to top right,${a} 66%,${c} 66.5%)`;
   return{...b,dot:b.col,col:e=>e.s==='P'?cut(b.col(e),heat(RED_P/(_?4098:6203))):S.includes(e.s)?`${cut(b.col(e),'transparent')},repeating-linear-gradient(45deg,var(--line) 0 3px,var(--panel) 3px 6px)`:b.col(e),val:e=>e.s==='P'?`${b.val(e)}/${RED_P}`:b.val(e)}};
 
+// density of a second form, g/cm³; the colours are close on the log scale, so a thin line parts them
+const DENS2={C:3.51,P:2.69,S:1.96,As:1.97,Se:4.39,Sn:5.77};
+const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gradient(to top right,${b.col(e)} 64%,#0007 64.5% 66.5%,${heat((Math.log10(d)+4.05)/5.4)} 67%)`:b.col(e)},val:e=>DENS2[e.s]?dec((e.d+1e-6).toFixed(1))+'/'+dec(DENS2[e.s].toFixed(1)):b.val(e)});
+
 // hazard class
 const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
 function hazT(e){const h=hz(e),i=lang==='hu'?1:0;if(!h)return'—';const L=h.h.map(c=>HZ.H[c][i]+' ('+c+')').join('; ');
@@ -654,7 +658,7 @@ const MODES={
   mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
-  dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
+  dens:twoDens(H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)})),
   mp:twoForms('CSSeSn',1,H({t:'Melting point, K',get:e=>e.mp,f:v=>v/4098,lo:'14 hydrogen',hi:'4098 carbon (sublimes)',note:'Split tiles: phosphorus shows white phosphorus and, in the corner, the red form, which sublimes (as carbon and arsenic do). A hatched corner means that another form never gets that far: diamond, rhombic sulfur, red selenium and grey tin normally turn into the form shown before they could melt.',fmt:v=>Math.round(v)})),
   bp:twoForms('C',0,H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. Split tiles: phosphorus shows the white form and, in the corner, the red one, which sublimes. The hatched corner of carbon stands for diamond, which turns into graphite first. Elsewhere all forms melt into the same liquid.',fmt:v=>Math.round(v)})),
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
@@ -972,10 +976,10 @@ const FORM={
  C:['graphite','graphite, sublimation point; diamond turns into graphite when strongly heated without air','graphite, sublimation point','graphite; diamond is 3.51'],
  O:['O₂','O₂; ozone melts at about 80 K','O₂; ozone boils at 161 K','O₂ gas'],
  P:['white phosphorus','white phosphorus; the red form sublimes at 689 K (416 °C) instead of melting','white phosphorus; the red form sublimes at 689 K (416 °C)','white; red is about 2.2, violet 2.36, black 2.69'],
- S:['monoclinic sulfur','monoclinic sulfur; the rhombic form turns into it at 95 °C, or melts at about 113 °C if heated quickly',LIQ,'rhombic'],
+ S:['monoclinic sulfur','monoclinic sulfur; the rhombic form turns into it at 95 °C, or melts at about 113 °C if heated quickly',LIQ,'rhombic; monoclinic is 1.96'],
  Fe:[null,'the δ form, which is stable above 1394 °C',null,'the α form, stable at room temperature'],
- As:['grey arsenic','grey arsenic, sublimation point; it melts only under pressure','grey arsenic, sublimation point','grey'],
- Se:['grey selenium','grey selenium; the red and black forms turn grey when heated',LIQ,'grey'],
+ As:['grey arsenic','grey arsenic, sublimation point; it melts only under pressure','grey arsenic, sublimation point','grey; yellow is 1.97'],
+ Se:['grey selenium','grey selenium; the red and black forms turn grey when heated',LIQ,'grey; red is 4.39'],
  Sn:['white tin','white (β) tin; the grey form is stable only below 13 °C',LIQ,'white (β); grey is 5.77']};
 // the same for specific heat, conductivity and magnetism
 const FORM2={
