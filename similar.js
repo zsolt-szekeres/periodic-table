@@ -6,22 +6,32 @@ const{E,tr,esc}=A,L2=(en,h)=>A.lang()==='hu'?h:en,lg=v=>v>0?Math.log10(v):null;
 // key: value used for comparing (null = unknown or only estimated)
 // noble gases bind no extra electron and have no redox potential because they hardly react: that is knowledge, not a gap. Helium, neon and argon have no electronegativity for the same reason
 const ng=e=>e.cat==='g'&&e.z<87,inert=e=>ng(e)&&!e.oxC.some(v=>v),NR=2; // NR: difference between an element that does not react and one that does
+// state, colour (CIELAB; a colourless gas is "clear") and name of the colour at 25 °C
+const seen=e=>e.cs!=='?'&&A.state(e,298)!=='unknown';
+const lab=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92}),g=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=g((.4124*c[0]+.3576*c[1]+.1805*c[2])/.9505),y=g(.2126*c[0]+.7152*c[1]+.0722*c[2]),z=g((.0193*c[0]+.1192*c[1]+.9505*c[2])/1.089);return[116*y-16,500*(x-y),200*(y-z)]};
+const hexOf=e=>{const p=A.state(e,298);return p==='solid'?e.cs:p==='liquid'?e.cl:e.cg},tone=e=>{const h=hexOf(e);return h?lab(h):'clear'};
+const CN={B:['brownish black','barnásfekete'],C:['black','fekete'],F:['pale yellow','halványsárga'],P:['waxy white','viaszfehér'],S:['yellow','sárga'],Cl:['yellow-green','sárgászöld'],Cu:['red','vörös'],Se:['grey','szürke'],Br:['red-brown','vörösbarna'],I:['violet-black','ibolyásfekete'],Cs:['pale gold','halványarany'],Au:['gold','aranysárga'],Bi:['pinkish silver','rózsaszínes ezüst'],Si:['bluish grey','kékesszürke']};
+const PD={gasliquid:1.4,liquidsolid:1.4,gassolid:2.4};
 const F={
  en:e=>A.est('en',e)?null:e.en,ie:e=>lg(e.ie),ea:e=>ng(e)?0:e.ea==null||e.eaEst?null:Math.max(0,e.ea),rad:e=>e.rad,redox:e=>e.E0,ox:e=>e.oxC.length?e.oxC:null,
- dens:e=>lg(e.d),mp:e=>A.est('mp',e)?null:lg(e.mp),bp:e=>A.est('bp',e)?null:lg(e.bp),mohs:e=>e.mohs,
+ phase:e=>seen(e)?A.state(e,298):null,col:e=>seen(e)?tone(e):null,shine:e=>seen(e)?+e.metal:null,haz:e=>A.hz(e)?A.hzK[A.hz(e).c][3]:null,
+ dens:e=>lg(e.d),mp:e=>A.est('mp',e)?null:lg(e.mp),mohs:e=>e.mohs,
  // semiconductors and insulators get fixed places below the poorest metal
  cond:e=>e.rhoF==='~'?null:e.rho?lg(1000/e.rho):e.rhoF==='s'?-2.5:e.rhoF==='i'?-4:null};
-const CH=['en','ie','ea','rad','redox','ox'],MA=['dens','mp','bp','cond','mohs'],WT={ox:2},MIN=3,MISS=1; // oxidation states count double; MISS: a property unknown for one of the two counts as an average difference
-const V={chem:['Chemistry: how it reacts','Kémia: hogyan reagál',[CH]],mat:['Material: how it behaves in your hand','Anyag: milyen kézbe venni',[MA]],all:['Everything','Minden',[CH,MA]]};
+const CH=['en','ie','ea','rad','redox','ox'],MA=['phase','col','shine','haz','dens','mp','cond','mohs'],WT={ox:2,phase:2,haz:2},MIN=3,MISS=1; // oxidation states count double; MISS: a property unknown for one of the two counts as an average difference
+const V={chem:['Chemistry: how it reacts','Kémia: hogyan reagál',[CH]],mat:['Material: what it is like up close','Anyag: milyen közelről',[MA]],all:['Everything','Minden',[CH,MA]]};
 const val={},sd={};
-const prep=()=>{for(const k in F){val[k]=E.map(F[k]);if(k==='ox')continue;const x=val[k].filter(v=>v!=null),m=x.reduce((a,b)=>a+b)/x.length;sd[k]=Math.sqrt(x.reduce((a,b)=>a+(b-m)**2,0)/x.length)}};
+const prep=()=>{for(const k in F){val[k]=E.map(F[k]);if(['ox','phase','col','shine','haz'].includes(k))continue;const x=val[k].filter(v=>v!=null),m=x.reduce((a,b)=>a+b)/x.length;sd[k]=Math.sqrt(x.reduce((a,b)=>a+(b-m)**2,0)/x.length)}};
 // difference of two elements in one property, in standard deviations (at most 3); oxidation states: share of common states not shared
 function diff(k,i,j){const no=k==='redox'?ng:k==='en'||k==='ox'?inert:null;if(no){const x=no(E[i]),y=no(E[j]);if(x&&y)return 0;const r=x?j:i;if(x!==y)return val[k][r]!=null||k==='ox'&&val.ox[r]?NR:null}
-  const a=val[k][i],b=val[k][j];if(a==null||b==null)return null;
+  const a=val[k][i],b=val[k][j];if(k==='mohs'&&[a,b].every(x=>x==null)&&[i,j].every(x=>['gas','liquid'].includes(val.phase[x])))return 0; // neither has a hardness
+  if(a==null||b==null)return null;
+  if(k==='phase')return a===b?0:PD[[a,b].sort().join('')];if(k==='shine')return a===b?0:1.6;if(k==='haz')return a===b?0:Math.min(3,Math.abs(a-b)+(a===3||b===3?1:0)); // radiation is a danger of its own kind
+  if(k==='col')return a===b?0:a==='clear'||b==='clear'?1.8:Math.min(3,Math.hypot(...a.map((v,n)=>v-b[n]))/25);
   if(k!=='ox')return Math.min(3,Math.abs(a-b)/sd[k]);
   const p=a.filter(v=>v),q=b.filter(v=>v);if(!p.length&&!q.length)return 0;const s=p.filter(v=>q.includes(v)).length;
   return 1.6*(1-(s/(p.length+q.length-s)+(s?s/Math.min(p.length,q.length):0))/2)} // mean of: shared among all states, shared among those of the choosier element
-const part=(K,i,j)=>{let n=0,s=0,w=0;for(const k of K){const d=diff(k,i,j),g=WT[k]||1;w+=g;if(val[k][i]!=null&&val[k][j]!=null||d!=null&&ng(E[i])&&ng(E[j]))n++;s+=g*(d??MISS)**2}return n<(K===CH?MIN+1:MIN)?null:s/w};
+const part=(K,i,j)=>{let n=0,s=0,w=0;for(const k of K){const d=diff(k,i,j),g=WT[k]||1;w+=g;if(val[k][i]!=null&&val[k][j]!=null||d!=null&&ng(E[i])&&ng(E[j]))n++;s+=g*(d??MISS)**2}return n<(K===CH?MIN+1:MIN+2)?null:s/w};
 const dist=(v,i,j)=>{let s=0,w=0;for(const K of V[v][2]){const d=part(K,i,j),g=K===CH?2:1;if(d==null)return null;s+=g*d;w+=g}return Math.sqrt(s/w)} // chemistry counts double;
 // table of all pairs, made once per point of view: distance and the share of pairs that are less alike
 const T={};
@@ -63,24 +73,25 @@ const N={
 'Cl Br':['Two halogens with the same habits; chlorine drives bromine out of its salts.','Két azonos szokású halogén; a klór kiszorítja a brómot a sóiból.'],
 'Na K':['Both are so soft that a knife cuts them, and both react violently with water. Humphry Davy isolated them within days of each other in 1807.','Mindkettő késsel vágható, és hevesen reagál a vízzel. Humphry Davy 1807-ben napok különbségével állította elő őket.'],
 'Tl Pb':['Neighbours that feel alike: heavy, soft, easily melted and poisonous. Chemically they differ.','Kézbe véve hasonló szomszédok: nehezek, puhák, könnyen olvadnak és mérgezők. Kémiailag különböznek.'],
-'N Ar':['Both are gases that hardly react, so both are used to keep air away. Chemically nitrogen is far more versatile.','Mindkettő alig reagáló gáz, ezért mindkettővel ki lehet zárni a levegőt. Kémiailag a nitrogén jóval sokoldalúbb.']};
+'N Ar':['Both are colourless gases that hardly react, so both are used to keep air away. Chemically nitrogen is far more versatile.','Mindkettő alig reagáló gáz, ezért mindkettővel ki lehet zárni a levegőt. Kémiailag a nitrogén jóval sokoldalúbb.']};
 const PN={};for(const k in N){const[a,b]=k.split(' ');(PN[a]=PN[a]||{})[b]=N[k];(PN[b]=PN[b]||{})[a]=N[k]}
 let v='chem',pk=null;
 const pct=p=>{const x=Math.min(99.9,Math.floor(p*1000)/10);return(x>=99?x.toFixed(1):String(Math.floor(x))).replace('.',A.lang()==='hu'?',':'.')+'%'};
-const nm=k=>k==='ox'?tr('Oxidation states'):A.name(k),low=s=>s.startsWith('Mohs')?s:s[0].toLowerCase()+s.slice(1),az=s=>(/^[aáeéiíoóöőuúüű]/i.test(s)?'az ':'a ')+low(s);
+const NM={phase:['State at 25 °C','Halmazállapot 25 °C-on'],col:['Colour','Szín'],shine:['Metallic shine','Fémes fény'],haz:['Hazard','Veszélyesség']};
+const nm=k=>NM[k]?L2(...NM[k]):k==='ox'?tr('Oxidation states'):A.name(k),low=s=>s.startsWith('Mohs')?s:s[0].toLowerCase()+s.slice(1),az=s=>(/^[aáeéiíoóöőuúüű]/i.test(s)?'az ':'a ')+low(s);
 const oxT=a=>a.map(n=>(n>0?'+':n<0?'−':'')+Math.abs(n)).join(', ');
-const show=(k,e)=>k==='ox'?(e.oxC.length?oxT(e.oxC):'—'):k==='cond'&&!e.rho?(e.rhoF==='s'?tr('Semiconductor'):e.rhoF==='i'?tr('Insulator'):'—'):k==='dens'&&e.d!=null?`${A.show(k,e)} <small class="mu">${A.at(e)}</small>`:A.show(k,e);
+const show=(k,e)=>k==='phase'?(seen(e)?tr(A.state(e,298)):'—'):k==='shine'?(seen(e)?e.metal?L2('yes','van'):L2('no','nincs'):'—'):k==='haz'?(A.hz(e)?A.hzK[A.hz(e).c][A.lang()==='hu'?1:0]:'—'):k==='col'?(!seen(e)?'—':`${hexOf(e)?`<i class="cw" style="background:${hexOf(e)}"></i>`:''}${CN[e.s]?L2(...CN[e.s]):hexOf(e)?L2('silvery','ezüstös'):L2('colourless','színtelen')}`):k==='ox'?(e.oxC.length?oxT(e.oxC):'—'):k==='cond'&&!e.rho?(e.rhoF==='s'?tr('Semiconductor'):e.rhoF==='i'?tr('Insulator'):'—'):k==='dens'&&e.d!=null?`${A.show(k,e)} <small class="mu">${A.at(e)}</small>`:A.show(k,e);
 const noR=(k,a,b)=>{const f=k==='redox'?ng:k==='en'?inert:null;return!f?'':f(a)&&f(b)?L2('neither reacts readily','egyik sem reagál könnyen'):f(a)||f(b)?L2('only one of them reacts readily','csak az egyik reagál könnyen'):''};
 const list=(i,n=6)=>{const{D}=tab(v);return D[i].map((d,j)=>[d,j]).filter(Boolean).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])};
 const keys=()=>V[v][2].flat();
 function why(i,j){const r=keys().map(k=>[k,diff(k,i,j)]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]),a=r.filter(x=>x[1]<=.4).slice(0,3),b=r.filter(x=>x[1]>=.8).slice(-2).reverse(),t=q=>q.map(x=>low(nm(x[0]))).join(', ');
   return[a.length?L2('alike: ','hasonló: ')+t(a):'',b.length?L2('differs: ','eltér: ')+t(b):''].filter(Boolean).join('; ')}
-const WORD=d=>d<=.15?['nearly the same','szinte azonos']:d<=.4?['close','közeli']:d<=.8?['somewhat different','kissé eltér']:d<=1.5?['different','eltér']:['very different','nagyon eltér'];
+const WORD=d=>d===0?['the same','azonos']:d<=.15?['nearly the same','szinte azonos']:d<=.4?['close','közeli']:d<=.8?['somewhat different','kissé eltér']:d<=1.5?['different','eltér']:['very different','nagyon eltér'];
 function cmp(i,j){const a=E[i],b=E[j],n=(PN[a.s]||{})[b.s],p=tab(v).P[i][j];
-  const rows=keys().map(k=>{const d=diff(k,i,j),w=d==null?null:WORD(d);return`<tr><th scope="row">${nm(k)}</th><td>${show(k,a)}</td><td>${show(k,b)}</td><td>${d==null?`<span class="mu">${L2('not counted','nem számít bele')}</span>`:`<i class="mt" style="--w:${Math.round(100*(1-d/3))}%"></i><span>${noR(k,a,b)||L2(...w)}</span>`}</td></tr>`}).join('');
+  const rows=keys().map(k=>{const d=diff(k,i,j),w=d==null?null:WORD(d);return`<tr><th scope="row">${nm(k)}</th><td>${show(k,a)}</td><td>${show(k,b)}</td><td>${d==null?`<span class="mu">${L2('not counted','nem számít bele')}</span>`:`<i class="mt" style="--w:${Math.round(100*(1-d/3))}%"></i><span>${(k==='mohs'&&a.mohs==null&&b.mohs==null?L2('neither is solid','egyik sem szilárd'):noR(k,a,b))||L2(...w)}</span>`}</td></tr>`}).join('');
   return`<h3>${L2(`${a.name} and ${low(b.name)}`,`${a.name} és ${low(b.name)}`)}</h3>${n?`<p>${L2(...n)}</p>`:''}${p==null?`<p>${L2('Too few measured values to compare the two from this point of view.','Túl kevés a mért érték ahhoz, hogy ebből a szempontból összevessük őket.')}</p>`:''}
   <div class="tw"><table><thead><tr><th scope="col">${L2('Property','Tulajdonság')}</th><th scope="col">${a.name}</th><th scope="col">${b.name}</th><th scope="col">${L2('How close','Mennyire közeli')}</th></tr></thead><tbody>${rows}</tbody></table></div>
-  ${keys().includes('dens')?`<p class="note">${L2('Melting and boiling points are at normal pressure (1 atm).','Az olvadás- és a forráspont normál légköri nyomásra (1 atm) vonatkozik.')}</p>`:''}
+  ${keys().includes('dens')?`<p class="note">${L2('Melting points are at normal pressure (1 atm).','Az olvadáspont normál légköri nyomásra (1 atm) vonatkozik.')}</p>`:''}
   <p><button class="sm" data-go="${b.z}">${L2(`What is ${low(b.name)} most like?`,`Mire hasonlít a legjobban ${az(b.name)}?`)}</button></p>`}
 function html(){
   const i=A.sel()-1,a=E[i],L=list(i),t=tab(v),cand=E.filter((e,k)=>t.near[k]>=0),good=cand.filter(e=>kin(e,E[t.near[e.z-1]])).length;
@@ -91,7 +102,7 @@ function html(){
   ${L.length?`<div class="si"><div><h3>${L2(`Most like ${low(a.name)}`,`Mire hasonlít a legjobban ${az(a.name)}?`)}</h3><ol>${L.map(j=>`<li><button data-p="${j}" aria-pressed="${j===pk}"><b class="siy" style="background:var(--${E[j].cat})">${E[j].s}</b><span class="sin"><b>${E[j].name}</b><small>${why(i,j)}</small></span><span class="sip">${pct(t.P[i][j])}</span></button></li>`).join('')}</ol>
    ${rel.length?`<p class="note">${L2('Chemists also compare it with: ','A vegyészek ezzel is össze szokták vetni: ')}${rel.map(j=>`<button class="lk" data-p="${j}" aria-pressed="${j===pk}">${E[j].name}</button>`).join(', ')}</p>`:''}</div><div class="sc" aria-live="polite">${pk!=null?cmp(i,pk):''}</div></div>`
    :`<p>${L2(`Too few values of ${low(a.name)} have been measured to compare it${v==='all'?' in every respect. Try one of the other points of view':''}.`,`${a.name}: túl kevés a mért érték az összevetéshez${v==='all'?' minden szempontból. Próbáld ki a másik két szempontot':''}.`)}</p>`}
-  <p class="note">${L2(`99% means: more alike than 99% of all pairs of elements. Only measured properties count, estimates do not; that noble gases hardly react is counted. Group and period are left out on purpose. Even so, the closest partner is from the same column, or the same row of lanthanides or actinides, for ${good} of ${cand.length} elements: that is the periodic law. The result depends on which properties we choose, so there is no single right order.`,`A 99% azt jelenti: jobban hasonlítanak egymásra, mint az összes elempár 99%-a. Csak mért tulajdonság számít, becslés nem; azt viszont beszámítjuk, hogy a nemesgázok alig reagálnak. A csoportot és a periódust szándékosan kihagytuk. A legközelebbi pár ${cand.length} elem közül ${good} esetében mégis ugyanabból az oszlopból, illetve a lantanoidák vagy az aktinoidák azonos sorából kerül ki: ez a periódusos törvény. Az eredmény azon is múlik, mely tulajdonságokat választjuk, ezért nincs egyetlen helyes sorrend.`)}</p>`}
+  <p class="note">${L2(`99% means: more alike than 99% of all pairs of elements. Values are measured, except for hazard, which is a classification; that noble gases hardly react is counted. Group and period are left out on purpose. Even so, the closest partner is from the same column, or the same row of lanthanides or actinides, for ${good} of ${cand.length} elements: that is the periodic law. The result depends on which properties we choose, so there is no single right order.`,`A 99% azt jelenti: jobban hasonlítanak egymásra, mint az összes elempár 99%-a. Mért értékeket vetünk össze, a veszélyesség viszont besorolás; azt viszont beszámítjuk, hogy a nemesgázok alig reagálnak. A csoportot és a periódust szándékosan kihagytuk. A legközelebbi pár ${cand.length} elem közül ${good} esetében mégis ugyanabból az oszlopból, illetve a lantanoidák vagy az aktinoidák azonos sorából kerül ki: ez a periódusos törvény. Az eredmény azon is múlik, mely tulajdonságokat választjuk, ezért nincs egyetlen helyes sorrend.`)}</p>`}
 function draw(box){
   const f=document.activeElement,id=f&&box.contains(f)?f.id?'#'+f.id:f.dataset.v?`[data-v="${f.dataset.v}"]`:f.dataset.p?`[data-p="${f.dataset.p}"]`:null:null;
   box.innerHTML=html();const n=id&&box.querySelector(id);if(n)n.focus({preventScroll:true});

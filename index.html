@@ -213,7 +213,7 @@ aside section{scroll-margin-top:60px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
 #trend circle{stroke:#0003;stroke-width:.8}#trend circle.sel{stroke:var(--ink);stroke-width:2.5}#trend circle.dim{opacity:.2}#thov circle{fill:none;stroke:var(--ink);stroke-width:2}#thov .hl{stroke:var(--ink);stroke-width:1;opacity:.4}#trend .note{margin-top:4px}
 #about{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 12px;font-size:15px;line-height:1.55;scroll-margin-top:12px}
-#about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt ul{padding-left:20px}#abt a,.srcl a{color:inherit}.srcl .lk{font-size:inherit;font-weight:500}#abt dt{scroll-margin:80px}
+#about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt ul{padding-left:20px}#abt a,.srcl a{color:inherit}.cw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #0004;margin-right:5px;vertical-align:-1px}.srcl .lk{font-size:inherit;font-weight:500}#abt dt{scroll-margin:80px}
 #abt dt,#abt dd{margin:0;padding:3px 0;line-height:1.5}#abt dt{font-weight:700}#abt dd{font-weight:400}.made .lk{font-size:inherit;font-weight:500;min-height:24px}
 #ana{display:grid;gap:10px;margin-bottom:16px}.ac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.af{display:grid;gap:2px;font-size:13px;color:var(--mute)}.af select{font-size:15px;min-width:130px}.ac .row{align-items:center}
 .av svg{display:block;max-width:100%;height:auto;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.av.on svg{touch-action:none;cursor:crosshair}
@@ -259,7 +259,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div class="bar0">
   <div class="seg" id="mgt" role="tablist"></div>
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="story" data-i>Story</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="haz" data-i>Hazard</button><button data-m="story" data-i>Story</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
@@ -280,8 +280,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=d3a78d5a"></script>
-<script src="about.js?v=ce038444"></script>
+<script src="hu.js?v=3b7db19e"></script>
+<script src="about.js?v=850a7e1e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -294,7 +294,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="quantum-data.js?v=27afe16f"></script>
 <script src="quantum.js?v=93503579"></script>
 <script src="radii.js?v=f0902182"></script>
-<script src="similar.js?v=86ed09e3"></script>
+<script src="hazard.js?v=0c6aed4e"></script>
+<script src="similar.js?v=58584670"></script>
 <script src="analysis.js?v=3489a06e"></script>
 <script>
 {
@@ -586,6 +587,10 @@ const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chi
 const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${grad(o.S||HEAT)}"></div><div class="scale"><span>${tr(o.lo)}</span><span>${tr(o.hi)}</span></div><p class="note">${tr(o.note)}</p>`,
   col:e=>{const v=o.get(e);return v==null?null:(o.S===DIV?divc:heat)(o.f(v))},val:e=>{const v=o.get(e);return v==null?'—':o.fmt(v)}});
 
+// hazard class
+const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
+function hazT(e){const h=hz(e),i=lang==='hu'?1:0;if(!h)return'—';const L=h.h.map(c=>HZ.H[c][i]+' ('+c+')').join('; ');
+  return HZ.K[h.c][i]+(L?`<small>${h.pow?tr('as a powder')+': ':''}${L}</small>`:'')+(h.own&&h.c!=='r'?`<small>${tr('no EU classification, our own judgement')}</small>`:'')}
 // four radii and the atomic volume
 const RD=window.RADII,IONS=e=>(RD.ion[e.s]||'').split(' ').filter(Boolean).map(t=>t.split(':').map(Number));
 const ionT=(e,q)=>e.s+(Math.abs(q)>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[Math.abs(q)]:'')+(q>0?'⁺':'⁻');
@@ -598,7 +603,7 @@ function sizeFig(e){
   return`<figure class="szf"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L.map(([n,r])=>`${tr(n)}: ${r} pm`).join(', ')}">${L.map(([n,r,c,t])=>{const R=r*k,X=x+R;x+=2*R+g;return`<circle cx="${X.toFixed(1)}" cy="${(82-R).toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/>${t?`<text x="${X.toFixed(1)}" y="${(86-R).toFixed(1)}" text-anchor="middle" class="t">${t}</text>`:''}<text x="${X.toFixed(1)}" y="97" text-anchor="middle">${tr(n)}</text><text x="${X.toFixed(1)}" y="112" text-anchor="middle" class="v">${dec(r)} pm</text>`}).join('')}</svg><figcaption class="note">${tr('One atom, several sizes, drawn to the same scale. An atom has no sharp edge, so its size depends on what it touches.')}</figcaption></figure>`}
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
 const AN=window.ANALYSIS({E,tr,dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
-  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
+  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
@@ -628,7 +633,7 @@ const MODES={
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
-  vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'The room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. Lothar Meyer drew this curve in 1870, and the alkali metals stand on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
+  vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'The room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
   met:H({t:'Metallic radius, pm',get:e=>e.met,f:v=>(v-110)/157,lo:'111 beryllium',hi:'266 caesium',note:'Half the distance between neighbouring atoms in the metal’s own crystal, calculated from the lattices on this page. Grey: not a metal, or a lattice that was never measured. In gallium, manganese, uranium, neptunium and plutonium some neighbours sit unusually close, so their values are small.',fmt:v=>Math.round(v)}),
   ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Atoms that lose electrons shrink, atoms that gain electrons swell. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
   vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. The largest of the four radii.',fmt:v=>Math.round(v)}),
@@ -644,6 +649,8 @@ const MODES={
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
   cond:{key:()=>`<h2>${tr('Electrical conductivity, MS/m (log scale)')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${tr('0.07 carbon (graphite)')}</span><span>${tr('63 silver')}</span></div><div class="chips"><span class="chip" style="background:${SEMI}">${tr('Semiconductor')}</span><span class="chip" style="background:${INSUL}">${tr('Insulator')}</span></div><p class="note">${tr('Around room temperature. Silver, copper and gold lead. Forms: graphite, white phosphorus, white tin.')}</p>`,
     col:e=>e.rho?heat((Math.log10(1000/e.rho)+1.2)/3):e.rhoF==='s'?SEMI:e.rhoF==='i'?INSUL:null,val:e=>condS(e)||(e.rhoF==='s'?tr('semi'):e.rhoF==='i'?tr('insul.'):'—')},
+  haz:{key:()=>`<h2>${tr('Hazard')}</h2><div class="chips">${Object.entries(HZ.K).map(([k,v])=>`<button class="chip" data-h="${k}" aria-pressed="${hazF===k}" style="background:${v[2]}">${v[lang==='hu'?1:0]} ${E.filter(e=>hz(e)&&hz(e).c===k).length}</button>`).join('')}</div><p class="note">${tr('What the element itself does to people, mostly after the official EU classification; compounds can differ greatly. Not classified does not mean harmless: gases can suffocate, metal powders can burn. Tap a class to pick it out.')}</p>`,
+    col:e=>hz(e)?HZ.K[hz(e).c][2]:null,val:e=>hz(e)?HZ.K[hz(e).c][lang==='hu'?5:4]:'—',dim:e=>hazF&&(!hz(e)||hz(e).c!==hazF)},
   mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
     col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
@@ -767,7 +774,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:7,ion:8,vdw:9,met:10,vol:10,crust:11,redox:12,ox:13,year:14,cp:15,cond:15,price:16,mohs:17,eta:17,mag:18,lat:19,spin:20,blk:20,exc:20,rel:20,pol:20,bond:21,sim:22,org:23,photo:24,look:25,story:25};
+const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:7,ion:8,vdw:9,met:10,vol:10,crust:11,redox:12,ox:13,year:14,cp:15,cond:15,price:16,mohs:17,eta:17,mag:18,lat:19,spin:20,blk:20,exc:20,rel:20,pol:20,bond:21,sim:22,org:23,haz:27,photo:24,look:25,story:25};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 function drawKey(){
@@ -778,6 +785,7 @@ function drawKey(){
   key.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{oxF=oxF===+b.dataset.o?null:+b.dataset.o;drawKey();paint()});
   key.querySelectorAll('[data-iso]').forEach(b=>b.onclick=()=>{isoAll=b.dataset.iso==='1';drawKey();paint()});
   key.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{magF=magF===b.dataset.g?null:b.dataset.g;drawKey();paint()});
+  key.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hazF=hazF===b.dataset.h?null:b.dataset.h;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
 }
@@ -1109,6 +1117,7 @@ function show(){
    <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${formN(e,3)}</dd>
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
+   <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>
    <dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>
    <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
    <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[e.mag][0]).toLowerCase():'—'}${magN(e)}</dd>
@@ -1219,7 +1228,7 @@ q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.val
 const SITE='https://zsolt-szekeres.github.io/periodic-table/';
 let pairSet=false;
 function toHash(){
-  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
+  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];
   if(mode==='state'||mode==='look')o.push('t='+T);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
@@ -1245,12 +1254,13 @@ function fromHash(){
   if(P.quantum==='excited'||P.quantum==='calc')level=3;
   if(Object.hasOwn(MODES,P.view||'')){
     level=Math.max(level,need(P.view));
-    mode=P.view;stoOpen=mode==='story';catF=latF=oxF=magF=null;isoAll=mode==='iso'&&P.all==='1';
+    mode=P.view;stoOpen=mode==='story';catF=latF=oxF=magF=hazF=null;isoAll=mode==='iso'&&P.all==='1';
     const o=P.only;
     if(o!=null){
       if(mode==='cat'&&Object.hasOwn(CATS,o))catF=o;
       if(mode==='lat')latF=Object.keys(LT.KIND).find(k=>k.toLowerCase()===o)??null;
       if(mode==='ox'&&/^-?\d$/.test(o)&&+o>=-5)oxF=+o;
+      if(mode==='haz'&&Object.hasOwn(HZ.K,o))hazF=o;
       if(mode==='mag'&&Object.hasOwn(MAG,o.toUpperCase()))magF=o.toUpperCase();
     }
   }

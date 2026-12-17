@@ -11,6 +11,7 @@ Z,symbol,property,value,unit,status,source,note
 1,H,electron affinity,72.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 1,H,year of discovery,1766,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 1,H,standard reduction potential,0,V,,definition,2H⁺ + 2e⁻ → H₂
+1,H,hazard class,fire hazard only,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H220
 2,He,relative atomic mass,4.0026,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 2,He,boiling point,4.22,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 2,He,density,0.0001785,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.0001786
@@ -35,6 +36,7 @@ Z,symbol,property,value,unit,status,source,note
 3,Li,electron affinity,59.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 3,Li,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 3,Li,standard reduction potential,-3.04,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Li⁺ + e⁻ → Li
+3,Li,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H260 H314
 4,Be,relative atomic mass,9.0122,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 4,Be,electronegativity,1.57,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 4,Be,melting point,1560.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -50,6 +52,7 @@ Z,symbol,property,value,unit,status,source,note
 4,Be,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 4,Be,year of discovery,1798,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 4,Be,standard reduction potential,-1.85,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Be²⁺ + 2e⁻ → Be
+4,Be,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H301 H350 H372 H319 H335 H315 H317
 5,B,relative atomic mass,10.81,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 5,B,electronegativity,2.04,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 5,B,melting point,2350.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -105,6 +108,7 @@ Z,symbol,property,value,unit,status,source,note
 8,O,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 8,O,standard reduction potential,1.23,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",O₂ + 4H⁺ + 4e⁻ → 2H₂O
 8,O,standard reduction potential,1.78,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O
+8,O,hazard class,fire hazard only,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H270
 9,F,relative atomic mass,18.998,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 9,F,electronegativity,3.98,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 9,F,melting point,53.48,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -118,6 +122,7 @@ Z,symbol,property,value,unit,status,source,note
 9,F,electron affinity,328.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 9,F,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 9,F,standard reduction potential,2.87,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",F₂ + 2e⁻ → 2F⁻
+9,F,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314 H270
 10,Ne,relative atomic mass,20.180,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 10,Ne,melting point,24.56,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 10,Ne,boiling point,27.1,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -143,6 +148,7 @@ Z,symbol,property,value,unit,status,source,note
 11,Na,electron affinity,52.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 11,Na,year of discovery,1807,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 11,Na,standard reduction potential,-2.71,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Na⁺ + e⁻ → Na
+11,Na,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H260 H314
 12,Mg,relative atomic mass,24.305,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 12,Mg,electronegativity,1.31,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 12,Mg,melting point,923.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -158,6 +164,7 @@ Z,symbol,property,value,unit,status,source,note
 12,Mg,electron affinity,-40,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 12,Mg,year of discovery,1755,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 12,Mg,standard reduction potential,-2.37,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Mg²⁺ + 2e⁻ → Mg
+12,Mg,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H228 H261 (powder only)
 13,Al,relative atomic mass,26.982,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 13,Al,electronegativity,1.61,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 13,Al,melting point,933.47,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -173,6 +180,7 @@ Z,symbol,property,value,unit,status,source,note
 13,Al,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 13,Al,year of discovery,1825,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 13,Al,standard reduction potential,-1.66,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Al³⁺ + 3e⁻ → Al
+13,Al,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H228 H261 (powder only)
 14,Si,relative atomic mass,28.085,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 14,Si,electronegativity,1.9,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 14,Si,melting point,1687.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -202,6 +210,7 @@ Z,symbol,property,value,unit,status,source,note
 15,P,electron affinity,72.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 15,P,year of discovery,1669,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 15,P,standard reduction potential,-0.06,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",P + 3H⁺ + 3e⁻ → PH₃
+15,P,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H314 H250
 16,S,relative atomic mass,32.06,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 16,S,electronegativity,2.58,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 16,S,melting point,388.36,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -218,6 +227,7 @@ Z,symbol,property,value,unit,status,source,note
 16,S,electron affinity,200.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 16,S,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
 16,S,standard reduction potential,0.14,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",S + 2H⁺ + 2e⁻ → H₂S
+16,S,hazard class,harmful or irritating,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H315
 17,Cl,relative atomic mass,35.45,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 17,Cl,electronegativity,3.16,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 17,Cl,melting point,171.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -231,6 +241,7 @@ Z,symbol,property,value,unit,status,source,note
 17,Cl,electron affinity,348.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 17,Cl,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 17,Cl,standard reduction potential,1.36,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cl₂ + 2e⁻ → 2Cl⁻
+17,Cl,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H331 H319 H335 H315 H270
 18,Ar,relative atomic mass,39.95,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 18,Ar,melting point,83.81,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 18,Ar,boiling point,87.3,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -256,6 +267,7 @@ Z,symbol,property,value,unit,status,source,note
 19,K,electron affinity,48.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 19,K,year of discovery,1807,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 19,K,standard reduction potential,-2.93,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",K⁺ + e⁻ → K
+19,K,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H260 H314
 20,Ca,relative atomic mass,40.078,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 20,Ca,electronegativity,1,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 20,Ca,melting point,1115.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -271,6 +283,7 @@ Z,symbol,property,value,unit,status,source,note
 20,Ca,electron affinity,2.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 20,Ca,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 20,Ca,standard reduction potential,-2.87,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ca²⁺ + 2e⁻ → Ca
+20,Ca,hazard class,fire hazard only,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H261
 21,Sc,relative atomic mass,44.956,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 21,Sc,electronegativity,1.36,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 21,Sc,melting point,1814.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -397,6 +410,7 @@ Z,symbol,property,value,unit,status,source,note
 27,Co,year of discovery,1735,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 27,Co,standard reduction potential,-0.28,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Co²⁺ + 2e⁻ → Co
 27,Co,standard reduction potential,1.92,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Co³⁺ + e⁻ → Co²⁺
+27,Co,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H350 H341 H360 H334 H317
 28,Ni,relative atomic mass,58.693,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 28,Ni,electronegativity,1.91,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 28,Ni,melting point,1728.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -414,6 +428,7 @@ Z,symbol,property,value,unit,status,source,note
 28,Ni,electron affinity,111.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 28,Ni,year of discovery,1751,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 28,Ni,standard reduction potential,-0.26,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ni²⁺ + 2e⁻ → Ni
+28,Ni,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H351 H372 H317
 29,Cu,relative atomic mass,63.546,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 29,Cu,electronegativity,1.9,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 29,Cu,melting point,1357.77,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -447,6 +462,7 @@ Z,symbol,property,value,unit,status,source,note
 30,Zn,electron affinity,-58,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 30,Zn,year of discovery,1746,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 30,Zn,standard reduction potential,-0.76,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Zn²⁺ + 2e⁻ → Zn
+30,Zn,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H250 H260 (powder only)
 31,Ga,relative atomic mass,69.723,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 31,Ga,electronegativity,1.81,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 31,Ga,melting point,302.91,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -492,6 +508,7 @@ Z,symbol,property,value,unit,status,source,note
 33,As,electron affinity,77.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 33,As,year of discovery,1250,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",traditional date
 33,As,standard reduction potential,0.24,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O
+33,As,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H301 H331
 34,Se,relative atomic mass,78.971,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 34,Se,electronegativity,2.55,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 34,Se,melting point,493.95,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -508,6 +525,7 @@ Z,symbol,property,value,unit,status,source,note
 34,Se,electron affinity,195.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 34,Se,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 34,Se,standard reduction potential,-0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Se + 2H⁺ + 2e⁻ → H₂Se
+34,Se,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H301 H331 H373
 35,Br,relative atomic mass,79.904,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 35,Br,electronegativity,2.96,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 35,Br,melting point,265.95,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -522,6 +540,7 @@ Z,symbol,property,value,unit,status,source,note
 35,Br,electron affinity,324.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 35,Br,year of discovery,1826,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 35,Br,standard reduction potential,1.07,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Br₂ + 2e⁻ → 2Br⁻
+35,Br,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314
 36,Kr,relative atomic mass,83.798,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 36,Kr,electronegativity,3,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 36,Kr,melting point,115.78,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -548,6 +567,7 @@ Z,symbol,property,value,unit,status,source,note
 37,Rb,electron affinity,46.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 37,Rb,year of discovery,1861,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 37,Rb,standard reduction potential,-2.98,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Rb⁺ + e⁻ → Rb
+37,Rb,hazard class,burns the skin,,own judgement,,
 38,Sr,relative atomic mass,87.62,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 38,Sr,electronegativity,0.95,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 38,Sr,melting point,1050.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -563,6 +583,7 @@ Z,symbol,property,value,unit,status,source,note
 38,Sr,electron affinity,5.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 38,Sr,year of discovery,1790,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 38,Sr,standard reduction potential,-2.90,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sr²⁺ + 2e⁻ → Sr
+38,Sr,hazard class,fire hazard only,,own judgement,,
 39,Y,relative atomic mass,88.906,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 39,Y,electronegativity,1.22,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 39,Y,melting point,1795.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -593,6 +614,7 @@ Z,symbol,property,value,unit,status,source,note
 40,Zr,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 40,Zr,year of discovery,1789,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 40,Zr,standard reduction potential,-1.45,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Zr⁴⁺ + 4e⁻ → Zr
+40,Zr,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H250 H260 (powder only)
 41,Nb,relative atomic mass,92.906,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 41,Nb,electronegativity,1.6,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 41,Nb,melting point,2750.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -644,6 +666,7 @@ Z,symbol,property,value,unit,status,source,note
 43,Tc,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 43,Tc,year of discovery,1937,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 43,Tc,standard reduction potential,0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tc²⁺ + 2e⁻ → Tc
+43,Tc,hazard class,radioactive,,,no stable isotope,
 44,Ru,relative atomic mass,101.07,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 44,Ru,electronegativity,2.2,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 44,Ru,melting point,2606.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -712,6 +735,7 @@ Z,symbol,property,value,unit,status,source,note
 47,Ag,electron affinity,125.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 47,Ag,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
 47,Ag,standard reduction potential,0.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ag⁺ + e⁻ → Ag
+47,Ag,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H361 H373
 48,Cd,relative atomic mass,112.41,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 48,Cd,electronegativity,1.69,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 48,Cd,melting point,594.22,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -727,6 +751,7 @@ Z,symbol,property,value,unit,status,source,note
 48,Cd,electron affinity,-68,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 48,Cd,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 48,Cd,standard reduction potential,-0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cd²⁺ + 2e⁻ → Cd
+48,Cd,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H350 H341 H361 H372
 49,In,relative atomic mass,114.82,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 49,In,electronegativity,1.78,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 49,In,melting point,429.75,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -773,6 +798,7 @@ Z,symbol,property,value,unit,status,source,note
 51,Sb,electron affinity,101.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 51,Sb,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
 51,Sb,standard reduction potential,0.15,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sb₂O₃ + 6H⁺ + 6e⁻ → 2Sb + 3H₂O
+51,Sb,hazard class,harmful or irritating,,own judgement,,
 52,Te,relative atomic mass,127.60,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 52,Te,electronegativity,2.1,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 52,Te,melting point,722.66,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -789,6 +815,7 @@ Z,symbol,property,value,unit,status,source,note
 52,Te,electron affinity,190.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 52,Te,year of discovery,1782,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 52,Te,standard reduction potential,-0.79,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Te + 2H⁺ + 2e⁻ → H₂Te
+52,Te,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H360 H362
 53,I,relative atomic mass,126.90,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 53,I,electronegativity,2.66,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 53,I,melting point,386.85,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -805,6 +832,7 @@ Z,symbol,property,value,unit,status,source,note
 53,I,electron affinity,295.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 53,I,year of discovery,1811,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 53,I,standard reduction potential,0.54,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",I₂ + 2e⁻ → 2I⁻
+53,I,hazard class,harmful or irritating,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H312 H332
 54,Xe,relative atomic mass,131.29,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 54,Xe,electronegativity,2.6,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 54,Xe,melting point,161.4,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -831,6 +859,7 @@ Z,symbol,property,value,unit,status,source,note
 55,Cs,electron affinity,45.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 55,Cs,year of discovery,1860,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 55,Cs,standard reduction potential,-3.03,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cs⁺ + e⁻ → Cs
+55,Cs,hazard class,burns the skin,,own judgement,,
 56,Ba,relative atomic mass,137.33,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 56,Ba,electronegativity,0.89,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 56,Ba,melting point,1000.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -846,6 +875,7 @@ Z,symbol,property,value,unit,status,source,note
 56,Ba,electron affinity,14.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 56,Ba,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 56,Ba,standard reduction potential,-2.91,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ba²⁺ + 2e⁻ → Ba
+56,Ba,hazard class,harmful or irritating,,own judgement,,
 57,La,relative atomic mass,138.91,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 57,La,electronegativity,1.1,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 57,La,melting point,1193.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -922,6 +952,7 @@ Z,symbol,property,value,unit,status,source,note
 61,Pm,electron affinity,12.5,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 61,Pm,year of discovery,1945,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 61,Pm,standard reduction potential,-2.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pm³⁺ + 3e⁻ → Pm
+61,Pm,hazard class,radioactive,,,no stable isotope,
 62,Sm,relative atomic mass,150.36,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 62,Sm,electronegativity,1.17,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 62,Sm,melting point,1345.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -954,6 +985,7 @@ Z,symbol,property,value,unit,status,source,note
 63,Eu,year of discovery,1901,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 63,Eu,standard reduction potential,-1.99,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Eu³⁺ + 3e⁻ → Eu
 63,Eu,standard reduction potential,-0.36,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Eu³⁺ + e⁻ → Eu²⁺
+63,Eu,hazard class,fire hazard only,,own judgement,,
 64,Gd,relative atomic mass,157.25,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 64,Gd,electronegativity,1.2,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 64,Gd,melting point,1586.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1163,6 +1195,7 @@ Z,symbol,property,value,unit,status,source,note
 76,Os,electron affinity,104.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 76,Os,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 76,Os,standard reduction potential,0.84,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",OsO₄ + 8H⁺ + 8e⁻ → Os + 4H₂O
+76,Os,hazard class,poisonous,,own judgement,,
 77,Ir,relative atomic mass,192.22,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 77,Ir,electronegativity,2.2,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 77,Ir,melting point,2719.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1232,6 +1265,7 @@ Z,symbol,property,value,unit,status,source,note
 80,Hg,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
 80,Hg,standard reduction potential,0.85,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Hg²⁺ + 2e⁻ → Hg
 80,Hg,standard reduction potential,0.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Hg₂²⁺ + 2e⁻ → 2Hg
+80,Hg,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H360 H372
 81,Tl,relative atomic mass,204.38,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 81,Tl,electronegativity,1.62,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 81,Tl,melting point,577.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1249,6 +1283,7 @@ Z,symbol,property,value,unit,status,source,note
 81,Tl,year of discovery,1861,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 81,Tl,standard reduction potential,-0.34,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tl⁺ + e⁻ → Tl
 81,Tl,standard reduction potential,1.25,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tl³⁺ + 2e⁻ → Tl⁺
+81,Tl,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H373
 82,Pb,relative atomic mass,207.2,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 82,Pb,electronegativity,1.87,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page","value for the lower oxidation state, +2; 2.33 for +4"
 82,Pb,melting point,600.61,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1266,6 +1301,7 @@ Z,symbol,property,value,unit,status,source,note
 82,Pb,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
 82,Pb,standard reduction potential,-0.13,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pb²⁺ + 2e⁻ → Pb
 82,Pb,standard reduction potential,1.69,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O
+82,Pb,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H360 H362
 83,Bi,relative atomic mass,208.98,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 83,Bi,electronegativity,2.02,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 83,Bi,melting point,544.55,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1297,6 +1333,7 @@ Z,symbol,property,value,unit,status,source,note
 84,Po,electron affinity,136,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 84,Po,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 84,Po,standard reduction potential,0.76,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Po⁴⁺ + 4e⁻ → Po
+84,Po,hazard class,radioactive,,,no stable isotope,
 85,At,relative atomic mass,[210],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 85,At,electronegativity,2.2,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 85,At,melting point,575.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1306,6 +1343,7 @@ Z,symbol,property,value,unit,status,source,note
 85,At,crustal abundance,3e-20,mg/kg,estimate,NOT CONFIRMED in a primary source,
 85,At,electron affinity,233.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 85,At,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+85,At,hazard class,radioactive,,,no stable isotope,
 86,Rn,relative atomic mass,[222],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 86,Rn,electronegativity,2.2,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 86,Rn,melting point,202.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1316,6 +1354,7 @@ Z,symbol,property,value,unit,status,source,note
 86,Rn,crustal abundance,4e-13,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 86,Rn,electron affinity,-68,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 86,Rn,year of discovery,1899,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+86,Rn,hazard class,radioactive,,,no stable isotope,
 87,Fr,relative atomic mass,[223],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 87,Fr,electronegativity,0.79,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 87,Fr,melting point,300,K,estimate,"WebElements, https://www.webelements.com/",estimate; CRC prints 21 °C
@@ -1327,6 +1366,7 @@ Z,symbol,property,value,unit,status,source,note
 87,Fr,electron affinity,46.9,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 87,Fr,year of discovery,1939,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 87,Fr,standard reduction potential,-2.9,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Fr⁺ + e⁻ → Fr
+87,Fr,hazard class,radioactive,,,no stable isotope,
 88,Ra,relative atomic mass,[226],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 88,Ra,electronegativity,0.9,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 88,Ra,melting point,969.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1340,6 +1380,7 @@ Z,symbol,property,value,unit,status,source,note
 88,Ra,electron affinity,9.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 88,Ra,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 88,Ra,standard reduction potential,-2.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ra²⁺ + 2e⁻ → Ra
+88,Ra,hazard class,radioactive,,,no stable isotope,
 89,Ac,relative atomic mass,[227],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 89,Ac,electronegativity,1.1,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 89,Ac,melting point,1323.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1355,6 +1396,7 @@ Z,symbol,property,value,unit,status,source,note
 89,Ac,electron affinity,33.8,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 89,Ac,year of discovery,1899,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 89,Ac,standard reduction potential,-2.20,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ac³⁺ + 3e⁻ → Ac
+89,Ac,hazard class,radioactive,,,no stable isotope,
 90,Th,relative atomic mass,232.04,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 90,Th,electronegativity,1.3,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 90,Th,melting point,2023.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1370,6 +1412,7 @@ Z,symbol,property,value,unit,status,source,note
 90,Th,electron affinity,58.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 90,Th,year of discovery,1829,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 90,Th,standard reduction potential,-1.90,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Th⁴⁺ + 4e⁻ → Th
+90,Th,hazard class,radioactive,,,no stable isotope,
 91,Pa,relative atomic mass,231.04,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 91,Pa,electronegativity,1.5,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 91,Pa,melting point,1845.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1386,6 +1429,7 @@ Z,symbol,property,value,unit,status,source,note
 91,Pa,crustal abundance,0.0000014,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 91,Pa,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 91,Pa,year of discovery,1913,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+91,Pa,hazard class,radioactive,,,no stable isotope,
 92,U,relative atomic mass,238.03,u,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 92,U,electronegativity,1.38,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 92,U,melting point,1408.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1404,6 +1448,7 @@ Z,symbol,property,value,unit,status,source,note
 92,U,electron affinity,30.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 92,U,year of discovery,1789,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 92,U,standard reduction potential,-1.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",U³⁺ + 3e⁻ → U
+92,U,hazard class,radioactive,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H373
 93,Np,relative atomic mass,[237],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 93,Np,electronegativity,1.36,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 93,Np,melting point,917.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1424,6 +1469,7 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,electron affinity,46,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 93,Np,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 93,Np,standard reduction potential,-1.86,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Np³⁺ + 3e⁻ → Np
+93,Np,hazard class,radioactive,,,no stable isotope,
 94,Pu,relative atomic mass,[244],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 94,Pu,electronegativity,1.28,Pauling,,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 94,Pu,melting point,913.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1442,6 +1488,7 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 94,Pu,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 94,Pu,standard reduction potential,-2.03,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pu³⁺ + 3e⁻ → Pu
+94,Pu,hazard class,radioactive,,,no stable isotope,
 95,Am,relative atomic mass,[243],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 95,Am,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 95,Am,melting point,1449.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1457,6 +1504,7 @@ Z,symbol,property,value,unit,status,source,note
 95,Am,electron affinity,10,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 95,Am,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 95,Am,standard reduction potential,-2.05,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Am³⁺ + 3e⁻ → Am
+95,Am,hazard class,radioactive,,,no stable isotope,
 96,Cm,relative atomic mass,[247],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 96,Cm,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 96,Cm,melting point,1618.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1472,6 +1520,7 @@ Z,symbol,property,value,unit,status,source,note
 96,Cm,electron affinity,27,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 96,Cm,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 96,Cm,standard reduction potential,-2.04,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cm³⁺ + 3e⁻ → Cm
+96,Cm,hazard class,radioactive,,,no stable isotope,
 97,Bk,relative atomic mass,[247],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 97,Bk,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 97,Bk,melting point,1259.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1480,6 +1529,7 @@ Z,symbol,property,value,unit,status,source,note
 97,Bk,first ionisation energy,598,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 97,Bk,electron affinity,-165,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 97,Bk,year of discovery,1949,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+97,Bk,hazard class,radioactive,,,no stable isotope,
 98,Cf,relative atomic mass,[251],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 98,Cf,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 98,Cf,melting point,1173.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1488,6 +1538,7 @@ Z,symbol,property,value,unit,status,source,note
 98,Cf,first ionisation energy,606.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 98,Cf,electron affinity,-97,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 98,Cf,year of discovery,1950,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+98,Cf,hazard class,radioactive,,,no stable isotope,
 99,Es,relative atomic mass,[252],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 99,Es,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 99,Es,melting point,1133.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1495,6 +1546,7 @@ Z,symbol,property,value,unit,status,source,note
 99,Es,first ionisation energy,614.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 99,Es,electron affinity,-29,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 99,Es,year of discovery,1952,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+99,Es,hazard class,radioactive,,,no stable isotope,
 100,Fm,relative atomic mass,[257],u,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 100,Fm,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 100,Fm,melting point,1800.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",

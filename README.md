@@ -27,6 +27,7 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 - `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook), and calculated radial functions (loaded when first needed)
 - `tools/stamp.py`: run before each commit; stamps the script links so browsers never mix old and new files
 - `tools/`: the atomic LDA solver (Schrödinger and Dirac) that produced the orbitals
+- `hazard.js`: hazard class of each element, after the harmonised EU classification (CLP, Annex VI)
 - `radii.js`: van der Waals radii (Alvarez 2013) and ionic radii (Shannon 1976); metallic radii are calculated from `lattice.js`
 - `similar.js`: the search for similar elements (measured properties only; group and period left out)
 - `analysis.js`: the scatter plot and the bond map (van Arkel–Ketelaar)
