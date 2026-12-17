@@ -15,6 +15,7 @@
 --a:#ff8a7a;--e:#ffbd6b;--t:#ffe07a;--p:#a9e3a0;--m:#7fd6c8;--n:#8ec5ff;--h:#b9a8ff;--g:#e7a8f2;--l:#f9b4cb;--c:#f4c9a2;--u:#c9ccd3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 header{padding:20px max(16px,3vw) 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1640px;margin:0 auto}
@@ -197,6 +198,8 @@ aside section{scroll-margin-top:60px}
 #qls{width:100%;font:500 15px Figtree,sans-serif;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .qx{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:12px}.sw{display:inline-block;width:26px;height:13px;border-radius:4px;vertical-align:-1px}
 .qk{border-radius:6px;padding:1px 7px;color:#16181c}.qk.yes{background:#ffb48a}.qk.weak{background:#f0cf6a}.qk.no{background:#c9ccd3}
+.more{display:grid;gap:6px;background:var(--bg);border-radius:12px;padding:14px}.more p{margin:0}.more .sm{min-height:40px;justify-self:start}
+.sn:has(>:nth-child(3):last-child){justify-content:flex-start;gap:14px}
 #trend{min-width:717px;margin-top:22px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
 #trend svg text{font:500 11.5px Figtree,sans-serif;fill:var(--mute)}#trend .nm{font-weight:700;fill:var(--ink)}#trend .nm.s{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
@@ -214,6 +217,7 @@ aside section{scroll-margin-top:60px}
     <p class="made"><span data-i>Made by Claude Opus 5.5, reviewed by GPT Astra 6.3 and Gemini Neon. It may still contain errors.</span> <button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
+  <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Beginner</button><button data-lv="2" data-i>Intermediate</button><button data-lv="3" data-i>Advanced</button></div>
   <button type="button" class="sm" id="share" data-i>Copy link</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
@@ -441,6 +445,10 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
  +[1,2,3,4,5,6,7,9,10].map(y=>`<span class="ax" data-p="${y}" style="grid-column:1;grid-row:${y+1}" aria-hidden="true">${y>7?y-3:y}</span>`).join('');
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key');
+// Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
+const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,en:2,ie:2,ea:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+let level=2;try{level=+localStorage.getItem('pt-level')||2}catch(e){}if(![1,2,3].includes(level))level=2;
+const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
 // colour helpers
@@ -535,7 +543,7 @@ const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chi
 const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${grad(o.S||HEAT)}"></div><div class="scale"><span>${tr(o.lo)}</span><span>${tr(o.hi)}</span></div><p class="note">${tr(o.note)}</p>`,
   col:e=>{const v=o.get(e);return v==null?null:(o.S===DIV?divc:heat)(o.f(v))},val:e=>{const v=o.get(e);return v==null?'—':o.fmt(v)}});
 
-const QU=window.QUANTUM({tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
+const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
@@ -635,7 +643,7 @@ const TREND={spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
 function trendDraw(){
-  const box=$('trend'),D=TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
+  const box=$('trend'),D=level>1&&TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
   const[get,log,est]=D,f=v=>log?Math.log10(v):v,P=E.map(e=>{const v=get(e);return v==null?null:f(v)}),V=P.filter(v=>v!=null);
   const W=Math.max(700,pt.clientWidth),Hh=230,L=66,R=12,Tp=24,B=30,tx=z=>L+(z-.5)*(W-L-R)/118;
   let lo=Math.min(...V),hi=Math.max(...V);const ticks=[];
@@ -948,6 +956,25 @@ function latWire(e){
 }
 window.addEventListener('resize',()=>latDraw());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>latDraw());
+// grams in a tonne of rock (the same number as parts per million)
+const rockS=g=>g>=1?tr('{0} grams in a tonne of rock',fmt(+g.toPrecision(2),g<10?1:0)):g>=1e-3?tr('{0} milligrams in a tonne of rock',dec(+(g*1000).toPrecision(2))):tr('only traces');
+// beginner's facts: everyday comparisons instead of bare numbers
+function plainProps(e){
+  const C=v=>`${Math.round(v-273.15).toString().replace('-','−')} °C`,rows=[],add=(a,b,c)=>rows.push(`<dt>${tr(a)}</dt><dd>${b}${c?`<small>${c}</small>`:''}</dd>`);
+  const st=state(e,298),est=e.z>=100?' ('+tr('estimate')+')':'';
+  add('At room temperature',tr(st)+(stateEst(e,298)?` (${tr('estimate')})`:''));
+  if(e.mp!=null&&e.mp===e.bp)add('Turns straight into gas at',C(e.mp)+est,tr('it skips the liquid state'));
+  else{if(e.mp!=null)add('Melts at',C(e.mp)+est,tr(e.mp<90?'colder than liquid nitrogen':e.mp<273?'below the freezing point of water':e.mp<373?'cooler than boiling water':e.mp<700?'a kitchen oven or a little more is enough':e.mp<1400?'a hot fire can melt it':e.mp<2200?'needs a furnace':'among the hardest to melt'));
+   if(e.bp!=null)add('Boils at',C(e.bp))}
+  if(e.d!=null){const x=e.d;add('Density',x<.01?tr('{0} g per litre',dec(+(x*1000).toPrecision(3))):fmtD(x)+' g/cm³',x<.01?tr(x<.0011?'a gas lighter than air':x<.00135?'a gas about as heavy as air':'a gas heavier than air'):x<.98?tr(e.cat==='a'?'it would float on water, if it did not react with it at once':'it would float on water'):tr('{0} times as heavy as the same amount of water',dec(x<10?x.toFixed(1):String(Math.round(x)))))}
+  if(e.rhoF||e.rho)add('Conducts electricity',tr(e.rho?(e.rho<30?'very well':e.rho<250?'yes':e.metal?'yes, but poorly for a metal':'yes, but less well than metals'):e.rhoF==='s'?'a little (semiconductor)':'no'));
+  if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
+  if(e.crust!=null)add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust));
+  add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
+  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));add('Weight of one atom',dec(e.mass)+' u',tr('hydrogen, the lightest, weighs 1'));
+  return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl></section>`;
+}
+const moreBox=()=>level>2?'':`<section class="full more"><p>${tr(level<2?'Want to go deeper? The intermediate level adds crystal lattices, orbitals, oxidation states, isotopes and trend graphs.':'Want to go deeper? The advanced level adds measured excited states, term symbols, relativistic effects and notes for calculations.')}</p><button type="button" class="sm" id="lvup">${tr(level<2?'Switch to intermediate':'Switch to advanced')}</button></section>`;
 function show(){
   const P=PH[E[sel-1].s]||[];
   const e=E[sel-1],tc=(mode==='state'||mode==='look')?T:298;
@@ -955,25 +982,25 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  <nav class="sn full" aria-label="${tr('Sections')}">${SECT.map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
+  <nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${storyFig(e)}
-  ${mode==='lat'?'':latFig(e)}
+  ${mode==='lat'||level<2?'':latFig(e)}
   <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
-   <dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>
+   ${level>1?`<dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>`:''}
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
-   <dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd></dl></section>
-  ${QU.on(mode)?'':QU.fig(e)}
-  ${mode==='ox'?'':oxFig(e)}
-  ${redox(e)}
-  ${mode==='iso'?'':isoFig(e)}
-  <section class="props"><h3>${tr('Properties')}</h3><dl>
+   ${level>1?`<dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd>`:''}</dl>${level<2?`<p class="note">${tr('Each ring is a shell, each dot an electron. The outermost ones decide how the element reacts. A simplified picture: electrons do not really run on rings.')}</p>`:''}</section>
+  ${QU.on(mode)||level<2?'':QU.fig(e)}
+  ${mode==='ox'||level<2?'':oxFig(e)}
+  ${level<2?'':redox(e)}
+  ${mode==='iso'||level<2?'':isoFig(e)}
+  ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3><dl>
    <dt>${tr("Atomic mass")}</dt><dd>${dec(e.mass)} u</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
-   <dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>
+   ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}
    <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}</dd>
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?est:''}${formN(e,1)}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${formN(e,2)}</dd>
@@ -984,16 +1011,18 @@ function show(){
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
-   <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>
+   <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>`}
+  ${moreBox()}
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
   const step=d=>{pick(sel+d);if(!inner())info.scrollIntoView({block:'start'})};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;pairSet=true;show();sync()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
-  latWire(e);oxWire(e);QU.wire(e);isoWire(e);secWire();
+  latWire(e);oxWire(e);QU.wire(e);{const u=$('lvup');if(u)u.onclick=()=>{setLevel(level+1);$('level').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}isoWire(e);secWire();
   if(foc&&$(foc))$(foc).focus();
 }
+const SECLV={story:1,lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
 const SECT=[['story','Story'],['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
 function secMark(){
@@ -1032,6 +1061,18 @@ pt.addEventListener('keydown',ev=>{
   for(const o of E){const dx=o.x-e.x,dy=o.y-e.y;if(d[0]&&(dy!==0||Math.sign(dx)!==d[0]))continue;if(d[1]&&(dx!==0||Math.sign(dy)!==d[1]))continue;const dist=Math.abs(dx)+Math.abs(dy);if(dist<bd){bd=dist;best=o}}
   if(best)pick(best.z,true);
 });
+function levelUI(){
+  for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);
+  for(const b of modeBtns)b.hidden=need(b.dataset.m)>level;
+  for(const g of $('modes').children)g.hidden=[...g.querySelectorAll('button')].every(b=>b.hidden);
+  $('modesel').innerHTML=[...$('modes').children].filter(g=>!g.hidden).map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].filter(b=>!b.hidden).map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
+}
+function setLevel(n){
+  level=n;try{localStorage.setItem('pt-level',n)}catch(x){}
+  if(need(mode)>level)mode=mode==='iso'||mode==='hl'?'org':'cat';
+  levelUI();drawKey();paint();show();panelTop();
+}
+$('level').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setLevel(+b.dataset.lv)});
 function setMode(m){mode=m;QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
 $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));
@@ -1043,7 +1084,7 @@ q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.val
 const SITE='https://zsolt-szekeres.github.io/periodic-table/';
 let pairSet=false;
 function toHash(){
-  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
+  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level!==2?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
   if(mode==='state'||mode==='look')o.push('t='+T);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
@@ -1063,7 +1104,11 @@ function fromHash(){
   for(const t of h.split('&')){const i=t.indexOf('=');if(i<0)name=name||t;else P[t.slice(0,i)]=t.slice(i+1)}
   const e=find(name),n=(k,a,b)=>/^\d+$/.test(P[k]||'')?Math.min(b,Math.max(a,+P[k])):null;
   if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}
+  // a link without a level still opens what it points to
+  if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;
+  if(P.quantum==='excited'||P.quantum==='calc')level=3;
   if(Object.hasOwn(MODES,P.view||'')){
+    level=Math.max(level,need(P.view));
     mode=P.view;catF=latF=oxF=magF=null;isoAll=mode==='iso'&&P.all==='1';
     const o=P.only;
     if(o!=null){
@@ -1078,7 +1123,7 @@ function fromHash(){
   const i=n('isotope',1,400);if(i!=null)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }
-window.addEventListener('hashchange',()=>{fromHash();drawKey();paint();show();panelTop()});
+window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop()});
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
@@ -1087,7 +1132,7 @@ $('share').addEventListener('click',async()=>{
   b.textContent=tr('Link copied');$('noresT').textContent=tr('Link copied');setTimeout(()=>{b.textContent=tr('Copy link');$('noresT').textContent=''},2000);
 });
 $('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
-if(!MODES[mode])mode='photo';
+if(!MODES[mode]||need(mode)>level)mode='photo';
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
 function setLang(l){
   lang=l;document.documentElement.lang=l;document.title=tr('Interactive periodic table');
@@ -1098,7 +1143,7 @@ function setLang(l){
   });
   I18N.forEach(([n,t])=>n.textContent=tr(t));
   $('abt').innerHTML=(window.ABOUT||{})[lang]||'';
-  $('modesel').innerHTML=[...$('modes').children].map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
+  levelUI();$('level').setAttribute('aria-label',tr('Level of detail'));
   q.placeholder=tr('Name, symbol or number');q.setAttribute('aria-label',tr('Search elements'));
   pt.setAttribute('aria-label',tr('Periodic table'));$('modes').setAttribute('aria-label',tr('Colour by'));$('lang').setAttribute('aria-label',tr('Language'));
   for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang);
@@ -1106,7 +1151,7 @@ function setLang(l){
   drawKey();paint();show();
 }
 $('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l)}catch(x){}setLang(b.dataset.l)});
-fromHash();setLang(lang);
+fromHash();if(need(mode)>level)mode='photo';setLang(lang);
 }
 </script>
 </body>

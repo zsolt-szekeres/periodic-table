@@ -61,9 +61,9 @@ function groundTab(e){
   return`${boxes(e,0)}
   ${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
   ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
-  ${q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
+  ${!adv()?`<p>${tr('Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
   <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>
-  ${so?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
+  ${so&&adv()?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
   ${x.z?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>
   ${ionFig(e,x.i||[])}`;
 }
@@ -112,10 +112,10 @@ function orbTab(e){
   <p>${tr('Nodes, where the wave is zero: {0} through the nucleus (flat or cone-shaped) and {1} spherical.',l,n-l-1)}${e.z===1&&orb!=='1s'?' '+tr('In hydrogen this orbital is empty unless the atom is excited.'):''}</p>
   ${window.ORBITALS?radFig(e):''}
   <dl><dt>${tr('Electrons in it')}</dt><dd>${e.z===1?(orb==='1s'?'1':'0'):fill(e.z)[orb]} / ${CAP(orb)}<small>${tr('in the whole {0} subshell',orb)}</small></dd>
-  <dt>${tr('Energy')}</dt><dd>${E1(en.length>1?(en[0]*l+en[1]*(l+1))/(2*l+1):en[0])}${split>.02?`<small>${tr('split by spin–orbit coupling into {0} and {1}',E1(en[0]),E1(en[1]))}</small>`:''}</dd>
+  <dt>${tr('Energy')}</dt><dd>${E1(en.length>1?(en[0]*l+en[1]*(l+1))/(2*l+1):en[0])}${split>.02&&adv()?`<small>${tr('split by spin–orbit coupling into {0} and {1}',E1(en[0]),E1(en[1]))}</small>`:''}</dd>
   <dt>${tr('Average distance from the nucleus')}</dt><dd>${pm(mean)}${Math.abs(rel)>=1?`<small>${tr(rel<0?'{0}% closer because of relativity':'{0}% farther because of relativity',dec(Math.abs(rel).toFixed(Math.abs(rel)<10?1:0)))}</small>`:''}</dd></dl>
   ${ladFig(e)}
-  <p class="note">${e.z===1?tr('Hydrogen is solved exactly.'):tr('Calculated for this page with a relativistic average-field method (LDA), checked against NIST reference values for H to U. Energies of the outer electrons come out smaller than the measured ionisation energies.')}${split>1.5&&l?' '+tr('With splitting this strong, the simple shapes are only a guide.'):''}</p>`;
+  <p class="note">${e.z===1?tr('Hydrogen is solved exactly.'):tr('Calculated for this page with a relativistic average-field method (LDA), checked against NIST reference values for H to U. Energies of the outer electrons come out smaller than the measured ionisation energies.')}${split>1.5&&l&&adv()?' '+tr('With splitting this strong, the simple shapes are only a guide.'):''}</p>`;
 }
 function radFig(e){
   const P=radial(e.z,orb);if(!P)return'';
@@ -210,12 +210,14 @@ function calcTab(e){
   <p class="note">${tr('All of this is for the single, neutral atom. In a molecule or crystal the spin and the charge differ, so treat it as a starting point.')}</p>`;
 }
 
+const adv=()=>A.level()>2,tabs=()=>adv()?TABS:TABS.slice(0,2);
 const TABS=[['ground','Ground state',groundTab],['orbitals','Orbitals',orbTab],['excited','Excited states',excTab],['calc','Calculation',calcTab]];
 function fig(e){
   if(last!==e.z){last=e.z;orb=null;lev=0;ang=0}
-  const g=ground(e);
+  if(!tabs().some(t=>t[0]===tab))tab='ground';
+  const g=adv()&&ground(e);
   return`<section class="full quantum"><h3>${tr('Quantum')} ${g?`<small>${A.config(e.z)}, ${termH(g[1],g[2][0][0])}</small>`:`<small>${A.config(e.z)}</small>`}</h3>
-  <div class="row qn" role="group" aria-label="${tr('Quantum')}">${TABS.map(([k,n])=>`<button class="sm" id="qn${k}" data-qn="${k}" aria-pressed="${k===tab}">${tr(n)}</button>`).join('')}</div>
+  <div class="row qn" role="group" aria-label="${tr('Quantum')}">${tabs().map(([k,n])=>`<button class="sm" id="qn${k}" data-qn="${k}" aria-pressed="${k===tab}">${tr(n)}</button>`).join('')}</div>
   <div class="qbody" id="qbody">${TABS.find(t=>t[0]===tab)[2](e)}</div></section>`;
 }
 function draw(e){const b=document.getElementById('qbody');if(!b)return;const f=document.activeElement&&b.contains(document.activeElement)?document.activeElement.id:null;b.innerHTML=TABS.find(t=>t[0]===tab)[2](e);bind(e);if(f&&document.getElementById(f))document.getElementById(f).focus()}

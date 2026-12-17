@@ -1,7 +1,7 @@
 // The About section, in both languages.
 window.ABOUT={en:`
 <h3>What this is</h3>
-<p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It is free, and its code and data are public on <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHub</a>.</p>
+<p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It has three levels of detail: beginner, intermediate and advanced. It is free, and its code and data are public on <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHub</a>.</p>
 <h3>Who made it</h3>
 <p>Zsolt Szekeres directed the project. Claude Opus 5.5, an AI model, wrote the code, the texts and most of the data. Two other AI models reviewed it: GPT Astra 6.3 tested the live page and its data for consistency; Gemini Neon could only read the page's text, not run it. No chemist or physicist has checked it as a whole, so please do not use it as your only source for anything that matters.</p>
 <h3>Where the data come from</h3>
@@ -39,7 +39,7 @@ window.ABOUT={en:`
 <p>Please <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">report it on GitHub</a>. Data last revised in December 2026.</p>`,
 hu:`
 <h3>Mi ez?</h3>
-<p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Ingyenes, a kódja és az adatai nyilvánosak a <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHubon</a>.</p>
+<p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Három részletességi szintje van: kezdő, középhaladó és haladó. Ingyenes, a kódja és az adatai nyilvánosak a <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHubon</a>.</p>
 <h3>Ki készítette?</h3>
 <p>A projektet Szekeres Zsolt irányította. A kódot, a szövegeket és az adatok zömét a Claude Opus 5.5 nevű mesterséges intelligencia írta. Két másik MI-modell nézte át: a GPT Astra 6.3 az élő oldalt és az adatok összhangját vizsgálta, a Gemini Neon csak a szövegét tudta elolvasni, futtatni nem. Egészében sem kémikus, sem fizikus nem ellenőrizte, ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
 <h3>Honnan vannak az adatok?</h3>
