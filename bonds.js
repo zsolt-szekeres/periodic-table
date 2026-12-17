@@ -116,7 +116,57 @@ window.BONDS_SRC=(()=>{const U={
  kel:'https://doi.org/10.1073/pnas.0709959105',
  xe1:'https://www.acs.org/content/acs/en/education/whatischemistry/landmarks/bartlettnoblegases.html',
  xe2:'https://www.nature.com/articles/nchem.230',
- xe3:'https://physicstoday.aip.org/news/xenon-chemistry-under-pressure'};
+ xe3:'https://physicstoday.aip.org/news/xenon-chemistry-under-pressure',
+ csw:'https://en.wikipedia.org/wiki/Caesium',
+ ba1:'https://www.researchsquare.com/article/rs-98804/v1.pdf',
+ ba2:'https://pure.mpg.de/pubman/item/item_3572966_1/component/file_3580260/1-s2.0-S0301926824000342-main.pdf',
+ lao:'https://arxiv.org/pdf/1206.2451',
+ ree:'https://www.usgs.gov/publications/rare-earth-element-ore-geology-carbonatites',
+ inc:'https://cires1.colorado.edu/people/jones.craig/WUStectonics/mojavia/geochem.html',
+ mzw:'https://en.wikipedia.org/wiki/Monazite',
+ ce1:'https://ui.adsabs.harvard.edu/abs/2011Natur.480...79T',
+ ce2:'https://en.wikipedia.org/wiki/Cerium_anomaly',
+ nd1:'https://openresearch-repository.anu.edu.au/items/160dda98-7749-4066-bf53-55e210e21b93',
+ nd2:'https://en.wikipedia.org/wiki/Samarium%E2%80%93neodymium_dating',
+ pm1:'https://periodic-table.rsc.org/element/61/Promethium',
+ rcai:'https://par.nsf.gov//servlets/purl/10036292',
+ smw:'https://en.wikipedia.org/wiki/Samarium',
+ eu1:'https://en.wikipedia.org/wiki/Europium_anomaly',
+ eu2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4128264',
+ eu3:'https://ntrs.nasa.gov/citations/20150001914',
+ xenw:'https://en.wikipedia.org/wiki/Xenotime',
+ gd1:'https://ui.adsabs.harvard.edu/abs/2023ApJ...955...85S',
+ clay1:'https://link.springer.com/article/10.1038/ncomms14598',
+ clay2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7463018',
+ ho1:'https://ir.lib.hiroshima-u.ac.jp/23393/files/28871',
+ ho2:'https://rruff.info/doclib/MinMag/Volume_58A/58A-1-61.pdf',
+ erw:'https://en.wikipedia.org/wiki/Erbium',
+ tmw:'https://en.wikipedia.org/wiki/Thulium',
+ regw:'https://en.wikipedia.org/wiki/Regolith-hosted_rare_earth_element_deposits',
+ yb1:'https://authors.library.caltech.edu/records/apq3q-gtd75',
+ yb2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7787488/figure/F5',
+ yb3:'https://webmineral.com/data/Xenotime-(Yb).shtml',
+ lu1:'https://doi.org/10.1038/42446',
+ lu2:'https://www.eoas.ubc.ca/profile-main/10078',
+ hfe:'https://en.wikipedia.org/wiki/Hafnium',
+ ta1:'https://opac.geologie.ac.at/ais312/dokumente/bd_160_017.pdf',
+ ta2:'https://rd.springer.com/chapter/10.1007/978-3-030-10943-1_5',
+ w1:'https://physicstoday.aip.org/news/isotope-ratio-measurements-firm-up-knowledge-of-earths-formation',
+ w2:'https://en.wikipedia.org/wiki/Wolframite',
+ w3:'https://www.mindat.org/min-52513.html',
+ re1:'https://en.wikipedia.org/wiki/Rheniite',
+ re2:'https://www.nature.com/nature/journal/v369/n6475/abs/369051a0.html',
+ osw:'https://en.wikipedia.org/wiki/Osmiridium',
+ ir1:'https://en.wikipedia.org/wiki/Iridium',
+ ir2:'https://encyclopedie-environnement.org/?p=7024',
+ pt1:'https://link.springer.com/content/pdf/10.1007/s00710-012-0225-7.pdf',
+ pt2:'https://earthobservatory.nasa.gov/images/80498/bushveld-igneous-complex',
+ pt3:'https://gfzpublic.gfz-potsdam.de/pubman/item/item_972891_3/component/file_1370928/972891.pdf',
+ au1:'https://www.nature.com/articles/ngeo2344',
+ au2:'https://www.newswise.com/articles/40-percent-of-the-worlds-gold-is-3-billion-years-old',
+ au3:'https://oro.open.ac.uk/24319',
+ cin:'https://en.wikipedia.org/wiki/Cinnabar',
+ alm:'https://www.igme.es/patrimonio/LigMes/2022/Almaden.pdf'};
 const S=`
 H heh / star1 / ice
 He heh mpi / mpi / he
@@ -171,5 +221,31 @@ Sn sn1 sn2
 Sb sbo stb / 0
 Te te1 / te2 te3
 I 0 / kel
-Xe xe1 / xe2 xe3`;
+Xe xe1 / xe2 xe3
+Cs csw / lct
+Ba 0 / ba1 ba2
+La lao / ree inc
+Ce mzw / ce1 ce2
+Pr ree
+Nd nd1 / nd2
+Pm pm1 / pm1
+Sm rcai / smw
+Eu eu1 / eu2 eu3
+Gd xenw / gd1
+Tb xenw / clay1 clay2
+Dy xenw / clay1 clay2
+Ho ho1 / ho1 ho2
+Er xenw erw
+Tm tmw / regw
+Yb yb1 yb2 / xenw yb3
+Lu lu1 lu2 / lu1
+Hf hfe zrn / core hfw
+Ta lct ta1 / ta2
+W w1 / w2 w3
+Re cond2 / re1 re2
+Os rmn / osw
+Ir rmn cond2 / ir1 ir2
+Pt hse / pt1 pt2 pt3
+Au 0 / au1 / 0 / au2 au3
+Hg cin / alm`;
 return Object.fromEntries(S.trim().split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1).split(' / ').map(x=>x==='0'?[]:x.split(' ').map(k=>U[k]))]}))})();
