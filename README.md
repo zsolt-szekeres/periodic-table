@@ -22,7 +22,7 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 - `about.js`: the About section in English and Hungarian
 - `hu.js`: Hungarian texts
 - `isotopes.js`: isotopes with half-life, decay and natural share (NUBASE2020, with NUBASE2026 values from CIAAW for the longest-lived isotopes of radioactive elements)
-- `health.js`, `history.js`: sources of the Health and Through history chapters, sentence by sentence
+- `health.js`, `history.js`, `birth.js`: sources of the Health, Through history and Birth chapters, sentence by sentence
 - `biology.js`: each element in the rest of the living world (plants, animals, fungi, microbes), with links for the claims that were checked
 - `economy.js`: the economic role of each element today and prices of December 2026 (form, source and date for each)
 - `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook), and calculated radial functions (loaded when first needed)

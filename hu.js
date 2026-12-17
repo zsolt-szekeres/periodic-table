@@ -176,7 +176,7 @@ window.HU_UI={
 'Photo credits':'Fotók forrásai',
 // categories and origins
 'Alkali metal':'Alkálifém','Alkaline earth metal':'Alkáliföldfém','Transition metal':'Átmenetifém','Post-transition metal':'Egyéb fém','Metalloid':'Félfém','Reactive nonmetal':'Reakcióképes nemfém','Halogen':'Halogén','Noble gas':'Nemesgáz','Lanthanide':'Lantanoida','Actinide':'Aktinoida',
-'Big Bang':'Ősrobbanás','Cosmic-ray collisions':'Kozmikus sugárzás ütközései','Dying low-mass stars':'Haldokló kis tömegű csillagok','Exploding massive stars':'Felrobbanó nagy tömegű csillagok','Exploding white dwarfs':'Felrobbanó fehér törpék','Merging neutron stars':'Összeolvadó neutroncsillagok','Radioactive decay only':'Csak radioaktív bomlás','Made by people':'Mesterséges',
+'Big Bang':'Ősrobbanás','Cosmic-ray collisions':'Kozmikus sugárzás ütközései','Dying low-mass stars':'Haldokló kis tömegű csillagok','Exploding massive stars':'Felrobbanó nagy tömegű csillagok','Exploding white dwarfs':'Felrobbanó fehér törpék','Neutron star mergers and other rare explosions':'Neutroncsillagok összeolvadása és más ritka robbanások','Radioactive decay only':'Csak radioaktív bomlás','Made by people':'Mesterséges',
 // states
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',

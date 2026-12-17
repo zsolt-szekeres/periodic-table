@@ -53,7 +53,7 @@ Rh|719.7|142|0.001||+3|N|Rh³⁺ + 3e⁻ → Rh|0.76||#d0d2d4|||1|Silvery, highl
 Pd|804.4|139|0.015||+2, +4|N L|Pd²⁺ + 2e⁻ → Pd|0.95||#c9c8c4|||1|Silvery-white metal that soaks up hydrogen like a sponge.|Catalytic converters, dentistry
 Ag|731|145|0.075||+1|N|Ag⁺ + e⁻ → Ag|0.80||#dcdde0|||1|Brilliant white metal, the best electrical conductor.|Jewellery, solar cells, photography
 Cd|867.8|144|0.15||+2|L N|Cd²⁺ + 2e⁻ → Cd|-0.40||#b7bcc3|||1|Soft bluish-white metal.|Ni-Cd batteries, yellow pigments
-In|558.3|142|0.25||+3|L N|In³⁺ + 3e⁻ → In|-0.34||#c3c5cb|||1|Very soft silvery metal that squeaks ("cries") when bent.|Touch screens (ITO), solders
+In|558.3|142|0.25||+3|N L|In³⁺ + 3e⁻ → In|-0.34||#c3c5cb|||1|Very soft silvery metal that squeaks ("cries") when bent.|Touch screens (ITO), solders
 Sn|708.6|139|2.3||+2, +4|L N|Sn²⁺ + 2e⁻ → Sn|-0.14|Sn⁴⁺ + 2e⁻ → Sn²⁺:0.15|#c6c8c8|||1|Silvery metal; crumbles to grey powder in deep cold ("tin pest").|Solder, tin cans, bronze
 Sb|830.6|139|0.2||−3, +3, +5|N|Sb₂O₃ + 6H⁺ + 6e⁻ → 2Sb + 3H₂O|0.15||#b4b6ba|||1|Brittle, silvery-blue metalloid.|Flame retardants, lead-acid batteries
 Te|869.3|138|0.001||−2, +4, +6|N|Te + 2H⁺ + 2e⁻ → H₂Te|-0.79||#a9aaad|||1|Brittle, silvery-white metalloid.|CdTe solar panels, thermoelectrics
@@ -76,9 +76,9 @@ Er|589.3|189|3.5||+3|N|Er³⁺ + 3e⁻ → Er|-2.33||#c7c6c3|||1|Silvery metal; 
 Tm|596.7|190|0.52||+3|N|Tm³⁺ + 3e⁻ → Tm|-2.32||#c4c5c4|||1|Silvery-grey metal, the rarest stable lanthanide.|Portable X-ray sources
 Yb|603.4|187|3.2||+2, +3|N L|Yb³⁺ + 3e⁻ → Yb|-2.19||#cbcbc6|||1|Soft silvery metal.|Atomic clocks, fibre lasers
 Lu|523.5|187|0.8||+3|N|Lu³⁺ + 3e⁻ → Lu|-2.28||#c3c4c5|||1|Dense silvery-white metal.|PET scanner crystals, catalysts
-Hf|658.5|175|3||+4|N L|Hf⁴⁺ + 4e⁻ → Hf|-1.55||#b8b8b4|||1|Lustrous silvery-grey metal.|Reactor control rods, chip gate insulators
-Ta|728.4|170|2||+5|N|Ta₂O₅ + 10H⁺ + 10e⁻ → 2Ta + 5H₂O|-0.75||#a4a9b4|||1|Blue-grey metal that shrugs off almost all acids.|Phone capacitors, surgical implants
-W|758.8|162|1.25||+4, +6|N L|WO₂ + 4H⁺ + 4e⁻ → W + 2H₂O|-0.12||#9b9c9e|||1|Steel-grey metal with the highest melting point of any element.|Lamp filaments, drill bits, armour
+Hf|658.5|175|3||+4|L N|Hf⁴⁺ + 4e⁻ → Hf|-1.55||#b8b8b4|||1|Lustrous silvery-grey metal.|Reactor control rods, chip gate insulators
+Ta|728.4|170|2||+5|L N|Ta₂O₅ + 10H⁺ + 10e⁻ → 2Ta + 5H₂O|-0.75||#a4a9b4|||1|Blue-grey metal that shrugs off almost all acids.|Phone capacitors, surgical implants
+W|758.8|162|1.25||+4, +6|L N|WO₂ + 4H⁺ + 4e⁻ → W + 2H₂O|-0.12||#9b9c9e|||1|Steel-grey metal with the highest melting point of any element.|Lamp filaments, drill bits, armour
 Re|755.8|151|0.0007||+4, +7|N|Re³⁺ + 3e⁻ → Re|0.30||#b1b3b6|||1|Silvery-grey, dense, very high-melting metal.|Jet-engine superalloys
 Os|814.2|144|0.0015||+4, +8|N|OsO₄ + 8H⁺ + 8e⁻ → Os + 4H₂O|0.84||#a3aebf|||1|Bluish-white metal, the densest element.|Fountain-pen tips, microscopy stain
 Ir|865.2|141|0.001||+3, +4|N|Ir³⁺ + 3e⁻ → Ir|1.16||#d1d3d5|||1|Hard, brittle silvery metal, the most corrosion-resistant.|Spark plugs, crucibles
@@ -87,7 +87,7 @@ Au|890.1|136|0.004||+1, +3|N|Au³⁺ + 3e⁻ → Au|1.50|Au⁺ + e⁻ → Au:1.6
 Hg|1007.1|132|0.085||+1, +2|L N|Hg²⁺ + 2e⁻ → Hg|0.85|Hg₂²⁺ + 2e⁻ → 2Hg:0.80|#c9ccd1|||1|Heavy, silvery liquid metal at room temperature.|Fluorescent lamps; once thermometers
 Tl|589.4|145|0.85||+1, +3|L|Tl⁺ + e⁻ → Tl|-0.34|Tl³⁺ + 2e⁻ → Tl⁺:1.25|#b5b8bc|||1|Soft, bluish-grey metal.|Infrared optics, heart scans
 Pb|715.6|146|14||+2, +4|L|Pb²⁺ + 2e⁻ → Pb|-0.13|PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O:1.69|#8e939b|||1|Soft, dull blue-grey heavy metal.|Car batteries, radiation shielding
-Bi|702.9|148|0.0085||+3|L N|Bi³⁺ + 3e⁻ → Bi|0.31||#c9b9bf|||1|Silvery-pink metal that grows iridescent stair-step crystals.|Stomach remedies, lead-free solder
+Bi|702.9|148|0.0085||+3|N L|Bi³⁺ + 3e⁻ → Bi|0.31||#c9b9bf|||1|Silvery-pink metal that grows iridescent stair-step crystals.|Stomach remedies, lead-free solder
 Po|812.2|140|2e-10||−2, +2, +4|R|Po⁴⁺ + 4e⁻ → Po|0.76||#b8b8b8|||1|Silvery radioactive metal that glows blue from its own radiation.|Static eliminators, space heat sources
 At|899|150|3e-20||−1, +1|R||||?|||0|Never seen in bulk: any visible amount would vaporise from its own radioactive heat.|Research into targeted alpha cancer therapy
 Rn|1037.1|150|4e-13||0, +2|R||||#f0c93a|#d8e6ee||0|Colourless gas; the solid glows yellow, then orange-red as it is cooled further.|Radiotherapy; a lung-cancer hazard in homes

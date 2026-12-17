@@ -278,19 +278,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=092c0486"></script>
+<script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=3edfa099"></script>
-<script src="about.js?v=cba68bcb"></script>
+<script src="hu.js?v=5393b15d"></script>
+<script src="about.js?v=def4dff4"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=0af6a0b7"></script>
+<script src="stories-en.js?v=3220762e"></script>
 <script src="economy.js?v=6694c9a9"></script>
 <script src="history.js?v=2b816709"></script>
+<script src="birth.js?v=c387b820"></script>
 <script src="health.js?v=2ec68ab7"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=d9f4769c"></script>
+<script src="stories-hu.js?v=3677fb2f"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -421,7 +422,7 @@ Ts,Tennessine,[294],h,,,,,2010
 Og,Oganesson,[294],g,,,,,2002`;
 
 const CATS={a:'Alkali metal',e:'Alkaline earth metal',t:'Transition metal',p:'Post-transition metal',m:'Metalloid',n:'Reactive nonmetal',h:'Halogen',g:'Noble gas',l:'Lanthanide',c:'Actinide'};
-const ORG={B:['Big Bang','#7fb2ff'],C:['Cosmic-ray collisions','#ff9ecf'],L:['Dying low-mass stars','#a9e3a0'],M:['Exploding massive stars','#ffbd6b'],W:['Exploding white dwarfs','#7fd6c8'],N:['Merging neutron stars','#c3a8ff'],R:['Radioactive decay only','#f4c9a2'],H:['Made by people','#c9ccd3']};
+const ORG={B:['Big Bang','#7fb2ff'],C:['Cosmic-ray collisions','#ff9ecf'],L:['Dying low-mass stars','#a9e3a0'],M:['Exploding massive stars','#ffbd6b'],W:['Exploding white dwarfs','#7fd6c8'],N:['Neutron star mergers and other rare explosions','#c3a8ff'],R:['Radioactive decay only','#f4c9a2'],H:['Made by people','#c9ccd3']};
 let lang=/^hu/i.test(navigator.language||'')?'hu':'en';
 try{const l=localStorage.getItem('pt-lang');if(l==='en'||l==='hu')lang=l}catch(e){}
 const UI=window.HU_UI||{},HCAP=window.HU_CAP||{},HEL=(window.HU_EL||'').split('\n').map(l=>l.split('|'));
@@ -725,7 +726,7 @@ const priceRow=e=>{const p=pr(e);return p?`${prNow(p)?'':'~'}${priceL(p[0])}<sma
 // is the chapter checked against linked sources, or general knowledge? Shown beside its title
 const mark=(n,all)=>`<small class="mk0${n?' ok':''}">${!n?tr('general knowledge'):n<all?tr('{0} of {1} sentences sourced',n,all):tr('sourced')}</small>`;
 const srcN=(s,k0=0)=>s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${tr('Source')} ${k0+i+1}">${k0+i+1}</a>`).join(', ');
-// a chapter with the sources after each sentence (health.js, history.js)
+// a chapter with the sources after each sentence (health.js, history.js, birth.js)
 const sentences=t=>t.split(/(?<=[.!?])(?<! [IVX]+\.) (?=[A-ZÁÉÍÓÖŐÚÜŰ])|(?<=[a-záéíóöőúüű]{2}[”"]?[.!?]) (?=\d)/);
 function srcP(S,e,t){const H=(S||{})[e.s];if(!H)return[t,mark(0)];let k=0;const L=sentences(t),n=L.filter((_,i)=>(H[i]||[]).length).length;
   return[L.map((x,i)=>{const s=H[i]||[];if(!s.length)return x;const r=`${x}<sup class="rf0">${srcN(s,k)}</sup>`;k+=s.length;return r}).join(' '),mark(n,L.length)]}
@@ -1036,7 +1037,7 @@ function storyFig(e){
   return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
+  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):i===0?srcP(window.BIRTH_SRC,e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
   <p class="note">${tr('Written by Claude from general knowledge, except where a source is linked. Not medical advice.')}</p></section>`;
 }
 function latFig(e){
