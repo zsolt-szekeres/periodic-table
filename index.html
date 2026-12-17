@@ -162,12 +162,12 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip sub,#tip sup{font-size:.68em;line-height:0}
 dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.35}
 .iso svg{display:block;width:100%;cursor:pointer;touch-action:manipulation}.iso svg text{font:500 10.5px Figtree,sans-serif;fill:var(--mute)}.iso svg .g{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
-.iso svg .sl{fill:none;stroke:var(--ink);stroke-width:1.6}.iso svg .pt{fill:var(--ink)}.iso .tk2{opacity:.9}
-.iso .tk{font-size:12px;color:var(--mute)}.iso .tk i,.iso .nl i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.iso svg .sl{fill:none;stroke:var(--ink);stroke-width:1.6}.iso svg .pt{fill:var(--ink)}.iso .tk2{opacity:.9}.iso h4{margin:6px 0 0}.mix .v{font-weight:700;fill:var(--ink)!important}.mix .ax0{stroke:var(--line);stroke-width:1.5}.mix .on .b{stroke:var(--ink);stroke-width:2;paint-order:stroke}.mix .on text{font-weight:800;fill:var(--ink)!important}
+.iso .tk{font-size:12px;color:var(--mute)}.iso .tk i{display:inline-block;width:9px;height:9px;border-radius:50%}
 #iso{display:grid;gap:8px}.ic{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px}.ic p{margin:0;font-size:15px;line-height:1.45}
 .in{display:flex;align-items:baseline;gap:10px}.in b{font-size:26px;line-height:1.1}.in sup{font-size:.6em}.in span{color:var(--mute)}
 .lk{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lk sup,.ic sup{line-height:0}
-.ch{line-height:1.8!important}.ch>span{color:var(--mute)}.nb{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:1px}.nl{margin:0;font-size:14px;line-height:1.7}
+.ch{line-height:1.8!important}.ch>span{color:var(--mute)}
 .sn{position:sticky;top:-18px;z-index:4;display:flex;justify-content:space-between;gap:2px;margin:0 -18px;padding:4px 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .sn button{flex:none;border:0;background:none;color:var(--mute);font:500 13px Figtree,sans-serif;padding:0 5px;min-height:38px;border-bottom:2px solid transparent;cursor:pointer}
 .sn button:hover{color:var(--ink)}.sn button[aria-current=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}.sn button:disabled{opacity:.35;cursor:default}
@@ -280,8 +280,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=3df408aa"></script>
-<script src="about.js?v=969aa77d"></script>
+<script src="hu.js?v=5df98d7f"></script>
+<script src="about.js?v=92c47264"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -975,6 +975,16 @@ function isoFig(e){
   const L=ISO[e.z-1],n=stab(e);
   return`<section class="full iso"><h3>${tr('Isotopes')} <small>${tr('{0} stable, {1} in all',n,L.length)}</small></h3><div id="iso"></div></section>`;
 }
+// how the element's atoms are shared among its natural isotopes; bars coloured as in the half-life chart
+function isoMix(e,nat,s){
+  const pc=n=>dec(+n.toPrecision(n>99?4:3)),h=`<h4>${tr('Natural mix on Earth')}</h4>`;
+  if(!nat.length)return h+`<p class="note">${tr('No lasting natural supply: at most traces, made by decay or in laboratories.')}</p>`;
+  if(nat.length<2)return h+`<p class="note">${tr('Practically every atom in nature is {0}.',isoN(e.z,nat[0].a).toLowerCase())}</p>`;
+  const m=nat.map(i=>i.a),a0=Math.min(...m),N=Math.max(...m)-a0+1,W=364,H=96,w=Math.min(64,(W-4)/N),x0=(W-w*N)/2,top=nat[0].n;
+  return h+`<svg class="mix" viewBox="0 0 ${W} ${H+34}" role="img" aria-label="${nat.map(i=>`${isoN(e.z,i.a)}: ${pc(i.n)}%`).join(', ')}">${nat.map(i=>{const x=x0+(i.a-a0+.5)*w,b=Math.max(1.5,i.n/top*(H-4)),y=H+14-b;
+    return`<g data-iz="${e.z}" data-ia="${i.a}"${i.a===s.a?' class="on"':''}><rect x="${(x-w/2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H+34}" fill="transparent"/><rect class="b" x="${(x-Math.min(w*.4,18)).toFixed(1)}" y="${y.toFixed(1)}" width="${(2*Math.min(w*.4,18)).toFixed(1)}" height="${b.toFixed(1)}" rx="2" style="fill:${isoCol(i)}"/><text x="${x.toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" class="v">${pc(i.n)}</text><text x="${x.toFixed(1)}" y="${H+29}" text-anchor="middle">${i.a}</text></g>`}).join('')}<path d="M0 ${H+14.5}H${W}" class="ax0"/></svg>
+  <p class="note">${tr('Percent of all {0} atoms on Earth, by mass number. Coloured bars are radioactive. The mix varies slightly from place to place.',e.name.toLowerCase())}</p>`;
+}
 function isoDraw(e){
   const box=$('iso');if(!box)return;
   sync();
@@ -989,17 +999,17 @@ function isoDraw(e){
   const note=(window.ISO_NOTE||{})[`${e.s}-${s.a}`],go=p=>p?`<button type="button" class="lk" data-iz="${p[0]}" data-ia="${p[1]}">${isoN(...p)}</button>`:'';
   const dec1=s.d.map((d,k)=>{const p=isoNext(e.z,s.a,k);return`${tr(DEC[d[0]][0])}${d[1]?` (${fmt(d[1],1)}%)`:''}${p?' → '+go(p):''}`}).join('<br>');
   const chain=[];for(let p=isoNext(e.z,s.a);p&&chain.length<20;p=isoNext(...p))chain.push(p);
-  box.innerHTML=`<svg id="isoc" viewBox="0 0 ${W} ${H+33}" tabindex="0" role="slider" aria-label="${tr('Isotopes of {0}',e.name)}" aria-valuemin="${a0}" aria-valuemax="${a1}" aria-valuenow="${s.a}" aria-valuetext="${isoN(e.z,s.a)}, ${plain(isoT(s.t))}">${line(1,tr('1 second'))}${line(31557600,tr('1 year'))}${line(31557600e9,tr('1 billion years'))}${bars}<path class="pt" d="M${sx.toFixed(1)} ${H+10}l5 7h-10z"/><rect class="sl" x="${(sx-w/2-1).toFixed(1)}" y="${(H+6-hy(s.t)).toFixed(1)}" width="${(w+2).toFixed(1)}" height="${(hy(s.t)+3).toFixed(1)}" rx="3"/><g class="tk2">${tick}</g></svg>
+  box.innerHTML=`${isoMix(e,nat,s)}<h4>${tr('Half-life of every isotope')}</h4><svg id="isoc" viewBox="0 0 ${W} ${H+33}" tabindex="0" role="slider" aria-label="${tr('Isotopes of {0}',e.name)}" aria-valuemin="${a0}" aria-valuemax="${a1}" aria-valuenow="${s.a}" aria-valuetext="${isoN(e.z,s.a)}, ${plain(isoT(s.t))}">${line(1,tr('1 second'))}${line(31557600,tr('1 year'))}${line(31557600e9,tr('1 billion years'))}${bars}<path class="pt" d="M${sx.toFixed(1)} ${H+10}l5 7h-10z"/><rect class="sl" x="${(sx-w/2-1).toFixed(1)}" y="${(H+6-hy(s.t)).toFixed(1)}" width="${(w+2).toFixed(1)}" height="${(hy(s.t)+3).toFixed(1)}" rx="3"/><g class="tk2">${tick}</g></svg>
   <div class="tk">${L.some(i=>i.t==null)?`<span><i style="background:var(--ink)"></i>${tr('stable')}</span>`:''}${kinds.map(([c])=>`<span><i style="background:${c}"></i>${short[c]}</span>`).join('')}</div>
   <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')} ${tr(stab(e)?'Source: NUBASE2020.':'Source: NUBASE2020; longest-lived isotopes: NUBASE2026, via CIAAW.')}</p>
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
-   <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z)}</dd>
+   <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z).replace(/\b1 (proton|neutron)s/g,'1 $1')}</dd>
    <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}</dd>
    ${s.d.length?`<dt>${tr('Decay')}</dt><dd>${dec1}</dd>`:''}
    <dt>${tr('In nature')}</dt><dd>${s.n?dec(+s.n.toPrecision(4))+'%':tr('none, or only traces')}</dd></dl>
    ${note?`<p>${note[lang==='hu'?1:0]}</p>`:''}
    ${chain.length>1?`<p class="ch"><span>${tr('Decay chain')}:</span> ${chain.map(p=>`<button type="button" class="lk" data-iz="${p[0]}" data-ia="${p[1]}" aria-label="${isoN(...p)}"><sup>${p[1]}</sup>${E[p[0]-1].s}</button>`).join(' → ')}</p>`:''}</div>
-  ${nat.length>1?`<div class="nb" aria-hidden="true">${nat.map((i,k)=>`<i style="flex:${i.n} 0 0;background:${heat(.15+.7*k/nat.length)}"></i>`).join('')}</div><p class="nl">${tr('Natural mix')}: ${nat.map((i,k)=>`<button type="button" class="lk" data-iz="${e.z}" data-ia="${i.a}"><i style="background:${heat(.15+.7*k/nat.length)}"></i><sup>${i.a}</sup>${e.s}</button> ${dec(+i.n.toPrecision(3))}%`).join(', ')}</p>`:''}`;
+`;
   const c=$('isoc'),pickA=a=>{isoSel=[e.z,a];const f=document.activeElement===c;isoDraw(e);if(f)$('isoc').focus()};
   c.onclick=v=>{const r=c.getBoundingClientRect(),x=(v.clientX-r.left)/r.width*W,a=a0+(x-x0)/w-.5;pickA(L.reduce((p,q)=>Math.abs(q.a-a)<Math.abs(p.a-a)?q:p).a)};
   c.onkeydown=v=>{const k=L.indexOf(s),d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[v.key];if(!d)return;v.preventDefault();const n=L[k+d];if(n)pickA(n.a)};

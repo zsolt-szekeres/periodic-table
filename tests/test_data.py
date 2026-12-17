@@ -61,3 +61,20 @@ def test_state_follows_melting_and_boiling_point(open_page):
     states = open_page().evaluate('Object.fromEntries(TEST.E.map(e=>[e.s,TEST.state(e,298)]))')
     assert {s for s, v in states.items() if v == 'liquid'} == {'Br', 'Hg'}
     assert {s for s, v in states.items() if v == 'gas'} == {'H', 'He', 'N', 'O', 'F', 'Ne', 'Cl', 'Ar', 'Kr', 'Xe', 'Rn'}
+
+
+def test_natural_mix(open_page):
+    """The shares of an element's natural isotopes add up to 100%, and each has its bar."""
+    page = open_page('#tin&view=iso&level=advanced')
+    wrong = page.evaluate("""()=>{const o=[];window.ISO.split('\\n').forEach((l,k)=>{
+      const n=l.split(' ').filter(t=>t.includes('%')).map(t=>+t.split('%')[1]);document.querySelector(`.tile[data-z="${k+1}"]`).click();
+      const bars=document.querySelectorAll('#iso .mix g').length,sum=n.reduce((a,b)=>a+b,0);
+      if(n.length&&Math.abs(sum-100)>.15||bars!==(n.length>1?n.length:0)||!document.querySelector('#iso h4'))o.push([k+1,sum,bars])});return o}""")
+    assert not wrong
+
+
+def test_a_bar_of_the_natural_mix_opens_its_isotope(open_page):
+    page = open_page('#chlorine&view=iso&level=advanced')
+    page.click('#iso .mix g[data-ia="37"]')
+    assert 'Chlorine-37' in page.inner_text('#iso .ic')
+    assert page.get_attribute('#iso .mix g[data-ia="37"]', 'class') == 'on'
