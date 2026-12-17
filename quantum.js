@@ -32,6 +32,7 @@ const single=o=>Object.entries(o).reduce((s,[k,n])=>s+Math.min(n,CAP(k)-n),0);
 const unp=e=>single(fill(e.z));
 const gap=e=>{const l=levels(e);return l.length>1?l[1][2][0][1]:null};
 const blockSub=e=>{const o=fill(e.z),k=(e.block==='s'||e.block==='p'?e.per:e.block==='d'?e.per-1:e.per-2)+e.block;return o[k]?k:Object.keys(o).filter(x=>x[0]>=4&&'df'.includes(x[1])&&o[x]<CAP(x)).sort(key).pop()||Object.keys(o).pop()};
+const eta=e=>e.ie==null||e.ea==null?null:(e.ie-Math.max(0,e.ea))/2/96.48533;
 const outerS=e=>Object.keys(fill(e.z)).filter(k=>k[1]==='s').sort(key).pop();
 const contr=e=>{const s=D.O[e.z]&&D.O[e.z][outerS(e)];return e.z===46||!s?null:(s.r[0]/s.n-1)*100};
 
@@ -204,7 +205,7 @@ function calcTab(e){
   ${d!=null?`<dt>${tr('Gap to the next state')}</dt><dd>${eV(d)} eV<small>${tr(d<1?'small: several states compete, so one configuration may not describe the atom well; check with a multireference method':d<3?'moderate':'large: one configuration describes the atom well')}</small></dd>`:''}
   ${c!=null?`<dt>${tr('Relativity')}</dt><dd>${c>-.05?tr('negligible'):tr('{0} shrinks by {1}%',s,dec(Math.abs(c).toFixed(1)))}<small>${tr(e.z<=18?'can be left out for most purposes':e.z<=36?'small but worth including for accurate energies':e.z<=86?'must be included, through a core potential or a relativistic Hamiltonian':'dominant, spin–orbit coupling included')}</small></dd>`:e.z===46?`<dt>${tr('Relativity')}</dt><dd>${tr('must be included')}<small>${tr('its 5s orbital is empty, so there is no outer s orbital to compare')}</small></dd>`:''}
   <dt>${tr('Triple-zeta basis set')}</dt><dd>${bas}</dd>
-  ${I&&a!=null?`<dt>${tr('Chemical hardness')}</dt><dd>${dec(((I-a)/2).toFixed(2))} eV<small>${tr('half of ionisation energy minus electron affinity; hard atoms hold their electrons tightly')}</small></dd><dt>${tr('Mulliken electronegativity')}</dt><dd>${dec(((I+a)/2).toFixed(2))} eV${e.eaEst?`<small>${tr('estimate')}</small>`:''}</dd>`:''}
+  ${I&&a!=null?`<dt>${tr('Chemical hardness')}</dt><dd>${dec(eta(e).toFixed(2))} eV<small>${tr('half of ionisation energy minus electron affinity; hard atoms hold their electrons tightly')}</small></dd><dt>${tr('Mulliken electronegativity')}</dt><dd>${dec(((I+a)/2).toFixed(2))} eV${e.eaEst?`<small>${tr('estimate')}</small>`:''}</dd>`:''}
   ${x.p?`<dt>${tr('Polarisability')}</dt><dd>${dec(x.p)}${x.u?' ± '+dec(x.u):''} ${tr('atomic units')}<small>${tr('how easily an electric field distorts the atom; helium has 1.4, caesium 401')}</small></dd>`:''}</dl>
   ${c!=null&&c<-3&&window.ORBITALS?(o=>{orb=s;const f=radFig(e);orb=o;return f})(orb):''}
   <p class="note">${tr('All of this is for the single, neutral atom. In a molecule or crystal the spin and the charge differ, so treat it as a starting point.')}</p>`;
@@ -240,8 +241,8 @@ function wire(e){
   bind(e);
 }
 addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
-const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc'};
-return{fig,wire,unp,gap,contr,blockSub,ground,termT,BC,eV,
+const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
+return{fig,wire,eta,unp,gap,contr,blockSub,ground,termT,BC,eV,
   pol:e=>(D.X[e.z]||{}).p??null,
   mode:m=>{if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
   hash:m=>TAB[m]?[...(tab!==TAB[m]?['quantum='+tab]:[]),...(tab==='orbitals'&&orb?['orbital='+orb]:[])]:[],

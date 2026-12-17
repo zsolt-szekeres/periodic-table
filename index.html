@@ -234,8 +234,8 @@ aside section{scroll-margin-top:60px}
   <div class="seg" id="modes" role="group" aria-label="Colour by">
     <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="story" data-i>Story</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="rad" data-i>Atomic radius</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
   </div>
@@ -435,7 +435,7 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,mohs:parseFloat((window.PTMOHS||'').split(',')[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
 });
@@ -455,7 +455,7 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
-const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,ie:2,ea:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
 let stoOpen=false,level=1;try{level=+localStorage.getItem('pt-level')||1}catch(e){}if(![1,2,3].includes(level))level=1;
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
@@ -583,6 +583,9 @@ const MODES={
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
+  mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: the mass number of the longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
+  mohs:(b=>({...b,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
+  eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   dens:H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}),
   mp:H({t:'Melting point, K',get:e=>e.mp,f:v=>v/3915,lo:'14 hydrogen',hi:'3915 carbon (sublimes)',note:'Carbon and arsenic sublime; their sublimation point is used. Where there are several allotropes: white phosphorus, monoclinic sulfur, grey selenium, white tin, graphite.',fmt:v=>Math.round(v)}),
   bp:H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. For phosphorus the white form is shown.',fmt:v=>Math.round(v)}),
@@ -616,14 +619,14 @@ function rank(e,qs){
   return own.includes(qs)?1:0;
 }
 // the value shown on a tile, spelled out with its unit, for the hover card and screen readers
-const UNIT={exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
+const UNIT={eta:' eV',exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';
   let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
-  if((mode==='mp'&&e.z>=100)||(mode==='ea'&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
+  if((mode==='mp'&&e.z>=100)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+UNIT[mode]+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
 }
 const modeName=()=>tr(EN_MODE[mode]);
@@ -649,7 +652,8 @@ function paint(){
   trendDraw();sync();
 }
 // Trend graph: the value shown on the tiles against atomic number. Each entry: value, logarithmic?, estimated?
-const TREND={spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>e.z>=100],bp:[e=>e.bp],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
+const massN=e=>parseFloat(String(e.mass).replace('[',''));
+const TREND={mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>e.z>=100],bp:[e=>e.bp],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
  crust:[e=>e.crust||null,1],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
@@ -968,6 +972,7 @@ function latWire(e){
 window.addEventListener('resize',()=>latDraw());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>latDraw());
 // grams in a tonne of rock (the same number as parts per million)
+const mohsS=e=>e.s==='C'?`${dec(.5)} (${tr('graphite')}), 10 (${tr('diamond')})`:dec(e.mohs)+(e.z===80?` (${tr('frozen')})`:'');
 const rockS=g=>g>=1?tr('{0} grams in a tonne of rock',fmt(+g.toPrecision(2),g<10?1:0)):g>=1e-3?tr('{0} milligrams in a tonne of rock',dec(+(g*1000).toPrecision(2))):tr('only traces');
 // beginner's facts: everyday comparisons instead of bare numbers
 function plainProps(e){
@@ -978,6 +983,7 @@ function plainProps(e){
   else{if(e.mp!=null)add('Melts at',C(e.mp)+est,tr(e.mp<90?'colder than liquid nitrogen':e.mp<273?'below the freezing point of water':e.mp<373?'cooler than boiling water':e.mp<700?'a kitchen oven or a little more is enough':e.mp<1400?'a hot fire can melt it':e.mp<2200?'needs a furnace':'among the hardest to melt'));
    if(e.bp!=null)add('Boils at',C(e.bp))}
   if(e.d!=null){const x=e.d;add('Density',x<.01?tr('{0} g per litre',dec(+(x*1000).toPrecision(3))):fmtD(x)+' g/cm³',x<.01?tr(x<.0011?'a gas lighter than air':x<.00135?'a gas about as heavy as air':'a gas heavier than air'):x<.98?tr(e.cat==='a'?'it would float on water, if it did not react with it at once':'it would float on water'):tr('{0} times as heavy as the same amount of water',dec(x<10?x.toFixed(1):String(Math.round(x)))))}
+  if(e.mohs!=null)add('Hardness (Mohs)',mohsS(e),tr(e.s==='C'?'graphite marks paper, diamond scratches everything':e.mohs<=.6?'a knife cuts it like cold butter':e.mohs<2.5?'a fingernail can scratch it':e.mohs<5.5?'a steel knife can scratch it':e.mohs<7?'it can scratch glass':'it scratches glass with ease'));
   if(e.rhoF||e.rho)add('Conducts electricity',tr(e.rho?(e.rho<30?'very well':e.rho<250?'yes':e.metal?'yes, but poorly for a metal':'yes, but less well than metals'):e.rhoF==='s'?'a little (semiconductor)':'no'));
   if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
   if(e.en!=null)add('Pull on shared electrons',tr(e.en>=3?'very strong':e.en>=2.3?'strong':e.en>=1.6?'medium':'only weakly')+` (${dec(e.en)})`,tr('fluorine pulls hardest (3.98), caesium among the least (0.79)'));
@@ -1021,6 +1027,7 @@ function show(){
    <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${formN(e,3)}</dd>
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
+   <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
    <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[e.mag][0]).toLowerCase():'—'}${magN(e)}</dd>
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>

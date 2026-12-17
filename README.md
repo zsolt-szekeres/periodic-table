@@ -4,7 +4,7 @@ An interactive periodic table of all 118 elements, in English and Hungarian.
 
 Live page: https://zsolt-szekeres.github.io/periodic-table/
 
-- Colour the table by category, state, redox potential, electronegativity, density, specific heat, electrical conductivity, magnetism, half-life, cosmic origin, excitation energy, relativistic effect and more.
+- Colour the table by category, state, redox potential, electronegativity, density, specific heat, electrical conductivity, magnetism, half-life, cosmic origin, excitation energy, relativistic effect, Mohs and chemical hardness and more.
 - Three levels of detail: beginner, intermediate and advanced.
 - Click an element for photos, a Bohr diagram, a galvanic cell builder and its properties.
 - The Quantum section shows orbital boxes, term symbols, 3D orbitals, excited states, spectra and notes for calculations.
