@@ -58,6 +58,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 .ph{display:flex;align-items:center;justify-content:center;border-radius:6px;border:2px dashed var(--line);color:var(--mute);font-size:12px;text-align:center}
 #key{grid-column:4/14;grid-row:2/5;align-self:stretch;padding:4px 10px 10px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 #key h2{margin:0;font-size:clamp(15px,1.6vw,20px);line-height:1.15}
+#key2{grid-column:2/-1;grid-row:12;padding:10px 4px 2px;display:grid;gap:8px;max-width:760px}#key2:empty{display:none}
+@media(max-width:700px){#key2{position:sticky;left:0;justify-self:start;width:calc(100vw - 2*max(16px,3vw) - 20px)}}
 .note{margin:0;color:var(--mute);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{border:0;border-radius:999px;padding:4px 10px;min-height:30px;font:500 13px Figtree,sans-serif;color:var(--tink);cursor:pointer}
@@ -299,7 +301,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="analysis.js?v=492c6e65"></script>
+<script src="analysis.js?v=7f02be95"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -487,11 +489,11 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 try{mode=localStorage.getItem('pt-mode')||mode}catch(e){}
 
 pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:${e.x+1};grid-row:${e.y+1}" tabindex="-1"><span class="z">${e.z}</span><span class="s">${e.s}</span><span class="v"></span></button>`).join('')
- +`<div class="ph" style="grid-column:4;grid-row:7">57–71</div><div class="ph" style="grid-column:4;grid-row:8">89–103</div><div id="key"></div>`
+ +`<div class="ph" style="grid-column:4;grid-row:7">57–71</div><div class="ph" style="grid-column:4;grid-row:8">89–103</div><div id="key"></div><div id="key2"></div>`
  +[...Array(18)].map((_,i)=>`<span class="ax" data-g="${i+1}" style="grid-column:${i+2};grid-row:1" aria-hidden="true">${i+1}</span>`).join('')
  +[1,2,3,4,5,6,7,9,10].map(y=>`<span class="ax" data-p="${y}" style="grid-column:1;grid-row:${y+1}" aria-hidden="true">${y>7?y-3:y}</span>`).join('');
 const tiles=[...pt.querySelectorAll('.tile')];
-const key=$('key');
+const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 const LEVELS=['beginner','intermediate','advanced'],MINLV={scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
 let stoOpen=false,level=1;try{level=+localStorage.getItem('pt-level')||1}catch(e){}if(![1,2,3].includes(level))level=1;
@@ -788,8 +790,20 @@ function setT(v){
 const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
+// The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
+let keyAll=[];
+function fitKey(){
+  key.append(...keyAll);key.style.alignSelf='start';
+  const room=3*pt.querySelector('.tile').offsetHeight+6,low=n=>key2.prepend(n);
+  const tall=()=>key.offsetHeight>room+1,rest=keyAll.filter(n=>n.tagName!=='H2').reverse();
+  for(const n of [...rest.filter(n=>n.matches('.note')),...rest.filter(n=>!n.matches('.note'))]){if(!tall())break;low(n)}
+  const moved=[...key2.children];key2.append(...keyAll.filter(n=>moved.includes(n)));
+  key.style.alignSelf='';
+}
+new ResizeObserver(fitKey).observe(pt.querySelector('.tile'));
+document.fonts.ready.then(fitKey);
 function drawKey(){
-  key.innerHTML=MODES[mode].key()+srcLine();
+  key.innerHTML=MODES[mode].key()+srcLine();keyAll=[...key.children];key2.textContent='';
   const sb=$('srcb');if(sb)sb.onclick=()=>{$('about').open=true;const d=$('abt').querySelectorAll('dt')[SRCI[mode]];d.tabIndex=-1;d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
@@ -799,6 +813,7 @@ function drawKey(){
   key.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hazF=hazF===b.dataset.h?null:b.dataset.h;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
+  fitKey();
 }
 
 // panel pictures

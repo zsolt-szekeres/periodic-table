@@ -61,6 +61,19 @@ def test_nothing_sticks_out_sideways(open_page, width, lang):
     assert not wide
 
 
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+@pytest.mark.parametrize('width', [390, 744, 820, 1024, 1180, 1440])
+def test_the_rows_stay_together(open_page, width, lang):
+    """A long legend moves under the table instead of pushing the first three periods apart."""
+    page = open_page('#copper&view=look&level=advanced', lang, width, 900, touch=width < 1200)
+    apart = page.evaluate('''async()=>{const t=z=>document.querySelector(`.tile[data-z="${z}"]`).getBoundingClientRect(),gap=()=>Math.max(t(3).top-t(1).bottom,t(11).top-t(3).bottom,t(19).top-t(11).bottom);
+      const bad=[];for(const b of document.querySelectorAll('#modes button')){b.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(gap()>5)bad.push(b.dataset.m)}return bad}''')
+    assert not apart
+    page.evaluate("document.querySelector('#modes [data-m=haz]').click()")
+    page.locator('#pt [data-h]').first.click()
+    assert page.locator('#pt [data-h][aria-pressed=true]').count() == 1
+
+
 @pytest.mark.parametrize('level', LEVELS)
 def test_estimates_are_marked_in_the_panel(open_page, level):
     page = open_page(f'#protactinium&view=cat&level={level}')
