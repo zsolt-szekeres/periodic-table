@@ -281,17 +281,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
 <script src="hu.js?v=5393b15d"></script>
-<script src="about.js?v=def4dff4"></script>
+<script src="about.js?v=7ba030d0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=3220762e"></script>
+<script src="stories-en.js?v=3b06797e"></script>
 <script src="economy.js?v=6694c9a9"></script>
 <script src="history.js?v=2b816709"></script>
-<script src="birth.js?v=c387b820"></script>
+<script src="birth.js?v=c387b820"></script><script src="bonds.js?v=19f7adcf"></script>
 <script src="health.js?v=2ec68ab7"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=3677fb2f"></script>
+<script src="stories-hu.js?v=12307e4a"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -1037,7 +1037,7 @@ function storyFig(e){
   return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):i===0?srcP(window.BIRTH_SRC,e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
+  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):i===0?srcP(window.BIRTH_SRC,e,x):i===1?srcP(window.BONDS_SRC,e,x):[x,mark(0)];return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
   <p class="note">${tr('Written by Claude from general knowledge, except where a source is linked. Not medical advice.')}</p></section>`;
 }
 function latFig(e){
