@@ -34,7 +34,8 @@ const gap=e=>{const l=levels(e);return l.length>1?l[1][2][0][1]:null};
 const blockSub=e=>{const o=fill(e.z),k=(e.block==='s'||e.block==='p'?e.per:e.block==='d'?e.per-1:e.per-2)+e.block;return o[k]?k:Object.keys(o).filter(x=>x[0]>=4&&'df'.includes(x[1])&&o[x]<CAP(x)).sort(key).pop()||Object.keys(o).pop()};
 const eta=e=>e.ie==null||e.ea==null?null:(e.ie-Math.max(0,e.ea))/2/96.48533;
 const outerS=e=>Object.keys(fill(e.z)).filter(k=>k[1]==='s').sort(key).pop();
-const contr=e=>{const s=D.O[e.z]&&D.O[e.z][outerS(e)];return e.z===46||!s?null:(s.r[0]/s.n-1)*100};
+// palladium: 5s is empty in the ground state (4d10); value for 4d9 5s1 from tools/atom.py: <r> 3.184 against 3.332 bohr
+const contr=e=>{if(e.z===46)return-4.47;const s=D.O[e.z]&&D.O[e.z][outerS(e)];return!s?null:(s.r[0]/s.n-1)*100};
 
 // --- orbital boxes
 function boxes(e,i){
@@ -203,11 +204,11 @@ function calcTab(e){
   return`<dl>
   <dt>${tr('Spin multiplicity')}</dt><dd>${m}${!q?' '+tr('(expected)'):''}<small>${e.z===58?tr('an open-shell singlet: two lone electrons with opposite spins'):u?tr('open shell: {0} unpaired, so use an unrestricted or open-shell method',u):tr('closed shell: a restricted method will do')}</small></dd>
   ${d!=null?`<dt>${tr('Gap to the next state')}</dt><dd>${eV(d)} eV<small>${tr(d<1?'small: several states compete, so one configuration may not describe the atom well; check with a multireference method':d<3?'moderate':'large: one configuration describes the atom well')}</small></dd>`:''}
-  ${c!=null?`<dt>${tr('Relativity')}</dt><dd>${c>-.05?tr('negligible'):tr('{0} shrinks by {1}%',s,dec(Math.abs(c).toFixed(1)))}<small>${tr(e.z<=18?'can be left out for most purposes':e.z<=36?'small but worth including for accurate energies':e.z<=86?'must be included, through a core potential or a relativistic Hamiltonian':'dominant, spin–orbit coupling included')}</small></dd>`:e.z===46?`<dt>${tr('Relativity')}</dt><dd>${tr('must be included')}<small>${tr('its 5s orbital is empty, so there is no outer s orbital to compare')}</small></dd>`:''}
+  ${c!=null?`<dt>${tr('Relativity')}</dt><dd>${c>-.05?tr('negligible'):tr('{0} shrinks by {1}%',e.z===46?'5s':s,dec(Math.abs(c).toFixed(1)))}<small>${e.z===46?tr('its 5s orbital is empty in the ground state; calculated with one electron moved there from 4d')+'; ':''}${tr(e.z<=18?'can be left out for most purposes':e.z<=36?'small but worth including for accurate energies':e.z<=86?'must be included, through a core potential or a relativistic Hamiltonian':'dominant, spin–orbit coupling included')}</small></dd>`:''}
   <dt>${tr('Triple-zeta basis set')}</dt><dd>${bas}</dd>
   ${I&&a!=null?`<dt>${tr('Chemical hardness')}</dt><dd>${dec(eta(e).toFixed(2))} eV<small>${tr('half of ionisation energy minus electron affinity; hard atoms hold their electrons tightly')}</small></dd><dt>${tr('Mulliken electronegativity')}</dt><dd>${dec(((I+a)/2).toFixed(2))} eV${e.eaEst?`<small>${tr('estimate')}</small>`:''}</dd>`:''}
   ${x.p?`<dt>${tr('Polarisability')}</dt><dd>${dec(x.p)}${x.u?' ± '+dec(x.u):''} ${tr('atomic units')}<small>${tr('how easily an electric field distorts the atom; helium has 1.4, caesium 401')}</small></dd>`:''}</dl>
-  ${c!=null&&c<-3&&window.ORBITALS?(o=>{orb=s;const f=radFig(e);orb=o;return f})(orb):''}
+  ${c!=null&&c<-3&&e.z!==46&&window.ORBITALS?(o=>{orb=s;const f=radFig(e);orb=o;return f})(orb):''}
   <p class="note">${tr('All of this is for the single, neutral atom. In a molecule or crystal the spin and the charge differ, so treat it as a starting point.')}</p>`;
 }
 
