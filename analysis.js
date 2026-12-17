@@ -13,7 +13,10 @@ const PR={
  ea:['Electron affinity','kJ/mol',e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],
  eta:['Chemical hardness','eV',e=>A.eta(e),0,e=>e.eaEst,['ie','ea']],
  redox:['Redox potential','V',e=>e.E0],
- rad:['Atomic radius','pm',e=>e.rad],
+ rad:['Covalent radius','pm',e=>e.rad],
+ met:['Metallic radius','pm',e=>e.met],
+ ion:['Ionic radius','pm',e=>e.ion],
+ vdw:['Van der Waals radius','pm',e=>e.vdw,0,e=>e.vdwF],
  pol:['Polarisability','a.u.',e=>A.pol(e),1],
  exc:['Excitation energy','eV',e=>A.gap(e),1],
  mass:['Relative atomic mass','u',mass],
@@ -48,7 +51,8 @@ const QS=[
  {x:'mp',y:'mohs',c:'cat',en:'Is what melts late also hard?',hu:'Kemény, ami nehezen olvad?',ne:'Usually: strong bonds resist both heat and scratching. Graphite is the great exception. Its sheets hold together superbly, but they slide off one another.',nh:'Általában: az erős kötés a hőnek és a karcolásnak is ellenáll. A nagy kivétel a grafit. A rétegei remekül összetartanak, de könnyen lecsúsznak egymásról.'},
  {x:'mp',y:'cond',c:'type',en:'Does what melts late conduct better?',hu:'Jobban vezet, ami nehezen olvad?',ne:'No link at all. Melting depends on how strongly the atoms hold together, conduction on how freely the electrons move. Silver, copper and gold lead with middling melting points.',nh:'Nincs kapcsolat. Az olvadás azon múlik, milyen erősen tartanak össze az atomok, a vezetés azon, milyen szabadon mozognak az elektronok. Az ezüst, a réz és az arany közepes olvadásponttal vezet a legjobban.'},
  {x:'mass',y:'cm',c:'state',ref:24.94,en:'Does every atom store the same heat?',hu:'Minden atom ugyanannyi hőt tárol?',ne:'Nearly, in most solids. The dashed line is 3R, about 25 J/(mol·K): the rule of Dulong and Petit from 1819. Light atoms with stiff bonds, such as carbon and boron, fall below it: at room temperature they are still too "cold" to vibrate fully.',nh:'A legtöbb szilárd elemben majdnem. A szaggatott vonal a 3R, nagyjából 25 J/(mol·K): Dulong és Petit 1819-es szabálya. A könnyű, merev kötésű atomok, például a szén és a bór, alatta maradnak: szobahőmérsékleten még túl „hidegek” a teljes rezgéshez.'},
- {x:'z',y:'crust',c:'odd',line:1,min:1e-6,en:'Are even-numbered elements more common?',hu:'Gyakoribbak a páros rendszámú elemek?',ne:'Often, and among the lanthanides always: the line zigzags. Protons pair up in the nucleus, so stars make more of the even ones. This is the Oddo–Harkins rule. Radioactive elements that exist only in traces are left out.',nh:'Sokszor, a lantanoidáknál pedig mindig: a vonal cikcakkban halad. Az atommagban a protonok párba állnak, ezért a csillagok a párosakból többet gyártanak. Ez az Oddo–Harkins-szabály. A csak nyomokban létező radioaktív elemek kimaradtak.'}];
+ {x:'z',y:'crust',c:'odd',line:1,min:1e-6,en:'Are even-numbered elements more common?',hu:'Gyakoribbak a páros rendszámú elemek?',ne:'Often, and among the lanthanides always: the line zigzags. Protons pair up in the nucleus, so stars make more of the even ones. This is the Oddo–Harkins rule. Radioactive elements that exist only in traces are left out.',nh:'Sokszor, a lantanoidáknál pedig mindig: a vonal cikcakkban halad. Az atommagban a protonok párba állnak, ezért a csillagok a párosakból többet gyártanak. Ez az Oddo–Harkins-szabály. A csak nyomokban létező radioaktív elemek kimaradtak.'},
+ {x:'rad',y:'ion',c:'type',eq:1,en:'Does an atom shrink when it becomes an ion?',hu:'Összemegy az atom, ha ion lesz belőle?',ne:'Below the dashed line it shrinks, above it swells. Metals shrink: they give away their outermost electrons, and the whole shell goes with them. Many nonmetals swell, because their extra electrons repel one another. Fluorine grows from 57 to 133 pm, while sodium shrinks from 166 to 102.',nh:'A szaggatott vonal alatt összemegy, fölötte megnő. A fémek összemennek: leadják a legkülső elektronjaikat, és velük megy az egész héj. A nemfémek közül sok megnő, mert a többletelektronok taszítják egymást. A fluor 57-ről 133 pm-re nő, a nátrium 166-ról 102-re zsugorodik.'}];
 let S={q:0,x:'crust',y:'price',c:'type',s:'',lx:1,ly:1,fit:0},pickSet=null,cls=null,brush=false;
 const setQ=i=>{const q=QS[i];S={...S,q:i,x:q.x,y:q.y,c:q.c,s:'',lx:+!!PR[q.x][3],ly:+!!PR[q.y][3]};pickSet=cls=null};
 const val=(k,e)=>{const v=PR[k][2](e);return v==null||Number.isNaN(v)?null:v};
@@ -80,6 +84,7 @@ function scat(box){
   let line='';if(q&&q.line){let d='',last=-1;P.forEach((e,i)=>{d+=(e.z===last+1?'L':'M')+xy(i).join(' ');last=e.z});line=`<path d="${d}" class="ln"/>`}
   if(S.fit&&P.length>2){const n=P.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let u=0,v=0;X.forEach((x,i)=>{u+=(x-mx)*(Y[i]-my);v+=(x-mx)**2});const k=u/v,f=x=>my+k*(x-mx);line+=`<path d="M${px(x0)} ${py(f(x0))}L${px(x1)} ${py(f(x1))}" class="fit" clip-path="url(#anc)"/>`}
   if(ref)line+=`<path d="M${l} ${py(ref)}H${W-r}" class="fit"/><text x="${W-r-4}" y="${py(ref)-6}" text-anchor="end" class="rf">3R</text>`;
+  if(q&&q.eq)line+=`<path d="M${px(Math.max(x0,y0))} ${py(Math.max(x0,y0))}L${px(Math.min(x1,y1))} ${py(Math.min(x1,y1))}" class="fit"/><text x="${px(Math.min(x1,y1))-36}" y="${py(Math.min(x1,y1))+14}" text-anchor="end" class="rf">${L2('same size','egyforma')}</text>`;
   const lb=new Set(),got=[];[...ord].reverse().forEach(i=>{if(off(P[i])||!rad(P[i]))return;const[x,y]=geo.pts[i];if(got.some(g=>Math.abs(g[0]-x)<R*1.75&&Math.abs(g[1]-y)<R*1.75))return;got.push([x,y]);lb.add(i)});
   ord.sort((a,b)=>lb.has(a)-lb.has(b));
   const dots=ord.map(i=>{const e=P[i],h=PR[S.x][4]&&PR[S.x][4](e)||PR[S.y][4]&&PR[S.y][4](e),c=colOf(e),k=rad(e),s=e.z===A.sel(),[x,y]=xy(i);if(!k)return'';return`<g data-z="${e.z}" class="${off(e)?'dim':''}${s?' sel':''}${lb.has(i)?'':' nl'}"><circle cx="${x}" cy="${y}" r="${(s?k+2:k).toFixed(1)}" style="${h?`fill:var(--bg);stroke:${c};stroke-width:2.2`:`fill:${c}`}"/><text x="${x}" y="${(+y+3.6).toFixed(1)}" class="${h?'h':''}">${e.s}</text></g>`}).join('');
@@ -281,7 +286,7 @@ return{draw,BD,agree,QS,KEYS,
   text:(m,e)=>{if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
   dim:(m,e)=>m==='sim'?false:m==='scat'?off(e):bv(e)==null,
   hash:m=>m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],S.q==null&&(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
-  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||'');if(/^[1-8]$/.test(P.question||''))setQ(P.question-1);else if(has(P.x)&&has(P.y)){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(P.x));S.ly=+(P.log.includes('y')&&canLog(P.y))}pickSet=cls=null}
+  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||'');if(/^[1-9]$/.test(P.question||''))setQ(P.question-1);else if(has(P.x)&&has(P.y)){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(P.x));S.ly=+(P.log.includes('y')&&canLog(P.y))}pickSet=cls=null}
      if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');return S.q==null||S.s||S.fit?3:2}
      if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z}return 2},
   // the intermediate level has only the questions

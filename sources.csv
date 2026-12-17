@@ -6,6 +6,7 @@ Z,symbol,property,value,unit,status,source,note
 1,H,density,0.00008988,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 8.994e-05
 1,H,first ionisation energy,1312,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 1,H,covalent radius,31,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+1,H,van der Waals radius,120,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 1,H,crustal abundance,1400,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 1,H,electron affinity,72.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 1,H,year of discovery,1766,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -15,6 +16,7 @@ Z,symbol,property,value,unit,status,source,note
 2,He,density,0.0001785,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.0001786
 2,He,first ionisation energy,2372.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 2,He,covalent radius,28,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+2,He,van der Waals radius,143,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 2,He,crustal abundance,0.008,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 2,He,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 2,He,year of discovery,1868,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -25,6 +27,10 @@ Z,symbol,property,value,unit,status,source,note
 3,Li,density,0.534,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 3,Li,first ionisation energy,520.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 3,Li,covalent radius,128,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+3,Li,metallic radius,152,pm,calculated,half the nearest-neighbour distance in lattice.js,
+3,Li,ionic radius +1,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+3,Li,van der Waals radius,212,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+3,Li,atomic volume,13.0,cm3/mol,calculated,relative atomic mass / density,
 3,Li,crustal abundance,20,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 3,Li,electron affinity,59.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 3,Li,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -36,6 +42,10 @@ Z,symbol,property,value,unit,status,source,note
 4,Be,density,1.85,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 4,Be,first ionisation energy,899.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 4,Be,covalent radius,96,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+4,Be,metallic radius,111,pm,calculated,half the nearest-neighbour distance in lattice.js,
+4,Be,ionic radius +2,45,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+4,Be,van der Waals radius,198,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+4,Be,atomic volume,4.87,cm3/mol,calculated,relative atomic mass / density,
 4,Be,crustal abundance,2.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 4,Be,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 4,Be,year of discovery,1798,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -47,6 +57,9 @@ Z,symbol,property,value,unit,status,source,note
 5,B,density,2.34,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 5,B,first ionisation energy,800.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 5,B,covalent radius,84,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+5,B,ionic radius +3,27,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+5,B,van der Waals radius,191,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+5,B,atomic volume,4.62,cm3/mol,calculated,relative atomic mass / density,
 5,B,crustal abundance,10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 5,B,electron affinity,27.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 5,B,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -58,6 +71,9 @@ Z,symbol,property,value,unit,status,source,note
 6,C,density,2.267,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 2.2
 6,C,first ionisation energy,1086.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 6,C,covalent radius,76,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",sp3
+6,C,ionic radius +4,16,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+6,C,van der Waals radius,177,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+6,C,atomic volume,5.3,cm3/mol,calculated,relative atomic mass / density,
 6,C,crustal abundance,200,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 6,C,electron affinity,121.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 6,C,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -69,6 +85,8 @@ Z,symbol,property,value,unit,status,source,note
 7,N,density,0.0012506,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.00125
 7,N,first ionisation energy,1402.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 7,N,covalent radius,71,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+7,N,ionic radius -3,146,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",four neighbours
+7,N,van der Waals radius,166,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 7,N,crustal abundance,19,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 7,N,electron affinity,-6.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 7,N,year of discovery,1772,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -80,6 +98,8 @@ Z,symbol,property,value,unit,status,source,note
 8,O,density,0.001429,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.001428
 8,O,first ionisation energy,1313.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 8,O,covalent radius,66,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+8,O,ionic radius -2,140,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+8,O,van der Waals radius,150,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 8,O,crustal abundance,461000,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 8,O,electron affinity,141.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 8,O,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -92,6 +112,8 @@ Z,symbol,property,value,unit,status,source,note
 9,F,density,0.001696,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.001695
 9,F,first ionisation energy,1681,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 9,F,covalent radius,57,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+9,F,ionic radius -1,133,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+9,F,van der Waals radius,146,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 9,F,crustal abundance,585,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 9,F,electron affinity,328.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 9,F,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -102,6 +124,7 @@ Z,symbol,property,value,unit,status,source,note
 10,Ne,density,0.0009002,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.0009003
 10,Ne,first ionisation energy,2080.7,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 10,Ne,covalent radius,58,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+10,Ne,van der Waals radius,158,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 10,Ne,crustal abundance,0.005,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 10,Ne,electron affinity,-116,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 10,Ne,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -112,6 +135,10 @@ Z,symbol,property,value,unit,status,source,note
 11,Na,density,0.968,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 11,Na,first ionisation energy,495.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 11,Na,covalent radius,166,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+11,Na,metallic radius,186,pm,calculated,half the nearest-neighbour distance in lattice.js,
+11,Na,ionic radius +1,102,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+11,Na,van der Waals radius,250,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+11,Na,atomic volume,23.75,cm3/mol,calculated,relative atomic mass / density,
 11,Na,crustal abundance,23600,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 11,Na,electron affinity,52.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 11,Na,year of discovery,1807,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -123,6 +150,10 @@ Z,symbol,property,value,unit,status,source,note
 12,Mg,density,1.738,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 12,Mg,first ionisation energy,737.7,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 12,Mg,covalent radius,141,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+12,Mg,metallic radius,160,pm,calculated,half the nearest-neighbour distance in lattice.js,
+12,Mg,ionic radius +2,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+12,Mg,van der Waals radius,251,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+12,Mg,atomic volume,13.98,cm3/mol,calculated,relative atomic mass / density,
 12,Mg,crustal abundance,23300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 12,Mg,electron affinity,-40,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 12,Mg,year of discovery,1755,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -134,6 +165,10 @@ Z,symbol,property,value,unit,status,source,note
 13,Al,density,2.7,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 13,Al,first ionisation energy,577.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 13,Al,covalent radius,121,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+13,Al,metallic radius,143,pm,calculated,half the nearest-neighbour distance in lattice.js,
+13,Al,ionic radius +3,53.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+13,Al,van der Waals radius,225,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+13,Al,atomic volume,9.99,cm3/mol,calculated,relative atomic mass / density,
 13,Al,crustal abundance,82300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 13,Al,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 13,Al,year of discovery,1825,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -145,6 +180,9 @@ Z,symbol,property,value,unit,status,source,note
 14,Si,density,2.329,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 14,Si,first ionisation energy,786.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 14,Si,covalent radius,111,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+14,Si,ionic radius +4,40,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+14,Si,van der Waals radius,219,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+14,Si,atomic volume,12.06,cm3/mol,calculated,relative atomic mass / density,
 14,Si,crustal abundance,282000,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 14,Si,electron affinity,134.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 14,Si,year of discovery,1824,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -156,6 +194,10 @@ Z,symbol,property,value,unit,status,source,note
 15,P,density,1.823,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 15,P,first ionisation energy,1011.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 15,P,covalent radius,107,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+15,P,ionic radius +5,38,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+15,P,ionic radius +3,44,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+15,P,van der Waals radius,190,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+15,P,atomic volume,16.99,cm3/mol,calculated,relative atomic mass / density,
 15,P,crustal abundance,1050,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 15,P,electron affinity,72.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 15,P,year of discovery,1669,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -167,6 +209,11 @@ Z,symbol,property,value,unit,status,source,note
 16,S,density,2.07,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 16,S,first ionisation energy,999.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 16,S,covalent radius,105,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+16,S,ionic radius -2,184,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+16,S,ionic radius +4,37,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+16,S,ionic radius +6,29,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+16,S,van der Waals radius,189,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+16,S,atomic volume,15.49,cm3/mol,calculated,relative atomic mass / density,
 16,S,crustal abundance,350,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 16,S,electron affinity,200.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 16,S,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -178,6 +225,8 @@ Z,symbol,property,value,unit,status,source,note
 17,Cl,density,0.003214,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.003163
 17,Cl,first ionisation energy,1251.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 17,Cl,covalent radius,102,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+17,Cl,ionic radius -1,181,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+17,Cl,van der Waals radius,182,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 17,Cl,crustal abundance,145,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 17,Cl,electron affinity,348.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 17,Cl,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -188,6 +237,7 @@ Z,symbol,property,value,unit,status,source,note
 18,Ar,density,0.001784,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.001782
 18,Ar,first ionisation energy,1520.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 18,Ar,covalent radius,106,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+18,Ar,van der Waals radius,183,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 18,Ar,crustal abundance,3.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 18,Ar,electron affinity,-96,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 18,Ar,year of discovery,1894,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -198,6 +248,10 @@ Z,symbol,property,value,unit,status,source,note
 19,K,density,0.862,g/cm3,,Python library periodictable 2.1.0,CRC: 0.89
 19,K,first ionisation energy,418.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 19,K,covalent radius,203,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+19,K,metallic radius,231,pm,calculated,half the nearest-neighbour distance in lattice.js,
+19,K,ionic radius +1,138,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+19,K,van der Waals radius,273,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+19,K,atomic volume,45.36,cm3/mol,calculated,relative atomic mass / density,
 19,K,crustal abundance,20900,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 19,K,electron affinity,48.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 19,K,year of discovery,1807,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -209,6 +263,10 @@ Z,symbol,property,value,unit,status,source,note
 20,Ca,density,1.55,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 1.54
 20,Ca,first ionisation energy,589.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 20,Ca,covalent radius,176,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+20,Ca,metallic radius,198,pm,calculated,half the nearest-neighbour distance in lattice.js,
+20,Ca,ionic radius +2,100,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+20,Ca,van der Waals radius,262,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+20,Ca,atomic volume,25.86,cm3/mol,calculated,relative atomic mass / density,
 20,Ca,crustal abundance,41500,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 20,Ca,electron affinity,2.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 20,Ca,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -220,6 +278,10 @@ Z,symbol,property,value,unit,status,source,note
 21,Sc,density,2.985,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 21,Sc,first ionisation energy,633.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 21,Sc,covalent radius,170,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+21,Sc,metallic radius,163,pm,calculated,half the nearest-neighbour distance in lattice.js,
+21,Sc,ionic radius +3,74.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+21,Sc,van der Waals radius,258,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+21,Sc,atomic volume,15.06,cm3/mol,calculated,relative atomic mass / density,
 21,Sc,crustal abundance,22,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 21,Sc,electron affinity,17.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 21,Sc,year of discovery,1879,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -231,6 +293,12 @@ Z,symbol,property,value,unit,status,source,note
 22,Ti,density,4.506,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 22,Ti,first ionisation energy,658.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 22,Ti,covalent radius,160,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+22,Ti,metallic radius,145,pm,calculated,half the nearest-neighbour distance in lattice.js,
+22,Ti,ionic radius +4,60.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+22,Ti,ionic radius +2,86,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+22,Ti,ionic radius +3,67,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+22,Ti,van der Waals radius,246,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+22,Ti,atomic volume,10.62,cm3/mol,calculated,relative atomic mass / density,
 22,Ti,crustal abundance,5650,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 22,Ti,electron affinity,7.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 22,Ti,year of discovery,1791,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -242,6 +310,13 @@ Z,symbol,property,value,unit,status,source,note
 23,V,density,6.11,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 6
 23,V,first ionisation energy,650.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 23,V,covalent radius,153,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+23,V,metallic radius,131,pm,calculated,half the nearest-neighbour distance in lattice.js,
+23,V,ionic radius +3,64,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+23,V,ionic radius +2,79,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+23,V,ionic radius +4,58,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+23,V,ionic radius +5,54,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+23,V,van der Waals radius,242,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+23,V,atomic volume,8.34,cm3/mol,calculated,relative atomic mass / density,
 23,V,crustal abundance,120,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 23,V,electron affinity,50.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 23,V,year of discovery,1801,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -254,6 +329,14 @@ Z,symbol,property,value,unit,status,source,note
 24,Cr,density,7.19,g/cm3,,Python library periodictable 2.1.0,CRC: 7.15
 24,Cr,first ionisation energy,652.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 24,Cr,covalent radius,139,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+24,Cr,metallic radius,125,pm,calculated,half the nearest-neighbour distance in lattice.js,
+24,Cr,ionic radius +3,61.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+24,Cr,ionic radius +2,80,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+24,Cr,ionic radius +4,55,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+24,Cr,ionic radius +5,49,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+24,Cr,ionic radius +6,44,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+24,Cr,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+24,Cr,atomic volume,7.23,cm3/mol,calculated,relative atomic mass / density,
 24,Cr,crustal abundance,102,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 24,Cr,electron affinity,65.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 24,Cr,year of discovery,1797,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -266,6 +349,13 @@ Z,symbol,property,value,unit,status,source,note
 25,Mn,density,7.47,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 7.3
 25,Mn,first ionisation energy,717.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 25,Mn,covalent radius,139,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",low spin
+25,Mn,metallic radius,112,pm,calculated,half the nearest-neighbour distance in lattice.js,
+25,Mn,ionic radius +2,83,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+25,Mn,ionic radius +3,64.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+25,Mn,ionic radius +4,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+25,Mn,ionic radius +7,46,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+25,Mn,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+25,Mn,atomic volume,7.35,cm3/mol,calculated,relative atomic mass / density,
 25,Mn,crustal abundance,950,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 25,Mn,electron affinity,-50,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 25,Mn,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -278,6 +368,12 @@ Z,symbol,property,value,unit,status,source,note
 26,Fe,density,7.874,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 26,Fe,first ionisation energy,762.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 26,Fe,covalent radius,132,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",low spin
+26,Fe,metallic radius,124,pm,calculated,half the nearest-neighbour distance in lattice.js,
+26,Fe,ionic radius +2,78,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+26,Fe,ionic radius +3,64.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+26,Fe,ionic radius +4,58.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+26,Fe,van der Waals radius,244,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+26,Fe,atomic volume,7.09,cm3/mol,calculated,relative atomic mass / density,
 26,Fe,crustal abundance,56300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 26,Fe,electron affinity,14.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 26,Fe,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -290,6 +386,12 @@ Z,symbol,property,value,unit,status,source,note
 27,Co,density,8.9,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 8.86
 27,Co,first ionisation energy,760.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 27,Co,covalent radius,126,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",low spin
+27,Co,metallic radius,125,pm,calculated,half the nearest-neighbour distance in lattice.js,
+27,Co,ionic radius +2,74.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+27,Co,ionic radius +3,61,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+27,Co,ionic radius +4,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+27,Co,van der Waals radius,240,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+27,Co,atomic volume,6.62,cm3/mol,calculated,relative atomic mass / density,
 27,Co,crustal abundance,25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 27,Co,electron affinity,63.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 27,Co,year of discovery,1735,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -302,6 +404,12 @@ Z,symbol,property,value,unit,status,source,note
 28,Ni,density,8.908,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 28,Ni,first ionisation energy,737.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 28,Ni,covalent radius,124,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+28,Ni,metallic radius,125,pm,calculated,half the nearest-neighbour distance in lattice.js,
+28,Ni,ionic radius +2,69,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+28,Ni,ionic radius +3,60,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+28,Ni,ionic radius +4,48,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+28,Ni,van der Waals radius,240,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+28,Ni,atomic volume,6.59,cm3/mol,calculated,relative atomic mass / density,
 28,Ni,crustal abundance,84,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 28,Ni,electron affinity,111.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 28,Ni,year of discovery,1751,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -313,6 +421,12 @@ Z,symbol,property,value,unit,status,source,note
 29,Cu,density,8.96,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 29,Cu,first ionisation energy,745.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 29,Cu,covalent radius,132,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+29,Cu,metallic radius,128,pm,calculated,half the nearest-neighbour distance in lattice.js,
+29,Cu,ionic radius +2,73,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+29,Cu,ionic radius +1,77,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+29,Cu,ionic radius +3,54,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+29,Cu,van der Waals radius,238,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+29,Cu,atomic volume,7.09,cm3/mol,calculated,relative atomic mass / density,
 29,Cu,crustal abundance,60,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 29,Cu,electron affinity,119.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 29,Cu,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -325,6 +439,10 @@ Z,symbol,property,value,unit,status,source,note
 30,Zn,density,7.14,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 30,Zn,first ionisation energy,906.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 30,Zn,covalent radius,122,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+30,Zn,metallic radius,133,pm,calculated,half the nearest-neighbour distance in lattice.js,
+30,Zn,ionic radius +2,74,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+30,Zn,van der Waals radius,239,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+30,Zn,atomic volume,9.16,cm3/mol,calculated,relative atomic mass / density,
 30,Zn,crustal abundance,70,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 30,Zn,electron affinity,-58,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 30,Zn,year of discovery,1746,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -336,6 +454,10 @@ Z,symbol,property,value,unit,status,source,note
 31,Ga,density,5.91,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 31,Ga,first ionisation energy,578.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 31,Ga,covalent radius,122,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+31,Ga,metallic radius,123,pm,calculated,half the nearest-neighbour distance in lattice.js,
+31,Ga,ionic radius +3,62,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+31,Ga,van der Waals radius,232,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+31,Ga,atomic volume,11.8,cm3/mol,calculated,relative atomic mass / density,
 31,Ga,crustal abundance,19,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 31,Ga,electron affinity,29.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 31,Ga,year of discovery,1875,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -347,6 +469,10 @@ Z,symbol,property,value,unit,status,source,note
 32,Ge,density,5.323,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 32,Ge,first ionisation energy,762.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 32,Ge,covalent radius,120,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+32,Ge,ionic radius +4,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+32,Ge,ionic radius +2,73,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+32,Ge,van der Waals radius,229,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+32,Ge,atomic volume,13.64,cm3/mol,calculated,relative atomic mass / density,
 32,Ge,crustal abundance,1.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 32,Ge,electron affinity,118.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 32,Ge,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -358,6 +484,10 @@ Z,symbol,property,value,unit,status,source,note
 33,As,density,5.727,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 33,As,first ionisation energy,944.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 33,As,covalent radius,119,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+33,As,ionic radius +3,58,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+33,As,ionic radius +5,46,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+33,As,van der Waals radius,188,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+33,As,atomic volume,13.08,cm3/mol,calculated,relative atomic mass / density,
 33,As,crustal abundance,1.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 33,As,electron affinity,77.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 33,As,year of discovery,1250,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",traditional date
@@ -369,6 +499,11 @@ Z,symbol,property,value,unit,status,source,note
 34,Se,density,4.81,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 34,Se,first ionisation energy,941,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 34,Se,covalent radius,120,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+34,Se,ionic radius -2,198,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+34,Se,ionic radius +4,50,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+34,Se,ionic radius +6,42,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+34,Se,van der Waals radius,182,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+34,Se,atomic volume,16.42,cm3/mol,calculated,relative atomic mass / density,
 34,Se,crustal abundance,0.05,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 34,Se,electron affinity,195.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 34,Se,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -380,6 +515,9 @@ Z,symbol,property,value,unit,status,source,note
 35,Br,density,3.1028,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 35,Br,first ionisation energy,1139.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 35,Br,covalent radius,120,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+35,Br,ionic radius -1,196,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+35,Br,van der Waals radius,186,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+35,Br,atomic volume,25.75,cm3/mol,calculated,relative atomic mass / density,
 35,Br,crustal abundance,2.4,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 35,Br,electron affinity,324.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 35,Br,year of discovery,1826,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -391,6 +529,7 @@ Z,symbol,property,value,unit,status,source,note
 36,Kr,density,0.003749,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.003739
 36,Kr,first ionisation energy,1350.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 36,Kr,covalent radius,116,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+36,Kr,van der Waals radius,225,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 36,Kr,crustal abundance,0.0001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 36,Kr,electron affinity,-96,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 36,Kr,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -401,6 +540,10 @@ Z,symbol,property,value,unit,status,source,note
 37,Rb,density,1.532,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 37,Rb,first ionisation energy,403,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 37,Rb,covalent radius,220,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+37,Rb,metallic radius,247,pm,calculated,half the nearest-neighbour distance in lattice.js,
+37,Rb,ionic radius +1,152,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+37,Rb,van der Waals radius,321,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+37,Rb,atomic volume,55.79,cm3/mol,calculated,relative atomic mass / density,
 37,Rb,crustal abundance,90,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 37,Rb,electron affinity,46.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 37,Rb,year of discovery,1861,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -412,6 +555,10 @@ Z,symbol,property,value,unit,status,source,note
 38,Sr,density,2.64,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 38,Sr,first ionisation energy,549.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 38,Sr,covalent radius,195,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+38,Sr,metallic radius,215,pm,calculated,half the nearest-neighbour distance in lattice.js,
+38,Sr,ionic radius +2,118,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+38,Sr,van der Waals radius,284,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+38,Sr,atomic volume,33.19,cm3/mol,calculated,relative atomic mass / density,
 38,Sr,crustal abundance,370,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 38,Sr,electron affinity,5.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 38,Sr,year of discovery,1790,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -423,6 +570,10 @@ Z,symbol,property,value,unit,status,source,note
 39,Y,density,4.472,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 39,Y,first ionisation energy,599.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 39,Y,covalent radius,190,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+39,Y,metallic radius,178,pm,calculated,half the nearest-neighbour distance in lattice.js,
+39,Y,ionic radius +3,90,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+39,Y,van der Waals radius,275,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+39,Y,atomic volume,19.88,cm3/mol,calculated,relative atomic mass / density,
 39,Y,crustal abundance,33,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 39,Y,electron affinity,30.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 39,Y,year of discovery,1794,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -434,6 +585,10 @@ Z,symbol,property,value,unit,status,source,note
 40,Zr,density,6.52,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 40,Zr,first ionisation energy,640.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 40,Zr,covalent radius,175,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+40,Zr,metallic radius,159,pm,calculated,half the nearest-neighbour distance in lattice.js,
+40,Zr,ionic radius +4,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+40,Zr,van der Waals radius,252,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+40,Zr,atomic volume,13.99,cm3/mol,calculated,relative atomic mass / density,
 40,Zr,crustal abundance,165,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 40,Zr,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 40,Zr,year of discovery,1789,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -445,6 +600,12 @@ Z,symbol,property,value,unit,status,source,note
 41,Nb,density,8.57,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 41,Nb,first ionisation energy,652.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 41,Nb,covalent radius,164,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+41,Nb,metallic radius,143,pm,calculated,half the nearest-neighbour distance in lattice.js,
+41,Nb,ionic radius +5,64,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+41,Nb,ionic radius +3,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+41,Nb,ionic radius +4,68,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+41,Nb,van der Waals radius,256,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+41,Nb,atomic volume,10.84,cm3/mol,calculated,relative atomic mass / density,
 41,Nb,crustal abundance,20,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 41,Nb,electron affinity,88.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 41,Nb,year of discovery,1801,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -456,6 +617,13 @@ Z,symbol,property,value,unit,status,source,note
 42,Mo,density,10.28,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 10.2
 42,Mo,first ionisation energy,684.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 42,Mo,covalent radius,154,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+42,Mo,metallic radius,136,pm,calculated,half the nearest-neighbour distance in lattice.js,
+42,Mo,ionic radius +6,59,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+42,Mo,ionic radius +3,69,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+42,Mo,ionic radius +4,65,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+42,Mo,ionic radius +5,61,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+42,Mo,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+42,Mo,atomic volume,9.33,cm3/mol,calculated,relative atomic mass / density,
 42,Mo,crustal abundance,1.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 42,Mo,electron affinity,72.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 42,Mo,year of discovery,1778,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -467,6 +635,12 @@ Z,symbol,property,value,unit,status,source,note
 43,Tc,density,11.5,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 11
 43,Tc,first ionisation energy,686.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 43,Tc,covalent radius,147,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+43,Tc,metallic radius,135,pm,calculated,half the nearest-neighbour distance in lattice.js,
+43,Tc,ionic radius +4,64.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+43,Tc,ionic radius +5,60,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+43,Tc,ionic radius +7,56,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+43,Tc,van der Waals radius,244,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+43,Tc,atomic volume,8.43,cm3/mol,calculated,relative atomic mass / density,
 43,Tc,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 43,Tc,year of discovery,1937,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 43,Tc,standard reduction potential,0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tc²⁺ + 2e⁻ → Tc
@@ -477,6 +651,12 @@ Z,symbol,property,value,unit,status,source,note
 44,Ru,density,12.37,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 12.1
 44,Ru,first ionisation energy,710.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 44,Ru,covalent radius,146,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+44,Ru,metallic radius,133,pm,calculated,half the nearest-neighbour distance in lattice.js,
+44,Ru,ionic radius +4,62,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+44,Ru,ionic radius +3,68,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+44,Ru,ionic radius +5,56.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+44,Ru,van der Waals radius,246,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+44,Ru,atomic volume,8.17,cm3/mol,calculated,relative atomic mass / density,
 44,Ru,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 44,Ru,electron affinity,101.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 44,Ru,year of discovery,1844,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -488,6 +668,12 @@ Z,symbol,property,value,unit,status,source,note
 45,Rh,density,12.41,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 45,Rh,first ionisation energy,719.7,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 45,Rh,covalent radius,142,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+45,Rh,metallic radius,134,pm,calculated,half the nearest-neighbour distance in lattice.js,
+45,Rh,ionic radius +3,66.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+45,Rh,ionic radius +4,60,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+45,Rh,ionic radius +5,55,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+45,Rh,van der Waals radius,244,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+45,Rh,atomic volume,8.29,cm3/mol,calculated,relative atomic mass / density,
 45,Rh,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 45,Rh,electron affinity,110.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 45,Rh,year of discovery,1804,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -499,6 +685,12 @@ Z,symbol,property,value,unit,status,source,note
 46,Pd,density,12.023,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 46,Pd,first ionisation energy,804.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 46,Pd,covalent radius,139,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+46,Pd,metallic radius,138,pm,calculated,half the nearest-neighbour distance in lattice.js,
+46,Pd,ionic radius +2,86,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+46,Pd,ionic radius +3,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+46,Pd,ionic radius +4,61.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+46,Pd,van der Waals radius,215,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+46,Pd,atomic volume,8.85,cm3/mol,calculated,relative atomic mass / density,
 46,Pd,crustal abundance,0.015,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 46,Pd,electron affinity,54.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 46,Pd,year of discovery,1802,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -510,6 +702,12 @@ Z,symbol,property,value,unit,status,source,note
 47,Ag,density,10.49,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 47,Ag,first ionisation energy,731,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 47,Ag,covalent radius,145,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+47,Ag,metallic radius,144,pm,calculated,half the nearest-neighbour distance in lattice.js,
+47,Ag,ionic radius +1,115,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+47,Ag,ionic radius +2,94,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+47,Ag,ionic radius +3,75,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+47,Ag,van der Waals radius,253,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+47,Ag,atomic volume,10.28,cm3/mol,calculated,relative atomic mass / density,
 47,Ag,crustal abundance,0.075,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 47,Ag,electron affinity,125.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 47,Ag,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -521,6 +719,10 @@ Z,symbol,property,value,unit,status,source,note
 48,Cd,density,8.65,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 8.69
 48,Cd,first ionisation energy,867.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 48,Cd,covalent radius,144,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+48,Cd,metallic radius,149,pm,calculated,half the nearest-neighbour distance in lattice.js,
+48,Cd,ionic radius +2,95,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+48,Cd,van der Waals radius,249,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+48,Cd,atomic volume,13.0,cm3/mol,calculated,relative atomic mass / density,
 48,Cd,crustal abundance,0.15,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 48,Cd,electron affinity,-68,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 48,Cd,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -532,6 +734,10 @@ Z,symbol,property,value,unit,status,source,note
 49,In,density,7.31,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 49,In,first ionisation energy,558.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 49,In,covalent radius,142,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+49,In,metallic radius,163,pm,calculated,half the nearest-neighbour distance in lattice.js,
+49,In,ionic radius +3,80,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+49,In,van der Waals radius,243,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+49,In,atomic volume,15.71,cm3/mol,calculated,relative atomic mass / density,
 49,In,crustal abundance,0.25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 49,In,electron affinity,37.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 49,In,year of discovery,1863,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -543,6 +749,10 @@ Z,symbol,property,value,unit,status,source,note
 50,Sn,density,7.287,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 50,Sn,first ionisation energy,708.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 50,Sn,covalent radius,139,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+50,Sn,metallic radius,151,pm,calculated,half the nearest-neighbour distance in lattice.js,
+50,Sn,ionic radius +4,69,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+50,Sn,van der Waals radius,242,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+50,Sn,atomic volume,16.29,cm3/mol,calculated,relative atomic mass / density,
 50,Sn,crustal abundance,2.3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 50,Sn,electron affinity,107.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 50,Sn,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -555,6 +765,10 @@ Z,symbol,property,value,unit,status,source,note
 51,Sb,density,6.697,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 51,Sb,first ionisation energy,830.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 51,Sb,covalent radius,139,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+51,Sb,ionic radius +3,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+51,Sb,ionic radius +5,60,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+51,Sb,van der Waals radius,247,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+51,Sb,atomic volume,18.18,cm3/mol,calculated,relative atomic mass / density,
 51,Sb,crustal abundance,0.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 51,Sb,electron affinity,101.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 51,Sb,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -566,6 +780,11 @@ Z,symbol,property,value,unit,status,source,note
 52,Te,density,6.24,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 52,Te,first ionisation energy,869.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 52,Te,covalent radius,138,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+52,Te,ionic radius -2,221,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+52,Te,ionic radius +4,97,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+52,Te,ionic radius +6,56,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+52,Te,van der Waals radius,199,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+52,Te,atomic volume,20.45,cm3/mol,calculated,relative atomic mass / density,
 52,Te,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 52,Te,electron affinity,190.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 52,Te,year of discovery,1782,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -577,6 +796,11 @@ Z,symbol,property,value,unit,status,source,note
 53,I,density,4.933,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 53,I,first ionisation energy,1008.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 53,I,covalent radius,139,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+53,I,ionic radius -1,220,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+53,I,ionic radius +5,95,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+53,I,ionic radius +7,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+53,I,van der Waals radius,204,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+53,I,atomic volume,25.72,cm3/mol,calculated,relative atomic mass / density,
 53,I,crustal abundance,0.45,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 53,I,electron affinity,295.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 53,I,year of discovery,1811,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -588,6 +812,7 @@ Z,symbol,property,value,unit,status,source,note
 54,Xe,density,0.005894,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.005857
 54,Xe,first ionisation energy,1170.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 54,Xe,covalent radius,140,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+54,Xe,van der Waals radius,206,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 54,Xe,crustal abundance,0.00003,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 54,Xe,electron affinity,-77,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 54,Xe,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -598,6 +823,10 @@ Z,symbol,property,value,unit,status,source,note
 55,Cs,density,1.879,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 1.873
 55,Cs,first ionisation energy,375.7,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 55,Cs,covalent radius,244,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+55,Cs,metallic radius,266,pm,calculated,half the nearest-neighbour distance in lattice.js,
+55,Cs,ionic radius +1,167,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+55,Cs,van der Waals radius,348,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+55,Cs,atomic volume,70.73,cm3/mol,calculated,relative atomic mass / density,
 55,Cs,crustal abundance,3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 55,Cs,electron affinity,45.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 55,Cs,year of discovery,1860,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -609,6 +838,10 @@ Z,symbol,property,value,unit,status,source,note
 56,Ba,density,3.51,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 3.62
 56,Ba,first ionisation energy,502.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 56,Ba,covalent radius,215,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+56,Ba,metallic radius,218,pm,calculated,half the nearest-neighbour distance in lattice.js,
+56,Ba,ionic radius +2,135,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+56,Ba,van der Waals radius,303,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+56,Ba,atomic volume,39.13,cm3/mol,calculated,relative atomic mass / density,
 56,Ba,crustal abundance,425,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 56,Ba,electron affinity,14.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 56,Ba,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -620,6 +853,10 @@ Z,symbol,property,value,unit,status,source,note
 57,La,density,6.162,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 57,La,first ionisation energy,538.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 57,La,covalent radius,207,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+57,La,metallic radius,187,pm,calculated,half the nearest-neighbour distance in lattice.js,
+57,La,ionic radius +3,103.2,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+57,La,van der Waals radius,298,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+57,La,atomic volume,22.54,cm3/mol,calculated,relative atomic mass / density,
 57,La,crustal abundance,39,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 57,La,electron affinity,53.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 57,La,year of discovery,1839,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -631,6 +868,11 @@ Z,symbol,property,value,unit,status,source,note
 58,Ce,density,6.77,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 58,Ce,first ionisation energy,534.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 58,Ce,covalent radius,204,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+58,Ce,metallic radius,182,pm,calculated,half the nearest-neighbour distance in lattice.js,
+58,Ce,ionic radius +3,101,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+58,Ce,ionic radius +4,87,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+58,Ce,van der Waals radius,288,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+58,Ce,atomic volume,20.7,cm3/mol,calculated,relative atomic mass / density,
 58,Ce,crustal abundance,66.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 58,Ce,electron affinity,57.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 58,Ce,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -643,6 +885,11 @@ Z,symbol,property,value,unit,status,source,note
 59,Pr,density,6.77,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 59,Pr,first ionisation energy,527.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 59,Pr,covalent radius,203,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+59,Pr,metallic radius,182,pm,calculated,half the nearest-neighbour distance in lattice.js,
+59,Pr,ionic radius +3,99,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+59,Pr,ionic radius +4,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+59,Pr,van der Waals radius,292,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+59,Pr,atomic volume,20.81,cm3/mol,calculated,relative atomic mass / density,
 59,Pr,crustal abundance,9.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 59,Pr,electron affinity,10.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 59,Pr,year of discovery,1885,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -654,6 +901,10 @@ Z,symbol,property,value,unit,status,source,note
 60,Nd,density,7.01,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 60,Nd,first ionisation energy,533.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 60,Nd,covalent radius,201,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+60,Nd,metallic radius,181,pm,calculated,half the nearest-neighbour distance in lattice.js,
+60,Nd,ionic radius +3,98.3,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+60,Nd,van der Waals radius,295,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+60,Nd,atomic volume,20.58,cm3/mol,calculated,relative atomic mass / density,
 60,Nd,crustal abundance,41.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 60,Nd,electron affinity,9.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 60,Nd,year of discovery,1885,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements","WP: splitting of didymium, 1885, reported with praseodymium"
@@ -665,6 +916,9 @@ Z,symbol,property,value,unit,status,source,note
 61,Pm,density,7.26,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 61,Pm,first ionisation energy,538.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 61,Pm,covalent radius,199,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+61,Pm,metallic radius,180,pm,calculated,half the nearest-neighbour distance in lattice.js,
+61,Pm,ionic radius +3,97,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+61,Pm,atomic volume,19.97,cm3/mol,calculated,relative atomic mass / density,
 61,Pm,electron affinity,12.5,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 61,Pm,year of discovery,1945,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 61,Pm,standard reduction potential,-2.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pm³⁺ + 3e⁻ → Pm
@@ -675,6 +929,10 @@ Z,symbol,property,value,unit,status,source,note
 62,Sm,density,7.52,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 62,Sm,first ionisation energy,544.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 62,Sm,covalent radius,198,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+62,Sm,metallic radius,179,pm,calculated,half the nearest-neighbour distance in lattice.js,
+62,Sm,ionic radius +3,95.8,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+62,Sm,van der Waals radius,290,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+62,Sm,atomic volume,19.99,cm3/mol,calculated,relative atomic mass / density,
 62,Sm,crustal abundance,7.05,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 62,Sm,electron affinity,15.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 62,Sm,year of discovery,1879,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -686,6 +944,11 @@ Z,symbol,property,value,unit,status,source,note
 63,Eu,density,5.244,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 5.24
 63,Eu,first ionisation energy,547.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 63,Eu,covalent radius,198,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+63,Eu,metallic radius,198,pm,calculated,half the nearest-neighbour distance in lattice.js,
+63,Eu,ionic radius +3,94.7,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+63,Eu,ionic radius +2,117,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+63,Eu,van der Waals radius,287,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+63,Eu,atomic volume,28.98,cm3/mol,calculated,relative atomic mass / density,
 63,Eu,crustal abundance,2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 63,Eu,electron affinity,11.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 63,Eu,year of discovery,1901,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -698,6 +961,10 @@ Z,symbol,property,value,unit,status,source,note
 64,Gd,density,7.9,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 64,Gd,first ionisation energy,593.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 64,Gd,covalent radius,196,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+64,Gd,metallic radius,179,pm,calculated,half the nearest-neighbour distance in lattice.js,
+64,Gd,ionic radius +3,93.8,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+64,Gd,van der Waals radius,283,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+64,Gd,atomic volume,19.91,cm3/mol,calculated,relative atomic mass / density,
 64,Gd,crustal abundance,6.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 64,Gd,electron affinity,20.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 64,Gd,year of discovery,1880,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -709,6 +976,11 @@ Z,symbol,property,value,unit,status,source,note
 65,Tb,density,8.23,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 65,Tb,first ionisation energy,565.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 65,Tb,covalent radius,194,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+65,Tb,metallic radius,176,pm,calculated,half the nearest-neighbour distance in lattice.js,
+65,Tb,ionic radius +3,92.3,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+65,Tb,ionic radius +4,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+65,Tb,van der Waals radius,279,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+65,Tb,atomic volume,19.31,cm3/mol,calculated,relative atomic mass / density,
 65,Tb,crustal abundance,1.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 65,Tb,electron affinity,12.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 65,Tb,year of discovery,1843,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -720,6 +992,11 @@ Z,symbol,property,value,unit,status,source,note
 66,Dy,density,8.54,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 66,Dy,first ionisation energy,573,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 66,Dy,covalent radius,192,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+66,Dy,metallic radius,175,pm,calculated,half the nearest-neighbour distance in lattice.js,
+66,Dy,ionic radius +3,91.2,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+66,Dy,ionic radius +2,107,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+66,Dy,van der Waals radius,287,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+66,Dy,atomic volume,19.03,cm3/mol,calculated,relative atomic mass / density,
 66,Dy,crustal abundance,5.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 66,Dy,electron affinity,1.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 66,Dy,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -731,6 +1008,10 @@ Z,symbol,property,value,unit,status,source,note
 67,Ho,density,8.79,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 67,Ho,first ionisation energy,581,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 67,Ho,covalent radius,192,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+67,Ho,metallic radius,174,pm,calculated,half the nearest-neighbour distance in lattice.js,
+67,Ho,ionic radius +3,90.1,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+67,Ho,van der Waals radius,281,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+67,Ho,atomic volume,18.76,cm3/mol,calculated,relative atomic mass / density,
 67,Ho,crustal abundance,1.3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 67,Ho,electron affinity,32.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 67,Ho,year of discovery,1878,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -742,6 +1023,10 @@ Z,symbol,property,value,unit,status,source,note
 68,Er,density,9.066,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 68,Er,first ionisation energy,589.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 68,Er,covalent radius,189,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+68,Er,metallic radius,173,pm,calculated,half the nearest-neighbour distance in lattice.js,
+68,Er,ionic radius +3,89,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+68,Er,van der Waals radius,283,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+68,Er,atomic volume,18.45,cm3/mol,calculated,relative atomic mass / density,
 68,Er,crustal abundance,3.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 68,Er,electron affinity,30.1,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 68,Er,year of discovery,1843,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -753,6 +1038,11 @@ Z,symbol,property,value,unit,status,source,note
 69,Tm,density,9.32,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 69,Tm,first ionisation energy,596.7,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 69,Tm,covalent radius,190,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+69,Tm,metallic radius,172,pm,calculated,half the nearest-neighbour distance in lattice.js,
+69,Tm,ionic radius +3,88,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+69,Tm,ionic radius +2,103,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+69,Tm,van der Waals radius,279,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+69,Tm,atomic volume,18.13,cm3/mol,calculated,relative atomic mass / density,
 69,Tm,crustal abundance,0.52,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 69,Tm,electron affinity,99,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 69,Tm,year of discovery,1879,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -764,6 +1054,11 @@ Z,symbol,property,value,unit,status,source,note
 70,Yb,density,6.9,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 70,Yb,first ionisation energy,603.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 70,Yb,covalent radius,187,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+70,Yb,metallic radius,194,pm,calculated,half the nearest-neighbour distance in lattice.js,
+70,Yb,ionic radius +3,86.8,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+70,Yb,ionic radius +2,102,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+70,Yb,van der Waals radius,280,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+70,Yb,atomic volume,25.08,cm3/mol,calculated,relative atomic mass / density,
 70,Yb,crustal abundance,3.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 70,Yb,electron affinity,-1.9,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 70,Yb,year of discovery,1878,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -775,6 +1070,10 @@ Z,symbol,property,value,unit,status,source,note
 71,Lu,density,9.841,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 71,Lu,first ionisation energy,523.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 71,Lu,covalent radius,187,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+71,Lu,metallic radius,172,pm,calculated,half the nearest-neighbour distance in lattice.js,
+71,Lu,ionic radius +3,86.1,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+71,Lu,van der Waals radius,274,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+71,Lu,atomic volume,17.78,cm3/mol,calculated,relative atomic mass / density,
 71,Lu,crustal abundance,0.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 71,Lu,electron affinity,23.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 71,Lu,year of discovery,1907,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -786,6 +1085,10 @@ Z,symbol,property,value,unit,status,source,note
 72,Hf,density,13.31,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 72,Hf,first ionisation energy,658.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 72,Hf,covalent radius,175,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+72,Hf,metallic radius,156,pm,calculated,half the nearest-neighbour distance in lattice.js,
+72,Hf,ionic radius +4,71,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+72,Hf,van der Waals radius,263,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+72,Hf,atomic volume,13.41,cm3/mol,calculated,relative atomic mass / density,
 72,Hf,crustal abundance,3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 72,Hf,electron affinity,17.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 72,Hf,year of discovery,1923,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -797,6 +1100,12 @@ Z,symbol,property,value,unit,status,source,note
 73,Ta,density,16.65,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 16.4
 73,Ta,first ionisation energy,728.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 73,Ta,covalent radius,170,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+73,Ta,metallic radius,143,pm,calculated,half the nearest-neighbour distance in lattice.js,
+73,Ta,ionic radius +5,64,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+73,Ta,ionic radius +3,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+73,Ta,ionic radius +4,68,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+73,Ta,van der Waals radius,253,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+73,Ta,atomic volume,10.87,cm3/mol,calculated,relative atomic mass / density,
 73,Ta,crustal abundance,2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 73,Ta,electron affinity,31.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 73,Ta,year of discovery,1802,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -808,6 +1117,12 @@ Z,symbol,property,value,unit,status,source,note
 74,W,density,19.25,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 74,W,first ionisation energy,758.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 74,W,covalent radius,162,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+74,W,metallic radius,137,pm,calculated,half the nearest-neighbour distance in lattice.js,
+74,W,ionic radius +6,60,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+74,W,ionic radius +4,66,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+74,W,ionic radius +5,62,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+74,W,van der Waals radius,257,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+74,W,atomic volume,9.55,cm3/mol,calculated,relative atomic mass / density,
 74,W,crustal abundance,1.25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 74,W,electron affinity,78.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 74,W,year of discovery,1783,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -819,6 +1134,13 @@ Z,symbol,property,value,unit,status,source,note
 75,Re,density,21.02,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 20.8
 75,Re,first ionisation energy,755.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 75,Re,covalent radius,151,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+75,Re,metallic radius,137,pm,calculated,half the nearest-neighbour distance in lattice.js,
+75,Re,ionic radius +4,63,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+75,Re,ionic radius +5,58,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+75,Re,ionic radius +6,55,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+75,Re,ionic radius +7,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+75,Re,van der Waals radius,249,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+75,Re,atomic volume,8.86,cm3/mol,calculated,relative atomic mass / density,
 75,Re,crustal abundance,0.0007,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 75,Re,electron affinity,5.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 75,Re,year of discovery,1925,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -830,6 +1152,13 @@ Z,symbol,property,value,unit,status,source,note
 76,Os,density,22.59,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 76,Os,first ionisation energy,814.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 76,Os,covalent radius,144,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+76,Os,metallic radius,134,pm,calculated,half the nearest-neighbour distance in lattice.js,
+76,Os,ionic radius +4,63,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+76,Os,ionic radius +5,57.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+76,Os,ionic radius +6,54.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+76,Os,ionic radius +7,52.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+76,Os,van der Waals radius,248,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+76,Os,atomic volume,8.42,cm3/mol,calculated,relative atomic mass / density,
 76,Os,crustal abundance,0.0015,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 76,Os,electron affinity,104.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 76,Os,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -841,6 +1170,12 @@ Z,symbol,property,value,unit,status,source,note
 77,Ir,density,22.56,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 77,Ir,first ionisation energy,865.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 77,Ir,covalent radius,141,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+77,Ir,metallic radius,136,pm,calculated,half the nearest-neighbour distance in lattice.js,
+77,Ir,ionic radius +4,62.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+77,Ir,ionic radius +3,68,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+77,Ir,ionic radius +5,57,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+77,Ir,van der Waals radius,241,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+77,Ir,atomic volume,8.52,cm3/mol,calculated,relative atomic mass / density,
 77,Ir,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 77,Ir,electron affinity,150.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 77,Ir,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -852,6 +1187,12 @@ Z,symbol,property,value,unit,status,source,note
 78,Pt,density,21.45,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 78,Pt,first ionisation energy,864.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 78,Pt,covalent radius,136,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+78,Pt,metallic radius,139,pm,calculated,half the nearest-neighbour distance in lattice.js,
+78,Pt,ionic radius +2,80,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+78,Pt,ionic radius +4,62.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+78,Pt,ionic radius +5,57,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+78,Pt,van der Waals radius,229,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+78,Pt,atomic volume,9.09,cm3/mol,calculated,relative atomic mass / density,
 78,Pt,crustal abundance,0.005,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 78,Pt,electron affinity,205.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 78,Pt,year of discovery,1735,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -863,6 +1204,12 @@ Z,symbol,property,value,unit,status,source,note
 79,Au,density,19.3,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 79,Au,first ionisation energy,890.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 79,Au,covalent radius,136,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+79,Au,metallic radius,144,pm,calculated,half the nearest-neighbour distance in lattice.js,
+79,Au,ionic radius +3,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+79,Au,ionic radius +1,137,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+79,Au,ionic radius +5,57,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+79,Au,van der Waals radius,232,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+79,Au,atomic volume,10.21,cm3/mol,calculated,relative atomic mass / density,
 79,Au,crustal abundance,0.004,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 79,Au,electron affinity,222.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 79,Au,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -875,6 +1222,11 @@ Z,symbol,property,value,unit,status,source,note
 80,Hg,density,13.534,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 80,Hg,first ionisation energy,1007.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 80,Hg,covalent radius,132,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+80,Hg,metallic radius,150,pm,calculated,half the nearest-neighbour distance in lattice.js,
+80,Hg,ionic radius +2,102,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+80,Hg,ionic radius +1,119,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+80,Hg,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+80,Hg,atomic volume,14.82,cm3/mol,calculated,relative atomic mass / density,
 80,Hg,crustal abundance,0.085,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 80,Hg,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 80,Hg,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -887,6 +1239,11 @@ Z,symbol,property,value,unit,status,source,note
 81,Tl,density,11.85,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 11.8
 81,Tl,first ionisation energy,589.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 81,Tl,covalent radius,145,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+81,Tl,metallic radius,170,pm,calculated,half the nearest-neighbour distance in lattice.js,
+81,Tl,ionic radius +1,150,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+81,Tl,ionic radius +3,88.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+81,Tl,van der Waals radius,247,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+81,Tl,atomic volume,17.25,cm3/mol,calculated,relative atomic mass / density,
 81,Tl,crustal abundance,0.85,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 81,Tl,electron affinity,30.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 81,Tl,year of discovery,1861,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -899,6 +1256,11 @@ Z,symbol,property,value,unit,status,source,note
 82,Pb,density,11.34,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 82,Pb,first ionisation energy,715.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 82,Pb,covalent radius,146,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+82,Pb,metallic radius,175,pm,calculated,half the nearest-neighbour distance in lattice.js,
+82,Pb,ionic radius +2,119,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+82,Pb,ionic radius +4,77.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+82,Pb,van der Waals radius,260,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+82,Pb,atomic volume,18.27,cm3/mol,calculated,relative atomic mass / density,
 82,Pb,crustal abundance,14,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 82,Pb,electron affinity,34.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 82,Pb,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
@@ -911,6 +1273,11 @@ Z,symbol,property,value,unit,status,source,note
 83,Bi,density,9.78,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 83,Bi,first ionisation energy,702.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 83,Bi,covalent radius,148,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+83,Bi,metallic radius,154,pm,calculated,half the nearest-neighbour distance in lattice.js,
+83,Bi,ionic radius +3,103,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+83,Bi,ionic radius +5,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+83,Bi,van der Waals radius,254,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+83,Bi,atomic volume,21.37,cm3/mol,calculated,relative atomic mass / density,
 83,Bi,crustal abundance,0.0085,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 83,Bi,electron affinity,90.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 83,Bi,year of discovery,1753,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -922,6 +1289,10 @@ Z,symbol,property,value,unit,status,source,note
 84,Po,density,9.196,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 84,Po,first ionisation energy,812.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 84,Po,covalent radius,140,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+84,Po,metallic radius,168,pm,calculated,half the nearest-neighbour distance in lattice.js,
+84,Po,ionic radius +4,94,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+84,Po,ionic radius +6,67,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+84,Po,atomic volume,22.73,cm3/mol,calculated,relative atomic mass / density,
 84,Po,crustal abundance,2e-10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 84,Po,electron affinity,136,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 84,Po,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -951,6 +1322,7 @@ Z,symbol,property,value,unit,status,source,note
 87,Fr,boiling point,950,K,estimate,"Lavrukhina & Pozdnyakov 1970, as quoted by Wikipedia data page",estimate
 87,Fr,first ionisation energy,393,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 87,Fr,covalent radius,260,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+87,Fr,ionic radius +1,180,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 87,Fr,crustal abundance,1e-18,mg/kg,estimate,NOT CONFIRMED in a primary source,
 87,Fr,electron affinity,46.9,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 87,Fr,year of discovery,1939,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -962,6 +1334,8 @@ Z,symbol,property,value,unit,status,source,note
 88,Ra,density,5.5,g/cm3,,calculated from the unit cell,from the unit cell; CRC: 5
 88,Ra,first ionisation energy,509.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 88,Ra,covalent radius,221,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+88,Ra,metallic radius,223,pm,calculated,half the nearest-neighbour distance in lattice.js,
+88,Ra,atomic volume,41.09,cm3/mol,calculated,relative atomic mass / density,
 88,Ra,crustal abundance,9e-07,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 88,Ra,electron affinity,9.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 88,Ra,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -973,6 +1347,10 @@ Z,symbol,property,value,unit,status,source,note
 89,Ac,density,10,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 89,Ac,first ionisation energy,519.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 89,Ac,covalent radius,215,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+89,Ac,metallic radius,188,pm,calculated,half the nearest-neighbour distance in lattice.js,
+89,Ac,ionic radius +3,112,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+89,Ac,van der Waals radius,280,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+89,Ac,atomic volume,22.7,cm3/mol,calculated,relative atomic mass / density,
 89,Ac,crustal abundance,5.5e-10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 89,Ac,electron affinity,33.8,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 89,Ac,year of discovery,1899,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -984,6 +1362,10 @@ Z,symbol,property,value,unit,status,source,note
 90,Th,density,11.7,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 90,Th,first ionisation energy,608.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 90,Th,covalent radius,206,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+90,Th,metallic radius,180,pm,calculated,half the nearest-neighbour distance in lattice.js,
+90,Th,ionic radius +4,94,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+90,Th,van der Waals radius,293,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+90,Th,atomic volume,19.83,cm3/mol,calculated,relative atomic mass / density,
 90,Th,crustal abundance,9.6,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 90,Th,electron affinity,58.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 90,Th,year of discovery,1829,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -995,6 +1377,12 @@ Z,symbol,property,value,unit,status,source,note
 91,Pa,density,15.37,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 91,Pa,first ionisation energy,568.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 91,Pa,covalent radius,200,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+91,Pa,metallic radius,161,pm,calculated,half the nearest-neighbour distance in lattice.js,
+91,Pa,ionic radius +5,78,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+91,Pa,ionic radius +3,104,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+91,Pa,ionic radius +4,90,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+91,Pa,van der Waals radius,288,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+91,Pa,atomic volume,15.03,cm3/mol,calculated,relative atomic mass / density,
 91,Pa,crustal abundance,0.0000014,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 91,Pa,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 91,Pa,year of discovery,1913,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1005,6 +1393,13 @@ Z,symbol,property,value,unit,status,source,note
 92,U,density,19.1,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 92,U,first ionisation energy,597.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 92,U,covalent radius,196,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+92,U,metallic radius,138,pm,calculated,half the nearest-neighbour distance in lattice.js,
+92,U,ionic radius +4,89,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+92,U,ionic radius +3,102.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+92,U,ionic radius +5,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+92,U,ionic radius +6,73,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+92,U,van der Waals radius,271,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+92,U,atomic volume,12.46,cm3/mol,calculated,relative atomic mass / density,
 92,U,crustal abundance,2.7,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 92,U,electron affinity,30.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 92,U,year of discovery,1789,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1016,6 +1411,15 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,density,20.45,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 20.2
 93,Np,first ionisation energy,604.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 93,Np,covalent radius,190,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+93,Np,metallic radius,130,pm,calculated,half the nearest-neighbour distance in lattice.js,
+93,Np,ionic radius +4,87,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+93,Np,ionic radius +2,110,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+93,Np,ionic radius +3,101,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+93,Np,ionic radius +5,75,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+93,Np,ionic radius +6,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+93,Np,ionic radius +7,71,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+93,Np,van der Waals radius,282,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+93,Np,atomic volume,11.59,cm3/mol,calculated,relative atomic mass / density,
 93,Np,crustal abundance,3e-12,mg/kg,estimate,NOT CONFIRMED in a primary source,
 93,Np,electron affinity,46,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 93,Np,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1027,6 +1431,13 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,density,19.816,g/cm3,,"WebElements, https://www.webelements.com/",CRC: 19.7
 94,Pu,first ionisation energy,581.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 94,Pu,covalent radius,187,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+94,Pu,metallic radius,128,pm,calculated,half the nearest-neighbour distance in lattice.js,
+94,Pu,ionic radius +4,86,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+94,Pu,ionic radius +3,100,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+94,Pu,ionic radius +5,74,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+94,Pu,ionic radius +6,71,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+94,Pu,van der Waals radius,281,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+94,Pu,atomic volume,12.31,cm3/mol,calculated,relative atomic mass / density,
 94,Pu,crustal abundance,3e-11,mg/kg,estimate,NOT CONFIRMED in a primary source,
 94,Pu,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 94,Pu,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1038,6 +1449,11 @@ Z,symbol,property,value,unit,status,source,note
 95,Am,density,13.67,g/cm3,,Python library periodictable 2.1.0,CRC: 12
 95,Am,first ionisation energy,576.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 95,Am,covalent radius,180,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+95,Am,metallic radius,173,pm,calculated,half the nearest-neighbour distance in lattice.js,
+95,Am,ionic radius +3,97.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+95,Am,ionic radius +4,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+95,Am,van der Waals radius,283,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+95,Am,atomic volume,17.78,cm3/mol,calculated,relative atomic mass / density,
 95,Am,electron affinity,10,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 95,Am,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 95,Am,standard reduction potential,-2.05,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Am³⁺ + 3e⁻ → Am
@@ -1048,6 +1464,11 @@ Z,symbol,property,value,unit,status,source,note
 96,Cm,density,13.51,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 96,Cm,first ionisation energy,578.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 96,Cm,covalent radius,169,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
+96,Cm,metallic radius,174,pm,calculated,half the nearest-neighbour distance in lattice.js,
+96,Cm,ionic radius +3,97,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+96,Cm,ionic radius +4,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+96,Cm,van der Waals radius,305,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+96,Cm,atomic volume,18.28,cm3/mol,calculated,relative atomic mass / density,
 96,Cm,electron affinity,27,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 96,Cm,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 96,Cm,standard reduction potential,-2.04,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cm³⁺ + 3e⁻ → Cm

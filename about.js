@@ -15,6 +15,9 @@ window.ABOUT={en:`
 <dt>Ionisation energy</dt><dd><a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html" target="_blank" rel="noopener">NIST Atomic Spectra Database</a>.</dd>
 <dt>Electron affinity</dt><dd>Compared with <a href="https://en.wikipedia.org/wiki/Electron_affinity_(data_page)" target="_blank" rel="noopener">Wikipedia’s data page</a>; the standard review is <a href="https://doi.org/10.1063/5.0080243" target="_blank" rel="noopener">Ning and Lu, 2022</a>. Calculated and estimated values are marked.</dd>
 <dt>Covalent radius</dt><dd><a href="https://doi.org/10.1039/b801115j" target="_blank" rel="noopener">Cordero and others, 2008</a>. Carbon: sp³; Mn, Fe and Co: low spin.</dd>
+<dt>Ionic radius</dt><dd><a href="https://doi.org/10.1107/S0567739476001551" target="_blank" rel="noopener">R. D. Shannon, 1976</a>: effective radii for six neighbours (nitrogen: four), high spin where there is a choice. Taken from mendeleev and identical to the table in pymatgen.</dd>
+<dt>Van der Waals radius</dt><dd><a href="https://doi.org/10.1039/c3dt50599e" target="_blank" rel="noopener">S. Alvarez, 2013</a>. Taken from mendeleev; argon, krypton and xenon were corrected after the table in the paper. Values marked as estimates rest on very few data.</dd>
+<dt>Metallic radius and atomic volume</dt><dd>Calculated on this page: half the distance between nearest atoms in the crystal lattices shown, and atomic mass divided by density. Tables often convert metallic radii to twelve neighbours, so theirs are 2 to 4% larger for body-centred metals such as iron and sodium.</dd>
 <dt>Abundance in the crust</dt><dd>CRC Handbook, through mendeleev. The trace amounts of At, Fr, Np and Pu are rough estimates.</dd>
 <dt>Redox potentials</dt><dd>CRC Handbook, Electrochemical Series (P. Vanýsek), compared with <a href="https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page)" target="_blank" rel="noopener">Wikipedia’s data page</a>. The CO₂/C potential is calculated from energies of formation.</dd>
 <dt>Oxidation states</dt><dd>Wikipedia’s <a href="https://en.wikipedia.org/wiki/Oxidation_state" target="_blank" rel="noopener">list of oxidation states</a>, based on Greenwood and Earnshaw. Claude chose the example compounds.</dd>
@@ -36,7 +39,7 @@ window.ABOUT={en:`
 <ul>
 <li>Masses are in u; a number in brackets is the mass number of the longest-lived isotope.</li>
 <li>Reduction potentials are standard values at 25 °C for one representative couple per element, against the hydrogen electrode.</li>
-<li>Radii are covalent radii. Abundance is by mass in the continental crust.</li>
+<li>Abundance is by mass in the continental crust.</li>
 <li>Where an element has several forms, the panel says which one a value belongs to.</li>
 <li>Oxidation states are shown only with an example compound in which an atom really has that state. The numbers in the drawings were calculated from the bonds, or from the charges of the ligands.</li>
 <li>Colours are illustrative. Hot solids and liquids are tinted by the glow of a black body.</li>
@@ -70,6 +73,9 @@ hu:`
 <dt>Ionizációs energia</dt><dd><a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html" target="_blank" rel="noopener">NIST atomi színképadatbázis</a>.</dd>
 <dt>Elektronaffinitás</dt><dd>A <a href="https://en.wikipedia.org/wiki/Electron_affinity_(data_page)" target="_blank" rel="noopener">Wikipédia adatoldalával</a> összevetve; az alapvető összefoglaló mű <a href="https://doi.org/10.1063/5.0080243" target="_blank" rel="noopener">Ning és Lu, 2022</a>. A számított és becsült értékeket jelöljük.</dd>
 <dt>Kovalens sugár</dt><dd><a href="https://doi.org/10.1039/b801115j" target="_blank" rel="noopener">Cordero és munkatársai, 2008</a>. Szén: sp³; Mn, Fe és Co: kis spinű.</dd>
+<dt>Ionsugár</dt><dd><a href="https://doi.org/10.1107/S0567739476001551" target="_blank" rel="noopener">R. D. Shannon, 1976</a>: effektív sugarak hat szomszéddal (nitrogén: négy), nagy spinnel, ahol van választás. A mendeleevből vettük át, és megegyezik a pymatgen táblázatával.</dd>
+<dt>Van der Waals-sugár</dt><dd><a href="https://doi.org/10.1039/c3dt50599e" target="_blank" rel="noopener">S. Alvarez, 2013</a>. A mendeleevből vettük át; az argon, a kripton és a xenon értékét a cikk táblázata alapján javítottuk. A becslésként jelölt értékek nagyon kevés adaton nyugszanak.</dd>
+<dt>Fémes sugár és atomtérfogat</dt><dd>Az oldal számítja: a bemutatott kristályrácsokban a legközelebbi atomok távolságának fele, illetve az atomtömeg osztva a sűrűséggel. A táblázatok a fémes sugarat gyakran tizenkét szomszédra számítják át, ezért náluk a tércentrált fémek, például a vas vagy a nátrium értéke 2–4%-kal nagyobb.</dd>
 <dt>Gyakoriság a földkéregben</dt><dd>CRC-kézikönyv, a mendeleev könyvtárból. Az At, Fr, Np és Pu nyomnyi mennyisége durva becslés.</dd>
 <dt>Redoxpotenciálok</dt><dd>CRC-kézikönyv, Electrochemical Series (P. Vanýsek), a <a href="https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page)" target="_blank" rel="noopener">Wikipédia adatoldalával</a> összevetve. A CO₂/C potenciál képződési energiákból számított érték.</dd>
 <dt>Oxidációs számok</dt><dd>A Wikipédia <a href="https://en.wikipedia.org/wiki/Oxidation_state" target="_blank" rel="noopener">listája</a>, Greenwood és Earnshaw könyve nyomán. A példavegyületeket Claude választotta.</dd>
@@ -91,7 +97,7 @@ hu:`
 <ul>
 <li>A tömegek u-ban értendők; a szögletes zárójelben lévő szám a leghosszabb életű izotóp tömegszáma.</li>
 <li>A redoxpotenciálok 25 °C-os standard értékek, elemenként egy jellemző párra, a hidrogénelektródhoz képest.</li>
-<li>A sugarak kovalens sugarak. A gyakoriság a kontinentális kéregben mért tömegarány.</li>
+<li>A gyakoriság a kontinentális kéregben mért tömegarány.</li>
 <li>Ha egy elemnek több módosulata van, a panel megmondja, melyikre vonatkozik az érték.</li>
 <li>Oxidációs szám csak olyan példavegyülettel szerepel, amelyben egy atom tényleg abban az állapotban van. A rajzokon lévő számokat a kötésekből vagy a ligandumok töltéséből számoltuk.</li>
 <li>A színek szemléltetők. A forró szilárd anyagokat és folyadékokat a feketetest-sugárzás színezi.</li>
