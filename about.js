@@ -29,6 +29,7 @@ window.ABOUT={en:`
 <dt>Cosmic origins</dt><dd>Simplified from <a href="https://doi.org/10.1126/science.aau9540" target="_blank" rel="noopener">J. A. Johnson, Science 363, 474 (2019)</a>.</dd>
 <dt>Photos</dt><dd>Wikimedia Commons. Each is credited beside it and in the list below.</dd>
 <dt>Stories and descriptions</dt><dd>The stories, the uses, and the look and colour of the elements were written by Claude from general knowledge. They have no references and were not checked sentence by sentence.</dd>
+<dt>In the living world</dt><dd>The story chapter on plants, animals, fungi and microbes was written by Claude. For 38 elements the main claim was checked against a study or an official page, linked as a source in the chapter; the rest is general knowledge. “No living thing is known to need it” means that no need has been shown so far.</dd>
 </dl>
 <h3>How to read the values</h3>
 <ul>
@@ -82,6 +83,7 @@ hu:`
 <dt>Kozmikus eredet</dt><dd><a href="https://doi.org/10.1126/science.aau9540" target="_blank" rel="noopener">J. A. Johnson, Science 363, 474 (2019)</a> ábrájának egyszerűsített változata.</dd>
 <dt>Fényképek</dt><dd>Wikimedia Commons. A szerző a kép mellett és a lenti listában is szerepel.</dd>
 <dt>Történetek és leírások</dt><dd>A sztorikat, a felhasználást, az elemek kinézetét és színét Claude írta általános ismeretek alapján. Ezekhez nincs hivatkozás, és nem ellenőriztük őket mondatonként.</dd>
+<dt>Az élővilágban</dt><dd>A sztorik növényekről, állatokról, gombákról és mikrobákról szóló fejezetét Claude írta. 38 elemnél a fő állítást tanulmánnyal vagy hivatalos oldallal vetettük össze, ez a fejezetben forrásként szerepel; a többi általános ismeret. A „nem ismerünk élőlényt, amelynek szüksége volna rá” azt jelenti, hogy eddig nem mutattak ki ilyet.</dd>
 </dl>
 <h3>Hogyan olvasd az értékeket?</h3>
 <ul>

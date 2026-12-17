@@ -284,6 +284,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="structures.js"></script>
 <script src="stories-en.js"></script>
 <script src="economy.js"></script>
+<script src="biology.js"></script>
 <script src="stories-hu.js"></script>
 <script src="cells.js"></script>
 <script src="lattice.js"></script>
@@ -692,6 +693,10 @@ const priceL=v=>fmt(v,v<.1?3:v<10?2:v<100?1:0)+' USD/kg';
 const prD=d=>{const[y,m,k]=d.split('-');return m?new Intl.DateTimeFormat(lang==='hu'?'hu':'en-GB',{year:'numeric',month:'long',...(k?{day:'numeric'}:{}),timeZone:'UTC'}).format(new Date(Date.UTC(+y,m-1,+(k||1)))):y==='2026'?y:tr('{0} average',y)};
 const prSrc=n=>{const u=(window.PRICE_SRC||{})[n];return u?`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${n}</a>`:n};
 const priceRow=e=>{const p=pr(e);return p?`${prNow(p)?'':'~'}${priceL(p[0])}<small>${tr(p[1])}, ${prSrc(p[2])}, ${prD(p[3])}${p[4]?`; ${tr('in China: {0}',priceL(p[4]))}`:''}</small>`:`— <small>${tr('no public market price found')}</small>`};
+function bioFig(e){
+  const B=window.BIO;if(!B)return'';const s=B.src[e.s]||[];
+  return`<div class="bio"><h4>${tr('In the living world')}</h4><p>${(B[lang][e.s]||B[lang]['=']).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}${s.length?` <small>${tr('Sources')}: ${s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(', ')}</small>`:''}</p></div>`;
+}
 function econFig(e){
   const C=window.ECON&&window.ECON[lang];if(!C)return'';const t=C[e.s]||'=',p=pr(e);
   return`<div class="eco"><h4>${tr('Economy')}</h4><p>${t==='='?C['=']:t}</p>${p?`<p><b>${tr('Price')}: ${prNow(p)?'':'~'}${priceL(p[0])}</b> (${tr(p[1])}, ${prSrc(p[2])}, ${prD(p[3])}). ${p[4]?tr('Inside China: {0}.',priceL(p[4]))+' ':''}${p[lang==='hu'?6:5]}</p>`:''}</div>`;
@@ -977,8 +982,8 @@ function storyFig(e){
   return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>`${i===4?econFig(e):''}<div><h4>${H[i]}</h4><p>${(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
-  <p class="note">${tr('General knowledge, written by Claude. Not medical advice.')}</p></section>`;
+  ${c.map((t,i)=>`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]}</h4><p>${(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
+  <p class="note">${tr('Written by Claude from general knowledge, except where a source is linked. Not medical advice.')}</p></section>`;
 }
 function latFig(e){
   const A=LT.D[e.s],H=`<h3>${tr('Crystal lattice')}`;

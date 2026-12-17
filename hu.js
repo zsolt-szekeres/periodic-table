@@ -288,7 +288,9 @@ window.HU_UI={
 'Health':'Egészség',
 'Sun and Earth':'Nap és Föld','Today':'Ma',
 'Made by: {0}':'Így keletkezett: {0}',
-'General knowledge, written by Claude. Not medical advice.':'Általános ismeretek, Claude írta. Nem orvosi tanács.',
+'Written by Claude from general knowledge, except where a source is linked. Not medical advice.':'Claude írta általános ismeretek alapján, kivéve ahol forráshivatkozás áll. Nem orvosi tanács.',
+'In the living world':'Az élővilágban',
+'Sources':'Források',
 // structural drawings
 'crystal, no separate molecules':'kristály, nincs külön molekula','the ion {0}':'az ion: {0}','the molecule {0}':'a molekula: {0}',
 // search, groups, hover card
