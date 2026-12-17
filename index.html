@@ -199,7 +199,8 @@ aside section{scroll-margin-top:60px}
 .qx{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:12px}.sw{display:inline-block;width:26px;height:13px;border-radius:4px;vertical-align:-1px}
 .qk{border-radius:6px;padding:1px 7px;color:#16181c}.qk.yes{background:#ffb48a}.qk.weak{background:#f0cf6a}.qk.no{background:#c9ccd3}
 .more{display:grid;gap:6px;background:var(--bg);border-radius:12px;padding:14px}.more p{margin:0}.more .sm{min-height:40px;justify-self:start}
-.sn:has(>:nth-child(3):last-child){justify-content:flex-start;gap:14px}
+.sn:has(>:nth-child(2):last-child){justify-content:flex-start;gap:14px}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px}.ptabs button{border:0;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;min-height:42px;border-radius:9px;cursor:pointer}.ptabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
 #trend{min-width:717px;margin-top:22px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
 #trend svg text{font:500 11.5px Figtree,sans-serif;fill:var(--mute)}#trend .nm{font-weight:700;fill:var(--ink)}#trend .nm.s{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
@@ -447,7 +448,7 @@ const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,en:2,ie:2,ea:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
-let level=2;try{level=+localStorage.getItem('pt-level')||2}catch(e){}if(![1,2,3].includes(level))level=2;
+let pane='facts',level=2;try{level=+localStorage.getItem('pt-level')||2}catch(e){}if(![1,2,3].includes(level))level=2;
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
@@ -913,7 +914,7 @@ function storyFig(e){
   const[S,D]=STORY[lang],c=(S[e.z-1]||'').split('|').slice(1);if(c.length<5)return'';
   const X=v=>(v/AGE*100).toFixed(2),H=[tr('Birth'),tr('First bonds'),tr('Through history'),tr('Today'),tr('Health')];
   const rows=e.org.map(o=>{const a=SINCE[o],w=o==='B'||o==='H'?1.6:100-X(a);return`<i style="margin-left:${o==='H'?98.4:X(a)}%;width:${w}%;background:${ORG[o][1]}" title="${tr(ORG[o][0])}"></i>`}).join('');
-  return`<section class="full story"><h3>${tr('Its story')}</h3>
+  return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
   ${c.map((t,i)=>`<div><h4>${H[i]}</h4><p>${(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}</p></div>`).join('')}
@@ -982,10 +983,10 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  <nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
+  <div class="ptabs full" role="tablist" aria-label="${e.name}">${[['facts','Facts'],['story','Story']].map(([k,n])=>`<button type="button" role="tab" id="tab-${k}" data-pane="${k}" aria-selected="${pane===k}" aria-controls="info" tabindex="${pane===k?0:-1}">${tr(n)}</button>`).join('')}</div>
+  ${pane==='story'?`<section class="full">${heroFig(e,P,tc)}</section>${storyFig(e)}`:`<nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
-  ${storyFig(e)}
   ${mode==='lat'||level<2?'':latFig(e)}
   <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}<dl>
@@ -1012,18 +1013,18 @@ function show(){
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
    <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>`}
-  ${moreBox()}
+  ${moreBox()}`}
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
   const step=d=>{pick(sel+d);if(!inner())info.scrollIntoView({block:'start'})};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;pairSet=true;show();sync()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
-  latWire(e);oxWire(e);QU.wire(e);{const u=$('lvup');if(u)u.onclick=()=>{setLevel(level+1);$('level').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}isoWire(e);secWire();
+  latWire(e);oxWire(e);QU.wire(e);{const T=[...info.querySelectorAll('[data-pane]')];T.forEach((b,i)=>{b.onclick=()=>setPane(b.dataset.pane);b.onkeydown=v=>{if(v.key==='ArrowLeft'||v.key==='ArrowRight'){v.preventDefault();setPane(T[1-i].dataset.pane);info.querySelector('[data-pane][aria-selected=true]').focus()}}})}{const u=$('lvup');if(u)u.onclick=()=>{setLevel(level+1);$('level').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}isoWire(e);secWire();
   if(foc&&$(foc))$(foc).focus();
 }
-const SECLV={story:1,lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
-const SECT=[['story','Story'],['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
+const SECLV={lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
+const SECT=[['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
 function secMark(){
   const nav=info.querySelector('.sn');if(!nav)return;
@@ -1073,7 +1074,8 @@ function setLevel(n){
   levelUI();drawKey();paint();show();panelTop();
 }
 $('level').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setLevel(+b.dataset.lv)});
-function setMode(m){mode=m;QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
+function setPane(k){pane=k;show();panelTop();sync()}
+function setMode(m){mode=m;if(['lat','ox','iso'].includes(m)||QU.on(m))pane='facts';QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
 $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));
 q.addEventListener('input',paint);
@@ -1085,6 +1087,7 @@ const SITE='https://zsolt-szekeres.github.io/periodic-table/';
 let pairSet=false;
 function toHash(){
   const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level!==2?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
+  if(pane==='story')o.push('tab=story');
   if(mode==='state'||mode==='look')o.push('t='+T);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
@@ -1104,6 +1107,7 @@ function fromHash(){
   for(const t of h.split('&')){const i=t.indexOf('=');if(i<0)name=name||t;else P[t.slice(0,i)]=t.slice(i+1)}
   const e=find(name),n=(k,a,b)=>/^\d+$/.test(P[k]||'')?Math.min(b,Math.max(a,+P[k])):null;
   if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}
+  pane=P.tab==='story'?'story':'facts';
   // a link without a level still opens what it points to
   if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;
   if(P.quantum==='excited'||P.quantum==='calc')level=3;

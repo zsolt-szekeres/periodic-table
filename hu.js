@@ -223,7 +223,7 @@ window.HU_UI={
 'Boiling point, K':'Forráspont, K','4 helium':'4 hélium','6203 tungsten':'6203 volfrám','At normal pressure. Carbon and arsenic sublime; their sublimation point is used.':'Normál nyomáson. A szén és az arzén szublimál; náluk a szublimációs pont szerepel.',
 // section bar, estimates, sources
 'type not given in the source':'a forrás nem közli a módját','not given':'nem közölt','Sections':'Szakaszok',
-'Story':'Történet',
+'Story':'Sztori','Facts':'Jellemzők',
 'Lattice':'Rács',
 'Atom':'Atom',
 'Oxidation':'Oxidáció',
