@@ -1,0 +1,63 @@
+"""The numbers on the page are the ones listed with their sources in sources.csv."""
+import csv
+import re
+
+import pytest
+
+from conftest import ROOT
+
+FIELD = {
+    'relative atomic mass': 'mass', 'electronegativity': 'en', 'melting point': 'mp', 'boiling point': 'bp', 'density': 'd',
+    'first ionisation energy': 'ie', 'covalent radius': 'rad', 'metallic radius': 'met', 'van der Waals radius': 'vdw',
+    'atomic volume': 'vol', 'crustal abundance': 'crust', 'electron affinity': 'ea', 'year of discovery': 'yr',
+    'standard reduction potential': 'E0',
+}
+
+
+@pytest.fixture(scope='module')
+def rows():
+    with open(ROOT / 'sources.csv', encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def number(x):
+    return None if x in (None, '') else float(re.sub(r'[\[\]~]', '', str(x)))
+
+
+def test_values_match_source_table(open_page, rows):
+    data = open_page().evaluate('TEST.E.map(e=>({...e}))')
+    wrong = []
+    for prop, field in FIELD.items():
+        listed = {}
+        for r in rows:
+            if r['property'] == prop:
+                listed.setdefault(int(r['Z']), number(r['value']))  # further redox couples follow the main one
+        for e in data:
+            shown, source = number(e[field]), listed.get(e['z'])
+            if shown is None and source is None:
+                continue
+            if shown is None or source is None or abs(shown - source) > max(0.006, 1e-3 * abs(source)):
+                wrong.append((e['s'], prop, shown, source))
+    assert not wrong, wrong[:20]
+
+
+def test_ionic_radii_match_source_table(open_page, rows):
+    shown = open_page().evaluate('TEST.E.flatMap(e=>TEST.IONS(e).map(([q,r])=>[e.z,q,r]))')
+    listed = {(int(r['Z']), int(r['property'].split()[-1])): float(r['value']) for r in rows if r['property'].startswith('ionic radius')}
+    assert {(z, q): r for z, q, r in shown} == listed
+
+
+def test_panel_and_isotope_card_agree(open_page):
+    """Half-life and bracketed mass number come from one table everywhere."""
+    page = open_page('#technetium&view=iso&level=advanced')
+    wrong = page.evaluate('''()=>{const o=[];for(const e of TEST.E.filter(e=>String(e.mass)[0]==='[')){
+      document.querySelector(`.tile[data-z="${e.z}"]`).click();const i=document.getElementById('info');
+      const hl=s=>[...i.querySelectorAll(s+' dt')].find(x=>x.textContent==='Half-life').nextElementSibling.textContent;
+      if(hl('.props')!==hl('.ic')||e.mass!==`[${i.querySelector('.in sup').textContent}]`)o.push(e.s)}return o}''')
+    assert not wrong
+
+
+def test_state_follows_melting_and_boiling_point(open_page):
+    states = open_page().evaluate('Object.fromEntries(TEST.E.map(e=>[e.s,TEST.state(e,298)]))')
+    assert {s for s, v in states.items() if v == 'liquid'} == {'Br', 'Hg'}
+    assert {s for s, v in states.items() if v == 'gas'} == {'H', 'He', 'N', 'O', 'F', 'Ne', 'Cl', 'Ar', 'Kr', 'Xe', 'Rn'}

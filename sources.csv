@@ -1530,6 +1530,11 @@ Z,symbol,property,value,unit,status,source,note
 97,Bk,electron affinity,-165,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 97,Bk,year of discovery,1949,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 97,Bk,hazard class,radioactive,,,no stable isotope,
+97,Bk,metallic radius,170,pm,calculated,half the nearest-neighbour distance in lattice.js,
+97,Bk,ionic radius +3,96,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+97,Bk,ionic radius +4,83,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+97,Bk,van der Waals radius,340,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+97,Bk,atomic volume,16.71,cm3/mol,calculated,relative atomic mass / density,
 98,Cf,relative atomic mass,[251],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 98,Cf,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 98,Cf,melting point,1173.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1539,6 +1544,11 @@ Z,symbol,property,value,unit,status,source,note
 98,Cf,electron affinity,-97,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 98,Cf,year of discovery,1950,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 98,Cf,hazard class,radioactive,,,no stable isotope,
+98,Cf,metallic radius,169,pm,calculated,half the nearest-neighbour distance in lattice.js,
+98,Cf,ionic radius +3,95,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+98,Cf,ionic radius +4,82.1,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
+98,Cf,van der Waals radius,305,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+98,Cf,atomic volume,16.62,cm3/mol,calculated,relative atomic mass / density,
 99,Es,relative atomic mass,[252],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 99,Es,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 99,Es,melting point,1133.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1547,6 +1557,8 @@ Z,symbol,property,value,unit,status,source,note
 99,Es,electron affinity,-29,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 99,Es,year of discovery,1952,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 99,Es,hazard class,radioactive,,,no stable isotope,
+99,Es,van der Waals radius,270,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+99,Es,atomic volume,28.51,cm3/mol,calculated,relative atomic mass / density,
 100,Fm,relative atomic mass,[257],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 100,Fm,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 100,Fm,melting point,1800.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1565,6 +1577,7 @@ Z,symbol,property,value,unit,status,source,note
 102,No,first ionisation energy,639.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 102,No,electron affinity,-223,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 102,No,year of discovery,1965,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+102,No,ionic radius +2,110,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 103,Lr,relative atomic mass,[266],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 103,Lr,electronegativity,1.3,Pauling,estimate,"Pauling scale: Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; values as in WebElements / Wikipedia data page",
 103,Lr,melting point,1900.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",

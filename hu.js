@@ -306,7 +306,6 @@ window.HU_UI={
 // structural drawings
 'crystal, no separate molecules':'kristály, nincs külön molekula','the ion {0}':'az ion: {0}','the molecule {0}':'a molekula: {0}',
 // search, groups, hover card
-"Made by Claude Opus 5.5, reviewed by GPT Astra 6.3 and Gemini Neon. It may still contain errors.":"Claude Opus 5.5 készítette, GPT Astra 6.3 és Gemini Neon nézte át. Maradhattak benne hibák.",
 "The boiling point is not known, so the state counts as unknown from 10% above the melting point.":"A forráspont nem ismert, ezért a halmazállapot az olvadáspont felett 10%-kal már ismeretlennek számít.",
 "No matching elements":"Nincs találat",
 "Clear search":"Keresés törlése",
