@@ -1,5 +1,5 @@
 // Sources of the "First bonds" chapter in the stories, sentence by sentence: the names point to the list U. 0 means general knowledge, not confirmed yet.
-// Elements that are missing here have not been sourced yet. The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
+// The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
 window.BONDS_SRC=(()=>{const U={
  heh:'https://irsa.ipac.caltech.edu/data/SOFIA/docs/sites/default/files/Public/HEH.pdf',
  mpi:'https://www.mpifr-bonn.mpg.de/pressreleases/2019/5',
@@ -166,7 +166,66 @@ window.BONDS_SRC=(()=>{const U={
  au2:'https://www.newswise.com/articles/40-percent-of-the-worlds-gold-is-3-billion-years-old',
  au3:'https://oro.open.ac.uk/24319',
  cin:'https://en.wikipedia.org/wiki/Cinnabar',
- alm:'https://www.igme.es/patrimonio/LigMes/2022/Almaden.pdf'};
+ alm:'https://www.igme.es/patrimonio/LigMes/2022/Almaden.pdf',
+ hdg:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8713964',
+ h2s:'https://www.aanda.org/articles/aa/full_html/2019/04/aa34446-18/T4.html',
+ nhm:'https://earthwonders.com/guides/stibnite',
+ iod:'https://hal.archives-ouvertes.fr/hal-01228607',
+ tl1:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7029784',
+ tl2:'https://doi.org/10.1007/978-3-030-85889-6_56',
+ tl3:'https://www.mdpi.com/2075-163X/11/8/855',
+ pb1:'https://boris.unibe.ch/139830/8/Maltese2020_postprint.pdf',
+ pb2:'https://www3.ntu.edu.sg/CorpComms2/Documents/2026/04_Apr/earth_260415_lead.pdf',
+ galw:'https://en.wikipedia.org/wiki/Galena',
+ pb3:'https://link.springer.com/chapter/10.1007/978-3-031-27897-6_6',
+ bi1:'https://nora.nerc.ac.uk/id/eprint/532221/1/1-s2.0-S0169136822000300-main.pdf',
+ bi2:'https://mdpi.com/2673-4931/6/1/13',
+ radh:'https://en.wikipedia.org/wiki/Radiohalo',
+ atw:'https://en.wikipedia.org/wiki/Astatine',
+ who:'https://www.who.int/news-room/fact-sheets/detail/radon-and-health',
+ rnf:'https://en.wikipedia.org/wiki/Radon_difluoride',
+ frw:'https://en.wikipedia.org/wiki/Francium',
+ raw:'https://en.wikipedia.org/wiki/Radium_compounds',
+ ra1:'https://pubs.usgs.gov/fs/1999/0142/report.pdf',
+ ra2:'https://www.usgs.gov/publications/sulfate-reducing-bacteria-release-barium-and-radium-naturally-occurring-radioactive',
+ no1:'https://newscenter.lbl.gov/2025/08/04/new-technique-sheds-light-on-chemistry-at-the-bottom-of-the-periodic-table/',
+ no2:'https://www.chemistryworld.com/news/nobelium-becomes-heaviest-element-with-identified-compounds/4021982.article',
+ th1:'https://par.nsf.gov/servlets/purl/10534307',
+ heat:'https://theconversation.com/where-is-the-earths-heat-coming-from-2670',
+ paw:'https://en.wikipedia.org/wiki/Protactinium',
+ pa1:'https://www.mdpi.com/2073-4433/16/9/1018',
+ u1:'https://typeset.io/pdf/evolution-of-uranium-and-thorium-minerals-25l92al8w6.pdf',
+ npw:'https://en.wikipedia.org/wiki/Neptunium',
+ pu1:'https://openresearch-repository.anu.edu.au/items/85a8cd1e-25c2-4c24-a03d-aabb38a8fd6e',
+ amo:'https://en.wikipedia.org/wiki/Americium_dioxide',
+ cm1:'https://news.uchicago.edu/story/cosmochemists-find-evidence-rare-element-early-solar-system',
+ cm2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4783122',
+ bkc:'https://en.wikipedia.org/wiki/Berkelium_compounds',
+ bk2:'https://doi.org/10.1007/978-94-007-0211-0_10',
+ cf1:'https://edu.rsc.org/resources/on-this-day-dec-12--compounds-of-californium/11212.article',
+ cf2:'https://en.wikipedia.org/wiki/Californium(III)_oxychloride',
+ es1:'https://doi.org/10.1038/s41586-020-03179-3',
+ fmw:'https://en.wikipedia.org/wiki/Fermium',
+ md1:'https://pubmed.ncbi.nlm.nih.gov/17749069/',
+ lrw:'https://en.wikipedia.org/wiki/Lawrencium',
+ tac:'https://link.springer.com/doi/10.1007/978-3-642-37466-1_8',
+ rfw:'https://en.wikipedia.org/wiki/Rutherfordium',
+ dbw:'https://en.wikipedia.org/wiki/Dubnium',
+ db2:'https://doi.org/10.1038/nchem.2530',
+ sg1:'https://doi.org/10.1126/science.1255720',
+ bh1:'https://doi.org/10.1038/35024044',
+ hs1:'https://doi.org/10.1038/nature00980',
+ mtw:'https://en.wikipedia.org/wiki/Meitnerium',
+ dsw:'https://en.wikipedia.org/wiki/Darmstadtium',
+ rgw:'https://en.wikipedia.org/wiki/Roentgenium',
+ lvw:'https://en.wikipedia.org/wiki/Livermorium',
+ tsw:'https://en.wikipedia.org/wiki/Tennessine',
+ cn1:'https://doi.org/10.1038/nature05761',
+ nh1:'https://superheavies.uni-mainz.de/2024/11/04/heaviest-element-ever-chemically-studied/',
+ fl1:'https://doi.org/10.3389/fchem.2022.976635',
+ og1:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7814676',
+ og2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6790653',
+ ogw:'https://en.wikipedia.org/wiki/Oganesson'};
 const S=`
 H heh / star1 / ice
 He heh mpi / mpi / he
@@ -183,8 +242,8 @@ Mg fors / brid
 Al cai cond / fsp clay
 Si zoo / sil / zir
 P pn po / schr / 0
-S 0 / scor / vent
-Cl hcl / 0 / hal
+S h2s / scor / vent
+Cl hcl / hdg / hal
 Ar crab / 0
 K cond2 / fsp / ill
 Ca cai / lime
@@ -218,9 +277,9 @@ Ag ag1 / agn
 Cd cd1 / cd2
 In in1 in2
 Sn sn1 sn2
-Sb sbo stb / 0
+Sb sbo stb / nhm
 Te te1 / te2 te3
-I 0 / kel
+I iod / kel
 Xe xe1 / xe2 xe3
 Cs csw / lct
 Ba 0 / ba1 ba2
@@ -247,5 +306,43 @@ Os rmn / osw
 Ir rmn cond2 / ir1 ir2
 Pt hse / pt1 pt2 pt3
 Au 0 / au1 / 0 / au2 au3
-Hg cin / alm`;
+Hg cin / alm
+Tl tl1 tl2 / tl3
+Pb pb1 pb2 / galw / pb3
+Bi bi1 bi2
+Po 0 / radh
+At atw / atw
+Rn who / rnf
+Fr frw / frw
+Ra raw / ra1 ra2
+Ac 0 / no1
+Th th1 / mzw heat
+Pa paw / pa1
+U u1 / u1 / okl
+Np 0 / npw
+Pu pu1 / pu1
+Am 0 / amo
+Cm cm1 cm2
+Bk 0 / bkc bk2
+Cf 0 / cf1 cf2
+Es 0 / es1
+Fm fmw / fmw
+Md md1 / md1
+No no1 / no2
+Lr lrw
+Rf tac / rfw
+Db tac / dbw db2
+Sg sg1 / sg1
+Bh bh1 / bh1
+Hs hs1 / hs1
+Mt mtw / mtw
+Ds dsw / dsw
+Rg rgw / rgw
+Lv lvw / lvw
+Ts tsw / tsw
+Cn cn1 / cn1
+Nh nh1
+Fl fl1 / fl1
+Mc nh1
+Og og1 og2 / ogw`;
 return Object.fromEntries(S.trim().split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1).split(' / ').map(x=>x==='0'?[]:x.split(' ').map(k=>U[k]))]}))})();

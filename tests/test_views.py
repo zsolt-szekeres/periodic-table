@@ -133,7 +133,7 @@ def test_chapter_sources_stand_after_their_sentences(open_page, lang, name, chap
     rows = page.evaluate('''([name,chapter])=>Object.entries(window[name]).map(([s,L])=>{const e=TEST.E.find(e=>e.s===s);document.querySelector(`.tile[data-z="${e.z}"]`).click();
       const d=[...document.querySelectorAll('#sto .story>div')].filter(x=>x.querySelector('h4 .mk0'))[chapter];
       return[s,(d.querySelector('.mk0').textContent.match(/\\d+/g)||[]).map(Number).sort((a,b)=>a-b),d.querySelectorAll('sup').length,d.querySelectorAll('sup a').length,L.length,L.filter(x=>x.length).length,L.flat().length]})''', [name, chapter])
-    assert len(rows) == (80 if name == 'BONDS_SRC' else 118)
+    assert len(rows) == 118
     for symbol, label, marks, links, sentences, sourced, listed in rows:
         assert (symbol, marks, links) == (symbol, sourced, listed)
         assert (symbol, label) == (symbol, [] if sourced in (0, sentences) else [sourced, sentences])
