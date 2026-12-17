@@ -26,6 +26,7 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 - `economy.js`: the economic role of each element today and prices of December 2026 (form, source and date for each)
 - `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook), and calculated radial functions (loaded when first needed)
 - `tools/`: the atomic LDA solver (Schrödinger and Dirac) that produced the orbitals
+- `similar.js`: the search for similar elements (measured properties only; group and period left out)
 - `analysis.js`: the scatter plot and the bond map (van Arkel–Ketelaar)
 - `compounds.js`: example compounds for each oxidation state
 - `structures.js`: structural drawings of the example compounds

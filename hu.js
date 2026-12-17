@@ -289,6 +289,7 @@ window.HU_UI={
 'Sun and Earth':'Nap és Föld','Today':'Ma',
 'Made by: {0}':'Így keletkezett: {0}',
 'Written by Claude from general knowledge, except where a source is linked. Not medical advice.':'Claude írta általános ismeretek alapján, kivéve ahol forráshivatkozás áll. Nem orvosi tanács.',
+'Similar elements':'Hasonló elemek',
 'In the living world':'Az élővilágban',
 'Sources':'Források',
 // structural drawings
