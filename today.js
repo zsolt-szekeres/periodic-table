@@ -40,6 +40,25 @@ window.TODAY_SRC=(()=>{const U={
  r48:'https://periodic-table.rsc.org/element/48/cadmium',
  r49:'https://periodic-table.rsc.org/element/49/indium',
  r50:'https://periodic-table.rsc.org/element/50/tin',
+ r55:'https://periodic-table.rsc.org/element/55/caesium',
+ r56:'https://periodic-table.rsc.org/element/56/barium',
+ r57:'https://periodic-table.rsc.org/element/57/lanthanum',
+ r58:'https://periodic-table.rsc.org/element/58/cerium',
+ r59:'https://periodic-table.rsc.org/element/59/praseodymium',
+ r60:'https://periodic-table.rsc.org/element/60/neodymium',
+ r61:'https://periodic-table.rsc.org/element/61/promethium',
+ r62:'https://periodic-table.rsc.org/element/62/samarium',
+ r63:'https://periodic-table.rsc.org/element/63/europium',
+ r64:'https://periodic-table.rsc.org/element/64/gadolinium',
+ r65:'https://periodic-table.rsc.org/element/65/terbium',
+ r66:'https://periodic-table.rsc.org/element/66/dysprosium',
+ r68:'https://periodic-table.rsc.org/element/68/erbium',
+ r72:'https://periodic-table.rsc.org/element/72/hafnium',
+ r73:'https://periodic-table.rsc.org/element/73/tantalum',
+ r74:'https://periodic-table.rsc.org/element/74/tungsten',
+ r78:'https://periodic-table.rsc.org/element/78/platinum',
+ r79:'https://periodic-table.rsc.org/element/79/gold',
+ r80:'https://periodic-table.rsc.org/element/80/mercury',
  jw:'https://en.wikipedia.org/wiki/James_Webb_Space_Telescope',
  bo:'https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/',
  map:'https://en.wikipedia.org/wiki/Modified_atmosphere',
@@ -96,7 +115,27 @@ window.TODAY_SRC=(()=>{const U={
  oio:'https://ods.od.nih.gov/factsheets/Iodine-Consumer/',
  iow:'https://en.wikipedia.org/wiki/Iodine',
  xew:'https://en.wikipedia.org/wiki/Xenon',
- xal:'https://en.wikipedia.org/wiki/Xenon_arc_lamp'};
+ xal:'https://en.wikipedia.org/wiki/Xenon_arc_lamp',
+ agr:'https://doi.org/10.1016/j.wasman.2025.114867',
+ cdt:'https://www.atsdr.cdc.gov/toxfaqs/tfacts5.pdf',
+ sbp:'https://doi.org/10.1016/j.watres.2007.07.048',
+ gst:'https://en.wikipedia.org/wiki/GeSbTe',
+ ban:'https://doi.org/10.1016/j.scitotenv.2010.05.022',
+ smm:'https://en.wikipedia.org/wiki/Samarium–cobalt_magnet',
+ smd:'https://en.wikipedia.org/wiki/Samarium–neodymium_dating',
+ hol:'https://doi.org/10.1016/j.eururo.2024.01.011',
+ how:'https://en.wikipedia.org/wiki/Holmium',
+ tmw:'https://en.wikipedia.org/wiki/Thulium',
+ ybw:'https://en.wikipedia.org/wiki/Ytterbium',
+ olc:'https://en.wikipedia.org/wiki/Optical_lattice_clock',
+ lso:'https://doi.org/10.1088/0031-9155/49/18/008',
+ luw:'https://en.wikipedia.org/wiki/Lutetium',
+ col:'https://en.wikipedia.org/wiki/Coltan',
+ cml:'https://en.wikipedia.org/wiki/Conflict_minerals_law',
+ rew:'https://en.wikipedia.org/wiki/Rhenium',
+ osw:'https://en.wikipedia.org/wiki/Osmium',
+ irw:'https://en.wikipedia.org/wiki/Iridium',
+ hgf:'https://en.wikipedia.org/wiki/Mercury_in_fish'};
 const S=`
 H r1 / r1
 He r2 / r2
@@ -144,12 +183,38 @@ Tc r43
 Ru r44 / r44
 Rh r45 / pla
 Pd r46
-Ag r47 / 0
-Cd r48 / 0
+Ag r47 / agr
+Cd r48 / cdt
 In r49 / r49
 Sn r50 / r50
-Sb sbw / 0
-Te tew / 0
+Sb sbw / sbp
+Te tew / gst
 I oio / iow
-Xe xew xal`;
+Xe xew xal
+Cs r55 / r55
+Ba r56 / ban
+La r57
+Ce r58 / r58
+Pr r59
+Nd r60 / r60
+Pm r61
+Sm r62 smm / r62 / smd
+Eu r63 / r63
+Gd r64 / r64
+Tb r65 / r65
+Dy r66 / r66
+Ho hol how / how
+Er r68 / r68
+Tm tmw
+Yb ybw / olc
+Lu lso luw / luw
+Hf r72 / r72
+Ta r73 / col cml
+W r74 / r74
+Re rew
+Os osw
+Ir irw
+Pt r78 / r78
+Au r79 / r79 / r79
+Hg r80 / hgf`;
 return Object.fromEntries(S.trim().split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1).split(' / ').map(x=>x==='0'?[]:x.split(' ').map(k=>U[k]))]}))})();
