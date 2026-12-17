@@ -132,7 +132,7 @@ def test_history_sources_stand_after_their_sentences(open_page, lang):
     rows = page.evaluate('''()=>Object.entries(window.HISTORY_SRC).map(([s,L])=>{const e=TEST.E.find(e=>e.s===s);document.querySelector(`.tile[data-z="${e.z}"]`).click();
       const d=[...document.querySelectorAll('#sto .story>div')].filter(x=>x.querySelector('h4 .mk0'))[2];
       return[s,(d.querySelector('.mk0').textContent.match(/\\d+/g)||[]).map(Number).sort((a,b)=>a-b),d.querySelectorAll('sup').length,d.querySelectorAll('sup a').length,L.length,L.filter(x=>x.length).length,L.flat().length]})''')
-    assert len(rows) == 39
+    assert len(rows) == 110
     for symbol, label, marks, links, sentences, sourced, listed in rows:
         assert (symbol, marks, links) == (symbol, sourced, listed)
         assert (symbol, label) == (symbol, [] if sourced == sentences else [sourced, sentences])
