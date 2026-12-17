@@ -17,7 +17,7 @@ return{
  Ni:[[p+'PMC12415668/'],['https://www.gov.uk/government/publications/nickel-properties-incident-management-and-toxicology/nickel-toxicological-overview'],[p+'PMC7849985/']],
  Cu:[[o+'Copper-Consumer/'],['https://www3.epa.gov/pesticides/chem_search/ppls/082012-00006-20100209.pdf'],['https://www.niddk.nih.gov/health-information/liver-disease/wilson-disease']],
  Zn:[[o+'Zinc-Consumer/'],[o+'Zinc-Consumer/'],[o+'Zinc-Consumer/']],
- As:[[w+'arsenic','https://www.cancer.gov/about-cancer/causes-prevention/risk/substances/arsenic'],['https://meetingorganizer.copernicus.org/EGU25/EGU25-6274.html','https://core.ac.uk/download/83550709.pdf']],
+ As:[[w+'arsenic','https://www.cancer.gov/about-cancer/causes-prevention/risk/substances/arsenic'],['https://meetingorganizer.copernicus.org/EGU25/EGU25-6274.html']],
  Se:[[o+'Selenium-Consumer/'],[o+'Selenium-HealthProfessional/']],
  I:[[o+'Iodine-HealthProfessional/'],[o+'Iodine-Consumer/'],['https://my.clevelandclinic.org/health/treatments/radioactive-iodine-therapy','https://medlineplus.gov/ency/article/007702.htm']],
  Hg:[[w+'mercury-and-health'],['https://www.env.go.jp/en/chemi/hs/minamata2002/summary.html','https://apjjf.org/eric-johnston/1994/article'],[w+'mercury-and-health']],
