@@ -223,7 +223,7 @@ window.HU_UI={
 'Boiling point, K':'Forráspont, K','4 helium':'4 hélium','6203 tungsten':'6203 volfrám','At normal pressure. Carbon and arsenic sublime; their sublimation point is used.':'Normál nyomáson. A szén és az arzén szublimál; náluk a szublimációs pont szerepel.',
 // section bar, estimates, sources
 'type not given in the source':'a forrás nem közli a módját','not given':'nem közölt','Sections':'Szakaszok',
-'Story':'Sztori','Facts':'Jellemzők',
+'Story':'Sztori',
 'Lattice':'Rács',
 'Atom':'Atom',
 'Oxidation':'Oxidáció',
@@ -485,6 +485,19 @@ window.HU_UI={
 'Properties':'Tulajdonságok','Atomic mass':'Atomtömeg','Covalent radius':'Kovalens sugár','Boiling point':'Forráspont',"Earth's crust":'Földkéreg','Made in':'Keletkezés','Discovered':'Felfedezés éve',
 
 // levels
+"only weakly":"csak gyengén",
+"The story of each element":"Minden elemnek van sztorija",
+"How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.":"Hogyan született, hogyan talált rá az első társaira, és mire használták az emberek. Kattints egy elemre, és elolvashatod a sztoriját.",
+"Read: {0}":"Megnyitás: {0}",
+"Close":"Bezárás",
+"How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.":"Milyen erősen húzza magához az atom a közös elektronokat egy kötésben. A sötétek erősen húzzák, a világosak könnyen elengedik. Egy világos és egy sötét atomból gyakran só lesz, mint a nátriumból és a klórból a konyhasó.",
+"Pull on shared electrons":"Mennyire húzza a közös elektronokat?",
+"very strong":"nagyon erősen",
+"strong":"erősen",
+"medium":"közepesen",
+"fluorine pulls hardest (3.98), caesium among the least (0.79)":"legerősebben a fluor (3,98), a leggyengébbek közé tartozik a cézium (0,79)",
+"Some of its compounds":"Néhány vegyülete",
+"none under normal conditions":"normál körülmények között nincs",
 "{0} g per litre":"{0} g literenként","yes, but less well than metals":"igen, de a fémeknél gyengébben","{0} grams in a tonne of rock":"{0} gramm egy tonna kőzetben","{0} milligrams in a tonne of rock":"{0} milligramm egy tonna kőzetben","only traces":"csak nyomokban",
 "it would float on water, if it did not react with it at once":"úszna a vízen, ha nem lépne vele azonnal reakcióba",
 "Level of detail":"Részletesség",

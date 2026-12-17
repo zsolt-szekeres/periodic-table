@@ -12,7 +12,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 
 ## Links
 
-The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`. `level=beginner` or `level=advanced` sets the level of detail, `tab=story` opens the story.
+The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`. `level=beginner` or `level=advanced` sets the level of detail, `view=story` opens the story.
 
 ## Files
 

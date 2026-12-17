@@ -200,7 +200,14 @@ aside section{scroll-margin-top:60px}
 .qk{border-radius:6px;padding:1px 7px;color:#16181c}.qk.yes{background:#ffb48a}.qk.weak{background:#f0cf6a}.qk.no{background:#c9ccd3}
 .more{display:grid;gap:6px;background:var(--bg);border-radius:12px;padding:14px}.more p{margin:0}.more .sm{min-height:40px;justify-self:start}
 .sn:has(>:nth-child(2):last-child){justify-content:flex-start;gap:14px}
-.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px}.ptabs button{border:0;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;min-height:42px;border-radius:9px;cursor:pointer}.ptabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+#sto{position:fixed;z-index:30;top:12px;right:12px;bottom:12px;width:clamp(560px,60vw,1040px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 50px #0005;padding:0 26px 22px;container-type:inline-size}
+#sto:focus{outline:none}#sto:focus-visible{outline:3px solid #4b7bff;outline-offset:-3px}
+.sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--panel);margin:0 -26px;padding:16px 26px 14px;border-bottom:1px solid var(--line)}
+.sh .bt{width:62px;height:62px;padding:6px 8px;border-radius:12px;font-size:12px}.sh .bt b{font-size:26px}.sh h2{margin:0;font-size:30px;line-height:1.1}.sh p{margin:2px 0 0;color:var(--mute)}.sh>button{margin-left:auto;width:46px;min-height:46px;font-size:18px;padding:0}
+.sb{display:grid;gap:22px;padding:20px 0 24px}.sb .hero{margin:0}.sb .story{display:grid;gap:18px}.sb .story>div>h4{font-size:17px;margin-bottom:4px}.sb .story>div>p{font-size:17px;line-height:1.6;max-width:62ch}
+@container(min-width:680px){.sb{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.sp{position:sticky;top:112px}.sb .hero img{aspect-ratio:4/5;max-height:none}}
+@media(max-width:700px){#sto{inset:0;width:auto;border:0;border-radius:0;padding:0 16px 20px}.sh{margin:0 -16px;padding:10px 16px}html:has(#sto:not([hidden])){overflow:hidden}}
+#stoB{justify-self:start}#sto>.nav{position:sticky;bottom:-22px;z-index:2;background:var(--panel);margin:0 -26px -22px;padding:12px 26px 16px;border-top:1px solid var(--line)}@media(max-width:700px){#sto>.nav{bottom:-20px;margin:0 -16px -20px;padding:10px 16px 14px}}
 #trend{min-width:717px;margin-top:22px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
 #trend svg text{font:500 11.5px Figtree,sans-serif;fill:var(--mute)}#trend .nm{font-weight:700;fill:var(--ink)}#trend .nm.s{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
@@ -225,7 +232,7 @@ aside section{scroll-margin-top:60px}
 </header>
 <div class="bar0">
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="story" data-i>Story</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="rad" data-i>Atomic radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button></div></div>
@@ -237,6 +244,7 @@ aside section{scroll-margin-top:60px}
 <main>
   <div class="wrap"><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info" aria-live="polite"></aside>
+  <section id="sto" role="dialog" aria-labelledby="stoH" tabindex="-1" hidden></section>
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
@@ -447,8 +455,8 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
-const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,en:2,ie:2,ea:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
-let pane='facts',level=2;try{level=+localStorage.getItem('pt-level')||2}catch(e){}if(![1,2,3].includes(level))level=2;
+const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,ie:2,ea:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+let stoOpen=false,level=1;try{level=+localStorage.getItem('pt-level')||1}catch(e){}if(![1,2,3].includes(level))level=1;
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
@@ -562,6 +570,8 @@ const MODES={
     tile:e=>({bg:stateEst(e,T)?`repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),${STATE[state(e,T)]}`:STATE[state(e,T)],cls:''}),val:e=>tr(state(e,T))+(stateEst(e,T)?'?':'')},
   photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo. Hatched ones were never made in visible amounts, or no free photo exists. Click any element for its photos in each phase.',Object.keys(PH).length)}</p>`,
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
+  story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
+    tile:e=>MODES.photo.tile(e),val:e=>e.name},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.')}</p>`,
     tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
   ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
@@ -569,7 +579,7 @@ const MODES={
     val:e=>{const c=e.oxC,l=c.map(oxs);return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):c.length<3?l.join(' '):`${l[0]}…${l[l.length-1]}`},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
   redox:H({t:'Standard reduction potential, volts',S:DIV,get:e=>e.E0,f:v=>(v+3.1)/6,lo:'−3.04 lithium: gives electrons away',hi:'+2.87 fluorine: grabs them',note:'Each element can reduce the oxidised forms of those to its right and oxidise the reduced forms of those to its left. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.',fmt:sgn}),
-  en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',note:'Rises to the upper right; grey means no value.',fmt:v=>fmt(v)}),
+  en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
@@ -609,7 +619,7 @@ function rank(e,qs){
 const UNIT={exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
-  const M=MODES[mode];if(mode==='photo')return'';
+  const M=MODES[mode];if(mode==='photo'||mode==='story')return'';
   let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
@@ -970,11 +980,15 @@ function plainProps(e){
   if(e.d!=null){const x=e.d;add('Density',x<.01?tr('{0} g per litre',dec(+(x*1000).toPrecision(3))):fmtD(x)+' g/cm³',x<.01?tr(x<.0011?'a gas lighter than air':x<.00135?'a gas about as heavy as air':'a gas heavier than air'):x<.98?tr(e.cat==='a'?'it would float on water, if it did not react with it at once':'it would float on water'):tr('{0} times as heavy as the same amount of water',dec(x<10?x.toFixed(1):String(Math.round(x)))))}
   if(e.rhoF||e.rho)add('Conducts electricity',tr(e.rho?(e.rho<30?'very well':e.rho<250?'yes':e.metal?'yes, but poorly for a metal':'yes, but less well than metals'):e.rhoF==='s'?'a little (semiconductor)':'no'));
   if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
+  if(e.en!=null)add('Pull on shared electrons',tr(e.en>=3?'very strong':e.en>=2.3?'strong':e.en>=1.6?'medium':'only weakly')+` (${dec(e.en)})`,tr('fluorine pulls hardest (3.98), caesium among the least (0.79)'));
+  {const D=DAILY[e.s],c=[...new Set((e.oxC.some(v=>v)?e.oxC:e.oxA).filter(v=>v).flatMap((v,i,a)=>oxEx(e.s,v).slice(0,a.length>2?1:2)))].slice(0,3);if(D)add('Some of its compounds',D.map(([f,a,b])=>`${chem(f)} (${lang==='hu'?b:a})`).join('<br>'));else if(c.length)add('Some of its compounds',c.map(chem).join(', '));else if(e.cat==='g'&&e.z<118)add('Some of its compounds',tr('none under normal conditions'))}
   if(e.crust!=null)add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust));
   add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
   add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));add('Weight of one atom',dec(e.mass)+' u',tr('hydrogen, the lightest, weighs 1'));
   return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl></section>`;
 }
+// everyday compounds: formula, English, Hungarian
+const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","salétrom"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue crystals","kék kristály (rézgálic)"]],"Zn":[["ZnO","in sun cream","naptejben"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
 const moreBox=()=>level>2?'':`<section class="full more"><p>${tr(level<2?'Want to go deeper? The intermediate level adds crystal lattices, orbitals, oxidation states, isotopes and trend graphs.':'Want to go deeper? The advanced level adds measured excited states, term symbols, relativistic effects and notes for calculations.')}</p><button type="button" class="sm" id="lvup">${tr(level<2?'Switch to intermediate':'Switch to advanced')}</button></section>`;
 function show(){
   const P=PH[E[sel-1].s]||[];
@@ -983,8 +997,7 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
-  <div class="ptabs full" role="tablist" aria-label="${e.name}">${[['facts','Facts'],['story','Story']].map(([k,n])=>`<button type="button" role="tab" id="tab-${k}" data-pane="${k}" aria-selected="${pane===k}" aria-controls="info" tabindex="${pane===k?0:-1}">${tr(n)}</button>`).join('')}</div>
-  ${pane==='story'?`<section class="full">${heroFig(e,P,tc)}</section>${storyFig(e)}`:`<nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
+  <nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${mode==='lat'||level<2?'':latFig(e)}
@@ -1013,16 +1026,33 @@ function show(){
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
    <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>`}
-  ${moreBox()}`}
+  ${moreBox()}
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
   const step=d=>{pick(sel+d);if(!inner())info.scrollIntoView({block:'start'})};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   const ps=$('pair');if(ps)ps.onchange=()=>{pair=+ps.value;pairSet=true;show();sync()};
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{hero=+b.dataset.p;al=null;show()});
   info.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{al=+b.dataset.a;hero=ALLO[e.s][al][2];const i=(LT.D[e.s]||[]).findIndex(o=>o.name===ALLO[e.s][al][0]);if(i>=0)lv=i;show()});
-  latWire(e);oxWire(e);QU.wire(e);{const T=[...info.querySelectorAll('[data-pane]')];T.forEach((b,i)=>{b.onclick=()=>setPane(b.dataset.pane);b.onkeydown=v=>{if(v.key==='ArrowLeft'||v.key==='ArrowRight'){v.preventDefault();setPane(T[1-i].dataset.pane);info.querySelector('[data-pane][aria-selected=true]').focus()}}})}{const u=$('lvup');if(u)u.onclick=()=>{setLevel(level+1);$('level').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}isoWire(e);secWire();
+  latWire(e);oxWire(e);QU.wire(e);{const u=$('lvup');if(u)u.onclick=()=>{setLevel(level+1);$('level').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}isoWire(e);secWire();
   if(foc&&$(foc))$(foc).focus();
+  stoDraw();
 }
+// The story window: covers the right side of the screen (all of it on a phone) while the Story view is open
+let stoZ=0;
+function stoDraw(){
+  const s=$('sto'),on=mode==='story'&&stoOpen,was=!s.hidden,foc=s.contains(document.activeElement)?document.activeElement.id:null;
+  const b=$('stoB');if(b){b.textContent=tr('Read: {0}',E[sel-1].name);b.onclick=()=>{stoOpen=true;stoDraw();s.focus()}}
+  s.hidden=!on;if(!on)return;
+  const e=E[sel-1];
+  s.innerHTML=`<div class="sh"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b></div><div><h2 id="stoH">${e.name}</h2><p>${tr(CATS[e.cat])}</p></div><button class="sm" id="stoX" aria-label="${tr('Close')}">✕</button></div>
+  <div class="sb"><div class="sp">${heroFig(e,PH[e.s]||[],298)}</div>${storyFig(e)}</div>
+  <div class="nav"><button class="sm" id="stoP"${e.z===1?' disabled':''}>← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="stoN"${e.z===118?' disabled':''}>${e.z<118?E[e.z].name:''} →</button></div>`;
+  $('stoX').onclick=stoClose;$('stoP').onclick=()=>pick(sel-1);$('stoN').onclick=()=>pick(sel+1);
+  if(stoZ!==e.z||!was)s.scrollTop=0;stoZ=e.z;
+  if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});else if(foc)s.focus({preventScroll:true});
+}
+function stoClose(){const inside=$('sto').contains(document.activeElement);stoOpen=false;stoDraw();if(inside)tiles[sel-1].focus({preventScroll:true})}
+document.addEventListener('keydown',v=>{if(v.key==='Escape'&&stoOpen&&mode==='story')stoClose()});
 const SECLV={lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
 const SECT=[['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
@@ -1040,7 +1070,7 @@ function secWire(){
 info.addEventListener('scroll',secMark,{passive:true});addEventListener('scroll',secMark,{passive:true});
 const panelTop=()=>{info.scrollTop=0;secMark()};
 function pick(z,focus){
-  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;paint();show();panelTop();
+  if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;if(mode==='story')stoOpen=true;paint();show();panelTop();
   if(focus)tiles[z-1].focus();
 }
 
@@ -1074,9 +1104,8 @@ function setLevel(n){
   levelUI();drawKey();paint();show();panelTop();
 }
 $('level').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setLevel(+b.dataset.lv)});
-function setPane(k){pane=k;show();panelTop();sync()}
-function setMode(m){mode=m;if(['lat','ox','iso'].includes(m)||QU.on(m))pane='facts';QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
-$('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)});
+function setMode(m){mode=m;stoOpen=m==='story';QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
+$('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){setMode(b.dataset.m);if(mode==='story')$('sto').focus()}});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));
 q.addEventListener('input',paint);
 $('noresB').addEventListener('click',()=>{q.value='';paint();q.focus()});
@@ -1086,8 +1115,7 @@ q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.val
 const SITE='https://zsolt-szekeres.github.io/periodic-table/';
 let pairSet=false;
 function toHash(){
-  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level!==2?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
-  if(pane==='story')o.push('tab=story');
+  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF}[mode];
   if(mode==='state'||mode==='look')o.push('t='+T);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
@@ -1107,13 +1135,13 @@ function fromHash(){
   for(const t of h.split('&')){const i=t.indexOf('=');if(i<0)name=name||t;else P[t.slice(0,i)]=t.slice(i+1)}
   const e=find(name),n=(k,a,b)=>/^\d+$/.test(P[k]||'')?Math.min(b,Math.max(a,+P[k])):null;
   if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}
-  pane=P.tab==='story'?'story':'facts';
+  if(P.tab==='story')P.view='story'; // an older form of the link
   // a link without a level still opens what it points to
   if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;
   if(P.quantum==='excited'||P.quantum==='calc')level=3;
   if(Object.hasOwn(MODES,P.view||'')){
     level=Math.max(level,need(P.view));
-    mode=P.view;catF=latF=oxF=magF=null;isoAll=mode==='iso'&&P.all==='1';
+    mode=P.view;stoOpen=mode==='story';catF=latF=oxF=magF=null;isoAll=mode==='iso'&&P.all==='1';
     const o=P.only;
     if(o!=null){
       if(mode==='cat'&&Object.hasOwn(CATS,o))catF=o;
