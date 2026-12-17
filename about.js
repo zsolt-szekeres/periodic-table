@@ -3,7 +3,7 @@ window.ABOUT={en:`
 <h3>What this is</h3>
 <p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It has three levels of detail: beginner, intermediate and advanced. It is free, and its code and data are public on <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHub</a>.</p>
 <h3>Who made it</h3>
-<p>Zsolt Szekeres directed the project. Claude Opus 5.5, an AI model, wrote the code and the texts and compiled the data. Two other AI models reviewed it: GPT Astra 6.3 tested the live page and its data for consistency; Gemini Neon first read only its text, and later checked the code, the data and the pictures. It may still contain errors: no chemist or physicist has checked it as a whole, so please do not use it as your only source for anything that matters.</p>
+<p>Zsolt Szekeres directed the project. Claude Opus 5.5, an AI model, wrote the code and the texts and compiled the data. Two other AI models reviewed it: GPT Astra 6.3, working in ChatGPT, tested the live page and its data for consistency; Gemini Neon first read only the page's text, and later, working in the Antigravity CLI, checked the code, the data and the pictures. It may still contain errors: no chemist or physicist has checked it as a whole, so please do not use it as your only source for anything that matters.</p>
 <h3>Where the data come from</h3>
 <p>In December 2026 every number was compared with a published table, element by element. <a href="https://github.com/zsolt-szekeres/periodic-table/blob/main/sources.csv" target="_blank" rel="noopener">The full list</a> gives value, unit, source and remarks for more than 1,500 figures.</p>
 <dl>
@@ -62,7 +62,7 @@ hu:`
 <h3>Mi ez?</h3>
 <p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Három részletességi szintje van: kezdő, középhaladó és haladó. Ingyenes, a kódja és az adatai nyilvánosak a <a href="https://github.com/zsolt-szekeres/periodic-table" target="_blank" rel="noopener">GitHubon</a>.</p>
 <h3>Ki készítette?</h3>
-<p>A projektet Szekeres Zsolt irányította. A kódot és a szövegeket a Claude Opus 5.5 nevű mesterséges intelligencia írta, és az adatokat is az gyűjtötte össze. Két másik MI-modell nézte át: a GPT Astra 6.3 az élő oldalt és az adatok összhangját vizsgálta, a Gemini Neon először csak a szövegét olvasta, később a kódot, az adatokat és a képeket is ellenőrizte. Maradhattak benne hibák: egészében sem kémikus, sem fizikus nem ellenőrizte, ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
+<p>A projektet Szekeres Zsolt irányította. A kódot és a szövegeket a Claude Opus 5.5 nevű mesterséges intelligencia írta, és az adatokat is az gyűjtötte össze. Két másik MI-modell nézte át: a GPT Astra 6.3 a ChatGPT-ben futva az élő oldalt és az adatok összhangját vizsgálta, a Gemini Neon először csak az oldal szövegét olvasta, később az Antigravity CLI-ben futva a kódot, az adatokat és a képeket is ellenőrizte. Maradhattak benne hibák: egészében sem kémikus, sem fizikus nem ellenőrizte, ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
 <h3>Honnan vannak az adatok?</h3>
 <p>2026 decemberében minden számot elemenként összevetettünk egy közzétett táblázattal. <a href="https://github.com/zsolt-szekeres/periodic-table/blob/main/sources.csv" target="_blank" rel="noopener">A teljes lista</a> több mint 1500 adathoz adja meg az értéket, a mértékegységet, a forrást és a megjegyzéseket (angolul).</p>
 <dl>
