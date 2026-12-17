@@ -215,6 +215,14 @@ aside section{scroll-margin-top:60px}
 #about{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 12px;font-size:15px;line-height:1.55;scroll-margin-top:12px}
 #about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt ul{padding-left:20px}#abt a{color:inherit}
 #abt dt,#abt dd{margin:0;padding:3px 0;line-height:1.5}#abt dt{font-weight:700}#abt dd{font-weight:400}.made .lk{font-size:inherit;font-weight:500;min-height:24px}
+#ana{display:grid;gap:10px;margin-bottom:16px}.ac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.af{display:grid;gap:2px;font-size:13px;color:var(--mute)}.af select{font-size:15px;min-width:130px}.ac .row{align-items:center}
+.av svg{display:block;max-width:100%;height:auto;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.av.on svg{touch-action:none;cursor:crosshair}
+.av text{font:500 12px Figtree,sans-serif;fill:var(--mute);pointer-events:none}.av .at{font-size:13px;fill:var(--ink)}.av .g{stroke:var(--line);fill:none}.av .bgr{fill:var(--panel);opacity:.55}.av .ln{fill:none;stroke:var(--mute);opacity:.55}.av .fit{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;opacity:.65}.av .rf{fill:var(--ink)}
+.av circle{stroke:var(--bg);stroke-width:1.2}.av g[data-z] text{text-anchor:middle;font-weight:700;font-size:10.5px;fill:var(--tink)}.av g[data-z] text.h{fill:var(--ink)}.av .nl text{display:none}.av .nl.hv text{display:inline}.av .nl circle{opacity:.85}.av .dim{opacity:.16}.av g.sel circle{stroke:var(--ink)!important;stroke-width:2.6!important}.av g.hv circle{stroke:var(--ink)!important;stroke-width:2!important}.av .br{fill:#4b7bff22;stroke:#4b7bff;stroke-width:1.5}
+.av .tri{fill:none;stroke:var(--mute);stroke-width:1.2}.av .fl{font-weight:600;font-size:12px;fill:var(--ink)}.av .cn{font-weight:800;font-size:14px;letter-spacing:.06em;fill:var(--ink);opacity:.75}.av .pm circle{fill:none;stroke:var(--ink);stroke-width:2.4}.av .pm path{stroke:var(--ink);stroke-dasharray:2 4;fill:none}.av .pm{pointer-events:none}
+.ai{display:grid;gap:8px}.ai p{margin:0;max-width:80ch}.ai .lk{font-weight:500}.ai .note b{color:var(--ink)}
+#pt.mini .tile{aspect-ratio:1.75/1;padding:1px;justify-content:center;align-items:center}#pt.mini .tile .z,#pt.mini .tile .v{display:none}#pt.mini .tile .s{font-size:14px}#pt.mini #key{padding:0 10px}#pt.mini .ph{font-size:11px;border-width:1px;line-height:1}#pt.mini .ax{line-height:14px}
+@media(max-width:700px){#ana{position:sticky;left:0;width:calc(100vw - 2*max(16px,3vw) - 4px)}.af{flex:1 1 40%}.af select{width:100%;min-width:0}}
 #mgt{display:none}
 /* tablets and small laptops: views in two short rows, details beside the table or right under it */
 @media(min-width:701px) and (max-width:1400px){
@@ -224,7 +232,7 @@ header{padding:14px 16px 6px;gap:8px 16px;align-items:center}header>div:first-ch
 #modes{display:block;padding:4px;border-radius:0 0 12px 12px}.mg{display:none;padding:0;margin:0;border:0}.mg.on{display:block}.mg>span{display:none}.mg>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mg button{flex:none;white-space:nowrap}
 main{padding:6px 16px 28px;gap:16px}#pt,#trend{min-width:680px}.tile{padding:3px}.wrap{padding:4px 0 8px}#trend{margin-top:14px}#credits,#about{padding-left:16px;padding-right:16px}}
 @media(min-width:1080px) and (max-width:1400px){main{grid-template-columns:minmax(0,1fr) clamp(320px,30vw,400px)}aside{padding:16px}.sn{top:-16px;margin:0 -16px;padding:2px 6px}.sn button{padding:0 3px}header .made{order:3;width:100%}.tools{justify-content:flex-end}.tools #q{flex:0 1 230px}}
-@media(min-width:701px) and (max-width:1079px){header .made{flex:1 1 300px}.tools{width:100%}.wrap{display:contents}#pt{order:1}#trend{order:3;margin-top:4px}
+@media(min-width:701px) and (max-width:1079px){header .made{flex:1 1 300px}.tools{width:100%}.wrap{display:contents}#ana{order:0;margin:0}#pt{order:1}#trend{order:3;margin-top:4px}
 aside{order:2;position:sticky;top:8px;height:max(460px,calc(100vh - 56vw - 60px));height:max(460px,calc(100dvh - 56vw - 60px));max-height:none;overscroll-behavior:auto;align-content:start;grid-auto-rows:max-content}
 #info>section:nth-child(3){grid-area:3/1}#info>section:has(>.phases){grid-area:4/1}#info>.props{grid-area:3/2/span 2}#info:not(:has(>.lattice))>.props{grid-row:3/span 3}#info>.atom{grid-area:5/1}#info>.lattice{grid-area:5/2}
 #info>.props>dl{grid-template-columns:fit-content(46%) minmax(0,1fr)}.iso svg{max-width:560px}.mg>div{gap:0;flex-wrap:wrap}.mg button{padding:0 7px}.hero img{max-height:300px}.big .bt{width:76px;height:82px;padding:6px 8px}.big .bt b{font-size:34px}aside{gap:16px;padding:16px 18px}.sn{top:-16px}}
@@ -255,11 +263,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg6"><span id="mg6" data-i>Economy</span><div><button data-m="price" data-i>Price, Dec 2026</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Scatter plot</button></div></div>
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
 <main>
-  <div class="wrap"><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
+  <div class="wrap"><section id="ana" hidden></section><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info" aria-live="polite"></aside>
   <section id="sto" role="dialog" aria-labelledby="stoH" tabindex="-1" hidden></section>
 </main>
@@ -280,6 +289,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="lattice.js"></script>
 <script src="quantum-data.js"></script>
 <script src="quantum.js"></script>
+<script src="analysis.js"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -473,7 +483,7 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
-const LEVELS=['beginner','intermediate','advanced'],MINLV={lat:2,rad:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+const LEVELS=['beginner','intermediate','advanced'],MINLV={scat:2,bond:2,lat:2,rad:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
 let stoOpen=false,level=1;try{level=+localStorage.getItem('pt-level')||1}catch(e){}if(![1,2,3].includes(level))level=1;
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
@@ -571,6 +581,8 @@ const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${gr
   col:e=>{const v=o.get(e);return v==null?null:(o.S===DIV?divc:heat)(o.f(v))},val:e=>{const v=o.get(e);return v==null?'—':o.fmt(v)}});
 
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
+const AN=window.ANALYSIS({E,tr,dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
+  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),pick:z=>pick(z),find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
@@ -601,6 +613,7 @@ const MODES={
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
+  ...Object.fromEntries(['scat','bond'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:()=>'',dim:e=>AN.dim(m,e)}])),
   mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: the mass number of the longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
   mohs:(b=>({...b,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
@@ -642,7 +655,7 @@ function rank(e,qs){
 const UNIT={price:' USD/kg',eta:' eV',exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
-  const M=MODES[mode];if(mode==='photo'||mode==='story')return'';
+  const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond')return AN.text(mode,e);
   let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return tr(mode==='crust'?'none':'no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
@@ -669,7 +682,7 @@ function paint(){
     t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))));
     t.classList.toggle('sel',e.z===sel);
   });
-  trendDraw();sync();
+  trendDraw();AN.draw(mode);sync();
 }
 // Trend graph: the value shown on the tiles against atomic number. Each entry: value, logarithmic?, estimated?
 // Prices: US dollars per kilogram of the form named; "~" marks the ones not from December 2026
@@ -1155,7 +1168,7 @@ function levelUI(){
   grpSel=null;groupUI();
 }
 function setLevel(n){
-  level=n;try{localStorage.setItem('pt-level',n)}catch(x){}
+  level=n;AN.fitLevel(n);try{localStorage.setItem('pt-level',n)}catch(x){}
   if(need(mode)>level)mode=mode==='iso'||mode==='hl'?'org':'cat';
   levelUI();drawKey();paint();show();panelTop();
 }
@@ -1176,7 +1189,7 @@ function toHash(){
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');
-  o.push(...QU.hash(mode));
+  o.push(...QU.hash(mode),...AN.hash(mode));
   if(isoSel&&isoSel[0]===sel&&isoSel[1]!==isoBest(e).a)o.push('isotope='+isoSel[1]);
   if(pairSet&&e.E0!=null)o.push('pair='+E[pair-1].nameEn.toLowerCase());
   return'#'+o.join('&');
@@ -1206,7 +1219,7 @@ function fromHash(){
       if(mode==='mag'&&Object.hasOwn(MAG,o.toUpperCase()))magF=o.toUpperCase();
     }
   }
-  QU.from(mode,P,sel);
+  QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
   T=n('t',0,6000)??T;YEAR=n('year',1600,2026)??YEAR;
   const i=n('isotope',1,400);if(i!=null)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}

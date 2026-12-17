@@ -12,7 +12,7 @@ Live page: https://zsolt-szekeres.github.io/periodic-table/
 
 ## Links
 
-The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`. `level=beginner` or `level=advanced` sets the level of detail, `view=story` opens the story.
+The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`, `#carbon&view=scat&x=en&y=ie`, `#sodium&view=bond&with=chlorine`. `level=beginner` or `level=advanced` sets the level of detail, `view=story` opens the story.
 
 ## Files
 
@@ -25,6 +25,7 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 - `economy.js`: the economic role of each element today and prices of December 2026 (form, source and date for each)
 - `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook), and calculated radial functions (loaded when first needed)
 - `tools/`: the atomic LDA solver (Schrödinger and Dirac) that produced the orbitals
+- `analysis.js`: the scatter plot and the bond map (van Arkel–Ketelaar)
 - `compounds.js`: example compounds for each oxidation state
 - `structures.js`: structural drawings of the example compounds
 - `stories-en.js`, `stories-hu.js`: the story of each element in English and Hungarian
