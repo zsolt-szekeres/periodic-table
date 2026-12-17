@@ -59,37 +59,117 @@ window.BONDS_SRC=(()=>{const U={
  ncu:'https://en.wikipedia.org/wiki/Native_copper',
  vol:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6597353',
  smk:'https://amnh.org/exhibitions/permanent/planet-earth/why-is-the-earth-habitable/life-that-lives-off-the-earths-energy/life-at-the-hydrothermal-vents/ancient-black-smokers',
- gold:'https://en.wikipedia.org/wiki/Goldschmidt_classification'};
+ gold:'https://en.wikipedia.org/wiki/Goldschmidt_classification',
+ he:'https://en.wikipedia.org/wiki/Helium',
+ lih:'https://arxiv.org/pdf/1211.3319',
+ bor:'https://en.wikipedia.org/wiki/Boron',
+ org:'https://en.wikipedia.org/wiki/Organic_compound',
+ n2:'https://en.wikipedia.org/wiki/Nitrogen',
+ apa:'https://en.wikipedia.org/wiki/Apatite',
+ nec:'https://en.wikipedia.org/wiki/Neon_compounds',
+ scor:'https://www.eurekalert.org/news-releases/656612',
+ cond2:'https://earthref.org/ERDA/download:69/',
+ ill:'https://en.wikipedia.org/wiki/Illite',
+ chp:'https://en.wikipedia.org/wiki/Chalcopyrite',
+ ge1:'https://pubs.usgs.gov/fs/2015/3011/fs20153011.pdf',
+ ge2:'https://www.usgs.gov/publications/germanium-geochemistry-and-mineralogy',
+ asp:'https://en.wikipedia.org/wiki/Arsenopyrite',
+ as1:'https://nora.nerc.ac.uk/id/eprint/10226/1/Chapter42.pdf',
+ as2:'https://link.springer.com/doi/10.1007/s40726-016-0028-2',
+ se1:'https://www.usgs.gov/publications/selenium',
+ se2:'https://pubs.usgs.gov/publication/70046175',
+ br1:'https://www.usgs.gov/publications/bromine',
+ br2:'https://www.usgs.gov/publications/bromine-1',
+ br3:'https://thediggings.com/commodities/bromine',
+ ngc:'https://en.wikipedia.org/wiki/Noble_gas_compound',
+ rbw:'https://en.wikipedia.org/wiki/Rubidium',
+ srw:'https://en.wikipedia.org/wiki/Strontium',
+ sra:'https://researchportalplus.anu.edu.au/en/publications/on-the-celestite-secreting-acantharia-and-their-effect-on-seawate/',
+ aca:'https://link.springer.com/10.1038/s41598-022-06974-2',
+ xen:'https://www.museum.mtu.edu/pdfs/XENOTIME-Y.pdf',
+ sty:'https://en.wikipedia.org/wiki/S-type_star',
+ zrn:'https://en.wikipedia.org/wiki/Zircon',
+ nbu:'https://www.usgs.gov/publications/niobium-and-tantalum',
+ moc:'https://arxiv.org/pdf/1406.6686',
+ mow:'https://scholarworks.montana.edu/bitstreams/abca5ae4-1c40-4dc6-bf9a-1a840a094772/download',
+ mos:'https://en.wikipedia.org/wiki/Molybdenite',
+ okl:'https://en.wikipedia.org/wiki/Natural_nuclear_fission_reactor',
+ okt:'https://www.osti.gov/biblio/5887619',
+ rmn:'https://openscience.ub.uni-mainz.de/items/1d5d855e-c052-43e8-929b-b9f11745ae90/full',
+ hse:'https://www.sciencenews.org/article/iron-loving-elements-tell-stories-earths-history?tgt=nr',
+ lau:'https://ui.adsabs.harvard.edu/abs/2021CaMin..59.1381K',
+ pge:'https://www.usgs.gov/publications/magmatic-ore-deposits-layered-intrusions-descriptive-model-reef-type-pge-and-contact',
+ pdr:'https://link.springer.com/article/10.1007/s00410-010-0577-0',
+ ag1:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11599567/',
+ agn:'https://en.wikipedia.org/wiki/Native_silver',
+ cd1:'https://rruff.info/uploads/CM23_89.pdf',
+ cd2:'https://tmn.fas.harvard.edu/objects/TSNB157',
+ in1:'https://rruff.info/uploads/CM31_105.pdf',
+ in2:'https://www.cambridge.org/core/journals/mineralogical-magazine/article/abs/trace-elements-in-hydrothermal-chalcopyrite/AA7ED506ED3289C5A41A6A084240DCEE',
+ sn1:'https://discovery.ucl.ac.uk/10224161/1/Shi%20et%20al-tin%20MS_clean.pdf',
+ sn2:'https://pubs.usgs.gov/bul/b1693/html/bull217y.htm',
+ sbo:'https://ds.cc.yamaguchi-u.ac.jp/~msoc/research/pdf/3_11.pdf',
+ stb:'https://en.wikipedia.org/wiki/Stibnite',
+ te1:'https://davinci.cascss.unt.edu/users/jimm/REDISCOVERY%207-09-2018/Photos/Romania/sacaramb/pages/nagyag003-IMG_3678_jpg.htm',
+ te2:'https://digital.library.adelaide.edu.au/dspace/bitstream/2440/39947/1/hdl_39947.pdf',
+ te3:'https://pangeea.uab.ro/index.php/pangeea/article/download/338/332/343',
+ kel:'https://doi.org/10.1073/pnas.0709959105',
+ xe1:'https://www.acs.org/content/acs/en/education/whatischemistry/landmarks/bartlettnoblegases.html',
+ xe2:'https://www.nature.com/articles/nchem.230',
+ xe3:'https://physicstoday.aip.org/news/xenon-chemistry-under-pressure'};
 const S=`
 H heh / star1 / ice
-He heh mpi / mpi / 0
-Li 0 / peg lct / 0
+He heh mpi / mpi / he
+Li lih / peg lct / 0
 Be 0 / peg lct
-B 0 / grew / grew isua
-C co / dust / 0
-N 0 / plu / nh3 / nfix
+B bor / grew / grew isua
+C co / dust / org
+N n2 / plu / nh3 / nfix
 O 0 / qso / fors / goe
-F hf / 0
-Ne 0 / yel
+F hf / apa
+Ne nec / yel
 Na salt / fsp / sea
 Mg fors / brid
 Al cai cond / fsp clay
 Si zoo / sil / zir
 P pn po / schr / 0
-S 0 / 0 / vent
+S 0 / scor / vent
 Cl hcl / 0 / hal
 Ar crab / 0
-K 0 / fsp / 0
+K cond2 / fsp / ill
 Ca cai / lime
-Sc 0 / g3
+Sc cond2 / g3
 Ti tio / tic / moon
 V tio / 0 / vnd crn
 Cr chr chm / chr
 Mn 0 / mn / mn4
 Fe core hfw / bif
-Co 0 / cob
+Co cond2 / cob
 Ni wid / sud sudn
-Cu 0 / azu cuw / ncu
+Cu chp / azu cuw / ncu
 Zn vol / smk
-Ga 0 / gold`;
+Ga 0 / gold
+Ge ge1 / ge2
+As asp / as1 as2
+Se se1 / se2 se1
+Br br1 / br3 br2
+Kr 0 / ngc
+Rb rbw cond2 / rbw
+Sr srw sra / aca
+Y cond2 / xen
+Zr sty / zir zrn
+Nb cond2 / nbu
+Mo moc / mow mos
+Tc 0 / okl okt
+Ru rmn / hse lau
+Rh hse / pge
+Pd hse / pdr
+Ag ag1 / agn
+Cd cd1 / cd2
+In in1 in2
+Sn sn1 sn2
+Sb sbo stb / 0
+Te te1 / te2 te3
+I 0 / kel
+Xe xe1 / xe2 xe3`;
 return Object.fromEntries(S.trim().split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1).split(' / ').map(x=>x==='0'?[]:x.split(' ').map(k=>U[k]))]}))})();
