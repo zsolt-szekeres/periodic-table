@@ -18,6 +18,7 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 
 - `index.html`: page, styles and code
 - `data.js`: element data
+- `sources.csv`: value, unit, source and remarks for every number in the main table
 - `about.js`: the About section in English and Hungarian
 - `hu.js`: Hungarian texts
 - `isotopes.js`: isotopes with half-life, decay and natural share (NUBASE2020, with NUBASE2026 values from CIAAW for the longest-lived isotopes of radioactive elements)

@@ -5,7 +5,7 @@ Hélium|Színtelen gáz. A folyékony hélium átlátszó, és 2,17 K alatt súr
 Lítium|Puha, ezüstfehér fém, a legkönnyebb mind közül; úszik az olajon, és levegőn sötétszürkére futtatódik.|Akkumulátorok, hangulatstabilizáló gyógyszerek, kerámiák
 Berillium|Acélszürke, kemény és rideg fém.|Röntgenablakok, repülőgépipari ötvözetek, távcsőtükrök
 Bór|Barnásfekete, nagyon kemény, fénylő kristályok vagy barna por.|Boroszilikát üveg, mosószerek, neutronelnyelők
-Szén|Fekete, puha grafit vagy átlátszó, rendkívül kemény gyémánt. Normál nyomáson 3900 K körül közvetlenül gőzzé alakul.|Acél, üzemanyagok, műanyagok és minden ismert élőlény
+Szén|Fekete, puha grafit vagy átlátszó, rendkívül kemény gyémánt. Normál nyomáson 4100 K körül közvetlenül gőzzé alakul.|Acél, üzemanyagok, műanyagok és minden ismert élőlény
 Nitrogén|Színtelen gáz, a levegő 78%-a; 77 K-en átlátszó folyadék, szilárdan fehér.|Műtrágyák, robbanóanyagok, mélyhűtés
 Oxigén|Színtelen gáz; a folyékony és a szilárd oxigén halványkék, és a mágnes vonzza.|Légzés, acélgyártás, rakéták oxidálószere
 Fluor|Halványsárga, rendkívül reakcióképes gáz; élénksárga folyadékká cseppfolyósodik.|Fluoridos fogkrém, teflon, urándúsítás
@@ -32,7 +32,7 @@ Réz|Vörösesnarancs fém, amely idővel megzöldül.|Villanyvezetékek, vízve
 Cink|Kékesezüst fém, hidegen rideg.|Horganyzás, sárgaréz, elemek
 Gallium|Puha, ezüstös fém, amely 30 °C-on a kézben is megolvad.|LED-ek, félvezetők, hőmérők
 Germánium|Rideg, fényes, szürkésfehér félfém.|Száloptika, infravörös lencsék, tranzisztorok
-Arzén|Rideg, fémesszürke kristályok; sárga módosulata is van. 887 K-en közvetlenül gőzzé alakul.|Gallium-arzenid chipek; régen faanyagvédelem
+Arzén|Rideg, fémesszürke kristályok; sárga módosulata is van. 889 K-en közvetlenül gőzzé alakul.|Gallium-arzenid chipek; régen faanyagvédelem
 Szelén|Szürke, fémes kristályok, vörös por vagy fekete, üveges anyag; a szürke módosulat fényben jobban vezeti az áramot.|Üveg színtelenítése, fénymásolók, létfontosságú nyomelem
 Bróm|Sötét vörösbarna, füstölgő folyadék; szobahőmérsékleten csak két elem folyékony, ez az egyik.|Égésgátlók, vízkezelés
 Kripton|Színtelen gáz; kisülésben füstös fehér fénnyel világít.|Fényképezőgép-vakuk, hőszigetelő ablakok
@@ -192,7 +192,7 @@ window.HU_UI={
 'First ionisation energy, kJ/mol':'Első ionizációs energia, kJ/mol','376 caesium':'376 cézium','2372 helium':'2372 hélium','The energy to pull off the outermost electron. Each period ends with a noble-gas peak.':'A legkülső elektron leszakításához szükséges energia. Minden periódus végén egy nemesgáz adja a csúcsot.',
 'Covalent radius, pm':'Kovalens sugár, pm','28 helium':'28 hélium','260 francium':'260 francium','Atoms shrink across a period as nuclear charge grows, and swell down a group.':'Az atomok a periódusban jobbra haladva a növekvő magtöltés miatt kisebbek, a csoportban lefelé haladva nagyobbak.',
 'Density, g/cm³ (log scale)':'Sűrűség, g/cm³ (logaritmikus skála)','hydrogen 0.00009':'hidrogén 0,00009','osmium 22.6':'ozmium 22,6','The densest metals cluster around osmium and iridium. Where there are several allotropes: graphite, white phosphorus, rhombic sulfur, grey arsenic, grey selenium, white tin.':'A legnagyobb sűrűségű fémek az ozmium és az irídium körül csoportosulnak. Több allotróp módosulat esetén az adat a grafitra, a fehérfoszforra, a rombos kénre, a szürke arzénra, a szürke szelénre és a fehér ónra vonatkozik.',
-'Melting point, K':'Olvadáspont, K','14 hydrogen':'14 hidrogén','3915 carbon (sublimes)':'3915 szén (szublimál)','Carbon and arsenic sublime; their sublimation point is used.':'A szén és az arzén szublimál; náluk a szublimációs pont szerepel.',
+'Melting point, K':'Olvadáspont, K','14 hydrogen':'14 hidrogén','4098 carbon (sublimes)':'4098 szén (szublimál)','Carbon and arsenic sublime; their sublimation point is used.':'A szén és az arzén szublimál; náluk a szublimációs pont szerepel.',
 "Abundance in Earth's crust, by mass (log scale)":'Gyakoriság a földkéregben, tömeg szerint (logaritmikus skála)','trace':'nyomokban','46% oxygen':'46% oxigén','Oxygen, silicon, aluminium and iron make up 88% of the crust.':'Az oxigén, a szilícium, az alumínium és a vas adja a kéreg 88%-át.',
 'Half-life of the longest-lived isotope (log scale)':'A leghosszabb életű izotóp felezési ideje (logaritmikus skála)','under 1 ms':'1 ms alatt',"longer than the universe's age":'hosszabb a világegyetem koránál','Stable':'Stabil','Radioactive':'Radioaktív',
 "Where the Solar System's supply was made":'Hol keletkezett a Naprendszer készlete?','Split tiles have several main sources. Simplified from J. A. Johnson (2019).':'Az osztott csempéknek több fő forrása van. J. A. Johnson (2019) nyomán, egyszerűsítve.',
