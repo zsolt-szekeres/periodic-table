@@ -485,6 +485,7 @@ window.HU_UI={
 'Properties':'Tulajdonságok','Atomic mass':'Atomtömeg','Covalent radius':'Kovalens sugár','Boiling point':'Forráspont',"Earth's crust":'Földkéreg','Made in':'Keletkezés','Discovered':'Felfedezés éve',
 
 // levels
+"sulfur":"kén",
 "Hollow dots are older prices.":"Az üres karikák régebbi árak.","Hollow dots: mass number of the longest-lived isotope.":"Üres karika: a leghosszabb életű izotóp tömegszáma.",
 "Economy":"Gazdaság",
 "Price":"Ár",
@@ -494,7 +495,7 @@ window.HU_UI={
 "no public market price found":"nincs nyilvános piaci ára",
 "Price, Dec 2026":"Ár, 2026. dec.",
 "Price in December 2026, US dollars per kilogram (log scale)":"Ár 2026 decemberében, amerikai dollár kilogrammonként (logaritmikus skála)",
-"0.21 barium (barite)":"0,21 bárium (barit)",
+"0.045 oxygen":"0,045 oxigén","gas, made from natural gas":"gáz, földgázból",
 "314,000 iridium":"314 000 irídium",
 "December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.":"2026. decemberi árak. A ~ jel a régebbieket jelöli: ezek 2026 novemberéből vagy korábbról valók, gyakran a 2025-ös átlagok. Sok elemet vegyületként vagy ötvözetként árulnak; a panelen ott a forma, a forrás és a nap. A k ezret jelent. Szürke: nem találtunk nyilvános árat.",
 "metal":"fém",
