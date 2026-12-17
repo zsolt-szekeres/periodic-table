@@ -85,3 +85,20 @@ def test_dashed_border_stays_inside_the_bond_triangle(open_page):
       const [ax,ay,bx,by,cx,cy]=n(t),side=(x,y)=>[[ax,ay,cx,cy],[bx,by,cx,cy]].map(([a,b,c,d])=>Math.abs((c-a)*(y-b)-(d-b)*(x-a))/Math.hypot(c-a,d-b)),q=n(l.getAttribute('d'));
       return[Math.min(...side(q[0],q[1])),Math.min(...side(q.at(-2),q.at(-1)))]}""")
     assert max(inside) < 1.5
+
+
+NOTES = "()=>[...document.querySelectorAll('#ana .note')].map(x=>x.textContent).join(' ')"
+
+
+@pytest.mark.parametrize('lang, how, careful', [
+    ('en', 'The vertical axis shows how much heat', 'Careful:'), ('hu', 'A függőleges tengely azt mutatja', 'Vigyázat:')])
+def test_calculated_axes_are_explained(open_page, lang, how, careful):
+    """The heat question says how its axis is calculated; freely chosen pairs name the formula, independent pairs carry no warning."""
+    page = open_page('#iron&view=scat&level=advanced', lang)
+    page.evaluate("()=>{const s=document.getElementById('anq');s.value=[...s.options].find(o=>/same heat|ugyanannyi hőt/.test(o.textContent)).value;s.onchange({target:s})}")
+    text = page.evaluate(NOTES)
+    assert how in text and careful not in text
+    assert 'causes the other' not in text and 'melyik okozza' not in text
+    text = open_page('#iron&view=scat&x=vol&y=dens&level=advanced', lang).evaluate(NOTES)
+    assert careful in text and ('/ density' in text or '/ sűrűség' in text)
+    assert careful not in open_page('#iron&view=scat&x=rad&y=mp&level=advanced', lang).evaluate(NOTES)

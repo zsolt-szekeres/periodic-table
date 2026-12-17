@@ -542,7 +542,6 @@ window.HU_UI={
 "Clear":"Törlés",
 "Too few elements to compare.":"Túl kevés elem az összevetéshez.",
 "Overall: {0} (rank correlation {1}, {2} elements).":"Összességében: {0} (rangkorreláció: {1}, {2} elem).",
-"Careful: one of these is calculated from the other, so the link is built in.":"Vigyázat: az egyiket a másikból (vagy ugyanabból az adatból) számoljuk, ezért a kapcsolat eleve benne van.",
 "Hollow circles are estimates or older prices.":"Az üres karika becslés vagy régebbi ár.",
 "A link alone does not show which one causes the other.":"A kapcsolatból még nem derül ki, melyik okozza a másikat.",
 "{0} elements are missing because a value is not known.":"{0} elem hiányzik, mert valamelyik értéke nem ismert.",

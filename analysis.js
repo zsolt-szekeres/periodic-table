@@ -69,6 +69,13 @@ function ticks(lo,hi,log){
 const colOf=e=>{const c=CB[S.c],i=c[1](e);return(c[2]()[i]||['','#c9ccd3'])[1]};
 const off=e=>!ok(e)||(pickSet&&!pickSet.has(e.z))||(cls!=null&&CB[S.c][1](e)!==cls);
 function built(){const p=k=>PR[k][5]||[];return S.x!==S.y&&(p(S.x).includes(S.y)||p(S.y).includes(S.x)||p(S.x).some(k=>p(S.y).includes(k)))}
+// what the calculated properties are made of, for the warning under the chart
+const FORM={eta:['chemical hardness = (ionisation energy − electron affinity) / 2','kémiai keménység = (ionizációs energia − elektronaffinitás) / 2'],vol:['atomic volume = atomic mass / density','atomtérfogat = atomtömeg / sűrűség'],cm:['molar heat capacity = specific heat × atomic mass','moláris hőkapacitás = fajhő × atomtömeg']};
+function builtNote(){
+  if(!built())return'';
+  if(S.q!=null&&QS[S.q].y==='cm')return L2('The vertical axis shows how much heat warms one mole, always the same number of atoms, by one degree. We calculated it from the specific heat and the atomic mass.','A függőleges tengely azt mutatja, mennyi hő melegít fel egy fokkal 1 mol anyagot, vagyis mindig ugyanannyi atomot. Ezt a fajhőből és az atomtömegből számoltuk.');
+  const f=[S.x,S.y].filter(k=>FORM[k]).map(k=>L2(...FORM[k])).join(L2(' and ',' és '));
+  return'<b>'+L2(`Careful: the two axes are not independent, because ${f}. Part of the link comes from the calculation itself.`,`Vigyázat: a két tengely nem független egymástól, mert ${f}. A kapcsolat egy része magából a számításból adódik.`)+'</b>'}
 function strength(r){const a=Math.abs(r);return a<.2?tr('no steady trend'):tr(a<.5?'a weak trend':a<.8?'a moderate trend':'a strong trend')+(r>0?tr(', they rise together'):tr(', one falls as the other rises'))}
 let geo=null;
 function scat(box){
@@ -113,7 +120,7 @@ function scatInfo(R){
   return`<div class="chips">${leg.map(([n,c],i)=>cnt[i]?`<button class="chip" data-cl="${i}" aria-pressed="${cls===i}" style="background:${c}">${tr(n)} ${cnt[i]}</button>`:'').join('')}</div>
   ${S1.length?`<p class="as"><b>${tr('Selected: {0}',S1.length)}</b> ${S1.map(e=>`<button class="lk" data-z="${e.z}">${e.name}</button>`).join(', ')} <button class="sm" data-a="clear">${tr('Clear')}</button></p>`:''}
   ${q?`<p>${L2(q.ne,q.nh)}</p>`:''}
-  <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`+(Math.abs(R.rho)<.5?' '+tr('This number only measures a steady rise or fall: a repeating pattern can hide behind a value near zero.'):'')}${built()?' <b>'+tr('Careful: one of these is calculated from the other, so the link is built in.')+'</b>':''} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${R.ns?tr('Small diamonds: {0} elements with no value for the chosen size.',R.ns)+' ':''}${adv?tr('A link alone does not show which one causes the other.')+' ':''}${miss.length?tr('{0} elements are missing because a value is not known.',miss.length):''}${adv&&miss.length&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''}</p>`;
+  <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`+(Math.abs(R.rho)<.5?' '+tr('This number only measures a steady rise or fall: a repeating pattern can hide behind a value near zero.'):'')} ${builtNote()} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${R.ns?tr('Small diamonds: {0} elements with no value for the chosen size.',R.ns)+' ':''}${adv&&!(q&&q.ref)?tr('A link alone does not show which one causes the other.')+' ':''}${miss.length?tr('{0} elements are missing because a value is not known.',miss.length):''}${adv&&miss.length&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''}</p>`;
 }
 /* ---------- bond map ---------- */
 // formula | two elements | kind (i ionic, m molecules, n covalent network, a metal or alloy, b in between) | English | Hungarian | remark EN | remark HU
