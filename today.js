@@ -74,6 +74,7 @@ window.TODAY_SRC=(()=>{const U={
  r78:'https://periodic-table.rsc.org/element/78/platinum',
  r79:'https://periodic-table.rsc.org/element/79/gold',
  r80:'https://periodic-table.rsc.org/element/80/mercury',
+ r21:'https://periodic-table.rsc.org/element/21/scandium',
  jw:'https://en.wikipedia.org/wiki/James_Webb_Space_Telescope',
  bo:'https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/',
  map:'https://en.wikipedia.org/wiki/Modified_atmosphere',
@@ -199,7 +200,7 @@ Cl r17 / r17
 Ar r18 / r18 / co2 arw
 K ok / r19
 Ca oca / caw cco
-Sc alsc scw / 0
+Sc alsc scw / r21
 Ti tio / tiw / tio
 V vw / vph
 Cr crw cor

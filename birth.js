@@ -1,6 +1,18 @@
 // Sources of the "Birth" chapter in the stories, sentence by sentence: the names point to the list U. 0 means general knowledge, not confirmed yet.
 // The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
 window.BIRTH_SRC=(()=>{const U={
+ r95:'https://periodic-table.rsc.org/element/95/americium',
+ r94:'https://periodic-table.rsc.org/element/94/plutonium',
+ r93:'https://periodic-table.rsc.org/element/93/neptunium',
+ r89:'https://periodic-table.rsc.org/element/89/actinium',
+ r88:'https://periodic-table.rsc.org/element/88/radium',
+ r86:'https://periodic-table.rsc.org/element/86/radon',
+ r76:'https://periodic-table.rsc.org/element/76/osmium',
+ niw:'https://en.wikipedia.org/wiki/Nickel',
+ arw:'https://en.wikipedia.org/wiki/Argon',
+ r8:'https://periodic-table.rsc.org/element/8/oxygen',
+ cno:'https://en.wikipedia.org/wiki/CNO_cycle',
+ taw:'https://en.wikipedia.org/wiki/Triple-alpha_process',
  P:'https://ar5iv.labs.arxiv.org/html/1911.02545#Sx1.T4',
  P0:'https://ar5iv.labs.arxiv.org/html/1911.02545',
  K:'https://arxiv.org/pdf/2008.04660',
@@ -41,16 +53,16 @@ window.BIRTH_SRC=(()=>{const U={
  W:'https://en.wikipedia.org/wiki/Discovery_of_chemical_elements',
  G:'https://gsi.de/en/researchaccelerators/research_an_overview/new_elements',
  nh:'https://www.scientificamerican.com/article/element-113-at-last/',
- ts:'https://www.ornl.gov/content/element-117-timeline'};
+ ts:'https://en.wikipedia.org/wiki/Discovery_of_chemical_elements'};
 const S=`
 H ast / ast nasa
 He uwa / dec
 Li nasa / J big
 Be lbb / spal
 B spal
-C 0 / K
-N 0 / K
-O K / alma / 0
+C taw / K
+N cno / K
+O K / alma / r8
 F K / K
 Ne K
 Na K
@@ -60,7 +72,7 @@ Si K
 P K / 0
 S K
 Cl K
-Ar K / 0
+Ar K / arw
 K K / heat
 Ca K / 0
 Sc K
@@ -70,7 +82,7 @@ Cr K
 Mn K
 Fe sn / K
 Co K / sn
-Ni K / sn / 0
+Ni K / sn / niw
 Cu K
 Zn K
 Ga P
@@ -85,7 +97,7 @@ Y P K
 Zr P K / zir
 Nb P
 Mo P / mo
-Tc tc / tc / tcr
+Tc tcr / tcr / tcr
 Ru P
 Rh P
 Pd P
@@ -118,7 +130,7 @@ Hf P
 Ta P
 W P
 Re P / cru
-Os P / 0
+Os P / r76
 Ir P / lbl
 Pt P
 Au P / K M / M
@@ -128,16 +140,16 @@ Pb P dec / pat
 Bi P / bi
 Po po
 At at / at
-Rn who / 0
+Rn who / r86
 Fr fr / fr
-Ra 0
-Ac 0
+Ra r88
+Ac r89
 Th P half / heat
 Pa pa
 U P / half
-Np 0 / 0
-Pu 0 / 0
-Am 0
+Np 0 / r93
+Pu 0 / r94
+Am r95
 Cm 0
 Bk cf
 Cf cf / cf

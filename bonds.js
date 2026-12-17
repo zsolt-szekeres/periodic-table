@@ -1,6 +1,12 @@
 // Sources of the "First bonds" chapter in the stories, sentence by sentence: the names point to the list U. 0 means general knowledge, not confirmed yet.
 // The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
 window.BONDS_SRC=(()=>{const U={
+ aur:'https://periodic-table.rsc.org/element/79/gold',
+ gaw:'https://en.wikipedia.org/wiki/Gallium',
+ hons:'https://repository.geologyscience.ru/handle/123456789/20779',
+ hogo:'https://goldschmidt.info/1996/258.html',
+ r54:'https://periodic-table.rsc.org/element/54/xenon',
+ arw:'https://en.wikipedia.org/wiki/Argon',
  heh:'https://irsa.ipac.caltech.edu/data/SOFIA/docs/sites/default/files/Public/HEH.pdf',
  mpi:'https://www.mpifr-bonn.mpg.de/pressreleases/2019/5',
  star1:'https://doi.org/10.1088/0034-4885/76/11/112901',
@@ -17,7 +23,7 @@ window.BONDS_SRC=(()=>{const U={
  qso:'https://www.jpl.nasa.gov/news/astronomers-find-largest-most-distant-reservoir-of-water/',
  fors:'https://arxiv.org/pdf/0902.2744',
  goe:'https://en.wikipedia.org/wiki/Great_Oxidation_Event',
- hf:'https://elt.eso.org/public/news/eso2115',
+ hf:'https://www.eso.org/public/news/eso2115/',
  yel:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7322010',
  salt:'https://public.nrao.edu/news/2019-alma-salt-star/',
  fsp:'https://en.wikipedia.org/wiki/Feldspar',
@@ -35,7 +41,7 @@ window.BONDS_SRC=(()=>{const U={
  vent:'https://www.sciencenews.org/article/rocky-start',
  hcl:'https://arxiv.org/pdf/1005.4220',
  hal:'https://en.wikipedia.org/wiki/Halite',
- crab:'https://www.ucl.ac.uk/news/2013/dec/astronomers-discover-first-noble-gas-molecules-space',
+ crab:'https://en.wikipedia.org/wiki/Argon',
  lime:'https://en.wikipedia.org/wiki/Limestone',
  g3:'https://en.wikipedia.org/wiki/Group_3_element',
  tio:'https://arxiv.org/pdf/0707.2652',
@@ -68,7 +74,7 @@ window.BONDS_SRC=(()=>{const U={
  apa:'https://en.wikipedia.org/wiki/Apatite',
  nec:'https://en.wikipedia.org/wiki/Neon_compounds',
  scor:'https://www.eurekalert.org/news-releases/656612',
- cond2:'https://earthref.org/ERDA/download:69/',
+ cond2:'https://www.ucolick.org/~woosley/ay220-19/papers/lodders03.pdf',
  ill:'https://en.wikipedia.org/wiki/Illite',
  chp:'https://en.wikipedia.org/wiki/Chalcopyrite',
  ge1:'https://pubs.usgs.gov/fs/2015/3011/fs20153011.pdf',
@@ -114,7 +120,6 @@ window.BONDS_SRC=(()=>{const U={
  te2:'https://digital.library.adelaide.edu.au/dspace/bitstream/2440/39947/1/hdl_39947.pdf',
  te3:'https://pangeea.uab.ro/index.php/pangeea/article/download/338/332/343',
  kel:'https://doi.org/10.1073/pnas.0709959105',
- xe1:'https://www.acs.org/content/acs/en/education/whatischemistry/landmarks/bartlettnoblegases.html',
  xe2:'https://www.nature.com/articles/nchem.230',
  xe3:'https://physicstoday.aip.org/news/xenon-chemistry-under-pressure',
  csw:'https://en.wikipedia.org/wiki/Caesium',
@@ -138,8 +143,6 @@ window.BONDS_SRC=(()=>{const U={
  gd1:'https://ui.adsabs.harvard.edu/abs/2023ApJ...955...85S',
  clay1:'https://link.springer.com/article/10.1038/ncomms14598',
  clay2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7463018',
- ho1:'https://ir.lib.hiroshima-u.ac.jp/23393/files/28871',
- ho2:'https://rruff.info/doclib/MinMag/Volume_58A/58A-1-61.pdf',
  erw:'https://en.wikipedia.org/wiki/Erbium',
  tmw:'https://en.wikipedia.org/wiki/Thulium',
  regw:'https://en.wikipedia.org/wiki/Regolith-hosted_rare_earth_element_deposits',
@@ -147,7 +150,6 @@ window.BONDS_SRC=(()=>{const U={
  yb2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7787488/figure/F5',
  yb3:'https://webmineral.com/data/Xenotime-(Yb).shtml',
  lu1:'https://doi.org/10.1038/42446',
- lu2:'https://www.eoas.ubc.ca/profile-main/10078',
  hfe:'https://en.wikipedia.org/wiki/Hafnium',
  ta1:'https://opac.geologie.ac.at/ais312/dokumente/bd_160_017.pdf',
  ta2:'https://rd.springer.com/chapter/10.1007/978-3-030-10943-1_5',
@@ -166,7 +168,7 @@ window.BONDS_SRC=(()=>{const U={
  au2:'https://www.newswise.com/articles/40-percent-of-the-worlds-gold-is-3-billion-years-old',
  au3:'https://oro.open.ac.uk/24319',
  cin:'https://en.wikipedia.org/wiki/Cinnabar',
- alm:'https://www.igme.es/patrimonio/LigMes/2022/Almaden.pdf',
+ alm:'https://en.wikipedia.org/wiki/Almad%C3%A9n',
  hdg:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8713964',
  h2s:'https://www.aanda.org/articles/aa/full_html/2019/04/aa34446-18/T4.html',
  nhm:'https://earthwonders.com/guides/stibnite',
@@ -243,10 +245,10 @@ Na salt / fsp / sea
 Mg fors / brid
 Al cai cond / fsp clay
 Si zoo / sil / zir
-P pn po / schr / 0
+P pn po / schr / apa
 S h2s / scor / vent
 Cl hcl / hdg / hal
-Ar crab / 0
+Ar crab / arw
 K cond2 / fsp / ill
 Ca cai / lime
 Sc cond2 / g3
@@ -259,7 +261,7 @@ Co cond2 / cob
 Ni wid / sud sudn
 Cu chp / azu cuw / ncu
 Zn vol / smk
-Ga 0 / gold
+Ga gaw / gold
 Ge ge1 / ge2
 As asp / as1 as2
 Se se1 / se2 se1
@@ -275,14 +277,14 @@ Tc 0 / okl okt
 Ru rmn / hse lau
 Rh hse / pge
 Pd hse / pdr
-Ag ag1 / agn
+Ag ag1 / ag1 agn
 Cd cd1 / cd2
 In in1 in2
 Sn sn1 sn2
 Sb sbo stb / nhm
 Te te1 / te2 te3
 I iod / kel
-Xe xe1 / xe2 xe3
+Xe r54 / xe2 xe3
 Cs csw / lct
 Ba 0 / ba1 ba2
 La lao / ree inc
@@ -295,11 +297,11 @@ Eu eu1 / eu2 eu3
 Gd xenw / gd1
 Tb xenw / clay1 clay2
 Dy xenw / clay1 clay2
-Ho ho1 / ho1 ho2
+Ho hogo / hons
 Er xenw erw
 Tm tmw / regw
 Yb yb1 yb2 / xenw yb3
-Lu lu1 lu2 / lu1
+Lu lu1 / lu1
 Hf hfe zrn / core hfw
 Ta lct ta1 / ta2
 W w1 / w2 w3
@@ -307,7 +309,7 @@ Re cond2 / re1 re2
 Os rmn / osw
 Ir rmn cond2 / ir1 ir2
 Pt hse / pt1 pt2 pt3
-Au 0 / au1 / 0 / au2 au3
+Au aur / au1 / 0 / au2 au3
 Hg cin / alm
 Tl tl1 tl2 / tl3
 Pb pb1 pb2 / galw / pb3
@@ -321,7 +323,7 @@ Ac 0 / no1
 Th th1 / mzw heat
 Pa paw / pa1
 U u1 / u1 / okl
-Np 0 / npw
+Np npw / npw
 Pu pu1 / pu1
 Am 0 / amo
 Cm cm1 cm2
@@ -330,7 +332,7 @@ Cf 0 / cf1 cf2
 Es 0 / es1
 Fm fmw / fmw
 Md md1 / md1
-No no1 / no2
+No no1 / no1 no2
 Lr lrw
 Rf tac / rfw
 Db tac / dbw db2
