@@ -281,15 +281,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
 <script src="hu.js?v=1e7f885e"></script>
-<script src="about.js?v=41a8da1f"></script>
+<script src="about.js?v=83c66ad7"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=131d153f"></script>
+<script src="stories-en.js?v=2c596b32"></script>
 <script src="economy.js?v=6694c9a9"></script>
-<script src="health.js?v=287e98bb"></script>
+<script src="health.js?v=7d674d27"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=e13ec624"></script>
+<script src="stories-hu.js?v=7f886a09"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -783,7 +783,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:7,ion:8,vdw:9,met:10,vol:10,crust:11,redox:12,ox:13,year:14,cp:15,cond:15,price:16,mohs:17,eta:17,mag:18,lat:19,spin:20,blk:20,exc:20,rel:20,pol:20,bond:21,sim:22,org:23,haz:28,photo:24,look:25,story:25};
+const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 function drawKey(){

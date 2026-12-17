@@ -109,6 +109,17 @@ def test_health_sources_stand_after_their_sentences(open_page):
     wrong = []
     for lang, rows in found.items():
         for symbol, (sentences, links, entries, listed) in rows.items():
-            if links != listed or (sentences != entries and not (symbol == 'As' and lang == 'en')):
+            if symbol == 'As' and lang == 'en':
+                sentences, links = sentences + 1, links + 1
+            if links != listed or sentences != entries:
                 wrong.append((lang, symbol, sentences, entries, links, listed))
     assert not wrong
+
+
+@pytest.mark.parametrize('mode, heading', [
+    ('ea', 'Electron affinity'), ('eta', 'Chemical hardness'), ('rad', 'Covalent radius'),
+    ('mohs', 'Mohs hardness'), ('lat', 'Crystal lattices'), ('haz', 'Hazard')])
+def test_source_button_opens_the_right_entry(open_page, mode, heading):
+    page = open_page(f'#iron&view={mode}&level=advanced')
+    page.evaluate("document.getElementById('srcb').click()")
+    assert page.evaluate('document.activeElement.textContent') == heading
