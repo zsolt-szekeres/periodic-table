@@ -19,7 +19,7 @@ const PR={
  vdw:['Van der Waals radius','pm',e=>e.vdw,0,e=>e.vdwF],
  pol:['Polarisability','a.u.',e=>A.pol(e),1],
  exc:['Excitation energy','eV',e=>A.gap(e),1],
- mass:['Relative atomic mass','u',mass],
+ mass:['Relative atomic mass','',mass],
  dens:['Density','g/cm³',e=>e.d,1],
  vol:['Atomic volume','cm³/mol',e=>cell(e)?mass(e)/cell(e):null,0,null,['dens','mass']],
  mp:['Melting point','K',e=>e.mp,0,e=>A.est('mp',e)],
@@ -69,7 +69,7 @@ function ticks(lo,hi,log){
 const colOf=e=>{const c=CB[S.c],i=c[1](e);return(c[2]()[i]||['','#c9ccd3'])[1]};
 const off=e=>!ok(e)||(pickSet&&!pickSet.has(e.z))||(cls!=null&&CB[S.c][1](e)!==cls);
 function built(){const p=k=>PR[k][5]||[];return S.x!==S.y&&(p(S.x).includes(S.y)||p(S.y).includes(S.x)||p(S.x).some(k=>p(S.y).includes(k)))}
-function strength(r){const a=Math.abs(r);return a<.2?tr('no link'):tr(a<.5?'a weak link':a<.8?'a clear link':'a very close link')+(r>0?tr(', they rise together'):tr(', one falls as the other rises'))}
+function strength(r){const a=Math.abs(r);return a<.2?tr('no steady trend'):tr(a<.5?'a weak trend':a<.8?'a moderate trend':'a strong trend')+(r>0?tr(', they rise together'):tr(', one falls as the other rises'))}
 let geo=null;
 function scat(box){
   const P=E.filter(ok),fx=v=>S.lx?Math.log10(v):v,fy=v=>S.ly?Math.log10(v):v;
@@ -78,30 +78,30 @@ function scat(box){
   const rng=(v,extra)=>{let a=Math.min(...v,...extra),z=Math.max(...v,...extra);const p=(z-a)*.045||1;return[a-p,z+p]};
   const q=S.q!=null&&QS[S.q],ref=q&&q.ref;
   const[x0,x1]=rng(X,[]),[y0,y1]=rng(Y,ref?[0]:[]),px=v=>l+(v-x0)/(x1-x0)*(W-l-r),py=v=>t+(y1-v)/(y1-y0)*(Hh-t-b);
-  let rad=()=>R;if(S.s){const g=e=>{const v=val(S.s,e);return v==null?null:PR[S.s][3]&&v>0?Math.log10(v):v},V=P.map(g).filter(v=>v!=null&&isFinite(v)),a=Math.min(...V),z=Math.max(...V);rad=e=>{const v=g(e);return v==null?0:R*.75+R*1.35*Math.sqrt((v-a)/(z-a||1))}}
+  let rad=()=>R,nos=()=>false;if(S.s){const g=e=>{const v=val(S.s,e);return v==null?null:PR[S.s][3]&&v>0?Math.log10(v):v},V=P.map(g).filter(v=>v!=null&&isFinite(v)),a=Math.min(...V),z=Math.max(...V);rad=e=>{const v=g(e);return v==null||!isFinite(v)?4.5:R*.75+R*1.35*Math.sqrt((v-a)/(z-a||1))};nos=e=>{const v=g(e);return v==null||!isFinite(v)}}
   geo={W,Hh,l,r,t,b,P,pts:P.map((e,i)=>[px(X[i]),py(Y[i])])};
   const xy=i=>geo.pts[i].map(v=>v.toFixed(1)),ord=P.map((e,i)=>i).sort((a,b)=>(P[a].z===A.sel())-(P[b].z===A.sel())||off(P[b])-off(P[a])||rad(P[b])-rad(P[a]));
   let line='';if(q&&q.line){let d='',last=-1;P.forEach((e,i)=>{d+=(e.z===last+1?'L':'M')+xy(i).join(' ');last=e.z});line=`<path d="${d}" class="ln"/>`}
   if(S.fit&&P.length>2){const n=P.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let u=0,v=0;X.forEach((x,i)=>{u+=(x-mx)*(Y[i]-my);v+=(x-mx)**2});const k=u/v,f=x=>my+k*(x-mx);line+=`<path d="M${px(x0)} ${py(f(x0))}L${px(x1)} ${py(f(x1))}" class="fit" clip-path="url(#anc)"/>`}
   if(ref)line+=`<path d="M${l} ${py(ref)}H${W-r}" class="fit"/><text x="${W-r-4}" y="${py(ref)-6}" text-anchor="end" class="rf">3R</text>`;
   if(q&&q.eq)line+=`<path d="M${px(Math.max(x0,y0))} ${py(Math.max(x0,y0))}L${px(Math.min(x1,y1))} ${py(Math.min(x1,y1))}" class="fit"/><text x="${px(Math.min(x1,y1))-36}" y="${py(Math.min(x1,y1))+14}" text-anchor="end" class="rf">${L2('same size','egyforma')}</text>`;
-  const lb=new Set(),got=[];[...ord].reverse().forEach(i=>{if(off(P[i])||!rad(P[i]))return;const[x,y]=geo.pts[i];if(got.some(g=>Math.abs(g[0]-x)<R*1.75&&Math.abs(g[1]-y)<R*1.75))return;got.push([x,y]);lb.add(i)});
+  const lb=new Set(),got=[];[...ord].reverse().forEach(i=>{if(off(P[i])||nos(P[i]))return;const[x,y]=geo.pts[i];if(got.some(g=>Math.abs(g[0]-x)<R*1.75&&Math.abs(g[1]-y)<R*1.75))return;got.push([x,y]);lb.add(i)});
   ord.sort((a,b)=>lb.has(a)-lb.has(b));
-  const dots=ord.map(i=>{const e=P[i],h=PR[S.x][4]&&PR[S.x][4](e)||PR[S.y][4]&&PR[S.y][4](e),c=colOf(e),k=rad(e),s=e.z===A.sel(),[x,y]=xy(i);if(!k)return'';return`<g data-z="${e.z}" class="${off(e)?'dim':''}${s?' sel':''}${lb.has(i)?'':' nl'}"><circle cx="${x}" cy="${y}" r="${(s?k+2:k).toFixed(1)}" style="${h?`fill:var(--bg);stroke:${c};stroke-width:2.2`:`fill:${c}`}"/><text x="${x}" y="${(+y+3.6).toFixed(1)}" class="${h?'h':''}">${e.s}</text></g>`}).join('');
+  const dots=ord.map(i=>{const e=P[i],h=PR[S.x][4]&&PR[S.x][4](e)||PR[S.y][4]&&PR[S.y][4](e),c=colOf(e),k=rad(e),s=e.z===A.sel(),[x,y]=xy(i);const st=h?`fill:var(--bg);stroke:${c};stroke-width:2.2`:`fill:${c}`,d=s?7:5.5;return`<g data-z="${e.z}" class="${off(e)?'dim':''}${s?' sel':''}${lb.has(i)?'':' nl'}${nos(e)?' ns':''}">${nos(e)?`<path d="M${x} ${y-d}L${+x+d} ${y}L${x} ${+y+d}L${x-d} ${y}Z" style="${st}"/>`:`<circle cx="${x}" cy="${y}" r="${(s?k+2:k).toFixed(1)}" style="${st}"/>`}<text x="${x}" y="${(+y+3.6).toFixed(1)}" class="${h?'h':''}">${e.s}</text></g>`}).join('');
   box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(tr('Scatter plot: {0} across, {1} up, {2} elements',nm(S.x),nm(S.y),P.length))}"><clipPath id="anc"><rect x="${l}" y="${t}" width="${W-l-r}" height="${Hh-t-b}"/></clipPath><rect x="${l}" y="${t}" width="${W-l-r}" height="${Hh-t-b}" class="bgr"/>
   ${ticks(x0,x1,S.lx).map(([k,n])=>`<path d="M${px(k).toFixed(1)} ${t}V${Hh-b}" class="g"/><text x="${px(k).toFixed(1)}" y="${Hh-b+16}" text-anchor="middle">${n}</text>`).join('')}
   ${ticks(y0,y1,S.ly).map(([k,n])=>`<path d="M${l} ${py(k).toFixed(1)}H${W-r}" class="g"/><text x="${l-7}" y="${(py(k)+4).toFixed(1)}" text-anchor="end">${n}</text>`).join('')}
   <text x="${(l+W-r)/2}" y="${Hh-8}" text-anchor="middle" class="at">${axT(S.x,S.lx)}</text><text transform="translate(14 ${(t+Hh-b)/2}) rotate(-90)" text-anchor="middle" class="at">${axT(S.y,S.ly)}</text>
   ${line}${dots}<rect id="anr" class="br" hidden/></svg>`;
-  const rho=P.length>3?corr(rank(X),rank(Y)):NaN;return{P,rho};
+  const rho=P.length>3?corr(rank(X),rank(Y)):NaN;return{P,rho,ns:P.filter(nos).length};
 }
 const axT=(k,lg)=>`${nm(k)}${PR[k][1]?', '+PR[k][1]:''}${lg?` (${tr('log scale')})`:''}`;
 const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
 const field=(id,lab,o)=>`<label class="af"><span>${tr(lab)}</span><select id="${id}">${o}</select></label>`;
 function scatCtl(){
-  const adv=A.level()>2,props=s=>KEYS.map(k=>opt(k,nm(k),s)).join('');
+  const adv=A.level()>2,props=(s,no)=>KEYS.map(k=>k===no?opt(k,nm(k),s).replace('<option','<option disabled'):opt(k,nm(k),s)).join('');
   return field('anq','Question',(S.q==null?opt('',tr('Your own axes'),''):'')+QS.map((q,i)=>opt(String(i),L2(q.en,q.hu),String(S.q))).join(''))
-   +(adv?field('anx','Across',props(S.x))+field('any','Up',props(S.y)):'')
+   +(adv?field('anx','Across',props(S.x,S.y))+field('any','Up',props(S.y,S.x)):'')
    +field('anc2','Colour',Object.keys(CB).map(k=>opt(k,tr(CB[k][0]),S.c)).join(''))
    +(adv?field('ans','Size',opt('',tr('all the same'),S.s)+props(S.s)):'')
    +`<div class="row">${adv?`<button class="sm" data-a="swap">${tr('Swap axes')}</button><button class="sm" data-a="lx" aria-pressed="${!!S.lx}"${canLog(S.x)?'':' disabled'}>${tr('Log scale across')}</button><button class="sm" data-a="ly" aria-pressed="${!!S.ly}"${canLog(S.y)?'':' disabled'}>${tr('Log scale up')}</button><button class="sm" data-a="fit" aria-pressed="${!!S.fit}">${tr('Trend line')}</button>`:''}<button class="sm" data-a="brush" aria-pressed="${brush}">${tr('Select an area')}</button></div>`;
@@ -113,7 +113,7 @@ function scatInfo(R){
   return`<div class="chips">${leg.map(([n,c],i)=>cnt[i]?`<button class="chip" data-cl="${i}" aria-pressed="${cls===i}" style="background:${c}">${tr(n)} ${cnt[i]}</button>`:'').join('')}</div>
   ${S1.length?`<p class="as"><b>${tr('Selected: {0}',S1.length)}</b> ${S1.map(e=>`<button class="lk" data-z="${e.z}">${e.name}</button>`).join(', ')} <button class="sm" data-a="clear">${tr('Clear')}</button></p>`:''}
   ${q?`<p>${L2(q.ne,q.nh)}</p>`:''}
-  <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`}${built()?' <b>'+tr('Careful: one of these is calculated from the other, so the link is built in.')+'</b>':''} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${adv?tr('A link alone does not show which one causes the other.')+' ':''}${miss.length?tr('{0} elements are missing because a value is not known.',miss.length):''}${adv&&miss.length&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''}</p>`;
+  <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`+(Math.abs(R.rho)<.5?' '+tr('This number only measures a steady rise or fall: a repeating pattern can hide behind a value near zero.'):'')}${built()?' <b>'+tr('Careful: one of these is calculated from the other, so the link is built in.')+'</b>':''} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${R.ns?tr('Small diamonds: {0} elements with no value for the chosen size.',R.ns)+' ':''}${adv?tr('A link alone does not show which one causes the other.')+' ':''}${miss.length?tr('{0} elements are missing because a value is not known.',miss.length):''}${adv&&miss.length&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''}</p>`;
 }
 /* ---------- bond map ---------- */
 // formula | two elements | kind (i ionic, m molecules, n covalent network, a metal or alloy, b in between) | English | Hungarian | remark EN | remark HU
@@ -286,7 +286,7 @@ return{draw,BD,agree,QS,KEYS,
   text:(m,e)=>{if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
   dim:(m,e)=>m==='sim'?false:m==='scat'?off(e):bv(e)==null,
   hash:m=>m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],S.q==null&&(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
-  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||'');if(/^[1-9]$/.test(P.question||''))setQ(P.question-1);else if(has(P.x)&&has(P.y)){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(P.x));S.ly=+(P.log.includes('y')&&canLog(P.y))}pickSet=cls=null}
+  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||'');if(/^[1-9]$/.test(P.question||''))setQ(P.question-1);else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(P.x));S.ly=+(P.log.includes('y')&&canLog(P.y))}pickSet=cls=null}
      if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');return S.q==null||S.s||S.fit?3:2}
      if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z}return 2},
   // the intermediate level has only the questions

@@ -218,7 +218,7 @@ aside section{scroll-margin-top:60px}
 #ana{display:grid;gap:10px;margin-bottom:16px}.ac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.af{display:grid;gap:2px;font-size:13px;color:var(--mute)}.af select{font-size:15px;min-width:130px}.ac .row{align-items:center}
 .av svg{display:block;max-width:100%;height:auto;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.av.on svg{touch-action:none;cursor:crosshair}
 .av text{font:500 12px Figtree,sans-serif;fill:var(--mute);pointer-events:none}.av .at{font-size:13px;fill:var(--ink)}.av .g{stroke:var(--line);fill:none}.av .bgr{fill:var(--panel);opacity:.55}.av .ln{fill:none;stroke:var(--mute);opacity:.55}.av .fit{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;opacity:.65}.av .rf{fill:var(--ink)}
-.av circle{stroke:var(--bg);stroke-width:1.2}.av g[data-z] text{text-anchor:middle;font-weight:700;font-size:10.5px;fill:var(--tink)}.av g[data-z] text.h{fill:var(--ink)}.av .nl text{display:none}.av .nl.hv text{display:inline}.av .nl circle{opacity:.85}.av .dim{opacity:.16}.av g.sel circle{stroke:var(--ink)!important;stroke-width:2.6!important}.av g.hv circle{stroke:var(--ink)!important;stroke-width:2!important}.av .br{fill:#4b7bff22;stroke:#4b7bff;stroke-width:1.5}
+.av circle{stroke:var(--bg);stroke-width:1.2}.av g[data-z] text{text-anchor:middle;font-weight:700;font-size:10.5px;fill:var(--tink)}.av g[data-z] text.h{fill:var(--ink)}.av .nl text{display:none}.av .nl.hv text{display:inline}.av .nl circle{opacity:.85}.av .ns path{stroke:var(--mute);stroke-width:1.2}.av .ns.sel path,.av .ns.hv path{stroke:var(--ink)!important;stroke-width:2!important}.av .ns.hv text{transform:translate(0,-12px);fill:var(--ink)}.av .dim{opacity:.16}.av g.sel circle{stroke:var(--ink)!important;stroke-width:2.6!important}.av g.hv circle{stroke:var(--ink)!important;stroke-width:2!important}.av .br{fill:#4b7bff22;stroke:#4b7bff;stroke-width:1.5}
 .av .tri{fill:none;stroke:var(--mute);stroke-width:1.2}.av .fl{font-weight:600;font-size:12px;fill:var(--ink)}.av .cn{font-weight:800;font-size:14px;letter-spacing:.06em;fill:var(--ink);opacity:.75}.av .pm circle{fill:none;stroke:var(--ink);stroke-width:2.4}.av .pm path{stroke:var(--ink);stroke-dasharray:2 4;fill:none}.av .pm{pointer-events:none}
 .si{display:grid;grid-template-columns:minmax(280px,5fr) minmax(320px,7fr);gap:20px;align-items:start}.si>div{min-width:0}.si h3{margin:0 0 8px;font-size:17px}.si ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}.si li button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 10px 7px 7px;border:1.5px solid transparent;border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;white-space:normal}.si li button[aria-pressed=true]{border-color:var(--ink)}.siy{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:9px;color:var(--tink)}.sin{flex:1;min-width:0;display:grid;gap:1px}.sin small{color:var(--mute);font-size:13px;line-height:1.35}.sip{font-weight:700;font-variant-numeric:tabular-nums}.sc p{margin:0 0 8px}.tw{overflow-x:auto}.sc table{border-collapse:collapse;width:100%;font-size:14px}.sc th,.sc td{text-align:left;padding:5px 10px 5px 0;border-top:1px solid var(--line);font-weight:400;vertical-align:top}.sc thead th{border:0;color:var(--mute);font-size:13px}.sc td:last-child{white-space:nowrap}.mt{display:inline-block;width:56px;height:8px;border-radius:4px;margin-right:8px;background:linear-gradient(90deg,#4b7bff var(--w),var(--line) var(--w))}.mu{color:var(--mute)}
 @media(max-width:900px){.si{grid-template-columns:1fr}}@media(max-width:560px){.sc table{font-size:13px}.sc th,.sc td{padding-right:6px}.sc td:last-child{white-space:normal}.mt{display:block;margin:5px 0 2px;width:64px}}
@@ -280,8 +280,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=092c0486"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=3b7db19e"></script>
-<script src="about.js?v=850a7e1e"></script>
+<script src="hu.js?v=eab6c103"></script>
+<script src="about.js?v=458b06c7"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -296,7 +296,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=0c6aed4e"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="analysis.js?v=3489a06e"></script>
+<script src="analysis.js?v=1bff096f"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -654,7 +654,7 @@ const MODES={
   mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
     col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
   crust:H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:crustS}),
-  iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in NUBASE2020':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short. Later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
+  iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in this dataset':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short, after NUBASE2020; for the longest-lived ones of radioactive elements newer values are used. Other later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
@@ -1076,7 +1076,7 @@ function plainProps(e){
   {const D=DAILY[e.s],c=[...new Set((e.oxC.some(v=>v)?e.oxC:e.oxA).filter(v=>v).flatMap((v,i,a)=>oxEx(e.s,v).slice(0,a.length>2?1:2)))].slice(0,3);if(D)add('Some of its compounds',D.map(([f,a,b])=>`${chem(f)} (${lang==='hu'?b:a})`).join('<br>'));else if(c.length)add('Some of its compounds',c.map(chem).join(', '));else if(e.cat==='g'&&e.z<118)add('Some of its compounds',tr('none under normal conditions'))}
   if(e.crust!=null)add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust));
   add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
-  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));add('Weight of one atom',dec(e.mass)+' u',tr('hydrogen, the lightest, weighs 1'));
+  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr('averaged over the natural isotopes; hydrogen weighs 1'));
   return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl></section>`;
 }
 // everyday compounds: formula, English, Hungarian
@@ -1103,7 +1103,7 @@ function show(){
   ${level<2?'':redox(e)}
   ${mode==='iso'||level<2?'':isoFig(e)}
   ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3><dl>
-   <dt>${tr("Atomic mass")}</dt><dd>${dec(e.mass)} u</dd>
+   <dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}
@@ -1175,7 +1175,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Atomic mass')}: ${dec(e.mass)} u</span>${f?`<span>${modeName()}: ${f}</span>`:''}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
