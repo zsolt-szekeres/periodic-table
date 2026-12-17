@@ -19,7 +19,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 header{padding:20px max(16px,3vw) 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1640px;margin:0 auto}
-h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}h1 button{all:unset;cursor:pointer;border-radius:6px}h1 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.pick{padding:8px 0}.pick h2{margin:0 0 6px;font-size:22px}.pick p{margin:0;color:var(--mute);line-height:1.5}
 header p{margin:4px 0 0;color:var(--mute)}
 header .made{font-size:14px}
 .bar0{max-width:1640px;margin:0 auto;padding:4px max(16px,3vw) 6px}
@@ -248,7 +248,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <body>
 <header>
   <div>
-    <h1 data-i>Periodic table</h1>
+    <h1><button type="button" id="home" data-i>Periodic table</button></h1>
     <p data-i>118 elements. Click one for its details, or recolour the table to see a trend.</p>
     <p class="made"><button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
@@ -282,8 +282,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=55f8c77d"></script>
-<script src="about.js?v=ec09a7ee"></script>
+<script src="hu.js?v=5ead7884"></script>
+<script src="about.js?v=2ca9cce2"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -301,7 +301,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="analysis.js?v=7f02be95"></script>
+<script src="analysis.js?v=0c717104"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -482,11 +482,11 @@ const E=RAW.split('\n').map((r,i)=>{
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='photo',T=298,YEAR=1869,sel=26,catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,magF=null,latMode=0,view=[.45,.28];
+let mode='cat',T=298,YEAR=1869,sel=0, // sel: atomic number of the chosen element, 0 for none
+  catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,magF=null,latMode=0,view=[.45,.28];
 const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-try{mode=localStorage.getItem('pt-mode')||mode}catch(e){}
 
 pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:${e.x+1};grid-row:${e.y+1}" tabindex="-1"><span class="z">${e.z}</span><span class="s">${e.s}</span><span class="v"></span></button>`).join('')
  +`<div class="ph" style="grid-column:4;grid-row:7">57–71</div><div class="ph" style="grid-column:4;grid-row:8">89–103</div><div id="key"></div><div id="key2"></div>`
@@ -710,7 +710,7 @@ function paint(){
   for(const b of modeBtns)b.setAttribute('aria-pressed',b.dataset.m===mode);
   $('modesel').value=mode;pt.dataset.mode=mode;if(grpMode!==mode){grpMode=mode;grpSel=null;groupUI()}
   $('nores').hidden=!none;$('noresT').textContent=none?tr('No matching elements'):'';
-  const cur=E[sel-1];pt.querySelectorAll('.ax').forEach(a=>a.classList.toggle('on',a.dataset.g?+a.dataset.g===cur.grp:+a.dataset.p===cur.y));
+  const cur=E[sel-1]||{};pt.querySelectorAll('.ax').forEach(a=>a.classList.toggle('on',a.dataset.g?+a.dataset.g===cur.grp:+a.dataset.p===cur.y));
   tiles.forEach((t,i)=>{
     const e=E[i];let bg,cls='';
     if(M.tile)({bg,cls}=M.tile(e));
@@ -719,7 +719,7 @@ function paint(){
     t.classList.toggle('lt',cls==='lt');t.classList.toggle('gas',cls==='gas');
     t.querySelector('.v').textContent=M.val(e);
     const hit=!hits||none||hits[i],say=fact(e);
-    t.tabIndex=e.z===sel?0:-1;
+    t.tabIndex=e.z===(sel||1)?0:-1;
     t.setAttribute('aria-label',`${e.name}, ${e.z}${say?`, ${modeName()}: ${plain(say)}`:''}`);
     t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))));
     t.classList.toggle('sel',e.z===sel);
@@ -812,6 +812,7 @@ function fitKey(){
 new ResizeObserver(fitKey).observe(pt.querySelector('.tile'));
 document.fonts.ready.then(fitKey);
 function drawKey(){
+  if(!sel)sel={story:1,bond:26,sim:26}[mode]||0; // these views are about one element
   key.innerHTML=MODES[mode].key()+srcLine();keyAll=[...key.children];key2.textContent='';
   const sb=$('srcb');if(sb)sb.onclick=()=>{$('about').open=true;const d=$('abt').querySelectorAll('dt')[SRCI[mode]];d.tabIndex=-1;d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
@@ -1128,6 +1129,7 @@ function plainProps(e){
 const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","salétrom"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue crystals","kék kristály (rézgálic)"]],"Zn":[["ZnO","in sun cream","naptejben"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
 const moreBox=()=>level>2?'':`<section class="full more"><p>${tr(level<2?'Want to go deeper? The intermediate level adds crystal lattices, orbitals, oxidation states, isotopes and trend graphs.':'Want to go deeper? The advanced level adds measured excited states, term symbols, relativistic effects and notes for calculations.')}</p><button type="button" class="sm" id="lvup">${tr(level<2?'Switch to intermediate':'Switch to advanced')}</button></section>`;
 function show(){
+  if(!sel){info.innerHTML=`<div class="pick full"><h2>${tr('Choose an element')}</h2><p>${tr('Click any tile to see its photos, atom, data and story here.')}</p></div>`;latM=null;stoDraw();return}
   const P=PH[E[sel-1].s]||[];
   const e=E[sel-1],tc=(mode==='state'||mode==='look')?T:298;
   const K=v=>v==null?'—':`${fmt(v,2)} K <span style="color:var(--mute)">(${fmt(v-273.15,1)} °C)</span>`,estT=k=>estV(k,e)?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'';
@@ -1185,7 +1187,7 @@ function show(){
 let stoZ=0;
 function stoDraw(){
   const s=$('sto'),on=mode==='story'&&stoOpen,was=!s.hidden,foc=s.contains(document.activeElement)?document.activeElement.id:null;
-  const b=$('stoB');if(b){b.textContent=tr('Read: {0}',E[sel-1].name);b.onclick=()=>{stoOpen=true;stoDraw();s.focus()}}
+  const b=$('stoB');if(b&&sel){b.textContent=tr('Read: {0}',E[sel-1].name);b.onclick=()=>{stoOpen=true;stoDraw();s.focus()}}
   s.hidden=!on;if(!on)return;
   s.setAttribute('aria-modal',matchMedia('(max-width:700px)').matches); // on a phone it covers everything
   const e=E[sel-1];
@@ -1266,7 +1268,7 @@ function setLevel(n){
   levelUI();drawKey();paint();show();panelTop();
 }
 $('level').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setLevel(+b.dataset.lv)});
-function setMode(m){mode=m;stoOpen=m==='story';QU.mode(m);try{localStorage.setItem('pt-mode',mode)}catch(x){}drawKey();paint();show();panelTop()}
+function setMode(m){mode=m;stoOpen=m==='story';QU.mode(m);drawKey();paint();show();panelTop()}
 $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){setMode(b.dataset.m);if(mode==='story')$('sto').focus()}});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));
 q.addEventListener('input',paint);
@@ -1278,14 +1280,14 @@ q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.val
 const SITE=/(^localhost|^127\.0\.0\.1|\.github\.io)$/.test(location.hostname)?location.origin+location.pathname:'https://zsolt-szekeres.github.io/periodic-table/';
 let pairSet=false;
 function toHash(){
-  const e=E[sel-1],o=[e.nameEn.toLowerCase(),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];
+  const e=E[sel-1],o=[...(e?[e.nameEn.toLowerCase()]:[]),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];
   if(mode==='state'||mode==='look')o.push('t='+T);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');
   o.push(...QU.hash(mode),...AN.hash(mode));
-  if(isoSel&&isoSel[0]===sel&&isoSel[1]!==isoBest(e).a)o.push('isotope='+isoSel[1]);
-  if(pairSet&&e.E0!=null)o.push('pair='+E[pair-1].nameEn.toLowerCase());
+  if(e&&isoSel&&isoSel[0]===sel&&isoSel[1]!==isoBest(e).a)o.push('isotope='+isoSel[1]);
+  if(pairSet&&e&&e.E0!=null)o.push('pair='+E[pair-1].nameEn.toLowerCase());
   return'#'+o.join('&');
 }
 let syncT=0,touched=false; // the address changes only after the visitor has done something
@@ -1316,9 +1318,17 @@ function fromHash(){
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
-  const i=n('isotope',1,400);if(i!=null)isoSel=[sel,i];
+  const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }
+// a reload or the title brings back the starting view; the language and the level stay
+const noHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}};
+function goHome(){
+  mode='cat';sel=0;T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
+  drawKey();paint();show();panelTop();clearTimeout(syncT);noHash();scrollTo(0,0);
+}
+$('home').addEventListener('click',goHome);
+if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
 window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop()});
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
@@ -1328,7 +1338,6 @@ $('share').addEventListener('click',async()=>{
   b.textContent=tr('Link copied');$('noresT').textContent=tr('Link copied');setTimeout(()=>{b.textContent=tr('Copy link');$('noresT').textContent=''},2000);
 });
 $('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
-if(!MODES[mode]||need(mode)>level)mode='photo';
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
 function setLang(l){
   lang=l;document.documentElement.lang=l;document.title=tr('Interactive periodic table');
@@ -1347,7 +1356,7 @@ function setLang(l){
   drawKey();paint();show();
 }
 $('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l)}catch(x){}setLang(b.dataset.l)});
-fromHash();if(need(mode)>level)mode='photo';setLang(lang);
+fromHash();if(need(mode)>level)mode='cat';setLang(lang);
 }
 </script>
 </body>

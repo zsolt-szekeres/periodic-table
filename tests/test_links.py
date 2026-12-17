@@ -41,5 +41,34 @@ def test_damaged_link_is_harmless(open_page, address):
     assert page.inner_text('#info h2')
 
 
+HOME = """()=>document.querySelector('#modes [aria-pressed=true]').dataset.m==='cat'&&!document.querySelector('.tile.sel')&&!document.querySelector('.tile.dim')&&!location.hash"""
+
+
+def test_a_fresh_page_starts_at_the_categories(open_page):
+    assert open_page().evaluate(HOME)
+
+
+@pytest.mark.parametrize('how', ['title', 'reload'])
+def test_title_and_reload_bring_back_the_start(open_page, how):
+    page = open_page('#sulfur&view=haz&only=c')
+    assert not page.evaluate(HOME)
+    page.mouse.click(3, 3)
+    page.click('.tile[data-z="8"]')
+    page.wait_for_timeout(400)
+    page.click('#home') if how == 'title' else page.reload()
+    page.wait_for_timeout(400)
+    assert page.evaluate(HOME)
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_every_view_works_with_nothing_chosen(open_page, lang):
+    page = open_page('#view=cat&level=advanced', lang)
+    for m in page.evaluate("()=>[...document.querySelectorAll('#modes button')].map(b=>b.dataset.m)"):
+        page.evaluate("m=>{document.getElementById('home').click();document.querySelector(`#modes [data-m=${m}]`).click()}", m)
+        assert page.evaluate("document.querySelector('#modes [aria-pressed=true]').dataset.m") == m
+        assert page.inner_text('#info h2')
+        page.evaluate("()=>{for(const b of document.querySelectorAll('#key button'))if(b.isConnected)b.click()}")
+
+
 def test_hungarian_names_work_in_links(open_page):
     assert open_page('#kén', 'hu').inner_text('#info h2') == 'Kén'

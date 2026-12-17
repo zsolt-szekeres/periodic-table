@@ -602,6 +602,8 @@ window.HU_UI={
 "molybdenum oxide":"molibdén-oxid",
 "iodine":"jód",
 "metal in 1 g ampoules":"fém, 1 grammos ampullában",
+"Choose an element":"Válassz egy elemet",
+"Click any tile to see its photos, atom, data and story here.":"Kattints bármelyik csempére: itt jelennek meg a képei, az atomja, az adatai és a sztorija.",
 "barite":"barit",
 "celestite":"cölesztin",
 "borates":"borátok",

@@ -287,7 +287,7 @@ function wireChart(m,box,v){
 addEventListener('resize',()=>{clearTimeout(draw.t);draw.t=setTimeout(()=>{if(ON[A.mode()])draw(A.mode())},150)});
 const bv=e=>{const a=E[A.sel()-1];return a.en==null||e.en==null?null:verdict((a.en+e.en)/2,Math.abs(a.en-e.en),isM(a)&&isM(e))};
 return{draw,BD,agree,QS,KEYS,
-  key:m=>m==='sim'?SM.key():`<p class="note">${tr(m==='scat'?'The same elements in the table. Tap one to find it above.':'The colour shows the bond with {0}. Tap another element to change it.',E[A.sel()-1].name)}</p>`,
+  key:m=>m==='sim'?SM.key():`<p class="note">${tr(m==='scat'?'The same elements in the table. Tap one to find it above.':'The colour shows the bond with {0}. Tap another element to change it.',(E[A.sel()-1]||{}).name)}</p>`,
   tile:(m,e)=>{if(m==='sim')return SM.tile(e);if(m==='scat')return{bg:colOf(e),cls:''};const v=bv(e);return{bg:v?VD[v][1]:'var(--u)',cls:''}},
   val:(m,e)=>m==='sim'?SM.val(e):'',
   text:(m,e)=>{if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
