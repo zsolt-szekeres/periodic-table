@@ -225,7 +225,9 @@ window.BONDS_SRC=(()=>{const U={
  fl1:'https://doi.org/10.3389/fchem.2022.976635',
  og1:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7814676',
  og2:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6790653',
- ogw:'https://en.wikipedia.org/wiki/Oganesson'};
+ ogw:'https://en.wikipedia.org/wiki/Oganesson',
+ oec:'https://en.wikipedia.org/wiki/Oxygen-evolving_complex',
+ ps2:'https://en.wikipedia.org/wiki/Photosystem_II'};
 const S=`
 H heh / star1 / ice
 He heh mpi / mpi / he
@@ -251,7 +253,7 @@ Sc cond2 / g3
 Ti tio / tic / moon
 V tio / 0 / vnd crn
 Cr chr chm / chr
-Mn 0 / mn / mn4
+Mn 0 / mn / mn4 / oec ps2 / ps2
 Fe core hfw / bif
 Co cond2 / cob
 Ni wid / sud sudn

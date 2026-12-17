@@ -20,6 +20,26 @@ window.TODAY_SRC=(()=>{const U={
  r17:'https://periodic-table.rsc.org/element/17/chlorine',
  r18:'https://periodic-table.rsc.org/element/18/argon',
  r19:'https://periodic-table.rsc.org/element/19/potassium',
+ r31:'https://periodic-table.rsc.org/element/31/gallium',
+ r32:'https://periodic-table.rsc.org/element/32/germanium',
+ r33:'https://periodic-table.rsc.org/element/33/arsenic',
+ r34:'https://periodic-table.rsc.org/element/34/selenium',
+ r35:'https://periodic-table.rsc.org/element/35/bromine',
+ r36:'https://periodic-table.rsc.org/element/36/krypton',
+ r37:'https://periodic-table.rsc.org/element/37/rubidium',
+ r38:'https://periodic-table.rsc.org/element/38/strontium',
+ r39:'https://periodic-table.rsc.org/element/39/yttrium',
+ r40:'https://periodic-table.rsc.org/element/40/zirconium',
+ r41:'https://periodic-table.rsc.org/element/41/niobium',
+ r42:'https://periodic-table.rsc.org/element/42/molybdenum',
+ r43:'https://periodic-table.rsc.org/element/43/technetium',
+ r44:'https://periodic-table.rsc.org/element/44/ruthenium',
+ r45:'https://periodic-table.rsc.org/element/45/rhodium',
+ r46:'https://periodic-table.rsc.org/element/46/palladium',
+ r47:'https://periodic-table.rsc.org/element/47/silver',
+ r48:'https://periodic-table.rsc.org/element/48/cadmium',
+ r49:'https://periodic-table.rsc.org/element/49/indium',
+ r50:'https://periodic-table.rsc.org/element/50/tin',
  jw:'https://en.wikipedia.org/wiki/James_Webb_Space_Telescope',
  bo:'https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/',
  map:'https://en.wikipedia.org/wiki/Modified_atmosphere',
@@ -57,7 +77,26 @@ window.TODAY_SRC=(()=>{const U={
  ocu:'https://ods.od.nih.gov/factsheets/Copper-Consumer/',
  znw:'https://en.wikipedia.org/wiki/Zinc',
  zno:'https://en.wikipedia.org/wiki/Zinc_oxide',
- ozn:'https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/'};
+ ozn:'https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/',
+ asp:'https://en.wikipedia.org/wiki/Arsenic_poisoning',
+ ose:'https://ods.od.nih.gov/factsheets/Selenium-Consumer/',
+ pool:'https://en.wikipedia.org/wiki/Swimming_pool_sanitation',
+ glz:'https://en.wikipedia.org/wiki/Insulated_glazing',
+ bro:'https://en.wikipedia.org/wiki/Imre_Bródy',
+ inc:'https://en.wikipedia.org/wiki/Incandescent_light_bulb',
+ clk:'https://en.wikipedia.org/wiki/Atomic_clock',
+ spk:'https://en.wikipedia.org/wiki/Loudspeaker',
+ crn:'https://en.wikipedia.org/wiki/Crown_(dental_restoration)',
+ bod:'https://en.wikipedia.org/wiki/Body_jewelry_materials',
+ lmo:'https://lpi.oregonstate.edu/infocenter/minerals/molybdenum/',
+ bik:'https://en.wikipedia.org/wiki/Bicycle_frame',
+ pla:'https://en.wikipedia.org/wiki/Plating',
+ sbw:'https://en.wikipedia.org/wiki/Antimony',
+ tew:'https://en.wikipedia.org/wiki/Tellurium',
+ oio:'https://ods.od.nih.gov/factsheets/Iodine-Consumer/',
+ iow:'https://en.wikipedia.org/wiki/Iodine',
+ xew:'https://en.wikipedia.org/wiki/Xenon',
+ xal:'https://en.wikipedia.org/wiki/Xenon_arc_lamp'};
 const S=`
 H r1 / r1
 He r2 / r2
@@ -88,5 +127,29 @@ Fe few / ofe / 0
 Co cow / cow chl
 Ni niw str / 0
 Cu cuw / ocu
-Zn znw zno / ozn`;
+Zn znw zno / ozn
+Ga r31 / r31
+Ge r32 / r32
+As r33 / r33 asp
+Se ose / r34
+Br r35 pool / r35
+Kr r36 glz / bro inc
+Rb clk / r37
+Sr r38 spk / r38
+Y r39 crn / r39
+Zr r40 crn / r40
+Nb r41 bod
+Mo lmo / r42 bik
+Tc r43
+Ru r44 / r44
+Rh r45 / pla
+Pd r46
+Ag r47 / 0
+Cd r48 / 0
+In r49 / r49
+Sn r50 / r50
+Sb sbw / 0
+Te tew / 0
+I oio / iow
+Xe xew xal`;
 return Object.fromEntries(S.trim().split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1).split(' / ').map(x=>x==='0'?[]:x.split(' ').map(k=>U[k]))]}))})();
