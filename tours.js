@@ -823,6 +823,20 @@ window.TOURS=[
     "act": "#ox3"
    },
    {
+    "h": "#sulfur&view=ox&level=intermediate",
+    "en": "Sulfur climbs the whole ladder from −2 to +6. It is −2 in hydrogen sulfide, H₂S, the gas that smells of rotten eggs; 0 in sulfur itself; +4 in sulfur dioxide, SO₂; and +6 in sulfuric acid, H₂SO₄. Tap the numbers in the panel to see an example compound for each step.",
+    "hu": "A kén a teljes létrát bejárja −2-től +6-ig. A kén-hidrogénben, a záptojásszagú H₂S-ben −2, magában a kénben 0, a kén-dioxidban, az SO₂-ban +4, a kénsavban, a H₂SO₄-ben +6. Koppints a panel számaira, és minden lépcsőfokhoz mutat egy példavegyületet.",
+    "sec": "oxid",
+    "act": "#ox6"
+   },
+   {
+    "h": "#nitrogen&view=ox&level=intermediate",
+    "en": "Nitrogen has an even longer ladder, from −3 to +5: −3 in ammonia, NH₃; 0 in the nitrogen of the air, N₂; +1 in laughing gas, N₂O; +2 in nitrogen monoxide, NO; +4 in the brown gas nitrogen dioxide, NO₂; and +5 in nitric acid, HNO₃. The more oxygen around the atom, the higher its state.",
+    "hu": "A nitrogén létrája még hosszabb, −3-tól +5-ig: az ammóniában, az NH₃-ban −3, a levegő nitrogénjében, az N₂-ben 0, a kéjgázban, az N₂O-ban +1, a nitrogén-monoxidban, az NO-ban +2, a barna nitrogén-dioxidban, az NO₂-ben +4, a salétromsavban, a HNO₃-ban +5. Minél több oxigén veszi körül az atomot, annál nagyobb az oxidációs száma.",
+    "sec": "oxid",
+    "act": "#ox5"
+   },
+   {
     "h": "#view=scat&level=intermediate&question=13",
     "en": "Valence electrons are the ones an atom can use for bonding; here they are counted from the group. Can an element give all of them away? Up to group 8 or 9 often yes, and the dots sit on the dashed line. After that the d electrons hold on.",
     "hu": "A vegyértékelektronok azok, amelyeket egy atom kötésre használhat; itt a csoport alapján számoljuk őket. Odaadhatja-e egy elem mindet? A 8. vagy 9. csoportig gyakran igen, a pontok a szaggatott vonalon ülnek. Azután a d-elektronok már ragaszkodnak a helyükhöz."
@@ -873,6 +887,26 @@ window.TOURS=[
      "en": "+8/3 on average. Formally one iron is +2 and two are +3.",
      "hu": "Átlagosan +8/3. Formálisan egy vas +2-es, kettő +3-as."
     }
+   },
+   {
+    "q": {
+     "en": "What is the oxidation state of sulfur in SO₂ and in H₂S?",
+     "hu": "Mennyi a kén oxidációs száma az SO₂-ban és a H₂S-ben?"
+    },
+    "a": {
+     "en": "+4 in SO₂ (two oxygens count −4) and −2 in H₂S (two hydrogens count +2).",
+     "hu": "Az SO₂-ban +4 (a két oxigén −4-et ér), a H₂S-ben −2 (a két hidrogén +2-t ér)."
+    }
+   },
+   {
+    "q": {
+     "en": "In which compound is nitrogen at its highest state, +5?",
+     "hu": "Melyik vegyületben van a nitrogén a legmagasabb, +5-ös oxidációs állapotban?"
+    },
+    "a": {
+     "en": "In nitric acid, HNO₃ (and its salts, the nitrates).",
+     "hu": "A salétromsavban, a HNO₃-ban (és sóiban, a nitrátokban)."
+    }
    }
   ]
  },
@@ -915,6 +949,11 @@ window.TOURS=[
     "h": "#aluminium&view=redox&level=intermediate",
     "en": "The same order tells how hard it is to win a metal from its ore. Gold, far above zero, is found as metal. Iron is made from haematite in the blast furnace, where carbon takes the oxygen away. Aluminium holds its oxygen so tightly that carbon cannot do this in an ordinary furnace, so alumina from bauxite is melted and split by electricity, which takes a great deal of energy. (Aluminium looks less reactive than its E° suggests because a thin oxide skin protects it.)",
     "hu": "Ugyanez a sorrend mutatja meg, milyen nehéz egy fémet kinyerni az érceiből. A nullánál jóval feljebb álló arany fémként található a természetben. A vasat a nagyolvasztóban állítják elő hematitból: ott a szén elveszi tőle az oxigént. Az alumínium olyan erősen köti az oxigént, hogy a szén egy közönséges kemencében erre nem képes, ezért a bauxitból nyert timföldet megolvasztják, és elektromos árammal bontják, ami nagyon sok energiát igényel. (Az alumínium kevésbé tűnik reakcióképesnek, mint ahogy az E°-je alapján várnánk, mert vékony oxidréteg védi.)"
+   },
+   {
+    "h": "#iron&view=redox&level=intermediate&pair=zinc",
+    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V), so where the coating is scratched, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Tinplate, used for food cans, is coated with tin, E° −0.14 V, higher than iron. While the tin layer is whole it shields the iron, but once it is scratched the iron becomes the side that gives up electrons, and it rusts even faster. The cell builder in the panel pairs iron with zinc: zinc is the anode.",
+    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V), ezért ahol a bevonat megsérül, a cink adja le előbb az elektronjait, és a vas ép marad: a cink feláldozza magát. A konzervdobozok ónozott lemezét ón borítja, amelynek E°-je −0,14 V, nagyobb a vasénál. Amíg az ónréteg ép, véd, de ha megkarcolódik, a vas lesz az elektronokat leadó fél, és még gyorsabban rozsdásodik. A panel galvánelem-építője a vasat a cinkkel párosítja: a cink az anód."
    },
    {
     "h": "#chlorine&view=redox&level=intermediate",
@@ -981,6 +1020,90 @@ window.TOURS=[
     "a": {
      "en": "Bromine frees iodine (+1.07 V against +0.54 V), but iodine cannot free bromine.",
      "hu": "A bróm kiszorítja a jódot (+1,07 V a +0,54 V-tal szemben), a jód viszont a brómot nem."
+    }
+   },
+   {
+    "q": {
+     "en": "Does a scratched tin coating protect iron? And a scratched zinc coating?",
+     "hu": "Megvédi-e a vasat a megkarcolt ónbevonat? És a megkarcolt cinkbevonat?"
+    },
+    "a": {
+     "en": "Zinc does: it is less noble than iron and corrodes in its place. Tin does not: it is more noble, so at a scratch the iron corrodes even faster.",
+     "hu": "A cink igen: kevésbé nemes a vasnál, és helyette korrodálódik. Az ón nem: nemesebb a vasnál, így a karcolásnál a vas még gyorsabban rozsdásodik."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "en": "Acids, bases and the amphoteric staircase",
+  "hu": "Savak, bázisok és az amfoter lépcső",
+  "steps": [
+   {
+    "h": "#view=oxa&level=intermediate",
+    "en": "Most elements combine with oxygen, and what the oxide does with water follows the table. Oxides of metals are basic: sodium oxide in water gives sodium hydroxide, a strong base (Na₂O + H₂O → 2 NaOH). Oxides of nonmetals are acidic: sulfur trioxide in water gives sulfuric acid (SO₃ + H₂O → H₂SO₄). Blue marks basic, red acidic.",
+    "hu": "A legtöbb elem egyesül az oxigénnel, és hogy az oxid mit tesz a vízzel, az a táblázatot követi. A fémek oxidjai bázikusak: a nátrium-oxid vízzel nátrium-hidroxidot, erős bázist ad (Na₂O + H₂O → 2 NaOH). A nemfémek oxidjai savasak: a kén-trioxid vízzel kénsavat ad (SO₃ + H₂O → H₂SO₄). A kék a bázikus, a piros a savas jelleget jelöli."
+   },
+   {
+    "h": "#sodium&view=oxa&level=intermediate",
+    "en": "Walk along period 3 from left to right: Na₂O and MgO are basic, Al₂O₃ is amphoteric, and SiO₂, P₄O₁₀, SO₃ and Cl₂O₇ are acidic, each a little more strongly. As the elements become less metallic, their oxides turn from bases into acids.",
+    "hu": "Haladj végig a 3. perióduson balról jobbra: a Na₂O és az MgO bázikus, az Al₂O₃ amfoter, az SiO₂, a P₄O₁₀, az SO₃ és a Cl₂O₇ pedig savas, egyre erősebben. Ahogy az elemek egyre kevésbé fémesek, oxidjaik bázisból savvá fordulnak."
+   },
+   {
+    "h": "#aluminium&view=oxa&level=intermediate",
+    "en": "Amphoteric oxides react with both acids and bases. Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and also in sodium hydroxide solution, giving sodium aluminate (Na[Al(OH)₄]). Zinc oxide does the same. The amphoteric elements form a staircase across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
+    "hu": "Az amfoter oxidok savakkal és lúgokkal is reagálnak. Az alumínium-oxid sósavban alumínium-kloriddá oldódik, de nátrium-hidroxid-oldatban is, nátrium-alumináttá (Na[Al(OH)₄]). A cink-oxid ugyanígy viselkedik. Az amfoter elemek lépcsőt rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon."
+   },
+   {
+    "h": "#chromium&view=oxa&level=intermediate",
+    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water it gives chromic acid. Manganese goes the same way, up to Mn₂O₇ (+7), the oxide of permanganic acid. The more electrons an atom has given away, the more strongly it pulls on the oxygens, and the more its oxide behaves like a nonmetal's.",
+    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel kromsavat ad. A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7), a permangánsav oxidjáig. Minél több elektront adott le egy atom, annál erősebben vonzza az oxigéneket, és oxidja annál inkább úgy viselkedik, mint egy nemfémé."
+   },
+   {
+    "h": "#carbon&view=oxa&level=intermediate",
+    "en": "A few oxides are neutral and react with neither acids nor bases: carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O). Water itself is a special case: it can both give and take hydrogen ions. The noble gases form almost no oxides at all.",
+    "hu": "Néhány oxid semleges: sem savval, sem lúggal nem reagál. Ilyen a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O). Maga a víz különleges eset: hidrogéniont le is ad, fel is vesz. A nemesgázok szinte egyáltalán nem képeznek oxidot."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Which is acidic, MgO or SO₃? What do they give with water?",
+     "hu": "Melyik savas, az MgO vagy az SO₃? Mit adnak vízzel?"
+    },
+    "a": {
+     "en": "SO₃ is acidic and gives sulfuric acid; MgO is basic and gives magnesium hydroxide.",
+     "hu": "Az SO₃ savas, kénsavat ad; az MgO bázikus, magnézium-hidroxidot ad."
+    }
+   },
+   {
+    "q": {
+     "en": "What happens if you add aluminium oxide to sodium hydroxide solution?",
+     "hu": "Mi történik, ha alumínium-oxidot teszünk nátrium-hidroxid-oldatba?"
+    },
+    "a": {
+     "en": "It dissolves, forming sodium aluminate, because aluminium oxide is amphoteric.",
+     "hu": "Feloldódik, nátrium-aluminát keletkezik, mert az alumínium-oxid amfoter."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is CrO₃ acidic but CrO basic?",
+     "hu": "Miért savas a CrO₃, és miért bázikus a CrO?"
+    },
+    "a": {
+     "en": "In CrO₃ chromium is +6: it has given away many electrons and pulls hard on the oxygens, like a nonmetal. In CrO it is only +2.",
+     "hu": "A CrO₃-ban a króm +6-os: sok elektront adott le, és erősen vonzza az oxigéneket, mint egy nemfém. A CrO-ban csak +2-es."
+    }
+   },
+   {
+    "q": {
+     "en": "Name an oxide that is neither acidic nor basic.",
+     "hu": "Mondj egy oxidot, amely sem savas, sem bázikus!"
+    },
+    "a": {
+     "en": "Carbon monoxide (or nitrogen monoxide, or laughing gas).",
+     "hu": "A szén-monoxid (vagy a nitrogén-monoxid, vagy a kéjgáz)."
     }
    }
   ]

@@ -278,7 +278,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <div class="seg" id="modes" role="group" aria-label="Colour by">
     <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="haz" data-i>Hazard</button><button data-m="story" data-i>Story</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="oxa" data-i>Oxide character</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg6"><span id="mg6" data-i>Economy</span><div><button data-m="price" data-i>Price, Dec 2026</button></div></div>
@@ -299,8 +299,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=b4724c28"></script>
-<script src="about.js?v=a4775814"></script>
+<script src="hu.js?v=8e72165a"></script>
+<script src="about.js?v=5e684f89"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -318,7 +318,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=3d651c4d"></script>
+<script src="tours.js?v=742f30b7"></script>
 <script src="analysis.js?v=a41cea6c"></script>
 <script>
 {
@@ -513,7 +513,7 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
-const LEVELS=['beginner','intermediate','advanced'],MINLV={scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+const LEVELS=['beginner','intermediate','advanced'],MINLV={oxa:2,scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
@@ -635,6 +635,17 @@ const LT2={P:[['white phosphorus','L'],['red phosphorus','N']],Se:[['grey seleni
 const ltyOf=e=>LT2[e.s]?LT2[e.s][0][1]:LTN[e.s]||(e.z>=100||e.s==='At'?null:'MN'.includes(e.cat)?null:'M');
 const ltRow=e=>{const B=LT2[e.s];if(B)return B.map(([n,k])=>`${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}`).join('; ');const k=ltyOf(e);return k?tr(LTY[k][0]):null};
 const ltTip=e=>mode==='ltype'&&LT2[e.s]?`<span class="fm">${LT2[e.s].map(([n,k])=>`<span>${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}</span>`).join('')}</span>`:'';
+// character of an element's common oxide: B basic, A amphoteric, C acidic, N neutral, X no common oxide; several oxides where the oxidation state changes it
+const OXK={B:['Basic','#8fbaf2'],A:['Amphoteric','#c7a8ea'],C:['Acidic','#f3a08f'],N:['Neutral','#cfd9c2'],X:['No common oxide','#e3e8ef']};
+const OXD=(()=>{const o={},put=(L,k,F)=>{const f=F.split(' ');L.split(' ').forEach((s,i)=>o[s]=[[f[i],k]])};
+ put('Li Na K Rb Cs Mg Ca Sr Ba Ra Sc Y La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Fe Co Ni Cu Ag Cd Hg Tl Bi In','B','Li2O Na2O K2O Rb2O Cs2O MgO CaO SrO BaO RaO Sc2O3 Y2O3 La2O3 CeO2 Pr6O11 Nd2O3 Pm2O3 Sm2O3 Eu2O3 Gd2O3 Tb4O7 Dy2O3 Ho2O3 Er2O3 Tm2O3 Yb2O3 Lu2O3 Ac2O3 ThO2 FeO CoO NiO CuO Ag2O CdO HgO Tl2O Bi2O3 In2O3');
+ put('Be Al Zn Ga Ge Sn Pb Sb Te Ti Zr Hf Nb Ta Au Po U','A','BeO Al2O3 ZnO Ga2O3 GeO2 SnO2 PbO Sb2O3 TeO2 TiO2 ZrO2 HfO2 Nb2O5 Ta2O5 Au2O3 PoO2 UO3');
+ put('B C N Si P S Cl Se I Mo Tc W Re Os','C','B2O3 CO2 N2O5 SiO2 P4O10 SO3 Cl2O7 SeO2 I2O5 MoO3 Tc2O7 WO3 Re2O7 OsO4');
+ o.H=[['H2O','N']];'He Ne Ar Kr Xe Rn'.split(' ').forEach(s=>o[s]=[[null,'X']]);
+ o.V=[['V2O3','B'],['V2O5','A']];o.Cr=[['CrO','B'],['Cr2O3','A'],['CrO3','C']];o.Mn=[['MnO','B'],['MnO2','A'],['Mn2O7','C']];o.As=[['As2O3','A'],['As2O5','C']];return o})();
+const OXN={H:'water is neither: it can give and take hydrogen ions',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'Fe₂O₃ is weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'its few oxides are unstable'};
+const oxaTxt=e=>{const L=OXD[e.s];if(!L)return null;return L.map(([f,k])=>f?`${chem(f)}: ${tr(OXK[k][0]).toLowerCase()}`:tr(OXK[k][0])).join('; ')+(OXN[e.s]?`; ${tr(OXN[e.s])}`:'')};
+const oxaTip=e=>mode==='oxa'&&OXD[e.s]?`<span class="fm"><span>${oxaTxt(e)}</span></span>`:'';
 // hazard class
 const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
 function hazT(e){const h=hz(e),i=lang==='hu'?1:0;if(!h)return'—';const L=h.h.map(c=>HZ.H[c][i]+' ('+c+')').join('; ');
@@ -663,6 +674,9 @@ const MODES={
   pol:H({t:'Polarisability, atomic units (log scale)',get:e=>QU.pol(e),f:v=>(Math.log10(v)-.14)/2.47,lo:'1.4 helium',hi:'401 caesium',note:'How easily an electric field distorts the electron cloud. Large, loosely held atoms are the softest, which strengthens the weak attraction between molecules.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   cat:{key:()=>`<h2>${tr('Element categories')}</h2><div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${tr('Tap a category to pick it out.')}</p>`,
     col:e=>`var(--${e.cat})`,val:e=>e.name},
+  oxa:{key:()=>`<h2>${tr('Character of the oxide')}</h2><div class="chips">${Object.entries(OXK).map(([k,v])=>`<span class="chip" style="background:${v[1]}">${tr(v[0])} ${E.filter(e=>(OXD[e.s]||[]).some(x=>x[1]===k)).length}</span>`).join('')}</div><p class="note">${tr("What the element's common oxide does with water, acids and bases. Basic oxides, mostly of metals on the left, give bases or react with acids. Acidic oxides, mostly of nonmetals on the right, give acids or react with bases. Amphoteric oxides, along a diagonal from beryllium and aluminium to lead, react with both. The higher the oxidation state, the more acidic the oxide: split tiles show vanadium, chromium, manganese and arsenic, whose oxides change character with it. Point at a tile or open its panel for the oxide.")}</p>`,
+    col:e=>{const L=OXD[e.s];if(!L)return null;if(L.length===1)return OXK[L[0][1]][1];const n=L.length;return`linear-gradient(to right,${L.map(([,k],i)=>`${OXK[k][1]} ${i/n*100}% ${(i+1)/n*100}%`).join(',')})`},
+    val:e=>{const L=OXD[e.s];return L?L.map(x=>tr(OXK[x[1]][0]).toLowerCase()).join(' / '):'—'}},
   ltype:{key:()=>`<h2>${tr('Lattice type')}</h2><div class="chips">${Object.entries(LTY).map(([k,v])=>`<span class="chip" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>ltyOf(e)===k).length}</span>`).join('')}</div><p class="note">${tr('What holds the element together when it is solid. In a metallic lattice the atoms share a sea of electrons, so metals conduct and bend. In a covalent network every atom is bonded to its neighbours, so the solid is hard and melts very high. Molecular substances are small molecules held together only weakly, so they melt and boil low. The noble gases stay single atoms; frozen, they form a lattice of single atoms. Split tiles show two forms: white and red phosphorus, grey and red selenium, white and grey tin. Metalloids such as arsenic, antimony and tellurium form covalent layers or chains but conduct a little, so they sit in between.')}</p><p class="note">${tr('The fourth school type, the ionic lattice, belongs to compounds of a metal and a nonmetal, such as table salt:')} <a href="#sodium&view=bond&with=chlorine&level=intermediate">${tr('see the bond map')}</a>.</p>`,
     col:e=>{const k=ltyOf(e);if(!k)return null;const B=LT2[e.s];return B?`linear-gradient(to top right,${LTY[B[0][1]][2]} 66%,${LTY[B[1][1]][2]} 66.5%)`:LTY[k][2]},val:e=>{const B=LT2[e.s];if(B)return B.map(b=>tr(LTY[b[1]][0]).toLowerCase()).join(' / ');const k=ltyOf(e);return k?tr(LTY[k][0]).toLowerCase():'—'}},
   lat:{key:()=>`<h2>${tr('Crystal lattice')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p>`,
@@ -832,7 +846,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={ltype:30,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
+const SRCI={ltype:30,oxa:31,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
@@ -1258,6 +1272,7 @@ function show(){
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>
    <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${airRow(e)}${formN(e,3)}</dd>
    ${ltRow(e)?`<dt>${tr('Lattice type')}</dt><dd>${ltRow(e)}</dd>`:''}
+   ${oxaTxt(e)?`<dt>${tr('Oxide')}</dt><dd>${oxaTxt(e)}</dd>`:''}
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
    <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>
@@ -1331,7 +1346,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${formsTip(e)}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
