@@ -293,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=a6650c7e"></script>
+<script src="hu.js?v=f40e3ba5"></script>
 <script src="about.js?v=0428b9c0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1017,9 +1017,11 @@ function formsTip(e){
   const k={mp:'mp',bp:'bp',dens:'d'}[mode],F=FORMS[e.s];if(!k||!F)return'';const c={mp:1,bp:2,d:3}[k];let n='';
   if(k==='d'&&DENS2[e.s]){const r=F.find(r=>r[3]===DENS2[e.s]);if(r)n=tr('Corner: {0}',tr(r[0]))}
   else if(e.s==='P'&&k!=='d')n=tr('Corner: {0}',tr('red phosphorus'));
-  else if((HATCH[mode]||[]).includes(e.s))n=tr('Hatched corner: the other forms turn into this one when heated.');
   // a form that never boils as itself (it sublimes or turns into another) says so under boiling point too
   const val=r=>r[c]??(k==='bp'&&r[1]!=null&&typeof r[1]!=='number'&&r[1]!=='e'?r[1]:null),R=F.filter(r=>val(r)!=null);if(R.length<2)return'';
+  // hatched corner: the forms described in words never melt (or boil) as themselves, so the tile's value covers them too
+  if(!n&&(HATCH[mode]||[]).includes(e.s)){const word=v=>typeof v==='string'&&v!=='e'&&v!=='=',own=R.filter(r=>!word(val(r))).map(r=>tr(r[0])),oth=R.filter(r=>word(val(r))).map(r=>tr(r[0]));
+    if(own.length&&oth.length)n=tr(k==='bp'?'Hatched corner: the element has another form too, {0}. It never boils or sublimes in that form: on heating it first turns into {1}, so the value shown holds for it as well.':oth.length>1?'Hatched corner: the element has other forms too: {0}. They usually do not melt in those forms: on heating they turn into {1} first, so the value shown holds for them as well.':'Hatched corner: the element has another form too, {0}. It usually does not melt in that form: on heating it turns into {1} first, so the value shown holds for it as well.',oth.join(', '),own.join(', '))}
   return`<span class="fm"><b>${tr('The forms compared')}</b>${n?`<em>${n}</em>`:''}${R.map(r=>`<span>${tr(r[0])}: ${formCell(e,val(r),k)}</span>`).join('')}</span>`;
 }
 function formsTable(e){
