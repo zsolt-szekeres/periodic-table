@@ -420,8 +420,8 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=dens",
-    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³, because its atoms are packed more tightly. Point at a split tile to see what each part shows.",
-    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³, mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent."
+    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³, because its atoms are packed more tightly. Point at a split tile to see what each part shows. Carbon has still more forms: fullerenes, hollow cages of 60, 70 or more atoms (solid C₆₀: 1.65 g/cm³); graphene, a single layer of graphite; nanotubes, graphene rolled into tubes; and glassy carbon, about 1.4–1.5 g/cm³, used for electrodes and crucibles.",
+    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³, mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent. A szénnek ennél is több formája van: a fullerének 60, 70 vagy még több atomból álló üreges kalitkák (a szilárd C₆₀ sűrűsége 1,65 g/cm³); a grafén egyetlen grafitréteg; a nanocsövek csővé tekert grafénből állnak; az üvegszén sűrűsége kb. 1,4–1,5 g/cm³, elektródokat és tégelyeket készítenek belőle."
    },
    {
     "h": "#oxygen&view=ltype",
@@ -1234,9 +1234,9 @@ window.TOURS=[
   "hu": "Az oktettszabály és határai",
   "steps": [
    {
-    "h": "#neon&view=cat&level=intermediate",
-    "en": "The noble gases hardly react, and their outer shells are full: eight electrons (helium: two). In 1916 Walther Kossel and Gilbert N. Lewis drew the same conclusion: other atoms react so as to reach such an arrangement, by giving, taking or sharing electrons. Irving Langmuir called it the octet rule in 1919. It is a rule of thumb, not a law, but it explains a great deal.",
-    "hu": "A nemesgázok alig reagálnak, és a külső héjuk telített: nyolc elektron (a héliumé kettő). 1916-ban Walther Kossel és Gilbert N. Lewis ugyanarra jutott: a többi atom úgy reagál, hogy ilyen elrendeződést érjen el, elektronok leadásával, felvételével vagy megosztásával. Irving Langmuir 1919-ben nevezte ezt oktettszabálynak. Ökölszabály, nem törvény, de sok mindent megmagyaráz."
+    "h": "#neon&view=lewis&level=intermediate",
+    "en": "The noble gases hardly react, and their outer shells are full: eight electrons (helium: two). In 1916 Walther Kossel and Gilbert N. Lewis drew the same conclusion: other atoms react so as to reach such an arrangement, by giving, taking or sharing electrons. Irving Langmuir called it the octet rule in 1919. It is a rule of thumb, not a law, but it explains a great deal. This view draws each atom's outer electrons as dots around its symbol: the Lewis symbols.",
+    "hu": "A nemesgázok alig reagálnak, és a külső héjuk telített: nyolc elektron (a héliumé kettő). 1916-ban Walther Kossel és Gilbert N. Lewis ugyanarra jutott: a többi atom úgy reagál, hogy ilyen elrendeződést érjen el, elektronok leadásával, felvételével vagy megosztásával. Irving Langmuir 1919-ben nevezte ezt oktettszabálynak. Ökölszabály, nem törvény, de sok mindent megmagyaráz. Ez a nézet minden atom külső elektronjait pontokként rajzolja a vegyjele köré: ezek a Lewis-jelek."
    },
    {
     "h": "#sodium&view=spin&level=intermediate&charge=1",
@@ -1245,19 +1245,22 @@ window.TOURS=[
     "sec": "quantum"
    },
    {
-    "h": "#nitrogen&view=cat&level=intermediate",
-    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. An atom of a main group needs 8 minus its outer electrons more, so it forms that many bonds: carbon 4 (CH₄), nitrogen 3 (NH₃), oxygen 2 (H₂O), fluorine 1 (HF). Hydrogen is content with two electrons, like helium. Lewis drew these shared and unshared pairs as dots and lines, the Lewis structures still used today.",
-    "hu": "Megosztás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. Egy főcsoportbeli atomnak 8 mínusz a külső elektronjainak száma hiányzik, ezért ennyi kötést létesít: a szén 4-et (CH₄), a nitrogén 3-at (NH₃), az oxigén 2-t (H₂O), a fluor 1-et (HF). A hidrogénnek két elektron elég, mint a héliumnak. Lewis ezeket a kötő és nemkötő elektronpárokat pontokkal és vonalakkal rajzolta: ezek a ma is használt Lewis-képletek."
+    "h": "#nitrogen&view=lewis&level=intermediate",
+    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. An atom of a main group needs 8 minus its outer electrons more, so it forms that many bonds: carbon 4 (CH₄), nitrogen 3 (NH₃), oxygen 2 (H₂O), fluorine 1 (HF). Hydrogen is content with two electrons, like helium. Lewis drew these shared and unshared pairs as dots and lines, the Lewis structures still used today. The panel draws ammonia this way: three bonds and one lone pair, eight electrons around nitrogen. Open carbon, oxygen or fluorine for CH₄, H₂O and HF.",
+    "hu": "Megosztás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. Egy főcsoportbeli atomnak 8 mínusz a külső elektronjainak száma hiányzik, ezért ennyi kötést létesít: a szén 4-et (CH₄), a nitrogén 3-at (NH₃), az oxigén 2-t (H₂O), a fluor 1-et (HF). A hidrogénnek két elektron elég, mint a héliumnak. Lewis ezeket a kötő és nemkötő elektronpárokat pontokkal és vonalakkal rajzolta: ezek a ma is használt Lewis-képletek. A panel így rajzolja le az ammóniát: három kötés és egy nemkötő pár, nyolc elektron a nitrogén körül. A szénnél, az oxigénnél és a fluornál a CH₄, a H₂O és a HF látható.",
+    "sec": "atom"
    },
    {
-    "h": "#boron&view=cat&level=intermediate",
-    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in gaseous beryllium chloride, BeCl₂, beryllium has four. Such molecules eagerly accept an extra electron pair: BF₃ grabs one from ammonia. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight at all.",
-    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a gáz halmazállapotú berillium-kloridban (BeCl₂) a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy további elektronpárt: a BF₃ az ammóniától vesz el egyet. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) eleve nem adhatnak minden atomnak nyolcat."
+    "h": "#boron&view=lewis&level=intermediate",
+    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in gaseous beryllium chloride, BeCl₂, beryllium has four. Such molecules eagerly accept an extra electron pair: BF₃ grabs one from ammonia. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight at all. The panel shows BF₃: the empty side of boron is where an extra pair can go.",
+    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a gáz halmazállapotú berillium-kloridban (BeCl₂) a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy további elektronpárt: a BF₃ az ammóniától vesz el egyet. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) eleve nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja: a bór üres oldalára érkezhet a további elektronpár.",
+    "sec": "atom"
    },
    {
-    "h": "#sulfur&view=cat&level=intermediate",
-    "en": "The second limit: more than eight. From period 3 on, atoms are big enough for more neighbours: phosphorus pentachloride, PCl₅, has five bonds around phosphorus, sulfur hexafluoride, SF₆, six around sulfur, and even xenon forms XeF₂ and XeF₄. The old explanation, that empty d orbitals take the extra electrons, is no longer accepted; today such bonds are described as more ionic and spread over three atoms. Second-period atoms, from carbon to fluorine, never go beyond eight.",
-    "hu": "A második határ: nyolcnál több. A 3. periódustól az atomok elég nagyok több szomszédhoz: a foszfor-pentakloridban (PCl₅) öt kötés veszi körül a foszfort, a kén-hexafluoridban (SF₆) hat a ként, és még a xenon is képez XeF₂-t és XeF₄-et. A régi magyarázatot, hogy a többletelektronokat üres d-pályák fogadják, ma már elvetik; az ilyen kötéseket ionosabbnak és három atomra kiterjedőnek írják le. A 2. periódus atomjai, a széntől a fluorig, soha nem lépik túl a nyolcat."
+    "h": "#sulfur&view=lewis&level=intermediate",
+    "en": "The second limit: more than eight. From period 3 on, atoms are big enough for more neighbours: phosphorus pentachloride, PCl₅, has five bonds around phosphorus, sulfur hexafluoride, SF₆, six around sulfur, and even xenon forms XeF₂ and XeF₄. The old explanation, that empty d orbitals take the extra electrons, is no longer accepted; today such bonds are described as more ionic and spread over three atoms. Second-period atoms, from carbon to fluorine, never go beyond eight. The panel draws SF₆ beside H₂S; phosphorus shows PCl₅ and xenon XeF₄.",
+    "hu": "A második határ: nyolcnál több. A 3. periódustól az atomok elég nagyok több szomszédhoz: a foszfor-pentakloridban (PCl₅) öt kötés veszi körül a foszfort, a kén-hexafluoridban (SF₆) hat a ként, és még a xenon is képez XeF₂-t és XeF₄-et. A régi magyarázatot, hogy a többletelektronokat üres d-pályák fogadják, ma már elvetik; az ilyen kötéseket ionosabbnak és három atomra kiterjedőnek írják le. A 2. periódus atomjai, a széntől a fluorig, soha nem lépik túl a nyolcat. A panel a H₂S mellett az SF₆-ot is lerajzolja; a foszfornál a PCl₅, a xenonnál a XeF₄ látható.",
+    "sec": "atom"
    },
    {
     "h": "#iron&view=spin&level=intermediate&charge=3",
