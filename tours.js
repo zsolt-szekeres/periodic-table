@@ -624,8 +624,8 @@ window.TOURS=[
    },
    {
     "h": "#lithium&view=redox&level=intermediate",
-    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium (ionisation energy 376 against 520 kJ/mol), yet in water lithium is the stronger reducing agent. The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 280 for the large Cs⁺. That bonus more than makes up for the harder start.",
-    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium (ionizációs energiájuk 376, illetve 520 kJ/mol), vízben mégis a lítium az erősebb redukálószer. Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 280. Ez a többlet bőven ellensúlyozza a nehezebb kezdést."
+    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium (ionisation energy 376 against 520 kJ/mol), yet in water lithium is the stronger reducing agent. The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 265 for the large Cs⁺. That bonus more than makes up for the harder start.",
+    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium (ionizációs energiájuk 376, illetve 520 kJ/mol), vízben mégis a lítium az erősebb redukálószer. Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 265. Ez a többlet bőven ellensúlyozza a nehezebb kezdést."
    },
    {
     "h": "#copper&view=redox&level=intermediate",
@@ -752,8 +752,8 @@ window.TOURS=[
    },
    {
     "h": "#chromium&view=mag",
-    "en": "In chromium the unpaired electrons of neighbouring atoms line up in opposite directions and cancel: below about 38 °C it is antiferromagnetic. So the metal right before manganese and iron, with plenty of unpaired electrons, is no magnet.",
-    "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, és kioltják egymást: nagyjából 38 °C alatt antiferromágneses. Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes."
+    "en": "In chromium the unpaired electrons of neighbouring atoms line up in opposite directions and cancel: below about 35 °C it is antiferromagnetic. So the metal right before manganese and iron, with plenty of unpaired electrons, is no magnet.",
+    "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, és kioltják egymást: nagyjából 35 °C alatt antiferromágneses. Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes."
    },
    {
     "h": "#oxygen&view=mag",
@@ -811,18 +811,18 @@ window.TOURS=[
    },
    {
     "h": "#silver&view=rel&level=advanced",
-    "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In gold, relativity lifts the 5d electrons and pulls the 6s level down, so the jump between them shrinks to about 2.4 eV, the energy of blue light. Gold swallows blue and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5% and the same jump needs about 3.7 eV, which is ultraviolet; silver reflects all visible light and looks white.",
-    "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. Az aranyban a relativitás megemeli az 5d-elektronokat, és lejjebb húzza a 6s-szintet, így a kettő közötti ugrás nagyjából 2,4 eV-ra zsugorodik: ez a kék fény energiája. Az arany elnyeli a kéket, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az ugrás nagyjából 3,7 eV-ot igényel, ami már ultraibolya; az ezüst minden látható fényt visszaver, ezért fehérnek látszik."
+    "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In gold, relativity lifts the 5d electrons and pulls the 6s level down, so the jump between them shrinks to about 2.4 eV, the energy of blue light. Gold swallows blue and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5%, and the same jump needs more energy than even violet light carries, so it lies in the ultraviolet; silver reflects all visible light and looks white.",
+    "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. Az aranyban a relativitás megemeli az 5d-elektronokat, és lejjebb húzza a 6s-szintet, így a kettő közötti ugrás nagyjából 2,4 eV-ra zsugorodik: ez a kék fény energiája. Az arany elnyeli a kéket, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az ugrás még az ibolyaszínű fénynél is több energiát igényel, vagyis az ultraibolyába esik; az ezüst minden látható fényt visszaver, ezért fehérnek látszik."
    },
    {
     "h": "#copper&view=rel&level=advanced",
-    "en": "Copper is reddish too, but not because of relativity: its contraction is small. In copper the 3d electrons already lie close below the 4s level, about 2.1 eV apart, so it absorbs green and blue light and reflects red and orange. Gold reaches a similar gap only with the help of relativity; without it, gold would look much like silver.",
-    "hu": "A réz is vöröses, de nem a relativitás miatt: nála az összehúzódás kicsi. A rézben a 3d-elektronok eleve közel vannak a 4s-szint alatt, nagyjából 2,1 eV-ra, ezért elnyeli a zöld és a kék fényt, a vöröset és a narancsot pedig visszaveri. Az arany csak a relativitás segítségével jut hasonló résig; nélküle nagyjából olyan lenne, mint az ezüst."
+    "en": "Copper is reddish too, but not because of relativity: its contraction is small. In copper the 3d electrons already lie close below the 4s level, even a little closer than in gold, so it absorbs green and blue light and reflects red and orange. Gold reaches a similar gap only with the help of relativity; without it, gold would look much like silver.",
+    "hu": "A réz is vöröses, de nem a relativitás miatt: nála az összehúzódás kicsi. A rézben a 3d-elektronok eleve közel vannak a 4s-szint alatt, még valamivel közelebb is, mint az aranyban, ezért elnyeli a zöld és a kék fényt, a vöröset és a narancsot pedig visszaveri. Az arany csak a relativitás segítségével jut hasonló résig; nélküle nagyjából olyan lenne, mint az ezüst."
    },
    {
     "h": "#mercury&view=rel&level=advanced",
-    "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. Calculations published in 2013 found that without relativity mercury would melt at about 80 °C; with it, it melts at −39 °C and is liquid at room temperature.",
-    "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-ban közölt számítás szerint relativitás nélkül a higany nagyjából 80 °C-on olvadna; így viszont −39 °C-on olvad, és szobahőmérsékleten folyékony."
+    "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. Calculations published in 2013 found that relativity lowers its melting point by about 105 degrees: without it, mercury would melt at roughly 65 °C; with it, it melts at −39 °C and is liquid at room temperature.",
+    "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-ban közölt számítás szerint a relativitás nagyjából 105 fokkal csökkenti az olvadáspontját: nélküle a higany körülbelül 65 °C-on olvadna, így viszont −39 °C-on olvad, és szobahőmérsékleten folyékony."
    },
    {
     "h": "#view=rel&level=advanced",

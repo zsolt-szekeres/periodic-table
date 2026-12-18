@@ -423,7 +423,7 @@ window.HU_UI={
 "white phosphorus; the red form sublimes at 689 K (416 °C)":"fehérfoszfor; a vörös módosulat 689 K-en (416 °C) szublimál",
 "white; red is about 2.2, violet 2.36, black 2.69":"fehér; a vörösé kb. 2,2, az ibolyáé 2,36, a feketéé 2,69",
 "monoclinic sulfur":"monoklin kén",
-"monoclinic sulfur; the rhombic form turns into it at 95 °C, or melts at about 113 °C if heated quickly":"monoklin kén; a rombos módosulat 95 °C-on ilyenné alakul, gyorsan hevítve pedig kb. 113 °C-on megolvad",
+'the commonly quoted value; monoclinic sulfur ideally melts at 119.6 °C, but starts to break down first, so measured values are lower. The rhombic form turns into it at 95 °C, or melts at about 113 °C if heated quickly':'a szokásosan közölt érték; a monoklin kén elvileg 119,6 °C-on olvad, de előbb bomlani kezd, ezért a mért értékek alacsonyabbak. A rombos forma 95 °C-on alakul át monoklinná, vagy gyors hevítéskor nagyjából 113 °C-on megolvad',
 "rhombic; monoclinic is 1.96":"rombos; a monokliné 1,96",
 "the δ form, which is stable above 1394 °C":"δ-vas, amely 1394 °C felett stabil",
 "the α form, stable at room temperature":"α-vas, a szobahőmérsékleten stabil módosulat",
