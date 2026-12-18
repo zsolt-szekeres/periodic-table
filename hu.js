@@ -180,7 +180,7 @@ window.HU_UI={
 // states
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',
-'Hide text':'Szöveg elrejtése','Show text':'Szöveg megjelenítése','Temperature in kelvin':'Hőmérséklet kelvinben','Liquid nitrogen':'Folyékony nitrogén','Room':'Szoba','Lava':'Láva',"Sun's surface":'A Nap felszíne',
+'Hide text':'Szöveg elrejtése','Corner: {0}':'A sarokban: {0}','Hatched corner: the other forms turn into this one when heated.':'Sraffozott sarok: a többi módosulat melegítéskor ebbe alakul át.','Show text':'Szöveg megjelenítése','Temperature in kelvin':'Hőmérséklet kelvinben','Liquid nitrogen':'Folyékony nitrogén','Room':'Szoba','Lava':'Láva',"Sun's surface":'A Nap felszíne',
 // keys
 'Element categories':'Elemkategóriák','Tap a category to pick it out.':'Koppints egy kategóriára a kiemeléséhez.',
 'Photographs of the elements':'Az elemek fényképei',

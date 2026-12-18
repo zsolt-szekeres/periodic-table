@@ -168,7 +168,7 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip .st svg>path,#tip .st .q{stroke:currentColor;stroke-width:1.6;fill:none}#tip .st .q{stroke-width:1}
 #tip .st text{text-anchor:middle;font:700 14px Figtree,sans-serif;stroke:none}#tip .st .b{fill:currentColor}#tip .st .a{font-size:12.5px}#tip .st .o{font-size:9.5px}
 @media(max-width:640px){#tip .st{gap:6px 12px}#tip .st li{max-width:calc(50% - 6px)}}
-#tip .cr{display:block;font-size:12px;opacity:.8}
+#tip .cr{display:block;font-size:12px;opacity:.8}#tip .fm{display:block;margin-top:8px;font-size:13px;line-height:1.45}#tip .fm>span{display:block}#tip .fm em{display:block;font-style:normal;opacity:.8;margin-bottom:3px}#tip .fm .mu{opacity:.8}
 #tip .st small{max-width:120px;text-align:center;font-size:12px;font-weight:400;opacity:.8}
 #tip sub,#tip sup{font-size:.68em;line-height:0}
 dd small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.35}
@@ -293,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=1ddf85e2"></script>
+<script src="hu.js?v=a6650c7e"></script>
 <script src="about.js?v=0428b9c0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1008,9 +1008,22 @@ const FORMS={
  As:[['grey arsenic',{s:'e',p:1},null,'e'],['yellow arsenic','turns grey quickly, especially in light',null,1.97]],
  Se:[['grey selenium','e','e','e'],['red selenium (α, monoclinic)','turns grey when heated','=',4.39],['glassy selenium','softens, then turns grey when heated','=',4.28]],
  Sn:[['white tin (β)','e','e','e'],['grey tin (α)','above about 13 °C white tin is the stable form, and grey tin slowly turns white','=',5.77]]};
+// one cell of the forms table: a temperature, a density, a note, or how the form changes
+const formKc=v=>`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0).replace('-','−')} °C)</span>`;
+function formCell(e,v,k){const Kc=formKc;return v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v)}
+// hover card on a split tile: what the corner shows and every form's value
+const HATCH={mp:['C','S','Se','Sn'],bp:['C']};
+function formsTip(e){
+  const k={mp:'mp',bp:'bp',dens:'d'}[mode],F=FORMS[e.s];if(!k||!F)return'';const c={mp:1,bp:2,d:3}[k];let n='';
+  if(k==='d'&&DENS2[e.s]){const r=F.find(r=>r[3]===DENS2[e.s]);if(r)n=tr('Corner: {0}',tr(r[0]))}
+  else if(e.s==='P'&&k!=='d')n=tr('Corner: {0}',tr('red phosphorus'));
+  else if((HATCH[mode]||[]).includes(e.s))n=tr('Hatched corner: the other forms turn into this one when heated.');
+  // a form that never boils as itself (it sublimes or turns into another) says so under boiling point too
+  const val=r=>r[c]??(k==='bp'&&r[1]!=null&&typeof r[1]!=='number'&&r[1]!=='e'?r[1]:null),R=F.filter(r=>val(r)!=null);if(R.length<2)return'';
+  return`<span class="fm"><b>${tr('The forms compared')}</b>${n?`<em>${n}</em>`:''}${R.map(r=>`<span>${tr(r[0])}: ${formCell(e,val(r),k)}</span>`).join('')}</span>`;
+}
 function formsTable(e){
-  const F=FORMS[e.s];if(!F)return'';const Kc=v=>`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0).replace('-','−')} °C)</span>`;
-  const T=(v,k)=>v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v);
+  const F=FORMS[e.s];if(!F)return'';const T=(v,k)=>formCell(e,v,k);
   return`<div class="forms"><h4>${tr('The forms compared')}</h4><table><thead><tr><th>${tr('Form')}</th><th>${tr('Melts')}</th><th>${tr('Boils')}</th><th>${tr('Density')}</th></tr></thead><tbody>${F.map(r=>`<tr><th>${tr(r[0])}</th><td>${T(r[1],'mp')}</td><td>${T(r[2],'bp')}</td><td>${T(r[3],'d')}</td></tr>`).join('')}</tbody></table>
   <p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.')}</p></div>`;
 }
@@ -1268,7 +1281,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${formsTip(e)}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;

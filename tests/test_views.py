@@ -167,3 +167,14 @@ def test_magnetism_slider_moves_the_counts(open_page):
     assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 1
     page.click('#key [data-t="4"]')
     assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 9
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+@pytest.mark.parametrize('view, z, expect', [('mp', 15, ['689', '317']), ('bp', 6, ['4098', '4,098']), ('dens', 16, ['1.96', '1,96'])])
+def test_split_tile_hover_explains_the_forms(open_page, lang, view, z, expect):
+    """Hovering a split tile lists the forms behind it."""
+    page = open_page(f'#view={view}', lang)
+    page.hover(f'.tile[data-z="{z}"]')
+    page.wait_for_timeout(200)
+    t = page.inner_text('#tip')
+    assert any(x in t for x in expect) and page.locator('#tip .fm').count() == 1
