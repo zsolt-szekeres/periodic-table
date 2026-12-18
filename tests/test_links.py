@@ -50,7 +50,7 @@ def test_a_fresh_page_starts_at_the_categories(open_page):
 
 @pytest.mark.parametrize('how', ['title', 'reload'])
 def test_title_and_reload_bring_back_the_start(open_page, how):
-    page = open_page('#sulfur&view=haz&only=c')
+    page = open_page('#sulfur&view=haz&only=c&level=advanced')
     assert not page.evaluate(HOME)
     page.mouse.click(3, 3)
     page.click('.tile[data-z="8"]')
@@ -58,6 +58,7 @@ def test_title_and_reload_bring_back_the_start(open_page, how):
     page.click('#home') if how == 'title' else page.reload()
     page.wait_for_timeout(400)
     assert page.evaluate(HOME)
+    assert page.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '1'
 
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])

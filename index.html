@@ -283,7 +283,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
 <script src="hu.js?v=5ead7884"></script>
-<script src="about.js?v=2ca9cce2"></script>
+<script src="about.js?v=3d01fef9"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -496,7 +496,7 @@ const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 const LEVELS=['beginner','intermediate','advanced'],MINLV={scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
-let stoOpen=false,level=1;try{level=+localStorage.getItem('pt-level')||1}catch(e){}if(![1,2,3].includes(level))level=1;
+let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
@@ -1263,7 +1263,7 @@ function levelUI(){
   grpSel=null;groupUI();
 }
 function setLevel(n){
-  level=n;AN.fitLevel(n);try{localStorage.setItem('pt-level',n)}catch(x){}
+  level=n;AN.fitLevel(n);
   if(need(mode)>level)mode=mode==='iso'||mode==='hl'?'org':'cat';
   levelUI();drawKey();paint();show();panelTop();
 }
@@ -1321,10 +1321,10 @@ function fromHash(){
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }
-// a reload or the title brings back the starting view; the language and the level stay
+// a reload or the title brings back the starting view at the beginner level; the language stays
 const noHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}};
 function goHome(){
-  mode='cat';sel=0;T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
+  mode='cat';sel=0;level=1;AN.fitLevel(1);levelUI();T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
   drawKey();paint();show();panelTop();clearTimeout(syncT);noHash();scrollTo(0,0);
 }
 $('home').addEventListener('click',goHome);

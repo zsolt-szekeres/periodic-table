@@ -57,7 +57,7 @@ window.ABOUT={en:`
 <li>The health chapters are general information, not medical advice.</li>
 </ul>
 <h3>Privacy</h3>
-<p>The page sets no cookies and collects nothing. It remembers your language and level in your own browser. Its typeface is loaded from Google Fonts.</p>
+<p>The page sets no cookies and collects nothing. It remembers your language in your own browser. Its typeface is loaded from Google Fonts.</p>
 <h3>Found a mistake?</h3>
 <p>Please <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">report it on GitHub</a>. Data last revised in December 2026.</p>`,
 hu:`
@@ -118,6 +118,6 @@ hu:`
 <li>Az egészségről szóló részek általános tájékoztatást adnak, nem orvosi tanácsot.</li>
 </ul>
 <h3>Adatvédelem</h3>
-<p>Az oldal nem használ sütiket, és semmit sem gyűjt. A nyelvet és a szintet a saját böngésződ jegyzi meg. A betűtípust a Google Fontsról tölti be.</p>
+<p>Az oldal nem használ sütiket, és semmit sem gyűjt. A nyelvet a saját böngésződ jegyzi meg. A betűtípust a Google Fontsról tölti be.</p>
 <h3>Hibát találtál?</h3>
 <p>Kérlek, <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">jelezd a GitHubon</a>. Az adatok utolsó átnézése: 2026. december.</p>`};
