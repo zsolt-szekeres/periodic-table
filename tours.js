@@ -1230,6 +1230,87 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "en": "The octet rule and its limits",
+  "hu": "Az oktettszabály és határai",
+  "steps": [
+   {
+    "h": "#neon&view=cat&level=intermediate",
+    "en": "The noble gases hardly react, and their outer shells are full: eight electrons (helium: two). In 1916 Walther Kossel and Gilbert N. Lewis drew the same conclusion: other atoms react so as to reach such an arrangement, by giving, taking or sharing electrons. Irving Langmuir called it the octet rule in 1919. It is a rule of thumb, not a law, but it explains a great deal.",
+    "hu": "A nemesgázok alig reagálnak, és a külső héjuk telített: nyolc elektron (a héliumé kettő). 1916-ban Walther Kossel és Gilbert N. Lewis ugyanarra jutott: a többi atom úgy reagál, hogy ilyen elrendeződést érjen el, elektronok leadásával, felvételével vagy megosztásával. Irving Langmuir 1919-ben nevezte ezt oktettszabálynak. Ökölszabály, nem törvény, de sok mindent megmagyaráz."
+   },
+   {
+    "h": "#sodium&view=spin&level=intermediate&charge=1",
+    "en": "Giving and taking: sodium loses its single outer electron and Na⁺ has the electrons of neon; chlorine gains one and Cl⁻ has those of argon. Try the − e⁻ and + e⁻ buttons: the table marks the noble gas with the same number of electrons. This is why sodium forms Na⁺, magnesium Mg²⁺, oxygen O²⁻ and fluorine F⁻.",
+    "hu": "Leadás és felvétel: a nátrium elveszíti egyetlen külső elektronját, és a Na⁺-nak a neonéval egyező elektronjai vannak; a klór felvesz egyet, és a Cl⁻ az argonéval egyezik. Próbáld ki a − e⁻ és + e⁻ gombot: a táblázat megjelöli az azonos elektronszámú nemesgázt. Ezért képez a nátrium Na⁺, a magnézium Mg²⁺, az oxigén O²⁻, a fluor F⁻ iont.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#nitrogen&view=cat&level=intermediate",
+    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. An atom of a main group needs 8 minus its outer electrons more, so it forms that many bonds: carbon 4 (CH₄), nitrogen 3 (NH₃), oxygen 2 (H₂O), fluorine 1 (HF). Hydrogen is content with two electrons, like helium. Lewis drew these shared and unshared pairs as dots and lines, the Lewis structures still used today.",
+    "hu": "Megosztás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. Egy főcsoportbeli atomnak 8 mínusz a külső elektronjainak száma hiányzik, ezért ennyi kötést létesít: a szén 4-et (CH₄), a nitrogén 3-at (NH₃), az oxigén 2-t (H₂O), a fluor 1-et (HF). A hidrogénnek két elektron elég, mint a héliumnak. Lewis ezeket a kötő és nemkötő elektronpárokat pontokkal és vonalakkal rajzolta: ezek a ma is használt Lewis-képletek."
+   },
+   {
+    "h": "#boron&view=cat&level=intermediate",
+    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in gaseous beryllium chloride, BeCl₂, beryllium has four. Such molecules eagerly accept an extra electron pair: BF₃ grabs one from ammonia. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight at all.",
+    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a gáz halmazállapotú berillium-kloridban (BeCl₂) a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy további elektronpárt: a BF₃ az ammóniától vesz el egyet. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) eleve nem adhatnak minden atomnak nyolcat."
+   },
+   {
+    "h": "#sulfur&view=cat&level=intermediate",
+    "en": "The second limit: more than eight. From period 3 on, atoms are big enough for more neighbours: phosphorus pentachloride, PCl₅, has five bonds around phosphorus, sulfur hexafluoride, SF₆, six around sulfur, and even xenon forms XeF₂ and XeF₄. The old explanation, that empty d orbitals take the extra electrons, is no longer accepted; today such bonds are described as more ionic and spread over three atoms. Second-period atoms, from carbon to fluorine, never go beyond eight.",
+    "hu": "A második határ: nyolcnál több. A 3. periódustól az atomok elég nagyok több szomszédhoz: a foszfor-pentakloridban (PCl₅) öt kötés veszi körül a foszfort, a kén-hexafluoridban (SF₆) hat a ként, és még a xenon is képez XeF₂-t és XeF₄-et. A régi magyarázatot, hogy a többletelektronokat üres d-pályák fogadják, ma már elvetik; az ilyen kötéseket ionosabbnak és három atomra kiterjedőnek írják le. A 2. periódus atomjai, a széntől a fluorig, soha nem lépik túl a nyolcat."
+   },
+   {
+    "h": "#iron&view=spin&level=intermediate&charge=3",
+    "en": "The third limit: transition metals. Iron forms Fe²⁺ and Fe³⁺, and neither has the electrons of a noble gas: Fe³⁺ is [Ar] 3d⁵. For these metals what counts is the d subshell, often half-filled or full, not an octet. So the octet rule works best for the main groups, especially for the second period.",
+    "hu": "A harmadik határ: az átmenetifémek. A vas Fe²⁺ és Fe³⁺ iont képez, és egyiknek sincs nemesgáz-elektronszerkezete: az Fe³⁺ [Ar] 3d⁵. Ezeknél a fémeknél a d-alhéj számít, gyakran félig vagy teljesen betöltve, nem az oktett. Az oktettszabály ezért a főcsoportokra, különösen a 2. periódusra érvényes a legjobban.",
+    "sec": "quantum"
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "How many covalent bonds does nitrogen form in ammonia, and why?",
+     "hu": "Hány kovalens kötést létesít a nitrogén az ammóniában, és miért?"
+    },
+    "a": {
+     "en": "Three: nitrogen has five outer electrons, so three shared pairs bring it to eight.",
+     "hu": "Hármat: a nitrogénnek öt külső elektronja van, így három közös elektronpárral éri el a nyolcat."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does BF₃ break the octet rule, and what does it do about it?",
+     "hu": "Miért szegi meg a BF₃ az oktettszabályt, és mit tesz ez ellen?"
+    },
+    "a": {
+     "en": "Boron has only three outer electrons, so with three bonds it has six. It readily accepts an electron pair, for example from ammonia.",
+     "hu": "A bórnak csak három külső elektronja van, így három kötéssel is csak hat elektron veszi körül. Szívesen befogad egy elektronpárt, például az ammóniától."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can sulfur form SF₆ but oxygen never forms OF₆?",
+     "hu": "Miért létezik SF₆, de OF₆ soha?"
+    },
+    "a": {
+     "en": "Sulfur, in period 3, is big enough for six neighbours; oxygen, in period 2, never goes beyond eight electrons.",
+     "hu": "A 3. periódusbeli kén elég nagy hat szomszédhoz; a 2. periódusbeli oxigén soha nem lépi túl a nyolc elektront."
+    }
+   },
+   {
+    "q": {
+     "en": "Which noble gas has the same electrons as Mg²⁺?",
+     "hu": "Melyik nemesgáznak van ugyanannyi elektronja, mint az Mg²⁺-nak?"
+    },
+    "a": {
+     "en": "Neon: both have 10 electrons.",
+     "hu": "A neonnak: mindkettőnek 10 elektronja van."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "en": "Why some elements are magnetic",
   "hu": "Miért mágneses egyik-másik elem?",
   "steps": [
