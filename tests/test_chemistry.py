@@ -1,0 +1,46 @@
+"""Oxide character, the ion stepper, the hydride question and the newer puzzles."""
+
+
+def test_oxide_view_counts_and_splits(open_page):
+    page = open_page('#chromium&view=oxa&level=intermediate')
+    chips = page.locator('#key .chip').all_inner_texts()
+    assert chips[:3] == ['Basic 42', 'Amphoteric 21', 'Acidic 17']
+    info = page.locator('#info').inner_text()
+    assert 'Oxide' in info and 'acidic' in info and 'amphoteric' in info
+
+
+def test_ion_stepper_takes_4s_first_and_marks_partners(open_page):
+    page = open_page('#iron&view=spin&level=intermediate&charge=2')
+    page.wait_for_selector('#qim')
+    assert 'Fe²⁺' in page.locator('.qi').inner_text()
+    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 6')
+    assert page.locator('.tile.isoe').count() == 3  # Fe, Cr, Co³⁺
+    page.click('#qim')
+    page.wait_for_timeout(500)
+    assert 'charge=3' in page.url
+    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 5')
+
+
+def test_noble_gas_ions_show_their_outer_shell(open_page):
+    page = open_page('#chlorine&view=spin&level=intermediate&charge=-1')
+    page.wait_for_selector('#qim')
+    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3s: 2, 3p: 6')
+    assert 'K⁺' in page.locator('#qbody').inner_text()
+
+
+def test_hydride_question_joins_each_group(open_page):
+    page = open_page('#view=scat&level=intermediate&question=14')
+    assert 'water' in page.locator('#anq option:checked').inner_text()
+    assert page.locator('#ana svg path.ln').count() == 4
+
+
+def test_true_false_and_last_puzzles(open_page):
+    page = open_page('#view=cat')
+    page.click('#pzB')
+    page.click('#pzt-tf')
+    page.click('#pzT')
+    assert page.locator('#pz .pzf').inner_text().strip()
+    assert page.locator('#pzT').count() == 0
+    page.click('#pzt-last')
+    page.click('#pzS')
+    assert page.locator('.tile.pzok').count() == 1
