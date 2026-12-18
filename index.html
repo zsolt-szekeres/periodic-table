@@ -56,6 +56,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
+body.touring .tile.sel{outline:4px solid #ff6a00;outline-offset:2px;box-shadow:0 0 0 8px #ff6a0040;animation:tsel 1.6s ease-in-out infinite}@keyframes tsel{50%{box-shadow:0 0 0 3px #ff6a0040}}@media(prefers-reduced-motion:reduce){body.touring .tile.sel{animation:none}}
+.pick .start{background:light-dark(#fff3e6,#3a2614);border:2px solid #ff6a00;border-radius:14px;padding:14px 16px;margin-bottom:18px}.pick .start h2{margin-top:0}.pick .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pri{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#ff6a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}.pri:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#tourB{background:#ff6a00;color:#fff;border-color:#ff6a00;font-weight:700}
 .tile.lt{color:#fff}
 .tile.lt{text-shadow:0 1px 2px #000a}
 .tile.gas{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -289,7 +292,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=aa23dce2"></script>
+<script src="hu.js?v=c2466794"></script>
 <script src="about.js?v=4d64b5ec"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -308,8 +311,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=373df475"></script>
-<script src="analysis.js?v=f8248c45"></script>
+<script src="tours.js?v=bf3722de"></script>
+<script src="analysis.js?v=4f81866a"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -1137,7 +1140,8 @@ function plainProps(e){
 const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","salétrom"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue crystals","kék kristály (rézgálic)"]],"Zn":[["ZnO","in sun cream","naptejben"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
 const moreBox=()=>level>2?'':`<section class="full more"><p>${tr(level<2?'Want to go deeper? The intermediate level adds crystal lattices, orbitals, oxidation states, isotopes and trend graphs.':'Want to go deeper? The advanced level adds measured excited states, term symbols, relativistic effects and notes for calculations.')}</p><button type="button" class="sm" id="lvup">${tr(level<2?'Switch to intermediate':'Switch to advanced')}</button></section>`;
 function show(){
-  if(!sel){info.innerHTML=`<div class="pick full"><h2>${tr('Choose an element')}</h2><p>${tr('Click any tile to see its photos, atom, data and story here.')}</p></div>`;latM=null;stoDraw();return}
+  if(!sel){info.innerHTML=`<div class="pick full"><div class="start"><h2>${tr('New here?')}</h2><p>${tr('Start with a guided tour: a few short steps show you how to read the table and what to try.')}</p><div class="row"><button class="pri" id="tour1">${tr('Start the first tour')}</button><button class="sm" id="tourL">${tr('All tours')}</button></div></div><h2>${tr('Choose an element')}</h2><p>${tr('Click any tile to see its photos, atom, data and story here.')}</p></div>`;latM=null;stoDraw();
+    $('tour1').onclick=()=>tourGo(window.TOURS.findIndex(t=>t.lv===level),0);$('tourL').onclick=()=>{tour=[-1,0];tourDraw();$('tour').querySelector('[data-t]').focus()};return}
   const P=PH[E[sel-1].s]||[];
   const e=E[sel-1],tc=(mode==='state'||mode==='look')?T:298;
   const K=v=>v==null?'—':`${fmt(v,2)} K <span style="color:var(--mute)">(${fmt(v-273.15,1)} °C)</span>`,estT=k=>estV(k,e)?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'';
@@ -1337,7 +1341,7 @@ function goHome(){
 }
 $('home').addEventListener('click',goHome);
 if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
-window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop()});
+window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1];if(t){const b=t.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)t.scrollIntoView({block:'center'})}tourPlace()}});
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
@@ -1347,8 +1351,17 @@ $('share').addEventListener('click',async()=>{
 });
 // guided tours: a small card that steps through views by changing the address
 let tour=null; // [tour index or -1 for the list, step]
+// keep the card off the chosen element: try the four corners, the first that does not cover it wins
+function tourPlace(){
+  const c=$('tour');if(c.hidden)return;const t=sel&&tiles[sel-1],r=t&&t.offsetParent?t.getBoundingClientRect():null,W=innerWidth,H=innerHeight;
+  const C=[['left','bottom'],['right','bottom'],['left','top'],['right','top']];
+  for(const[x,y]of C){c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px';const b=c.getBoundingClientRect();
+    if(!r||r.right<b.left-8||r.left>b.right+8||r.bottom<b.top-8||r.top>b.bottom+8)return}
+  c.style.top=c.style.right='auto';c.style.left=c.style.bottom='16px';
+}
+addEventListener('resize',tourPlace);addEventListener('scroll',()=>requestAnimationFrame(tourPlace),{passive:true});
 function tourDraw(){
-  const c=$('tour');if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
+  const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
   const x=`<button class="sm tx" id="tourX" aria-label="${tr('Close')}">✕</button>`;
   if(tour[0]<0){const LV=['Beginner','Intermediate','Advanced'],grp=v=>T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v).map(([t,i])=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('');
     c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p>
@@ -1364,6 +1377,7 @@ function tourDraw(){
   if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());
   if(N)N.onclick=()=>{const t=window.TOURS[tour[0]];if(tour[1]<t.steps.length)tourGo(tour[0],tour[1]+1);else{tour=null;tourDraw();$('tourB').focus()}};
   if(foc)(N||c.querySelector('[data-t]')||$('tourX')).focus({preventScroll:true});
+  tourPlace();
 }
 function tourGo(i,s){
   tour=[i,s];const t=window.TOURS[i];

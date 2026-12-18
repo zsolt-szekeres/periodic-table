@@ -36,3 +36,28 @@ def test_the_list_starts_with_the_tours_of_the_current_level(open_page):
 def test_a_beginner_view_in_a_link_keeps_the_beginner_level(open_page):
     page = open_page('#view=bp')
     assert page.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '1'
+
+
+@pytest.mark.parametrize('width', [1440, 390])
+def test_the_card_never_covers_the_chosen_element(open_page, width):
+    page = open_page('', width=width, height=800)
+    page.click('#tour1')
+    tours = page.evaluate('window.TOURS')
+    for i, t in enumerate(tours):
+        page.evaluate('i=>{tour=null}', i) if False else None
+        page.evaluate("()=>{const x=document.getElementById('tourX');if(x)x.click()}")
+        page.click('#tourB')
+        page.evaluate("()=>document.querySelectorAll('#tour details').forEach(d=>d.open=true)")
+        page.click(f'#tour [data-t="{i}"]')
+        for _ in t['steps']:
+            page.wait_for_timeout(250)
+            hit = page.evaluate("""()=>{const s=document.querySelector('.tile.sel');if(!s)return false;const a=s.getBoundingClientRect(),b=document.getElementById('tour').getBoundingClientRect();
+              return !(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom)}""")
+            assert not hit, (t['en'], width)
+            page.click('#tourN')
+
+
+def test_the_start_page_offers_the_first_tour(open_page):
+    page = open_page()
+    page.click('#tour1')
+    assert page.is_visible('#tour') and page.evaluate("document.body.classList.contains('touring')")
