@@ -1484,6 +1484,7 @@ function tourGo(i,s){
   const t=window.TOURS[i];if(s===0||(s<t.steps.length&&!/^#[^&=]+&/.test(t.steps[s].h))){sel=0;hero=al=isoSel=null;lv=0;stoOpen=false}
   if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false;T=298;tourMin=false}
   tour=[i,s];
+  clearTimeout(syncT); // a pending address update must not overwrite the step's address
   if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.click();tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
