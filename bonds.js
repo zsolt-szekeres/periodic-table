@@ -1,6 +1,7 @@
 // Sources of the "First bonds" chapter in the stories, sentence by sentence: the names point to the list U. 0 means general knowledge, not confirmed yet.
 // The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
 window.BONDS_SRC=(()=>{const U={
+ flw:'https://en.wikipedia.org/wiki/Fluorite',
  aur:'https://periodic-table.rsc.org/element/79/gold',
  gaw:'https://en.wikipedia.org/wiki/Gallium',
  hons:'https://repository.geologyscience.ru/handle/123456789/20779',
@@ -239,7 +240,7 @@ B bor / grew / grew isua
 C co / dust / org
 N n2 / plu / nh3 / nfix
 O 0 / qso / fors / goe
-F hf / apa
+F hf / apa flw
 Ne nec / yel
 Na salt / fsp / sea
 Mg fors / brid
@@ -335,7 +336,7 @@ Md md1 / md1
 No no1 / no1 no2
 Lr lrw
 Rf tac / rfw
-Db tac / dbw db2
+Db tac / dbw
 Sg sg1 / sg1
 Bh bh1 / bh1
 Hs hs1 / hs1

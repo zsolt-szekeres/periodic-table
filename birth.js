@@ -1,6 +1,7 @@
 // Sources of the "Birth" chapter in the stories, sentence by sentence: the names point to the list U. 0 means general knowledge, not confirmed yet.
 // The texts are in stories-en.js and stories-hu.js and must keep the same order of sentences.
 window.BIRTH_SRC=(()=>{const U={
+ rbs:'https://en.wikipedia.org/wiki/Rubidium%E2%80%93strontium_dating',
  r95:'https://periodic-table.rsc.org/element/95/americium',
  r94:'https://periodic-table.rsc.org/element/94/plutonium',
  r93:'https://periodic-table.rsc.org/element/93/neptunium',
@@ -91,7 +92,7 @@ As P
 Se P
 Br P
 Kr P
-Rb P / usgs
+Rb P / rbs
 Sr P / P0
 Y P K
 Zr P K / zir

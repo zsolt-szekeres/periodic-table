@@ -32,7 +32,7 @@ return{
  Ba:[['https://www.atsdr.cdc.gov/toxfaqs/tfacts24.pdf'],['https://wwwn.cdc.gov/TSp/PHS/PHS.aspx?phsid=325&toxid=57']],
  Br:[['https://www.cdc.gov/niosh/npg/npgd0064.html'],['https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/bromine.html','https://gulflink.fhpr.osd.mil/library/randrep/pb_paper/mr1018.2.chap10.html',p+'PMC8785114/']],
  Pt:[['https://www.cancer.gov/research/progress/discovery/cisplatin','https://pubmed.ncbi.nlm.nih.gov/11904381/'],[p+'PMC10906205/']],
- Tl:[[p+'PMC6038659/'],['https://www.cdc.gov/radiation-emergencies/treatment/prussian-blue.html'],['https://uen.pressbooks.pub/introductorychemistry/chapter/uses-of-radioisotopes/']],
+ Tl:[[p+'PMC6038659/'],[p+'PMC6038659/','https://www.cdc.gov/radiation-emergencies/treatment/prussian-blue.html'],['https://uen.pressbooks.pub/introductorychemistry/chapter/uses-of-radioisotopes/']],
  U:[['https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/uranium-useful-information-on-sources-of-exposure-effects-on-the-body-and-legal-regulations/','https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=439&toxid=77',w+'radon-and-health'],['https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/uranium-useful-information-on-sources-of-exposure-effects-on-the-body-and-legal-regulations/']],
  Tc:[['https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine','https://uen.pressbooks.pub/introductorychemistry/chapter/uses-of-radioisotopes/']],
  H:[['https://www.livescience.com/3505-chemistry-life-human-body.html'],['https://openoregon.pressbooks.pub/mhccbiology112/?p=48']],

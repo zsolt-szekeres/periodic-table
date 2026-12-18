@@ -197,7 +197,7 @@ Si r14 / sib
 P op / r15
 S thi / r16 sul / r16
 Cl r17 / r17
-Ar r18 / r18 / co2 arw
+Ar r18 / r18 / arw
 K ok / r19
 Ca oca / caw cco
 Sc alsc scw / r21
