@@ -503,9 +503,14 @@ window.TOURS=[
     "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben 15 elem van: az f-mező 14 eleme és egy szomszéd (a lantán, illetve az aktínium), amelyet általában velük együtt szokás feltüntetni."
    },
    {
-    "h": "#view=blk&level=intermediate",
-    "en": "This rectangle is not the only possible shape. The elements form one long, unbroken sequence, so some people draw them as a spiral: in Theodor Benfey's spiral of 1964 hydrogen sits in the centre, each turn is a period, and the transition metals and lanthanides bulge out as loops. It shows that the table has no real edges, but groups are harder to read and it does not fit a page. Charles Janet's left-step table of about 1928 follows the order in which subshells fill and puts helium above beryllium. A 32-column table puts the two lower rows back in place, but is very wide.",
-    "hu": "Ez a téglalap nem az egyetlen lehetséges alak. Az elemek egyetlen hosszú, megszakítás nélküli sort alkotnak, ezért van, aki spirálként rajzolja őket: Theodor Benfey 1964-es spiráljának közepén a hidrogén áll, minden fordulat egy periódus, az átmenetifémek és a lantanoidák pedig hurokként kidudorodnak. Jól mutatja, hogy a táblázatnak nincsenek valódi szélei, de a csoportokat nehezebb leolvasni, és nem fér el egy lapon. Charles Janet 1928 körüli bal lépcsős táblázata az alhéjak feltöltődésének sorrendjét követi, és a héliumot a berillium fölé teszi. A 32 oszlopos táblázat visszateszi a helyére az alsó két sort, de nagyon széles."
+    "h": "#view=blk&level=intermediate&shape=32",
+    "en": "This rectangle is not the only possible shape. Put the two lower rows back where they belong and the table becomes 32 columns wide: now the f block sits in the middle of periods 6 and 7, in order of atomic number. It is more honest, but too wide for most pages, which is why the rows are usually moved out. Use the switch above the table to compare.",
+    "hu": "Ez a téglalap nem az egyetlen lehetséges alak. Ha az alsó két sort visszatesszük a helyére, a táblázat 32 oszlop széles lesz: az f-mező a 6. és a 7. periódus közepére kerül, rendszám szerinti sorrendben. Így őszintébb, de a legtöbb oldalhoz túl széles, ezért szokás a két sort kiemelni. A táblázat fölötti kapcsolóval összehasonlíthatod."
+   },
+   {
+    "h": "#view=blk&level=intermediate&shape=janet",
+    "en": "Charles Janet, a French engineer, drew another shape around 1928. His rows follow the order in which subshells fill, and the blocks go f, d, p, s from left to right, so each block is a neat rectangle and every row ends with an s element. The price: helium, a noble gas, sits above beryllium among reactive metals. There are spiral tables too, such as Theodor Benfey's from 1964, in which the elements wind outwards from hydrogen with no break at the end of a row.",
+    "hu": "Charles Janet francia mérnök 1928 körül másik alakot rajzolt. Nála a sorok az alhéjak feltöltődési sorrendjét követik, a mezők balról jobbra f, d, p, s sorrendben állnak, így mindegyik mező szabályos téglalap, és minden sor egy s-elemmel végződik. Az ára: a hélium, egy nemesgáz, a berillium fölé, reakcióképes fémek közé kerül. Spirál alakú táblázatok is vannak, például Theodor Benfey 1964-es spirálja, amelyben az elemek a hidrogéntől kifelé tekerednek, sorvégi törés nélkül."
    },
    {
     "h": "#view=ie&level=intermediate",
@@ -556,12 +561,12 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "What does a spiral periodic table show better than the usual one, and what does it show worse?",
-     "hu": "Mit mutat jobban egy spirál alakú periódusos rendszer a megszokottnál, és mit rosszabbul?"
+     "en": "In Janet's table, why does helium stand above beryllium?",
+     "hu": "Janet táblázatában miért áll a hélium a berillium fölött?"
     },
     "a": {
-     "en": "Better: that the elements form one unbroken sequence with no edges. Worse: the groups are harder to read, and it is awkward to print.",
-     "hu": "Jobban: hogy az elemek egyetlen, szélek nélküli folytonos sort alkotnak. Rosszabbul: a csoportokat nehezebb leolvasni, és nehéz kinyomtatni."
+     "en": "Its two electrons fill an s subshell, like beryllium's outer pair, and Janet arranged the elements by the subshell being filled, not by how they react.",
+     "hu": "Két elektronja egy s-alhéjat tölt be, mint a berillium két külső elektronja, Janet pedig a feltöltődő alhéj szerint rendezte az elemeket, nem a viselkedésük szerint."
     }
    }
   ]

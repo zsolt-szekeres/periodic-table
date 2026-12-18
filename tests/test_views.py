@@ -205,3 +205,15 @@ def test_touch_screens_get_the_tile_notes_in_the_panel(open_page):
     assert 'Lattice type' in t and 'grey tin (α): covalent network' in t and 'Melting point tile' in t
     page = open_page('#chlorine&view=dens&level=intermediate', width=390, touch=True)
     assert 'Heavier than air' in page.inner_text('#info')
+
+
+@pytest.mark.parametrize('shape', ['32', 'janet'])
+def test_other_shapes_place_every_element_once(open_page, shape):
+    page = open_page(f'#view=blk&shape={shape}')
+    cells = page.evaluate("[...document.querySelectorAll('#pt .tile')].map(t=>t.style.gridColumn+'/'+t.style.gridRow)")
+    assert len(cells) == 118 and len(set(cells)) == 118
+    he, be = page.evaluate("['2','4'].map(z=>document.querySelector(`.tile[data-z='${z}']`).style.gridColumn)")
+    assert (he == be) == (shape == 'janet')
+    page.click('#shape [data-sh="18"]')
+    page.wait_for_timeout(500)  # the address is updated a moment later
+    assert 'shape=' not in page.url

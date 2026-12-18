@@ -50,6 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @media(max-width:1079px){main{grid-template-columns:minmax(0,1fr)}}
 .wrap{overflow-x:auto;padding:4px 2px 8px}
 #pt{display:grid;grid-template-columns:14px repeat(18,minmax(0,1fr));grid-template-rows:auto repeat(7,auto) 14px auto auto;gap:3px;min-width:717px}
+#shape{display:inline-flex;margin:0 0 6px;font-size:13px}#shape button{padding:0 10px;min-height:30px}#shapeN{margin:-2px 0 8px;max-width:760px}
 .ax{align-self:center;text-align:center;font-size:12px;line-height:16px;color:var(--mute);border-radius:4px}
 .ax.on{background:var(--ink);color:var(--bg);font-weight:700}
 .tile{position:relative;aspect-ratio:1/1.12;border:0;border-radius:6px;padding:3px 4px;background:var(--u);color:var(--tink);font-family:inherit;cursor:pointer;text-align:left;container-type:inline-size;transition:opacity .2s,transform .15s;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 0 0 1px #0000000f}
@@ -287,7 +288,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
 <main>
-  <div class="wrap"><section id="ana" hidden></section><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
+  <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
   <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
   <div id="pz" role="dialog" aria-labelledby="pzH" hidden></div>
@@ -298,7 +299,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=d3bc6198"></script>
+<script src="hu.js?v=b4724c28"></script>
 <script src="about.js?v=a4775814"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -317,7 +318,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=404b463a"></script>
+<script src="tours.js?v=f91a5b8e"></script>
 <script src="analysis.js?v=a41cea6c"></script>
 <script>
 {
@@ -833,6 +834,27 @@ function setT(v){
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
 const SRCI={ltype:30,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
+// other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
+let shape='18';
+const JANET=(()=>{const S=[];for(let s=1;s<=8;s++)for(let n=1;n<=s;n++){const l=s-n;if(l<n&&l<=3)S.push([n,l])}const P={};let z=0;for(const[n,l]of S)for(let k=1;k<=2*(2*l+1);k++){z++;if(z<=118)P[z]=[[30,24,14,0][l]+k,n+l]}return P})();
+function cellOf(e){
+  if(shape==='32'){const f=(e.z>=57&&e.z<=70)||(e.z>=89&&e.z<=102);return[f?3+e.z-(e.z<89?57:89):e.z===71||e.z===103?17:e.x<=2?e.x:e.x+14,e.per]}
+  if(shape==='janet')return JANET[e.z];
+  return[e.x,e.y];
+}
+function applyShape(){
+  const wide=shape!=='18';pt.classList.toggle('wide',wide);
+  pt.style.gridTemplateColumns=wide?'14px repeat(32,minmax(0,1fr))':'';pt.style.gridTemplateRows=wide?`auto repeat(${shape==='janet'?8:7},auto)`:'';pt.style.minWidth=wide?'900px':'';
+  E.forEach((e,i)=>{const[x,y]=cellOf(e);tiles[i].style.gridColumn=x+1;tiles[i].style.gridRow=y+1});
+  pt.querySelectorAll('.ph').forEach(p=>p.hidden=wide);
+  pt.querySelectorAll('.ax').forEach(a=>{const g=+a.dataset.g,p=+a.dataset.p;a.hidden=shape==='janet'||(shape==='32'&&p>7);if(g)a.style.gridColumn=(shape==='32'&&g>2?g+14:g)+1});
+  key.style.gridColumn=shape==='32'?'5/17':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';
+  $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));
+  const n=$('shapeN');if(n)n.remove();
+  if(wide)$('shape').insertAdjacentHTML('afterend',`<p class="note" id="shapeN">${tr(shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
+  if(typeof fitKey==='function')requestAnimationFrame(fitKey);
+}
+$('shape').addEventListener('click',ev=>{const b=ev.target.closest('[data-sh]');if(!b)return;shape=b.dataset.sh;touched=true;applyShape();sync()});
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 // The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
 let keyAll=[];
@@ -1365,6 +1387,7 @@ let pairSet=false;
 function toHash(){
   const e=E[sel-1],o=[...(e?[e.nameEn.toLowerCase()]:[]),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];
   if(mode==='state'||mode==='look'||mode==='mag')o.push('t='+T);
+  if(shape!=='18')o.push('shape='+shape);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');
@@ -1401,6 +1424,7 @@ function fromHash(){
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
+  shape=['32','janet'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }
