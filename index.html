@@ -298,7 +298,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=4c71a8f0"></script>
+<script src="hu.js?v=d3bc6198"></script>
 <script src="about.js?v=a4775814"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1466,16 +1466,18 @@ function tourGo(i,s){
 }
 // ===== Puzzles: questions answered by clicking a tile, generated from the page's own data =====
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
+// everyday substances for the mystery clues: no formula and no name that gives the element away
+const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"], ["alumina", "timföld"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the smell of rotten eggs", "záptojásszag"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals once sprayed on vineyards", "kék kristály, a szőlőpermetezés régi szere"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
 const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest']];
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
  who(){
   const e=rp(E.filter(e=>e.z<=86&&!(e.z>=58&&e.z<=71)&&e.grp));
-  const D=DAILY[e.s],d=D&&rp(D);
+  const D=PZD[e.s],d=D&&rp(D);
   return{z:e.z,text:tr('Which element is it? Each wrong guess gives you a new clue.'),clues:[
    tr('At room temperature: {0}. Type: {1}.',tr(state(e,298)),tr(CATS[e.cat]).toLowerCase()),
-   d?tr('One of its compounds: {0}, {1}.',chem(d[0]),lang==='hu'?d[2]:d[1]):e.yr<=0?tr('It has been known since ancient times.'):tr('It was discovered in {0}.',e.yr),
+   d?tr('It is part of a well-known substance: {0}.',lang==='hu'?d[1]:d[0]):e.yr<=0?tr('It has been known since ancient times.'):tr('It was discovered in {0}.',e.yr),
    tr('Period {0}, group {1}.',e.per,e.grp)],shown:1,why:tr('It is {0}.',nm(e))};
  },
  part(){
