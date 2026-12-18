@@ -312,7 +312,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=ab31f400"></script>
+<script src="tours.js?v=284aac59"></script>
 <script src="analysis.js?v=b3aa06df"></script>
 <script>
 {
@@ -1412,6 +1412,7 @@ function tourGo(i,s){
   if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false}
   tour=[i,s];
   if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
+  const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.click();tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
 }
 $('tourB').addEventListener('click',()=>{tour=tour?null:[-1,0];tourDraw();if(tour)$('tour').querySelector('[data-t]').focus()});
