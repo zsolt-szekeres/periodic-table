@@ -1057,7 +1057,7 @@ window.TOURS=[
    {
     "h": "#chromium&view=oxa&level=intermediate",
     "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water it gives chromic acid. Manganese goes the same way, up to Mn₂O₇ (+7), the oxide of permanganic acid. The more electrons an atom has given away, the more strongly it pulls on the oxygens, and the more its oxide behaves like a nonmetal's.",
-    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel kromsavat ad. A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7), a permangánsav oxidjáig. Minél több elektront adott le egy atom, annál erősebben vonzza az oxigéneket, és oxidja annál inkább úgy viselkedik, mint egy nemfémé."
+    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad. A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7), a permangánsav oxidjáig. Minél több elektront adott le egy atom, annál erősebben vonzza az oxigéneket, és oxidja annál inkább úgy viselkedik, mint egy nemfémé."
    },
    {
     "h": "#carbon&view=oxa&level=intermediate",
