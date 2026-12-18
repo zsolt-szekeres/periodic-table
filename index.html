@@ -541,10 +541,10 @@ const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 
 const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
 // magnetic types: name, short name, colour
-const MAG={F:['Ferromagnetic','ferro','#ff9d8f'],A:['Antiferromagnetic','antiferro','#c9b3ff'],P:['Paramagnetic','para','#ffdb8f'],D:['Diamagnetic','dia','#a5cdf7']};
+const MAG={F:['Ferromagnetic','ferro','#ff9d8f'],I:['Ferrimagnetic','ferri','#ffc1a8'],A:['Antiferromagnetic','antiferro','#c9b3ff'],P:['Paramagnetic','para','#ffdb8f'],D:['Diamagnetic','dia','#a5cdf7']};
 // magnetic order by temperature, from cold to warm: [upper limit in K, type]; above the last limit the element is paramagnetic
-// (Curie temperatures for F, Néel temperatures for A; Tm below 32 K is ferrimagnetic, shown as F; O is solid α-oxygen)
-const MAGS={Fe:[[1043,'F']],Co:[[1388,'F']],Ni:[[627,'F']],Gd:[[293,'F']],Tb:[[219,'F'],[230,'A']],Dy:[[85,'F'],[179,'A']],Ho:[[20,'F'],[132,'A']],Er:[[20,'F'],[85,'A']],Tm:[[32,'F'],[56,'A']],Cr:[[311,'A']],Mn:[[95,'A']],Ce:[[13,'A']],Nd:[[19.9,'A']],Sm:[[106,'A']],Eu:[[90,'A']],O:[[24,'A']]};
+// (Curie temperatures for F, Néel temperatures for A; I ferrimagnetic; Ce is β-cerium; O is solid α-oxygen)
+const MAGS={Fe:[[1043,'F']],Co:[[1388,'F']],Ni:[[627,'F']],Gd:[[293,'F']],Tb:[[219,'F'],[230,'A']],Dy:[[85,'F'],[179,'A']],Ho:[[20,'F'],[132,'A']],Er:[[20,'F'],[85,'A']],Tm:[[32,'I'],[56,'A']],Cr:[[311,'A']],Mn:[[95,'A']],Ce:[[13,'A']],Nd:[[19.9,'A']],Sm:[[106,'A']],Eu:[[90,'A']],O:[[24,'A']]};
 const magAt=(e,t=T)=>{const s=MAGS[e.s];if(!s||!e.mag)return e.mag;for(const[k,m]of s)if(t<k)return m;return'P'};
 const magChips=()=>Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} <span>${E.filter(e=>magAt(e)===k).length}</span></button>`).join('');
 const SEMI='#b5dcc3',INSUL='#e3e8ef';
@@ -748,7 +748,7 @@ const UNIT={vol:' cm³/mol',met:' pm',ion:' pm',vdw:' pm',price:' USD/kg',eta:' 
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim')return AN.text(mode,e);
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[e.mag][0]).toLowerCase():mode==='cond'?condT(e):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='cond'?condT(e):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if(estV(mode,e)||(mode==='vdw'&&e.vdwF)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+(UNIT[mode]||'')+` (${tr('estimate')})`;
@@ -1094,10 +1094,10 @@ function formsTable(e){
 const FORM2={
  cp:{C:'graphite; diamond is 0.509',P:'white; red is 0.684',S:'rhombic; monoclinic is 0.724',Sn:'white (β); grey is 0.217'},
  cond:{C:'graphite, varies with grade; diamond is an insulator',P:'white; black phosphorus is a semiconductor',As:'grey',Se:'grey',Sn:'white (β), measured at 0 °C; grey tin is a semiconductor'},
- mag:{O:'O₂; liquid oxygen visibly sticks to a magnet. Solid oxygen:',Sn:'white (β); grey tin is diamagnetic'}};
+ mag:{O:'O₂; liquid oxygen visibly sticks to a magnet. Solid α-oxygen at ordinary pressure, long-range order:',Ce:'for β-cerium; α-cerium stays paramagnetic',Ho:'below about 20 K the moments form a cone with a net moment, above it a helix',Er:'below about 20 K a net moment; other ordered patterns up to about 85 K',Tm:'below about 32 K ferrimagnetic: opposing moments do not quite cancel',Sm:'order appears at some sites in the crystal near 106 K and at the rest near 14 K',Sn:'white (β); grey tin is diamagnetic'}};
 const small=t=>t?`<small>${t}</small>`:'';
 const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
-const magN=e=>{const s=MAGS[e.s],f=FORM2.mag[e.s],kc=t=>`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`,L=s?s.map(([t,k],i)=>tr(k==='F'?(i?'ferromagnetic up to {0}':'ferromagnetic below about {0}'):(i?'antiferromagnetic up to {0}':'antiferromagnetic below about {0}'),kc(t))).join(', ')+', '+tr('paramagnetic above'):'';return small([f&&tr(f),L].filter(Boolean).join(f&&f.endsWith(':')?' ':'; '))};
+const magN=e=>{const s=MAGS[e.s],f=FORM2.mag[e.s],kc=t=>`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`,L=s?s.map(([t,k],i)=>{const n={F:'ferromagnetic',A:'antiferromagnetic',I:'ferrimagnetic'}[k];return i?tr(n+' from {0} to {1}',kc(s[i-1][0]),kc(t)):tr(n+' below about {0}',kc(t))}).join(', ')+', '+tr('paramagnetic above'):'';return small([f&&tr(f),L].filter(Boolean).join(f&&f.endsWith(':')?' ':'; '))};
 // conditions a density belongs to
 const densAt=e=>e.d<.02?dec('0 °C, 1 atm'):'20–25 °C, 1 atm';
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
@@ -1279,7 +1279,7 @@ function show(){
    <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>
    <dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>
    <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
-   <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[e.mag][0]).toLowerCase():'—'}${magN(e)}</dd>
+   <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[magAt(e)][0]).toLowerCase()+' '+tr('at {0} K',dec(Math.round(T))):'—'}${magN(e)}</dd>
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
