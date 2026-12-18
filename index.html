@@ -74,7 +74,7 @@ body.touring .tile.sel{outline:4px solid #15803d;outline-offset:2px;box-shadow:0
 .chip{border:0;border-radius:999px;padding:4px 10px;min-height:30px;font:500 13px Figtree,sans-serif;color:var(--tink);cursor:pointer}
 .chip[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 span.chip{cursor:default;display:inline-flex;align-items:center}
-.bar{height:12px;border-radius:6px}
+.bar{height:12px;border-radius:6px}.bar.air{position:relative}.bar.air::after{content:'';position:absolute;left:var(--air);top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
 .scale{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
 .range{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .range input{flex:1 1 160px;accent-color:var(--ink);min-height:30px}
@@ -272,7 +272,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <div class="seg" id="mgt" role="tablist"></div>
   <div class="seg" id="modes" role="group" aria-label="Colour by">
     <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="haz" data-i>Hazard</button><button data-m="story" data-i>Story</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="lat" data-i>Crystal lattice</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal lattice</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="ox" data-i>Oxidation states</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
@@ -293,18 +293,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=f40e3ba5"></script>
-<script src="about.js?v=0428b9c0"></script>
+<script src="hu.js?v=600553b9"></script>
+<script src="about.js?v=04da2149"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=065644ce"></script>
+<script src="stories-en.js?v=4b214f5f"></script>
 <script src="economy.js?v=399a572d"></script>
-<script src="history.js?v=c803b9e1"></script>
-<script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=b6192326"></script>
+<script src="history.js?v=9c030154"></script>
+<script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=72c10037"></script>
 <script src="health.js?v=bc4e384e"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=97512ab2"></script>
+<script src="stories-hu.js?v=7443988c"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -312,7 +312,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=ca4c7a23"></script>
+<script src="tours.js?v=404b463a"></script>
 <script src="analysis.js?v=a41cea6c"></script>
 <script>
 {
@@ -617,6 +617,16 @@ const twoForms=(L,_,b)=>{const S=L.match(/[A-Z][a-z]?/g),cut=(a,c)=>`linear-grad
 const DENS2={C:3.51,P:2.69,S:1.96,As:1.97,Se:4.39,Sn:5.77};
 const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gradient(to top right,${b.col(e)} 64%,#0007 64.5% 66.5%,${heat((Math.log10(d)+4.05)/5.4)} 67%)`:b.col(e)},val:e=>DENS2[e.s]?dec((e.d+1e-6).toFixed(1))+'/'+dec(DENS2[e.s].toFixed(1)):b.val(e)});
 
+// air for comparison: 1.29 g/L at 0 °C and 1 atm, the same conditions as the gases on the density scale
+const AIR=0.001293,withAir=b=>({...b,key:()=>b.key().replace('<div class="bar" style="background:',`<div class="bar air" style="--air:${((Math.log10(AIR)+4.05)/5.4*100).toFixed(1)}%;background:`).replace(/(<div class="scale">.*?<\/div>)/,`$1<p class="note">${tr('The black tick marks air, 1.29 g/L: gases to its left rise in air, gases to its right sink.')}</p>`)});
+const airTip=e=>mode==='dens'&&e.d!=null&&e.d<0.01?`<span>${tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it mixes in rather than rising or sinking':e.d<AIR?'Lighter than air (1.29 g/L), so it rises':'Heavier than air (1.29 g/L), so it sinks')}</span>`:'';
+// lattice type as taught at school, for the form stable at room temperature: M metallic, N covalent network, L molecules, A single atoms
+const LTY={M:['Metallic lattice','','#b9c6d8'],N:['Covalent network','','#c7a8ea'],L:['Molecular','','#9fdab2'],A:['Single atoms','','#f2d580']};
+const LTN={H:'L',He:'A',B:'N',C:'N',N:'L',O:'L',F:'L',Ne:'A',Si:'N',S:'L',Cl:'L',Ar:'A',Ge:'N',As:'N',Br:'L',Kr:'A',Sb:'N',Te:'N',I:'L',Xe:'A',Rn:'A'};
+// three elements whose common forms differ: the corner shows the second form
+const LT2={P:[['white phosphorus','L'],['red phosphorus','N']],Se:[['grey selenium','N'],['red selenium (α, monoclinic)','L']],Sn:[['white tin (β)','M'],['grey tin (α)','N']]};
+const ltyOf=e=>LT2[e.s]?LT2[e.s][0][1]:LTN[e.s]||(e.z>=100||e.s==='At'?null:'MN'.includes(e.cat)?null:'M');
+const ltTip=e=>mode==='ltype'&&LT2[e.s]?`<span class="fm">${LT2[e.s].map(([n,k])=>`<span>${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}</span>`).join('')}</span>`:'';
 // hazard class
 const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
 function hazT(e){const h=hz(e),i=lang==='hu'?1:0;if(!h)return'—';const L=h.h.map(c=>HZ.H[c][i]+' ('+c+')').join('; ');
@@ -645,6 +655,8 @@ const MODES={
   pol:H({t:'Polarisability, atomic units (log scale)',get:e=>QU.pol(e),f:v=>(Math.log10(v)-.14)/2.47,lo:'1.4 helium',hi:'401 caesium',note:'How easily an electric field distorts the electron cloud. Large, loosely held atoms are the softest, which strengthens the weak attraction between molecules.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   cat:{key:()=>`<h2>${tr('Element categories')}</h2><div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${tr('Tap a category to pick it out.')}</p>`,
     col:e=>`var(--${e.cat})`,val:e=>e.name},
+  ltype:{key:()=>`<h2>${tr('Lattice type')}</h2><div class="chips">${Object.entries(LTY).map(([k,v])=>`<span class="chip" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>ltyOf(e)===k).length}</span>`).join('')}</div><p class="note">${tr('What holds the element together when it is solid. In a metallic lattice the atoms share a sea of electrons, so metals conduct and bend. In a covalent network every atom is bonded to its neighbours, so the solid is hard and melts very high. Molecular substances are small molecules held together only weakly, so they melt and boil low. The noble gases stay single atoms; frozen, they form a lattice of single atoms. Split tiles show two forms: white and red phosphorus, grey and red selenium, white and grey tin. Metalloids such as arsenic, antimony and tellurium form covalent layers or chains but conduct a little, so they sit in between.')}</p><p class="note">${tr('The fourth school type, the ionic lattice, belongs to compounds of a metal and a nonmetal, such as table salt:')} <a href="#sodium&view=bond&with=chlorine&level=intermediate">${tr('see the bond map')}</a>.</p>`,
+    col:e=>{const k=ltyOf(e);if(!k)return null;const B=LT2[e.s];return B?`linear-gradient(to top right,${LTY[B[0][1]][2]} 66%,${LTY[B[1][1]][2]} 66.5%)`:LTY[k][2]},val:e=>{const B=LT2[e.s];if(B)return B.map(b=>tr(LTY[b[1]][0]).toLowerCase()).join(' / ');const k=ltyOf(e);return k?tr(LTY[k][0]).toLowerCase():'—'}},
   lat:{key:()=>`<h2>${tr('Crystal lattice')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p>`,
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
   state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>`,
@@ -673,7 +685,7 @@ const MODES={
   mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
-  dens:twoDens(H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)})),
+  dens:withAir(twoDens(H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}))),
   mp:twoForms('CSSeSn',1,H({t:'Melting point, K',get:e=>e.mp,f:v=>v/4098,lo:'14 hydrogen',hi:'4098 carbon (sublimes)',note:'Split tiles: phosphorus shows white phosphorus and, in the corner, the red form, which sublimes (as carbon and arsenic do). A hatched corner means that another form never gets that far: diamond, rhombic sulfur, red selenium and grey tin normally turn into the form shown before they could melt.',fmt:v=>Math.round(v)})),
   bp:twoForms('C',0,H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. Split tiles: phosphorus shows the white form and, in the corner, the red one, which sublimes. The hatched corner of carbon stands for diamond, which turns into graphite first. Elsewhere all forms melt into the same liquid.',fmt:v=>Math.round(v)})),
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
@@ -812,7 +824,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
+const SRCI={ltype:30,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 // The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
@@ -1283,7 +1295,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${formsTip(e)}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${formsTip(e)}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;

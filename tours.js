@@ -409,6 +409,85 @@ window.TOURS=[
   ]
  },
  {
+  "lv": 1,
+  "en": "One element, many forms",
+  "hu": "Egy elem, több arc: a módosulatok",
+  "steps": [
+   {
+    "h": "#carbon&view=ltype",
+    "en": "Some elements come in several forms, called allotropes: the same atoms, arranged differently, with very different properties. In diamond every carbon atom is bonded to four neighbours in all directions, which makes it the hardest natural material. In graphite the atoms form flat layers of hexagons; each atom uses three bonds, and its fourth electron can move along the layer. So graphite conducts electricity, and its layers slide over each other, which is how a pencil writes.",
+    "hu": "Egyes elemek több formában, úgynevezett módosulatban léteznek: ugyanazok az atomok másképp rendeződnek, és egészen más tulajdonságokat mutatnak. A gyémántban minden szénatom négy szomszédjához kötődik minden irányban, ezért ez a legkeményebb természetes anyag. A grafitban az atomok hatszögekből álló sík rétegeket alkotnak; minden atom három kötést használ, negyedik elektronja pedig a réteg mentén mozoghat. Ezért vezeti a grafit az áramot, és rétegei elcsúsznak egymáson: így ír a ceruza."
+   },
+   {
+    "h": "#carbon&view=dens",
+    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³, because its atoms are packed more tightly. Point at a split tile to see what each part shows.",
+    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³, mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent."
+   },
+   {
+    "h": "#oxygen&view=ltype",
+    "en": "Oxygen has two forms too. The oxygen we breathe is O₂. Ozone, O₃, is a pale blue gas with a sharp smell that forms in lightning and around high-voltage equipment. Near the ground it irritates the lungs, but high in the atmosphere the ozone layer absorbs much of the Sun's harmful ultraviolet light.",
+    "hu": "Az oxigénnek is két formája van. Amit belélegzünk, az az O₂. Az ózon, O₃, szúrós szagú, halványkék gáz, amely villámláskor és nagyfeszültségű berendezések körül keletkezik. A talaj közelében izgatja a tüdőt, magasan a légkörben viszont az ózonréteg elnyeli a Nap káros ultraibolya sugárzásának nagy részét."
+   },
+   {
+    "h": "#phosphorus&view=ltype",
+    "en": "Phosphorus shows how much the arrangement matters. White phosphorus is made of separate P₄ molecules: it is soft and waxy, glows in the dark and can catch fire in air at little above room temperature, so it is kept under water. Red phosphorus is a network of linked atoms, far more stable. In 1836 the Hungarian student János Irinyi made quiet matches with white phosphorus and lead dioxide; safety matches today keep red phosphorus on the striking strip of the box.",
+    "hu": "A foszfor jól mutatja, mennyit számít az elrendeződés. A fehérfoszfor különálló P₄-molekulákból áll: puha, viaszszerű, sötétben világít, és levegőn már alig szobahőmérséklet fölött meggyulladhat, ezért víz alatt tárolják. A vörösfoszfor egymáshoz kapcsolódó atomok hálózata, sokkal stabilabb. 1836-ban a magyar Irinyi János, még diákként, fehérfoszforból és ólom-dioxidból zajtalan gyufát készített; a mai biztonsági gyufáknál a vörösfoszfor a doboz oldalán, a dörzsfelületen van."
+   },
+   {
+    "h": "#sulfur&view=mp",
+    "en": "Sulfur is made of crown-shaped S₈ rings. At room temperature they pack into rhombic crystals; above about 95 °C they rearrange into monoclinic needles, which melt at about 120 °C. That is why its melting-point tile has a hatched corner: point at it to read the details.",
+    "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin tűkké alakulnak, és ezek kb. 120 °C-on olvadnak meg. Ezért sraffozott az olvadáspont-csempéjének sarka: vidd rá az egeret a részletekért."
+   },
+   {
+    "h": "#tin&view=ltype",
+    "en": "Tin is a metal, but below about 13 °C a second form, grey tin, is the stable one. Grey tin has the same network structure as diamond and is a brittle powder, not a metal. The change is very slow, but in long, hard cold, tin objects can crumble; this is called tin pest.",
+    "hu": "Az ón fém, de kb. 13 °C alatt egy másik formája, a szürke ón a stabil. A szürke ón ugyanolyan atomrácsos szerkezetű, mint a gyémánt, és rideg por, nem fém. Az átalakulás nagyon lassú, de tartós, kemény hidegben az óntárgyak szétmorzsolódhatnak; ezt nevezik ónpestisnek."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why does graphite conduct electricity but diamond does not?",
+     "hu": "Miért vezeti a grafit az áramot, a gyémánt pedig nem?"
+    },
+    "a": {
+     "en": "In graphite each atom uses only three bonds, and the fourth electron can move along the layer. In diamond all four electrons are tied up in bonds.",
+     "hu": "A grafitban minden atom csak három kötést használ, a negyedik elektron a réteg mentén mozoghat. A gyémántban mind a négy elektron kötésben van."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is white phosphorus kept under water?",
+     "hu": "Miért tárolják víz alatt a fehérfoszfort?"
+    },
+    "a": {
+     "en": "It can catch fire in air at little above room temperature; water keeps the air away.",
+     "hu": "Levegőn már alig szobahőmérséklet fölött meggyulladhat; a víz elzárja a levegőtől."
+    }
+   },
+   {
+    "q": {
+     "en": "Where does ozone protect us, and where does it harm us?",
+     "hu": "Hol véd minket az ózon, és hol árt?"
+    },
+    "a": {
+     "en": "High in the atmosphere it absorbs ultraviolet light; near the ground it irritates the lungs.",
+     "hu": "Magasan a légkörben elnyeli az ultraibolya sugárzást; a talaj közelében izgatja a tüdőt."
+    }
+   },
+   {
+    "q": {
+     "en": "What can happen to a tin object kept for a long time in hard cold?",
+     "hu": "Mi történhet egy óntárggyal, amely sokáig kemény hidegben áll?"
+    },
+    "a": {
+     "en": "It can slowly turn into grey tin, a brittle powder, and crumble: tin pest.",
+     "hu": "Lassan szürke ónná, rideg porrá alakulhat, és szétmorzsolódhat: ez az ónpestis."
+    }
+   }
+  ]
+ },
+ {
   "lv": 2,
   "en": "Why the table has this shape",
   "hu": "Miért ilyen alakú a táblázat?",
@@ -811,6 +890,21 @@ window.TOURS=[
     "h": "#copper&view=redox&level=intermediate",
     "en": "Metals with a positive E°, such as copper (+0.34 V), silver (+0.80 V) and gold (+1.50 V), do not give electrons to the hydrogen ions of an acid, so hydrochloric acid does not dissolve them. That is one reason why they can be found as pure metal in nature, and why coins and jewellery are made of them. Zinc, at −0.76 V, fizzes in the same acid.",
     "hu": "A pozitív E°-jű fémek, mint a réz (+0,34 V), az ezüst (+0,80 V) és az arany (+1,50 V), nem adnak elektront egy sav hidrogénionjainak, ezért a sósav nem oldja őket. Részben ezért fordulnak elő a természetben színfémként, és ezért készül belőlük pénzérme és ékszer. A −0,76 V-os cink ugyanabban a savban pezsegve oldódik."
+   },
+   {
+    "h": "#zinc&view=redox&level=intermediate",
+    "en": "Put the metals in order of E° and you get the activity series used at school: potassium −2.93, calcium −2.87, sodium −2.71, magnesium −2.37, aluminium −1.66, zinc −0.76, iron −0.44, lead −0.13, then hydrogen at 0, then copper, silver and gold. (School lists sometimes swap sodium and calcium, because sodium reacts faster with water.) The ones at the far end react even with cold water; the ones before hydrogen release hydrogen from dilute acids. A metal also pushes a less active one out of its dissolved salt: a zinc strip in blue copper sulfate solution turns red-brown with copper while the blue fades.",
+    "hu": "Rendezd a fémeket E° szerint, és megkapod az iskolai aktivitási (redukáló) sort: kálium −2,93, kalcium −2,87, nátrium −2,71, magnézium −2,37, alumínium −1,66, cink −0,76, vas −0,44, ólom −0,13, aztán a hidrogén 0-val, végül a réz, az ezüst és az arany. (Az iskolai sorokban a nátrium és a kalcium néha helyet cserél, mert a nátrium gyorsabban reagál a vízzel.) A sor elején állók még hideg vízzel is reagálnak, a hidrogén előttiek híg savakból hidrogént fejlesztenek. Egy fém a kevésbé aktív fémet ki is szorítja oldott sójából: a kék réz-szulfát-oldatba tett cinklemez vörösbarna rézzel vonódik be, a kék szín pedig elhalványul."
+   },
+   {
+    "h": "#aluminium&view=redox&level=intermediate",
+    "en": "The same order tells how hard it is to win a metal from its ore. Gold, far above zero, is found as metal. Iron is made from haematite in the blast furnace, where carbon takes the oxygen away. Aluminium holds its oxygen so tightly that carbon cannot do this in an ordinary furnace, so alumina from bauxite is melted and split by electricity, which takes a great deal of energy. (Aluminium looks less reactive than its E° suggests because a thin oxide skin protects it.)",
+    "hu": "Ugyanez a sorrend mutatja meg, milyen nehéz egy fémet kinyerni az érceiből. A nullánál jóval feljebb álló arany fémként található a természetben. A vasat a nagyolvasztóban állítják elő hematitból: ott a szén elveszi tőle az oxigént. Az alumínium olyan erősen köti az oxigént, hogy a szén egy közönséges kemencében erre nem képes, ezért a bauxitból nyert timföldet megolvasztják, és elektromos árammal bontják, ami nagyon sok energiát igényel. (Az alumínium kevésbé tűnik reakcióképesnek, mint ahogy az E°-je alapján várnánk, mert vékony oxidréteg védi.)"
+   },
+   {
+    "h": "#chlorine&view=redox&level=intermediate",
+    "en": "The halogens make a series of their own: chlorine +1.36 V, bromine +1.07 V and iodine +0.54 V. Down the group the pull on electrons weakens, so a halogen higher up pushes the lower ones out of their salts. Chlorine water added to potassium bromide solution turns it yellow-brown with bromine; with potassium iodide, iodine appears, and starch turns blue-black. The reverse does not happen.",
+    "hu": "A halogének saját sort alkotnak: klór +1,36 V, bróm +1,07 V, jód +0,54 V. A csoportban lefelé gyengül az elektronvonzás, ezért a feljebb álló halogén kiszorítja az alatta lévőket a sóikból. Ha kálium-bromid-oldathoz klóros vizet öntünk, a felszabaduló bróm sárgásbarnára színezi; kálium-jodiddal jód válik ki, és a keményítő kékesfeketére színeződik. Fordítva ez nem történik meg."
    }
   ],
   "qs": [
@@ -843,6 +937,36 @@ window.TOURS=[
      "en": "Fluorine, at +2.87 V: it takes electrons from almost anything.",
      "hu": "A fluor, +2,87 V-tal: szinte bármitől elveszi az elektronokat."
     }
+   },
+   {
+    "q": {
+     "en": "Which of these release hydrogen from dilute hydrochloric acid: magnesium, iron, copper, silver?",
+     "hu": "Melyek fejlesztenek hidrogént híg sósavból: magnézium, vas, réz, ezüst?"
+    },
+    "a": {
+     "en": "Magnesium and iron: their E° is below zero. Copper and silver are above hydrogen.",
+     "hu": "A magnézium és a vas: az E°-jük nulla alatt van. A réz és az ezüst a hidrogén fölött áll."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is aluminium not made in a blast furnace, like iron?",
+     "hu": "Miért nem nagyolvasztóban állítják elő az alumíniumot, mint a vasat?"
+    },
+    "a": {
+     "en": "It holds its oxygen so tightly that carbon cannot remove it in an ordinary furnace, so molten alumina is split by electricity instead.",
+     "hu": "Olyan erősen köti az oxigént, hogy a szén egy közönséges kemencében nem tudja elvenni tőle, ezért a megolvasztott timföldet elektromos árammal bontják."
+    }
+   },
+   {
+    "q": {
+     "en": "Will bromine free iodine from potassium iodide solution? And iodine bromine from potassium bromide?",
+     "hu": "Kiszorítja-e a bróm a jódot a kálium-jodid-oldatból? És a jód a brómot a kálium-bromidból?"
+    },
+    "a": {
+     "en": "Bromine frees iodine (+1.07 V against +0.54 V), but iodine cannot free bromine.",
+     "hu": "A bróm kiszorítja a jódot (+1,07 V a +0,54 V-tal szemben), a jód viszont a brómot nem."
+    }
    }
   ]
  },
@@ -870,6 +994,11 @@ window.TOURS=[
     "h": "#view=cond&level=intermediate",
     "en": "Metals hold together in a third way. Their outer electrons belong to no single atom but move freely through the whole piece: this metallic bond is why metals conduct electricity. Silver, copper and gold conduct best.",
     "hu": "A fémek egy harmadik módon tartanak össze. A külső elektronjaik nem tartoznak egyetlen atomhoz sem, hanem szabadon mozognak az egész darabban: ez a fémes kötés, és ezért vezetik a fémek az áramot. Az ezüst, a réz és az arany vezet a legjobban."
+   },
+   {
+    "h": "#view=ltype&level=intermediate",
+    "en": "The same bonds decide how a solid element is held together. Metals form a metallic lattice: the atoms share a sea of electrons. Carbon, silicon and germanium form a covalent network, one giant molecule. Elements made of small molecules, such as iodine (I₂) or sulfur (S₈), form a molecular lattice held only by weak forces, which is why iodine turns to vapour so easily. The fourth school type, the ionic lattice, needs two elements, such as sodium and chlorine in table salt.",
+    "hu": "Ugyanezek a kötések döntik el, mi tartja össze a szilárd elemet. A fémek fémrácsot alkotnak: az atomok közös elektrontengeren osztoznak. A szén, a szilícium és a germánium atomrácsot, egyetlen óriásmolekulát alkot. A kis molekulákból álló elemek, például a jód (I₂) vagy a kén (S₈) molekularácsot alkotnak, amelyet csak gyenge erők tartanak össze; ezért szublimál a jód olyan könnyen. A negyedik iskolai rácstípushoz, az ionrácshoz két elem kell, például a konyhasóban a nátrium és a klór."
    }
   ],
   "qs": [
@@ -901,6 +1030,16 @@ window.TOURS=[
     "a": {
      "en": "In copper the outer electrons move freely through the whole metal. Solid sulfur is made of separate S₈ rings whose electrons stay in the bonds inside each ring, so almost nothing can carry a current.",
      "hu": "A rézben a külső elektronok szabadon mozognak az egész fémben. A szilárd kén különálló S₈-gyűrűkből áll, amelyek elektronjai a gyűrűn belüli kötésekben maradnak, így szinte semmi sem tud áramot szállítani."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does diamond melt so much higher than iodine?",
+     "hu": "Miért olvad a gyémánt sokkal magasabb hőmérsékleten, mint a jód?"
+    },
+    "a": {
+     "en": "Diamond is a covalent network: melting it means breaking strong bonds. Iodine is a molecular lattice: only weak forces between I₂ molecules have to give way.",
+     "hu": "A gyémánt atomrácsos: megolvasztásához erős kovalens kötéseket kell felszakítani. A jód molekularácsos: csak az I₂-molekulák közötti gyenge erőknek kell engedniük."
     }
    }
   ]

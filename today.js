@@ -178,19 +178,25 @@ window.TODAY_SRC=(()=>{const U={
  mdw:'https://en.wikipedia.org/wiki/Mendelevium',
  now:'https://en.wikipedia.org/wiki/Nobelium',
  lrw:'https://en.wikipedia.org/wiki/Lawrencium',
- shw:'https://en.wikipedia.org/wiki/Superheavy_element'};
+ shw:'https://en.wikipedia.org/wiki/Superheavy_element',
+ hsp:'https://en.wikipedia.org/wiki/Splint_(laboratory_equipment)',
+ cgo:'https://www.chemguide.co.uk/14to16/air/making.html',
+ nao:'https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/Chemical_Safety/Reagent_Specific_Hazards/Sodium',
+ nas:'https://ehs.stonybrook.edu/Sodium%20Handling%20and%20Disposal.pdf',
+ hwu:'https://www.usgs.gov/water-science-school/science/hardness-water',
+ hww:'https://en.wikipedia.org/wiki/Hard_water'};
 const S=`
-H r1 / r1
+H r1 / r1 / hsp cgo
 He r2 / r2
 Li r3 / r3
 Be jw r4 / r4
 B r5 / bo
 C r6 / r6
 N r7 / r7 / r7 map
-O r8 / r8
+O r8 / r8 / cgo hsp
 F r9 / flu
 Ne r10 / chip
-Na r11 salt / lamp
+Na r11 salt / lamp / nao nas
 Mg omg r12 / r12
 Al r13 / r13
 Si r14 / sib
@@ -199,7 +205,7 @@ S thi / r16 sul / r16
 Cl r17 / r17
 Ar r18 / r18 / arw
 K ok / r19
-Ca oca / caw cco
+Ca oca / caw cco / hwu hww
 Sc alsc scw / r21
 Ti tio / tiw / tio
 V vw / vph

@@ -178,3 +178,21 @@ def test_split_tile_hover_explains_the_forms(open_page, lang, view, z, expect):
     page.wait_for_timeout(200)
     t = page.inner_text('#tip')
     assert any(x in t for x in expect) and page.locator('#tip .fm').count() == 1
+
+
+def test_lattice_type_view(open_page):
+    """Every element with a bulk form has a lattice type; three show two forms."""
+    page = open_page('#view=ltype')
+    counts = page.evaluate("[...document.querySelectorAll('#key .chip')].map(c=>+c.textContent.match(/\\d+$/)[0])")
+    assert counts == [75, 8, 9, 6]
+    page.hover('.tile[data-z="50"]')
+    page.wait_for_timeout(200)
+    assert 'grey tin' in page.inner_text('#tip')
+
+
+def test_density_marks_air(open_page):
+    page = open_page('#view=dens')
+    assert page.locator('#key .bar.air').count() == 1
+    page.hover('.tile[data-z="17"]')
+    page.wait_for_timeout(200)
+    assert 'Heavier than air' in page.inner_text('#tip')
