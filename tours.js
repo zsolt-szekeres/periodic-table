@@ -699,6 +699,11 @@ window.TOURS=[
     "h": "#view=scat&level=intermediate&question=9",
     "en": "An ion is an atom that has lost or gained electrons. Metals lose electrons and shrink a lot; many nonmetals gain them and swell. The size of an ion also depends on its charge and its surroundings. Points below the dashed line shrink, points above it swell.",
     "hu": "Az ion olyan atom, amely elektronokat adott le vagy vett fel. A fémek leadják őket, és jócskán összemennek; sok nemfém felveszi őket, és megduzzad. Az ion mérete a töltésétől és a környezetétől is függ. A szaggatott vonal alatti pontok összemennek, a fölötte lévők megduzzadnak."
+   },
+   {
+    "h": "#beryllium&view=en&level=intermediate",
+    "en": "One step to the right makes atoms smaller and more electronegative, one step down larger and less so. Going diagonally, the two roughly cancel, so some diagonal neighbours resemble each other: lithium and magnesium, beryllium and aluminium, boron and silicon. Their electronegativities are close (0.98 and 1.31, 1.57 and 1.61, 2.04 and 1.90). Lithium and magnesium both form nitrides when they burn in air; beryllium and aluminium both have amphoteric oxides; boron and silicon both form acidic oxides and glassy networks, as in borosilicate glass.",
+    "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok hasonlítanak egymásra: a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja egyaránt amfoter; a bór és a szilícium savas oxidot és üvegszerű hálózatot alkot, például a boroszilikát üvegben."
    }
   ],
   "qs": [
@@ -731,6 +736,16 @@ window.TOURS=[
      "en": "The nucleus gains protons while the electrons stay in the same shell, so it pulls them closer.",
      "hu": "Az atommagban nő a protonok száma, az elektronok viszont ugyanazon a héjon maradnak, ezért közelebb húzza őket."
     }
+   },
+   {
+    "q": {
+     "en": "Why does lithium resemble magnesium more than sodium in some ways?",
+     "hu": "Miért hasonlít a lítium bizonyos tekintetben jobban a magnéziumra, mint a nátriumra?"
+    },
+    "a": {
+     "en": "Diagonal neighbours: one step down and one to the right roughly cancel, so their size and electronegativity are similar. Both form nitrides when burned in air.",
+     "hu": "Átlós szomszédok: a lefelé és a jobbra tett lépés hatása nagyjából kiegyenlíti egymást, ezért méretük és elektronegativitásuk hasonló. Levegőn égve mindkettő nitridet is képez."
+    }
    }
   ]
  },
@@ -758,6 +773,12 @@ window.TOURS=[
     "h": "#uranium&view=hl&level=intermediate",
     "en": "Uranium-238 has a half-life of 4.5 billion years, about the age of the Earth, so roughly half of what the Earth started with is still here. Its slow decay helps keep the inside of the Earth hot.",
     "hu": "Az urán-238 felezési ideje 4,5 milliárd év, nagyjából a Föld kora, ezért a Föld eredeti készletének körülbelül fele még megvan. Lassú bomlása segít melegen tartani a Föld belsejét."
+   },
+   {
+    "h": "#uranium&view=iso&level=intermediate&isotope=238",
+    "sec": "iso",
+    "en": "A decay often leads to another radioactive nucleus. Uranium-238 gives off an α particle and becomes thorium-234, which decays by β⁻ to protactinium-234, and so on, fourteen steps in all, until it reaches stable lead-206. Each α decay moves two places to the left in the table, each β⁻ decay one place to the right. The panel lists the whole decay chain: tap any member to jump to it.",
+    "hu": "Egy bomlás gyakran újabb radioaktív atommaghoz vezet. Az urán-238 alfa-részecskét bocsát ki, és tórium-234 lesz belőle, ez béta-mínusz bomlással protaktínium-234-gyé alakul, és így tovább, összesen tizennégy lépésen át, míg el nem éri a stabil ólom-206-ot. Minden alfa-bomlás két hellyel balra, minden béta-mínusz bomlás egy hellyel jobbra visz a táblázatban. A panel felsorolja a teljes bomlási sort: bármelyik tagjára koppintva odaugorhatsz."
    },
    {
     "h": "#carbon&view=iso&level=intermediate&isotope=14",
@@ -794,6 +815,16 @@ window.TOURS=[
     "a": {
      "en": "Uranium-238 has a half-life of about 4.5 billion years, about the age of the Earth, so roughly half of the original is still here. For technetium, over a thousand of even its longest half-lives have passed since the Earth formed, so what it started with is gone.",
      "hu": "Az urán-238 felezési ideje nagyjából 4,5 milliárd év, körülbelül a Föld kora, így az eredeti mennyiség nagyjából fele még megvan. A technéciumnál a Föld kialakulása óta még a leghosszabb felezési idejéből is több mint ezer telt el, ezért ami kezdetben volt belőle, eltűnt."
+    }
+   },
+   {
+    "q": {
+     "en": "Radium-226 gives off an α particle. What does it become?",
+     "hu": "A rádium-226 alfa-részecskét bocsát ki. Mi lesz belőle?"
+    },
+    "a": {
+     "en": "Radon-222: two protons fewer (88 → 86) and four nucleons fewer (226 → 222).",
+     "hu": "Radon-222: két protonnal kevesebb (88 → 86) és négy nukleonnal kevesebb (226 → 222)."
     }
    }
   ]

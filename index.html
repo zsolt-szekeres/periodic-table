@@ -299,7 +299,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=685e9f4c"></script>
+<script src="hu.js?v=3dfb3f65"></script>
 <script src="about.js?v=149b463e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -318,7 +318,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=2bc9447c"></script>
+<script src="tours.js?v=b5e5cc13"></script>
 <script src="analysis.js?v=63f9ca66"></script>
 <script>
 {
@@ -942,11 +942,11 @@ function ladder(e,p){
   return`<div class="lad" aria-hidden="true"><div class="ax" style="background:${grad(DIV)}"></div>${R.map(x=>`<i style="left:${pos(x.E0)}%"></i>`).join('')}<div class="span" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="mk" style="left:${a}%">${e.s}</div><div class="mk" style="left:${b}%;opacity:.65">${p.s}</div>${[-3,0,2].map(v=>`<span class="tk" style="left:${pos(v)}%">${v>0?'+':v<0?'−':''}${Math.abs(v)} V</span>`).join('')}</div>`;
 }
 // a metal plate in a solution of another metal's ions: how much heavier or lighter it gets, per mole of the plate's metal
-const ionOf=e=>{const m=/^([A-Z][a-z]?)([⁰-⁹]*)⁺ \+ (\d*)e⁻ → ([A-Z][a-z]?)$/.exec(e.couple||'');return m&&m[1]===e.s&&m[4]===e.s?{ion:m[1]+m[2]+'⁺',n:+(m[3]||1)}:null};
+const ionOf=e=>{const m=/^([A-Z][a-z]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)⁺ \+ (\d*)e⁻ → ([A-Z][a-z]?)$/.exec(e.couple||'');return m&&m[1]===e.s&&m[4]===e.s?{ion:m[1]+m[2]+'⁺',n:+(m[3]||1)}:null};
 function plate(an,cat){
   const A=ionOf(an),C=ionOf(cat);if(!A||!C||an.E0<-1.7)return'';
-  const ma=parseFloat(an.mass),mc=parseFloat(cat.mass),k=A.n/C.n,d=k*mc-ma,f=v=>dec(v.toFixed(1));
-  return`<p class="cell">${tr('A {0} plate in a solution of {1} ions: {0} dissolves and {2} is deposited on the plate. Per mole of {0}: −{3} g + {4} × {5} g = {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
+  const ma=parseFloat(an.mass),mc=parseFloat(cat.mass),k=A.n/C.n,d=k*mc-ma,f=v=>dec(v.toFixed(1));if(isNaN(ma)||isNaN(mc))return'';
+  return`<p class="cell">${tr('A plate of {0} in a solution of {1} ions: {0} dissolves and {2} is deposited on the plate. Per mole of {0}: −{3} g + {4} × {5} g = {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
 }
 function redox(e){
   if(e.E0==null){

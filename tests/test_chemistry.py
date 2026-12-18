@@ -44,3 +44,22 @@ def test_true_false_and_last_puzzles(open_page):
     page.click('#pzt-last')
     page.click('#pzS')
     assert page.locator('.tile.pzok').count() == 1
+
+
+def test_plate_mass_change_in_the_cell_builder(open_page):
+    page = open_page('#lead&view=redox&level=intermediate&pair=silver')
+    assert '+8.5 g' in page.locator('#info').inner_text()
+    page = open_page('#zinc&view=redox&level=intermediate&pair=copper')
+    assert '−1.8 g' in page.locator('#info').inner_text()
+
+
+def test_nucleus_puzzle_accepts_any_right_element(open_page):
+    page = open_page('#view=cat&level=intermediate')
+    page.click('#pzB')
+    page.click('#pzt-nuc')
+    for _ in range(30):
+        if 'fewer neutrons' in page.locator('#pz .pzq').inner_text():
+            break
+        page.click('#pzN')
+    page.click('.tile[data-z="2"]', force=True)
+    assert 'He-3' in page.locator('#pz .pzf').inner_text()
