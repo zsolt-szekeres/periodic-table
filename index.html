@@ -299,18 +299,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=b747a3c6"></script>
+<script src="hu.js?v=685e9f4c"></script>
 <script src="about.js?v=149b463e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=4b214f5f"></script>
+<script src="stories-en.js?v=c4756275"></script>
 <script src="economy.js?v=399a572d"></script>
 <script src="history.js?v=9c030154"></script>
-<script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=72c10037"></script>
+<script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=367097c2"></script>
 <script src="health.js?v=bc4e384e"></script>
 <script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=7443988c"></script>
+<script src="stories-hu.js?v=468b6fff"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
@@ -625,9 +625,9 @@ const DENS2={C:3.51,P:2.69,S:1.96,As:1.97,Se:4.39,Sn:5.77};
 const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gradient(to top right,${b.col(e)} 64%,#0007 64.5% 66.5%,${heat((Math.log10(d)+4.05)/5.4)} 67%)`:b.col(e)},val:e=>DENS2[e.s]?dec((e.d+1e-6).toFixed(1))+'/'+dec(DENS2[e.s].toFixed(1)):b.val(e)});
 
 // air for comparison: 1.29 g/L at 0 °C and 1 atm, the same conditions as the gases on the density scale
-const AIR=0.001293,withAir=b=>({...b,key:()=>b.key().replace('<div class="bar" style="background:',`<div class="bar air" style="--air:${((Math.log10(AIR)+4.05)/5.4*100).toFixed(1)}%;background:`).replace(/(<div class="scale">.*?<\/div>)/,`$1<p class="note">${tr('The black tick marks air, 1.29 g/L: gases to its left rise in air, gases to its right sink.')}</p>`)});
-const airTxt=e=>e.d!=null&&e.d<0.01?tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it mixes in rather than rising or sinking':e.d<AIR?'Lighter than air (1.29 g/L), so it rises':'Heavier than air (1.29 g/L), so it sinks'):'',airRow=e=>airTxt(e)?`<small>${airTxt(e)}</small>`:'';
-const airTip=e=>mode==='dens'&&e.d!=null&&e.d<0.01?`<span>${tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it mixes in rather than rising or sinking':e.d<AIR?'Lighter than air (1.29 g/L), so it rises':'Heavier than air (1.29 g/L), so it sinks')}</span>`:'';
+const AIR=0.001293,withAir=b=>({...b,key:()=>b.key().replace('<div class="bar" style="background:',`<div class="bar air" style="--air:${((Math.log10(AIR)+4.05)/5.4*100).toFixed(1)}%;background:`).replace(/(<div class="scale">.*?<\/div>)/,`$1<p class="note">${tr('The black tick marks dry air, 1.29 g/L at 0 °C and 1 atm. In still air, gases to its left tend to rise and gases to its right to sink, though every gas also mixes with air.')}</p>`)});
+const airTxt=e=>e.d!=null&&e.d<0.01?tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it hardly rises or sinks, and mixes in':e.d<AIR?'Lighter than air (1.29 g/L): in still air it tends to rise':'Heavier than air (1.29 g/L): in still air it tends to sink'):'',airRow=e=>airTxt(e)?`<small>${airTxt(e)}</small>`:'';
+const airTip=e=>mode==='dens'&&e.d!=null&&e.d<0.01?`<span>${tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it hardly rises or sinks, and mixes in':e.d<AIR?'Lighter than air (1.29 g/L): in still air it tends to rise':'Heavier than air (1.29 g/L): in still air it tends to sink')}</span>`:'';
 // lattice type as taught at school, for the form stable at room temperature: M metallic, N covalent network, L molecules, A single atoms
 const LTY={M:['Metallic lattice','','#b9c6d8'],N:['Covalent network','','#c7a8ea'],L:['Molecular lattice','','#9fdab2'],A:['Individual atoms (noble gases)','','#f2d580']};
 const LTN={H:'L',He:'A',B:'N',C:'N',N:'L',O:'L',F:'L',Ne:'A',Si:'N',S:'L',Cl:'L',Ar:'A',Ge:'N',As:'N',Br:'L',Kr:'A',Sb:'N',Te:'N',I:'L',Xe:'A',Rn:'A'};
@@ -709,7 +709,7 @@ const MODES={
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
   dens:withAir(twoDens(H({t:'Density, g/cm³ (log scale)',get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',note:'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.',fmt:v=>v<0.01?tr('gas'):fmt(v,2)}))),
-  mp:twoForms('CSSeSn',1,H({t:'Melting point, K',get:e=>e.mp,f:v=>v/4098,lo:'14 hydrogen',hi:'4098 carbon (sublimes)',note:'Split tiles: phosphorus shows white phosphorus and, in the corner, the red form, which sublimes (as carbon and arsenic do). A hatched corner means that another form never gets that far: diamond, rhombic sulfur, red selenium and grey tin normally turn into the form shown before they could melt.',fmt:v=>Math.round(v)})),
+  mp:twoForms('CSSeSn',1,H({t:'Melting point, K',get:e=>e.mp,f:v=>v/4098,lo:'14 hydrogen',hi:'4098 carbon (sublimes)',note:'Split tiles: phosphorus shows white phosphorus and, in the corner, the red form, which sublimes (as carbon and arsenic do: their value is a sublimation point). A hatched corner marks a form that usually changes before it melts: diamond into graphite (heated without air), rhombic sulfur into monoclinic sulfur, red selenium into grey and grey tin into white. The value refers to the resulting form.',fmt:v=>Math.round(v)})),
   bp:twoForms('C',0,H({t:'Boiling point, K',get:e=>e.bp,f:v=>v/6203,lo:'4 helium',hi:'6203 tungsten',note:'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. Split tiles: phosphorus shows the white form and, in the corner, the red one, which sublimes. The hatched corner of carbon stands for diamond, which turns into graphite first. Elsewhere all forms melt into the same liquid.',fmt:v=>Math.round(v)})),
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
   cond:{key:()=>`<h2>${tr('Electrical conductivity, MS/m (log scale)')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${tr('0.07 carbon (graphite)')}</span><span>${tr('63 silver')}</span></div><div class="chips"><span class="chip" style="background:${SEMI}">${tr('Semiconductor')}</span><span class="chip" style="background:${INSUL}">${tr('Insulator')}</span></div><p class="note">${tr('Around room temperature. Silver, copper and gold lead. Forms: graphite, white phosphorus, white tin.')}</p>`,
@@ -751,6 +751,7 @@ function fact(e){
   let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='cond'?condT(e):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
+  if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
   if(estV(mode,e)||(mode==='vdw'&&e.vdwF)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+(UNIT[mode]||'')+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
 }
@@ -1077,7 +1078,7 @@ function formsInfo(e,m){
   const val=r=>r[c]??(k==='bp'&&r[1]!=null&&typeof r[1]!=='number'&&r[1]!=='e'?r[1]:null),R=F.filter(r=>val(r)!=null);if(R.length<2)return null;
   // hatched corner: the forms described in words never melt (or boil) as themselves, so the tile's value covers them too
   if(!n&&(HATCH[m]||[]).includes(e.s)){const word=v=>typeof v==='string'&&v!=='e'&&v!=='=',own=R.filter(r=>!word(val(r))).map(r=>tr(r[0])),oth=R.filter(r=>word(val(r))).map(r=>tr(r[0]));
-    if(own.length&&oth.length)n=tr(k==='bp'?'Hatched corner: the element has another form too, {0}. It never boils or sublimes in that form: on heating it first turns into {1}, so the value shown holds for it as well.':oth.length>1?'Hatched corner: the element has other forms too: {0}. They usually do not melt in those forms: on heating they turn into {1} first, so the value shown holds for them as well.':'Hatched corner: the element has another form too, {0}. It usually does not melt in that form: on heating it turns into {1} first, so the value shown holds for it as well.',oth.join(', '),own.join(', '))}
+    if(own.length&&oth.length)n=tr(k==='bp'?'Hatched corner: the element has another form too, {0}. On heating it usually turns into {1} first; the value shown is for {1}.':oth.length>1?'Hatched corner: the element has other forms too: {0}. On heating they usually turn into {1} before they melt; the value shown is for {1}.':'Hatched corner: the element has another form too, {0}. On heating it usually turns into {1} before it melts; the value shown is for {1}.',oth.join(', '),own.join(', '))}
   return{n,R,val,k};
 }
 function formsTip(e){const I=formsInfo(e,mode);if(!I)return'';const{n,R,val,k}=I;
@@ -1508,7 +1509,7 @@ function tourGo(i,s){
 // ===== Puzzles: questions answered by clicking a tile, generated from the page's own data =====
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
-const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"], ["alumina", "timföld"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the smell of rotten eggs", "záptojásszag"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals once sprayed on vineyards", "kék kristály, a szőlőpermetezés régi szere"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
+const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
 const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest'],['last','The last one that still…'],['tf','True or false?']];
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
@@ -1516,9 +1517,9 @@ const PZ={
  who(){
   const e=rp(E.filter(e=>e.z<=86&&!(e.z>=58&&e.z<=71)&&e.grp));
   const D=PZD[e.s],d=D&&rp(D);
-  return{z:e.z,text:tr('Which element is it? Each wrong guess gives you a new clue.'),clues:[
+  return{z:e.z,text:tr('Which element is it? Ask for another clue or guess: the first two wrong guesses each reveal a clue, and after the fourth the answer is shown.'),clues:[
    tr('At room temperature: {0}. Type: {1}.',tr(state(e,298)),tr(CATS[e.cat]).toLowerCase()),
-   d?tr('It is part of a well-known substance: {0}.',lang==='hu'?d[1]:d[0]):e.yr<=0?tr('It has been known since ancient times.'):tr('It was discovered in {0}.',e.yr),
+   d?tr('You can find it in some everyday materials: {0}.',lang==='hu'?d[1]:d[0]):e.yr<=0?tr('It has been known since ancient times.'):tr('It was discovered in {0}.',e.yr),
    tr('Period {0}, group {1}.',e.per,e.grp)],shown:1,why:tr('It is {0}.',nm(e))};
  },
  part(){
@@ -1528,8 +1529,8 @@ const PZ={
   if(k==='sum'){const e=rp(E.filter(e=>e.z>1&&e.z<=54&&stab(e))),i=isoBest(e),N=i.a-e.z,S=2*e.z+N;
    return{z:e.z,text:tr('A neutral atom of the most common isotope has {0} particles in all (protons, neutrons and electrons), {1} of them neutrons. Which element is it?',S,N),why:tr('Protons and electrons are equal in number: ({0} − {1}) ÷ 2 = {2}: {3}.',S,N,e.z,nm(e))}}
   if(k==='ion'){const[s,q]=rp([['Li',1],['Na',1],['K',1],['Rb',1],['Cs',1],['Be',2],['Mg',2],['Ca',2],['Sr',2],['Ba',2],['Al',3],['N',-3],['O',-2],['S',-2],['F',-1],['Cl',-1],['Br',-1],['I',-1]]),z=zOf(s),n=z-q,qs=`${Math.abs(q)}${q>0?'+':'−'}`;
-   return{z,text:tr('An ion with charge {0} has {1} electrons, as many as an atom of {2}. Which element formed it?',qs,n,nm(E[n-1])),why:tr('With charge {0} it has {1} protons: {2}.',qs,z,nm(E[z-1]))}}
-  const M=E.filter(e=>e.z<=83&&stab(e)===1).map(e=>({e,N:ISO[e.z-1].find(i=>i.t==null).a-e.z})),U=M.filter(m=>M.filter(o=>o.N===m.N).length===1),{e,N}=rp(U),A=N+e.z;
+   return{z,text:tr('An ion with charge {0} has {1} electrons, as many as an atom of {2}. Which element formed it?',qs,n,nm(E[n-1])),why:tr('It has {0} electrons and charge {1}, so {0} {2} {3} = {4} protons: {5}.',n,qs,q>0?'+':'−',Math.abs(q),z,nm(E[z-1]))}}
+  const M=E.filter(e=>e.z<=83&&stab(e)===1).map(e=>({e,N:ISO[e.z-1].find(i=>i.t==null).a-e.z})).filter(m=>Math.round(parseFloat(m.e.mass))===m.N+m.e.z),U=M.filter(m=>M.filter(o=>o.N===m.N).length===1),{e,N}=rp(U),A=N+e.z;
   return{z:e.z,text:tr('This element has only one stable isotope, and it has {0} neutrons. Which element is it? (The atomic mass on the tile is close to the number of nucleons.)',N),why:tr('Its mass number is {0}; {0} − {1} = {2} protons: {3}.',A,N,e.z,nm(e))};
  },
  decay(){
@@ -1576,9 +1577,9 @@ const PZ={
   for(let n=0;n<200;n++){const[k,name,g]=rp(P);let S;
    if(Math.random()<.5){const G=rp([1,2,13,14,15,16,17]),c=E.filter(e=>e.grp===G&&e.z<=86),o=ri(Math.max(1,c.length-3));S=c.slice(o,o+4)}
    else{const p=rp([2,3,4,5]),c=E.filter(e=>e.per===p&&e.y<=7&&(e.grp<=2||e.grp>=13));S=[...c].sort(()=>Math.random()-.5).slice(0,4)}
-   if(S.length<4)continue;const v=S.map(g);if(v.some(x=>x==null||isNaN(x))||new Set(v).size<4||S.some(e=>estV(k,e)))continue;
+   if(S.length<4)continue;const v=S.map(g);if(v.some(x=>x==null||isNaN(x))||new Set(v).size<4||S.some(e=>estV(k,e))||k==='mp'&&S.some(e=>e.s==='C'||e.s==='As'))continue;
    const ord=[...S].sort((a,b)=>g(a)-g(b)),sh=[...S].sort(()=>Math.random()-.5);
-   return{rank:ord.map(e=>e.z),mark:sh.map(e=>e.z),view:k,text:tr('Click them in order, from the smallest to the largest value. Property: {0}. Elements: {1}.',tr(name),sh.map(e=>e.s).join(', ')),why:ord.map(e=>`${e.s} ${MODES[k].val(e)}${UNIT[k]||''}`).join(' < ')}}
+   return{rank:ord.map(e=>e.z),mark:sh.map(e=>e.z),view:k,text:tr('Click them in order, from the smallest to the largest value. Property: {0}. Elements: {1}.',tr(name),sh.map(e=>e.s).join(', '))+(['dens','mp'].includes(k)&&ord.some(e=>FORMS[e.s])?' '+tr('For elements with several forms, the main form counts.'):''),why:ord.map(e=>`${e.s} ${dec(+g(e).toPrecision(3))}${UNIT[k]||''}`).join(' < ')}}
  }};
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}

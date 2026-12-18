@@ -184,7 +184,7 @@ window.TODAY_SRC=(()=>{const U={
  nao:'https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/Chemical_Safety/Reagent_Specific_Hazards/Sodium',
  nas:'https://ehs.stonybrook.edu/Sodium%20Handling%20and%20Disposal.pdf',
  hwu:'https://www.usgs.gov/water-science-school/science/hardness-water',
- hww:'https://en.wikipedia.org/wiki/Hard_water'};
+ hww:'https://en.wikipedia.org/wiki/Hard_water',nps:'https://www.nps.gov/subjects/caves/speleothems.htm'};
 const S=`
 H r1 / r1 / hsp cgo
 He r2 / r2
@@ -205,7 +205,7 @@ S thi / r16 sul / r16
 Cl r17 / r17
 Ar r18 / r18 / arw
 K ok / r19
-Ca oca / caw cco / hwu hww
+Ca oca / caw cco / hwu hww / hww nps
 Sc alsc scw / r21
 Ti tio / tiw / tio
 V vw / vph
