@@ -293,8 +293,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c854c07f"></script>
-<script src="about.js?v=4d64b5ec"></script>
+<script src="hu.js?v=49275b26"></script>
+<script src="about.js?v=29e8fb4e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -312,7 +312,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=17a38231"></script>
+<script src="tours.js?v=284aac59"></script>
 <script src="analysis.js?v=b3aa06df"></script>
 <script>
 {
@@ -535,8 +535,11 @@ const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
 // magnetic types: name, short name, colour
 const MAG={F:['Ferromagnetic','ferro','#ff9d8f'],A:['Antiferromagnetic','antiferro','#c9b3ff'],P:['Paramagnetic','para','#ffdb8f'],D:['Diamagnetic','dia','#a5cdf7']};
-// temperature in K at which magnetic order is lost: C = ferromagnetic below it (Curie), N = antiferromagnetic below it (Néel)
-const MAGT={Fe:'C1043',Co:'C1388',Ni:'C627',Gd:'C293',Tb:'C222',Dy:'C85',Ho:'C20',Er:'C20',Cr:'N311',Mn:'N95',Ce:'N12.5',Nd:'N19',Sm:'N14.8',Eu:'N90'};
+// magnetic order by temperature, from cold to warm: [upper limit in K, type]; above the last limit the element is paramagnetic
+// (Curie temperatures for F, Néel temperatures for A; Tm below 32 K is ferrimagnetic, shown as F; O is solid α-oxygen)
+const MAGS={Fe:[[1043,'F']],Co:[[1388,'F']],Ni:[[627,'F']],Gd:[[293,'F']],Tb:[[219,'F'],[230,'A']],Dy:[[85,'F'],[179,'A']],Ho:[[20,'F'],[132,'A']],Er:[[20,'F'],[85,'A']],Tm:[[32,'F'],[56,'A']],Cr:[[311,'A']],Mn:[[95,'A']],Ce:[[13,'A']],Nd:[[19.9,'A']],Sm:[[106,'A']],Eu:[[90,'A']],O:[[24,'A']]};
+const magAt=(e,t=T)=>{const s=MAGS[e.s];if(!s||!e.mag)return e.mag;for(const[k,m]of s)if(t<k)return m;return'P'};
+const magChips=()=>Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} <span>${E.filter(e=>magAt(e)===k).length}</span></button>`).join('');
 const SEMI='#b5dcc3',INSUL='#e3e8ef';
 const sig3=v=>dec(+v.toPrecision(3));
 const condS=e=>e.rho?sig3(1000/e.rho):null; // MS/m
@@ -599,8 +602,8 @@ function lookBg(e,t){
 }
 
 const tempKey=t=>`<h2><span id="tt">${t}</span></h2><div class="range"><input id="t" type="range" min="0" max="6500" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[77,'Liquid nitrogen'],[298,'Room'],[1500,'Lava'],[5772,"Sun's surface"]].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div>`;
-const tLab=()=>`${T} K (${Math.round(T-273.15)} °C)`;
-const tTitle=()=>tr(mode==='state'?'State of matter at {0}':'How each element looks at {0}',tLab());
+const tLab=()=>`${T} K (${String(Math.round(T-273.15)).replace('-','−')} °C)`;
+const tTitle=()=>tr(mode==='state'?'State of matter at {0}':mode==='mag'?'Magnetism at {0}':'How each element looks at {0}',tLab());
 const stateChips=()=>['solid','liquid','gas','unknown'].map(s=>`<span class="chip" style="background:${STATE[s]}">${cap1(tr(s))} ${E.filter(e=>state(e,T)===s).length}</span>`).join('')+(n=>n?`<span class="chip" style="background:repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),#c3c9d6">${tr('striped: estimate')} ${n}</span>`:'')(E.filter(e=>stateEst(e,T)).length);
 const H=o=>({key:()=>`<h2>${tr(o.t)}</h2><div class="bar" style="background:${grad(o.S||HEAT)}"></div><div class="scale"><span>${tr(o.lo)}</span><span>${tr(o.hi)}</span></div><p class="note">${tr(o.note)}</p>`,
   col:e=>{const v=o.get(e);return v==null?null:(o.S===DIV?divc:heat)(o.f(v))},val:e=>{const v=o.get(e);return v==null?'—':o.fmt(v)}});
@@ -678,8 +681,8 @@ const MODES={
     col:e=>e.rho?heat((Math.log10(1000/e.rho)+1.2)/3):e.rhoF==='s'?SEMI:e.rhoF==='i'?INSUL:null,val:e=>condS(e)||(e.rhoF==='s'?tr('semi'):e.rhoF==='i'?tr('insul.'):'—')},
   haz:{key:()=>`<h2>${tr('Hazard')}</h2><div class="chips">${Object.entries(HZ.K).map(([k,v])=>`<button class="chip" data-h="${k}" aria-pressed="${hazF===k}" style="background:${v[2]}">${v[lang==='hu'?1:0]} ${E.filter(e=>hz(e)&&hz(e).c===k).length}</button>`).join('')}</div><p class="note">${tr('What the element itself does to people, mostly after the official EU classification; compounds can differ greatly. Not classified does not mean harmless: gases can suffocate, metal powders can burn. Tap a class to pick it out.')}</p>`,
     col:e=>hz(e)?HZ.K[hz(e).c][2]:null,val:e=>hz(e)?HZ.K[hz(e).c][lang==='hu'?5:4]:'—',dim:e=>hazF&&(!hz(e)||hz(e).c!==hazF)},
-  mag:{key:()=>`<h2>${tr('Magnetism at 25 °C')}</h2><div class="chips">${Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>e.mag===k).length}</button>`).join('')}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Tap a type to pick it out.')}</p>`,
-    col:e=>e.mag?MAG[e.mag][2]:null,val:e=>e.mag?tr(MAG[e.mag][1]):'—',dim:e=>magF&&e.mag!==magF},
+  mag:{key:()=>`<h2><span id="tt">${tTitle()}</span></h2><div class="range"><input id="t" type="range" min="0" max="1400" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[4,'Liquid helium'],[77,'Liquid nitrogen'],[195,'Dry ice'],[298,'Room'],[1043,'Iron loses its magnetism']].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div><div class="chips" id="mc">${magChips()}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Warmed past a certain temperature, every ferro- and antiferromagnet becomes paramagnetic; some rare earths order only in the cold. Tap a type to pick it out.')}</p>`,
+    col:e=>{const m=magAt(e);return m?MAG[m][2]:null},val:e=>{const m=magAt(e);return m?tr(MAG[m][1]):'—'},dim:e=>magF&&magAt(e)!==magF},
   crust:(b=>({...b,val:e=>e.crust==null&&TRACE.test(e.s)?tr('trace'):b.val(e)}))(H({t:"Abundance in Earth's crust, by mass (log scale)",get:e=>e.crust,f:v=>(Math.log10(v)+10)/15.7,lo:'trace',hi:'46% oxygen',note:'Oxygen, silicon, aluminium and iron make up 88% of the crust.',fmt:v=>crustS(v)})),
   iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in this dataset':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short, after NUBASE2020; for the longest-lived ones of radioactive elements newer values are used. Other later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
@@ -804,6 +807,7 @@ addEventListener('resize',()=>{clearTimeout(trendDraw.t);trendDraw.t=setTimeout(
 function setT(v){
   T=v;const tt=$('tt');if(tt)tt.textContent=tTitle();
   const sc=$('sc');if(sc)sc.innerHTML=stateChips();
+  document.querySelectorAll('#mc [data-g]').forEach(b=>b.querySelector('span').textContent=E.filter(e=>magAt(e)===b.dataset.g).length);
   const r=$('t');if(r&&+r.value!==T)r.value=T;
   paint();show();
 }
@@ -1014,10 +1018,10 @@ function formsTable(e){
 const FORM2={
  cp:{C:'graphite; diamond is 0.509',P:'white; red is 0.684',S:'rhombic; monoclinic is 0.724',Sn:'white (β); grey is 0.217'},
  cond:{C:'graphite, varies with grade; diamond is an insulator',P:'white; black phosphorus is a semiconductor',As:'grey',Se:'grey',Sn:'white (β), measured at 0 °C; grey tin is a semiconductor'},
- mag:{O:'O₂; liquid oxygen visibly sticks to a magnet',Sn:'white (β); grey tin is diamagnetic'}};
+ mag:{O:'O₂; liquid oxygen visibly sticks to a magnet. Solid oxygen:',Sn:'white (β); grey tin is diamagnetic'}};
 const small=t=>t?`<small>${t}</small>`:'';
 const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
-const magN=e=>{const o=MAGT[e.s],t=o&&+o.slice(1),k=o&&`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`;return small(FORM2.mag[e.s]?tr(FORM2.mag[e.s]):!o?'':'FA'.includes(e.mag)?tr('paramagnetic above about {0}',k):tr(o[0]==='C'?'ferromagnetic below about {0}':'antiferromagnetic below about {0}',k))};
+const magN=e=>{const s=MAGS[e.s],f=FORM2.mag[e.s],kc=t=>`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`,L=s?s.map(([t,k],i)=>tr(k==='F'?(i?'ferromagnetic up to {0}':'ferromagnetic below about {0}'):(i?'antiferromagnetic up to {0}':'antiferromagnetic below about {0}'),kc(t))).join(', ')+', '+tr('paramagnetic above'):'';return small([f&&tr(f),L].filter(Boolean).join(f&&f.endsWith(':')?' ':'; '))};
 // conditions a density belongs to
 const densAt=e=>e.d<.02?dec('0 °C, 1 atm'):'20–25 °C, 1 atm';
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
@@ -1319,7 +1323,7 @@ const SITE=/(^localhost|^127\.0\.0\.1|\.github\.io)$/.test(location.hostname)?lo
 let pairSet=false;
 function toHash(){
   const e=E[sel-1],o=[...(e?[e.nameEn.toLowerCase()]:[]),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];
-  if(mode==='state'||mode==='look')o.push('t='+T);
+  if(mode==='state'||mode==='look'||mode==='mag')o.push('t='+T);
   if(mode==='year')o.push('year='+YEAR);
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');

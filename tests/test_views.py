@@ -150,3 +150,20 @@ def test_chapter_sources_stand_after_their_sentences(open_page, lang, name, chap
     for symbol, label, marks, links, sentences, sourced, listed in rows:
         assert (symbol, marks, links) == (symbol, sourced, listed)
         assert (symbol, label) == (symbol, [] if sourced in (0, sentences) else [sourced, sentences])
+
+
+@pytest.mark.parametrize('t, ferro, anti', [(4, 9, 7), (100, 5, 4), (298, 3, 1), (1100, 1, 0)])
+def test_magnetism_follows_temperature(open_page, t, ferro, anti):
+    """Cold rare earths order, iron gives up above 1043 K; the chips count what the tiles show."""
+    page = open_page(f'#gadolinium&view=mag&t={t}')
+    chips = page.evaluate("[...document.querySelectorAll('#mc [data-g]')].map(b=>+b.querySelector('span').textContent)")
+    assert chips[0] == ferro and chips[1] == anti
+    assert str(t) in page.inner_text('#key h2')
+
+
+def test_magnetism_slider_moves_the_counts(open_page):
+    page = open_page('#iron&view=mag')
+    page.click('#key [data-t="1043"]')  # iron has just given up; only cobalt is left
+    assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 1
+    page.click('#key [data-t="4"]')
+    assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 9
