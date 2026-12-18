@@ -131,7 +131,7 @@ def test_health_sources_stand_after_their_sentences(open_page):
 
 @pytest.mark.parametrize('mode, heading', [
     ('ea', 'Electron affinity'), ('eta', 'Chemical hardness'), ('rad', 'Covalent radius'),
-    ('mohs', 'Mohs hardness'), ('lat', 'Crystal lattices'), ('haz', 'Hazard')])
+    ('mohs', 'Mohs hardness'), ('lat', 'Crystal structures'), ('haz', 'Hazard')])
 def test_source_button_opens_the_right_entry(open_page, mode, heading):
     page = open_page(f'#iron&view={mode}&level=advanced')
     page.evaluate("document.getElementById('srcb').click()")
