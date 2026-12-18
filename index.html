@@ -941,6 +941,13 @@ function ladder(e,p){
   const a=pos(e.E0),b=pos(p.E0);
   return`<div class="lad" aria-hidden="true"><div class="ax" style="background:${grad(DIV)}"></div>${R.map(x=>`<i style="left:${pos(x.E0)}%"></i>`).join('')}<div class="span" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="mk" style="left:${a}%">${e.s}</div><div class="mk" style="left:${b}%;opacity:.65">${p.s}</div>${[-3,0,2].map(v=>`<span class="tk" style="left:${pos(v)}%">${v>0?'+':v<0?'−':''}${Math.abs(v)} V</span>`).join('')}</div>`;
 }
+// a metal plate in a solution of another metal's ions: how much heavier or lighter it gets, per mole of the plate's metal
+const ionOf=e=>{const m=/^([A-Z][a-z]?)([⁰-⁹]*)⁺ \+ (\d*)e⁻ → ([A-Z][a-z]?)$/.exec(e.couple||'');return m&&m[1]===e.s&&m[4]===e.s?{ion:m[1]+m[2]+'⁺',n:+(m[3]||1)}:null};
+function plate(an,cat){
+  const A=ionOf(an),C=ionOf(cat);if(!A||!C||an.E0<-1.7)return'';
+  const ma=parseFloat(an.mass),mc=parseFloat(cat.mass),k=A.n/C.n,d=k*mc-ma,f=v=>dec(v.toFixed(1));
+  return`<p class="cell">${tr('A {0} plate in a solution of {1} ions: {0} dissolves and {2} is deposited on the plate. Per mole of {0}: −{3} g + {4} × {5} g = {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
+}
 function redox(e){
   if(e.E0==null){
     const why=e.cat==='g'?tr('noble gases hardly react'):e.z>=97?tr('too little has ever been made to measure'):tr('no well-established standard value');
@@ -956,7 +963,7 @@ function redox(e){
   ${ladder(e,p)}
   <label for="pair">${tr('Pair it with another electrode')}</label>
   <select id="pair">${opts}</select>
-  <p class="cell">${tr('Anode (oxidation)')}: ${an.name}<br>${tr('Cathode (reduction)')}: ${cat.name}<br>${tr('Cell voltage')} <b>${dec(v.toFixed(2))} V</b></p></section>`;
+  <p class="cell">${tr('Anode (oxidation)')}: ${an.name}<br>${tr('Cathode (reduction)')}: ${cat.name}<br>${tr('Cell voltage')} <b>${dec(v.toFixed(2))} V</b></p>${plate(an,cat)}</section>`;
 }
 function redoxNote(e){
   if(e.z===1)return tr('The zero of the scale: the standard hydrogen electrode.');
@@ -1510,7 +1517,7 @@ function tourGo(i,s){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest'],['last','The last one that still…'],['tf','True or false?']];
+const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest'],['last','The last one that still…'],['tf','True or false?'],['elec','Electrons'],['nuc','Nuclei']];
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
@@ -1572,6 +1579,24 @@ const PZ={
   const[a,z,en,hu,we,wh]=rp(L),H=lang==='hu';
   return{tf:!!a,mark:[z],text:tr('True or false?')+' '+(H?hu:en),why:tr(a?'True.':'False.')+' '+(H?wh:we)};
  },
+ elec(){
+  if(Math.random()<.5){
+   const e=rp(E.filter(e=>e.z>=19&&e.z<=86&&e.grp&&(e.grp<=2||e.grp>=13))),S=shells(e.z),h=1+ri(S.length-2);
+   return{z:e.z,text:tr('An atom has these numbers of electrons in its shells, from the inside out: {0}. One number is hidden. Which element is it?',S.map((n,i)=>i===h?'□':n).join(', ')),hint:tr('The number of shells gives the period; for a main-group element the outermost number gives the group.'),why:tr('Shells {0}: {1} electrons in all, {2}.',S.join(', '),e.z,nm(e))};
+  }
+  const cnt=z=>{const f=fill(z);let s=0,p=0;for(const k in f){if(k[1]==='s')s+=f[k];if(k[1]==='p')p+=f[k]}return[s,p]},key=z=>cnt(z).join(),Z=E.filter(e=>e.z<=54).map(e=>e.z).filter(z=>E.filter(x=>x.z<=86&&key(x.z)===key(z)).length===1&&cnt(z)[1]>0);
+  const z=rp(Z),[s,p]=cnt(z);
+  return{z,text:tr('Which atom has exactly {0} s electrons and {1} p electrons?',s,p),hint:tr('Each filled s subshell holds 2 electrons, each filled p subshell 6.'),why:tr('{0}: {1}.',nm(E[z-1]),(f=>Object.keys(f).sort(sortK).map(k=>`${k}<sup>${f[k]}</sup>`).join(' '))(fill(z)))};
+ },
+ nuc(){
+  const st=[];E.forEach(e=>ISO[e.z-1].forEach(i=>{if(i.t==null)st.push([e.z,i.a])}));
+  const K=[
+   ['Click an element that has a stable isotope with fewer neutrons than protons.',([z,a])=>a-z<z],
+   ['Click an element that has a stable isotope whose protons and neutrons are both odd numbers.',([z,a])=>z%2&&(a-z)%2],
+   ['Click the heaviest element that has a stable isotope with exactly as many neutrons as protons.',([z,a])=>a===2*z,'max']];
+  const[text,f,m]=rp(K),hit=st.filter(f),zs=[...new Set(hit.map(x=>x[0]))],z1=m?Math.max(...zs):zs[0];
+  return{z:z1,zs:m?[z1]:zs,text:tr(text),why:tr('Stable isotopes that fit: {0}.',hit.filter(x=>!m||x[0]===z1).map(([z,a])=>`${E[z-1].s}-${a}`).join(', '))};
+ },
  rank(){
   const P=[['dens','Density',e=>e.d],['mp','Melting point',e=>e.mp],['mass','Relative atomic mass',e=>parseFloat(e.mass)],...(level>1?[['rad','Covalent radius',e=>e.rad],['en','Electronegativity',e=>e.en],['ie','Ionisation energy',e=>e.ie]]:[])];
   for(let n=0;n<200;n++){const[k,name,g]=rp(P);let S;
@@ -1583,13 +1608,13 @@ const PZ={
  }};
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
-function pzNew(){const t=pz.t==='mix'?rp(['who','part','decay','rank','last','tf']):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
+function pzNew(){const t=pz.t==='mix'?rp(['who','part','decay','rank','last','tf',...(level>1?['elec','nuc']:[])]):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
 function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
 function pzClick(z){
   if(!pz||!pz.q||pz.q.done||pz.q.tf!=null)return false;const q=pz.q;
   if(q.rank){if(!q.mark.includes(z)){pz.msg=tr('Pick one of the four marked elements.');pzDraw();return true}if(q.got.includes(z))return true;
     q.got.push(z);if(q.rank[q.got.length-1]!==z)pzEnd(false);else if(q.got.length===4)pzEnd(true);else pz.msg='';pzDraw();return true}
-  if(z===q.z){pzEnd(true);pzDraw();return true}
+  if(z===q.z||q.zs&&q.zs.includes(z)){q.z=z;pzEnd(true);pzDraw();return true}
   q.tries++;const t=tiles[z-1];t.classList.add('pzno');setTimeout(()=>t.classList.remove('pzno'),900);
   if(q.clues&&q.shown<q.clues.length)q.shown++;
   if(q.tries>=4){pzEnd(false);pz.msg=tr('Not quite.')+' '+pz.msg}else pz.msg=tr('Not {0}. Try again.',nm(E[z-1]))+(q.hint&&q.tries===1?' '+q.hint:'');
