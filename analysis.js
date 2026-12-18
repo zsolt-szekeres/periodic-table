@@ -305,7 +305,7 @@ return{draw,BD,agree,QS,KEYS,
   hash:m=>m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
   from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||''),setL=()=>{if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(S.x));S.ly=+(P.log.includes('y')&&canLog(S.y))}};if(/^[1-9]\d?$/.test(P.question||'')&&+P.question<=QS.length){setQ(P.question-1);setL()}else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};setL();pickSet=cls=null}
      if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');return S.q==null||S.s||S.fit?3:2}
-     if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z}return 2},
+     if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z;return 2}return 1},
   // the intermediate level has only the questions
   fitLevel:l=>{if(l<3){if(S.q==null)setQ(0);S.s='';S.fit=0}}};
 };

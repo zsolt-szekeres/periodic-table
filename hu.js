@@ -240,7 +240,7 @@ window.HU_UI={
 'Trend: {0}':'Trend: {0}',
 'Year of discovery':'A felfedezés éve',
 'Guided tours':'Vezetett túrák',
-'Short walks through the table, a few steps each.':'Rövid séták a táblázatban, néhány lépésben.',
+'Short walks through the table, with a few questions at the end. The tours of your level come first.':'Rövid séták a táblázatban, a végén néhány kérdéssel. Elöl a te szinted túrái állnak.',
 'steps':'lépés',
 'Check yourself':'Ellenőrizd magad',
 'Step {0} of {1}':'{0}. lépés / {1}',

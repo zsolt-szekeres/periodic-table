@@ -35,7 +35,7 @@ header .made{font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
 #tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
 #tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
-#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}
+#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -289,7 +289,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=0957ada0"></script>
+<script src="hu.js?v=aa23dce2"></script>
 <script src="about.js?v=4d64b5ec"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -308,8 +308,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=52727470"></script>
-<script src="analysis.js?v=d73e8d15"></script>
+<script src="tours.js?v=373df475"></script>
+<script src="analysis.js?v=f8248c45"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -1273,7 +1273,7 @@ function levelUI(){
 function setLevel(n){
   level=n;AN.fitLevel(n);
   if(need(mode)>level)mode=mode==='iso'||mode==='hl'?'org':'cat';
-  levelUI();drawKey();paint();show();panelTop();
+  levelUI();drawKey();paint();show();panelTop();tourDraw();
 }
 $('level').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setLevel(+b.dataset.lv)});
 function setMode(m){mode=m;stoOpen=m==='story';QU.mode(m);drawKey();paint();show();panelTop()}
@@ -1350,17 +1350,19 @@ let tour=null; // [tour index or -1 for the list, step]
 function tourDraw(){
   const c=$('tour');if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
   const x=`<button class="sm tx" id="tourX" aria-label="${tr('Close')}">✕</button>`;
-  if(tour[0]<0)c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, a few steps each.')}</p><ul class="tl">${T.map((t,i)=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('')}</ul>`;
+  if(tour[0]<0){const LV=['Beginner','Intermediate','Advanced'],grp=v=>T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v).map(([t,i])=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('');
+    c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p>
+    <h3>${tr(LV[level-1])}</h3><ul class="tl">${grp(level)}</ul>${[1,2,3].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary><ul class="tl">${grp(v)}</ul></details>`).join('')}`}
   else{const t=T[tour[0]],n=t.steps.length,s=tour[1],last=s===n;
     c.innerHTML=`${x}<p class="tn">${esc(t[L])} · ${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="sr">${esc(t[L])}</h2>
-    ${last?`<p>${esc(t.q[L])}</p><p class="ans" id="tourA" hidden>${esc(t.a[L])}</p>`:`<p>${esc(t.steps[s][L])}</p>`}
-    <div class="tr"><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button>${last?`<button class="sm" id="tourS">${tr('Show answer')}</button><button class="sm" id="tourN">${tr('Finish')}</button>`:`<button class="sm" id="tourN">${tr('Next')}</button>`}</div>`}
+    ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${esc(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${esc(q.a[L])}</p></li>`).join('')}</ol>`:`<p>${esc(t.steps[s][L])}</p>`}
+    <div class="tr"><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
   $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
-  const P=$('tourP'),N=$('tourN'),S=$('tourS');
+  const P=$('tourP'),N=$('tourN');
   if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());
   if(N)N.onclick=()=>{const t=window.TOURS[tour[0]];if(tour[1]<t.steps.length)tourGo(tour[0],tour[1]+1);else{tour=null;tourDraw();$('tourB').focus()}};
-  if(S)S.onclick=()=>{$('tourA').hidden=false;S.remove()};
   if(foc)(N||c.querySelector('[data-t]')||$('tourX')).focus({preventScroll:true});
 }
 function tourGo(i,s){
