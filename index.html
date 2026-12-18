@@ -299,8 +299,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=515dcd4b"></script>
-<script src="about.js?v=82393ebf"></script>
+<script src="hu.js?v=ff7a2561"></script>
+<script src="about.js?v=b078ab54"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -319,8 +319,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
 <script src="tours.js?v=d3a0e7f1"></script>
-<script src="nuclides.js?v=013c82bc"></script>
-<script src="analysis.js?v=6a9133a0"></script>
+<script src="nucdata.js?v=135db545"></script>
+<script src="nuclides.js?v=9c3d39b4"></script>
+<script src="analysis.js?v=7e2e9e14"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -555,6 +556,10 @@ const condS=e=>e.rho?sig3(1000/e.rho):null; // MS/m
 const ISO=(window.ISO||'').split('\n').map(l=>l.split(' ').map(t=>{
   const[,a,T,D,n]=t.match(/^(\d+):([\d.]*(?:e-?\d+)?)([^%]*)(?:%(.*))?$/);
   return{a:+a,t:T?+T:null,d:[...D.matchAll(/([a-z])([\d.]*)/g)].map(x=>[x[1],x[2]?+x[2]:null]),n:n?+n:null}}));
+// binding energy per nucleon and spin of each isotope (nucdata.js), keyed by mass number
+const NUCD=(window.NUCD||'').split('\n').map(l=>Object.fromEntries(l.split(' ').map(x=>{const[a,b,s]=x.split(':');return[a,[b!=null?+b:null,s||null]]})));
+const nucOf=(z,a)=>(NUCD[z-1]||{})[a]||[null,null];
+const MAGICN=[2,8,20,28,50,82,126];
 // half-life and bracketed mass number of each element follow from this one table
 E.forEach(e=>{const L=ISO[e.z-1];if(L.every(i=>i.t!=null)){const b=L.reduce((x,y)=>y.t>x.t?y:x);e.hl=b.t;if(e.mass[0]==='[')e.mass=`[${b.a}]`}});
 const stab=e=>ISO[e.z-1].filter(i=>i.t==null).length;
@@ -686,7 +691,7 @@ function sizeFig(e){
   const k=.115,W=340,Hh=118,tot=L.reduce((s,x)=>s+2*x[1]*k,0),g=(W-tot)/(L.length+1);let x=g;
   return`<figure class="szf"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L.map(([n,r])=>`${tr(n)}: ${r} pm`).join(', ')}">${L.map(([n,r,c,t])=>{const R=r*k,X=x+R;x+=2*R+g;return`<circle cx="${X.toFixed(1)}" cy="${(82-R).toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/>${t?`<text x="${X.toFixed(1)}" y="${(86-R).toFixed(1)}" text-anchor="middle" class="t">${t}</text>`:''}<text x="${X.toFixed(1)}" y="97" text-anchor="middle">${tr(n)}</text><text x="${X.toFixed(1)}" y="112" text-anchor="middle" class="v">${dec(r)} pm</text>`}).join('')}</svg><figcaption class="note">${tr('One atom, several sizes, drawn to the same scale. An atom has no sharp edge, so its size depends on what it touches.')}</figcaption></figure>`}
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
-const AN=window.ANALYSIS({NC:window.NUCLIDES({E,tr,ISO,DEC,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
+const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nucOf(e.z,i.a)[0]},NC:window.NUCLIDES({E,tr,ISO,DEC,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),nuc:(z,a)=>nucOf(z,a),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
   price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
@@ -1182,6 +1187,7 @@ function isoDraw(e){
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
    <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z).replace(/\b1 (proton|neutron)s/g,'1 $1')}</dd>
    <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}</dd>
+   ${(([B,sp])=>`${B!=null&&s.a>1?`<dt>${tr('Binding energy per nucleon')}</dt><dd>${dec(B.toFixed(2))} MeV${MAGICN.includes(e.z)||MAGICN.includes(s.a-e.z)?`<small>${tr(MAGICN.includes(e.z)&&MAGICN.includes(s.a-e.z)?'doubly magic: both the protons and the neutrons fill a shell':MAGICN.includes(e.z)?'magic number of protons: a closed shell':'magic number of neutrons: a closed shell')}</small>`:''}</dd>`:''}${sp?`<dt>${tr('Nuclear spin')}</dt><dd>${sp}${(s.t==null||s.n)&&sp!=='0'?`<small>${tr('not zero, so this nucleus shows up in NMR')}</small>`:''}</dd>`:''}`)(nucOf(e.z,s.a))}
    ${s.d.length?`<dt>${tr('Decay')}</dt><dd>${dec1}</dd>`:''}
    <dt>${tr('In nature')}</dt><dd>${s.n?dec(+s.n.toPrecision(4))+'%':tr('none, or only traces')}</dd></dl>
    ${note?`<p>${note[lang==='hu'?1:0]}</p>`:''}

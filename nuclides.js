@@ -30,7 +30,7 @@ function legend(){
 }
 function info(){
   if(!hover)return`<p class="note">${tr('Point at or tap a square. The black squares are the stable nuclei, the valley of stability; it bends away from the N = Z line because heavy nuclei need extra neutrons. The lines mark the magic numbers 2, 8, 20, 28, 50, 82 and 126, closed shells of protons or neutrons: tin (Z = 50) has the most stable isotopes, and nothing beyond lead (Z = 82) is stable.')}</p>`;
-  const x=hover;return`<p><b>${A.isoN(x.z,x.z+x.n)}</b>: ${tr('{0} protons, {1} neutrons',x.z,x.n)}; ${x.s.t==null?tr('stable'):`${tr('half-life')} ${A.isoT(x.s.t)}, ${kind(x)}`}${MAGIC.includes(x.z)||MAGIC.includes(x.n)?` · <b>${tr(MAGIC.includes(x.z)&&MAGIC.includes(x.n)?'doubly magic':'magic')}</b>`:''}</p>`;
+  const x=hover;return`<p><b>${A.isoN(x.z,x.z+x.n)}</b>: ${tr('{0} protons, {1} neutrons',x.z,x.n)}; ${x.s.t==null?tr('stable'):`${tr('half-life')} ${A.isoT(x.s.t)}, ${kind(x)}`}${(([B,sp])=>(B!=null&&x.z+x.n>1?` · ${(B).toFixed(2)} MeV/${tr('nucleon')}`:'')+(sp?` · ${tr('spin')} ${sp}`:''))(A.nuc(x.z,x.z+x.n))}${MAGIC.includes(x.z)||MAGIC.includes(x.n)?` · <b>${tr(MAGIC.includes(x.z)&&MAGIC.includes(x.n)?'doubly magic':'magic')}</b>`:''}</p>`;
 }
 function at(svg,v){const r=svg.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width,px=(v.clientX-r.left)/k,py=(v.clientY-r.top)/k,n=Math.floor((px-geo.l)/geo.cs),z=geo.maxZ-Math.floor((py-geo.t)/geo.cs);return all.find(x=>x.n===n&&x.z===z)||null}
 function draw(box){

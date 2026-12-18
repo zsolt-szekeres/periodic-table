@@ -63,3 +63,26 @@ def test_nucleus_puzzle_accepts_any_right_element(open_page):
         page.click('#pzN')
     page.click('.tile[data-z="2"]', force=True)
     assert 'He-3' in page.locator('#pz .pzf').inner_text()
+
+
+def test_chart_of_nuclides(open_page):
+    page = open_page('#lead&view=nuc&level=intermediate')
+    svg = page.locator('#ana .nuc svg')
+    assert page.locator('#ana .nuc rect[fill="var(--ink)"]').count() > 240  # the stable nuclei
+    r = page.locator('#ana .nuc rect[fill="var(--ink)"]').last.bounding_box()
+    page.mouse.move(r['x'] + r['width'] / 2, r['y'] + r['height'] / 2)
+    assert 'doubly magic' in page.locator('#ana .ai').inner_text()
+    page.click('[data-nb="hl"]')
+    page.wait_for_timeout(500)
+    assert 'colour=halflife' in page.url
+    assert svg.count() == 1
+
+
+def test_binding_energy_and_spin(open_page):
+    page = open_page('#carbon&view=iso&level=intermediate&isotope=13')
+    card = page.locator('#iso .ic dl').inner_text()
+    assert '7.47 MeV' in card and '1/2' in card and 'NMR' in card
+    page = open_page('#lead&view=iso&level=intermediate&isotope=208')
+    assert 'doubly magic' in page.locator('#iso .ic dl').inner_text()
+    page = open_page('#view=scat&level=intermediate&question=17')
+    assert 'nuclear energy' in page.locator('#anq option:checked').inner_text()
