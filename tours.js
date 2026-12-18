@@ -503,29 +503,29 @@ window.TOURS=[
     "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben 15 elem van: az f-mező 14 eleme és egy szomszéd (a lantán, illetve az aktínium), amelyet általában velük együtt szokás feltüntetni."
    },
    {
-    "h": "#view=blk&level=intermediate&shape=32",
-    "en": "This rectangle is not the only possible shape. Put the two lower rows back where they belong and the table becomes 32 columns wide: now the f block sits in the middle of periods 6 and 7, in order of atomic number. It is more honest, but too wide for most pages, which is why the rows are usually moved out. Use the switch above the table to compare.",
-    "hu": "Ez a téglalap nem az egyetlen lehetséges alak. Ha az alsó két sort visszatesszük a helyére, a táblázat 32 oszlop széles lesz: az f-mező a 6. és a 7. periódus közepére kerül, rendszám szerinti sorrendben. Így őszintébb, de a legtöbb oldalhoz túl széles, ezért szokás a két sort kiemelni. A táblázat fölötti kapcsolóval összehasonlíthatod."
-   },
-   {
-    "h": "#view=blk&level=intermediate&shape=janet",
-    "en": "Charles Janet, a French engineer, drew another shape around 1928. His rows follow the order in which subshells fill, and the blocks go f, d, p, s from left to right, so each block is a neat rectangle and every row ends with an s element. The price: helium, a noble gas, sits above beryllium among reactive metals. There are spiral tables too, such as Theodor Benfey's from 1964, in which the elements wind outwards from hydrogen with no break at the end of a row.",
-    "hu": "Charles Janet francia mérnök 1928 körül másik alakot rajzolt. Nála a sorok az alhéjak feltöltődési sorrendjét követik, a mezők balról jobbra f, d, p, s sorrendben állnak, így mindegyik mező szabályos téglalap, és minden sor egy s-elemmel végződik. Az ára: a hélium, egy nemesgáz, a berillium fölé, reakcióképes fémek közé kerül. Spirál alakú táblázatok is vannak, például Theodor Benfey 1964-es spirálja, amelyben az elemek a hidrogéntől kifelé tekerednek, sorvégi törés nélkül."
-   },
-   {
     "h": "#view=ie&level=intermediate",
-    "en": "Ionisation energy is the energy needed to pull one electron off an atom: the more tightly the atom holds its outermost electron, the larger it is. It is low at the left, at the alkali metals, and high at the top right, at the noble gases. Helium holds on hardest of all.",
-    "hu": "Az ionizációs energia az az energia, amely ahhoz kell, hogy egy elektront leszakítsunk az atomról: minél erősebben tartja az atom a legkülső elektronját, annál nagyobb. Bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy. A hélium ragaszkodik a legjobban."
+    "en": "How do we know that each row really is a new shell? From the energy needed to pull one electron off an atom, its ionisation energy: the more tightly the atom holds its outermost electron, the larger it is. It is low at the left, at the alkali metals, and high at the top right, at the noble gases. Helium holds on hardest of all.",
+    "hu": "Honnan tudjuk, hogy minden sor valóban új héj? Abból, mennyi energia kell egy elektron leszakításához az atomról: ez az ionizációs energia. Minél erősebben tartja az atom a legkülső elektronját, annál nagyobb. Bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy. A hélium ragaszkodik a legjobban."
    },
    {
     "h": "#view=scat&level=intermediate&question=11",
-    "en": "The same values in a chart, against atomic number. Each dot is an element. Every period climbs to a noble gas and drops at the next alkali metal. The pattern repeats because each new row starts a new shell, farther from the nucleus.",
-    "hu": "Ugyanezek az értékek grafikonon, a rendszám függvényében. Minden pont egy elem. Minden periódus egy nemesgázig emelkedik, és a következő alkálifémnél leesik. A minta azért ismétlődik, mert minden új sor új héjat kezd, messzebb az atommagtól."
+    "en": "The same values in a chart, against atomic number. Each dot is an element. Every period climbs to a noble gas and drops sharply at the next alkali metal. These drops are the row boundaries: the next electron has to start a new shell, farther from the nucleus, where it is held loosely. So the chart shows where each row of the table ends.",
+    "hu": "Ugyanezek az értékek grafikonon, a rendszám függvényében. Minden pont egy elem. Minden periódus egy nemesgázig emelkedik, és a következő alkálifémnél hirtelen leesik. Ezek az esések a sorok határai: a következő elektronnak új, az atommagtól távolabbi héjat kell kezdenie, ahol lazán kötődik. A grafikon így megmutatja, hol ér véget a táblázat egy-egy sora."
    },
    {
     "h": "#view=scat&level=intermediate&question=12",
     "en": "Within a row, more outer electrons hold on harder, because the nucleus gains protons while the shell stays the same. Further down a column the outer shell lies farther out, so the same group lets go more easily.",
     "hu": "Egy soron belül a több külső elektron erősebben kötődik, mert az atommagban nő a protonok száma, a héj viszont ugyanaz marad. Lejjebb egy oszlopban a külső héj messzebb van, ezért ugyanaz a csoport könnyebben enged el elektront."
+   },
+   {
+    "h": "#view=blk&level=intermediate&shape=32",
+    "en": "Once the shells set the rows and the subshells set the blocks, the shape can still be drawn in different ways. Put the two lower rows back where they belong and the table becomes 32 columns wide: now the f block sits in the middle of periods 6 and 7, in order of atomic number. It is more honest, but too wide for most pages, which is why the rows are usually moved out. Use the switch above the table to compare.",
+    "hu": "Ha a héjak adják a sorokat, az alhéjak pedig a mezőket, az alakot még mindig többféleképpen lehet megrajzolni. Ha az alsó két sort visszatesszük a helyére, a táblázat 32 oszlop széles lesz: az f-mező a 6. és a 7. periódus közepére kerül, rendszám szerinti sorrendben. Így őszintébb, de a legtöbb oldalhoz túl széles, ezért szokás a két sort kiemelni. A táblázat fölötti kapcsolóval összehasonlíthatod."
+   },
+   {
+    "h": "#view=blk&level=intermediate&shape=janet",
+    "en": "Charles Janet, a French engineer, drew another shape around 1928. His rows follow the order in which subshells fill, and the blocks go f, d, p, s from left to right, so each block is a neat rectangle and every row ends with an s element. The price: helium, a noble gas, sits above beryllium among reactive metals. There are spiral tables too, such as Theodor Benfey's from 1964, in which the elements wind outwards from hydrogen with no break at the end of a row.",
+    "hu": "Charles Janet francia mérnök 1928 körül másik alakot rajzolt. Nála a sorok az alhéjak feltöltődési sorrendjét követik, a mezők balról jobbra f, d, p, s sorrendben állnak, így mindegyik mező szabályos téglalap, és minden sor egy s-elemmel végződik. Az ára: a hélium, egy nemesgáz, a berillium fölé, reakcióképes fémek közé kerül. Spirál alakú táblázatok is vannak, például Theodor Benfey 1964-es spirálja, amelyben az elemek a hidrogéntől kifelé tekerednek, sorvégi törés nélkül."
    }
   ],
   "qs": [
@@ -537,6 +537,16 @@ window.TOURS=[
     "a": {
      "en": "Potassium. Its outer electron sits in a shell farther from the nucleus, so it is held more loosely: its ionisation energy is 419 kJ/mol, against 496 for sodium.",
      "hu": "A kálium. A külső elektronja az atommagtól messzebb lévő héjon van, ezért lazábban kötődik: ionizációs energiája 419 kJ/mol, a nátriumé 496."
+    }
+   },
+   {
+    "q": {
+     "en": "What does the sudden drop in ionisation energy tell you about the rows of the table?",
+     "hu": "Mit árul el a táblázat soráról az ionizációs energia hirtelen esése?"
+    },
+    "a": {
+     "en": "Where it drops, at each alkali metal, a new row begins: the next electron starts a new shell, farther from the nucleus.",
+     "hu": "Ahol leesik, minden alkálifémnél, új sor kezdődik: a következő elektron új, távolabbi héjat kezd."
     }
    },
    {
