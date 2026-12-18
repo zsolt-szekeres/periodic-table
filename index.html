@@ -33,7 +33,7 @@ header .made{font-size:14px}
 @media(max-width:700px){#modes{display:none}#modepick{display:flex}#nores{order:3}}
 #share{min-height:44px;border-radius:12px;font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
-#tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
+#tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#fff3e6,#3a2614);color:var(--ink);border:2px solid #ff6a00;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
 #tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
 #tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
@@ -56,6 +56,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
+#info .forms{margin-top:14px}#info .forms h4{margin:0 0 6px;font-size:15px}#info .forms table{width:100%;border-collapse:collapse;font-size:13px}#info .forms th,#info .forms td{text-align:left;vertical-align:top;padding:5px 6px;border-top:1px solid var(--line)}#info .forms thead th{color:var(--mute);font-weight:600;border-top:0}#info .forms .mu{color:var(--mute)}#info .forms .note{margin-top:6px}
 body.touring .tile.sel{outline:4px solid #ff6a00;outline-offset:2px;box-shadow:0 0 0 8px #ff6a0040;animation:tsel 1.6s ease-in-out infinite}@keyframes tsel{50%{box-shadow:0 0 0 3px #ff6a0040}}@media(prefers-reduced-motion:reduce){body.touring .tile.sel{animation:none}}
 .pick .start{background:light-dark(#fff3e6,#3a2614);border:2px solid #ff6a00;border-radius:14px;padding:14px 16px;margin-bottom:18px}.pick .start h2{margin-top:0}.pick .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pri{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#ff6a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}.pri:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #tourB{background:#ff6a00;color:#fff;border-color:#ff6a00;font-weight:700}
@@ -292,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c2466794"></script>
+<script src="hu.js?v=837a4699"></script>
 <script src="about.js?v=4d64b5ec"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -311,8 +312,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=bf3722de"></script>
-<script src="analysis.js?v=4f81866a"></script>
+<script src="tours.js?v=ab31f400"></script>
+<script src="analysis.js?v=b3aa06df"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -993,6 +994,22 @@ const FORM={
  As:['grey arsenic','grey arsenic, sublimation point; it melts only under pressure','grey arsenic, sublimation point','grey; yellow is 1.97'],
  Se:['grey selenium','grey selenium; the red and black forms turn grey when heated',LIQ,'grey; red is 4.39'],
  Sn:['white tin','white (β) tin; the grey form is stable only below 13 °C',LIQ,'white (β); grey is 5.77']};
+// every form side by side: 'e' = the value shown for the element, {s} = sublimes, '=' = melts into the same liquid, null = not known or not meaningful
+const FORMS={
+ C:[['graphite',{s:'e'},null,'e'],['diamond','turns into graphite when strongly heated without air',null,3.51]],
+ O:[['oxygen (O₂)','e','e','e'],['ozone (O₃)',81,161,0.002144]],
+ P:[['white phosphorus','e','e','e'],['red phosphorus',{s:689},null,'about 2.2 g/cm³'],['violet phosphorus',null,null,2.36],['black phosphorus',null,null,2.69]],
+ S:[['rhombic sulfur','turns monoclinic at 95 °C, or melts at about 113 °C if heated quickly','=','e'],['monoclinic sulfur','e','e',1.96]],
+ Fe:[['α iron','turns into γ iron at 912 °C',null,'e'],['γ iron','turns into δ iron at 1394 °C',null,null],['δ iron','e','e',null]],
+ As:[['grey arsenic',{s:'e',p:1},null,'e'],['yellow arsenic','turns grey quickly, especially in light',null,1.97]],
+ Se:[['grey selenium','e','e','e'],['red selenium','turns grey when heated','=',4.39],['glassy selenium','softens, then turns grey when heated','=',4.28]],
+ Sn:[['white tin (β)','e','e','e'],['grey tin (α)','turns white above 13 °C','=',5.77]]};
+function formsTable(e){
+  const F=FORMS[e.s];if(!F)return'';const Kc=v=>`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0)} °C)</span>`;
+  const T=(v,k)=>v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v);
+  return`<div class="forms"><h4>${tr('The forms compared')}</h4><table><thead><tr><th>${tr('Form')}</th><th>${tr('Melts')}</th><th>${tr('Boils')}</th><th>${tr('Density')}</th></tr></thead><tbody>${F.map(r=>`<tr><th>${tr(r[0])}</th><td>${T(r[1],'mp')}</td><td>${T(r[2],'bp')}</td><td>${T(r[3],'d')}</td></tr>`).join('')}</tbody></table>
+  <p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.')}</p></div>`;
+}
 // the same for specific heat, conductivity and magnetism
 const FORM2={
  cp:{C:'graphite; diamond is 0.509',P:'white; red is 0.684',S:'rhombic; monoclinic is 0.724',Sn:'white (β); grey is 0.217'},
@@ -1134,7 +1151,7 @@ function plainProps(e){
   if(e.crust!=null||TRACE.test(e.s))add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust,e));
   add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
   add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr('averaged over the natural isotopes; hydrogen weighs 1'));
-  return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl></section>`;
+  return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl>${formsTable(e)}</section>`;
 }
 // everyday compounds: formula, English, Hungarian
 const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","salétrom"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue crystals","kék kristály (rézgálic)"]],"Zn":[["ZnO","in sun cream","naptejben"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
@@ -1183,7 +1200,7 @@ function show(){
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
-   <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl></section>`}
+   <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl>${formsTable(e)}</section>`}
   ${moreBox()}
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
   $('prev').disabled=e.z===1;$('next').disabled=e.z===118;
@@ -1207,9 +1224,18 @@ function stoDraw(){
   <div class="sb"><div class="sp">${heroFig(e,PH[e.s]||[],298)}</div>${storyFig(e)}</div>
   <div class="nav"><button class="sm" id="stoP"${e.z===1?' disabled':''}>← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="stoN"${e.z===118?' disabled':''}>${e.z<118?E[e.z].name:''} →</button></div>`;
   $('stoX').onclick=stoClose;$('stoP').onclick=()=>pick(sel-1);$('stoN').onclick=()=>pick(sel+1);
-  if(stoZ!==e.z||!was)s.scrollTop=0;stoZ=e.z;
+  stoSide();if(stoZ!==e.z||!was)s.scrollTop=0;stoZ=e.z;
   if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});else if(foc)s.focus({preventScroll:true});
 }
+// the story window goes to the side where it leaves the chosen element visible, and narrows if it must
+function stoSide(){
+  const s=$('sto');s.style.left=s.style.right=s.style.width='';if(s.hidden||matchMedia('(max-width:700px)').matches)return;
+  const t=tiles[sel-1];if(!t)return;const r=t.getBoundingClientRect(),W=innerWidth,w=s.getBoundingClientRect().width,R=W-r.right-24,L=r.left-24;
+  if(w<=R)return;const left=L>R,room=left?L:R;
+  if(left){s.style.right='auto';s.style.left='12px'}
+  if(room<w)s.style.width=Math.max(420,room-12)+'px';
+}
+addEventListener('resize',()=>{if(!$('sto').hidden)stoSide()});
 function stoClose(){const inside=$('sto').contains(document.activeElement);stoOpen=false;stoDraw();if(inside)tiles[sel-1].focus({preventScroll:true})}
 document.addEventListener('keydown',v=>{if(!stoOpen||mode!=='story')return;if(v.key==='Escape')return stoClose();
   const s=$('sto');if(v.key!=='Tab'||s.getAttribute('aria-modal')!=='true')return;
@@ -1353,10 +1379,11 @@ $('share').addEventListener('click',async()=>{
 let tour=null; // [tour index or -1 for the list, step]
 // keep the card off the chosen element: try the four corners, the first that does not cover it wins
 function tourPlace(){
-  const c=$('tour');if(c.hidden)return;const t=sel&&tiles[sel-1],r=t&&t.offsetParent?t.getBoundingClientRect():null,W=innerWidth,H=innerHeight;
+  const c=$('tour');if(c.hidden)return;const t=sel&&tiles[sel-1],r=t&&t.offsetParent?t.getBoundingClientRect():null,so=$('sto'),q=so.hidden||matchMedia('(max-width:700px)').matches?null:so.getBoundingClientRect(),off=(a,b)=>!a||a.right<b.left-8||a.left>b.right+8||a.bottom<b.top-8||a.top>b.bottom+8;
   const C=[['left','bottom'],['right','bottom'],['left','top'],['right','top']];
   for(const[x,y]of C){c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px';const b=c.getBoundingClientRect();
-    if(!r||r.right<b.left-8||r.left>b.right+8||r.bottom<b.top-8||r.top>b.bottom+8)return}
+    if(off(r,b)&&off(q,b))return}
+  for(const[x,y]of C){c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px';if(off(r,c.getBoundingClientRect()))return}
   c.style.top=c.style.right='auto';c.style.left=c.style.bottom='16px';
 }
 addEventListener('resize',tourPlace);addEventListener('scroll',()=>requestAnimationFrame(tourPlace),{passive:true});
@@ -1380,7 +1407,10 @@ function tourDraw(){
   tourPlace();
 }
 function tourGo(i,s){
-  tour=[i,s];const t=window.TOURS[i];
+  // a tour starts clean, and a step that names no element shows none
+  const t=window.TOURS[i];if(s===0||(s<t.steps.length&&!/^#[^&=]+&/.test(t.steps[s].h))){sel=0;hero=al=isoSel=null;lv=0;stoOpen=false}
+  if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false}
+  tour=[i,s];
   if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
 }

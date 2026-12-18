@@ -61,3 +61,12 @@ def test_the_start_page_offers_the_first_tour(open_page):
     page = open_page()
     page.click('#tour1')
     assert page.is_visible('#tour') and page.evaluate("document.body.classList.contains('touring')")
+
+
+def test_a_tour_starts_without_earlier_highlights(open_page):
+    page = open_page('#gold&view=cat&only=t')
+    assert page.query_selector('.tile.sel') and page.query_selector('.tile.dim')
+    page.click('#tourB')
+    page.click('#tour [data-t="0"]')
+    page.wait_for_timeout(300)
+    assert not page.query_selector('.tile.sel') and not page.query_selector('.tile.dim')
