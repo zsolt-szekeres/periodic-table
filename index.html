@@ -299,7 +299,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c8f24662"></script>
+<script src="hu.js?v=e7fb9b81"></script>
 <script src="about.js?v=5e684f89"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1508,7 +1508,7 @@ function tourGo(i,s){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"], ["alumina", "timföld"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the smell of rotten eggs", "záptojásszag"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals once sprayed on vineyards", "kék kristály, a szőlőpermetezés régi szere"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest']];
+const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest'],['last','The last one that still…'],['tf','True or false?']];
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
@@ -1537,6 +1537,39 @@ const PZ={
   const{z,a,k}=rp(L),dz=DEC[k][2],da=DEC[k][3],e=E[z-1],f=E[z+dz-1];
   return{z:z+dz,mark:[z],text:tr('{0}-{1} undergoes {2}. Which element does it become?',e.name,a,tr(DEC[k][0])),hint:tr(k==='a'?'In α decay the nucleus gives off 2 protons and 2 neutrons.':'In β⁻ decay a neutron in the nucleus turns into a proton.'),why:tr('Atomic number {0} → {1}, mass number {2} → {3}: {4}-{3}.',z,z+dz,a,a+da,nm(f))};
  },
+ last(){
+  const top=f=>E.filter(f).reduce((a,b)=>b.z>a.z?b:a);
+  const L=[
+   [()=>top(e=>stab(e)>0),'Which is the heaviest element that still has a stable isotope?','Melyik a legnehezebb elem, amelynek még van stabil izotópja?','Lead. Bismuth-209 was long thought stable too, but it decays, with a half-life a billion times the age of the Universe.','Az ólom. A bizmut-209-et is sokáig stabilnak hitték, de elbomlik, a felezési ideje a Világegyetem korának milliárdszorosa.','iso'],
+   [()=>top(e=>e.z<=100&&state(e,298)==='gas'),'Which is the heaviest element that is still a gas at room temperature?','Melyik a legnehezebb elem, amely szobahőmérsékleten még gáz?','Radon, a radioactive noble gas. Oganesson, below it, is expected to be a solid.','A radon, egy radioaktív nemesgáz. Az alatta álló oganeszon várhatóan szilárd.','state'],
+   [()=>top(e=>e.z<=100&&state(e,298)==='liquid'),'Which is the heaviest element that is still a liquid at room temperature?','Melyik a legnehezebb elem, amely szobahőmérsékleten még folyékony?','Mercury. The only other liquid is bromine; gallium and caesium melt just above room temperature.','A higany. Rajta kívül csak a bróm folyékony; a gallium és a cézium kicsivel a szobahőmérséklet fölött olvad.','state'],
+   [()=>top(e=>e.yr<1800),'Which is the heaviest element that was already known before 1800?','Melyik a legnehezebb elem, amelyet 1800 előtt már ismertek?',null,null,'year'],
+   [()=>top(e=>e.org.includes('B')),'Which is the heaviest element made in the Big Bang?','Melyik a legnehezebb elem, amely az ősrobbanásban keletkezett?','Lithium. Everything heavier was made later, in stars and their explosions.','A lítium. Minden nehezebb elem később, a csillagokban és robbanásaikban keletkezett.','org'],
+   [()=>E[3],'Which is the heaviest element whose atoms have only s electrons?','Melyik a legnehezebb elem, amelynek atomjaiban csak s-elektronok vannak?','Beryllium, 1s² 2s². In boron the next electron goes into a 2p orbital.','A berillium, 1s² 2s². A bórban a következő elektron már 2p-pályára kerül.','blk'],
+   [()=>E[52],'Which is the heaviest halogen that is not radioactive?','Melyik a legnehezebb halogén, amely nem radioaktív?','Iodine. Astatine, below it, is so radioactive that less than a gram of it exists in the Earth's crust at any time.','A jód. Az alatta álló asztácium olyan radioaktív, hogy egyszerre egy grammnál kevesebb van belőle a földkéregben.','cat'],
+   [()=>E[91],'Which is the heaviest element that is mined from the ground in large amounts?','Melyik a legnehezebb elem, amelyet nagy mennyiségben bányásznak?','Uranium. Plutonium also forms in uranium ores, but only in traces.','Az urán. Plutónium is keletkezik az uránércekben, de csak nyomokban.','crust'],
+   [()=>E[2],'Which is the heaviest element that is a metal in period 2?','Melyik a legnehezebb fém a 2. periódusban?','Beryllium. Boron, the next one, is a metalloid.','A berillium. A következő, a bór, félfém.','cat']];
+  const[f,en,hu,we,wh,view]=rp(L),e=f();
+  return{z:e.z,view,text:(lang==='hu'?hu:en)+' '+tr('Click its tile.'),why:we?(lang==='hu'?wh:we):tr('It is {0}, discovered in {1}.',nm(e),e.yr)};
+ },
+ tf(){
+  const L=[
+   [0,80,'Every metal is a solid at room temperature.','Minden fém szilárd szobahőmérsékleten.','Mercury is a liquid, and gallium melts in your hand.','A higany folyékony, a gallium pedig elolvad a kézben.'],
+   [0,1,'Hydrogen is a metal, because it stands above the alkali metals.','A hidrogén fém, mert az alkálifémek fölött áll.','It is a nonmetal gas; it stands there because it has one outer electron. It is expected to turn metallic only under enormous pressure.','Nemfémes gáz; azért áll ott, mert egy külső elektronja van. Fémes csak óriási nyomáson válhat.'],
+   [0,54,'Noble gases form no compounds at all.','A nemesgázok egyáltalán nem képeznek vegyületet.','Xenon forms fluorides and oxides, such as XeF₂ and XeO₃, and krypton forms KrF₂.','A xenon fluoridokat és oxidokat képez, például XeF₂-t és XeO₃-t, a kripton pedig KrF₂-t.'],
+   [0,9,'The heavier an atom, the larger it is.','Minél nehezebb egy atom, annál nagyobb.','Across a period atoms get heavier but smaller: fluorine is almost three times as heavy as lithium, yet less than half as wide.','Egy periódusban az atomok nehezebbek, de kisebbek lesznek: a fluor majdnem háromszor nehezebb a lítiumnál, mégis feleakkora sincs.'],
+   [0,52,'Atomic mass always grows with atomic number.','Az atomtömeg mindig nő a rendszámmal.','Tellurium (127.6) is heavier than iodine (126.9), which follows it. Argon and potassium, cobalt and nickel are also swapped.','A tellúr (127,6) nehezebb az utána következő jódnál (126,9). Az argon és a kálium, a kobalt és a nikkel is fordítva áll.'],
+   [1,6,'Diamond and graphite are made of the same element.','A gyémánt és a grafit ugyanabból az elemből áll.','Both are pure carbon; only the arrangement of the atoms differs.','Mindkettő tiszta szén; csak az atomok elrendeződése más.'],
+   [0,79,'Gold is the densest element.','Az arany a legsűrűbb elem.','Osmium and iridium are densest, about 22.6 g/cm³; gold is 19.3.','Az ozmium és az irídium a legsűrűbb, kb. 22,6 g/cm³; az aranyé 19,3.'],
+   [1,17,'A chloride ion is larger than a chlorine atom.','A kloridion nagyobb, mint a klóratom.','The extra electron repels the others, and the cloud swells.','A plusz elektron taszítja a többit, és az elektronfelhő kitágul.'],
+   [0,2,'Helium belongs in group 2, because it has two outer electrons.','A hélium a 2. csoportba való, mert két külső elektronja van.','Its only shell is full, so it behaves like a noble gas and stands in group 18. (Janet\'s left-step table does put it above beryllium.)','Egyetlen héja tele van, ezért nemesgázként viselkedik, és a 18. csoportban áll. (Janet balra lépcsőzött táblázata viszont a berillium fölé teszi.)'],
+   [1,9,'Fluorine is the most electronegative element.','A fluor a legelektronegatívabb elem.','At 3.98 on the Pauling scale it pulls shared electrons hardest.','A Pauling-skálán 3,98-as értékével vonzza a legerősebben a közös elektronokat.'],
+   [0,92,'All radioactive elements are made by people.','Minden radioaktív elemet ember állított elő.','Uranium, thorium, radium and radon occur in nature.','Az urán, a tórium, a rádium és a radon a természetben is előfordul.'],
+   [0,30,'Iron rusts faster when it touches zinc.','A vas gyorsabban rozsdásodik, ha cinkkel érintkezik.','Zinc gives up electrons more easily, so the zinc corrodes instead: that is how galvanised steel works. Tin would make it rust faster.','A cink könnyebben ad le elektront, ezért helyette a cink korrodál: így működik a horganyzott acél. Az ón gyorsítaná a rozsdásodást.'],
+   [1,29,'Metals conduct electricity because some of their electrons move freely.','A fémek azért vezetik az áramot, mert elektronjaik egy része szabadon mozog.','Their outer electrons belong to no single atom.','A külső elektronjaik nem tartoznak egyetlen atomhoz sem.']];
+  const[a,z,en,hu,we,wh]=rp(L),H=lang==='hu';
+  return{tf:!!a,mark:[z],text:tr('True or false?')+' '+(H?hu:en),why:tr(a?'True.':'False.')+' '+(H?wh:we)};
+ },
  rank(){
   const P=[['dens','Density',e=>e.d],['mp','Melting point',e=>e.mp],['mass','Relative atomic mass',e=>parseFloat(e.mass)],...(level>1?[['rad','Covalent radius',e=>e.rad],['en','Electronegativity',e=>e.en],['ie','Ionisation energy',e=>e.ie]]:[])];
   for(let n=0;n<200;n++){const[k,name,g]=rp(P);let S;
@@ -1548,10 +1581,10 @@ const PZ={
  }};
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
-function pzNew(){const t=pz.t==='mix'?rp(['who','part','decay','rank']):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
+function pzNew(){const t=pz.t==='mix'?rp(['who','part','decay','rank','last','tf']):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
 function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
 function pzClick(z){
-  if(!pz||!pz.q||pz.q.done)return false;const q=pz.q;
+  if(!pz||!pz.q||pz.q.done||pz.q.tf!=null)return false;const q=pz.q;
   if(q.rank){if(!q.mark.includes(z)){pz.msg=tr('Pick one of the four marked elements.');pzDraw();return true}if(q.got.includes(z))return true;
     q.got.push(z);if(q.rank[q.got.length-1]!==z)pzEnd(false);else if(q.got.length===4)pzEnd(true);else pz.msg='';pzDraw();return true}
   if(z===q.z){pzEnd(true);pzDraw();return true}
@@ -1564,12 +1597,13 @@ function pzDraw(){
   c.innerHTML=`<span class="tx"><button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
   <div class="pzt" role="group" aria-label="${tr('Kind of puzzle')}">${PZT.map(([k,n])=>`<button class="sm" id="pzt-${k}" data-pt="${k}" aria-pressed="${pz.t===k}">${tr(n)}</button>`).join('')}</div>
   <p class="pzq">${q.text}</p>${q.clues?`<ol class="pzc">${q.clues.slice(0,q.done?3:q.shown).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
-  <p class="pzf" role="status">${pz.msg}</p>
+  ${q.tf!=null&&!q.done?`<div class="tr" style="justify-content:flex-start"><button class="sm" id="pzT">${tr('True')}</button><button class="sm" id="pzF">${tr('False')}</button></div>`:''}<p class="pzf" role="status">${pz.msg}</p>
   <div class="tr">${!q.done&&q.clues&&q.shown<q.clues.length?`<button class="sm" id="pzC">${tr('Another clue')}</button>`:''}${!q.done?`<button class="sm" id="pzS">${tr('Show the answer')}</button>`:''}${q.done&&q.view?`<button class="sm" id="pzV">${tr('Show it on the table')}</button>`:''}<button class="sm" id="pzN">${tr(q.done?'Next puzzle':'Skip')}</button></div>`;
   $('pzX').onclick=()=>{pz=null;pzDraw();$('pzB').focus()};
   c.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pz.t=b.dataset.pt;pzNew()});
+  [['pzT',true],['pzF',false]].forEach(([i,v])=>{const b=$(i);if(b)b.onclick=()=>{const ok=v===q.tf;pzEnd(ok);if(!ok)pz.msg=tr('Not quite.')+' '+pz.msg;pzDraw()}});
   const C=$('pzC'),S=$('pzS'),V=$('pzV');if(C)C.onclick=()=>{q.shown++;pzDraw()};if(S)S.onclick=()=>{pzEnd(false);pzDraw()};
-  if(V)V.onclick=()=>{location.hash='#view='+q.view+(level>1?'&level='+LEVELS[level-1]:'')};
+  if(V)V.onclick=()=>{const l=Math.max(level,need(q.view));location.hash='#view='+q.view+(l>1?'&level='+LEVELS[l-1]:'')};
   $('pzN').onclick=()=>{if(!q.done)pz.score[1]++;pzNew()};
   pzTiles();if(foc&&$(foc))$(foc).focus({preventScroll:true});else if(!foc)($('pzN')).focus({preventScroll:true});pzPlace();
 }
