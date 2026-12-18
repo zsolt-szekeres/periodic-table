@@ -196,3 +196,12 @@ def test_density_marks_air(open_page):
     page.hover('.tile[data-z="17"]')
     page.wait_for_timeout(200)
     assert 'Heavier than air' in page.inner_text('#tip')
+
+
+def test_touch_screens_get_the_tile_notes_in_the_panel(open_page):
+    """What the hover card explains is also in the panel, for phones and tablets."""
+    page = open_page('#tin&view=ltype&level=intermediate', width=390, touch=True)
+    t = page.inner_text('#info')
+    assert 'Lattice type' in t and 'grey tin (α): covalent network' in t and 'Melting point tile' in t
+    page = open_page('#chlorine&view=dens&level=intermediate', width=390, touch=True)
+    assert 'Heavier than air' in page.inner_text('#info')

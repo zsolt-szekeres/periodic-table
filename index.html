@@ -293,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=600553b9"></script>
+<script src="hu.js?v=9c236f5a"></script>
 <script src="about.js?v=04da2149"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -619,6 +619,7 @@ const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gr
 
 // air for comparison: 1.29 g/L at 0 °C and 1 atm, the same conditions as the gases on the density scale
 const AIR=0.001293,withAir=b=>({...b,key:()=>b.key().replace('<div class="bar" style="background:',`<div class="bar air" style="--air:${((Math.log10(AIR)+4.05)/5.4*100).toFixed(1)}%;background:`).replace(/(<div class="scale">.*?<\/div>)/,`$1<p class="note">${tr('The black tick marks air, 1.29 g/L: gases to its left rise in air, gases to its right sink.')}</p>`)});
+const airTxt=e=>e.d!=null&&e.d<0.01?tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it mixes in rather than rising or sinking':e.d<AIR?'Lighter than air (1.29 g/L), so it rises':'Heavier than air (1.29 g/L), so it sinks'):'',airRow=e=>airTxt(e)?`<small>${airTxt(e)}</small>`:'';
 const airTip=e=>mode==='dens'&&e.d!=null&&e.d<0.01?`<span>${tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it mixes in rather than rising or sinking':e.d<AIR?'Lighter than air (1.29 g/L), so it rises':'Heavier than air (1.29 g/L), so it sinks')}</span>`:'';
 // lattice type as taught at school, for the form stable at room temperature: M metallic, N covalent network, L molecules, A single atoms
 const LTY={M:['Metallic lattice','','#b9c6d8'],N:['Covalent network','','#c7a8ea'],L:['Molecular','','#9fdab2'],A:['Single atoms','','#f2d580']};
@@ -626,6 +627,7 @@ const LTN={H:'L',He:'A',B:'N',C:'N',N:'L',O:'L',F:'L',Ne:'A',Si:'N',S:'L',Cl:'L'
 // three elements whose common forms differ: the corner shows the second form
 const LT2={P:[['white phosphorus','L'],['red phosphorus','N']],Se:[['grey selenium','N'],['red selenium (α, monoclinic)','L']],Sn:[['white tin (β)','M'],['grey tin (α)','N']]};
 const ltyOf=e=>LT2[e.s]?LT2[e.s][0][1]:LTN[e.s]||(e.z>=100||e.s==='At'?null:'MN'.includes(e.cat)?null:'M');
+const ltRow=e=>{const B=LT2[e.s];if(B)return B.map(([n,k])=>`${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}`).join('; ');const k=ltyOf(e);return k?tr(LTY[k][0]):null};
 const ltTip=e=>mode==='ltype'&&LT2[e.s]?`<span class="fm">${LT2[e.s].map(([n,k])=>`<span>${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}</span>`).join('')}</span>`:'';
 // hazard class
 const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
@@ -1025,21 +1027,26 @@ const formKc=v=>`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0).replace('-','
 function formCell(e,v,k){const Kc=formKc;return v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v)}
 // hover card on a split tile: what the corner shows and every form's value
 const HATCH={mp:['C','S','Se','Sn'],bp:['C']};
-function formsTip(e){
-  const k={mp:'mp',bp:'bp',dens:'d'}[mode],F=FORMS[e.s];if(!k||!F)return'';const c={mp:1,bp:2,d:3}[k];let n='';
+function formsInfo(e,m){
+  const k={mp:'mp',bp:'bp',dens:'d'}[m],F=FORMS[e.s];if(!k||!F)return null;const c={mp:1,bp:2,d:3}[k];let n='';
   if(k==='d'&&DENS2[e.s]){const r=F.find(r=>r[3]===DENS2[e.s]);if(r)n=tr('Corner: {0}',tr(r[0]))}
   else if(e.s==='P'&&k!=='d')n=tr('Corner: {0}',tr('red phosphorus'));
   // a form that never boils as itself (it sublimes or turns into another) says so under boiling point too
-  const val=r=>r[c]??(k==='bp'&&r[1]!=null&&typeof r[1]!=='number'&&r[1]!=='e'?r[1]:null),R=F.filter(r=>val(r)!=null);if(R.length<2)return'';
+  const val=r=>r[c]??(k==='bp'&&r[1]!=null&&typeof r[1]!=='number'&&r[1]!=='e'?r[1]:null),R=F.filter(r=>val(r)!=null);if(R.length<2)return null;
   // hatched corner: the forms described in words never melt (or boil) as themselves, so the tile's value covers them too
-  if(!n&&(HATCH[mode]||[]).includes(e.s)){const word=v=>typeof v==='string'&&v!=='e'&&v!=='=',own=R.filter(r=>!word(val(r))).map(r=>tr(r[0])),oth=R.filter(r=>word(val(r))).map(r=>tr(r[0]));
+  if(!n&&(HATCH[m]||[]).includes(e.s)){const word=v=>typeof v==='string'&&v!=='e'&&v!=='=',own=R.filter(r=>!word(val(r))).map(r=>tr(r[0])),oth=R.filter(r=>word(val(r))).map(r=>tr(r[0]));
     if(own.length&&oth.length)n=tr(k==='bp'?'Hatched corner: the element has another form too, {0}. It never boils or sublimes in that form: on heating it first turns into {1}, so the value shown holds for it as well.':oth.length>1?'Hatched corner: the element has other forms too: {0}. They usually do not melt in those forms: on heating they turn into {1} first, so the value shown holds for them as well.':'Hatched corner: the element has another form too, {0}. It usually does not melt in that form: on heating it turns into {1} first, so the value shown holds for it as well.',oth.join(', '),own.join(', '))}
+  return{n,R,val,k};
+}
+function formsTip(e){const I=formsInfo(e,mode);if(!I)return'';const{n,R,val,k}=I;
   return`<span class="fm"><b>${tr('The forms compared')}</b>${n?`<em>${n}</em>`:''}${R.map(r=>`<span>${tr(r[0])}: ${formCell(e,val(r),k)}</span>`).join('')}</span>`;
 }
+// the same explanation of the split tiles in the panel, where touch screens can reach it
+const tileNotes=e=>[['mp','Melting point tile'],['bp','Boiling point tile'],['dens','Density tile']].map(([m,l])=>{const I=formsInfo(e,m);return I&&I.n?`<p class="note"><b>${tr(l)}</b> — ${I.n[0].toLowerCase()+I.n.slice(1)}</p>`:''}).join('');
 function formsTable(e){
   const F=FORMS[e.s];if(!F)return'';const T=(v,k)=>formCell(e,v,k);
   return`<div class="forms"><h4>${tr('The forms compared')}</h4><table><thead><tr><th>${tr('Form')}</th><th>${tr('Melts')}</th><th>${tr('Boils')}</th><th>${tr('Density')}</th></tr></thead><tbody>${F.map(r=>`<tr><th>${tr(r[0])}</th><td>${T(r[1],'mp')}</td><td>${T(r[2],'bp')}</td><td>${T(r[3],'d')}</td></tr>`).join('')}</tbody></table>
-  <p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.')}</p></div>`;
+  ${tileNotes(e)}<p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.')}</p></div>`;
 }
 // the same for specific heat, conductivity and magnetism
 const FORM2={
@@ -1169,6 +1176,7 @@ function plainProps(e){
   const C=v=>`${Math.round(v-273.15).toString().replace('-','−')} °C`,rows=[],add=(a,b,c)=>rows.push(`<dt>${tr(a)}</dt><dd>${b}${c?`<small>${c}</small>`:''}</dd>`);
   const st=state(e,298),est=k=>estV(k,e)?' ('+tr('estimate')+')':'';
   add('At room temperature',tr(st)+(stateEst(e,298)?` (${tr('estimate')})`:''));
+  if(ltRow(e))add('Lattice type',ltRow(e));
   if(e.mp!=null&&e.mp===e.bp)add('Turns straight into gas at',C(e.mp)+est('mp'),tr('it skips the liquid state'));
   else{if(e.mp!=null)add('Melts at',C(e.mp)+est('mp'),tr(e.mp<90?'colder than liquid nitrogen':e.mp<273?'below the freezing point of water':e.mp<373?'cooler than boiling water':e.mp<700?'a kitchen oven or a little more is enough':e.mp<1400?'a hot fire can melt it':e.mp<2200?'needs a furnace':'among the hardest to melt'));
    if(e.bp!=null)add('Boils at',C(e.bp)+est('bp'))}
@@ -1221,7 +1229,8 @@ function show(){
    ${e.vdw==null?'':`<dt>${tr("Van der Waals radius")}</dt><dd>${e.vdw} pm${e.vdwF?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</dd>`}
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>
-   <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${formN(e,3)}</dd>
+   <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${airRow(e)}${formN(e,3)}</dd>
+   ${ltRow(e)?`<dt>${tr('Lattice type')}</dt><dd>${ltRow(e)}</dd>`:''}
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
    <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>
