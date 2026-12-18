@@ -1061,8 +1061,8 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=oxa&level=intermediate",
-    "en": "A few oxides are neutral and react with neither acids nor bases: carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O). Water itself is a special case: it can both give and take hydrogen ions. The noble gases form almost no oxides at all.",
-    "hu": "Néhány oxid semleges: sem savval, sem lúggal nem reagál. Ilyen a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O). Maga a víz különleges eset: hidrogéniont le is ad, fel is vesz. A nemesgázok szinte egyáltalán nem képeznek oxidot."
+    "en": "A few oxides are neutral and react with neither acids nor bases: carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O). Water itself is a special case: it can both give and take hydrogen ions. Of the noble gases only xenon forms oxides, XeO₃ and XeO₄, and only indirectly, from its fluorides; both are explosive. No oxide of the lighter noble gases is known.",
+    "hu": "Néhány oxid semleges: sem savval, sem lúggal nem reagál. Ilyen a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O). Maga a víz különleges eset: hidrogéniont le is ad, fel is vesz. A nemesgázok közül csak a xenonnak van oxidja, a XeO₃ és a XeO₄, de ezek is csak közvetve, a xenon fluoridjaiból állíthatók elő, és mindkettő robbanékony. A könnyebb nemesgázoknak nem ismert oxidja."
    }
   ],
   "qs": [

@@ -67,20 +67,20 @@ const ionName=(e,q)=>e.s+(q?(Math.abs(q)>1?supN(Math.abs(q)):'')+(q>0?'⁺':'⁻
 const CION={H:[-1],Li:[1],Be:[2],N:[-3],O:[-2],F:[-1],Na:[1],Mg:[2],Al:[3],P:[-3],S:[-2],Cl:[-1],K:[1],Ca:[2],Sc:[3],Ti:[2,4],V:[2,3],Cr:[2,3],Mn:[2],Fe:[2,3],Co:[2,3],Ni:[2],Cu:[1,2],Zn:[2],Ga:[3],Se:[-2],Br:[-1],Rb:[1],Sr:[2],Y:[3],Ag:[1],Cd:[2],Te:[-2],I:[-1],Cs:[1],Ba:[2],La:[3]};
 function isoMark(Z){document.querySelectorAll('.tile.isoe').forEach(t=>t.classList.remove('isoe'));Z.forEach(z=>{const t=document.querySelector(`.tile[data-z="${z}"]`);if(t)t.classList.add('isoe')})}
 function ionPart(e){
-  if(e.z>36)return'';const q=ionq,n=e.z-q,o=q?ionCfg(e.z,q):null;
+  if(e.z>36)return['',''];const q=ionq,n=e.z-q,o=q?ionCfg(e.z,q):null;
   const P=[];if(q){if(n>0&&n<=118)P.push([n,0]);for(const[s,L]of Object.entries(CION)){const x=E.find(y=>y.s===s);for(const c of L)if(x.z-c===n&&!(x.z===e.z&&c===q))P.push([x.z,c])}}
   isoMark(P.map(p=>p[0]).concat(q?[e.z]:[]));
   const lone=o?Object.entries(o).reduce((s,[k,m])=>s+Math.min(m,CAP(k)-m),0):0;
-  return`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=1?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>
-  ${q?`${boxesOf(e,o)}<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd></dl>
+  const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=1?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>`;
+  return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd></dl>
   ${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
-  <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${E[n>0&&n<=118?n-1:e.z-1].nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`;
+  <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${E[n>0&&n<=118?n-1:e.z-1].nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`];
 }
 function boxesOf(e,o){
   const tot=Object.values(o).reduce((a,b)=>a+b,0),core=[...NG].reverse().find(n=>{const c=fill(n);return n<tot&&Object.keys(c).every(k=>o[k]===c[k])}),cf=core?fill(core):{};
-  const K=Object.keys(o).filter(k=>!cf[k]).sort(key);
-  return`<div class="qb" role="img" aria-label="${tr('Orbital boxes')}: ${K.map(k=>`${k}: ${o[k]}`).join(', ')}"><div class="qc">${core?`[${E[core-1].s}]`:''}</div>${[...K].reverse().map(k=>{
-    const w=CAP(k)/2,n=o[k],pair=Math.max(0,n-w),solo=n-2*pair;let c='';
+  const g=fill(e.z),K=[...new Set([...Object.keys(o),...Object.keys(g)])].filter(k=>!cf[k]).sort(key);
+  return`<div class="qb" role="img" aria-label="${tr('Orbital boxes')}: ${K.map(k=>`${k}: ${o[k]||0}`).join(', ')}"><div class="qc">${core?`[${E[core-1].s}]`:''}</div>${[...K].reverse().map(k=>{
+    const w=CAP(k)/2,n=o[k]||0,pair=Math.max(0,n-w),solo=n-2*pair;let c='';
     for(let j=0;j<w;j++){const two=j<pair,one=!two&&j<pair+solo;c+=`<i><svg viewBox="0 0 30 26">${two||one?`<path d="M${two?10:15} 22V5m-4 5l4-5 4 5"/>`:''}${two?`<path d="M20 4V21m-4-5l4 5 4-5"/>`:''}</svg></i>`}
     return`<div class="qr"><span>${k}</span><div style="--c:${BC[k[1]]}">${c}</div></div>`}).join('')}</div>`;
 }
@@ -91,8 +91,9 @@ function groundTab(e){
   const g=ground(e),q=g&&ls(g[1]),u=unp(e),x=D.X[e.z]||{},J=g&&g[2][0][0],so=g&&g[2].length>1?g[2].reduce((a,b)=>b[1]>a[1]?b:a):null;
   const std=E[e.z-1]&&A.plainFill(e.z),o=fill(e.z),odd=Object.keys({...std,...o}).some(k=>(std[k]||0)!==(o[k]||0));
   const diff=odd?Object.keys({...std,...o}).filter(k=>(std[k]||0)!==(o[k]||0)).sort(key):[];
-  return`${ionq&&e.z<=36?'':boxes(e,0)}${ionPart(e)}
-  ${ionq&&e.z<=36?'':''}${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
+  const ip=ionPart(e);
+  return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}
+  ${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
   ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
   ${!adv()?`<p>${tr('Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
   <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>

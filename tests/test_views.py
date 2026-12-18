@@ -152,7 +152,7 @@ def test_chapter_sources_stand_after_their_sentences(open_page, lang, name, chap
         assert (symbol, label) == (symbol, [] if sourced in (0, sentences) else [sourced, sentences])
 
 
-@pytest.mark.parametrize('t, ferro, anti', [(4, 9, 7), (100, 5, 4), (298, 3, 1), (1100, 1, 0)])
+@pytest.mark.parametrize('t, ferro, anti', [(4, 8, 7), (100, 5, 4), (298, 3, 1), (1100, 1, 0)])
 def test_magnetism_follows_temperature(open_page, t, ferro, anti):
     """Cold rare earths order, iron gives up above 1043 K; the chips count what the tiles show."""
     page = open_page(f'#gadolinium&view=mag&t={t}')
@@ -166,7 +166,8 @@ def test_magnetism_slider_moves_the_counts(open_page):
     page.click('#key [data-t="1043"]')  # iron has just given up; only cobalt is left
     assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 1
     page.click('#key [data-t="4"]')
-    assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 9
+    assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 8
+    assert page.evaluate("+document.querySelector('#mc [data-g=\"I\"] span').textContent") == 1  # thulium
 
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])
@@ -184,7 +185,7 @@ def test_lattice_type_view(open_page):
     """Every element with a bulk form has a lattice type; three show two forms."""
     page = open_page('#view=ltype')
     counts = page.evaluate("[...document.querySelectorAll('#key .chip')].map(c=>+c.textContent.match(/\\d+$/)[0])")
-    assert counts == [75, 8, 9, 6]
+    assert counts == [75, 9, 8, 6]
     page.hover('.tile[data-z="50"]')
     page.wait_for_timeout(200)
     assert 'grey tin' in page.inner_text('#tip')

@@ -13,12 +13,12 @@ def test_ion_stepper_takes_4s_first_and_marks_partners(open_page):
     page = open_page('#iron&view=spin&level=intermediate&charge=2')
     page.wait_for_selector('#qim')
     assert 'Fe²⁺' in page.locator('.qi').inner_text()
-    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 6')
+    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 6, 4s: 0')
     assert page.locator('.tile.isoe').count() == 3  # Fe, Cr, Co³⁺
     page.click('#qim')
     page.wait_for_timeout(500)
     assert 'charge=3' in page.url
-    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 5')
+    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 5, 4s: 0')
 
 
 def test_noble_gas_ions_show_their_outer_shell(open_page):

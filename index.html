@@ -299,8 +299,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=e7fb9b81"></script>
-<script src="about.js?v=5e684f89"></script>
+<script src="hu.js?v=b747a3c6"></script>
+<script src="about.js?v=149b463e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -314,11 +314,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=99775add"></script>
+<script src="quantum.js?v=3ec9d1e0"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=7195409d"></script>
+<script src="tours.js?v=2bc9447c"></script>
 <script src="analysis.js?v=63f9ca66"></script>
 <script>
 {
@@ -541,7 +541,7 @@ const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 
 const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
 // magnetic types: name, short name, colour
-const MAG={F:['Ferromagnetic','ferro','#ff9d8f'],I:['Ferrimagnetic','ferri','#ffc1a8'],A:['Antiferromagnetic','antiferro','#c9b3ff'],P:['Paramagnetic','para','#ffdb8f'],D:['Diamagnetic','dia','#a5cdf7']};
+const MAG={F:['Ferromagnetic','ferro','#ff9d8f'],A:['Antiferromagnetic','antiferro','#c9b3ff'],I:['Ferrimagnetic','ferri','#ffc1a8'],P:['Paramagnetic','para','#ffdb8f'],D:['Diamagnetic','dia','#a5cdf7']};
 // magnetic order by temperature, from cold to warm: [upper limit in K, type]; above the last limit the element is paramagnetic
 // (Curie temperatures for F, Néel temperatures for A; I ferrimagnetic; Ce is β-cerium; O is solid α-oxygen)
 const MAGS={Fe:[[1043,'F']],Co:[[1388,'F']],Ni:[[627,'F']],Gd:[[293,'F']],Tb:[[219,'F'],[230,'A']],Dy:[[85,'F'],[179,'A']],Ho:[[20,'F'],[132,'A']],Er:[[20,'F'],[85,'A']],Tm:[[32,'I'],[56,'A']],Cr:[[311,'A']],Mn:[[95,'A']],Ce:[[13,'A']],Nd:[[19.9,'A']],Sm:[[106,'A']],Eu:[[90,'A']],O:[[24,'A']]};
@@ -631,8 +631,8 @@ const airTip=e=>mode==='dens'&&e.d!=null&&e.d<0.01?`<span>${tr(Math.abs(e.d/AIR-
 // lattice type as taught at school, for the form stable at room temperature: M metallic, N covalent network, L molecules, A single atoms
 const LTY={M:['Metallic lattice','','#b9c6d8'],N:['Covalent network','','#c7a8ea'],L:['Molecular lattice','','#9fdab2'],A:['Individual atoms (noble gases)','','#f2d580']};
 const LTN={H:'L',He:'A',B:'N',C:'N',N:'L',O:'L',F:'L',Ne:'A',Si:'N',S:'L',Cl:'L',Ar:'A',Ge:'N',As:'N',Br:'L',Kr:'A',Sb:'N',Te:'N',I:'L',Xe:'A',Rn:'A'};
-// three elements whose common forms differ: the corner shows the second form
-const LT2={P:[['white phosphorus','L'],['red phosphorus','N']],Se:[['grey selenium (chains)','N'],['red selenium (α, monoclinic, Se₈ rings)','L']],Sn:[['white tin (β)','M'],['grey tin (α)','N']]};
+// three elements whose common forms differ: the corner shows the second form (for phosphorus the more stable red form fills the tile, so it sits next to covalent silicon, with white phosphorus, molecular like sulfur, in the corner)
+const LT2={P:[['red phosphorus','N'],['white phosphorus','L']],Se:[['grey selenium (chains)','N'],['red selenium (α, monoclinic, Se₈ rings)','L']],Sn:[['white tin (β)','M'],['grey tin (α)','N']]};
 const ltyOf=e=>LT2[e.s]?LT2[e.s][0][1]:LTN[e.s]||(e.z>=100||e.s==='At'?null:'MN'.includes(e.cat)?null:'M');
 const ltRow=e=>{const B=LT2[e.s];if(B)return B.map(([n,k])=>`${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}`).join('; ');const k=ltyOf(e);return k?tr(LTY[k][0]):null};
 const ltTip=e=>mode==='ltype'&&LT2[e.s]?`<span class="fm">${LT2[e.s].map(([n,k])=>`<span>${tr(n)}: ${tr(LTY[k][0]).toLowerCase()}</span>`).join('')}</span>`:'';
@@ -644,7 +644,7 @@ const OXD=(()=>{const o={},put=(L,k,F)=>{const f=F.split(' ');L.split(' ').forEa
  put('B C N Si P S Cl Se I Mo Tc W Re Os','C','B2O3 CO2 N2O5 SiO2 P4O10 SO3 Cl2O7 SeO2 I2O5 MoO3 Tc2O7 WO3 Re2O7 OsO4');
  o.H=[['H2O','N']];'He Ne Ar Kr Xe Rn'.split(' ').forEach(s=>o[s]=[[null,'X']]);
  o.V=[['V2O3','B'],['V2O5','A']];o.Cr=[['CrO','B'],['Cr2O3','A'],['CrO3','C']];o.Mn=[['MnO','B'],['MnO2','A'],['Mn2O7','C']];o.As=[['As2O3','A'],['As2O5','C']];return o})();
-const OXN={H:'water is neither: it can give and take hydrogen ions',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'Fe₂O₃ is weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'its few oxides are unstable'};
+const OXN={H:'water is neither: it can give and take hydrogen ions',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'Fe₂O₃ is weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'XeO₃ and XeO₄ exist, made from xenon fluorides; both are explosive'};
 const oxaTxt=e=>{const L=OXD[e.s];if(!L)return null;return L.map(([f,k])=>f?`${chem(f)}: ${tr(OXK[k][0]).toLowerCase()}`:tr(OXK[k][0])).join('; ')+(OXN[e.s]?`; ${tr(OXN[e.s])}`:'')};
 const oxaTip=e=>mode==='oxa'&&OXD[e.s]?`<span class="fm"><span>${oxaTxt(e)}</span></span>`:'';
 // hazard class
@@ -678,7 +678,7 @@ const MODES={
   oxa:{key:()=>`<h2>${tr('Character of the oxide')}</h2><div class="chips">${Object.entries(OXK).map(([k,v])=>`<span class="chip" style="background:${v[1]}">${tr(v[0])} ${E.filter(e=>(OXD[e.s]||[]).some(x=>x[1]===k)).length}</span>`).join('')}</div><p class="note">${tr("What the element's common oxide does with water, acids and bases. Basic oxides, mostly of metals on the left, give bases or react with acids. Acidic oxides, mostly of nonmetals on the right, give acids or react with bases. Amphoteric oxides, along a diagonal from beryllium and aluminium to lead, react with both. The higher the oxidation state, the more acidic the oxide: split tiles show vanadium, chromium, manganese and arsenic, whose oxides change character with it. Point at a tile or open its panel for the oxide.")}</p>`,
     col:e=>{const L=OXD[e.s];if(!L)return null;if(L.length===1)return OXK[L[0][1]][1];const n=L.length;return`linear-gradient(to right,${L.map(([,k],i)=>`${OXK[k][1]} ${i/n*100}% ${(i+1)/n*100}%`).join(',')})`},
     val:e=>{const L=OXD[e.s];return L?L.map(x=>tr(OXK[x[1]][0]).toLowerCase()).join(' / '):'—'}},
-  ltype:{key:()=>`<h2>${tr('Lattice type')}</h2><div class="chips">${Object.entries(LTY).map(([k,v])=>`<span class="chip" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>ltyOf(e)===k).length}</span>`).join('')}</div><p class="note">${tr('What holds the particles together when the element is solid. In a metallic lattice the atoms share a sea of electrons; many metals conduct and can be bent. Strong covalent bonds can form a three-dimensional network, as in diamond, or layers and chains: arsenic and antimony have layers, tellurium and grey selenium chains, and graphite's layers slide over each other. These count here as covalent, although their conductivities differ. In a molecular lattice weaker forces hold small molecules together, so they melt and boil low; in solid noble gases such forces act between individual atoms. Split tiles show two forms: white and red phosphorus, grey and red selenium, white and grey tin; the counts use the large part. A few rare metals are assumed to be metallic; blank tiles mean too little is known.')}</p><p class="note">${tr('The fourth school type, the ionic lattice, is built of positive and negative ions, as in table salt:')} <a href="#sodium&view=bond&with=chlorine&level=intermediate">${tr('see the bond map')}</a>.</p>`,
+  ltype:{key:()=>`<h2>${tr('Lattice type')}</h2><div class="chips">${Object.entries(LTY).map(([k,v])=>`<span class="chip" style="background:${v[2]}">${tr(v[0])} ${E.filter(e=>ltyOf(e)===k).length}</span>`).join('')}</div><p class="note">${tr('What holds the particles together when the element is solid. In a metallic lattice the atoms share a sea of electrons; many metals conduct and can be bent. Strong covalent bonds can form a three-dimensional network, as in diamond, or layers and chains: arsenic and antimony have layers, tellurium and grey selenium chains, and the layers of graphite slide over each other. These count here as covalent, although their conductivities differ. In a molecular lattice weaker forces hold small molecules together, so they melt and boil low; in solid noble gases such forces act between individual atoms. Split tiles show two forms: red and white phosphorus, grey and red selenium, white and grey tin; the counts use the large part. A few rare metals are assumed to be metallic; blank tiles mean too little is known.')}</p><p class="note">${tr('The fourth school type, the ionic lattice, is built of positive and negative ions, as in table salt:')} <a href="#sodium&view=bond&with=chlorine&level=intermediate">${tr('see the bond map')}</a>.</p>`,
     col:e=>{const k=ltyOf(e);if(!k)return null;const B=LT2[e.s];return B?`linear-gradient(to top right,${LTY[B[0][1]][2]} 66%,${LTY[B[1][1]][2]} 66.5%)`:LTY[k][2]},val:e=>{const B=LT2[e.s];if(B)return B.map(b=>tr(LTY[b[1]][0]).toLowerCase()).join(' / ');const k=ltyOf(e);return k?tr(LTY[k][0]).toLowerCase():'—'}},
   lat:{key:()=>`<h2>${tr('Crystal lattice')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p>`,
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
