@@ -842,7 +842,7 @@ window.TOURS=[
     "hu": "A vegyértékelektronok azok, amelyeket egy atom kötésre használhat; itt a csoport alapján számoljuk őket. Odaadhatja-e egy elem mindet? A 8. vagy 9. csoportig gyakran igen, a pontok a szaggatott vonalon ülnek. Azután a d-elektronok már ragaszkodnak a helyükhöz."
    },
    {
-    "h": "#view=scat&level=intermediate&question=14",
+    "h": "#view=scat&level=intermediate&question=15",
     "en": "Against atomic number the highest oxidation state rises and falls in waves, one wave per period. This is periodicity again, seen through chemistry.",
     "hu": "A rendszám függvényében a legmagasabb oxidációs szám hullámokban emelkedik és esik, periódusonként egy hullámmal. Ez megint a periodicitás, ezúttal a kémia szemüvegén át."
    }
@@ -1129,6 +1129,11 @@ window.TOURS=[
     "hu": "Ha az oxigén a kiválasztott, a hidrogén poláris kovalens kötést alkot vele: az elektronokon osztoznak, de több időt töltenek az oxigén közelében. Ettől tapadnak egymáshoz olyan jól a vízmolekulák."
    },
    {
+    "h": "#view=scat&level=intermediate&question=14",
+    "en": "Bonds also act between molecules. Here are the boiling points of the simple hydrides, such as CH₄, NH₃, H₂O and HF. Down each group they rise with the size of the molecule, but ammonia, water and hydrogen fluoride break the pattern: their hydrogens are bound to a small, strongly electronegative atom and form hydrogen bonds with neighbouring molecules. That is why water is a liquid at room temperature.",
+    "hu": "Kötések a molekulák között is hatnak. Itt az egyszerű hidridek, például a CH₄, az NH₃, a H₂O és a HF forráspontja látható. Csoportonként lefelé a molekula méretével együtt nőnek, de az ammónia, a víz és a hidrogén-fluorid kilóg a sorból: hidrogénjeik kicsi, erősen elektronegatív atomhoz kötődnek, és hidrogénkötést létesítenek a szomszéd molekulákkal. Ezért folyékony a víz szobahőmérsékleten."
+   },
+   {
     "h": "#view=cond&level=intermediate",
     "en": "Metals hold together in a third way. Their outer electrons belong to no single atom but move freely through the whole piece: this metallic bond is why metals conduct electricity. Silver, copper and gold conduct best.",
     "hu": "A fémek egy harmadik módon tartanak össze. A külső elektronjaik nem tartoznak egyetlen atomhoz sem, hanem szabadon mozognak az egész darabban: ez a fémes kötés, és ezért vezetik a fémek az áramot. Az ezüst, a réz és az arany vezet a legjobban."
@@ -1178,6 +1183,16 @@ window.TOURS=[
     "a": {
      "en": "Diamond is a covalent network: melting it means breaking strong bonds. Iodine is a molecular lattice: only weak forces between I₂ molecules have to give way.",
      "hu": "A gyémánt atomrácsos: megolvasztásához erős kovalens kötéseket kell felszakítani. A jód molekularácsos: csak az I₂-molekulák közötti gyenge erőknek kell engedniük."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does H₂O boil at 100 °C while H₂S boils at −60 °C?",
+     "hu": "Miért forr a H₂O 100 °C-on, a H₂S pedig −60 °C-on?"
+    },
+    "a": {
+     "en": "Water molecules hold each other with hydrogen bonds; oxygen is small and strongly electronegative, sulfur is not.",
+     "hu": "A vízmolekulákat hidrogénkötések tartják össze; az oxigén kicsi és erősen elektronegatív, a kén nem."
     }
    }
   ]
@@ -1353,6 +1368,90 @@ window.TOURS=[
     "a": {
      "en": "The radius of his first orbit, about 53 pm: in hydrogen's 1s orbital it is the most likely distance of the electron.",
      "hu": "Az első pálya sugara, nagyjából 53 pm: a hidrogén 1s pályáján ez az elektron legvalószínűbb távolsága."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "en": "Electrons, ions and exceptions",
+  "hu": "Elektronok, ionok és kivételek",
+  "steps": [
+   {
+    "h": "#chromium&view=spin&level=intermediate",
+    "en": "Electrons usually fill the subshells in a fixed order: 4s before 3d. Chromium breaks the rule. The order would give 3d⁴ 4s², but chromium has 3d⁵ 4s¹: one electron moves up so that all five d orbitals hold one electron each. Half-filled subshells are especially stable, because the electrons with parallel spins avoid each other.",
+    "hu": "Az elektronok általában rögzített sorrendben töltik be az alhéjakat: a 4s a 3d előtt. A króm megszegi a szabályt. A sorrend 3d⁴ 4s²-t adna, a krómé mégis 3d⁵ 4s¹: egy elektron átlép, hogy mind az öt d-pályán egy-egy elektron legyen. A félig betöltött alhéj különösen stabil, mert az azonos spinű elektronok kerülik egymást.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#copper&view=spin&level=intermediate",
+    "en": "Copper does the same with a full subshell: 3d¹⁰ 4s¹ instead of 3d⁹ 4s². Silver and gold follow it. The single s electron is why these metals conduct so well and why copper forms Cu⁺ as well as Cu²⁺.",
+    "hu": "A réz ugyanezt teszi a teli alhéjjal: 3d⁹ 4s² helyett 3d¹⁰ 4s¹. Az ezüst és az arany is így tesz. Ez a magányos s-elektron az oka, hogy ezek a fémek olyan jól vezetnek, és hogy a réz Cu²⁺ mellett Cu⁺ iont is képez.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#iron&view=spin&level=intermediate&charge=2",
+    "en": "Now take electrons away with the − e⁻ button. Iron is 3d⁶ 4s². Although 4s filled first, its electrons also leave first: Fe²⁺ is 3d⁶, with 4 unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
+    "hu": "Most vegyél el elektronokat a − e⁻ gombbal. A vas 3d⁶ 4s². Bár a 4s töltődött be előbb, az elektronjai távoznak először is: az Fe²⁺ 3d⁶, 4 párosítatlan elektronnal. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#iron&view=spin&level=intermediate&charge=3",
+    "en": "Remove one more and you get Fe³⁺: 3d⁵, a half-filled subshell again, with 5 unpaired electrons. That is why iron(III) compounds are so common, from rust to the iron of the soil, and why Fe²⁺ in air slowly turns into Fe³⁺.",
+    "hu": "Vegyél el még egyet, és megkapod az Fe³⁺-t: 3d⁵, megint félig betöltött alhéj, 5 párosítatlan elektronnal. Ezért olyan gyakoriak a vas(III)-vegyületek a rozsdától a talaj vasáig, és ezért alakul a levegőn az Fe²⁺ lassan Fe³⁺-má.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#sodium&view=spin&level=intermediate&charge=1",
+    "en": "Main-group atoms gain or lose electrons until they reach the arrangement of a noble gas. Na⁺ has 10 electrons, like neon, and so do O²⁻, F⁻, Mg²⁺ and Al³⁺. Species with the same number of electrons are isoelectronic; the table marks them.",
+    "hu": "A főcsoportok atomjai addig vesznek fel vagy adnak le elektronokat, amíg nemesgáz-elrendeződést nem érnek el. A Na⁺-nak 10 elektronja van, mint a neonnak, és ugyanennyi az O²⁻-nak, az F⁻-nak, az Mg²⁺-nak és az Al³⁺-nak. Az azonos elektronszámú részecskék izoelektronosak; a táblázat megjelöli őket.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#sodium&view=ion&level=intermediate",
+    "en": "Same electrons, different nuclei. From O²⁻ (8 protons) to Al³⁺ (13 protons) the same 10 electrons are pulled ever harder, and the ion shrinks: about 140, 133, 102, 72 and 54 pm (Shannon, six neighbours). Negative ions are large, positive ions small.",
+    "hu": "Ugyanazok az elektronok, különböző atommagok. Az O²⁻-tól (8 proton) az Al³⁺-ig (13 proton) ugyanazt a 10 elektront egyre erősebben vonzza a mag, és az ion zsugorodik: kb. 140, 133, 102, 72 és 54 pm (Shannon, hat szomszéddal). A negatív ionok nagyok, a pozitívak kicsik."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is copper 3d¹⁰ 4s¹ and not 3d⁹ 4s²?",
+     "hu": "Miért 3d¹⁰ 4s¹ a réz, és nem 3d⁹ 4s²?"
+    },
+    "a": {
+     "en": "A completely filled d subshell is especially stable, so one 4s electron moves into 3d.",
+     "hu": "A teljesen betöltött d-alhéj különösen stabil, ezért egy 4s-elektron átlép a 3d-re."
+    }
+   },
+   {
+    "q": {
+     "en": "Which electrons does iron lose first when it forms Fe²⁺?",
+     "hu": "Mely elektronjait veszíti el először a vas, amikor Fe²⁺ lesz belőle?"
+    },
+    "a": {
+     "en": "The two 4s electrons, although 4s filled before 3d.",
+     "hu": "A két 4s-elektront, bár a 4s töltődött be a 3d előtt."
+    }
+   },
+   {
+    "q": {
+     "en": "Which is larger, F⁻ or Na⁺? Both have 10 electrons.",
+     "hu": "Melyik nagyobb, az F⁻ vagy a Na⁺? Mindkettőnek 10 elektronja van."
+    },
+    "a": {
+     "en": "F⁻: its nucleus has only 9 protons, Na⁺ has 11, which pull the same electrons closer.",
+     "hu": "Az F⁻: a magjában csak 9 proton van, a Na⁺-éban 11, amelyek közelebb húzzák ugyanazokat az elektronokat."
+    }
+   },
+   {
+    "q": {
+     "en": "Name two ions with the same electrons as argon.",
+     "hu": "Mondj két iont, amelynek ugyanannyi elektronja van, mint az argonnak!"
+    },
+    "a": {
+     "en": "For example Cl⁻, S²⁻, K⁺ or Ca²⁺.",
+     "hu": "Például Cl⁻, S²⁻, K⁺ vagy Ca²⁺."
     }
    }
   ]

@@ -253,14 +253,14 @@ function fig(e){
   <div class="row qn" role="group" aria-label="${tr('Quantum')}">${tabs().map(([k,n])=>`<button class="sm" id="qn${k}" data-qn="${k}" aria-pressed="${k===tab}">${tr(n)}</button>`).join('')}</div>
   <div class="qbody" id="qbody">${TABS.find(t=>t[0]===tab)[2](e)}</div></section>`;
 }
-function draw(e){const b=document.getElementById('qbody');if(!b)return;const f=document.activeElement&&b.contains(document.activeElement)?document.activeElement.id:null;b.innerHTML=TABS.find(t=>t[0]===tab)[2](e);bind(e);if(f&&document.getElementById(f))document.getElementById(f).focus()}
+function draw(e){const b=document.getElementById('qbody');if(!b)return;isoMark([]);const f=document.activeElement&&b.contains(document.activeElement)?document.activeElement.id:null;b.innerHTML=TABS.find(t=>t[0]===tab)[2](e);bind(e);if(f&&document.getElementById(f))document.getElementById(f).focus()}
 function bind(e){
   const b=document.getElementById('qbody');if(!b)return;
   if(tab==='orbitals'||tab==='calc')need();
   b.querySelectorAll('[data-qo]').forEach(x=>x.onclick=()=>{orb=x.dataset.qo;ang=0;draw(e);A.sync()});
   b.querySelectorAll('[data-qa]').forEach(x=>x.onclick=()=>{ang=+x.dataset.qa;draw(e)});
   b.querySelectorAll('[data-ql]').forEach(x=>x.onclick=()=>{lev=+x.dataset.ql;draw(e)});
-  b.querySelectorAll('[data-qi]').forEach(x=>x.onclick=()=>{ionq+=+x.dataset.qi;draw(e)});
+  b.querySelectorAll('[data-qi]').forEach(x=>x.onclick=()=>{ionq+=+x.dataset.qi;draw(e);A.sync()});
   const s=document.getElementById('qls');if(s)s.onchange=()=>{lev=+s.value;draw(e)};
   const c=document.getElementById('qcv');if(!c)return;
   cloud(e);paintCloud();let p=null;const turn=(x,y)=>{cv=[cv[0]+x,Math.max(-1.57,Math.min(1.57,cv[1]+y))];paintCloud()};
@@ -278,6 +278,6 @@ const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:
 return{fig,wire,eta,unp,gap,contr,blockSub,ground,termT,BC,eV,
   pol:e=>(D.X[e.z]||{}).p??null,
   mode:m=>{if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
-  hash:m=>TAB[m]?[...(tab!==TAB[m]?['quantum='+tab]:[]),...(tab==='orbitals'&&orb?['orbital='+orb]:[])]:[],
-  from:(m,P,z)=>{if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}}};
+  hash:m=>TAB[m]?[...(tab!==TAB[m]?['quantum='+tab]:[]),...(tab==='orbitals'&&orb?['orbital='+orb]:[]),...(tab==='ground'&&ionq?['charge='+ionq]:[])]:[],
+  from:(m,P,z)=>{if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}if(z<=36){last=z;ionq=/^-?[1-3]$/.test(P.charge||'')?+P.charge:0}}};
 };
