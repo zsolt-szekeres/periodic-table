@@ -260,10 +260,11 @@ function bondInfo(){
 }
 /* ---------- shared ---------- */
 const SM=window.SIMILAR({...A,show:(k,e)=>show(k,e),name:k=>nm(k)});
-const ON={scat:1,bond:1,sim:1};let sig='',m0='';
+const ON={scat:1,bond:1,sim:1,nuc:1},NC=A.NC;let sig='',m0='';
 function draw(m){
   const box=$('ana');box.hidden=!ON[m];A.pt.classList.toggle('mini',!!ON[m]);if(!ON[m]){sig='';m0='';return void(box.innerHTML='')}
   if(m==='sim'){m0=m;sig='';return SM.draw(box)}
+  if(m==='nuc'){m0=m;sig='';return NC.draw(box)}
   if(m!==m0){box.innerHTML='<div class="ac"></div><div class="av"></div><div class="ai" aria-live="polite"></div>';m0=m;sig=''}
   const g=[m,A.level(),A.lang(),JSON.stringify(S),brush,pb,m==='bond'?A.sel():''].join();
   if(g!==sig){const f=document.activeElement,id=f&&box.contains(f)?f.id||(f.dataset.a&&`[data-a="${f.dataset.a}"]`):null;box.querySelector('.ac').innerHTML=m==='scat'?scatCtl():bondCtl();sig=g;if(id){const n=id[0]==='['?box.querySelector(id):$(id);if(n)n.focus({preventScroll:true})}wire(m)}
@@ -303,13 +304,13 @@ function wireChart(m,box,v){
 addEventListener('resize',()=>{clearTimeout(draw.t);draw.t=setTimeout(()=>{if(ON[A.mode()])draw(A.mode())},150)});
 const bv=e=>{const a=E[A.sel()-1];return a.en==null||e.en==null?null:verdict((a.en+e.en)/2,Math.abs(a.en-e.en),isM(a)&&isM(e))};
 return{draw,BD,agree,QS,KEYS,
-  key:m=>m==='sim'?SM.key():`<p class="note">${tr(m==='scat'?'The same elements in the table. Tap one to find it above.':'The colour shows the bond with {0}. Tap another element to change it.',(E[A.sel()-1]||{}).name)}</p>`,
-  tile:(m,e)=>{if(m==='sim')return SM.tile(e);if(m==='scat')return{bg:colOf(e),cls:''};const v=bv(e);return{bg:v?VD[v][1]:'var(--u)',cls:''}},
-  val:(m,e)=>m==='sim'?SM.val(e):'',
-  text:(m,e)=>{if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
-  dim:(m,e)=>m==='sim'?false:m==='scat'?off(e):bv(e)==null,
-  hash:m=>m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
-  from:(m,P)=>{if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||''),setL=()=>{if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(S.x));S.ly=+(P.log.includes('y')&&canLog(S.y))}};if(/^[1-9]\d?$/.test(P.question||'')&&+P.question<=QS.length){setQ(P.question-1);setL()}else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};setL();pickSet=cls=null}
+  key:m=>m==='nuc'?NC.key():m==='sim'?SM.key():`<p class="note">${tr(m==='scat'?'The same elements in the table. Tap one to find it above.':'The colour shows the bond with {0}. Tap another element to change it.',(E[A.sel()-1]||{}).name)}</p>`,
+  tile:(m,e)=>{if(m==='nuc')return NC.tile(e);if(m==='sim')return SM.tile(e);if(m==='scat')return{bg:colOf(e),cls:''};const v=bv(e);return{bg:v?VD[v][1]:'var(--u)',cls:''}},
+  val:(m,e)=>m==='nuc'?NC.val(e):m==='sim'?SM.val(e):'',
+  text:(m,e)=>{if(m==='nuc')return NC.text(e);if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
+  dim:(m,e)=>m==='sim'||m==='nuc'?false:m==='scat'?off(e):bv(e)==null,
+  hash:m=>m==='nuc'?NC.hash():m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
+  from:(m,P)=>{if(m==='nuc')return NC.from(P);if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||''),setL=()=>{if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(S.x));S.ly=+(P.log.includes('y')&&canLog(S.y))}};if(/^[1-9]\d?$/.test(P.question||'')&&+P.question<=QS.length){setQ(P.question-1);setL()}else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};setL();pickSet=cls=null}
      if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');return S.q==null||S.s||S.fit?3:2}
      if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z;return 2}return 1},
   // the intermediate level has only the questions

@@ -57,7 +57,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @media(hover:hover){.tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px #0004}}
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
@@ -283,7 +283,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg6"><span id="mg6" data-i>Economy</span><div><button data-m="price" data-i>Price, Dec 2026</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Scatter plot</button><button data-m="sim" data-i>Similar elements</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Scatter plot</button><button data-m="sim" data-i>Similar elements</button><button data-m="nuc" data-i>Chart of nuclides</button></div></div>
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
@@ -299,7 +299,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=5a682b95"></script>
+<script src="hu.js?v=515dcd4b"></script>
 <script src="about.js?v=82393ebf"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -319,7 +319,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
 <script src="tours.js?v=d3a0e7f1"></script>
-<script src="analysis.js?v=a4e6e6d4"></script>
+<script src="nuclides.js?v=013c82bc"></script>
+<script src="analysis.js?v=6a9133a0"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -514,7 +515,7 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
-const LEVELS=['beginner','intermediate','advanced'],MINLV={oxa:2,scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+const LEVELS=['beginner','intermediate','advanced'],MINLV={nuc:2,oxa:2,scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
@@ -685,7 +686,7 @@ function sizeFig(e){
   const k=.115,W=340,Hh=118,tot=L.reduce((s,x)=>s+2*x[1]*k,0),g=(W-tot)/(L.length+1);let x=g;
   return`<figure class="szf"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L.map(([n,r])=>`${tr(n)}: ${r} pm`).join(', ')}">${L.map(([n,r,c,t])=>{const R=r*k,X=x+R;x+=2*R+g;return`<circle cx="${X.toFixed(1)}" cy="${(82-R).toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/>${t?`<text x="${X.toFixed(1)}" y="${(86-R).toFixed(1)}" text-anchor="middle" class="t">${t}</text>`:''}<text x="${X.toFixed(1)}" y="97" text-anchor="middle">${tr(n)}</text><text x="${X.toFixed(1)}" y="112" text-anchor="middle" class="v">${dec(r)} pm</text>`}).join('')}</svg><figcaption class="note">${tr('One atom, several sizes, drawn to the same scale. An atom has no sharp edge, so its size depends on what it touches.')}</figcaption></figure>`}
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
-const AN=window.ANALYSIS({E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
+const AN=window.ANALYSIS({NC:window.NUCLIDES({E,tr,ISO,DEC,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
   price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
@@ -728,7 +729,7 @@ const MODES={
   ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Atoms that lose electrons shrink, atoms that gain electrons swell. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
   vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. The largest of the four radii.',fmt:v=>Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
-  ...Object.fromEntries(['scat','bond','sim'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
+  ...Object.fromEntries(['scat','bond','sim','nuc'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
   mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: the mass number of the longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
   mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
@@ -772,7 +773,7 @@ function rank(e,qs){
 const UNIT={vol:' cm³/mol',met:' pm',ion:' pm',vdw:' pm',price:' USD/kg',eta:' eV',exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
-  const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim')return AN.text(mode,e);
+  const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
   let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?(e.oxC.length?e.oxC:e.oxA).map(oxs).join(', ')||'—':mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='cond'?condT(e):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
@@ -873,7 +874,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={ltype:30,oxa:31,lewis:32,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
+const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
@@ -1485,7 +1486,7 @@ function goHome(){
 }
 $('home').addEventListener('click',goHome);
 if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
-window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace()}});
+window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace()}});
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
@@ -1500,7 +1501,7 @@ function tourPlace(){
   // the card goes to the corner where it hides least: never the chosen tile if it can help it, then the story, an open popup, the panel section the step points to, and the chart
   const c=$('tour');if(c.hidden)return;const R=n=>n&&!n.hidden&&n.getClientRects().length?n.getBoundingClientRect():null,t=sel&&tiles[sel-1],r=R(t),
     so=$('sto'),q=matchMedia('(max-width:700px)').matches?null:R(so),st=tour&&tour[0]>=0&&window.TOURS[tour[0]].steps[tour[1]],
-    g=['scat','bond','sim'].includes(mode)?R($('ana')&&$('ana').querySelector('svg')):null,tp=R($('tip')),sc=st&&st.sec&&typeof secOf==='function'?R(secOf(st.sec)):null,
+    g=['scat','bond','sim','nuc'].includes(mode)?R($('ana')&&$('ana').querySelector('svg')):null,tp=R($('tip')),sc=st&&st.sec&&typeof secOf==='function'?R(secOf(st.sec)):null,
     ov=(a,b)=>a?Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)+8)*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)+8):0,
     put=(x,y)=>{c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px'};
   let best=null;
