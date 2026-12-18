@@ -34,8 +34,8 @@ header .made{font-size:14px}
 #share{min-height:44px;border-radius:12px;font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
 #tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
-#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
-#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
+#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:70px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
+#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -293,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=49275b26"></script>
+<script src="hu.js?v=f06737fc"></script>
 <script src="about.js?v=29e8fb4e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -312,8 +312,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=284aac59"></script>
-<script src="analysis.js?v=b3aa06df"></script>
+<script src="tours.js?v=870a087a"></script>
+<script src="analysis.js?v=a41cea6c"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -494,7 +494,7 @@ const E=RAW.split('\n').map((r,i)=>{
 
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
-let mode='cat',T=298,YEAR=1869,sel=0, // sel: atomic number of the chosen element, 0 for none
+let tourMin=false,mode='cat',T=298,YEAR=1869,sel=0, // sel: atomic number of the chosen element, 0 for none
   catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,magF=null,latMode=0,view=[.45,.28];
 const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
@@ -1001,15 +1001,15 @@ const FORM={
 // every form side by side: 'e' = the value shown for the element, {s} = sublimes, '=' = melts into the same liquid, null = not known or not meaningful
 const FORMS={
  C:[['graphite',{s:'e'},null,'e'],['diamond','turns into graphite when strongly heated without air',null,3.51]],
- O:[['oxygen (O₂)','e','e','e'],['ozone (O₃)',81,161,0.002144]],
- P:[['white phosphorus','e','e','e'],['red phosphorus',{s:689},null,'about 2.2 g/cm³'],['violet phosphorus',null,null,2.36],['black phosphorus',null,null,2.69]],
+ O:[['oxygen (O₂)','e','e','gas: 1.43 g/L at 0 °C and 1 atm'],['ozone (O₃)',81,161,'gas: 2.14 g/L at 0 °C and 1 atm']],
+ P:[['white phosphorus','e','e','e'],['red phosphorus',{s:689},null,'about 2.2–2.34 g/cm³, depending on the form'],['violet phosphorus',null,null,2.36],['black phosphorus',null,null,2.69]],
  S:[['rhombic sulfur','turns monoclinic at 95 °C, or melts at about 113 °C if heated quickly','=','e'],['monoclinic sulfur',392.75,'e',1.96]],
  Fe:[['α iron','turns into γ iron at 912 °C',null,'e'],['γ iron','turns into δ iron at 1394 °C',null,null],['δ iron','e','e',null]],
  As:[['grey arsenic',{s:'e',p:1},null,'e'],['yellow arsenic','turns grey quickly, especially in light',null,1.97]],
- Se:[['grey selenium','e','e','e'],['red selenium','turns grey when heated','=',4.39],['glassy selenium','softens, then turns grey when heated','=',4.28]],
- Sn:[['white tin (β)','e','e','e'],['grey tin (α)','turns white above 13 °C','=',5.77]]};
+ Se:[['grey selenium','e','e','e'],['red selenium (α, monoclinic)','turns grey when heated','=',4.39],['glassy selenium','softens, then turns grey when heated','=',4.28]],
+ Sn:[['white tin (β)','e','e','e'],['grey tin (α)','above about 13 °C white tin is the stable form, and grey tin slowly turns white','=',5.77]]};
 function formsTable(e){
-  const F=FORMS[e.s];if(!F)return'';const Kc=v=>`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0)} °C)</span>`;
+  const F=FORMS[e.s];if(!F)return'';const Kc=v=>`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0).replace('-','−')} °C)</span>`;
   const T=(v,k)=>v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v);
   return`<div class="forms"><h4>${tr('The forms compared')}</h4><table><thead><tr><th>${tr('Form')}</th><th>${tr('Melts')}</th><th>${tr('Boils')}</th><th>${tr('Density')}</th></tr></thead><tbody>${F.map(r=>`<tr><th>${tr(r[0])}</th><td>${T(r[1],'mp')}</td><td>${T(r[2],'bp')}</td><td>${T(r[3],'d')}</td></tr>`).join('')}</tbody></table>
   <p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.')}</p></div>`;
@@ -1371,7 +1371,7 @@ function goHome(){
 }
 $('home').addEventListener('click',goHome);
 if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
-window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1];if(t){const b=t.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)t.scrollIntoView({block:'center'})}tourPlace()}});
+window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace()}});
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
@@ -1383,17 +1383,20 @@ $('share').addEventListener('click',async()=>{
 let tour=null; // [tour index or -1 for the list, step]
 // keep the card off the chosen element: try the four corners, the first that does not cover it wins
 function tourPlace(){
-  const c=$('tour');if(c.hidden)return;const t=sel&&tiles[sel-1],r=t&&t.offsetParent?t.getBoundingClientRect():null,so=$('sto'),q=so.hidden||matchMedia('(max-width:700px)').matches?null:so.getBoundingClientRect(),off=(a,b)=>!a||a.right<b.left-8||a.left>b.right+8||a.bottom<b.top-8||a.top>b.bottom+8;
-  const C=[['left','bottom'],['right','bottom'],['left','top'],['right','top']];
-  for(const[x,y]of C){c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px';const b=c.getBoundingClientRect();
-    if(off(r,b)&&off(q,b))return}
-  for(const[x,y]of C){c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px';if(off(r,c.getBoundingClientRect()))return}
-  c.style.top=c.style.right='auto';c.style.left=c.style.bottom='16px';
+  // the card goes to the corner where it hides least: never the chosen tile if it can help it, then the story, an open popup, the panel section the step points to, and the chart
+  const c=$('tour');if(c.hidden)return;const R=n=>n&&!n.hidden&&n.getClientRects().length?n.getBoundingClientRect():null,t=sel&&tiles[sel-1],r=R(t),
+    so=$('sto'),q=matchMedia('(max-width:700px)').matches?null:R(so),st=tour&&tour[0]>=0&&window.TOURS[tour[0]].steps[tour[1]],
+    g=['scat','bond','sim'].includes(mode)?R($('ana')&&$('ana').querySelector('svg')):null,tp=R($('tip')),sc=st&&st.sec&&typeof secOf==='function'?R(secOf(st.sec)):null,
+    ov=(a,b)=>a?Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)+8)*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)+8):0,
+    put=(x,y)=>{c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px'};
+  let best=null;
+  for(const[x,y]of[['left','bottom'],['right','bottom'],['left','top'],['right','top']]){put(x,y);const b=c.getBoundingClientRect(),s=ov(r,b)*1e4+ov(q,b)*100+ov(tp,b)*30+ov(sc,b)*10+ov(g,b);if(!best||s<best[0])best=[s,x,y];if(!s)break}
+  put(best[1],best[2]);
 }
 addEventListener('resize',tourPlace);addEventListener('scroll',()=>requestAnimationFrame(tourPlace),{passive:true});
 function tourDraw(){
   const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
-  const x=`<button class="sm tx" id="tourX" aria-label="${tr('Close')}">✕</button>`;
+  const x=`<span class="tx">${tour[0]>=0?`<button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
   if(tour[0]<0){const LV=['Beginner','Intermediate','Advanced'],grp=v=>T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v).map(([t,i])=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('');
     c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p>
     <h3>${tr(LV[level-1])}</h3><ul class="tl">${grp(level)}</ul>${[1,2,3].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary><ul class="tl">${grp(v)}</ul></details>`).join('')}`}
@@ -1402,7 +1405,7 @@ function tourDraw(){
     ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${esc(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${esc(q.a[L])}</p></li>`).join('')}</ol>`:`<p>${esc(t.steps[s][L])}</p>`}
     <div class="tr"><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
-  $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};
+  $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
   const P=$('tourP'),N=$('tourN');
   if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());
@@ -1413,7 +1416,7 @@ function tourDraw(){
 function tourGo(i,s){
   // a tour starts clean, and a step that names no element shows none
   const t=window.TOURS[i];if(s===0||(s<t.steps.length&&!/^#[^&=]+&/.test(t.steps[s].h))){sel=0;hero=al=isoSel=null;lv=0;stoOpen=false}
-  if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false}
+  if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false;T=298;tourMin=false}
   tour=[i,s];
   if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.click();tourPlace()},250)},400);

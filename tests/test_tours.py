@@ -70,3 +70,38 @@ def test_a_tour_starts_without_earlier_highlights(open_page):
     page.click('#tour [data-t="0"]')
     page.wait_for_timeout(300)
     assert not page.query_selector('.tile.sel') and not page.query_selector('.tile.dim')
+
+
+def test_tour_starts_at_room_temperature(open_page):
+    """A tour that showed the Sun's surface must not leave the next tour at 5772 K."""
+    page = open_page('#view=state&t=5772')
+    i = page.evaluate("window.TOURS.findIndex(t=>t.steps.some(s=>s.h.startsWith('#view=look')))")
+    page.evaluate(f"tourGo({i},0)")
+    page.wait_for_timeout(300)
+    k = page.evaluate(f"window.TOURS[{i}].steps.findIndex(s=>s.h.startsWith('#view=look'))")
+    page.evaluate(f"tourGo({i},{k})")
+    page.wait_for_timeout(400)
+    assert '298 K' in page.inner_text('#key h2')
+
+
+@pytest.mark.parametrize('width', [1366, 390])
+def test_card_keeps_charts_clear(open_page, width):
+    """On chart steps the card must not cover the chart, and the chart must be on screen."""
+    page = open_page('', width=width)
+    bad = page.evaluate('''async()=>{const out=[];for(const[i,t]of window.TOURS.entries())for(const[s,st]of t.steps.entries()){
+      if(!/view=(scat|bond)/.test(st.h))continue;tourGo(i,s);await new Promise(r=>setTimeout(r,450));
+      const g=document.querySelector('#ana svg').getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect(),
+        o=Math.max(0,Math.min(g.right,c.right)-Math.max(g.left,c.left))*Math.max(0,Math.min(g.bottom,c.bottom)-Math.max(g.top,c.top));
+      if(o>0.05*g.width*g.height||g.top<-40)out.push([i,s,Math.round(o/(g.width*g.height)*100),Math.round(g.top)])}return out}''')
+    assert not bad
+
+
+def test_card_can_hide_its_text(open_page):
+    page = open_page('')
+    page.evaluate("tourGo(0,0)")
+    page.wait_for_timeout(300)
+    page.click('#tourM')
+    assert page.evaluate("getComputedStyle(document.querySelector('#tour>p:not(.tn)')).display") == 'none'
+    page.click('#tourN')
+    page.wait_for_timeout(300)
+    assert page.evaluate("document.getElementById('tour').classList.contains('min')")
