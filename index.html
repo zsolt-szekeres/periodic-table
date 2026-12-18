@@ -293,8 +293,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=f06737fc"></script>
-<script src="about.js?v=88af50bf"></script>
+<script src="hu.js?v=1ddf85e2"></script>
+<script src="about.js?v=0428b9c0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -312,7 +312,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=870a087a"></script>
+<script src="tours.js?v=ca4c7a23"></script>
 <script src="analysis.js?v=a41cea6c"></script>
 <script>
 {
@@ -620,7 +620,7 @@ const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gr
 // hazard class
 const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
 function hazT(e){const h=hz(e),i=lang==='hu'?1:0;if(!h)return'—';const L=h.h.map(c=>HZ.H[c][i]+' ('+c+')').join('; ');
-  return HZ.K[h.c][i]+(L?`<small>${h.pow?tr('as a powder')+': ':''}${L}</small>`:'')+(h.own&&h.c!=='r'?`<small>${tr('no EU classification, our own judgement')}</small>`:'')}
+  return HZ.K[h.c][i]+(L?`<small>${h.pow?tr('as a powder')+': ':''}${L}</small>`:'')+(h.own&&h.c!=='r'?`<small>${tr('not classified in the European Union, our own judgement')}</small>`:'')}
 // four radii and the atomic volume
 const RD=window.RADII,IONS=e=>(RD.ion[e.s]||'').split(' ').filter(Boolean).map(t=>t.split(':').map(Number));
 const ionT=(e,q)=>e.s+(Math.abs(q)>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[Math.abs(q)]:'')+(q>0?'⁺':'⁻');
@@ -679,7 +679,7 @@ const MODES={
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
   cond:{key:()=>`<h2>${tr('Electrical conductivity, MS/m (log scale)')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${tr('0.07 carbon (graphite)')}</span><span>${tr('63 silver')}</span></div><div class="chips"><span class="chip" style="background:${SEMI}">${tr('Semiconductor')}</span><span class="chip" style="background:${INSUL}">${tr('Insulator')}</span></div><p class="note">${tr('Around room temperature. Silver, copper and gold lead. Forms: graphite, white phosphorus, white tin.')}</p>`,
     col:e=>e.rho?heat((Math.log10(1000/e.rho)+1.2)/3):e.rhoF==='s'?SEMI:e.rhoF==='i'?INSUL:null,val:e=>condS(e)||(e.rhoF==='s'?tr('semi'):e.rhoF==='i'?tr('insul.'):'—')},
-  haz:{key:()=>`<h2>${tr('Hazard')}</h2><div class="chips">${Object.entries(HZ.K).map(([k,v])=>`<button class="chip" data-h="${k}" aria-pressed="${hazF===k}" style="background:${v[2]}">${v[lang==='hu'?1:0]} ${E.filter(e=>hz(e)&&hz(e).c===k).length}</button>`).join('')}</div><p class="note">${tr('What the element itself does to people, mostly after the official EU classification; compounds can differ greatly. Not classified does not mean harmless: gases can suffocate, metal powders can burn. Tap a class to pick it out.')}</p>`,
+  haz:{key:()=>`<h2>${tr('Hazard')}</h2><div class="chips">${Object.entries(HZ.K).map(([k,v])=>`<button class="chip" data-h="${k}" aria-pressed="${hazF===k}" style="background:${v[2]}">${v[lang==='hu'?1:0]} ${E.filter(e=>hz(e)&&hz(e).c===k).length}</button>`).join('')}</div><p class="note">${tr('What the element itself does to people, mostly after the official classification of the European Union (CLP Regulation); compounds can differ greatly. Not classified does not mean harmless: gases can suffocate, metal powders can burn. Tap a class to pick it out.')}</p>`,
     col:e=>hz(e)?HZ.K[hz(e).c][2]:null,val:e=>hz(e)?HZ.K[hz(e).c][lang==='hu'?5:4]:'—',dim:e=>hazF&&(!hz(e)||hz(e).c!==hazF)},
   mag:{key:()=>`<h2><span id="tt">${tTitle()}</span></h2><div class="range"><input id="t" type="range" min="0" max="1400" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[4,'Liquid helium'],[77,'Liquid nitrogen'],[195,'Dry ice'],[298,'Room'],[1043,'Iron loses its magnetism']].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div><div class="chips" id="mc">${magChips()}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Warmed past a certain temperature, every ferro- and antiferromagnet becomes paramagnetic; some rare earths order only in the cold. Tap a type to pick it out.')}</p>`,
     col:e=>{const m=magAt(e);return m?MAG[m][2]:null},val:e=>{const m=magAt(e);return m?tr(MAG[m][1]):'—'},dim:e=>magF&&magAt(e)!==magF},

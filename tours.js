@@ -333,6 +333,82 @@ window.TOURS=[
   ]
  },
  {
+  "lv": 1,
+  "en": "What is an atom like?",
+  "hu": "Milyen az atom?",
+  "steps": [
+   {
+    "h": "#view=cat",
+    "en": "About 2,400 years ago the Greek thinkers Leucippus and Democritus argued that matter cannot be cut up for ever: in the end you reach tiny pieces that cannot be divided, which they called atoms, from the Greek for uncuttable. It was an idea, not an experiment, and for two thousand years nobody could test it.",
+    "hu": "Nagyjából 2400 éve a görög Leukipposz és Démokritosz úgy érvelt, hogy az anyagot nem lehet a végtelenségig darabolni: végül olyan parányi részekhez jutunk, amelyek tovább nem oszthatók. Ezeket atomnak nevezték, a görög „oszthatatlan” szóból. Ez gondolat volt, nem kísérlet, és kétezer évig senki sem tudta ellenőrizni."
+   },
+   {
+    "h": "#view=mass",
+    "en": "In the early 1800s John Dalton turned the idea into chemistry. Every element is made of its own kind of atom, all alike, and atoms join in simple whole-number ratios to make compounds. Atoms are far too small to weigh one by one, but Dalton could compare how much of each element combines, and so worked out how heavy their atoms are compared with hydrogen. This view colours the elements by that relative atomic mass.",
+    "hu": "Az 1800-as évek elején John Dalton kémiát csinált ebből a gondolatból. Minden elem a saját fajta atomjaiból áll, ezek egyformák, és a vegyületekben egyszerű egész számú arányban kapcsolódnak. Az atomokat egyenként lemérni túl kicsik, de Dalton össze tudta hasonlítani, mennyi kapcsolódik az egyes elemekből, és így kiszámolta, hányszor nehezebbek az atomjaik a hidrogénénél. Ez a nézet a relatív atomtömeg szerint színezi az elemeket."
+   },
+   {
+    "h": "#view=cat",
+    "en": "In 1897 J. J. Thomson found that atoms are not uncuttable after all: every kind of atom can give off the same tiny, negatively charged particle, the electron. Since atoms are neutral overall, he pictured the electrons sitting in a ball of spread-out positive charge, like raisins in a pudding.",
+    "hu": "1897-ben J. J. Thomson rájött, hogy az atom mégsem oszthatatlan: minden atomból ugyanaz a parányi, negatív töltésű részecske, az elektron léphet ki. Mivel az atom kifelé semleges, Thomson úgy képzelte, hogy az elektronok egy szétterülő pozitív töltésű gömbben ülnek, mint mazsolák a pudingban."
+   },
+   {
+    "h": "#gold&view=photo",
+    "en": "Around 1909, in Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden fired fast, positively charged alpha particles at a very thin gold foil. Almost all went straight through, but a few bounced back, as if they had hit something tiny and heavy. In 1911 Rutherford explained it: nearly all the mass and all the positive charge sit in a tiny nucleus, about 100,000 times smaller than the atom, and the electrons move in the empty space around it. Its positive particles are protons; in 1932 James Chadwick found the neutrons beside them.",
+    "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors, pozitív töltésű alfa-részecskéket lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna. Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, amely nagyjából százezerszer kisebb az atomnál, az elektronok pedig a körülötte lévő üres térben mozognak. A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel."
+   },
+   {
+    "h": "#hydrogen&view=cat",
+    "en": "Why do the electrons not simply fall into the nucleus? In 1913 Niels Bohr proposed that an electron can only move on certain allowed paths, each with a fixed energy. It can jump between them, and then it takes in or gives out light of exactly the energy difference. That is why glowing hydrogen gives off only a few sharp colours. The drawing in the panel shows hydrogen's single electron on the first shell.",
+    "hu": "Miért nem zuhannak bele egyszerűen az elektronok az atommagba? Niels Bohr 1913-ban azt javasolta, hogy az elektron csak bizonyos megengedett pályákon mozoghat, mindegyiken meghatározott energiával. A pályák között ugorhat, és ilyenkor pontosan az energiakülönbségnek megfelelő fényt nyel el vagy bocsát ki. Ezért ad a izzó hidrogén csak néhány éles színt. A panel rajza a hidrogén egyetlen elektronját mutatja az első héjon.",
+    "sec": "atom"
+   },
+   {
+    "h": "#sodium&view=cat",
+    "en": "In bigger atoms the electrons fill shells one after the other, and each shell takes only so many. Sodium's 11 electrons sit as 2, 8 and 1. The lone outer electron is easy to lose, which is why sodium reacts so readily, and why all the elements of its column behave alike. Use the arrows in the panel to step through the elements and watch the shells fill.",
+    "hu": "A nagyobb atomokban az elektronok egymás után töltik fel a héjakat, és mindegyikbe csak bizonyos számú fér. A nátrium 11 elektronja 2, 8 és 1 elosztásban ül. A magányos külső elektront könnyű elveszíteni, ezért reagál a nátrium olyan szívesen, és ezért viselkednek hasonlóan az oszlopa elemei. A panel nyilaival lépkedj az elemeken, és figyeld, hogyan telnek meg a héjak.",
+    "sec": "atom"
+   },
+   {
+    "h": "#view=blk",
+    "en": "Bohr's picture explains a lot, but not everything: it works well only for hydrogen, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals, clouds that show where an electron is likely to be found. The tour “Orbitals: the quantum atom” at the intermediate level continues from here.",
+    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: igazán csak a hidrogénre működik, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a pályákat atompályákkal, úgynevezett orbitálokkal váltotta fel: ezek felhők, amelyek megmutatják, hol valószínű megtalálni az elektront. Innen az „Atompályák: a kvantumos atom” túra folytatja a középhaladó szinten."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What did the gold foil experiment show?",
+     "hu": "Mit mutatott ki az aranyfóliás kísérlet?"
+    },
+    "a": {
+     "en": "That an atom is mostly empty: nearly all its mass and positive charge sit in a tiny nucleus.",
+     "hu": "Hogy az atom nagyrészt üres: szinte az egész tömege és pozitív töltése egy parányi atommagban van."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does glowing hydrogen give off only certain colours?",
+     "hu": "Miért csak bizonyos színeket bocsát ki az izzó hidrogén?"
+    },
+    "a": {
+     "en": "Its electron can only have certain energies. When it jumps down, it gives off light of exactly the energy difference, so only a few colours appear.",
+     "hu": "Elektronjának csak bizonyos energiái lehetnek. Amikor lejjebb ugrik, pontosan az energiakülönbségnek megfelelő fényt bocsát ki, ezért csak néhány szín jelenik meg."
+    }
+   },
+   {
+    "q": {
+     "en": "How are sodium's 11 electrons arranged in shells, and why does that make it reactive?",
+     "hu": "Hogyan oszlik el a nátrium 11 elektronja a héjakon, és miért teszi ez reakcióképessé?"
+    },
+    "a": {
+     "en": "2, 8 and 1. The single outer electron is easily lost.",
+     "hu": "2, 8 és 1. Az egyetlen külső elektronját könnyen elveszíti."
+    }
+   }
+  ]
+ },
+ {
   "lv": 2,
   "en": "Why the table has this shape",
   "hu": "Miért ilyen alakú a táblázat?",
@@ -346,6 +422,11 @@ window.TOURS=[
     "h": "#view=blk&level=intermediate",
     "en": "Each shell is made of subshells, called s, p, d and f, which hold 2, 6, 10 and 14 electrons. Coloured by block, the table shows these widths: two columns of s, six of p, ten of d and fourteen of f. That is why it is wide in the middle. The two rows below are moved out to save space; in this layout each holds 15 elements, the 14 of the f block plus one neighbour (lanthanum or actinium) that is usually placed with them.",
     "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben 15 elem van: az f-mező 14 eleme és egy szomszéd (a lantán, illetve az aktínium), amelyet általában velük együtt szokás feltüntetni."
+   },
+   {
+    "h": "#view=blk&level=intermediate",
+    "en": "This rectangle is not the only possible shape. The elements form one long, unbroken sequence, so some people draw them as a spiral: in Theodor Benfey's spiral of 1964 hydrogen sits in the centre, each turn is a period, and the transition metals and lanthanides bulge out as loops. It shows that the table has no real edges, but groups are harder to read and it does not fit a page. Charles Janet's left-step table of about 1928 follows the order in which subshells fill and puts helium above beryllium. A 32-column table puts the two lower rows back in place, but is very wide.",
+    "hu": "Ez a téglalap nem az egyetlen lehetséges alak. Az elemek egyetlen hosszú, megszakítás nélküli sort alkotnak, ezért van, aki spirálként rajzolja őket: Theodor Benfey 1964-es spiráljának közepén a hidrogén áll, minden fordulat egy periódus, az átmenetifémek és a lantanoidák pedig hurokként kidudorodnak. Jól mutatja, hogy a táblázatnak nincsenek valódi szélei, de a csoportokat nehezebb leolvasni, és nem fér el egy lapon. Charles Janet 1928 körüli bal lépcsős táblázata az alhéjak feltöltődésének sorrendjét követi, és a héliumot a berillium fölé teszi. A 32 oszlopos táblázat visszateszi a helyére az alsó két sort, de nagyon széles."
    },
    {
     "h": "#view=ie&level=intermediate",
@@ -392,6 +473,105 @@ window.TOURS=[
     "a": {
      "en": "Helium, 2372 kJ/mol: its two electrons sit very close to the nucleus in a full shell.",
      "hu": "A héliumnak, 2372 kJ/mol: két elektronja egy telített héjon, nagyon közel ül az atommaghoz."
+    }
+   },
+   {
+    "q": {
+     "en": "What does a spiral periodic table show better than the usual one, and what does it show worse?",
+     "hu": "Mit mutat jobban egy spirál alakú periódusos rendszer a megszokottnál, és mit rosszabbul?"
+    },
+    "a": {
+     "en": "Better: that the elements form one unbroken sequence with no edges. Worse: the groups are harder to read, and it is awkward to print.",
+     "hu": "Jobban: hogy az elemek egyetlen, szélek nélküli folytonos sort alkotnak. Rosszabbul: a csoportokat nehezebb leolvasni, és nehéz kinyomtatni."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "en": "How the periodic table was found",
+  "hu": "Hogyan találták meg a periódusos rendszert?",
+  "steps": [
+   {
+    "h": "#strontium&view=year&year=1829&level=intermediate",
+    "en": "Long before Mendeleev, chemists noticed patterns. From 1817 Johann Döbereiner found groups of three similar elements, triads, in which the middle one has about the average atomic weight of the other two: calcium, strontium and barium, or chlorine, bromine and iodine. The slider shows how few elements were known then.",
+    "hu": "Jóval Mengyelejev előtt is észrevettek mintázatokat a vegyészek. Johann Döbereiner 1817-től három hasonló elemből álló csoportokat, triádokat talált, amelyekben a középső atomtömege nagyjából a másik kettő átlaga: kalcium, stroncium és bárium, vagy klór, bróm és jód. A csúszka mutatja, milyen kevés elemet ismertek akkor."
+   },
+   {
+    "h": "#view=mass&level=intermediate",
+    "en": "But what were the atomic weights? Atoms cannot be weighed one by one, so chemists compared the masses that combine. That only works if you know the formula: is water HO or H₂O? Amedeo Avogadro had argued in 1811 that equal volumes of gases hold equal numbers of particles, but he was mostly ignored. At the first international chemistry congress, in Karlsruhe in 1860, Stanislao Cannizzaro showed how his idea gives a consistent set of atomic weights; for metals, the heat needed to warm them (the rule of Dulong and Petit) helped. Both Lothar Meyer and Mendeleev were there.",
+    "hu": "De mekkorák voltak az atomtömegek? Az atomokat nem lehet egyenként lemérni, ezért a vegyészek a kapcsolódó tömegeket hasonlították össze. Ez csak akkor működik, ha ismerjük a képletet: HO vagy H₂O a víz? Amedeo Avogadro már 1811-ben azt állította, hogy azonos térfogatú gázokban ugyanannyi részecske van, de alig figyeltek rá. Az első nemzetközi kémiai kongresszuson, Karlsruhéban 1860-ban Stanislao Cannizzaro megmutatta, hogyan ad ez az ötlet egységes atomtömegeket; a fémeknél a melegítésükhöz szükséges hő (Dulong és Petit szabálya) segített. Lothar Meyer és Mengyelejev is ott volt."
+   },
+   {
+    "h": "#view=year&year=1865&level=intermediate",
+    "en": "With reliable atomic weights the repetition became visible. In 1862 Alexandre-Émile Béguyer de Chancourtois wrote the elements in order on a spiral round a cylinder, his telluric screw, and similar elements lined up one above the other. In 1865 John Newlands noted that every eighth element resembles the first, like the octaves in music; the Chemical Society refused to publish his paper and one member asked whether he had tried alphabetical order.",
+    "hu": "Megbízható atomtömegekkel láthatóvá vált az ismétlődés. 1862-ben Alexandre-Émile Béguyer de Chancourtois sorban egy henger köré tekeredő spirálra írta az elemeket, ez volt a „tellurikus csavar”, és a hasonló elemek egymás fölé kerültek. 1865-ben John Newlands észrevette, hogy minden nyolcadik elem hasonlít az elsőre, mint a zenei oktávok; a londoni Kémiai Társaság nem közölte a dolgozatát, és egyik tagja megkérdezte, próbálta-e már ábécérendben."
+   },
+   {
+    "h": "#tellurium&view=year&year=1869&level=intermediate",
+    "en": "In 1869 Dmitri Mendeleev put the elements in order of atomic weight and broke the list into rows so that similar elements stood together. He trusted the chemistry more than the numbers: he put tellurium before iodine although it seemed heavier, because iodine clearly belongs with chlorine and bromine. And where nothing fitted, he left a gap.",
+    "hu": "1869-ben Dmitrij Mengyelejev atomtömeg szerint sorba rendezte az elemeket, és úgy tördelte sorokra a listát, hogy a hasonló elemek egymás alá kerüljenek. Jobban bízott a kémiában, mint a számokban: a tellúrt a jód elé tette, pedig nehezebbnek látszott, mert a jód egyértelműen a klórhoz és a brómhoz tartozik. Ahol pedig semmi sem illett a helyre, ott üresen hagyta."
+   },
+   {
+    "h": "#germanium&view=year&year=1886&level=intermediate",
+    "en": "The gaps were predictions. Mendeleev described the missing elements eka-aluminium, eka-boron and eka-silicon, with their weights, densities and compounds. Gallium was found in 1875, scandium in 1879 and germanium in 1886, and they matched his descriptions closely. That convinced the chemists. Lothar Meyer had found the same order independently; his curve of atomic volumes, from 1870, is in the tour Atoms large and small.",
+    "hu": "Az üres helyek jóslatok voltak. Mengyelejev leírta a hiányzó eka-alumíniumot, eka-bórt és eka-szilíciumot, a tömegükkel, sűrűségükkel és vegyületeikkel együtt. A galliumot 1875-ben, a szkandiumot 1879-ben, a germániumot 1886-ban fedezték fel, és szorosan egyeztek a leírásaival. Ez győzte meg a vegyészeket. Lothar Meyer tőle függetlenül ugyanerre a sorrendre jutott; 1870-es atomtérfogat-görbéje a „Nagy és kicsi atomok” túrában szerepel."
+   },
+   {
+    "h": "#argon&view=year&year=1898&level=intermediate",
+    "en": "Some surprises did not fit any gap at all. In 1894 Lord Rayleigh and William Ramsay found argon in air, and within a few years helium, neon, krypton and xenon followed. They formed a whole new column, the noble gases, which slotted in neatly at the end of each row.",
+    "hu": "Néhány meglepetés egyik üres helyre sem illett. 1894-ben Lord Rayleigh és William Ramsay argont talált a levegőben, és néhány éven belül követte a hélium, a neon, a kripton és a xenon. Egy egész új oszlopot alkottak, a nemesgázokét, amely szépen beillett minden sor végére."
+   },
+   {
+    "h": "#cobalt&view=cat&level=intermediate",
+    "en": "What does the order really count? In 1913 Henry Moseley measured the X-rays that each element gives off when hit by electrons. The square root of their frequency rose in even steps from element to element: the place in the table, the atomic number, is a real physical quantity, the charge of the nucleus, the number of protons. It settled the swapped pairs (cobalt before nickel, argon before potassium, tellurium before iodine) and showed exactly which elements were still missing.",
+    "hu": "Mit számol valójában a sorrend? Henry Moseley 1913-ban megmérte, milyen röntgensugárzást bocsát ki az egyes elemek elektronokkal bombázva. A frekvencia négyzetgyöke elemről elemre egyenletes lépésekben nőtt: a táblázatbeli hely, a rendszám valódi fizikai mennyiség, az atommag töltése, a protonok száma. Ez rendezte a felcserélt párokat (kobalt a nikkel előtt, argon a kálium előtt, tellúr a jód előtt), és pontosan megmutatta, mely elemek hiányoznak még."
+   },
+   {
+    "h": "#uranium&view=cat&level=intermediate",
+    "en": "The last big change came in 1944–45. Glenn Seaborg proposed that actinium and the elements after it, including thorium and uranium, form a second series like the lanthanides, instead of sitting under hafnium and tungsten. That is why two rows stand below the table today. Since then new elements have filled the seventh row; its last four got their names in 2016.",
+    "hu": "Az utolsó nagy változás 1944–45-ben jött. Glenn Seaborg azt javasolta, hogy az aktínium és az utána következő elemek, köztük a tórium és az urán, a lantanoidákhoz hasonló második sorozatot alkotnak, és nem a hafnium és a volfrám alatt a helyük. Ezért áll ma két sor a táblázat alatt. Azóta az új elemek feltöltötték a hetedik sort; utolsó négy eleme 2016-ban kapott nevet."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why did Mendeleev leave gaps in his table?",
+     "hu": "Miért hagyott üres helyeket Mengyelejev a táblázatában?"
+    },
+    "a": {
+     "en": "Because no known element fitted there. He predicted that undiscovered elements would fill them, and gallium, scandium and germanium did.",
+     "hu": "Mert egyik ismert elem sem illett oda. Megjósolta, hogy felfedezetlen elemek töltik majd ki őket, és a gallium, a szkandium és a germánium ki is töltötte."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does tellurium come before iodine, although it is heavier?",
+     "hu": "Miért áll a tellúr a jód előtt, pedig nehezebb?"
+    },
+    "a": {
+     "en": "The order counts protons, not mass: tellurium has 52, iodine 53. Mendeleev placed them by their chemistry; Moseley's atomic numbers proved him right.",
+     "hu": "A sorrend a protonokat számolja, nem a tömeget: a tellúrnak 52, a jódnak 53 van. Mengyelejev a kémiájuk alapján rakta őket így, és Moseley rendszámai igazolták."
+    }
+   },
+   {
+    "q": {
+     "en": "Why did chemists need Avogadro's idea to find atomic weights?",
+     "hu": "Miért kellett Avogadro ötlete az atomtömegek meghatározásához?"
+    },
+    "a": {
+     "en": "Combining masses give atomic weights only if the formula is known. Equal numbers of particles in equal gas volumes let them work out formulas such as H₂O.",
+     "hu": "A kapcsolódó tömegekből csak akkor jön ki az atomtömeg, ha ismerjük a képletet. Az, hogy azonos térfogatú gázokban ugyanannyi részecske van, lehetővé tette az olyan képletek meghatározását, mint a H₂O."
+    }
+   },
+   {
+    "q": {
+     "en": "What did Moseley measure, and what did it show?",
+     "hu": "Mit mért Moseley, és mit mutatott ki vele?"
+    },
+    "a": {
+     "en": "The frequencies of the X-rays the elements give off. They showed that the atomic number is the charge of the nucleus.",
+     "hu": "Az elemek által kibocsátott röntgensugárzás frekvenciáját. Kiderült belőle, hogy a rendszám az atommag töltése."
     }
    }
   ]
@@ -810,6 +990,92 @@ window.TOURS=[
     "a": {
      "en": "Its Curie temperature is about 20 °C. Below it the atomic magnets stay lined up and the metal is ferromagnetic; above it heat scrambles them and it is only paramagnetic.",
      "hu": "A Curie-hőmérséklete nagyjából 20 °C. Ez alatt az atomi mágnesek egy irányban maradnak, és a fém ferromágneses; fölötte a hő összekeveri őket, és csak paramágneses."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "en": "Orbitals: the quantum atom",
+  "hu": "Atompályák: a kvantumos atom",
+  "steps": [
+   {
+    "h": "#hydrogen&view=blk&level=intermediate&orbital=1s",
+    "en": "In quantum mechanics, from 1925 onwards (Heisenberg, Schrödinger), an electron has no exact path. It is described by a wave, and the square of the wave tells how likely the electron is to be found at each place. Such a pattern is an orbital. The picture shows hydrogen's 1s orbital as a cloud: each dot is one place where the electron could be found, and the denser the dots, the likelier.",
+    "hu": "A kvantummechanikában, 1925-től (Heisenberg, Schrödinger), az elektronnak nincs pontos pályája. Egy hullám írja le, és a hullám négyzete megmondja, mekkora eséllyel találjuk az elektront az egyes helyeken. Ezt a mintázatot nevezzük atompályának vagy orbitálnak. A kép a hidrogén 1s pályáját mutatja felhőként: minden pont egy hely, ahol az elektron előfordulhat, és minél sűrűbbek a pontok, annál valószínűbb.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#hydrogen&view=blk&level=intermediate&orbital=1s",
+    "en": "The graph below the cloud shows the chance of finding the electron at each distance from the nucleus. For hydrogen's 1s orbital it peaks at about 53 pm, exactly the radius of Bohr's first orbit: Bohr's number survives, but now as the most likely distance, not a fixed track. You can also drag the cloud to turn it; a 1s orbital looks the same from every side.",
+    "hu": "A felhő alatti grafikon azt mutatja, mekkora eséllyel van az elektron az atommagtól különböző távolságokban. A hidrogén 1s pályájánál nagyjából 53 pm-nél van a csúcs, pontosan Bohr első pályájának sugaránál: Bohr száma megmarad, de most a legvalószínűbb távolságként, nem rögzített pályaként. A felhőt meg is foghatod és elforgathatod; az 1s pálya minden irányból ugyanolyan.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#hydrogen&view=blk&level=intermediate&orbital=2s",
+    "en": "The 2s orbital is also a sphere, but with a shell inside it where the wave changes sign: orange on one side, blue on the other. Where the two meet, the wave is zero and the electron is never found. Such a place is called a node. In the distance graph it shows as a dip right down to zero.",
+    "hu": "A 2s pálya is gömb, de belül van egy héj, ahol a hullám előjelet vált: az egyik oldalon narancs, a másikon kék. Ahol a kettő találkozik, a hullám nulla, ott az elektron soha nem található. Az ilyen helyet csomópontnak (csomófelületnek) nevezzük. A távolsággrafikonon ez egy egészen nulláig érő mélyedés.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#hydrogen&view=blk&level=intermediate&orbital=2p",
+    "en": "A 2p orbital has two lobes, one positive and one negative, with a flat node between them through the nucleus. There are three of them, pointing along x, y and z; switch between them with the buttons below the picture, and drag the cloud to see that they are the same shape turned in space.",
+    "hu": "A 2p pályának két lebenye van, egy pozitív és egy negatív, köztük az atommagon átmenő sík csomófelülettel. Három ilyen pálya van, az x, y és z irány mentén; a kép alatti gombokkal válthatsz köztük, és a felhő forgatásával láthatod, hogy ugyanaz az alak, csak térben elfordítva.",
+    "sec": "quantum",
+    "act": "#qa1"
+   },
+   {
+    "h": "#iron&view=blk&level=intermediate&orbital=3d",
+    "en": "The d orbitals, here iron's 3d, have two nodes through the nucleus. Four of the five look like four-leaf clovers in different orientations; the fifth, z², has two lobes along z and a ring around the middle, with cone-shaped nodes between them. Iron's partly filled 3d orbitals are where its colourful compounds and its magnetism come from.",
+    "hu": "A d-pályáknak, itt a vas 3d pályájának, két csomófelülete megy át az atommagon. Az öt közül négy különböző állású négylevelű lóherére hasonlít; az ötödik, a z², két lebenyből áll a z tengely mentén és egy gyűrűből középen, köztük kúp alakú csomófelületekkel. A vas részben betöltött 3d pályáiból erednek színes vegyületei és a mágnessége is.",
+    "sec": "quantum",
+    "act": "#qa0"
+   },
+   {
+    "h": "#view=blk&level=intermediate",
+    "en": "Three numbers label every orbital: the shell n (1, 2, 3 …), the type l (s, p, d, f) and its orientation. A subshell of type s has 1 orbital, p has 3, d has 5 and f has 7, and each orbital holds at most two electrons with opposite spins. That gives 2, 6, 10 and 14, the widths of the blocks in this view. An orbital has n − 1 nodes in all: l of them pass through the nucleus, the rest are spheres.",
+    "hu": "Minden pályát három szám jellemez: a héj n (1, 2, 3 …), a típus l (s, p, d, f) és a térbeli állása. Egy s-alhéjnak 1 pályája van, a p-nek 3, a d-nek 5, az f-nek 7, és minden pályán legfeljebb két, ellentétes spinű elektron fér el. Ez adja a 2, 6, 10 és 14 elektront, vagyis a mezők szélességét ebben a nézetben. Egy pályának összesen n − 1 csomófelülete van: ebből l megy át az atommagon, a többi gömb."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What does a dense region of dots in an orbital picture mean?",
+     "hu": "Mit jelent, ha egy pályaképen sűrűek a pontok?"
+    },
+    "a": {
+     "en": "The electron is likely to be found there. The picture shows chances, not a path.",
+     "hu": "Ott valószínű megtalálni az elektront. A kép esélyeket mutat, nem pályát."
+    }
+   },
+   {
+    "q": {
+     "en": "How many nodes does a 3p orbital have, and of which kind?",
+     "hu": "Hány csomófelülete van egy 3p pályának, és milyenek?"
+    },
+    "a": {
+     "en": "Two in all (n − 1): one flat node through the nucleus (l = 1) and one spherical node.",
+     "hu": "Összesen kettő (n − 1): egy sík az atommagon át (l = 1) és egy gömb alakú."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can the second shell hold eight electrons?",
+     "hu": "Miért fér nyolc elektron a második héjra?"
+    },
+    "a": {
+     "en": "It has one 2s and three 2p orbitals, four in all, and each takes two electrons.",
+     "hu": "Egy 2s és három 2p pályája van, összesen négy, és mindegyikre két elektron fér."
+    }
+   },
+   {
+    "q": {
+     "en": "Which number from Bohr's model survives, and how?",
+     "hu": "Bohr modelljének melyik száma marad meg, és milyen formában?"
+    },
+    "a": {
+     "en": "The radius of his first orbit, about 53 pm: in hydrogen's 1s orbital it is the most likely distance of the electron.",
+     "hu": "Az első pálya sugara, nagyjából 53 pm: a hidrogén 1s pályáján ez az elektron legvalószínűbb távolsága."
     }
    }
   ]
