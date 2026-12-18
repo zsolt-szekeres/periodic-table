@@ -247,7 +247,7 @@ window.HU_UI={
 'same liquid':'ugyanaz a folyadék',
 'sublimes at {0}':'szublimál: {0}',
 'sublimes at {0}; melts only under pressure':'szublimál: {0}; csak nyomás alatt olvad meg',
-'Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.':'A ritkább módosulatok értékei: Wikipédia. A gondolatjel azt jelenti, hogy nem ismert, vagy hogy a módosulat előbb átalakul egy másikká.',
+'Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there. Many other elements also have more than one solid form, especially at other temperatures and at high pressure; only the best-known forms are shown here.':'A ritkább módosulatok értékei: Wikipédia. A gondolatjel azt jelenti, hogy nem ismert, vagy hogy a módosulat előbb átalakul egy másikká. Sok más elemnek is van több szilárd formája, főleg más hőmérsékleten és nagy nyomáson; itt csak a legismertebbek szerepelnek.',
 'turns into graphite when strongly heated without air':'levegő nélkül erősen hevítve grafittá alakul',
 'oxygen (O₂)':'oxigén (O₂)',
 'ozone (O₃)':'ózon (O₃)',

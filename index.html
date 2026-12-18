@@ -298,8 +298,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=bae4742e"></script>
-<script src="about.js?v=04da2149"></script>
+<script src="hu.js?v=4c71a8f0"></script>
+<script src="about.js?v=a4775814"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -1051,7 +1051,7 @@ const tileNotes=e=>[['mp','Melting point tile'],['bp','Boiling point tile'],['de
 function formsTable(e){
   const F=FORMS[e.s];if(!F)return'';const T=(v,k)=>formCell(e,v,k);
   return`<div class="forms"><h4>${tr('The forms compared')}</h4><table><thead><tr><th>${tr('Form')}</th><th>${tr('Melts')}</th><th>${tr('Boils')}</th><th>${tr('Density')}</th></tr></thead><tbody>${F.map(r=>`<tr><th>${tr(r[0])}</th><td>${T(r[1],'mp')}</td><td>${T(r[2],'bp')}</td><td>${T(r[3],'d')}</td></tr>`).join('')}</tbody></table>
-  ${tileNotes(e)}<p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there.')}</p></div>`;
+  ${tileNotes(e)}<p class="note">${tr('Values of the less common forms: Wikipedia. A dash means not known, or that the form changes into another before it gets there. Many other elements also have more than one solid form, especially at other temperatures and at high pressure; only the best-known forms are shown here.')}</p></div>`;
 }
 // the same for specific heat, conductivity and magnetism
 const FORM2={
