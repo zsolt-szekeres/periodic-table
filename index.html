@@ -32,6 +32,11 @@ header .made{font-size:14px}
 #modepick select{flex:1;font:500 16px Figtree,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 @media(max-width:700px){#modes{display:none}#modepick{display:flex}#nores{order:3}}
 #share{min-height:44px;border-radius:12px;font-size:14px}
+#tourB{min-height:44px;border-radius:12px;font-size:14px}
+#tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
+#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
+#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}
+
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4b7bff;outline-offset:2px}
@@ -254,6 +259,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
   <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Beginner</button><button data-lv="2" data-i>Intermediate</button><button data-lv="3" data-i>Advanced</button></div>
+  <button type="button" class="sm" id="tourB" data-i>Guided tours</button>
   <button type="button" class="sm" id="share" data-i>Copy link</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
@@ -275,6 +281,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <main>
   <div class="wrap"><section id="ana" hidden></section><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
+  <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
   <section id="sto" role="dialog" aria-labelledby="stoH" tabindex="-1" hidden></section>
 </main>
 <div id="tip" role="tooltip" hidden></div>
@@ -282,7 +289,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=16174f29"></script>
+<script src="hu.js?v=0957ada0"></script>
 <script src="about.js?v=4d64b5ec"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -301,6 +308,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
+<script src="tours.js?v=52727470"></script>
 <script src="analysis.js?v=d73e8d15"></script>
 <script>
 {
@@ -1337,6 +1345,31 @@ $('share').addEventListener('click',async()=>{
   if(!ok)return void prompt(tr('Copy this link:'),u);
   b.textContent=tr('Link copied');$('noresT').textContent=tr('Link copied');setTimeout(()=>{b.textContent=tr('Copy link');$('noresT').textContent=''},2000);
 });
+// guided tours: a small card that steps through views by changing the address
+let tour=null; // [tour index or -1 for the list, step]
+function tourDraw(){
+  const c=$('tour');if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
+  const x=`<button class="sm tx" id="tourX" aria-label="${tr('Close')}">✕</button>`;
+  if(tour[0]<0)c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, a few steps each.')}</p><ul class="tl">${T.map((t,i)=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('')}</ul>`;
+  else{const t=T[tour[0]],n=t.steps.length,s=tour[1],last=s===n;
+    c.innerHTML=`${x}<p class="tn">${esc(t[L])} · ${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="sr">${esc(t[L])}</h2>
+    ${last?`<p>${esc(t.q[L])}</p><p class="ans" id="tourA" hidden>${esc(t.a[L])}</p>`:`<p>${esc(t.steps[s][L])}</p>`}
+    <div class="tr"><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button>${last?`<button class="sm" id="tourS">${tr('Show answer')}</button><button class="sm" id="tourN">${tr('Finish')}</button>`:`<button class="sm" id="tourN">${tr('Next')}</button>`}</div>`}
+  $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};
+  c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
+  const P=$('tourP'),N=$('tourN'),S=$('tourS');
+  if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());
+  if(N)N.onclick=()=>{const t=window.TOURS[tour[0]];if(tour[1]<t.steps.length)tourGo(tour[0],tour[1]+1);else{tour=null;tourDraw();$('tourB').focus()}};
+  if(S)S.onclick=()=>{$('tourA').hidden=false;S.remove()};
+  if(foc)(N||c.querySelector('[data-t]')||$('tourX')).focus({preventScroll:true});
+}
+function tourGo(i,s){
+  tour=[i,s];const t=window.TOURS[i];
+  if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
+  tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
+}
+$('tourB').addEventListener('click',()=>{tour=tour?null:[-1,0];tourDraw();if(tour)$('tour').querySelector('[data-t]').focus()});
+document.addEventListener('keydown',v=>{if(v.key==='Escape'&&tour&&$('tour').contains(document.activeElement)){tour=null;tourDraw();$('tourB').focus()}});
 $('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
 function setLang(l){
@@ -1353,7 +1386,7 @@ function setLang(l){
   pt.setAttribute('aria-label',tr('Periodic table'));$('modes').setAttribute('aria-label',tr('Colour by'));$('lang').setAttribute('aria-label',tr('Language'));
   for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang);
   $('cl').innerHTML=E.flatMap(e=>(PH[e.s]||[]).map(p=>`<li>${e.name}: ${esc(capt(e,p))}. <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(tr(p.by))}, ${esc(tr(p.lic))}</a></li>`)).join('');
-  drawKey();paint();show();
+  drawKey();paint();show();tourDraw();
 }
 $('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l)}catch(x){}setLang(b.dataset.l)});
 fromHash();if(need(mode)>level)mode='cat';setLang(lang);
