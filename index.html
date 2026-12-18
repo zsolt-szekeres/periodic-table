@@ -34,6 +34,10 @@ header .made{font-size:14px}
 #share{min-height:44px;border-radius:12px;font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
 #tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
+#pz{position:fixed;right:16px;top:76px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
+#pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:40px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#pz .pzt [aria-pressed=true]{background:var(--ink);color:var(--bg)}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
+.tile.pzm{outline:3px dashed #15803d;outline-offset:1px}.tile.pzok{outline:4px solid #15803d;outline-offset:1px}.tile.pzno{outline:4px solid #c0392b;outline-offset:1px}.tile[data-pzn]::after{content:attr(data-pzn);position:absolute;top:1px;right:4px;font-weight:800;font-size:15px;color:#15803d}
+@media(max-width:700px){#pz{top:auto!important;bottom:16px!important;left:16px!important;right:16px!important;width:auto;max-height:42vh}}
 #tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:70px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
 #tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
@@ -246,7 +250,7 @@ header{padding:14px 16px 6px;gap:8px 16px;align-items:center}header>div:first-ch
 #modes{display:block;padding:4px;border-radius:0 0 12px 12px}.mg{display:none;padding:0;margin:0;border:0}.mg.on{display:block}.mg>span{display:none}.mg>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mg button{flex:none;white-space:nowrap}
 main{padding:6px 16px 28px;gap:16px}#pt,#trend{min-width:680px}.tile{padding:3px}.wrap{padding:4px 0 8px}#trend{margin-top:14px}#credits,#about{padding-left:16px;padding-right:16px}}
 @media(min-width:1080px) and (max-width:1400px){main{grid-template-columns:minmax(0,1fr) clamp(320px,30vw,400px)}aside{padding:16px}.sn{top:-16px;margin:0 -16px;padding:2px 6px}.sn button{padding:0 3px}header .made{order:3;width:100%}.tools{justify-content:flex-end}.tools #q{flex:0 1 230px}}
-@media(min-width:701px) and (max-width:1079px){header .made{flex:1 1 300px}.tools{width:100%}.wrap{display:contents}#ana{order:0;margin:0}#pt{order:1}#trend{order:3;margin-top:4px}
+@media(min-width:701px) and (max-width:1079px){header .made{flex:1 1 300px}.tools{width:100%;flex-wrap:wrap}.tools #q{flex:1 1 200px}.wrap{display:contents}#ana{order:0;margin:0}#pt{order:1}#trend{order:3;margin-top:4px}
 aside{order:2;position:sticky;top:8px;height:max(460px,calc(100vh - 56vw - 60px));height:max(460px,calc(100dvh - 56vw - 60px));max-height:none;overscroll-behavior:auto;align-content:start;grid-auto-rows:max-content}
 #info>section:nth-child(3){grid-area:3/1}#info>section:has(>.phases){grid-area:4/1}#info>.props{grid-area:3/2/span 2}#info:not(:has(>.lattice))>.props{grid-row:3/span 3}#info>.atom{grid-area:5/1}#info>.lattice{grid-area:5/2}
 #info>.props>dl{grid-template-columns:fit-content(46%) minmax(0,1fr)}.iso svg{max-width:560px}.mg>div{gap:0;flex-wrap:wrap}.mg button{padding:0 7px}.hero img{max-height:300px}.big .bt{width:76px;height:82px;padding:6px 8px}.big .bt b{font-size:34px}aside{gap:16px;padding:16px 18px}.sn{top:-16px}}
@@ -263,7 +267,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
   <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Beginner</button><button data-lv="2" data-i>Intermediate</button><button data-lv="3" data-i>Advanced</button></div>
-  <button type="button" class="sm" id="tourB" data-i>Guided tours</button>
+  <button type="button" class="sm" id="tourB" data-i>Guided tours</button><button type="button" class="sm" id="pzB" data-i>Puzzles</button>
   <button type="button" class="sm" id="share" data-i>Copy link</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
@@ -286,6 +290,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <div class="wrap"><section id="ana" hidden></section><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
   <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
+  <div id="pz" role="dialog" aria-labelledby="pzH" hidden></div>
   <section id="sto" role="dialog" aria-labelledby="stoH" tabindex="-1" hidden></section>
 </main>
 <div id="tip" role="tooltip" hidden></div>
@@ -293,7 +298,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=9c236f5a"></script>
+<script src="hu.js?v=bae4742e"></script>
 <script src="about.js?v=04da2149"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1311,7 +1316,7 @@ pt.addEventListener('pointerover',ev=>{
   trendMark(+t.dataset.z-1);tileTip(E[+t.dataset.z-1],t);
 });
 pt.addEventListener('pointerout',ev=>{if(ev.pointerType==='mouse'&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest('.tile'))){$('tip').hidden=true;trendMark(null)}});
-pt.addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(t)pick(+t.dataset.z)});
+pt.addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(t&&!(typeof pz!=='undefined'&&pz&&pzClick(+t.dataset.z)))pick(+t.dataset.z)});
 pt.addEventListener('keydown',ev=>{
   const t=ev.target.closest('.tile');if(!t)return;
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];if(!d)return;
@@ -1450,6 +1455,7 @@ function tourDraw(){
   tourPlace();
 }
 function tourGo(i,s){
+  if(pz){pz=null;pzDraw()}
   // a tour starts clean, and a step that names no element shows none
   const t=window.TOURS[i];if(s===0||(s<t.steps.length&&!/^#[^&=]+&/.test(t.steps[s].h))){sel=0;hero=al=isoSel=null;lv=0;stoOpen=false}
   if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false;T=298;tourMin=false}
@@ -1458,7 +1464,84 @@ function tourGo(i,s){
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.click();tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
 }
-$('tourB').addEventListener('click',()=>{tour=tour?null:[-1,0];tourDraw();if(tour)$('tour').querySelector('[data-t]').focus()});
+// ===== Puzzles: questions answered by clicking a tile, generated from the page's own data =====
+let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
+const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest']];
+const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
+const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
+const PZ={
+ who(){
+  const e=rp(E.filter(e=>e.z<=86&&!(e.z>=58&&e.z<=71)&&e.grp));
+  const D=DAILY[e.s],d=D&&rp(D);
+  return{z:e.z,text:tr('Which element is it? Each wrong guess gives you a new clue.'),clues:[
+   tr('At room temperature: {0}. Type: {1}.',tr(state(e,298)),tr(CATS[e.cat]).toLowerCase()),
+   d?tr('One of its compounds: {0}, {1}.',chem(d[0]),lang==='hu'?d[2]:d[1]):e.yr<=0?tr('It has been known since ancient times.'):tr('It was discovered in {0}.',e.yr),
+   tr('Period {0}, group {1}.',e.per,e.grp)],shown:1,why:tr('It is {0}.',nm(e))};
+ },
+ part(){
+  const k=rp(['an','sum','ion','mono']);
+  if(k==='an'){const e=rp(E.filter(e=>e.z<=83&&stab(e))),i=rp(ISO[e.z-1].filter(i=>i.t==null)),N=i.a-e.z;
+   return{z:e.z,text:tr('A stable atom has {0} nucleons (protons and neutrons), {1} of them neutrons. Which element is it?',i.a,N),why:tr('{0} − {1} = {2} protons: {3}.',i.a,N,e.z,nm(e))}}
+  if(k==='sum'){const e=rp(E.filter(e=>e.z>1&&e.z<=54&&stab(e))),i=isoBest(e),N=i.a-e.z,S=2*e.z+N;
+   return{z:e.z,text:tr('A neutral atom of the most common isotope has {0} particles in all (protons, neutrons and electrons), {1} of them neutrons. Which element is it?',S,N),why:tr('Protons and electrons are equal in number: ({0} − {1}) ÷ 2 = {2}: {3}.',S,N,e.z,nm(e))}}
+  if(k==='ion'){const[s,q]=rp([['Li',1],['Na',1],['K',1],['Rb',1],['Cs',1],['Be',2],['Mg',2],['Ca',2],['Sr',2],['Ba',2],['Al',3],['N',-3],['O',-2],['S',-2],['F',-1],['Cl',-1],['Br',-1],['I',-1]]),z=zOf(s),n=z-q,qs=`${Math.abs(q)}${q>0?'+':'−'}`;
+   return{z,text:tr('An ion with charge {0} has {1} electrons, as many as an atom of {2}. Which element formed it?',qs,n,nm(E[n-1])),why:tr('With charge {0} it has {1} protons: {2}.',qs,z,nm(E[z-1]))}}
+  const M=E.filter(e=>e.z<=83&&stab(e)===1).map(e=>({e,N:ISO[e.z-1].find(i=>i.t==null).a-e.z})),U=M.filter(m=>M.filter(o=>o.N===m.N).length===1),{e,N}=rp(U),A=N+e.z;
+  return{z:e.z,text:tr('This element has only one stable isotope, and it has {0} neutrons. Which element is it? (The atomic mass on the tile is close to the number of nucleons.)',N),why:tr('Its mass number is {0}; {0} − {1} = {2} protons: {3}.',A,N,e.z,nm(e))};
+ },
+ decay(){
+  const L=[['U',238],['Th',234],['Ra',226],['Rn',222],['Po',210],['C',14],['Sr',90],['Cs',137],['I',131],['Co',60],['H',3],['Pu',239],['Am',241],['Th',232],['U',235],['Tc',99],['P',32],['Pb',210],['K',40]]
+   .map(([s,a])=>{const z=zOf(s),i=ISO[z-1].find(i=>i.a===a);if(!i||!i.d.length)return null;const k=i.d.reduce((x,y)=>(y[1]??0)>(x[1]??0)?y:x)[0];return'ab'.includes(k)?{z,a,k}:null}).filter(Boolean);
+  const{z,a,k}=rp(L),dz=DEC[k][2],da=DEC[k][3],e=E[z-1],f=E[z+dz-1];
+  return{z:z+dz,mark:[z],text:tr('{0}-{1} undergoes {2}. Which element does it become?',e.name,a,tr(DEC[k][0])),hint:tr(k==='a'?'In α decay the nucleus gives off 2 protons and 2 neutrons.':'In β⁻ decay a neutron in the nucleus turns into a proton.'),why:tr('Atomic number {0} → {1}, mass number {2} → {3}: {4}-{3}.',z,z+dz,a,a+da,nm(f))};
+ },
+ rank(){
+  const P=[['dens','Density',e=>e.d],['mp','Melting point',e=>e.mp],['mass','Relative atomic mass',e=>parseFloat(e.mass)],...(level>1?[['rad','Covalent radius',e=>e.rad],['en','Electronegativity',e=>e.en],['ie','Ionisation energy',e=>e.ie]]:[])];
+  for(let n=0;n<200;n++){const[k,name,g]=rp(P);let S;
+   if(Math.random()<.5){const G=rp([1,2,13,14,15,16,17]),c=E.filter(e=>e.grp===G&&e.z<=86),o=ri(Math.max(1,c.length-3));S=c.slice(o,o+4)}
+   else{const p=rp([2,3,4,5]),c=E.filter(e=>e.per===p&&e.y<=7&&(e.grp<=2||e.grp>=13));S=[...c].sort(()=>Math.random()-.5).slice(0,4)}
+   if(S.length<4)continue;const v=S.map(g);if(v.some(x=>x==null||isNaN(x))||new Set(v).size<4||S.some(e=>estV(k,e)))continue;
+   const ord=[...S].sort((a,b)=>g(a)-g(b)),sh=[...S].sort(()=>Math.random()-.5);
+   return{rank:ord.map(e=>e.z),mark:sh.map(e=>e.z),view:k,text:tr('Click them in order, from the smallest to the largest value. Property: {0}. Elements: {1}.',tr(name),sh.map(e=>e.s).join(', ')),why:ord.map(e=>`${e.s} ${MODES[k].val(e)}${UNIT[k]||''}`).join(' < ')}}
+ }};
+function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
+  (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
+function pzNew(){const t=pz.t==='mix'?rp(['who','part','decay','rank']):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
+function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
+function pzClick(z){
+  if(!pz||!pz.q||pz.q.done)return false;const q=pz.q;
+  if(q.rank){if(!q.mark.includes(z)){pz.msg=tr('Pick one of the four marked elements.');pzDraw();return true}if(q.got.includes(z))return true;
+    q.got.push(z);if(q.rank[q.got.length-1]!==z)pzEnd(false);else if(q.got.length===4)pzEnd(true);else pz.msg='';pzDraw();return true}
+  if(z===q.z){pzEnd(true);pzDraw();return true}
+  q.tries++;const t=tiles[z-1];t.classList.add('pzno');setTimeout(()=>t.classList.remove('pzno'),900);
+  if(q.clues&&q.shown<q.clues.length)q.shown++;
+  if(q.tries>=4){pzEnd(false);pz.msg=tr('Not quite.')+' '+pz.msg}else pz.msg=tr('Not {0}. Try again.',nm(E[z-1]))+(q.hint&&q.tries===1?' '+q.hint:'');
+  pzDraw();return true}
+function pzDraw(){
+  const c=$('pz');if(!pz){c.hidden=true;pzTiles();return}c.hidden=false;const q=pz.q,foc=c.contains(document.activeElement)?document.activeElement.id:null;
+  c.innerHTML=`<span class="tx"><button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
+  <div class="pzt" role="group" aria-label="${tr('Kind of puzzle')}">${PZT.map(([k,n])=>`<button class="sm" id="pzt-${k}" data-pt="${k}" aria-pressed="${pz.t===k}">${tr(n)}</button>`).join('')}</div>
+  <p class="pzq">${q.text}</p>${q.clues?`<ol class="pzc">${q.clues.slice(0,q.done?3:q.shown).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+  <p class="pzf" role="status">${pz.msg}</p>
+  <div class="tr">${!q.done&&q.clues&&q.shown<q.clues.length?`<button class="sm" id="pzC">${tr('Another clue')}</button>`:''}${!q.done?`<button class="sm" id="pzS">${tr('Show the answer')}</button>`:''}${q.done&&q.view?`<button class="sm" id="pzV">${tr('Show it on the table')}</button>`:''}<button class="sm" id="pzN">${tr(q.done?'Next puzzle':'Skip')}</button></div>`;
+  $('pzX').onclick=()=>{pz=null;pzDraw();$('pzB').focus()};
+  c.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pz.t=b.dataset.pt;pzNew()});
+  const C=$('pzC'),S=$('pzS'),V=$('pzV');if(C)C.onclick=()=>{q.shown++;pzDraw()};if(S)S.onclick=()=>{pzEnd(false);pzDraw()};
+  if(V)V.onclick=()=>{location.hash='#view='+q.view+(level>1?'&level='+LEVELS[level-1]:'')};
+  $('pzN').onclick=()=>{if(!q.done)pz.score[1]++;pzNew()};
+  pzTiles();if(foc&&$(foc))$(foc).focus({preventScroll:true});else if(!foc)($('pzN')).focus({preventScroll:true});pzPlace();
+}
+function pzPlace(){
+  // like the tour card: the corner that hides the fewest of the marked tiles, then the least of the table
+  const c=$('pz');if(c.hidden)return;const M=[...document.querySelectorAll('.tile.pzm,.tile.pzok')].map(t=>t.getBoundingClientRect()),T=$('pt').getBoundingClientRect(),
+    ov=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)),
+    put=(x,y)=>{c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px'};let best=null;
+  for(const[x,y]of[['right','top'],['right','bottom'],['left','bottom'],['left','top']]){put(x,y);const b=c.getBoundingClientRect(),s=M.reduce((a,m)=>a+ov(m,b)*100,0)+ov(T,b);if(!best||s<best[0])best=[s,x,y];if(!s)break}
+  put(best[1],best[2]);
+}
+addEventListener('resize',pzPlace);addEventListener('scroll',()=>requestAnimationFrame(pzPlace),{passive:true});
+$('pzB').addEventListener('click',()=>{if(pz){pz=null;pzDraw();return}tour=null;tourDraw();pz={t:'mix',score:[0,0]};pzNew()});
+$('tourB').addEventListener('click',()=>{if(pz){pz=null;pzDraw()}tour=tour?null:[-1,0];tourDraw();if(tour)$('tour').querySelector('[data-t]').focus()});
 document.addEventListener('keydown',v=>{if(v.key==='Escape'&&tour&&$('tour').contains(document.activeElement)){tour=null;tourDraw();$('tourB').focus()}});
 $('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
