@@ -15,7 +15,12 @@ def test_every_tour_walks_through(open_page, lang):
         page.evaluate("()=>document.querySelectorAll('#tour details').forEach(d=>d.open=true)")
         page.click(f'#tour [data-t="{i}"]')
         for step in t['steps']:
-            page.wait_for_function("v=>document.querySelector('#modes [aria-pressed=true]').dataset.m===v", arg=step['h'].split('view=')[1].split('&')[0])
+            want = step['h'].split('view=')[1].split('&')[0]
+            try:
+                page.wait_for_function("v=>document.querySelector('#modes [aria-pressed=true]')?.dataset.m===v", arg=want, timeout=15000)
+            except Exception:
+                got = page.evaluate("[document.querySelector('#modes [aria-pressed=true]')?.dataset.m,location.hash]")
+                raise AssertionError(f"tour {i} {t['en']!r}, step {step['h']}: view {got}")
             assert page.inner_text('#tour p:not(.tn)') == step[lang]
             page.click('#tourN')
         assert len(t['qs']) >= 2
