@@ -97,7 +97,7 @@ window.TODAY_SRC=(()=>{const U={
  scw:'https://en.wikipedia.org/wiki/Scandium',
  tio:'https://en.wikipedia.org/wiki/Titanium_dioxide',
  tiw:'https://en.wikipedia.org/wiki/Titanium',
- vw:'https://en.wikipedia.org/wiki/Vanadium',
+ vw:'https://en.wikipedia.org/wiki/Vanadium',tcg:'https://en.wikipedia.org/wiki/Technetium-99m_generator',ceo:'https://en.wikipedia.org/wiki/Cerium(IV)_oxide',amb:'https://en.wikipedia.org/wiki/Ammonia_borane',
  crw:'https://en.wikipedia.org/wiki/Chromium',
  cor:'https://en.wikipedia.org/wiki/Corundum',
  mnw:'https://en.wikipedia.org/wiki/Manganese',
@@ -190,7 +190,7 @@ H r1 / r1 / hsp cgo
 He r2 / r2
 Li r3 / r3
 Be jw r4 / r4
-B r5 / bo
+B r5 / bo / amb
 C r6 / r6
 N r7 / r7 / r7 map
 O r8 / r8 / cgo hsp
@@ -208,7 +208,7 @@ K ok / r19
 Ca oca / caw cco / hwu hww / hww nps
 Sc alsc scw / r21
 Ti tio / tiw / tio
-V vw / vph
+V vw / vph / vw
 Cr crw cor
 Mn mnw / omn
 Fe few / ofe / ofe
@@ -227,7 +227,7 @@ Sr r38 spk / r38
 Y r39 crn / r39
 Zr r40 crn / r40
 Nb r41 bod
-Mo lmo / r42 bik
+Mo lmo / r42 bik / tcg
 Tc r43
 Ru r44 / r44
 Rh r45 / pla
@@ -243,7 +243,7 @@ Xe xew xal
 Cs r55 / r55
 Ba r56 / ban
 La r57
-Ce r58 / r58
+Ce r58 / r58 / ceo
 Pr r59
 Nd r60 / r60
 Pm r61

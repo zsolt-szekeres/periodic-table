@@ -98,3 +98,14 @@ def test_finished_tour_suggests_next_ones(open_page):
     assert 1 <= nxt.count() <= 3
     nxt.first.click()
     assert 'octet' in page.locator('#tour .tn').first.inner_text()
+
+
+def test_crystal_field_switch_and_carbonyl_count(open_page):
+    page = open_page('#iron&view=spin&level=advanced&charge=2')
+    page.click('[data-cf="strong"]')
+    assert '0.00 BM' in page.locator('#qbody').inner_text()
+    page.click('[data-cf="weak"]')
+    assert '4.90 BM' in page.locator('#qbody').inner_text()
+    page = open_page('#chromium&view=ox&level=intermediate')
+    page.locator('#info [data-x="0"]').first.click()
+    assert '6 + 6 × 2 = 18' in page.locator('#tip').inner_text()
