@@ -4,7 +4,7 @@
 def test_oxide_view_counts_and_splits(open_page):
     page = open_page('#chromium&view=oxa&level=intermediate')
     chips = page.locator('#key .chip').all_inner_texts()
-    assert chips[:3] == ['Basic 41', 'Amphoteric 22', 'Acidic 17']
+    assert chips[:3] == ['Basic 41', 'Amphoteric 22', 'Acidic 19']
     info = page.locator('#info').inner_text()
     assert 'Oxide' in info and 'acidic' in info and 'amphoteric' in info
 
@@ -140,3 +140,27 @@ def test_last_metal_of_period_two_is_beryllium(open_page):
         page.click('#pzN')
     page.click('.tile[data-z="4"]', force=True)
     assert 'Beryllium' in page.locator('#pz .pzf').inner_text()
+
+
+def test_oxidation_states_table_matches_panel(open_page):
+    # every element: the tile lists exactly the panel's common states, and has a star exactly when the panel shows rare ones
+    page = open_page('#hydrogen&view=ox&level=core')
+    bad = page.evaluate('''async()=>{
+      const out=[],num=s=>+s.replace('−','-').replace('+','');
+      for(let z=1;z<=118;z++){
+        document.querySelector(`#pt .tile[data-z="${z}"]`).click();await new Promise(r=>setTimeout(r,0));
+        const btn=[...document.querySelectorAll('#info .oxr button')],n0=btn.filter(b=>b.classList.contains('k')).length,com=btn.filter(b=>b.classList.contains('k')).map(b=>num(b.textContent)).filter(v=>v),
+          rare=btn.filter(b=>!b.classList.contains('k')).map(b=>num(b.textContent)).filter(v=>v),
+          v=document.querySelector(`#pt .tile[data-z="${z}"] .v`).textContent,star=v.endsWith('*'),
+          shown=v.replace('*','').split(/[ …]/).filter(x=>x&&x!=='—'&&!x.startsWith('(')).map(num).filter(x=>x);
+        if(com.length&&star!==(rare.length>0))out.push(z+' star '+v+' rare '+rare);
+        if(com.length&&!shown.every(x=>com.includes(x)))out.push(z+' tile '+v+' panel '+com);
+        if(com.length&&n0<4&&shown.length!==com.length)out.push(z+' missing '+v+' panel '+com)}
+      return out}''')
+    assert bad == []
+
+
+def test_oxygen_peroxide_state_is_common(open_page):
+    page = open_page('#view=ox')
+    assert page.text_content('#pt .tile[data-z="8"] .v') == '−2 −1*'
+    assert page.text_content('#pt .tile[data-z="47"] .v') == '+1*'

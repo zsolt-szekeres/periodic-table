@@ -12,7 +12,7 @@ Be|899.5|96|2.8||+2|C|Be²⁺ + 2e⁻ → Be|-1.85||#b8bdc4|||1|Steel-grey, hard
 B|800.6|84|10||+3|C|H₃BO₃ + 3H⁺ + 3e⁻ → B + 3H₂O|-0.87||#3b3330|#4a4040||0|Black-brown, very hard lustrous crystals, or a brown powder.|Borosilicate glass, detergents, neutron absorbers
 C|1086.5|76|200||−4, +2, +4|L M|CO₂ + 4H⁺ + 4e⁻ → C + 2H₂O|0.21||#222222|-||0|Black, soft graphite or transparent, ultra-hard diamond. At normal pressure it turns straight to vapour near 4100 K.|Steel, fuels, plastics, and all known life
 N|1402.3|71|19||−3, +3, +5|L M|NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O|0.96||#f2f4f5|#d8e6ee||0|Colourless gas making up 78% of air; a clear liquid at 77 K and a white solid.|Fertilisers, explosives, cryogenic freezing
-O|1313.9|66|461000||−2|M|O₂ + 4H⁺ + 4e⁻ → 2H₂O|1.23|H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O:1.78|#a8c9ef|#8fb7ec||0|Colourless gas; liquid and solid oxygen are pale blue and are pulled towards a magnet.|Breathing, steelmaking, rocket oxidiser
+O|1313.9|66|461000||−2, −1|M|O₂ + 4H⁺ + 4e⁻ → 2H₂O|1.23|H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O:1.78|#a8c9ef|#8fb7ec||0|Colourless gas; liquid and solid oxygen are pale blue and are pulled towards a magnet.|Breathing, steelmaking, rocket oxidiser
 F|1681|57|585||−1|M L|F₂ + 2e⁻ → 2F⁻|2.87||#f4f0b8|#f1e36a|#e3e08a|0|Pale yellow, ferociously reactive gas; condenses to a bright yellow liquid.|Toothpaste fluoride, Teflon, uranium enrichment
 Ne|2080.7|58|0.005||0|M||||#f2f4f5|#d8e6ee||0|Colourless gas that glows red-orange in a discharge tube.|Neon signs, lasers, cryogenics
 Na|495.8|166|23600||+1|M|Na⁺ + e⁻ → Na|-2.71||#d4d6d8|||1|Soft silvery metal you can cut with a knife; reacts violently with water.|Table salt, street lamps, reactor coolant
