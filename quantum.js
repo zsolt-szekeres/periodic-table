@@ -56,7 +56,10 @@ function boxes(e,i){
 
 // --- ions: take electrons off the outermost shell first (4s before 3d), add them to the next open subshell
 const ORD=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1]];
+// free 3d-metal cations: +1 ground configurations (NIST), from +2 on all outer electrons sit in 3d
+const ION1={21:[1,1],22:[2,1],23:[4,0],24:[5,0],25:[5,1],26:[6,1],27:[8,0],28:[9,0],29:[10,0],30:[10,1]};
 function ionCfg(z,q){
+  if(z>=21&&z<=30&&q>0){const o={...fill(18)},[d,s]=q===1?ION1[z]:[z-18-q,0];if(d<0)return null;if(d)o['3d']=d;if(s)o['4s']=s;return o}
   const o={...fill(z)};
   for(let i=0;i<q;i++){const k=Object.keys(o).filter(k=>o[k]).sort((a,b)=>b[0]-a[0]||LN.indexOf(b[1])-LN.indexOf(a[1]))[0];if(!k)return null;if(!--o[k])delete o[k]}
   for(let i=0;i<-q;i++){const s=ORD.map(([n,l])=>n+LN[l]).find(k=>(o[k]||0)<CAP(k));o[s]=(o[s]||0)+1}
@@ -71,19 +74,19 @@ function ionPart(e){
   const P=[];if(q){if(n>0&&n<=118)P.push([n,0]);for(const[s,L]of Object.entries(CION)){const x=E.find(y=>y.s===s);for(const c of L)if(x.z-c===n&&!(x.z===e.z&&c===q))P.push([x.z,c])}}
   isoMark(P.map(p=>p[0]).concat(q?[e.z]:[]));
   const lone=o?Object.entries(o).reduce((s,[k,m])=>s+Math.min(m,CAP(k)-m),0):0;
-  const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=1?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>`;
+  const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=0?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>`;
   return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd></dl>
   ${q>0&&e.z>=21&&e.z<=30&&A.level()>2?cfPart(o['3d']||0):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
-  <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${E[n>0&&n<=118?n-1:e.z-1].nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`];
+  <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`];
 }
 // octahedral complex: the five 3d orbitals split into three lower (t₂g) and two higher (e_g)
 function cfFill(d,strong){const t=[0,0,0],g=[0,0];const L=strong?[...[0,1,2].map(i=>[t,i]),...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i]),...[0,1].map(i=>[g,i])]:[...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i]),...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i])];for(let k=0;k<d;k++){const[a,i]=L[k];a[i]++}return[t,g]}
 function cfPart(d){
   const row=(lab,A)=>`<div class="qr"><span>${lab}</span><div style="--c:#7a5cc9">${A.map(n=>`<i><svg viewBox="0 0 30 26">${n?`<path d="M${n>1?10:15} 22V5m-4 5l4-5 4 5"/>`:''}${n>1?`<path d="M20 4V21m-4-5l4 5 4-5"/>`:''}</svg></i>`).join('')}</div></div>`;
-  let s=`<div class="row" role="group" aria-label="${tr('In a complex')}"><button class="sm" data-cf="free" aria-pressed="${cf==='free'}">${tr('Free ion')}</button><button class="sm" data-cf="weak" aria-pressed="${cf==='weak'}">${tr('Weak field (H₂O)')}</button><button class="sm" data-cf="strong" aria-pressed="${cf==='strong'}">${tr('Strong field (CN⁻)')}</button></div>`;
+  let s=`<div class="row" role="group" aria-label="${tr('In a complex')}"><button class="sm" data-cf="free" aria-pressed="${cf==='free'}">${tr('Free ion')}</button><button class="sm" data-cf="weak" aria-pressed="${cf==='weak'}">${tr('Octahedral, small splitting')}</button><button class="sm" data-cf="strong" aria-pressed="${cf==='strong'}">${tr('Octahedral, large splitting')}</button></div>`;
   const[t,g]=cf==='free'?[null,null]:cfFill(d,cf==='strong'),un=cf==='free'?Math.min(d,10-d):[...t,...g].filter(n=>n===1).length,mu=Math.sqrt(un*(un+2));
   if(cf!=='free')s+=`<div class="qb" role="img" aria-label="e_g: ${g.join(' ')}, t₂g: ${t.join(' ')}">${row('e<sub>g</sub>',g)}<p class="note" style="margin:2px 0 2px 40px">↕ Δ</p>${row('t<sub>2g</sub>',t)}</div>`;
-  return s+`<dl>${cf==='free'?'':`<dt>${tr('Unpaired in the complex')}</dt><dd>${un}</dd>`}<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${un}·${un+2}) = ${A.dec(mu.toFixed(2))} BM</dd></dl><p class="note">${tr(cf==='free'?'In a complex, six neighbours split the five 3d orbitals into three lower (t₂g) and two higher (e_g) ones. Pick a field.':cf==='weak'?'Weak field, as with water: the gap Δ is small, so electrons spread out first and pair up later (high spin). [Fe(H₂O)₆]²⁺ has 4 unpaired electrons, 4.90 BM.':'Strong field, as with cyanide: the gap Δ is large, so electrons pair up in t₂g first (low spin). [Fe(CN)₆]⁴⁻ has none and is diamagnetic.')}</p>`;
+  return s+`<dl>${cf==='free'?'':`<dt>${tr('Unpaired in the complex')}</dt><dd>${un}</dd>`}<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${un}·${un+2}) = ${A.dec(mu.toFixed(2))} BM</dd></dl><p class="note">${tr(cf==='free'?'In an octahedral complex, six neighbours split the five 3d orbitals into three lower (t₂g) and two higher (e_g) ones. Pick a splitting.':cf==='weak'?'Small splitting Δ: electrons spread out first and pair up later (high spin). How large Δ is depends on the metal, its charge and the ligands: for Fe²⁺, water gives a small splitting, and [Fe(H₂O)₆]²⁺ has 4 unpaired electrons, 4.90 BM.':'Large splitting Δ: electrons pair up in t₂g first (low spin). For Fe²⁺, cyanide gives a large splitting, and [Fe(CN)₆]⁴⁻ has no unpaired electrons and is diamagnetic. Even water gives a large splitting for some ions, such as Co³⁺.')}</p>`;
 }
 function boxesOf(e,o){
   const tot=Object.values(o).reduce((a,b)=>a+b,0),core=[...NG].reverse().find(n=>{const c=fill(n);return n<tot&&Object.keys(c).every(k=>o[k]===c[k])}),cf=core?fill(core):{};
@@ -97,17 +100,18 @@ function boxesOf(e,o){
 // --- tab 1: ground state
 const LW=['S','P','D','F','G','H','I','K','L'];
 function groundTab(e){
+  const neutralPart=()=>`${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
+    ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
+    ${!adv()?`<p>${tr('Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
+    <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>
+    ${so&&adv()?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
+    ${x.z?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>`;
   const g=ground(e),q=g&&ls(g[1]),u=unp(e),x=D.X[e.z]||{},J=g&&g[2][0][0],so=g&&g[2].length>1?g[2].reduce((a,b)=>b[1]>a[1]?b:a):null;
   const std=E[e.z-1]&&A.plainFill(e.z),o=fill(e.z),odd=Object.keys({...std,...o}).some(k=>(std[k]||0)!==(o[k]||0));
   const diff=odd?Object.keys({...std,...o}).filter(k=>(std[k]||0)!==(o[k]||0)).sort(key):[];
   const ip=ionPart(e);
   return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}
-  ${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
-  ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
-  ${!adv()?`<p>${tr('Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
-  <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>
-  ${so&&adv()?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
-  ${x.z?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>
+  ${ionq&&e.z<=36?'':neutralPart()}
   ${ionFig(e,x.i||[])}`;
 }
 function ionFig(e,I){
