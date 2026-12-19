@@ -57,11 +57,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @media(hover:hover){.tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px #0004}}
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}#prd{position:fixed;z-index:60;top:72px;right:max(16px,3vw);width:min(360px,calc(100vw - 32px));background:var(--panel);border-radius:16px;padding:16px;box-shadow:0 10px 40px #0004;display:grid;gap:10px}#prd h2{font-size:17px;margin:0}#prd fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}#prd legend{font-weight:600;margin-bottom:4px}#prd[data-k="color"] #prBl,#prd[data-k="mono"] #prBl{display:none}
+.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}#prd{position:fixed;z-index:60;top:72px;right:max(16px,3vw);width:min(360px,calc(100vw - 32px));background:var(--panel);border-radius:16px;padding:16px;box-shadow:0 10px 40px #0004;display:grid;gap:10px}#prd h2{font-size:17px;margin:0}#prd fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}#prd legend{font-weight:600;margin-bottom:4px}#prd:not([data-k="blank"]) #prBl{display:none}
 section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:pointer;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.sx{margin-left:auto;border:0;background:none;color:var(--mute);width:32px;height:28px;cursor:pointer;border-radius:6px;flex:none;align-self:center}.sx::before{content:'';display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}section.shut .sx::before{transform:rotate(-45deg)}.sx:hover{color:var(--ink);background:var(--line)}section.shut{padding-bottom:0}
 @media print{section.shut>:not(h3){display:revert!important}}
 [data-mode="blk"] .tile .v{font-size:clamp(8px,18cqi,11px);letter-spacing:-.04em;text-overflow:clip}[data-mode="blk"] .tile[data-z="101"] .v,[data-mode="blk"] .tile[data-z="103"] .v,[data-mode="blk"] .tile[data-z="104"] .v,[data-mode="blk"] .tile[data-z="105"] .v,[data-mode="blk"] .tile[data-z="106"] .v,[data-mode="blk"] .tile[data-z="107"] .v,[data-mode="blk"] .tile[data-z="108"] .v,[data-mode="blk"] .tile[data-z="109"] .v,[data-mode="blk"] .tile[data-z="110"] .v,[data-mode="blk"] .tile[data-z="111"] .v,[data-mode="blk"] .tile[data-z="112"] .v,[data-mode="blk"] .tile[data-z="113"] .v,[data-mode="blk"] .tile[data-z="114"] .v,[data-mode="blk"] .tile[data-z="115"] .v,[data-mode="blk"] .tile[data-z="116"] .v,[data-mode="blk"] .tile[data-z="117"] .v,[data-mode="blk"] .tile[data-z="118"] .v{font-style:italic}.lens{display:block;width:fit-content;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin:6px 0 0;background:var(--line);color:var(--ink)}.lens-a::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}.lens-b::before{content:'';display:inline-block;width:12px;height:7px;margin-right:6px;vertical-align:0;background:radial-gradient(circle,currentColor 1.3px,transparent 1.6px) 0 0/4px 3.5px}
 .ax .rn{display:block;font-size:10px;line-height:11px;font-weight:600;opacity:.85}html[lang=en] .ax .rn{display:none}
+#prC table{border-collapse:collapse;width:100%;font:14px Figtree,Arial,sans-serif;color:#000}#prC th{text-align:left;width:34%;padding:7px 8px;border:1px solid #000;font-weight:600}#prC td{padding:7px 8px;border:1px solid #000;height:22px}#prC h1{font:800 30px Figtree,Arial,sans-serif;margin:0 0 4px}#prC p{margin:0 0 10px;font:14px Figtree,Arial,sans-serif}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -69,7 +70,7 @@ body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj asid
  .tile,.chip,#key *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile{box-shadow:inset 0 0 0 1px #0003}.tile .v{display:block}
  body.prBlank .tile *,body.prMono .tile *{text-shadow:none!important;color:#000!important}body.prBlank .tile,body.prMono .tile{background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 1px #000!important}
  body.prBlank .tile img,body.prMono .tile img{display:none!important}body.prMono .chip{background:#fff!important;color:#000;box-shadow:inset 0 0 0 1px #000}
- body.prBlank #key{display:none}body.prNoS .tile .s,body.prNoV .tile .v,body.prNoZ .tile .z{visibility:hidden}}
+ body.prBlank #key{display:none}body.prCard .wrap,body.prCard #prT{display:none!important}body.prCard #prC{display:block}body.prNoS .tile .s,body.prNoV .tile .v,body.prNoZ .tile .z{visibility:hidden}}
 .ql{margin:6px 0 0;font-weight:600}.ql a{text-decoration:none}.ql a:hover{text-decoration:underline}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
@@ -304,7 +305,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
  <fieldset><legend data-i>What to print</legend>
   <label><input type="radio" name="prk" value="color" checked> <span data-i>Current view, in colour</span></label>
   <label><input type="radio" name="prk" value="blank"> <span data-i>Blank worksheet</span></label>
-  <label><input type="radio" name="prk" value="mono"> <span data-i>Black and white, to save ink</span></label></fieldset>
+  <label><input type="radio" name="prk" value="mono"> <span data-i>Black and white, to save ink</span></label>
+  <label><input type="radio" name="prk" value="card"> <span data-i>Study card of the chosen element</span></label>
+  <label><input type="radio" name="prk" value="cardb"> <span data-i>Blank study card, for practice</span></label></fieldset>
  <fieldset id="prBl"><legend data-i>On the worksheet, hide</legend>
   <label><input type="checkbox" id="prS" checked> <span data-i>symbols</span></label>
   <label><input type="checkbox" id="prV" checked> <span data-i>values under the symbol</span></label>
@@ -312,7 +315,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
  <div class="row"><button type="button" class="sm" id="prGo" data-i>Print or save as PDF</button><button type="button" class="sm" id="prSvg" data-i>Download SVG</button><button type="button" class="sm" id="prX" data-i>Close</button></div>
  <p class="note" data-i>Your browser's print dialog can also save a PDF. Choose landscape for the whole table.</p></div>
 <main>
-  <div id="prT" class="ponly"></div>
+  <div id="prT" class="ponly"></div><div id="prC" class="ponly"></div>
   <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
   <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
@@ -324,7 +327,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=b264a49f"></script>
+<script src="hu.js?v=abc6d88d"></script>
 <script src="about.js?v=13d850be"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1585,7 +1588,18 @@ const prTitle=o=>o.k==='blank'?`${tr('Periodic table')} — ${tr('Name')}: _____
 $('prB').onclick=()=>{const d=$('prd');d.hidden=!d.hidden;$('prB').setAttribute('aria-expanded',!d.hidden);d.dataset.k=prOpts().k;if(!d.hidden)d.querySelector('input:checked').focus()};
 $('prd').addEventListener('change',()=>{$('prd').dataset.k=prOpts().k});
 $('prX').onclick=()=>{$('prd').hidden=true;$('prB').setAttribute('aria-expanded','false');$('prB').focus()};
-$('prGo').onclick=()=>{const o=prOpts(),c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
+// study card in the school layout: values come from the views themselves, at 25 °C; the blank card keeps the rows empty
+function prCard(blank){
+  const e=E[sel-1];if(!e)return false;const t0=T;T=298;
+  const row=(l,v)=>`<tr><th>${l}</th><td>${blank?'':v}</td></tr>`,mv=m=>{try{const v=MODES[m].val(e);return v==null||v==='—'?'':v}catch(x){return''}};
+  const R=[[tr('Atomic number'),e.z],[tr('Relative atomic mass'),lang==='hu'?String(e.mass).replace('.',','):e.mass],[tr('Category'),tr(CATS[e.cat])],[tr('State at 25 °C'),mv('state')],[tr('Appearance'),e.look],
+    [tr('Melting point'),e.mp?fmt(e.mp-273.15,0)+' °C':''],[tr('Boiling point'),e.bp?fmt(e.bp-273.15,0)+' °C':''],[tr('Density'),!e.d?'':state(e,298)==='gas'?fmt(e.d*1000,2)+' g/dm³ (0 °C)':fmt(e.d,2)+' g/cm³'],[tr('Electrical conductivity'),(()=>{try{return condT(e).replace(/<[^>]*>/g,'')}catch(x){return''}})()],[tr('Lattice type'),mv('ltype')],
+    [tr('Abundance in the crust'),mv('crust')],[tr('Reactions (burning, with water, with acids)'),''],[tr('Where it is found'),''],[tr('How it is made'),''],[tr('Uses'),e.use],[tr('Hazards'),mv('haz')]];
+  T=t0;
+  $('prC').innerHTML=`<h1>${blank?'____':e.s} · ${blank?'______________':e.name}</h1><p>${tr('Study card')} — ${tr('Name')}: ______________________</p><table>${R.map(([l,v])=>row(l,v)).join('')}</table>`;return true}
+$('prGo').onclick=()=>{const o=prOpts();if(o.k==='card'||o.k==='cardb'){if(!prCard(o.k==='cardb')){$('prd').querySelector('.note').textContent=tr('Choose an element first.');return}
+    document.body.classList.add('prCard');$('prd').hidden=true;const d=()=>{document.body.classList.remove('prCard');window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);setTimeout(()=>{window.print();setTimeout(d,500)},50);return}
+  const c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
 $('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on)};
 // inside a Claude artifact a page may only save through its downloads capability; elsewhere a plain link does it
@@ -1594,7 +1608,7 @@ const saveFile=async(name,text,type)=>{let dl=null;try{if(window.claude&&window.
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 // SVG of the table as drawn: tile colours, number, symbol and value, title and legend chips
 $('prSvg').onclick=()=>{
-  const o=prOpts(),P=$('pt').getBoundingClientRect(),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),fill=el=>{const cs=getComputedStyle(el),m=/rgba?\([^)]*\)/.exec(cs.backgroundImage);return m?m[0]:cs.backgroundColor};
+  const o=prOpts();if(o.k.startsWith('card'))o.k='color';const P=$('pt').getBoundingClientRect(),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),fill=el=>{const cs=getComputedStyle(el),m=/rgba?\([^)]*\)/.exec(cs.backgroundImage);return m?m[0]:cs.backgroundColor};
   const plain=o.k!=='color',W=Math.ceil(P.width)+20,T=40;let s='',maxY=0;
   document.querySelectorAll('#pt .tile').forEach(b=>{if(b.offsetParent===null)return;const r=b.getBoundingClientRect(),x=r.left-P.left+10,y=r.top-P.top+T,cs=getComputedStyle(b),fg=plain?'#000':cs.color;maxY=Math.max(maxY,y+r.height);
     s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${r.width.toFixed(1)}" height="${r.height.toFixed(1)}" rx="5" fill="${plain?'#fff':fill(b)}" stroke="${plain?'#000':'#0002'}"/>`;

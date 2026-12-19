@@ -161,3 +161,17 @@ def test_life_view_and_new_puzzle_kinds(open_page):
         z = {'500': 11, '740': 12, '580': 13, '790': 14}[first]
         page.click(f'#pt .tile[data-z="{z}"]')
         assert '✓' in page.text_content('.pzf')
+
+
+def test_study_card(open_page):
+    page = open_page('#oxygen', 'hu')
+    page.evaluate('window.print=()=>{}')
+    page.click('#prB')
+    page.check('input[value="card"]')
+    page.click('#prGo')
+    txt = page.text_content('#prC')
+    assert 'Oxigén' in txt and 'g/dm³' in txt and '219 °C' in txt
+    page.click('#prB')
+    page.check('input[value="cardb"]')
+    page.click('#prGo')
+    assert 'Oxigén' not in page.text_content('#prC')
