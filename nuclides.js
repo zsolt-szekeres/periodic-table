@@ -12,7 +12,12 @@ const all=[];ISO.forEach((L,i)=>L.forEach(s=>all.push({z:i+1,n:s.a-i-1,s})));
 const maxN=Math.max(...all.map(x=>x.n)),maxZ=E.length;
 const HL=[[-6,'#3b1f6e'],[0,'#7a3ea8'],[4,'#c4528a'],[8,'#f08a4b'],[12,'#f6c85f'],[18,'#f9f1b5']];
 const hlCol=t=>{const v=Math.max(-6,Math.min(18,Math.log10(t)));let i=0;while(i<HL.length-2&&v>HL[i+1][0])i++;const[a,ca]=HL[i],[b,cb]=HL[i+1],f=(v-a)/(b-a),h=c=>[1,3,5].map(k=>parseInt(c.slice(k,k+2),16)),p=h(ca),q=h(cb);return`rgb(${p.map((x,k)=>Math.round(x+(q[k]-x)*f)).join(',')})`};
-const col=x=>x.s.t==null?'var(--ink)':by==='hl'?hlCol(x.s.t):(DEC[(x.s.d[0]||['?'])[0]]||[0,'#a9b0bd'])[1];
+const col=x=>by==='sn'?(v=>v==null?'var(--line)':snCol(v))(S2n(x)):x.s.t==null?'var(--ink)':by==='hl'?hlCol(x.s.t):(DEC[(x.s.d[0]||['?'])[0]]||[0,'#a9b0bd'])[1];
+// two-neutron separation energy S2n = B(Z,N) − B(Z,N−2), from the binding energies per nucleon (AME2020): the energy needed to pull out the last two neutrons.
+// It drops sharply just after a magic neutron number, as the ionisation energy drops after a noble gas
+const BE=(z,n)=>{const b=A.nuc(z,z+n)[0];return b==null?null:b*(z+n)},S2n=x=>{const a=BE(x.z,x.n),b=BE(x.z,x.n-2);return a==null||b==null?null:a-b};
+const SN=[[0,'#3b1f6e'],[8,'#7a3ea8'],[14,'#c4528a'],[20,'#f08a4b'],[28,'#f6c85f'],[40,'#f9f1b5']];
+const snCol=v=>{v=Math.max(0,Math.min(40,v));let i=0;while(i<SN.length-2&&v>SN[i+1][0])i++;const[a,ca]=SN[i],[b,cb]=SN[i+1],f=(v-a)/(b-a),h=c=>[1,3,5].map(k=>parseInt(c.slice(k,k+2),16)),p=h(ca),q=h(cb);return`rgb(${p.map((x,k)=>Math.round(x+(q[k]-x)*f)).join(',')})`};
 const kind=x=>x.s.t==null?tr('stable'):x.s.d.length?tr(DEC[x.s.d[0][0]][0]):tr('decay not given');
 let geo=null;
 function chart(box){
@@ -29,6 +34,7 @@ function chart(box){
 }
 function legend(){
   const D=[['var(--ink)',tr('stable')],...['b','c','a','f'].map(k=>[DEC[k][1],tr(DEC[k][0])]),['#c7a6ff',tr('loses protons or neutrons')]];
+  if(by==='sn')return`<div class="tk">${[[0,'0'],[10,'10'],[20,'20'],[30,'30 MeV']].map(([v,n])=>`<span><i style="background:${snCol(v)}"></i>${n}</span>`).join('')}</div>${snGraph()}`;
   return by==='hl'?`<div class="tk"><span><i style="background:var(--ink)"></i>${tr('stable')}</span>${[[-6,'1 µs'],[0,'1 s'],[7.5,tr('1 year')],[16.5,tr('1 billion years')]].map(([v,n])=>`<span><i style="background:${hlCol(10**v)}"></i>${n}</span>`).join('')}</div>`
    :`<div class="tk">${D.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
 }
@@ -36,13 +42,23 @@ function mkNote(){
   const p=pinOf();if(!mk)return'';if(!p)return`<p class="note">${tr('Choose an element or tap a square first.')}</p>`;
   const L=all.filter(x=>same(x,p)),nm=x=>A.isoN(x.z,x.z+x.n),list=L.length>8?L.slice(0,8).map(nm).join(', ')+', …':L.map(nm).join(', ');
   return`<p class="note"><b>${tr(mk==='iso'?'Isotopes of {0}':mk==='bar'?'Isobars of {0}':'Isotones of {0}',nm(p))}</b> (${L.length}): ${list}. ${tr(mk==='iso'?'Isotopes have the same number of protons, so they are the same element: one row of the chart.':mk==='bar'?'Isobars have the same mass number A = Z + N but are different elements: a diagonal line. Beta decay moves a nucleus along its isobar, so A stays the same while Z changes by one.':'Isotones have the same number of neutrons but different numbers of protons: one column of the chart.')}</p>`}
+// S2n against N for the chosen element: the steps at the magic numbers
+function snGraph(){
+  const z=A.sel();if(!z)return`<p class="note">${tr('Choose an element to see its separation energies as a graph.')}</p>`;
+  const P=all.filter(x=>x.z===z).map(x=>[x.n,S2n(x)]).filter(p=>p[1]!=null&&p[1]>0);if(P.length<3)return'';
+  const W=360,H=130,l=30,b=20,n0=Math.min(...P.map(p=>p[0])),n1=Math.max(...P.map(p=>p[0])),v1=Math.max(...P.map(p=>p[1])),X=n=>l+(n-n0)/Math.max(1,n1-n0)*(W-l-8),Y=v=>H-b-v/v1*(H-b-8);
+  const mg=MAGIC.filter(m=>m>n0&&m<n1).map(m=>`<path d="M${X(m+.5).toFixed(1)} 4V${H-b}" class="nmg"/><text x="${X(m+.5).toFixed(1)}" y="${H-b+13}" text-anchor="middle" class="nml">${m}</text>`).join('');
+  const ev=P.filter(p=>p[0]%2===0),od=P.filter(p=>p[0]%2);
+  const ln=L=>L.length>1?`<path d="${L.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="1.6"/>`:'';
+  return`<h4>${tr('Two-neutron separation energy of {0}',A.E[z-1].name)}</h4><svg viewBox="0 0 ${W} ${H}" class="sng" role="img" aria-label="${tr('Two-neutron separation energy against neutron number')}">${mg}${ln(ev)}${ln(od)}${P.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.2"/>`).join('')}<text x="${l}" y="${H-3}" class="nax">N ${n0}–${n1}</text><text x="2" y="12" class="nax">${Math.round(v1)} MeV</text></svg>
+  <p class="note">${tr('The energy needed to remove the last two neutrons falls as neutrons are added, and drops sharply just after a magic number: the next neutrons start a new shell, as the ionisation energy drops after a noble gas. Even and odd neutron numbers are drawn as two lines.')}</p>`}
 function info(){
   if(!hover)return`<p class="note">${tr('Point at or tap a square. The black squares (white in dark mode) are the nuclei marked stable, the valley of stability; grey ones have no main decay given; it bends away from the N = Z line because heavy nuclei need extra neutrons. The lines mark the magic numbers 2, 8, 20, 28, 50, 82 and 126, closed shells of protons or neutrons: tin (Z = 50) has the most stable isotopes, and nothing beyond lead (Z = 82) is stable.')}</p>`;
   const x=hover;return`<p><b>${A.isoN(x.z,x.z+x.n)}</b>: ${tr('{0} protons, {1} neutrons',x.z,x.n)}; ${x.s.t==null?tr('stable'):`${tr('half-life')} ${A.isoT(x.s.t)}, ${kind(x)}`}${(([B,sp])=>(B!=null&&x.z+x.n>1?` · ${A.dec(B.toFixed(2))} MeV/${tr('nucleon')}`:'')+(sp?` · ${tr('spin')} ${sp}`:''))(A.nuc(x.z,x.z+x.n))}${MAGIC.includes(x.z)||MAGIC.includes(x.n)?` · <b>${tr(MAGIC.includes(x.z)&&MAGIC.includes(x.n)?'doubly magic':'magic')}</b>`:''}</p>`;
 }
 function at(svg,v){const r=svg.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width,px=(v.clientX-r.left)/k,py=(v.clientY-r.top)/k,n=Math.floor((px-geo.l)/geo.cs),z=geo.maxZ-Math.floor((py-geo.t)/geo.cs);return all.find(x=>x.n===n&&x.z===z)||null}
 function draw(box){
-  box.innerHTML=`<div class="ac"><div class="row" role="group" aria-label="${tr('Colour')}"><button class="sm" data-nb="decay" aria-pressed="${by==='decay'}">${tr('Main decay')}</button><button class="sm" data-nb="hl" aria-pressed="${by==='hl'}">${tr('Half-life')}</button></div><div class="row" role="group" aria-label="${tr('Mark')}">${[['iso','Isotopes'],['bar','Isobars'],['ton','Isotones']].map(([k,n])=>`<button class="sm" data-nm="${k}" aria-pressed="${mk===k}">${tr(n)}</button>`).join('')}</div></div><div class="av nuc">${chart(box)}</div>${legend()}<div class="nmk">${mkNote()}</div><div class="ai" aria-live="polite">${info()}</div>`;
+  box.innerHTML=`<div class="ac"><div class="row" role="group" aria-label="${tr('Colour')}"><button class="sm" data-nb="decay" aria-pressed="${by==='decay'}">${tr('Main decay')}</button><button class="sm" data-nb="hl" aria-pressed="${by==='hl'}">${tr('Half-life')}</button><button class="sm" data-nb="sn" aria-pressed="${by==='sn'}">${tr('Separation energy')}</button></div><div class="row" role="group" aria-label="${tr('Mark')}">${[['iso','Isotopes'],['bar','Isobars'],['ton','Isotones']].map(([k,n])=>`<button class="sm" data-nm="${k}" aria-pressed="${mk===k}">${tr(n)}</button>`).join('')}</div></div><div class="av nuc">${chart(box)}</div>${legend()}<div class="nmk">${mkNote()}</div><div class="ai" aria-live="polite">${info()}</div>`;
   box.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{mk=mk===b.dataset.nm?'':b.dataset.nm;draw(box);A.sync()});
   box.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{by=b.dataset.nb;draw(box);A.sync()});
   const s=box.querySelector('.nuc svg'),ai=box.querySelector('.ai');
@@ -55,7 +71,7 @@ return{draw,
   tile:e=>({bg:e.z===A.sel()?'#4b7bff':'var(--u)',cls:e.z===A.sel()?'lt':''}),
   val:e=>tr('{0} known',ISO[e.z-1].length),
   text:e=>tr('{0} known isotopes, {1} stable',ISO[e.z-1].length,ISO[e.z-1].filter(i=>i.t==null).length),
-  hash:()=>(by==='hl'?['colour=halflife']:[]).concat(mk?['mark='+{iso:'isotopes',bar:'isobars',ton:'isotones'}[mk]]:[]),
-  from:P=>{by=P.colour==='halflife'?'hl':'decay';mk={isotopes:'iso',isobars:'bar',isotones:'ton'}[P.mark]||'';return 2},
+  hash:()=>(by==='hl'?['colour=halflife']:by==='sn'?['colour=separation']:[]).concat(mk?['mark='+{iso:'isotopes',bar:'isobars',ton:'isotones'}[mk]]:[]),
+  from:P=>{by=P.colour==='halflife'?'hl':P.colour==='separation'?'sn':'decay';mk={isotopes:'iso',isobars:'bar',isotones:'ton'}[P.mark]||'';return 2},
   all,MAGIC};
 };

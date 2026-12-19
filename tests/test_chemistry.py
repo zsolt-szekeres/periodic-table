@@ -204,3 +204,9 @@ def test_promotion_valences(open_page):
     assert not page.query_selector('.qpr')
     page = open_page('#nitrogen&view=spin&level=higher')
     assert not page.query_selector('.qpr')
+
+
+def test_separation_energy_steps(open_page):
+    page = open_page('#tin&view=nuc&level=university&colour=separation')
+    assert page.is_visible('.sng') and 'colour=separation' in page.url
+    assert 'magic number' in page.text_content('#ana')
