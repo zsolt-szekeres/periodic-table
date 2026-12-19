@@ -53,7 +53,7 @@ def test_beginner_sees_only_beginner_kinds(open_page):
 
 def test_legend_links_to_a_pattern_question(open_page):
     page = open_page('#view=mp')
-    page.click('#key .ql a')
+    page.click('.ql a')
     page.wait_for_timeout(500)
     assert 'question=5' in page.url and 'level=core' in page.url
 
