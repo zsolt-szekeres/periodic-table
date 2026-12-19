@@ -1548,6 +1548,10 @@ $('prX').onclick=()=>{$('prd').hidden=true;$('prB').setAttribute('aria-expanded'
 $('prGo').onclick=()=>{const o=prOpts(),c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
 $('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on)};
+// inside a Claude artifact a page may only save through its downloads capability; elsewhere a plain link does it
+const saveFile=async(name,text,type)=>{let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(x){}
+  if(dl){try{await dl.save({filename:name,data:text})}catch(x){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 // SVG of the table as drawn: tile colours, number, symbol and value, title and legend chips
 $('prSvg').onclick=()=>{
   const o=prOpts(),P=$('pt').getBoundingClientRect(),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),fill=el=>{const cs=getComputedStyle(el),m=/rgba?\([^)]*\)/.exec(cs.backgroundImage);return m?m[0]:cs.backgroundColor};
@@ -1560,7 +1564,7 @@ $('prSvg').onclick=()=>{
     if(v&&!o.noV&&v.textContent&&o.k!=='blank')s+=`<text x="${(x+4).toFixed(1)}" y="${(y+r.height*.9).toFixed(1)}" font-size="${(w*.17).toFixed(1)}" fill="${fg}">${X(v.textContent)}</text>`});
   let lx=10,ly=maxY+28;if(o.k!=='blank')$('key').querySelectorAll('.chip').forEach(c=>{const t=c.textContent.trim(),w=t.length*7+22;if(lx+w>W-10){lx=10;ly+=28}s+=`<rect x="${lx}" y="${ly-16}" width="${w}" height="22" rx="11" fill="${plain?'#fff':getComputedStyle(c).backgroundColor}" stroke="${plain?'#000':'none'}"/><text x="${lx+11}" y="${ly}" font-size="12" fill="#000">${X(t)}</text>`;lx+=w+6});
   const H=Math.ceil(ly+20),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Figtree, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="26" font-size="20" font-weight="700">${X(prTitle(o))}</text>${s}</svg>`;
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download=`periodic-table-${o.k==='color'?mode:o.k}.svg`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+  saveFile(`periodic-table-${o.k==='color'?mode:o.k}.svg`,svg,'image/svg+xml')};
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
