@@ -58,6 +58,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
 .tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}#prd{position:fixed;z-index:60;top:72px;right:max(16px,3vw);width:min(360px,calc(100vw - 32px));background:var(--panel);border-radius:16px;padding:16px;box-shadow:0 10px 40px #0004;display:grid;gap:10px}#prd h2{font-size:17px;margin:0}#prd fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}#prd legend{font-weight:600;margin-bottom:4px}#prd[data-k="color"] #prBl,#prd[data-k="mono"] #prBl{display:none}
+section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:pointer;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.sx{margin-left:auto;border:0;background:none;color:var(--mute);width:32px;height:28px;cursor:pointer;border-radius:6px;flex:none;align-self:center}.sx::before{content:'';display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}section.shut .sx::before{transform:rotate(-45deg)}.sx:hover{color:var(--ink);background:var(--line)}section.shut{padding-bottom:0}
+@media print{section.shut>:not(h3){display:revert!important}}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -320,7 +322,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=995536fb"></script>
+<script src="hu.js?v=c7ceda53"></script>
 <script src="about.js?v=d65c07ab"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1013,7 +1015,7 @@ function redox(e){
   if(pair===e.z||E[pair-1].E0==null)pair=e.z===29?30:29;
   const p=E[pair-1],[cat,an]=e.E0>=p.E0?[e,p]:[p,e],v=cat.E0-an.E0;
   const opts=E.filter(x=>x.E0!=null&&x.z!==e.z).sort((a,b)=>a.E0-b.E0).map(x=>`<option value="${x.z}"${x.z===pair?' selected':''}>${x.name} (${sgn(x.E0)} V)</option>`).join('');
-  return`<section class="full"><h3>${tr('Redox')} <small>${tr('standard reduction potential')}</small></h3>
+  return`<section class="full redox"><h3>${tr('Redox')} <small>${tr('standard reduction potential')}</small></h3>
   <p class="ev">${sgn(e.E0)} V</p><p class="cpl">${e.couple}</p>
   ${e.more.length?`<ul class="rcp">${e.more.map(([c,v])=>`<li>${c} <b>${sgn(v)} V</b></li>`).join('')}</ul>`:''}
   <p class="note">${redoxNote(e)}</p>
@@ -1336,7 +1338,7 @@ function show(){
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${mode==='lat'||level<2?'':latFig(e)}
-  <section class="full"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
+  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}${outerN(e)!=null?`<div class="lwms"><figure class="lwm"><span class="bigl"><span class="s lw" style="display:inline-block;position:relative;padding:.24em .28em;margin-bottom:.15em">${e.s}${lewisDots(e)}</span></span><figcaption>${tr('Lewis symbol')}<small>${tr('{0} outer electrons',outerN(e))}</small></figcaption></figure>${(LMOL[e.s]||[]).map(lewisMol).join('')}</div>${LMOL[e.s]?`<p class="note">${tr('Lewis formulas show bonds and lone pairs; the angles are schematic. Water is bent, ammonia a pyramid, BF₃ a flat triangle.')}</p>`:''}`:''}<dl>
    ${level>1?`<dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>`:''}
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
@@ -1414,7 +1416,7 @@ const SECLV={lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
 const SECT=[['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
 // bring a section to the top; where the panel scrolls by itself, leave the page (and the table) alone
-function toSec(n,behavior){if(inner())info.scrollTo({top:info.scrollTop+n.getBoundingClientRect().top-info.getBoundingClientRect().top-60,behavior});else n.scrollIntoView({block:'start',behavior})}
+function toSec(n,behavior){if(n.classList.contains('shut')){const k=SECK.find(c=>n.classList.contains(c));if(k)secUser[k]=true;secSet(n,k,true)}if(inner())info.scrollTo({top:info.scrollTop+n.getBoundingClientRect().top-info.getBoundingClientRect().top-60,behavior});else n.scrollIntoView({block:'start',behavior})}
 function secMark(){
   const nav=info.querySelector('.sn');if(!nav)return;
   const y=nav.getBoundingClientRect().bottom+32;let cur=null,best=-1e9;
@@ -1422,7 +1424,19 @@ function secMark(){
   if(inner()&&info.scrollTop>0&&info.scrollTop+info.clientHeight>=info.scrollHeight-4)cur=SECT[SECT.length-1][0]; // the last section cannot reach the top
   nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===cur));
 }
+// panel sections fold: from the intermediate level the sections that belong to other views start closed; a reader's own choice is kept
+const SECK=['lattice','phase','atom','quantum','oxid','redox','iso','props'],secUser={};
+const secView=()=>['lat','ltype'].includes(mode)?'lattice':['ox','oxa'].includes(mode)?'oxid':['iso','hl','nuc'].includes(mode)?'iso':mode==='redox'?'redox':['state','mp','bp'].includes(mode)?'phase':QU.on(mode)||['spin','blk','exc','rel'].includes(mode)?'quantum':null;
+const secShut=k=>k in secUser?!secUser[k]:level>1&&['lattice','quantum','oxid','redox','iso'].includes(k)&&k!==secView();
+function secSet(n,k,open){n.classList.toggle('shut',!open);const b=n.querySelector(':scope>h3>.sx');if(b){b.setAttribute('aria-expanded',open);b.title=tr(open?'Hide this section':'Show this section')}}
+function secFold(){
+  info.querySelectorAll(':scope>section').forEach(n=>{const k=SECK.find(c=>n.classList.contains(c)),h=n.querySelector(':scope>h3');if(!k||!h)return;
+    if(!h.querySelector('.sx')){const b=document.createElement('button');b.type='button';b.className='sx';b.setAttribute('aria-label',h.textContent.trim());h.append(b);
+      const flip=()=>{const open=n.classList.contains('shut');secUser[k]=open;secSet(n,k,open);secMark()};b.onclick=flip;
+      h.addEventListener('click',ev=>{if(!ev.target.closest('a,button'))flip()})}
+    secSet(n,k,!secShut(k))})}
 function secWire(){
+  secFold();
   info.querySelectorAll('.sn button').forEach(b=>{const n=secOf(b.dataset.s);b.disabled=!n;b.onclick=()=>n&&toSec(n,matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')});
   secMark();
 }

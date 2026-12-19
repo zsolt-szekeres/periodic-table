@@ -77,3 +77,16 @@ def test_print_dialog_and_svg(open_page):
     assert not page.is_visible('aside#info')
     missing = page.evaluate('[...(window.MISSING||[])]')
     assert not [k for k in missing if 'print' in k.lower() or k in ('Projector', 'Blank worksheet', 'Download SVG', 'Close')]
+
+
+def test_panel_sections_fold(open_page):
+    page = open_page('#iron&view=dens&level=intermediate')
+    shut = lambda: page.evaluate("[...document.querySelectorAll('#info>section.shut')].map(n=>n.classList[1])")
+    assert set(shut()) == {'lattice', 'quantum', 'oxid', 'redox', 'iso'}
+    page.click('.sn button[data-s=oxid]')
+    assert 'oxid' not in shut() and page.is_visible('#info section.oxid .oxr')
+    page.click('#info section.iso h3 .sx')
+    page.click('#next')
+    assert 'iso' not in shut() and 'oxid' not in shut()
+    page2 = open_page('#iron&view=ox&level=intermediate')
+    assert 'oxid' not in page2.evaluate("[...document.querySelectorAll('#info>section.shut')].map(n=>n.classList[1])")
