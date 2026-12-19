@@ -57,7 +57,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @media(hover:hover){.tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px #0004}}
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}.ql{margin:6px 0 0;font-weight:600}.ql a{text-decoration:none}.ql a:hover{text-decoration:underline}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}#prd{position:fixed;z-index:60;top:72px;right:max(16px,3vw);width:min(360px,calc(100vw - 32px));background:var(--panel);border-radius:16px;padding:16px;box-shadow:0 10px 40px #0004;display:grid;gap:10px}#prd h2{font-size:17px;margin:0}#prd fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}#prd legend{font-weight:600;margin-bottom:4px}#prd[data-k="color"] #prBl,#prd[data-k="mono"] #prBl{display:none}
+.ponly{display:none}
+body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
+@media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
+ body{background:#fff!important}main{display:block;padding:0;max-width:none}.ponly{display:block;font:700 18px Figtree,sans-serif;margin:0 0 6px;color:#000}
+ .tile,.chip,#key *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile{box-shadow:inset 0 0 0 1px #0003}.tile .v{display:block}
+ body.prBlank .tile *,body.prMono .tile *{text-shadow:none!important;color:#000!important}body.prBlank .tile,body.prMono .tile{background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 1px #000!important}
+ body.prBlank .tile img,body.prMono .tile img{display:none!important}body.prMono .chip{background:#fff!important;color:#000;box-shadow:inset 0 0 0 1px #000}
+ body.prBlank #key{display:none}body.prNoS .tile .s,body.prNoV .tile .v,body.prNoZ .tile .z{visibility:hidden}}
+.ql{margin:6px 0 0;font-weight:600}.ql a{text-decoration:none}.ql a:hover{text-decoration:underline}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
@@ -269,7 +278,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
   <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Beginner</button><button data-lv="2" data-i>Intermediate</button><button data-lv="3" data-i>Advanced</button></div>
   <button type="button" class="sm" id="tourB" data-i>Guided tours</button><button type="button" class="sm" id="pzB" data-i>Puzzles</button>
-  <button type="button" class="sm" id="share" data-i>Copy link</button>
+  <button type="button" class="sm" id="share" data-i>Copy link</button><button type="button" class="sm" id="prB" aria-expanded="false" aria-controls="prd" data-i>Print / SVG</button><button type="button" class="sm" id="projB" aria-pressed="false" data-i>Projector</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
 </header>
@@ -287,7 +296,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
+<div id="prd" role="dialog" aria-labelledby="prdH" hidden><h2 id="prdH" data-i>Print or save the table</h2>
+ <fieldset><legend data-i>What to print</legend>
+  <label><input type="radio" name="prk" value="color" checked> <span data-i>Current view, in colour</span></label>
+  <label><input type="radio" name="prk" value="blank"> <span data-i>Blank worksheet</span></label>
+  <label><input type="radio" name="prk" value="mono"> <span data-i>Black and white, to save ink</span></label></fieldset>
+ <fieldset id="prBl"><legend data-i>On the worksheet, hide</legend>
+  <label><input type="checkbox" id="prS" checked> <span data-i>symbols</span></label>
+  <label><input type="checkbox" id="prV" checked> <span data-i>values under the symbol</span></label>
+  <label><input type="checkbox" id="prZ"> <span data-i>atomic numbers</span></label></fieldset>
+ <div class="row"><button type="button" class="sm" id="prGo" data-i>Print or save as PDF</button><button type="button" class="sm" id="prSvg" data-i>Download SVG</button><button type="button" class="sm" id="prX" data-i>Close</button></div>
+ <p class="note" data-i>Your browser's print dialog can also save a PDF. Choose landscape for the whole table.</p></div>
 <main>
+  <div id="prT" class="ponly"></div>
   <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
   <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
@@ -299,7 +320,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=4560eccc"></script>
+<script src="hu.js?v=995536fb"></script>
 <script src="about.js?v=d65c07ab"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1518,6 +1539,28 @@ function goHome(){
 $('home').addEventListener('click',goHome);
 if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
 window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace()}});
+// printing and SVG export: presets set classes on body only while the print dialog is open
+const prOpts=()=>{const k=document.querySelector('input[name="prk"]:checked').value,b=k==='blank';return{k,noS:b&&$('prS').checked,noV:b&&$('prV').checked,noZ:b&&$('prZ').checked}};
+const prTitle=o=>o.k==='blank'?`${tr('Periodic table')} — ${tr('Name')}: ______________________`:`${tr('Periodic table')} — ${modeName()}`;
+$('prB').onclick=()=>{const d=$('prd');d.hidden=!d.hidden;$('prB').setAttribute('aria-expanded',!d.hidden);d.dataset.k=prOpts().k;if(!d.hidden)d.querySelector('input:checked').focus()};
+$('prd').addEventListener('change',()=>{$('prd').dataset.k=prOpts().k});
+$('prX').onclick=()=>{$('prd').hidden=true;$('prB').setAttribute('aria-expanded','false');$('prB').focus()};
+$('prGo').onclick=()=>{const o=prOpts(),c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
+  const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
+$('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on)};
+// SVG of the table as drawn: tile colours, number, symbol and value, title and legend chips
+$('prSvg').onclick=()=>{
+  const o=prOpts(),P=$('pt').getBoundingClientRect(),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),fill=el=>{const cs=getComputedStyle(el),m=/rgba?\([^)]*\)/.exec(cs.backgroundImage);return m?m[0]:cs.backgroundColor};
+  const plain=o.k!=='color',W=Math.ceil(P.width)+20,T=40;let s='',maxY=0;
+  document.querySelectorAll('#pt .tile').forEach(b=>{if(b.offsetParent===null)return;const r=b.getBoundingClientRect(),x=r.left-P.left+10,y=r.top-P.top+T,cs=getComputedStyle(b),fg=plain?'#000':cs.color;maxY=Math.max(maxY,y+r.height);
+    s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${r.width.toFixed(1)}" height="${r.height.toFixed(1)}" rx="5" fill="${plain?'#fff':fill(b)}" stroke="${plain?'#000':'#0002'}"/>`;
+    const z=b.querySelector('.z'),sy=b.querySelector('.s'),v=b.querySelector('.v'),w=r.width;
+    if(z&&!o.noZ)s+=`<text x="${(x+4).toFixed(1)}" y="${(y+w*.22).toFixed(1)}" font-size="${(w*.2).toFixed(1)}" fill="${fg}">${X(z.textContent)}</text>`;
+    if(sy&&!o.noS)s+=`<text x="${(x+4).toFixed(1)}" y="${(y+r.height*.62).toFixed(1)}" font-size="${(w*.36).toFixed(1)}" font-weight="800" fill="${fg}">${X(sy.firstChild?sy.firstChild.textContent:sy.textContent)}</text>`;
+    if(v&&!o.noV&&v.textContent&&o.k!=='blank')s+=`<text x="${(x+4).toFixed(1)}" y="${(y+r.height*.9).toFixed(1)}" font-size="${(w*.17).toFixed(1)}" fill="${fg}">${X(v.textContent)}</text>`});
+  let lx=10,ly=maxY+28;if(o.k!=='blank')$('key').querySelectorAll('.chip').forEach(c=>{const t=c.textContent.trim(),w=t.length*7+22;if(lx+w>W-10){lx=10;ly+=28}s+=`<rect x="${lx}" y="${ly-16}" width="${w}" height="22" rx="11" fill="${plain?'#fff':getComputedStyle(c).backgroundColor}" stroke="${plain?'#000':'none'}"/><text x="${lx+11}" y="${ly}" font-size="12" fill="#000">${X(t)}</text>`;lx+=w+6});
+  const H=Math.ceil(ly+20),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Figtree, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="26" font-size="20" font-weight="700">${X(prTitle(o))}</text>${s}</svg>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download=`periodic-table-${o.k==='color'?mode:o.k}.svg`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 $('share').addEventListener('click',async()=>{
   const u=SITE+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){

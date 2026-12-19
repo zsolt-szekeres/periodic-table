@@ -56,3 +56,24 @@ def test_legend_links_to_a_pattern_question(open_page):
     page.click('#key .ql a')
     page.wait_for_timeout(500)
     assert 'question=5' in page.url and 'level=intermediate' in page.url
+
+
+def test_print_dialog_and_svg(open_page):
+    page = open_page('#view=dens', 'hu')
+    page.click('#prB')
+    assert page.is_visible('#prd')
+    with page.expect_download() as d:
+        page.click('#prSvg')
+    svg = open(d.value.path(), encoding='utf8').read()
+    assert svg.startswith('<svg') and '>Os<' in svg and 'Sűrűség' in svg
+    page.check('input[value="blank"]')
+    with page.expect_download() as d:
+        page.click('#prSvg')
+    svg = open(d.value.path(), encoding='utf8').read()
+    assert '>Os<' not in svg and '>76<' in svg and 'Név' in svg
+    page.click('#prX')
+    page.click('#projB')
+    assert page.evaluate("document.body.classList.contains('proj')")
+    assert not page.is_visible('aside#info')
+    missing = page.evaluate('[...(window.MISSING||[])]')
+    assert not [k for k in missing if 'print' in k.lower() or k in ('Projector', 'Blank worksheet', 'Download SVG', 'Close')]
