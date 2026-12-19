@@ -63,6 +63,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 [data-mode="blk"] .tile .v{font-size:clamp(8px,18cqi,11px);letter-spacing:-.04em;text-overflow:clip}[data-mode="blk"] .tile[data-z="101"] .v,[data-mode="blk"] .tile[data-z="103"] .v,[data-mode="blk"] .tile[data-z="104"] .v,[data-mode="blk"] .tile[data-z="105"] .v,[data-mode="blk"] .tile[data-z="106"] .v,[data-mode="blk"] .tile[data-z="107"] .v,[data-mode="blk"] .tile[data-z="108"] .v,[data-mode="blk"] .tile[data-z="109"] .v,[data-mode="blk"] .tile[data-z="110"] .v,[data-mode="blk"] .tile[data-z="111"] .v,[data-mode="blk"] .tile[data-z="112"] .v,[data-mode="blk"] .tile[data-z="113"] .v,[data-mode="blk"] .tile[data-z="114"] .v,[data-mode="blk"] .tile[data-z="115"] .v,[data-mode="blk"] .tile[data-z="116"] .v,[data-mode="blk"] .tile[data-z="117"] .v,[data-mode="blk"] .tile[data-z="118"] .v{font-style:italic}.lens{display:block;width:fit-content;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin:6px 0 0;background:var(--line);color:var(--ink)}.lens-a::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}.lens-b::before{content:'';display:inline-block;width:12px;height:7px;margin-right:6px;vertical-align:0;background:radial-gradient(circle,currentColor 1.3px,transparent 1.6px) 0 0/4px 3.5px}
 .ax .rn{display:block;font-size:10px;line-height:11px;font-weight:600;opacity:.85}html[lang=en] .ax .rn{display:none}
 #prC table{border-collapse:collapse;width:100%;font:14px Figtree,Arial,sans-serif;color:#000}#prC th{text-align:left;width:34%;padding:7px 8px;border:1px solid #000;font-weight:600}#prC td{padding:7px 8px;border:1px solid #000;height:22px}#prC h1{font:800 30px Figtree,Arial,sans-serif;margin:0 0 4px}#prC p{margin:0 0 10px;font:14px Figtree,Arial,sans-serif}
+.nhl{fill:none;stroke:#ff3d7f;stroke-width:1.8}.npin{fill:none;stroke:var(--ink);stroke-width:1.6}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -327,7 +328,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=a6cf9884"></script>
+<script src="hu.js?v=6a4d8d02"></script>
 <script src="about.js?v=b8507a19"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -342,13 +343,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=48e428b6"></script>
+<script src="quantum.js?v=d6620c32"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
 <script src="tours.js?v=f11aca8f"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
-<script src="nuclides.js?v=5d2d2d51"></script>
+<script src="nuclides.js?v=aaa12f39"></script>
 <script src="analysis.js?v=b9683e11"></script>
 <script>
 {
@@ -1243,6 +1244,10 @@ function isoFig(e){
   return`<section class="full iso"><h3>${tr('Isotopes')} <small>${tr('{0} stable, {1} in all',n,L.length)}</small></h3><div id="iso"></div></section>`;
 }
 // how the element's atoms are shared among its natural isotopes; bars coloured as in the half-life chart
+// relative atomic mass as the weighted average of the mass numbers in the natural mix, as school mass-spectrum questions do
+function isoAr(e,nat){
+  if(nat.length<2)return'';const L=[...nat].sort((a,b)=>a.a-b.a),tot=L.reduce((s,i)=>s+i.n,0),ar=L.reduce((s,i)=>s+i.a*i.n,0)/tot,sh=L.length>4?L.filter(i=>i.n>=1):L;
+  return`<p class="note">${tr('A mass spectrometer shows the same picture: one peak for each isotope. Weighted average of the mass numbers:')} ${sh.map(i=>`${i.a}·${dec((i.n/tot).toFixed(3))}`).join(' + ')}${sh.length<L.length?' + …':''} ≈ <b>${dec(ar.toFixed(2))}</b>. ${tr('The table gives {0}: real isotope masses differ slightly from the mass numbers, mostly because of the binding energy of the nucleus.',dec(String(e.mass)))}</p>`}
 function isoMix(e,nat,s){
   const pc=n=>dec(+n.toPrecision(n>99?4:3)),h=`<h4>${tr('Natural mix on Earth')}</h4>`;
   if(!nat.length)return h+`<p class="note">${tr('No lasting natural supply: at most traces, made by decay or in laboratories.')}</p>`;
@@ -1266,7 +1271,7 @@ function isoDraw(e){
   const note=(window.ISO_NOTE||{})[`${e.s}-${s.a}`],go=p=>p?`<button type="button" class="lk" data-iz="${p[0]}" data-ia="${p[1]}">${isoN(...p)}</button>`:'';
   const dec1=s.d.map((d,k)=>{const p=isoNext(e.z,s.a,k);return`${tr(DEC[d[0]][0])}${d[1]?` (${fmt(d[1],1)}%)`:''}${p?' → '+go(p):''}`}).join('<br>');
   const chain=[];for(let p=isoNext(e.z,s.a);p&&chain.length<20;p=isoNext(...p))chain.push(p);
-  box.innerHTML=`${isoMix(e,nat,s)}<h4>${tr('Half-life of every isotope')}</h4><svg id="isoc" viewBox="0 0 ${W} ${H+33}" tabindex="0" role="slider" aria-label="${tr('Isotopes of {0}',e.name)}" aria-valuemin="${a0}" aria-valuemax="${a1}" aria-valuenow="${s.a}" aria-valuetext="${isoN(e.z,s.a)}, ${plain(isoT(s.t))}">${line(1,tr('1 second'))}${line(31557600,tr('1 year'))}${line(31557600e9,tr('1 billion years'))}${bars}<path class="pt" d="M${sx.toFixed(1)} ${H+10}l5 7h-10z"/><rect class="sl" x="${(sx-w/2-1).toFixed(1)}" y="${(H+6-hy(s.t)).toFixed(1)}" width="${(w+2).toFixed(1)}" height="${(hy(s.t)+3).toFixed(1)}" rx="3"/><g class="tk2">${tick}</g></svg>
+  box.innerHTML=`${isoMix(e,nat,s)}${isoAr(e,nat)}<h4>${tr('Half-life of every isotope')}</h4><svg id="isoc" viewBox="0 0 ${W} ${H+33}" tabindex="0" role="slider" aria-label="${tr('Isotopes of {0}',e.name)}" aria-valuemin="${a0}" aria-valuemax="${a1}" aria-valuenow="${s.a}" aria-valuetext="${isoN(e.z,s.a)}, ${plain(isoT(s.t))}">${line(1,tr('1 second'))}${line(31557600,tr('1 year'))}${line(31557600e9,tr('1 billion years'))}${bars}<path class="pt" d="M${sx.toFixed(1)} ${H+10}l5 7h-10z"/><rect class="sl" x="${(sx-w/2-1).toFixed(1)}" y="${(H+6-hy(s.t)).toFixed(1)}" width="${(w+2).toFixed(1)}" height="${(hy(s.t)+3).toFixed(1)}" rx="3"/><g class="tk2">${tick}</g></svg>
   <div class="tk">${L.some(i=>i.t==null)?`<span><i style="background:var(--ink)"></i>${tr('stable')}</span>`:''}${kinds.map(([c])=>`<span><i style="background:${c}"></i>${short[c]}</span>`).join('')}</div>
   <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')} ${tr(stab(e)?'Source: NUBASE2020.':'Source: NUBASE2020; longest-lived isotopes: NUBASE2026, via CIAAW.')}</p>
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
@@ -1690,7 +1695,7 @@ function tourGo(i,s){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['ab','A, B, both or neither?',2],['iej','Ionisation energy jumps',3],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
+const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['ab','A, B, both or neither?',2],['iej','Ionisation energy jumps',3],['ar','Atomic mass from isotopes',2],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
@@ -1749,6 +1754,12 @@ const PZ={
   const s=rp(S),a=!!s[2](A),b=!!s[2](B),k=a&&b?2:a?0:b?1:3;
   return{ab:k,abn:[A.s,B.s],mark:[A.z,B.z],text:tr('A = {0}, B = {1}.',nm(A),nm(B))+' '+s[1](),why:`${A.s}: ${s[3](A)}; ${B.s}: ${s[3](B)}.`};
  },
+ ar(){
+  // two natural isotopes: work out the relative atomic mass, then find the element
+  const e=E[zOf(rp(['Li','B','Cl','Cu','Ga','Br','Rb','Ag','Sb','Eu','Re','Ir','Tl']))-1],L=ISO[e.z-1].filter(i=>i.n).sort((a,b)=>a.a-b.a),tot=L.reduce((s,i)=>s+i.n,0),ar=L.reduce((s,i)=>s+i.a*i.n,0)/tot;
+  return{z:e.z,view:'iso',text:tr('An element has two isotopes in nature: {0}. Work out its relative atomic mass, then click the element.',L.map(i=>tr('mass number {0}, {1}%',i.a,dec(+(i.n/tot*100).toFixed(1)))).join('; ')),
+   why:tr('{0}: {1} ≈ {2}; the table gives {3}.',nm(e),L.map(i=>`${i.a}·${dec((i.n/tot).toFixed(3))}`).join(' + '),dec(ar.toFixed(2)),dec(String(e.mass)))};
+ },
  iej(){
   // successive ionisation energies of a period-3 element: the big jump shows where the noble-gas core starts
   const e=E[zOf(rp(['Na','Mg','Al','Si']))-1],v=e.grp>2?e.grp-10:e.grp,I=QU.ies(e).slice(0,v+2).map(x=>Math.round(x/10)*10);
@@ -1757,6 +1768,11 @@ const PZ={
  },
  tf(){
   const L=[
+   [0,6,2,'Diamond and graphite are two isotopes of carbon.','A gyémánt és a grafit a szén két izotópja.','They are allotropes: the same carbon atoms bonded in different structures. Isotopes differ in their number of neutrons, like carbon-12 and carbon-14.','Ezek allotróp módosulatok: ugyanazok a szénatomok, másképp kapcsolódva. Az izotópok neutronszámban különböznek, mint a szén-12 és a szén-14.'],
+   [0,1,2,'Protium, deuterium and tritium are allotropes of hydrogen.','A prócium, a deutérium és a trícium a hidrogén allotróp módosulatai.','They are isotopes: atoms with 0, 1 and 2 neutrons. Allotropes are different structures of the same element, like O₂ and O₃.','Ezek izotópok: 0, 1 és 2 neutronos atomok. Az allotróp módosulatok ugyanannak az elemnek különböző szerkezetei, mint az O₂ és az O₃.'],
+   [1,8,2,'The first ionisation energy of oxygen is lower than that of nitrogen.','Az oxigén első ionizációs energiája kisebb, mint a nitrogéné.','In oxygen one 2p orbital holds a pair of electrons. They repel each other, so one of them is easier to remove; in nitrogen every 2p electron is alone in its orbital.','Az oxigénben az egyik 2p-pályán elektronpár van. A két elektron taszítja egymást, ezért az egyik könnyebben leszakad; a nitrogénben minden 2p-elektron egyedül van a pályáján.'],
+   [1,17,3,'More energy is released when a chlorine atom gains an electron than when a fluorine atom does.','Több energia szabadul fel, amikor egy klóratom vesz fel elektront, mint amikor egy fluoratom.','The fluorine atom is so small that the new electron is crowded by the seven already in the second shell and repelled by them; chlorine has more room.','A fluoratom olyan kicsi, hogy az új elektront a második héjon már ott lévő hét elektron taszítja; a klórban több a hely.'],
+   [1,72,3,'Zirconium and hafnium atoms are almost the same size, although hafnium has 32 more protons.','A cirkónium- és a hafniumatom szinte egyforma méretű, pedig a hafniumban 32-vel több proton van.','Between them the 14 lanthanides fill the 4f subshell, which shields the nucleus poorly. This lanthanide contraction cancels the growth from the extra shell, so the two metals are very hard to separate.','A kettő között a 14 lantanoida a 4f-alhéjat tölti, ez rosszul árnyékolja a magot. Ez a lantanoida-kontrakció kiegyenlíti az új héj miatti növekedést, ezért a két fémet nagyon nehéz szétválasztani.'],
    [0,80,1,'Every metal is a solid at room temperature.','Minden fém szilárd szobahőmérsékleten.','Mercury is a liquid, and gallium melts in your hand.','A higany folyékony, a gallium pedig elolvad a kézben.'],
    [0,1,1,'Hydrogen is a metal, because it stands above the alkali metals.','A hidrogén fém, mert az alkálifémek fölött áll.','It is a nonmetal gas; it stands there because it has one outer electron. It is expected to turn metallic only under enormous pressure.','Nemfémes gáz; azért áll ott, mert egy külső elektronja van. Fémes csak óriási nyomáson válhat.'],
    [0,54,3,'Noble gases form no compounds at all.','A nemesgázok egyáltalán nem képeznek vegyületet.','Xenon forms fluorides and oxides, such as XeF₂ and XeO₃, and krypton forms KrF₂.','A xenon fluoridokat és oxidokat képez, például XeF₂-t és XeO₃-t, a kripton pedig KrF₂-t.'],

@@ -164,3 +164,33 @@ def test_oxygen_peroxide_state_is_common(open_page):
     page = open_page('#view=ox')
     assert page.text_content('#pt .tile[data-z="8"] .v') == '−2 −1*'
     assert page.text_content('#pt .tile[data-z="47"] .v') == '+1*'
+
+
+def test_isobars_and_isotones(open_page):
+    page = open_page('#lead&view=nuc&level=university')
+    page.click('[data-nm="bar"]')
+    t = page.text_content('.nmk')
+    page.wait_for_timeout(400)
+    assert 'Isobars of' in t and 'same mass number' in t and 'mark=isobars' in page.url
+    page.click('[data-nm="ton"]')
+    assert 'same number of neutrons' in page.text_content('.nmk')
+
+
+def test_mass_average_and_moment(open_page):
+    page = open_page('#chlorine&view=iso&level=core')
+    assert '≈ 35.48' in page.text_content('#iso')
+    page = open_page('#sulfur&view=spin&level=university&charge=2')
+    assert '2.83 BM' in page.text_content('#info')
+    page = open_page('#sulfur&view=spin&level=higher&charge=2')
+    assert 'BM' not in page.text_content('#info')
+
+
+def test_atomic_mass_puzzle(open_page):
+    page = open_page('#view=cat&level=core')
+    page.click('#pzB')
+    sym = {'6': 3, '10': 5, '35': 17, '63': 29, '69': 31, '79': 35, '85': 37, '107': 47, '121': 51, '151': 63, '185': 75, '191': 77, '203': 81}
+    for _ in range(4):
+        page.click('#pzt-ar')
+        a = page.text_content('.pzq').split('mass number ')[1].split(',')[0]
+        page.click(f'#pt .tile[data-z="{sym[a]}"]')
+        assert '✓' in page.text_content('.pzf')

@@ -4,7 +4,10 @@
 window.NUCLIDES=A=>{
 const{E,tr,ISO,DEC}=A,L2=(en,h)=>A.lang()==='hu'?h:en;
 const MAGIC=[2,8,20,28,50,82,126];
-let by='decay',hover=null;
+let by='decay',hover=null,mk='',pin=null;
+// the nucleus that isotopes, isobars or isotones are marked around: the one last tapped, else a stable (or the first) isotope of the chosen element
+const pinOf=()=>pin&&(!A.sel()||pin.z===A.sel())?pin:all.find(x=>x.z===A.sel()&&x.s.t==null)||all.find(x=>x.z===A.sel())||null;
+const same=(x,p)=>mk==='iso'?x.z===p.z:mk==='bar'?x.z+x.n===p.z+p.n:mk==='ton'?x.n===p.n:false;
 const all=[];ISO.forEach((L,i)=>L.forEach(s=>all.push({z:i+1,n:s.a-i-1,s})));
 const maxN=Math.max(...all.map(x=>x.n)),maxZ=E.length;
 const HL=[[-6,'#3b1f6e'],[0,'#7a3ea8'],[4,'#c4528a'],[8,'#f08a4b'],[12,'#f6c85f'],[18,'#f9f1b5']];
@@ -20,6 +23,7 @@ function chart(box){
   for(const m of MAGIC){if(m<=maxZ)o+=`<path d="M${l} ${(Y(m)+cs/2).toFixed(1)}H${W-r}" class="nmg"/><text x="${l-4}" y="${(Y(m)+cs/2+4).toFixed(1)}" text-anchor="end" class="nml">${m}</text>`;if(m<=maxN)o+=`<path d="M${(X(m)+cs/2).toFixed(1)} ${t}V${H-b}" class="nmg"/><text x="${(X(m)+cs/2).toFixed(1)}" y="${H-b+13}" text-anchor="middle" class="nml">${m}</text>`}
   o+=`<path d="M${X(0)} ${Y(0)+cs}L${X(maxZ)+cs} ${Y(maxZ)}" class="neq"/><text x="${X(40)}" y="${Y(46)}" class="nml">N = Z</text>`;
   o+=all.map(x=>`<rect x="${X(x.n).toFixed(1)}" y="${Y(x.z).toFixed(1)}" width="${cs.toFixed(2)}" height="${cs.toFixed(2)}" fill="${col(x)}"${x.z===sel?' class="nrow"':''}/>`).join('');
+  const p=mk&&pinOf();if(p)o+=all.filter(x=>same(x,p)).map(x=>`<rect x="${(X(x.n)-.6).toFixed(1)}" y="${(Y(x.z)-.6).toFixed(1)}" width="${(cs+1.2).toFixed(2)}" height="${(cs+1.2).toFixed(2)}" class="nhl"/>`).join('')+`<rect x="${(X(p.n)-1.5).toFixed(1)}" y="${(Y(p.z)-1.5).toFixed(1)}" width="${(cs+3).toFixed(2)}" height="${(cs+3).toFixed(2)}" class="npin"/>`;
   o+=`<text x="${(l+W-r)/2}" y="${H-3}" text-anchor="middle" class="nax">${tr('Neutrons, N')}</text><text x="10" y="${t+(H-b-t)/2}" transform="rotate(-90 10 ${t+(H-b-t)/2})" text-anchor="middle" class="nax">${tr('Protons, Z')}</text></svg>`;
   return o;
 }
@@ -28,25 +32,30 @@ function legend(){
   return by==='hl'?`<div class="tk"><span><i style="background:var(--ink)"></i>${tr('stable')}</span>${[[-6,'1 µs'],[0,'1 s'],[7.5,tr('1 year')],[16.5,tr('1 billion years')]].map(([v,n])=>`<span><i style="background:${hlCol(10**v)}"></i>${n}</span>`).join('')}</div>`
    :`<div class="tk">${D.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
 }
+function mkNote(){
+  const p=pinOf();if(!mk)return'';if(!p)return`<p class="note">${tr('Choose an element or tap a square first.')}</p>`;
+  const L=all.filter(x=>same(x,p)),nm=x=>A.isoN(x.z,x.z+x.n),list=L.length>8?L.slice(0,8).map(nm).join(', ')+', …':L.map(nm).join(', ');
+  return`<p class="note"><b>${tr(mk==='iso'?'Isotopes of {0}':mk==='bar'?'Isobars of {0}':'Isotones of {0}',nm(p))}</b> (${L.length}): ${list}. ${tr(mk==='iso'?'Isotopes have the same number of protons, so they are the same element: one row of the chart.':mk==='bar'?'Isobars have the same mass number A = Z + N but are different elements: a diagonal line. Beta decay moves a nucleus along its isobar, so A stays the same while Z changes by one.':'Isotones have the same number of neutrons but different numbers of protons: one column of the chart.')}</p>`}
 function info(){
   if(!hover)return`<p class="note">${tr('Point at or tap a square. The black squares (white in dark mode) are the nuclei marked stable, the valley of stability; grey ones have no main decay given; it bends away from the N = Z line because heavy nuclei need extra neutrons. The lines mark the magic numbers 2, 8, 20, 28, 50, 82 and 126, closed shells of protons or neutrons: tin (Z = 50) has the most stable isotopes, and nothing beyond lead (Z = 82) is stable.')}</p>`;
   const x=hover;return`<p><b>${A.isoN(x.z,x.z+x.n)}</b>: ${tr('{0} protons, {1} neutrons',x.z,x.n)}; ${x.s.t==null?tr('stable'):`${tr('half-life')} ${A.isoT(x.s.t)}, ${kind(x)}`}${(([B,sp])=>(B!=null&&x.z+x.n>1?` · ${A.dec(B.toFixed(2))} MeV/${tr('nucleon')}`:'')+(sp?` · ${tr('spin')} ${sp}`:''))(A.nuc(x.z,x.z+x.n))}${MAGIC.includes(x.z)||MAGIC.includes(x.n)?` · <b>${tr(MAGIC.includes(x.z)&&MAGIC.includes(x.n)?'doubly magic':'magic')}</b>`:''}</p>`;
 }
 function at(svg,v){const r=svg.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width,px=(v.clientX-r.left)/k,py=(v.clientY-r.top)/k,n=Math.floor((px-geo.l)/geo.cs),z=geo.maxZ-Math.floor((py-geo.t)/geo.cs);return all.find(x=>x.n===n&&x.z===z)||null}
 function draw(box){
-  box.innerHTML=`<div class="ac"><div class="row" role="group" aria-label="${tr('Colour')}"><button class="sm" data-nb="decay" aria-pressed="${by==='decay'}">${tr('Main decay')}</button><button class="sm" data-nb="hl" aria-pressed="${by==='hl'}">${tr('Half-life')}</button></div></div><div class="av nuc">${chart(box)}</div>${legend()}<div class="ai" aria-live="polite">${info()}</div>`;
+  box.innerHTML=`<div class="ac"><div class="row" role="group" aria-label="${tr('Colour')}"><button class="sm" data-nb="decay" aria-pressed="${by==='decay'}">${tr('Main decay')}</button><button class="sm" data-nb="hl" aria-pressed="${by==='hl'}">${tr('Half-life')}</button></div><div class="row" role="group" aria-label="${tr('Mark')}">${[['iso','Isotopes'],['bar','Isobars'],['ton','Isotones']].map(([k,n])=>`<button class="sm" data-nm="${k}" aria-pressed="${mk===k}">${tr(n)}</button>`).join('')}</div></div><div class="av nuc">${chart(box)}</div>${legend()}<div class="nmk">${mkNote()}</div><div class="ai" aria-live="polite">${info()}</div>`;
+  box.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{mk=mk===b.dataset.nm?'':b.dataset.nm;draw(box);A.sync()});
   box.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{by=b.dataset.nb;draw(box);A.sync()});
   const s=box.querySelector('.nuc svg'),ai=box.querySelector('.ai');
   s.onmousemove=v=>{const x=at(s,v);if(x!==hover){hover=x;ai.innerHTML=info()}};
   s.onmouseleave=()=>{hover=null;ai.innerHTML=info()};
-  s.onclick=v=>{const x=at(s,v);if(x){hover=x;A.pickIso(x.z,x.z+x.n)}};
+  s.onclick=v=>{const x=at(s,v);if(x){hover=x;pin=x;A.pickIso(x.z,x.z+x.n);if(mk)draw(box)}};
 }
 return{draw,
   key:()=>`<p class="note">${tr('Each square is one of the 3088 nuclei in the isotope table of this page. Tap an element in the table to mark its row of isotopes; tap a square below to open that isotope.')}</p>`,
   tile:e=>({bg:e.z===A.sel()?'#4b7bff':'var(--u)',cls:e.z===A.sel()?'lt':''}),
   val:e=>tr('{0} known',ISO[e.z-1].length),
   text:e=>tr('{0} known isotopes, {1} stable',ISO[e.z-1].length,ISO[e.z-1].filter(i=>i.t==null).length),
-  hash:()=>by==='hl'?['colour=halflife']:[],
-  from:P=>{by=P.colour==='halflife'?'hl':'decay';return 2},
+  hash:()=>(by==='hl'?['colour=halflife']:[]).concat(mk?['mark='+{iso:'isotopes',bar:'isobars',ton:'isotones'}[mk]]:[]),
+  from:P=>{by=P.colour==='halflife'?'hl':'decay';mk={isotopes:'iso',isobars:'bar',isotones:'ton'}[P.mark]||'';return 2},
   all,MAGIC};
 };

@@ -77,7 +77,7 @@ function ionPart(e){
   isoMark(P.map(p=>p[0]).concat(q?[e.z]:[]));
   const lone=o?Object.entries(o).reduce((s,[k,m])=>s+Math.min(m,CAP(k)-m),0):0;
   const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=0?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>`;
-  return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd></dl>
+  return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd>${A.level()>3&&!(q>0&&e.z>=21&&e.z<=30)?`<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${lone}·${lone+2}) = ${A.dec(Math.sqrt(lone*(lone+2)).toFixed(2))} BM</dd>`:''}</dl>
   ${q>0&&e.z>=21&&e.z<=30&&A.level()>3?cfPart(o['3d']||0):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
   <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`];
 }
