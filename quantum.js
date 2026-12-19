@@ -4,7 +4,7 @@ window.QUANTUM=A=>{
 const{tr,E,dec,fmt,fill,esc,hex,info,again}=A,D=window.QDATA||{L:{},S:{},R:{},O:{},X:{}},HA=27.211386,A0=52.9177,HC=1239.84198,CM=1.239841984e-4;
 const BC={s:'#ff9b8a',p:'#ffc84a',d:'#6fa8ff',f:'#7fd6a0'},LN='spdf',NG=[2,10,18,36,54,86],SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉';
 const supN=n=>String(n).replace(/\d/g,c=>SUP[c]),CAP=k=>2*(2*LN.indexOf(k[1])+1),key=(a,b)=>a[0]-b[0]||LN.indexOf(a[1])-LN.indexOf(b[1]);
-let tab='ground',orb=null,ang=0,lev=0,cv=[.6,-.35],noRel=false,pts=null,last=0,ionq=0;
+let tab='ground',orb=null,ang=0,lev=0,cv=[.6,-.35],noRel=false,pts=null,last=0,ionq=0,cf='free';
 
 // --- reading the spectroscopic labels
 const occOf=c=>{const o={};for(const t of c.replace(/\([^)]*\)|<[^>]*>|\?/g,'').split(/[.\s]+/)){const m=/^(\d+)([spdf])(\d*)$/.exec(t);if(m&&+m[1]<10)o[m[1]+m[2]]=(o[m[1]+m[2]]||0)+(+m[3]||1);else if(t&&/\d/.test(t))return null}return o};
@@ -73,8 +73,17 @@ function ionPart(e){
   const lone=o?Object.entries(o).reduce((s,[k,m])=>s+Math.min(m,CAP(k)-m),0):0;
   const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=1?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>`;
   return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd></dl>
-  ${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
+  ${q>0&&e.z>=21&&e.z<=30&&A.level()>2?cfPart(o['3d']||0):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
   <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${E[n>0&&n<=118?n-1:e.z-1].nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`];
+}
+// octahedral complex: the five 3d orbitals split into three lower (t₂g) and two higher (e_g)
+function cfFill(d,strong){const t=[0,0,0],g=[0,0];const L=strong?[...[0,1,2].map(i=>[t,i]),...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i]),...[0,1].map(i=>[g,i])]:[...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i]),...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i])];for(let k=0;k<d;k++){const[a,i]=L[k];a[i]++}return[t,g]}
+function cfPart(d){
+  const row=(lab,A)=>`<div class="qr"><span>${lab}</span><div style="--c:#7a5cc9">${A.map(n=>`<i><svg viewBox="0 0 30 26">${n?`<path d="M${n>1?10:15} 22V5m-4 5l4-5 4 5"/>`:''}${n>1?`<path d="M20 4V21m-4-5l4 5 4-5"/>`:''}</svg></i>`).join('')}</div></div>`;
+  let s=`<div class="row" role="group" aria-label="${tr('In a complex')}"><button class="sm" data-cf="free" aria-pressed="${cf==='free'}">${tr('Free ion')}</button><button class="sm" data-cf="weak" aria-pressed="${cf==='weak'}">${tr('Weak field (H₂O)')}</button><button class="sm" data-cf="strong" aria-pressed="${cf==='strong'}">${tr('Strong field (CN⁻)')}</button></div>`;
+  const[t,g]=cf==='free'?[null,null]:cfFill(d,cf==='strong'),un=cf==='free'?Math.min(d,10-d):[...t,...g].filter(n=>n===1).length,mu=Math.sqrt(un*(un+2));
+  if(cf!=='free')s+=`<div class="qb" role="img" aria-label="e_g: ${g.join(' ')}, t₂g: ${t.join(' ')}">${row('e<sub>g</sub>',g)}<p class="note" style="margin:2px 0 2px 40px">↕ Δ</p>${row('t<sub>2g</sub>',t)}</div>`;
+  return s+`<dl>${cf==='free'?'':`<dt>${tr('Unpaired in the complex')}</dt><dd>${un}</dd>`}<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${un}·${un+2}) = ${A.dec(mu.toFixed(2))} BM</dd></dl><p class="note">${tr(cf==='free'?'In a complex, six neighbours split the five 3d orbitals into three lower (t₂g) and two higher (e_g) ones. Pick a field.':cf==='weak'?'Weak field, as with water: the gap Δ is small, so electrons spread out first and pair up later (high spin). [Fe(H₂O)₆]²⁺ has 4 unpaired electrons, 4.90 BM.':'Strong field, as with cyanide: the gap Δ is large, so electrons pair up in t₂g first (low spin). [Fe(CN)₆]⁴⁻ has none and is diamagnetic.')}</p>`;
 }
 function boxesOf(e,o){
   const tot=Object.values(o).reduce((a,b)=>a+b,0),core=[...NG].reverse().find(n=>{const c=fill(n);return n<tot&&Object.keys(c).every(k=>o[k]===c[k])}),cf=core?fill(core):{};
@@ -247,7 +256,7 @@ function calcTab(e){
 const adv=()=>A.level()>2,tabs=()=>adv()?TABS:TABS.slice(0,2);
 const TABS=[['ground','Ground state',groundTab],['orbitals','Orbitals',orbTab],['excited','Excited states',excTab],['calc','Calculation',calcTab]];
 function fig(e){
-  if(last!==e.z){last=e.z;orb=null;lev=0;ang=0;ionq=0;isoMark([])}
+  if(last!==e.z){last=e.z;orb=null;lev=0;ang=0;ionq=0;cf='free';isoMark([])}
   if(!tabs().some(t=>t[0]===tab))tab='ground';
   const g=adv()&&ground(e);
   return`<section class="full quantum"><h3>${tr('Quantum')} ${g?`<small>${A.config(e.z)}, ${termH(g[1],g[2][0][0])}</small>`:`<small>${A.config(e.z)}</small>`}</h3>
@@ -262,6 +271,7 @@ function bind(e){
   b.querySelectorAll('[data-qa]').forEach(x=>x.onclick=()=>{ang=+x.dataset.qa;draw(e)});
   b.querySelectorAll('[data-ql]').forEach(x=>x.onclick=()=>{lev=+x.dataset.ql;draw(e)});
   b.querySelectorAll('[data-qi]').forEach(x=>x.onclick=()=>{ionq+=+x.dataset.qi;draw(e);A.sync()});
+  b.querySelectorAll('[data-cf]').forEach(x=>x.onclick=()=>{cf=x.dataset.cf;draw(e)});
   const s=document.getElementById('qls');if(s)s.onchange=()=>{lev=+s.value;draw(e)};
   const c=document.getElementById('qcv');if(!c)return;
   cloud(e);paintCloud();let p=null;const turn=(x,y)=>{cv=[cv[0]+x,Math.max(-1.57,Math.min(1.57,cv[1]+y))];paintCloud()};

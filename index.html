@@ -299,7 +299,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=29f44fd6"></script>
+<script src="hu.js?v=e3d80c2f"></script>
 <script src="about.js?v=b078ab54"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -314,11 +314,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=3ec9d1e0"></script>
+<script src="quantum.js?v=5ee4b181"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=01e6c4b3"></script>
+<script src="tours.js?v=b11644a7"></script>
 <script src="nucdata.js?v=135db545"></script>
 <script src="nuclides.js?v=32f6f904"></script>
 <script src="analysis.js?v=7e2e9e14"></script>
@@ -1059,11 +1059,17 @@ const r=a.on?R+5.5:13;
   const x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0;
   return`<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" aria-hidden="true"><path d="${B}"/>${T}</svg>${S[0]?`<small>${tr(S[0].includes('^')?'the ion {0}':'the molecule {0}',chem(S[0]))}</small>`:''}`;
 }
+// 18-electron rule for neutral metal carbonyls: group number + 2 per CO (+1 for a metal–metal bond in M₂(CO)ₙ)
+function carb18(e,F){
+  const m=F.map(f=>/^([A-Z][a-z]?)(2?)\(CO\)(\d+)$/.exec(f)).find(x=>x&&x[1]===e.s);if(!m||!e.grp)return'';
+  const x=m[2]?2:1,k=+m[3]/x,n=e.grp+2*k+(x-1);
+  return`<small class="cr">${tr('18-electron rule: {0} brings {1} outer electrons and each CO two: {1} + {2} × 2{3} = {4}.',e.s,e.grp,k,x>1?' + 1 '+tr('(metal–metal bond)'):'',n)} ${tr(n===18?'That is the electron count of the next noble gas, so the molecule is stable.':n===17?'One short: it readily takes an electron and becomes [V(CO)₆]⁻.':'')}</small>`;
+}
 function oxTip(b,e){
   const tip=$('tip');info.querySelectorAll('[data-x]').forEach(x=>x.removeAttribute('aria-expanded'));
   if(!b){tip.hidden=true;return}
   const v=+b.dataset.x,F=oxEx(e.s,v);
-  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`);
+  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`)+(v===0?carb18(e,F):'');
   b.setAttribute('aria-expanded','true');place(b);
 }
 function place(b){

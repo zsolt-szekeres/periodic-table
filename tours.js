@@ -1264,8 +1264,8 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=spin&level=intermediate&charge=3",
-    "en": "The third limit: transition metals. Iron forms Fe²⁺ and Fe³⁺, and neither has the electrons of a noble gas: Fe³⁺ is [Ar] 3d⁵. For these metals what counts is the d subshell, often half-filled or full, not an octet. So the octet rule works best for the main groups, especially for the second period.",
-    "hu": "A harmadik határ: az átmenetifémek. A vas Fe²⁺ és Fe³⁺ iont képez, és egyiknek sincs nemesgáz-elektronszerkezete: az Fe³⁺ [Ar] 3d⁵. Ezeknél a fémeknél a d-alhéj számít, gyakran félig vagy teljesen betöltve, nem az oktett. Az oktettszabály ezért a főcsoportokra, különösen a 2. periódusra érvényes a legjobban.",
+    "en": "The third limit: transition metals. Iron forms Fe²⁺ and Fe³⁺, and neither has the electrons of a noble gas: Fe³⁺ is [Ar] 3d⁵. For these metals what counts is the d subshell, often half-filled or full, not an octet. So the octet rule works best for the main groups, especially for the second period. In their complexes chemists often count to 18 instead, since s, p and d together hold 2 + 6 + 10: in chromium hexacarbonyl, Cr(CO)₆, chromium's 6 outer electrons and 2 from each of the six CO molecules make 18. Point at state 0 in chromium's oxidation states to see the count.",
+    "hu": "A harmadik határ: az átmenetifémek. A vas Fe²⁺ és Fe³⁺ iont képez, és egyiknek sincs nemesgáz-elektronszerkezete: az Fe³⁺ [Ar] 3d⁵. Ezeknél a fémeknél a d-alhéj számít, gyakran félig vagy teljesen betöltve, nem az oktett. Az oktettszabály ezért a főcsoportokra, különösen a 2. periódusra érvényes a legjobban. Komplexeikben a vegyészek gyakran 18-ig számolnak, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad: a króm-hexakarbonilban, Cr(CO)₆, a króm 6 külső elektronja és a hat CO-molekula 2-2 elektronja együtt 18. Mutass a króm oxidációs számai közül a 0-ra, és látod a számolást.",
     "sec": "quantum"
    }
   ],
