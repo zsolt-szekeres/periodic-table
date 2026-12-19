@@ -1703,5 +1703,85 @@ window.TOURS=[
     }
    }
   ]
+ },
+ {
+  "lv": 3,
+  "en": "The periodic table of the nucleus",
+  "hu": "Az atommag periódusos rendszere",
+  "steps": [
+   {
+    "h": "#lead&view=nuc&level=advanced",
+    "en": "The periodic table sorts atoms by their protons alone, because the electrons, and so the chemistry, follow from them. The chart of nuclides adds the neutrons: protons up, neutrons across, one square for each of the 3088 nuclei in this table. Only 251 are stable, the black squares. Light stable nuclei have about as many neutrons as protons; heavy ones need more, because neutrons add to the strong force that holds the nucleus together without adding electric repulsion. Lead-208 has 82 protons and 126 neutrons.",
+    "hu": "A periódusos rendszer csak a protonok szerint rendezi az atomokat, mert az elektronok, és így a kémia, ezekből következnek. A nuklidtérkép a neutronokat is hozzáveszi: felfelé a protonok, vízszintesen a neutronok, egy négyzet a táblázat mind a 3088 atommagjának. Közülük csak 251 stabil, ezek a fekete négyzetek. A könnyű stabil atommagokban nagyjából ugyanannyi neutron van, mint proton; a nehezekben több kell, mert a neutronok erősítik az atommagot összetartó erős kölcsönhatást, de elektromos taszítást nem okoznak. Az ólom-208-ban 82 proton és 126 neutron van."
+   },
+   {
+    "h": "#helium&view=nuc&level=advanced",
+    "en": "Electrons fill shells, and a full shell makes a noble gas. Protons and neutrons fill shells in the nucleus too, separately. The full shells come at the magic numbers 2, 8, 20, 28, 50, 82 and 126, the dashed lines; Maria Goeppert Mayer and J. Hans D. Jensen explained them in 1949 and shared the 1963 Nobel Prize for it. A nucleus magic in both protons and neutrons is doubly magic, the noble gas of nuclei: helium-4, oxygen-16, calcium-40 and -48, lead-208. Not all are stable, though: doubly magic nickel-56 decays in about six days, and its decay powers the glow of supernovae for weeks.",
+    "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak, ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket, és ezért kapták meg az 1963-as Nobel-díjat. Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 nagyjából hat nap alatt elbomlik, és ez a bomlás táplálja hetekig a szupernóvák fényét."
+   },
+   {
+    "h": "#tin&view=iso&level=advanced",
+    "en": "Magic numbers show in the table too. Tin, with 50 protons, has ten stable isotopes, more than any other element, and nothing beyond lead, with 82, is stable. Pairs matter as well: protons and neutrons are bound more tightly two by two, so elements with an even atomic number have more stable isotopes and are more common than their odd neighbours.",
+    "hu": "A mágikus számok a táblázatban is megmutatkoznak. Az ónnak, amelyben 50 proton van, tíz stabil izotópja van, több, mint bármely más elemnek, és az ólmon (82 proton) túl semmi sem stabil. A párok is számítanak: a protonok és a neutronok kettesével erősebben kötődnek, ezért a páros rendszámú elemeknek több stabil izotópjuk van, és gyakoribbak páratlan szomszédaiknál.",
+    "sec": "iso"
+   },
+   {
+    "h": "#view=scat&level=advanced&question=17",
+    "en": "How tightly a nucleus holds together, per nucleon, peaks near iron and nickel. Fusing light nuclei moves up the curve from the left and releases energy, which is how stars shine; splitting uranium moves up from the right. Beyond the peak, fusion costs energy, so stars cannot build gold or uranium that way: heavier elements are made by neutron capture in dying stars, supernovae and neutron-star mergers, as the colours of cosmic origin show.",
+    "hu": "Hogy egy atommag nukleononként mennyire erősen tart össze, az a vas és a nikkel táján tetőzik. A könnyű atommagok egyesülése balról lép felfelé a görbén, és energiát szabadít fel: így ragyognak a csillagok; az urán hasadása jobbról lép felfelé. A csúcson túl a magfúzió energiát emészt fel, ezért a csillagok így nem tudnak aranyat vagy uránt építeni: a nehezebb elemek neutronbefogással keletkeznek haldokló csillagokban, szupernóvákban és neutroncsillagok ütközésében, ahogy a kozmikus eredet színei mutatják."
+   },
+   {
+    "h": "#uranium&view=nuc&level=advanced",
+    "en": "Unstable nuclei decay towards the valley. On the chart, α decay moves two squares down and two to the left (two protons and two neutrons fewer); β⁻ decay moves one up and one to the left, as a neutron turns into a proton; β⁺ decay and electron capture move one down and one to the right. Nuclei with too many neutrons, in blue, decay by β⁻; those with too few, in red, by β⁺; heavy ones, in yellow, by α. Uranium-238 zigzags this way through fourteen steps to lead-206.",
+    "hu": "Az instabil atommagok a völgy felé bomlanak. A térképen az alfa-bomlás két négyzettel lefelé és kettővel balra visz (két protonnal és két neutronnal kevesebb); a béta-mínusz bomlás eggyel felfelé és eggyel balra, mert egy neutron protonná alakul; a béta-plusz bomlás és az elektronbefogás eggyel lefelé és eggyel jobbra. A túl sok neutront tartalmazó atommagok, kékkel, béta-mínusz bomlással alakulnak át, a túl kevés neutronúak, pirossal, béta-plusszal, a nehezek, sárgával, alfa-bomlással. Az urán-238 így cikcakkozik tizennégy lépésen át az ólom-206-ig."
+   },
+   {
+    "h": "#oganesson&view=nuc&level=advanced&colour=halflife",
+    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink, and the heaviest nucleus ever made, oganesson-294, lasts less than a millisecond. Theory predicts an island of stability further on, near 114 to 126 protons and 184 neutrons, where closed shells might give much longer lives. No one has reached it yet: it would need nuclei with more neutrons than we can make.",
+    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek, és a valaha előállított legnehezebb atommag, az oganeszon-294 egy ezredmásodpercnél is rövidebb ideig él. Az elmélet ennél tovább egy stabilitási szigetet jósol, 114–126 proton és 184 neutron táján, ahol a telített héjak sokkal hosszabb élettartamot adhatnak. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is helium-4 so stable?",
+     "hu": "Miért olyan stabil a hélium-4?"
+    },
+    "a": {
+     "en": "It is doubly magic: 2 protons and 2 neutrons each fill the first shell.",
+     "hu": "Kétszeresen mágikus: a 2 proton és a 2 neutron is betölti az első héjat."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do heavy nuclei have more neutrons than protons?",
+     "hu": "Miért van a nehéz atommagokban több neutron, mint proton?"
+    },
+    "a": {
+     "en": "Neutrons add to the strong force without adding electric repulsion, which grows with every proton.",
+     "hu": "A neutronok erősítik az erős kölcsönhatást, de nem növelik az elektromos taszítást, amely minden újabb protonnal nő."
+    }
+   },
+   {
+    "q": {
+     "en": "In which direction does β⁻ decay move a nucleus on the chart?",
+     "hu": "Merre mozdítja el a béta-mínusz bomlás az atommagot a térképen?"
+    },
+    "a": {
+     "en": "One square up (one more proton) and one to the left (one neutron fewer).",
+     "hu": "Egy négyzettel felfelé (eggyel több proton) és eggyel balra (eggyel kevesebb neutron)."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can stars not make gold by fusion?",
+     "hu": "Miért nem tudnak a csillagok magfúzióval aranyat előállítani?"
+    },
+    "a": {
+     "en": "Beyond the iron–nickel peak of binding energy, fusion costs energy instead of releasing it. Gold comes from neutron capture, for example in neutron-star mergers.",
+     "hu": "A kötési energia vas–nikkel csúcsán túl a magfúzió energiát emészt fel ahelyett, hogy felszabadítana. Az arany neutronbefogással keletkezik, például neutroncsillagok ütközésében."
+    }
+   }
+  ]
  }
 ];
