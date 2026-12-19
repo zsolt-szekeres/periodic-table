@@ -370,6 +370,11 @@ window.TOURS=[
     "sec": "atom"
    },
    {
+    "h": "#gold&view=look",
+    "en": "One gold atom has 79 protons and 79 electrons, but it has no colour and no melting point. Being yellow and shiny, conducting electricity and melting at 1064 °C are properties of gold as a substance, in which a huge number of atoms sit together. That is why the legend of many views says whether it shows a property of one atom or of the element as a substance.",
+    "hu": "Egy aranyatomban 79 proton és 79 elektron van, de nincs színe és nincs olvadáspontja. A sárga szín, a fémes fény, az elektromos vezetés és az, hogy 1064 °C-on olvad, az aranynak mint anyagnak a tulajdonságai, amelyben rengeteg atom van együtt. Ezért írja ki sok nézet jelmagyarázata, hogy egy atom tulajdonságát mutatja, vagy az elemét mint anyagét."
+   },
+   {
     "h": "#hydrogen&view=cat",
     "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Orbitals: the quantum atom”, at the next level, continues from here.",
     "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A következő szinten az „Atompályák: a kvantumos atom” túra innen folytatja."

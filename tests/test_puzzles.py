@@ -120,3 +120,20 @@ def test_heaviest_configurations_are_marked(open_page):
     st = page.evaluate("z=>getComputedStyle(document.querySelector(`#pt .tile[data-z='${z}'] .v`)).fontStyle", 118)
     assert st == 'italic'
     assert page.evaluate("getComputedStyle(document.querySelector(`#pt .tile[data-z='102'] .v`)).fontStyle") == 'normal'
+
+
+def test_textbook_quick_wins(open_page):
+    page = open_page('#view=crust')
+    page.click('[data-ca="1"]')
+    page.wait_for_timeout(300)
+    assert 'by=atoms' in page.url
+    v = page.evaluate("document.querySelector('#pt .tile[data-z=\"1\"] .v').textContent")
+    assert '%' in v
+    page = open_page('#view=flame', 'hu')
+    assert page.text_content('#pt .tile[data-z="3"] .v') == 'kárminvörös'
+    assert page.text_content('.lens') == 'Egy atom tulajdonsága'
+    assert page.is_visible('.ax[data-g="13"] .rn')
+    page = open_page('#view=dens')
+    assert 'substance' in page.text_content('.lens') and not page.is_visible('.ax[data-g="13"] .rn')
+    page = open_page('#view=cat')
+    assert 'staircase' in page.text_content('main')
