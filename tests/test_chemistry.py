@@ -109,3 +109,12 @@ def test_crystal_field_switch_and_carbonyl_count(open_page):
     page = open_page('#chromium&view=ox&level=intermediate')
     page.locator('#info [data-x="0"]').first.click()
     assert '6 + 6 × 2 = 18' in page.locator('#tip').inner_text()
+
+
+def test_frost_diagram_at_advanced_level(open_page):
+    page = open_page('#copper&view=ox&level=advanced')
+    f = page.locator('#info .frost')
+    assert f.count() == 1 and 'disproportionates' in f.inner_text()
+    assert f.locator('path.fd').count() == 1  # Cu⁺ above the Cu–Cu²⁺ line
+    page = open_page('#copper&view=ox&level=intermediate')
+    assert page.locator('#info .frost').count() == 0
