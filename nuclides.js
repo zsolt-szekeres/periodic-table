@@ -42,7 +42,7 @@ function draw(box){
   s.onclick=v=>{const x=at(s,v);if(x){hover=x;A.pickIso(x.z,x.z+x.n)}};
 }
 return{draw,
-  key:()=>`<p class="note">${tr('Each square is one of the 3088 nuclei in this page's isotope table. Tap an element in the table to mark its row of isotopes; tap a square below to open that isotope.')}</p>`,
+  key:()=>`<p class="note">${tr('Each square is one of the 3088 nuclei in the isotope table of this page. Tap an element in the table to mark its row of isotopes; tap a square below to open that isotope.')}</p>`,
   tile:e=>({bg:e.z===A.sel()?'#4b7bff':'var(--u)',cls:e.z===A.sel()?'lt':''}),
   val:e=>tr('{0} known',ISO[e.z-1].length),
   text:e=>tr('{0} known isotopes, {1} stable',ISO[e.z-1].length,ISO[e.z-1].filter(i=>i.t==null).length),

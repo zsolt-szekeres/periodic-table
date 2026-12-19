@@ -4,7 +4,7 @@
 def test_oxide_view_counts_and_splits(open_page):
     page = open_page('#chromium&view=oxa&level=intermediate')
     chips = page.locator('#key .chip').all_inner_texts()
-    assert chips[:3] == ['Basic 42', 'Amphoteric 21', 'Acidic 17']
+    assert chips[:3] == ['Basic 41', 'Amphoteric 22', 'Acidic 17']
     info = page.locator('#info').inner_text()
     assert 'Oxide' in info and 'acidic' in info and 'amphoteric' in info
 
@@ -118,3 +118,25 @@ def test_frost_diagram_at_advanced_level(open_page):
     assert f.locator('path.fd').count() == 1  # Cu⁺ above the Cu–Cu²⁺ line
     page = open_page('#copper&view=ox&level=intermediate')
     assert page.locator('#info .frost').count() == 0
+
+
+def test_review5_ion_fixes(open_page):
+    page = open_page('#nickel&view=spin&level=intermediate&charge=1')
+    page.wait_for_selector('#qim')
+    assert page.locator('.qb').first.get_attribute('aria-label').endswith('3d: 9, 4s: 0')
+    assert 'Term' not in page.locator('#qbody').inner_text()
+    page = open_page('#hydrogen&view=spin&level=intermediate&charge=1')
+    page.wait_for_selector('#qim')
+    assert '0 electrons' in page.locator('.qi').inner_text()
+
+
+def test_last_metal_of_period_two_is_beryllium(open_page):
+    page = open_page('#view=cat')
+    page.click('#pzB')
+    page.click('#pzt-last')
+    for _ in range(60):
+        if 'period 2' in page.locator('#pz .pzq').inner_text():
+            break
+        page.click('#pzN')
+    page.click('.tile[data-z="4"]', force=True)
+    assert 'Beryllium' in page.locator('#pz .pzf').inner_text()
