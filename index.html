@@ -538,7 +538,7 @@ const E=RAW.split('\n').map((r,i)=>{
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
     ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,mohs:parseFloat((window.PTMOHS||'').split(',')[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
-    cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1',look:f[14]||'',use:f[15]||'Research only'};
+    cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1', /* metallic lustre, for drawing; not the metal category */look:f[14]||'',use:f[15]||'Research only'};
 });
 
 const $=id=>document.getElementById(id);
@@ -1757,7 +1757,7 @@ const PZ={
   const P=rp([['Zn','Ar'],['Na','Cl'],['Fe','Cu'],['C','Si'],['Mg','Ca'],['N','P'],['O','S'],['K','Br'],['Al','Si'],['Ne','Na'],['Ca','Zn'],['He','Be']]).map(s=>E[zOf(s)-1]);
   const[A,B]=Math.random()<.5?P:[P[1],P[0]],sh=e=>QU.shells(e),full=e=>sh(e).filter((x,i)=>x===2*(i+1)**2).length,H=lang==='hu';
   const S=[
-   [1,()=>tr('It is a metal.'),e=>e.metal,e=>tr(e.metal?'metal':'nonmetal')],
+   [1,()=>tr('It is a metal.'),e=>'aetplc'.includes(e.cat),e=>tr(CATS[e.cat]).toLowerCase()],
    [1,()=>tr('It is a solid at 25 °C.'),e=>state(e,298)==='solid',e=>tr(state(e,298))],
    [1,()=>tr('Its atoms have more than 15 protons.'),e=>e.z>15,e=>tr('{0} protons',e.z)],
    [1,()=>tr('It stands in period 3.'),e=>e.per===3,e=>tr('period {0}',e.per)],
