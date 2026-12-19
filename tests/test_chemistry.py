@@ -86,3 +86,15 @@ def test_binding_energy_and_spin(open_page):
     assert 'doubly magic' in page.locator('#iso .ic dl').inner_text()
     page = open_page('#view=scat&level=intermediate&question=17')
     assert 'nuclear energy' in page.locator('#anq option:checked').inner_text()
+
+
+def test_finished_tour_suggests_next_ones(open_page):
+    page = open_page('#view=cat')
+    i = page.evaluate("TOURS.findIndex(t=>t.en==='Chemical bonds')")
+    n = page.evaluate(f"TOURS[{i}].steps.length")
+    page.evaluate(f"tourGo({i},{n})")
+    page.wait_for_timeout(300)
+    nxt = page.locator('#tour .tl [data-t]')
+    assert 1 <= nxt.count() <= 3
+    nxt.first.click()
+    assert 'octet' in page.locator('#tour .tn').first.inner_text()
