@@ -57,7 +57,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @media(hover:hover){.tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px #0004}}
 .tile .z{font-size:clamp(9px,20cqi,13px);line-height:1;font-weight:500}
 .tile .s{font-size:clamp(14px,40cqi,26px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}.ql{margin:6px 0 0;font-weight:600}.ql a{text-decoration:none}.ql a:hover{text-decoration:underline}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
 .tile.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
@@ -283,7 +283,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg6"><span id="mg6" data-i>Economy</span><div><button data-m="price" data-i>Price, Dec 2026</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Scatter plot</button><button data-m="sim" data-i>Similar elements</button><button data-m="nuc" data-i>Chart of nuclides</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button><button data-m="nuc" data-i>Chart of nuclides</button></div></div>
   </div>
   <label id="modepick"><span data-i>Colour by</span><select id="modesel"></select></label>
 </div>
@@ -299,7 +299,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=0b7d8d22"></script>
+<script src="hu.js?v=4560eccc"></script>
 <script src="about.js?v=d65c07ab"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -318,10 +318,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=5bad9802"></script>
+<script src="tours.js?v=3df864e0"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
 <script src="nuclides.js?v=5d2d2d51"></script>
-<script src="analysis.js?v=36c5c0c7"></script>
+<script src="analysis.js?v=b9683e11"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -519,6 +519,11 @@ const key=$('key'),key2=$('key2');
 const LEVELS=['beginner','intermediate','advanced'],MINLV={nuc:2,oxa:2,scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
+// a chemistry question in the legend that opens the matching chart in Patterns
+const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:16,iso:17};
+const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1])return'';const l=Math.max(level,need('scat'));return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a></p>`};
+// level on the planned four-level scale (1 starter … 4 university); until then beginner = 1, intermediate = 3, advanced = 4
+const L4=()=>[1,3,4][level-1];
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
 // colour helpers
@@ -917,7 +922,7 @@ new ResizeObserver(fitKey).observe(pt.querySelector('.tile'));
 document.fonts.ready.then(fitKey);
 function drawKey(){
   if(!sel)sel={story:1,bond:26,sim:26}[mode]||0; // these views are about one element
-  key.innerHTML=MODES[mode].key()+srcLine();keyAll=[...key.children];key2.textContent='';
+  key.innerHTML=MODES[mode].key()+qLink()+srcLine();keyAll=[...key.children];key2.textContent='';
   const sb=$('srcb');if(sb)sb.onclick=()=>{$('about').open=true;const d=$('abt').querySelectorAll('dt')[SRCI[mode]];d.tabIndex=-1;d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
@@ -1436,7 +1441,7 @@ function groupUI(){
 }
 $('mgt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;grpSel=+b.dataset.g;groupUI();$('mgt').querySelector('[aria-selected=true]').focus()});
 $('mgt').addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;const B=[...$('mgt').children],n=B[(B.indexOf(document.activeElement)+d+B.length)%B.length];if(n)n.click()});
-function levelUI(){
+function levelUI(){try{if(pz){if(!pzOK(pz.t))pz.t='mix';pzNew();pzDraw()}}catch(x){/* puzzles not set up yet */}
   for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);
   for(const b of modeBtns)b.hidden=need(b.dataset.m)>level;
   for(const g of $('modes').children)g.hidden=[...g.querySelectorAll('button')].every(b=>b.hidden);
@@ -1572,12 +1577,12 @@ function tourGo(i,s){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed'],['who','Mystery element'],['part','Particles'],['decay','Decay'],['rank','Smallest to largest'],['last','The last one that still…'],['tf','True or false?'],['elec','Electrons'],['nuc','Nuclei']];
+const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
  who(){
-  const e=rp(E.filter(e=>e.z<=86&&!(e.z>=58&&e.z<=71)&&e.grp));
+  const e=rp(E.filter(e=>e.z<=86&&!(e.z>=58&&e.z<=71)&&e.grp&&(L4()>1||PZD[e.s])));
   const D=PZD[e.s],d=D&&rp(D);
   return{z:e.z,text:tr('Which element is it? Ask for another clue or guess: the first two wrong guesses each reveal a clue, and after the fourth the answer is shown.'),clues:[
    tr('At room temperature: {0}. Type: {1}.',tr(state(e,298)),tr(CATS[e.cat]).toLowerCase()),
@@ -1604,34 +1609,34 @@ const PZ={
  last(){
   const top=f=>E.filter(f).reduce((a,b)=>b.z>a.z?b:a);
   const L=[
-   [()=>top(e=>stab(e)>0),'Which is the heaviest element that still has a stable isotope?','Melyik a legnehezebb elem, amelynek még van stabil izotópja?','Lead. Bismuth-209 was long thought stable too, but it decays, with a half-life more than a billion times the age of the Universe.','Az ólom. A bizmut-209-et is sokáig stabilnak hitték, de elbomlik, a felezési ideje több mint egymilliárdszorosa a Világegyetem korának.','iso'],
-   [()=>top(e=>e.z<=100&&state(e,298)==='gas'),'Which is the heaviest element that is still a gas at room temperature?','Melyik a legnehezebb elem, amely szobahőmérsékleten még gáz?','Radon, a radioactive noble gas. Oganesson, below it, is expected to be a solid.','A radon, egy radioaktív nemesgáz. Az alatta álló oganeszon várhatóan szilárd.','state'],
-   [()=>top(e=>e.z<=100&&state(e,298)==='liquid'),'Which is the heaviest element that is still a liquid at room temperature?','Melyik a legnehezebb elem, amely szobahőmérsékleten még folyékony?','Mercury. The only other liquid is bromine; gallium and caesium melt just above room temperature.','A higany. Rajta kívül csak a bróm folyékony; a gallium és a cézium kicsivel a szobahőmérséklet fölött olvad.','state'],
-   [()=>top(e=>e.yr<1800),'Which is the heaviest element that was already known before 1800?','Melyik a legnehezebb elem, amelyet 1800 előtt már ismertek?',null,null,'year'],
-   [()=>top(e=>e.org.includes('B')),'Which is the heaviest element marked here as made in the Big Bang?','A táblázat szerint melyik a legnehezebb elem az ősrobbanásban keletkezettek közül?','Lithium. Heavier elements formed later, in stars and their explosions, and some, such as boron, when cosmic rays break up larger nuclei.','A lítium. A nehezebb elemek később keletkeztek, a csillagokban és robbanásaikban, egyesek, például a bór, pedig úgy, hogy a kozmikus sugárzás nagyobb atommagokat hasított szét.','org'],
-   [()=>E[3],'Which is the heaviest element whose atoms have only s electrons?','Melyik a legnehezebb elem, amelynek atomjaiban csak s-elektronok vannak?','Beryllium, 1s² 2s². In boron the next electron goes into a 2p orbital.','A berillium, 1s² 2s². A bórban a következő elektron már 2p-pályára kerül.','blk'],
-   [()=>E[52],'Which halogen with at least one stable isotope has the highest atomic number?','A legalább egy stabil izotóppal rendelkező halogének közül melyiknek a legnagyobb a rendszáma?','Iodine. Astatine, below it, is so radioactive that less than a gram of it exists in the Earth\'s crust at any time.','A jód. Az alatta álló asztácium olyan radioaktív, hogy egyszerre egy grammnál kevesebb van belőle a földkéregben.','cat'],
-   [()=>E[91],'Of the elements mined commercially for nuclear fuel, which has the highest atomic number?','Az atomreaktorok fűtőanyagához ipari méretekben bányászott elemek közül melyiknek a legnagyobb a rendszáma?','Uranium. Plutonium also forms in uranium ores, but only in traces.','Az urán. Plutónium is keletkezik az uránércekben, de csak nyomokban.','crust'],
-   [()=>E[3],'Which metal in period 2 has the highest atomic number?','A 2. periódus fémei közül melyiknek a legnagyobb a rendszáma?','Beryllium. Boron, the next one, is a metalloid.','A berillium. A következő, a bór, félfém.','cat']];
-  const[f,en,hu,we,wh,view]=rp(L),e=f();
+   [3,()=>top(e=>stab(e)>0),'Which is the heaviest element that still has a stable isotope?','Melyik a legnehezebb elem, amelynek még van stabil izotópja?','Lead. Bismuth-209 was long thought stable too, but it decays, with a half-life more than a billion times the age of the Universe.','Az ólom. A bizmut-209-et is sokáig stabilnak hitték, de elbomlik, a felezési ideje több mint egymilliárdszorosa a Világegyetem korának.','iso'],
+   [1,()=>top(e=>e.z<=100&&state(e,298)==='gas'),'Which is the heaviest element that is still a gas at room temperature?','Melyik a legnehezebb elem, amely szobahőmérsékleten még gáz?','Radon, a radioactive noble gas. Oganesson, below it, is expected to be a solid.','A radon, egy radioaktív nemesgáz. Az alatta álló oganeszon várhatóan szilárd.','state'],
+   [1,()=>top(e=>e.z<=100&&state(e,298)==='liquid'),'Which is the heaviest element that is still a liquid at room temperature?','Melyik a legnehezebb elem, amely szobahőmérsékleten még folyékony?','Mercury. The only other liquid is bromine; gallium and caesium melt just above room temperature.','A higany. Rajta kívül csak a bróm folyékony; a gallium és a cézium kicsivel a szobahőmérséklet fölött olvad.','state'],
+   [1,()=>top(e=>e.yr<1800),'Which is the heaviest element that was already known before 1800?','Melyik a legnehezebb elem, amelyet 1800 előtt már ismertek?',null,null,'year'],
+   [1,()=>top(e=>e.org.includes('B')),'Which is the heaviest element marked here as made in the Big Bang?','A táblázat szerint melyik a legnehezebb elem az ősrobbanásban keletkezettek közül?','Lithium. Heavier elements formed later, in stars and their explosions, and some, such as boron, when cosmic rays break up larger nuclei.','A lítium. A nehezebb elemek később keletkeztek, a csillagokban és robbanásaikban, egyesek, például a bór, pedig úgy, hogy a kozmikus sugárzás nagyobb atommagokat hasított szét.','org'],
+   [3,()=>E[3],'Which is the heaviest element whose atoms have only s electrons?','Melyik a legnehezebb elem, amelynek atomjaiban csak s-elektronok vannak?','Beryllium, 1s² 2s². In boron the next electron goes into a 2p orbital.','A berillium, 1s² 2s². A bórban a következő elektron már 2p-pályára kerül.','blk'],
+   [2,()=>E[52],'Which halogen with at least one stable isotope has the highest atomic number?','A legalább egy stabil izotóppal rendelkező halogének közül melyiknek a legnagyobb a rendszáma?','Iodine. Astatine, below it, is so radioactive that less than a gram of it exists in the Earth\'s crust at any time.','A jód. Az alatta álló asztácium olyan radioaktív, hogy egyszerre egy grammnál kevesebb van belőle a földkéregben.','cat'],
+   [2,()=>E[91],'Of the elements mined commercially for nuclear fuel, which has the highest atomic number?','Az atomreaktorok fűtőanyagához ipari méretekben bányászott elemek közül melyiknek a legnagyobb a rendszáma?','Uranium. Plutonium also forms in uranium ores, but only in traces.','Az urán. Plutónium is keletkezik az uránércekben, de csak nyomokban.','crust'],
+   [1,()=>E[3],'Which metal in period 2 has the highest atomic number?','A 2. periódus fémei közül melyiknek a legnagyobb a rendszáma?','Beryllium. Boron, the next one, is a metalloid.','A berillium. A következő, a bór, félfém.','cat']];
+  const[lv,f,en,hu,we,wh,view]=rp(L.filter(x=>x[0]<=L4())),e=f();
   return{z:e.z,view,text:(lang==='hu'?hu:en)+' '+tr('Click its tile.'),why:we?(lang==='hu'?wh:we):tr('It is {0}, discovered in {1}.',nm(e),e.yr)};
  },
  tf(){
   const L=[
-   [0,80,'Every metal is a solid at room temperature.','Minden fém szilárd szobahőmérsékleten.','Mercury is a liquid, and gallium melts in your hand.','A higany folyékony, a gallium pedig elolvad a kézben.'],
-   [0,1,'Hydrogen is a metal, because it stands above the alkali metals.','A hidrogén fém, mert az alkálifémek fölött áll.','It is a nonmetal gas; it stands there because it has one outer electron. It is expected to turn metallic only under enormous pressure.','Nemfémes gáz; azért áll ott, mert egy külső elektronja van. Fémes csak óriási nyomáson válhat.'],
-   [0,54,'Noble gases form no compounds at all.','A nemesgázok egyáltalán nem képeznek vegyületet.','Xenon forms fluorides and oxides, such as XeF₂ and XeO₃, and krypton forms KrF₂.','A xenon fluoridokat és oxidokat képez, például XeF₂-t és XeO₃-t, a kripton pedig KrF₂-t.'],
-   [0,9,'The heavier an atom, the larger it is.','Minél nehezebb egy atom, annál nagyobb.','Across a period atoms get heavier, but their covalent radius generally shrinks: fluorine is almost three times as heavy as lithium, yet its covalent radius, about 57 pm, is less than half of lithium\'s 128 pm.','Egy periódusban az atomok nehezebbek lesznek, de kovalens sugaruk általában csökken: a fluor majdnem háromszor nehezebb a lítiumnál, mégis kb. 57 pm-es kovalens sugara a lítium 128 pm-es sugarának a felét sem éri el.'],
-   [0,52,'Atomic mass always grows with atomic number.','Az atomtömeg mindig nő a rendszámmal.','Tellurium (127.6) is heavier than iodine (126.9), which follows it. Argon and potassium, cobalt and nickel are also swapped.','A tellúr (127,6) nehezebb az utána következő jódnál (126,9). Az argon és a kálium, a kobalt és a nikkel is fordítva áll.'],
-   [1,6,'Diamond and graphite are made of the same element.','A gyémánt és a grafit ugyanabból az elemből áll.','Both are pure carbon; only the arrangement of the atoms differs.','Mindkettő tiszta szén; csak az atomok elrendeződése más.'],
-   [0,79,'Gold is the densest element.','Az arany a legsűrűbb elem.','Osmium and iridium are densest, about 22.6 g/cm³; gold is 19.3.','Az ozmium és az irídium a legsűrűbb, kb. 22,6 g/cm³; az aranyé 19,3.'],
-   [1,17,'A chloride ion is larger than a chlorine atom.','A kloridion nagyobb, mint a klóratom.','The extra electron repels the others, and the cloud swells.','A plusz elektron taszítja a többit, és az elektronfelhő kitágul.'],
-   [0,2,'Helium belongs in group 2, because it has two outer electrons.','A hélium a 2. csoportba való, mert két külső elektronja van.','Its only shell is full, so it behaves like a noble gas and stands in group 18. (Janet\'s left-step table does put it above beryllium.)','Egyetlen héja tele van, ezért nemesgázként viselkedik, és a 18. csoportban áll. (Janet balra lépcsőzött táblázata viszont a berillium fölé teszi.)'],
-   [1,9,'Fluorine is the most electronegative element.','A fluor a legelektronegatívabb elem.','At 3.98 on the Pauling scale it pulls shared electrons hardest.','A Pauling-skálán 3,98-as értékével vonzza a legerősebben a közös elektronokat.'],
-   [0,92,'All radioactive elements are made by people.','Minden radioaktív elemet ember állított elő.','Uranium, thorium, radium and radon occur in nature.','Az urán, a tórium, a rádium és a radon a természetben is előfordul.'],
-   [0,30,'Iron rusts faster when it touches zinc.','A vas gyorsabban rozsdásodik, ha cinkkel érintkezik.','At a wet scratch zinc gives up electrons more easily, so the zinc corrodes instead: that is how galvanised steel works. Tin in contact with exposed iron can make it rust faster.','Egy nedves karcolásnál a cink könnyebben ad le elektront, ezért helyette a cink korrodál: így működik a horganyzott acél. A szabaddá vált vassal érintkező ón viszont gyorsíthatja a rozsdásodást.'],
-   [1,29,'Metals conduct electricity because some of their electrons move freely.','A fémek azért vezetik az áramot, mert elektronjaik egy része szabadon mozog.','Their outer electrons belong to no single atom.','A külső elektronjaik nem tartoznak egyetlen atomhoz sem.']];
-  const[a,z,en,hu,we,wh]=rp(L),H=lang==='hu';
+   [0,80,1,'Every metal is a solid at room temperature.','Minden fém szilárd szobahőmérsékleten.','Mercury is a liquid, and gallium melts in your hand.','A higany folyékony, a gallium pedig elolvad a kézben.'],
+   [0,1,1,'Hydrogen is a metal, because it stands above the alkali metals.','A hidrogén fém, mert az alkálifémek fölött áll.','It is a nonmetal gas; it stands there because it has one outer electron. It is expected to turn metallic only under enormous pressure.','Nemfémes gáz; azért áll ott, mert egy külső elektronja van. Fémes csak óriási nyomáson válhat.'],
+   [0,54,3,'Noble gases form no compounds at all.','A nemesgázok egyáltalán nem képeznek vegyületet.','Xenon forms fluorides and oxides, such as XeF₂ and XeO₃, and krypton forms KrF₂.','A xenon fluoridokat és oxidokat képez, például XeF₂-t és XeO₃-t, a kripton pedig KrF₂-t.'],
+   [0,9,2,'The heavier an atom, the larger it is.','Minél nehezebb egy atom, annál nagyobb.','Across a period atoms get heavier, but their covalent radius generally shrinks: fluorine is almost three times as heavy as lithium, yet its covalent radius, about 57 pm, is less than half of lithium\'s 128 pm.','Egy periódusban az atomok nehezebbek lesznek, de kovalens sugaruk általában csökken: a fluor majdnem háromszor nehezebb a lítiumnál, mégis kb. 57 pm-es kovalens sugara a lítium 128 pm-es sugarának a felét sem éri el.'],
+   [0,52,2,'Atomic mass always grows with atomic number.','Az atomtömeg mindig nő a rendszámmal.','Tellurium (127.6) is heavier than iodine (126.9), which follows it. Argon and potassium, cobalt and nickel are also swapped.','A tellúr (127,6) nehezebb az utána következő jódnál (126,9). Az argon és a kálium, a kobalt és a nikkel is fordítva áll.'],
+   [1,6,1,'Diamond and graphite are made of the same element.','A gyémánt és a grafit ugyanabból az elemből áll.','Both are pure carbon; only the arrangement of the atoms differs.','Mindkettő tiszta szén; csak az atomok elrendeződése más.'],
+   [0,79,1,'Gold is the densest element.','Az arany a legsűrűbb elem.','Osmium and iridium are densest, about 22.6 g/cm³; gold is 19.3.','Az ozmium és az irídium a legsűrűbb, kb. 22,6 g/cm³; az aranyé 19,3.'],
+   [1,17,2,'A chloride ion is larger than a chlorine atom.','A kloridion nagyobb, mint a klóratom.','The extra electron repels the others, and the cloud swells.','A plusz elektron taszítja a többit, és az elektronfelhő kitágul.'],
+   [0,2,3,'Helium belongs in group 2, because it has two outer electrons.','A hélium a 2. csoportba való, mert két külső elektronja van.','Its only shell is full, so it behaves like a noble gas and stands in group 18. (Janet\'s left-step table does put it above beryllium.)','Egyetlen héja tele van, ezért nemesgázként viselkedik, és a 18. csoportban áll. (Janet balra lépcsőzött táblázata viszont a berillium fölé teszi.)'],
+   [1,9,2,'Fluorine is the most electronegative element.','A fluor a legelektronegatívabb elem.','At 3.98 on the Pauling scale it pulls shared electrons hardest.','A Pauling-skálán 3,98-as értékével vonzza a legerősebben a közös elektronokat.'],
+   [0,92,1,'All radioactive elements are made by people.','Minden radioaktív elemet ember állított elő.','Uranium, thorium, radium and radon occur in nature.','Az urán, a tórium, a rádium és a radon a természetben is előfordul.'],
+   [0,30,2,'Iron rusts faster when it touches zinc.','A vas gyorsabban rozsdásodik, ha cinkkel érintkezik.','At a wet scratch zinc gives up electrons more easily, so the zinc corrodes instead: that is how galvanised steel works. Tin in contact with exposed iron can make it rust faster.','Egy nedves karcolásnál a cink könnyebben ad le elektront, ezért helyette a cink korrodál: így működik a horganyzott acél. A szabaddá vált vassal érintkező ón viszont gyorsíthatja a rozsdásodást.'],
+   [1,29,1,'Metals conduct electricity because some of their electrons move freely.','A fémek azért vezetik az áramot, mert elektronjaik egy része szabadon mozog.','Their outer electrons belong to no single atom.','A külső elektronjaik nem tartoznak egyetlen atomhoz sem.']];
+  const[a,z,lv,en,hu,we,wh]=rp(L.filter(x=>x[2]<=L4())),H=lang==='hu';
   return{tf:!!a,mark:[z],text:tr('True or false?')+' '+(H?hu:en),why:tr(a?'True.':'False.')+' '+(H?wh:we)};
  },
  elec(){
@@ -1653,7 +1658,7 @@ const PZ={
   return{z:z1,zs:m?[z1]:zs,text:tr(text),why:tr('Stable isotopes that fit: {0}.',hit.filter(x=>!m||x[0]===z1).map(([z,a])=>`${E[z-1].s}-${a}${z===73&&a===180?'m':''}`).join(', '))};
  },
  rank(){
-  const P=[['dens','Density',e=>e.d],['mp','Melting point',e=>e.mp],['mass','Relative atomic mass',e=>parseFloat(e.mass)],...(level>1?[['rad','Covalent radius',e=>e.rad],['en','Electronegativity',e=>e.en],['ie','Ionisation energy',e=>e.ie]]:[])];
+  const P=[['dens','Density',e=>e.d],['mp','Melting point',e=>e.mp],['mass','Relative atomic mass',e=>parseFloat(e.mass)],...(L4()>1?[['rad','Covalent radius',e=>e.rad],['en','Electronegativity',e=>e.en]]:[]),...(L4()>2?[['ie','Ionisation energy',e=>e.ie]]:[])];
   for(let n=0;n<200;n++){const[k,name,g]=rp(P);let S;
    if(Math.random()<.5){const G=rp([1,2,13,14,15,16,17]),c=E.filter(e=>e.grp===G&&e.z<=86),o=ri(Math.max(1,c.length-3));S=c.slice(o,o+4)}
    else{const p=rp([2,3,4,5]),c=E.filter(e=>e.per===p&&e.y<=7&&(e.grp<=2||e.grp>=13));S=[...c].sort(()=>Math.random()-.5).slice(0,4)}
@@ -1663,7 +1668,7 @@ const PZ={
  }};
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
-function pzNew(){const t=pz.t==='mix'?rp(['who','part','decay','rank','last','tf',...(level>1?['elec','nuc']:[])]):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
+function pzNew(){if(!pzOK(pz.t))pz.t='mix';const t=pz.t==='mix'?rp(PZT.map(p=>p[0]).filter(k=>k!=='mix'&&pzOK(k))):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
 function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
 function pzClick(z){
   if(!pz||!pz.q||pz.q.done||pz.q.tf!=null)return false;const q=pz.q;
@@ -1677,7 +1682,7 @@ function pzClick(z){
 function pzDraw(){
   const c=$('pz');if(!pz){c.hidden=true;pzTiles();return}c.hidden=false;const q=pz.q,foc=c.contains(document.activeElement)?document.activeElement.id:null;
   c.innerHTML=`<span class="tx"><button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
-  <div class="pzt" role="group" aria-label="${tr('Kind of puzzle')}">${PZT.map(([k,n])=>`<button class="sm" id="pzt-${k}" data-pt="${k}" aria-pressed="${pz.t===k}">${tr(n)}</button>`).join('')}</div>
+  <div class="pzt" role="group" aria-label="${tr('Kind of puzzle')}">${PZT.filter(p=>pzOK(p[0])).map(([k,n])=>`<button class="sm" id="pzt-${k}" data-pt="${k}" aria-pressed="${pz.t===k}">${tr(n)}</button>`).join('')}${PZT.some(p=>!pzOK(p[0]))?`<span class="note">${tr('More kinds at higher levels.')}</span>`:''}</div>
   <p class="pzq">${q.text}</p>${q.clues?`<ol class="pzc">${q.clues.slice(0,q.done?3:q.shown).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
   ${q.tf!=null&&!q.done?`<div class="tr" style="justify-content:flex-start"><button class="sm" id="pzT">${tr('True')}</button><button class="sm" id="pzF">${tr('False')}</button></div>`:''}<p class="pzf" role="status">${pz.msg}</p>
   <div class="tr">${!q.done&&q.clues&&q.shown<q.clues.length?`<button class="sm" id="pzC">${tr('Another clue')}</button>`:''}${!q.done?`<button class="sm" id="pzS">${tr('Show the answer')}</button>`:''}${q.done&&q.view?`<button class="sm" id="pzV">${tr('Show it on the table')}</button>`:''}<button class="sm" id="pzN">${tr(q.done?'Next puzzle':'Skip')}</button></div>`;

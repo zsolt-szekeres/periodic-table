@@ -4,7 +4,7 @@ import pytest
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])
 def test_every_kind_asks_and_answers(open_page, lang):
-    page = open_page('', lang)
+    page = open_page('#view=cat&level=advanced', lang)
     page.click('#pzB')
     for kind in ['who', 'part', 'decay', 'rank']:
         for _ in range(8):
@@ -41,3 +41,18 @@ def test_a_wrong_guess_gives_a_clue_and_the_panel_stays_closed(open_page):
     assert page.locator('#pz .pzc li').count() == 2
     assert 'Try again' in page.inner_text('#pz .pzf')
     assert page.evaluate("!location.hash.includes('fermium')")
+
+
+def test_beginner_sees_only_beginner_kinds(open_page):
+    page = open_page('')
+    page.click('#pzB')
+    kinds = page.locator('#pz [data-pt]').evaluate_all("b=>b.map(x=>x.dataset.pt)")
+    assert kinds == ['mix', 'who', 'rank', 'last', 'tf']
+    assert 'higher levels' in page.inner_text('#pz')
+
+
+def test_legend_links_to_a_pattern_question(open_page):
+    page = open_page('#view=mp')
+    page.click('#key .ql a')
+    page.wait_for_timeout(500)
+    assert 'question=5' in page.url and 'level=intermediate' in page.url

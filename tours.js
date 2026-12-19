@@ -73,23 +73,23 @@ window.TOURS=[
    },
    {
     "h": "#view=state&t=1500",
-    "en": "At the temperature of lava, 1500 K or about 1200 °C, many metals have melted. Iron, titanium and platinum are still solid. (Kelvin counts from absolute zero, −273 °C, the coldest anything can be.)",
-    "hu": "A láva hőmérsékletén, 1500 K-en, vagyis nagyjából 1200 °C-on sok fém már megolvadt. A vas, a titán és a platina még szilárd. (A kelvin az abszolút nullától, −273 °C-tól számol, ennél semmi sem lehet hidegebb.)"
+    "en": "At the temperature of lava, about 1200 °C (1500 on the slider, which counts in kelvin), many metals have melted. Iron, titanium and platinum are still solid. (Kelvin counts from absolute zero, −273 °C, the coldest anything can be.)",
+    "hu": "A láva hőmérsékletén, nagyjából 1200 °C-on (a kelvinben számoló csúszkán 1500) sok fém már megolvadt. A vas, a titán és a platina még szilárd. (A kelvin az abszolút nullától, −273 °C-tól számol, ennél semmi sem lehet hidegebb.)"
    },
    {
     "h": "#view=state&t=5772",
-    "en": "Now try 5772 K, the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, and every element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
-    "hu": "Most próbáld ki az 5772 K-t, a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, és minden elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
+    "en": "Now try about 5500 °C (5772 K on the slider), the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, and every element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
+    "hu": "Most próbáld ki a nagyjából 5500 °C-ot (a csúszkán 5772 K), a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, és minden elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
    },
    {
     "h": "#view=mp",
-    "en": "The melting point is the temperature at which a solid turns into a liquid. Tungsten, in the middle of the table, has the highest of all metals: its atoms hold together most strongly. Carbon does not melt at all at ordinary pressure; it turns straight from solid into gas, which is called sublimation. The lowest melting point belongs to hydrogen at the top left, just 14 K; the gases on the right follow.",
-    "hu": "Az olvadáspont az a hőmérséklet, amelyen a szilárd anyag folyadékká válik. A fémek közül a táblázat közepén álló volfrámé a legmagasabb: az atomjai tartják egymást a legerősebben. A szén normál nyomáson nem is olvad meg: szilárdból egyenesen gázzá válik, ezt szublimációnak hívjuk. A legalacsonyabb olvadáspont a bal felső sarokban álló hidrogéné, mindössze 14 K; utána a jobb oldali gázok következnek."
+    "en": "The melting point is the temperature at which a solid turns into a liquid. Tungsten, in the middle of the table, has the highest of all metals: its atoms hold together most strongly. Carbon does not melt at all at ordinary pressure; it turns straight from solid into gas, which is called sublimation. The lowest melting point belongs to hydrogen at the top left, just −259 °C; the gases on the right follow.",
+    "hu": "Az olvadáspont az a hőmérséklet, amelyen a szilárd anyag folyadékká válik. A fémek közül a táblázat közepén álló volfrámé a legmagasabb: az atomjai tartják egymást a legerősebben. A szén normál nyomáson nem is olvad meg: szilárdból egyenesen gázzá válik, ezt szublimációnak hívjuk. A legalacsonyabb olvadáspont a bal felső sarokban álló hidrogéné, mindössze −259 °C; utána a jobb oldali gázok következnek."
    },
    {
     "h": "#view=bp",
-    "en": "The boiling point, where a liquid turns into a gas, follows the melting point closely. Helium boils at only 4 K, just above absolute zero, and at normal pressure it never freezes at all.",
-    "hu": "A forráspont, ahol a folyadék gázzá válik, szorosan követi az olvadáspontot. A hélium már 4 K-en forr, alig az abszolút nulla fölött, és normál nyomáson egyáltalán nem fagy meg."
+    "en": "The boiling point, where a liquid turns into a gas, follows the melting point closely. Helium boils at −269 °C, just above absolute zero, and at normal pressure it never freezes at all.",
+    "hu": "A forráspont, ahol a folyadék gázzá válik, szorosan követi az olvadáspontot. A hélium már −269 °C-on forr, alig az abszolút nulla fölött, és normál nyomáson egyáltalán nem fagy meg."
    }
   ],
   "qs": [
@@ -205,9 +205,9 @@ window.TOURS=[
     "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak. A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén vagy a sárgászöld klór; a bróm vörösbarna folyadék, a szilárd jódnak pedig még sötét fénye is van."
    },
    {
-    "h": "#view=en",
-    "en": "Electronegativity measures how hard an atom pulls on the electrons it shares with another atom. Metals pull weakly and readily give their outer electrons away; nonmetals pull strongly. Fluorine, at the top right, pulls hardest.",
-    "hu": "Az elektronegativitás azt méri, mennyire húzza magához az atom azokat az elektronokat, amelyeken egy másik atommal osztozik. A fémek gyengén húznak, és könnyen leadják a külső elektronjaikat; a nemfémek erősen. A jobb felső sarokban álló fluor húz a legjobban."
+    "h": "#copper&view=cat",
+    "en": "Metals conduct electricity and heat well, and they can be hammered into sheets or drawn into wires: copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct, and the solid ones are brittle. In reactions metals tend to give away electrons and nonmetals to take them: in table salt, sodium gives one to chlorine.",
+    "hu": "A fémek jól vezetik az áramot és a hőt, és lemezzé kalapálhatók vagy dróttá húzhatók: a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetnek, a szilárdak pedig ridegek. Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat: a konyhasóban a nátrium egy elektront ad át a klórnak."
    },
    {
     "h": "#view=dens",
@@ -238,12 +238,12 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "Which pulls harder on shared electrons, sodium or chlorine?",
-     "hu": "Melyik húzza erősebben a közös elektronokat, a nátrium vagy a klór?"
+     "en": "In table salt, which gives away an electron, sodium or chlorine?",
+     "hu": "A konyhasóban melyik ad le elektront, a nátrium vagy a klór?"
     },
     "a": {
-     "en": "Chlorine (3.16 against 0.93). That is why in table salt sodium gives its electron to chlorine.",
-     "hu": "A klór (3,16, szemben a nátrium 0,93-ával). Ezért adja át a konyhasóban a nátrium az elektronját a klórnak."
+     "en": "Sodium, the metal; chlorine, the nonmetal, takes it.",
+     "hu": "A nátrium, a fém; a klór, a nemfém, felveszi."
     }
    }
   ]
@@ -370,9 +370,9 @@ window.TOURS=[
     "sec": "atom"
    },
    {
-    "h": "#view=blk",
-    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. This step opens a view of the intermediate level, and the tour “Orbitals: the quantum atom” there continues from here.",
-    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. Ez a lépés a középhaladó szint egyik nézetét nyitja meg, és az ottani „Atompályák: a kvantumos atom” túra innen folytatja."
+    "h": "#hydrogen&view=cat",
+    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Orbitals: the quantum atom”, at the next level, continues from here.",
+    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A következő szinten az „Atompályák: a kvantumos atom” túra innen folytatja."
    }
   ],
   "qs": [
@@ -409,7 +409,7 @@ window.TOURS=[
   ]
  },
  {
-  "lv": 1,
+  "lv": 2,
   "en": "One element, many forms",
   "hu": "Egy elem, több arc: a módosulatok",
   "steps": [

@@ -54,7 +54,7 @@ def test_plate_mass_change_in_the_cell_builder(open_page):
 
 
 def test_nucleus_puzzle_accepts_any_right_element(open_page):
-    page = open_page('#view=cat&level=intermediate')
+    page = open_page('#view=cat&level=advanced')
     page.click('#pzB')
     page.click('#pzt-nuc')
     for _ in range(30):
