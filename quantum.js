@@ -33,6 +33,8 @@ const unp=e=>single(fill(e.z));
 const gap=e=>{const l=levels(e);return l.length>1?l[1][2][0][1]:null};
 const blockSub=e=>{const o=fill(e.z),k=(e.block==='s'||e.block==='p'?e.per:e.block==='d'?e.per-1:e.per-2)+e.block;return o[k]?k:Object.keys(o).filter(x=>x[0]>=4&&'df'.includes(x[1])&&o[x]<CAP(x)).sort(key).pop()||Object.keys(o).pop()};
 const eta=e=>e.ie==null||e.ea==null?null:(e.ie-Math.max(0,e.ea))/2/96.48533;
+// valence shell as written in school: ns np for main-group elements, (n-1)d ns for the d block, (n-2)f (n-1)d ns for the f block; empty subshells left out
+const valence=e=>{const o=fill(e.z),n=e.per,k=e.block==='f'?[(n-2)+'f',(n-1)+'d',n+'s',n+'p']:e.block==='d'?[(n-1)+'d',n+'s',n+'p']:[n+'s',n+'p'];return k.filter(x=>o[x]).map(x=>[x,o[x]])};
 const outerS=e=>Object.keys(fill(e.z)).filter(k=>k[1]==='s').sort(key).pop();
 // palladium: 5s is empty in the ground state (4d10); value for 4d9 5s1 from tools/atom.py: <r> 3.184 against 3.332 bohr
 const contr=e=>{if(e.z===46)return-4.47;const s=D.O[e.z]&&D.O[e.z][outerS(e)];return!s?null:(s.r[0]/s.n-1)*100};
@@ -290,7 +292,7 @@ function wire(e){
 }
 addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
 const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
-return{fig,wire,eta,unp,gap,contr,blockSub,ground,termT,BC,eV,
+return{fig,wire,eta,unp,gap,contr,blockSub,valence,ground,termT,BC,eV,
   pol:e=>(D.X[e.z]||{}).p??null,
   mode:m=>{if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
   hash:m=>TAB[m]?[...(tab!==TAB[m]?['quantum='+tab]:[]),...(tab==='orbitals'&&orb?['orbital='+orb]:[]),...(tab==='ground'&&ionq?['charge='+ionq]:[])]:[],

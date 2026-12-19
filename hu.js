@@ -849,7 +849,7 @@ window.HU_UI={
 "p: two lobes":"p: két lebeny",
 "d: mostly four lobes":"d: többnyire négy lebeny",
 "f: up to eight lobes":"f: legfeljebb nyolc lebeny",
-"The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Tap an element to see its orbitals.":"A pályák szabják meg a táblázat alakját: 2, 6, 10 és 14 oszlop. Koppints egy elemre, és láthatod a pályáit.",
+"The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Under each symbol is the valence shell: the outer electrons that take part in bonding. Tap an element to see its orbitals.":"A pályák szabják meg a táblázat alakját: 2, 6, 10 és 14 oszlop. A vegyjel alatt a vegyértékhéj szerkezete áll: a kötésekben részt vevő külső elektronok. Koppints egy elemre, és láthatod a pályáit.",
 "Energy of the first excited state, eV (log scale)":"Az első gerjesztett állapot energiája, eV (logaritmikus skála)",
 "0.03 nickel":"0,03 nikkel",
 "19.8 helium":"19,8 hélium",

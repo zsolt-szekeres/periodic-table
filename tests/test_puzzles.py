@@ -104,3 +104,9 @@ def test_four_levels_and_old_links(open_page):
     page = open_page('#iron&view=cat&level=university', 'hu')
     assert page.is_visible('[data-m="rel"]')
     assert 'Egyetem' in page.get_attribute('#level [data-lv="4"]', 'title')
+
+
+def test_orbital_view_shows_valence_shell(open_page):
+    page = open_page('#view=blk&level=core')
+    v = page.evaluate("[26,24,46,31,64,103].map(z=>document.querySelectorAll('#pt .tile')[z-1].querySelector('.v').textContent)")
+    assert v == ['3d⁶4s²', '3d⁵4s¹', '4d¹⁰', '4s²4p¹', '4f⁷5d¹6s²', '7s²7p¹']
