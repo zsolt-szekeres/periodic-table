@@ -101,6 +101,7 @@ function boxesOf(e,o){
 
 // --- tab 1: ground state
 const LW=['S','P','D','F','G','H','I','K','L'];
+const measNote=e=>e.z===101?'Calculated: no spectrum of mendelevium has been measured yet; its chemistry matches a late actinide.':e.z===102?'Measured: laser spectroscopy on single nobelium atoms (2016) confirmed the 7s² ground state.':e.z===103?'Calculated: no spectrum has been measured. The ionisation energy measured in 2015 is the lowest among the actinides, as a weakly bound 7p electron predicts.':e.z>103?'Calculated, not measured: these elements are made a few atoms at a time and live too briefly for spectroscopy so far.':'';
 function groundTab(e){
   const neutralPart=()=>`${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
     ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
@@ -112,7 +113,9 @@ function groundTab(e){
   const std=E[e.z-1]&&A.plainFill(e.z),o=fill(e.z),odd=Object.keys({...std,...o}).some(k=>(std[k]||0)!==(o[k]||0));
   const diff=odd?Object.keys({...std,...o}).filter(k=>(std[k]||0)!==(o[k]||0)).sort(key):[];
   const ip=ionPart(e);
-  return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}
+  // which ground states of the heaviest elements are measured and which are calculated
+  const meas=measNote(e);
+  return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}
   ${ionq&&e.z<=36?'':neutralPart()}
   ${ionFig(e,x.i||[])}`;
 }
@@ -154,7 +157,7 @@ function orbTab(e){
   const o=D.O[e.z][orb],l=LN.indexOf(orb[1]),n=+orb[0],S=SH[orb[1]];if(ang>=S.length)ang=0;
   const mean=(o.r[0]*2*l+(o.r[1]??o.r[0])*(2*l+2))/(4*l+2),en=o.e.map(x=>x*HA),rel=o.n?(mean/o.n-1)*100:0,split=en.length>1?en[1]-en[0]:0;
   const E1=v=>'−'+dec(Math.abs(v)<100?Math.abs(v).toFixed(2):String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+$)/g,'\u00a0'))+' eV';
-  return`<div class="row qo" role="group" aria-label="${tr('Orbital')}">${K.map(k=>`<button class="sm" id="qo${k}" data-qo="${k}" aria-pressed="${k===orb}" style="--c:${BC[k[1]]}">${k}</button>`).join('')}</div>
+  return`${measNote(e)?`<p class="note">${tr(measNote(e))}</p>`:''}<div class="row qo" role="group" aria-label="${tr('Orbital')}">${K.map(k=>`<button class="sm" id="qo${k}" data-qo="${k}" aria-pressed="${k===orb}" style="--c:${BC[k[1]]}">${k}</button>`).join('')}</div>
   ${window.ORBITALS?`<canvas id="qcv" tabindex="0" role="img" aria-label="${tr('Cloud picture of the {0} orbital. Drag or use the arrow keys to turn it.',orb+(S[ang][0]?' '+S[ang][0]:''))}"></canvas>`:`<div class="qw" id="qerr">${tr('Loading…')}</div>`}
   ${S.length>1?`<div class="row" role="group" aria-label="${tr('Direction')}">${S.map(([t],i)=>`<button class="sm" id="qa${i}" data-qa="${i}" aria-pressed="${i===ang}">${t}</button>`).join('')}</div>`:''}
   <p class="note">${tr('Each dot is one place where the electron could be found; dense means likely. Orange and blue: the wave is positive or negative. Where they meet, the electron is never found.')}</p>

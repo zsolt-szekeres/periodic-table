@@ -110,3 +110,13 @@ def test_orbital_view_shows_valence_shell(open_page):
     page = open_page('#view=blk&level=core')
     v = page.evaluate("[26,24,46,31,64,103].map(z=>document.querySelectorAll('#pt .tile')[z-1].querySelector('.v').textContent)")
     assert v == ['3d⁶4s²', '3d⁵4s¹', '4d¹⁰', '4s²4p¹', '4f⁷5d¹6s²', '7s²7p¹']
+
+
+def test_heaviest_configurations_are_marked(open_page):
+    page = open_page('#nobelium&view=blk&level=core')
+    assert 'confirmed the 7s²' in page.text_content('#info')
+    page = open_page('#oganesson&view=blk&level=core')
+    assert 'Calculated, not measured' in page.text_content('#info')
+    st = page.evaluate("z=>getComputedStyle(document.querySelector(`#pt .tile[data-z='${z}'] .v`)).fontStyle", 118)
+    assert st == 'italic'
+    assert page.evaluate("getComputedStyle(document.querySelector(`#pt .tile[data-z='102'] .v`)).fontStyle") == 'normal'

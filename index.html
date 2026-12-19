@@ -60,7 +60,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 .tile .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:clamp(12px,32cqi,21px)}.s.lw .ld{position:absolute;width:max(3px,.15em);height:max(3px,.15em);border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}.nuc svg{display:block;width:100%;height:auto}.nuc .nmg{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.8;opacity:.7}.nuc .neq{stroke:var(--mute);stroke-width:.8;opacity:.6}.nuc .nml,.nuc .nax{font:500 10px Figtree,sans-serif;fill:var(--mute)}.nuc .nax{font-size:12px}.nuc .nsel{fill:#4b7bff;opacity:.18}.frost svg{width:100%;max-width:360px;display:block}.frost text{font:500 10px Figtree,sans-serif;fill:var(--mute)}.frost .fs{fill:var(--ink);font-weight:600}.frost .fg{stroke:var(--line,#ddd);stroke-width:.7}.frost .fd{fill:none;stroke:#7a5cc9;stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}.frost .fl{fill:none;stroke:#7a5cc9;stroke-width:2}.frost circle{fill:#7a5cc9}.frost h4{margin:10px 0 2px}#prd{position:fixed;z-index:60;top:72px;right:max(16px,3vw);width:min(360px,calc(100vw - 32px));background:var(--panel);border-radius:16px;padding:16px;box-shadow:0 10px 40px #0004;display:grid;gap:10px}#prd h2{font-size:17px;margin:0}#prd fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}#prd legend{font-weight:600;margin-bottom:4px}#prd[data-k="color"] #prBl,#prd[data-k="mono"] #prBl{display:none}
 section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:pointer;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.sx{margin-left:auto;border:0;background:none;color:var(--mute);width:32px;height:28px;cursor:pointer;border-radius:6px;flex:none;align-self:center}.sx::before{content:'';display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}section.shut .sx::before{transform:rotate(-45deg)}.sx:hover{color:var(--ink);background:var(--line)}section.shut{padding-bottom:0}
 @media print{section.shut>:not(h3){display:revert!important}}
-[data-mode="blk"] .tile .v{font-size:clamp(8px,18cqi,11px);letter-spacing:-.04em;text-overflow:clip}.ponly{display:none}
+[data-mode="blk"] .tile .v{font-size:clamp(8px,18cqi,11px);letter-spacing:-.04em;text-overflow:clip}[data-mode="blk"] .tile[data-z="101"] .v,[data-mode="blk"] .tile[data-z="103"] .v,[data-mode="blk"] .tile[data-z="104"] .v,[data-mode="blk"] .tile[data-z="105"] .v,[data-mode="blk"] .tile[data-z="106"] .v,[data-mode="blk"] .tile[data-z="107"] .v,[data-mode="blk"] .tile[data-z="108"] .v,[data-mode="blk"] .tile[data-z="109"] .v,[data-mode="blk"] .tile[data-z="110"] .v,[data-mode="blk"] .tile[data-z="111"] .v,[data-mode="blk"] .tile[data-z="112"] .v,[data-mode="blk"] .tile[data-z="113"] .v,[data-mode="blk"] .tile[data-z="114"] .v,[data-mode="blk"] .tile[data-z="115"] .v,[data-mode="blk"] .tile[data-z="116"] .v,[data-mode="blk"] .tile[data-z="117"] .v,[data-mode="blk"] .tile[data-z="118"] .v{font-style:italic}.ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
  body{background:#fff!important}main{display:block;padding:0;max-width:none}.ponly{display:block;font:700 18px Figtree,sans-serif;margin:0 0 6px;color:#000}
@@ -322,7 +322,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=ca7c3ce1"></script>
+<script src="hu.js?v=43372dc1"></script>
 <script src="about.js?v=27bd4f0e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -337,7 +337,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=df769908"></script>
+<script src="quantum.js?v=e16452ac"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
@@ -726,7 +726,7 @@ const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up t
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
     col:e=>heat(QU.unp(e)/8.6),val:e=>String(QU.unp(e))},
-  blk:{key:()=>`<h2>${tr('Which kind of orbital is being filled')}</h2><div class="chips">${Object.entries(BLK).map(([k,n])=>`<span class="chip" style="background:${QU.BC[k]}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Under each symbol is the valence shell: the outer electrons that take part in bonding. Tap an element to see its orbitals.')}</p>`,
+  blk:{key:()=>`<h2>${tr('Which kind of orbital is being filled')}</h2><div class="chips">${Object.entries(BLK).map(([k,n])=>`<span class="chip" style="background:${QU.BC[k]}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Under each symbol is the valence shell: the outer electrons that take part in bonding. In italics from mendelevium on: calculated, not measured. Tap an element to see its orbitals.')}</p>`,
     col:e=>QU.BC[e.block],val:e=>QU.valence(e).map(([k,n])=>k+sup(n)).join('')},
   exc:H({t:'Energy of the first excited state, eV (log scale)',get:e=>QU.gap(e),f:v=>(Math.log10(v)+1.6)/2.95,lo:'0.03 nickel',hi:'19.8 helium',note:'From the ground state to the next different state of the single atom (NIST). Noble gases hold out longest; many metals have states crowded together. Splitting of the ground state itself is left out.',fmt:v=>v<1?dec(v.toFixed(2)):dec(+v.toPrecision(3))}),
   rel:H({t:'Relativistic shrinking of the outermost s orbital, %',get:e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)},f:v=>Math.sqrt(v/QRM),lo:'0 light atoms',get hi(){return`${Math.round(QRM)} ${QRT.name.toLowerCase()}`},note:'Near a heavy nucleus electrons move close to the speed of light, and s orbitals shrink. This gives gold its colour and keeps mercury liquid. Calculated for this page. Palladium has no outermost s electron in its ground state; its value is for one electron moved from 4d to 5s.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
