@@ -137,3 +137,27 @@ def test_textbook_quick_wins(open_page):
     assert 'substance' in page.text_content('.lens') and not page.is_visible('.ax[data-g="13"] .rn')
     page = open_page('#view=cat')
     assert 'staircase' in page.text_content('main')
+
+
+def test_life_view_and_new_puzzle_kinds(open_page):
+    page = open_page('#view=life', 'hu')
+    assert page.text_content('#pt .tile[data-z="26"] .v') == 'nyomelem'
+    page = open_page('#view=cat&level=core')
+    page.click('#pzB')
+    assert page.is_visible('#pzt-ab') and not page.is_visible('#pzt-iej')
+    seen = set()
+    for _ in range(25):
+        page.click('#pzt-ab')
+        page.click('[data-ab="2"]')
+        msg = page.text_content('.pzf')
+        seen.add('✓' in msg)
+        assert ('✓' in msg) == ('Answer: both.' in msg)
+    assert seen == {True, False}
+    page = open_page('#view=cat&level=higher')
+    page.click('#pzB')
+    for _ in range(4):
+        page.click('#pzt-iej')
+        first = page.text_content('.pzq').split(':')[1].split('→')[0].strip()
+        z = {'500': 11, '740': 12, '580': 13, '790': 14}[first]
+        page.click(f'#pt .tile[data-z="{z}"]')
+        assert '✓' in page.text_content('.pzf')

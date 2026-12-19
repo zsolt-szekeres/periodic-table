@@ -293,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal structure</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="lewis" data-i>Lewis symbols</button><button data-m="ox" data-i>Oxidation states</button><button data-m="oxa" data-i>Oxide character</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="life" data-i>Elements of life</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg6"><span id="mg6" data-i>Economy</span><div><button data-m="price" data-i>Price, Dec 2026</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button><button data-m="nuc" data-i>Chart of nuclides</button></div></div>
@@ -324,8 +324,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=d181574b"></script>
-<script src="about.js?v=72b6d856"></script>
+<script src="hu.js?v=b264a49f"></script>
+<script src="about.js?v=13d850be"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -339,7 +339,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=e16452ac"></script>
+<script src="quantum.js?v=48e428b6"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
@@ -470,6 +470,9 @@ Og,Oganesson,[294],g,,,,,2002`;
 
 // flame test colours as school textbooks give them (grade 7 shows Li, Na, K, Ca, Ba and Cu)
 const FLAME={Li:['#d01c3c','crimson'],Na:['#f2a20c','yellow'],K:['#a27ad6','lilac'],Rb:['#b5326e','red-violet'],Cs:['#6a5acd','blue-violet'],Ca:['#e2542a','brick red'],Sr:['#e0102f','crimson'],Ba:['#8fc43a','pale green'],Cu:['#16a89a','blue-green']};
+// elements the human body needs: metals after Zoroddu et al. 2019; the last group is debated or needed only by some living things
+const LIFE={core:['Building blocks of biomolecules','#2f7de1','H C N O P S'],bulk:['Major minerals, ions of body fluids','#1aa37a','Na K Mg Ca Cl'],trace:['Essential trace elements','#e0a21b','Fe Zn Cu Mn Mo Co I Se'],maybe:['Debated, or needed only by some living things','#b9a7e0','Cr Ni V B Si F Br']},LIFEOF={};
+for(const k in LIFE)for(const s of LIFE[k][2].split(' '))LIFEOF[s]=k;
 const CATS={a:'Alkali metal',e:'Alkaline earth metal',t:'Transition metal',p:'Post-transition metal',m:'Metalloid',n:'Reactive nonmetal',h:'Halogen',g:'Noble gas',l:'Lanthanide',c:'Actinide'};
 const ORG={B:['Big Bang','#7fb2ff'],C:['Cosmic-ray collisions','#ff9ecf'],L:['Dying low-mass stars','#a9e3a0'],M:['Exploding massive stars','#ffbd6b'],W:['Exploding white dwarfs','#7fd6c8'],N:['Neutron star mergers and other rare explosions','#c3a8ff'],R:['Radioactive decay only','#f4c9a2'],H:['Made by people','#c9ccd3']};
 let lang=/^hu/i.test(navigator.language||'')?'hu':'en';
@@ -758,6 +761,8 @@ const MODES={
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
     tile:e=>MODES.photo.tile(e),val:e=>e.name},
+  life:{key:()=>`<h2>${tr('Elements of life')}</h2><div class="chips">${Object.values(LIFE).map(([n,c])=>`<span class="chip" style="background:${c};color:#fff">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The human body needs about 20 elements. The first two groups make up more than 99% of its mass; the trace elements are needed in milligrams a day or less, but without them enzymes and hormones fail.')}</p>`,
+    col:e=>LIFEOF[e.s]?LIFE[LIFEOF[e.s]][1]:null,val:e=>LIFEOF[e.s]?tr({core:'core',bulk:'major',trace:'trace element',maybe:'debated'}[LIFEOF[e.s]]):''},
   flame:{key:()=>`<h2>${tr('Flame colour')}</h2><div class="chips">${Object.entries(FLAME).map(([s,[c,n]])=>`<span class="chip" style="background:${c};color:#fff;text-shadow:0 0 3px #000">${s}: ${tr(n)}</span>`).join('')}</div><p class="note">${tr('Hold a little of a salt of the element in a colourless flame. The heat lifts electrons to higher shells; as they fall back, each element gives out light of its own colours. Fireworks get their colours the same way.')}</p>`,
     col:e=>FLAME[e.s]?FLAME[e.s][0]:null,val:e=>FLAME[e.s]?tr(FLAME[e.s][1]):''},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.')}</p>`,
@@ -923,7 +928,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
+const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
@@ -1659,7 +1664,7 @@ function tourGo(i,s){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
+const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['ab','A, B, both or neither?',2],['iej','Ionisation energy jumps',3],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
@@ -1702,6 +1707,27 @@ const PZ={
    [1,()=>E[3],'Which metal in period 2 has the highest atomic number?','A 2. periódus fémei közül melyiknek a legnagyobb a rendszáma?','Beryllium. Boron, the next one, is a metalloid.','A berillium. A következő, a bór, félfém.','cat']];
   const[lv,f,en,hu,we,wh,view]=rp(L.filter(x=>x[0]<=L4())),e=f();
   return{z:e.z,view,text:(lang==='hu'?hu:en)+' '+tr('Click its tile.'),why:we?(lang==='hu'?wh:we):tr('It is {0}, discovered in {1}.',nm(e),e.yr)};
+ },
+ ab(){
+  // two elements, one statement: does it hold for A, B, both or neither? Everything is worked out from the data
+  const P=rp([['Zn','Ar'],['Na','Cl'],['Fe','Cu'],['C','Si'],['Mg','Ca'],['N','P'],['O','S'],['K','Br'],['Al','Si'],['Ne','Na'],['Ca','Zn'],['He','Be']]).map(s=>E[zOf(s)-1]);
+  const[A,B]=Math.random()<.5?P:[P[1],P[0]],sh=e=>QU.shells(e),full=e=>sh(e).filter((x,i)=>x===2*(i+1)**2).length,H=lang==='hu';
+  const S=[
+   [1,()=>tr('It is a metal.'),e=>e.metal,e=>tr(e.metal?'metal':'nonmetal')],
+   [1,()=>tr('It is a solid at 25 °C.'),e=>state(e,298)==='solid',e=>tr(state(e,298))],
+   [1,()=>tr('Its atoms have more than 15 protons.'),e=>e.z>15,e=>tr('{0} protons',e.z)],
+   [1,()=>tr('It stands in period 3.'),e=>e.per===3,e=>tr('period {0}',e.per)],
+   [2,()=>tr('All its electrons are paired in the ground state.'),e=>QU.unp(e)===0,e=>tr('{0} unpaired',QU.unp(e))],
+   [2,()=>tr('Its atoms have exactly {0} completely filled shells.',full(A)),e=>full(e)===full(A),e=>tr('shells {0}',sh(e).join(', '))],
+   [3,()=>tr('Its electrons occupy exactly {0} subshells.',QU.subs(B)),e=>QU.subs(e)===QU.subs(B),e=>tr('{0} subshells',QU.subs(e))]].filter(s=>s[0]<=L4());
+  const s=rp(S),a=!!s[2](A),b=!!s[2](B),k=a&&b?2:a?0:b?1:3;
+  return{ab:k,abn:[A.s,B.s],mark:[A.z,B.z],text:tr('A = {0}, B = {1}.',nm(A),nm(B))+' '+s[1](),why:`${A.s}: ${s[3](A)}; ${B.s}: ${s[3](B)}.`};
+ },
+ iej(){
+  // successive ionisation energies of a period-3 element: the big jump shows where the noble-gas core starts
+  const e=E[zOf(rp(['Na','Mg','Al','Si']))-1],v=e.grp>2?e.grp-10:e.grp,I=QU.ies(e).slice(0,v+2).map(x=>Math.round(x/10)*10);
+  return{z:e.z,view:'ie',text:tr('An element of period 3 needs these energies to lose its 1st, 2nd, 3rd… electron: {0} kJ/mol. Click it on the table.',I.map(x=>fmt(x,0)).join(' → ')),
+   why:tr('{0}: the jump after the {1}. electron shows that it has {1} outer electrons; the next one would come from the noble-gas core.',nm(e),v)};
  },
  tf(){
   const L=[
@@ -1753,7 +1779,7 @@ function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');del
 function pzNew(){if(!pzOK(pz.t))pz.t='mix';const t=pz.t==='mix'?rp(PZT.map(p=>p[0]).filter(k=>k!=='mix'&&pzOK(k))):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
 function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
 function pzClick(z){
-  if(!pz||!pz.q||pz.q.done||pz.q.tf!=null)return false;const q=pz.q;
+  if(!pz||!pz.q||pz.q.done||pz.q.tf!=null||pz.q.ab!=null)return false;const q=pz.q;
   if(q.rank){if(!q.mark.includes(z)){pz.msg=tr('Pick one of the four marked elements.');pzDraw();return true}if(q.got.includes(z))return true;
     q.got.push(z);if(q.rank[q.got.length-1]!==z)pzEnd(false);else if(q.got.length===4)pzEnd(true);else pz.msg='';pzDraw();return true}
   if(z===q.z||q.zs&&q.zs.includes(z)){q.z=z;pzEnd(true);pzDraw();return true}
@@ -1766,10 +1792,11 @@ function pzDraw(){
   c.innerHTML=`<span class="tx"><button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
   <div class="pzt" role="group" aria-label="${tr('Kind of puzzle')}">${PZT.filter(p=>pzOK(p[0])).map(([k,n])=>`<button class="sm" id="pzt-${k}" data-pt="${k}" aria-pressed="${pz.t===k}">${tr(n)}</button>`).join('')}${PZT.some(p=>!pzOK(p[0]))?`<span class="note">${tr('More kinds at higher levels.')}</span>`:''}</div>
   <p class="pzq">${q.text}</p>${q.clues?`<ol class="pzc">${q.clues.slice(0,q.done?3:q.shown).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
-  ${q.tf!=null&&!q.done?`<div class="tr" style="justify-content:flex-start"><button class="sm" id="pzT">${tr('True')}</button><button class="sm" id="pzF">${tr('False')}</button></div>`:''}<p class="pzf" role="status">${pz.msg}</p>
+  ${q.ab!=null&&!q.done?`<div class="tr" style="justify-content:flex-start;flex-wrap:wrap">${['A','B',tr('Both'),tr('Neither')].map((l,i)=>`<button class="sm" data-ab="${i}">${l}</button>`).join('')}</div>`:''}${q.tf!=null&&!q.done?`<div class="tr" style="justify-content:flex-start"><button class="sm" id="pzT">${tr('True')}</button><button class="sm" id="pzF">${tr('False')}</button></div>`:''}<p class="pzf" role="status">${pz.msg}</p>
   <div class="tr">${!q.done&&q.clues&&q.shown<q.clues.length?`<button class="sm" id="pzC">${tr('Another clue')}</button>`:''}${!q.done?`<button class="sm" id="pzS">${tr('Show the answer')}</button>`:''}${q.done&&q.view?`<button class="sm" id="pzV">${tr('Show it on the table')}</button>`:''}<button class="sm" id="pzN">${tr(q.done?'Next puzzle':'Skip')}</button></div>`;
   $('pzX').onclick=()=>{pz=null;pzDraw();$('pzB').focus()};
   c.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pz.t=b.dataset.pt;pzNew()});
+  c.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.ab===q.ab;pzEnd(ok);pz.msg=(ok?'':tr('Not quite.')+' ')+tr('Answer: {0}.',[q.abn[0],q.abn[1],tr('both'),tr('neither')][q.ab])+' '+q.why;if(ok)pz.msg='✓ '+pz.msg;pzDraw()});
   [['pzT',true],['pzF',false]].forEach(([i,v])=>{const b=$(i);if(b)b.onclick=()=>{const ok=v===q.tf;pzEnd(ok);if(!ok)pz.msg=tr('Not quite.')+' '+pz.msg;pzDraw()}});
   const C=$('pzC'),S=$('pzS'),V=$('pzV');if(C)C.onclick=()=>{q.shown++;pzDraw()};if(S)S.onclick=()=>{pzEnd(false);pzDraw()};
   if(V)V.onclick=()=>{const l=Math.max(level,need(q.view));location.hash='#view='+q.view+(l>1?'&level='+LEVELS[l-1]:'')};

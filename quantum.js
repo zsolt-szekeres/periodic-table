@@ -295,7 +295,10 @@ function wire(e){
 }
 addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
 const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
-return{fig,wire,eta,unp,gap,contr,blockSub,valence,ground,termT,BC,eV,
+return{fig,wire,eta,unp,gap,contr,blockSub,valence,
+  // electrons per shell n, and how many subshells hold electrons
+  shells:e=>{const o=fill(e.z),s=[];for(const k in o){const n=+k[0];s[n-1]=(s[n-1]||0)+o[k]}return[...s].map(x=>x||0)},subs:e=>Object.keys(fill(e.z)).length,
+  ies:e=>((D.X[e.z]||{}).i||[]).map(v=>v*96.485),ground,termT,BC,eV,
   pol:e=>(D.X[e.z]||{}).p??null,
   mode:m=>{if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
   hash:m=>TAB[m]?[...(tab!==TAB[m]?['quantum='+tab]:[]),...(tab==='orbitals'&&orb?['orbital='+orb]:[]),...(tab==='ground'&&ionq?['charge='+ionq]:[])]:[],
