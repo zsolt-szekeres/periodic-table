@@ -218,3 +218,14 @@ def test_other_shapes_place_every_element_once(open_page, shape):
     page.click('#shape [data-sh="18"]')
     page.wait_for_timeout(500)  # the address is updated a moment later
     assert 'shape=' not in page.url
+
+
+def test_short_form_table(open_page):
+    page = open_page('#view=cat&shape=short')
+    cell = lambda z: page.evaluate(f"(t=>[t.style.gridColumn,t.style.gridRow])(document.querySelector('#pt .tile[data-z=\"{z}\"]'))")
+    assert cell(26)[0].startswith('9') and cell(26)[1].startswith('5')    # Fe: VIII, period 4 first row
+    assert cell(29)[0].startswith('2') and cell(29)[1].startswith('6')    # Cu: group I, second row
+    assert cell(36)[0].startswith('9')                                    # Kr under VIII
+    assert cell(57)[0].startswith('4')                                    # La in group III
+    assert page.evaluate("document.querySelector('#pt .tile[data-z=\"24\"]').classList.contains('sfB')")
+    assert page.is_visible('.sfh') and 'shape=short' in page.url

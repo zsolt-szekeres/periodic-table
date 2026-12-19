@@ -99,6 +99,18 @@ function boxesOf(e,o){
     return`<div class="qr"><span>${k}</span><div style="--c:${BC[k[1]]}">${c}</div></div>`}).join('')}</div>`;
 }
 
+// school model of promotion (emelt level): moving paired electrons into empty p or d orbitals shows why S can be 2-, 4- or 6-valent
+const PEX={Be:['','BeCl₂'],B:['','BF₃'],C:['','CH₄'],Mg:['','MgCl₂'],Al:['','AlCl₃'],Si:['','SiCl₄'],P:['PCl₃','PCl₅'],S:['H₂S','SO₂','SF₆'],Cl:['HCl','HClO₂','HClO₃','HClO₄'],Br:['HBr','BrF₃','BrF₅','HBrO₄'],I:['HI','IF₃','IF₅','IF₇']};
+function promoPart(e){
+  if(!PEX[e.s]||A.level()<3)return'';const o={...fill(e.z)},n=e.per,s=n+'s',p=n+'p',d=(n-1+(n>=4?1:0))+'d',dd=n>=3?n+'d':null;
+  // for period 3 the empty d subshell is 3d; for periods 4 and 5 it is the n d shell above the filled (n-1)d
+  const D=n===3?'3d':dd,L=[{...o}];
+  for(let k=0;k<4;k++){const c={...L[L.length-1]},sp=c[s]||0,pp=c[p]||0;
+    if(pp>3&&D){c[p]--;c[D]=(c[D]||0)+1}else if(sp===2&&pp<3){c[s]--;c[p]=pp+1}else if(sp===2&&D){c[s]--;c[D]=(c[D]||0)+1}else break;L.push(c)}
+  if(L.length<2)return'';
+  const un=c=>Object.entries(c).reduce((t,[k,m])=>t+Math.min(m,CAP(k)-m),0);
+  return`<h4>${tr('Promotion: how many bonds can it form?')}</h4><div class="qpr">${L.map((c,i)=>`<div><small>${i?tr('excited state {0}',i):tr('ground state')} · ${tr('{0} unpaired',un(c))}${PEX[e.s][i]?' · '+PEX[e.s][i]:''}</small>${boxesOf(e,c)}</div>`).join('')}</div>
+  <p class="note">${tr('Moving an electron from a pair into an empty orbital of the same shell costs energy, which forming extra bonds pays back. This school model explains the changing valence; calculations show that d orbitals take little real part in molecules like SF₆.')}</p>`}
 // --- tab 1: ground state
 const LW=['S','P','D','F','G','H','I','K','L'];
 const measNote=e=>e.z===101?'Calculated: no spectrum of mendelevium has been measured yet; its chemistry matches a late actinide.':e.z===102?'Measured: laser spectroscopy on single nobelium atoms (2016) confirmed the 7s² ground state.':e.z===103?'Calculated: no spectrum has been measured. The ionisation energy measured in 2015 is the lowest among the actinides, as a weakly bound 7p electron predicts.':e.z>103?'Calculated, not measured: these elements are made a few atoms at a time and live too briefly for spectroscopy so far.':'';
@@ -115,7 +127,7 @@ function groundTab(e){
   const ip=ionPart(e);
   // which ground states of the heaviest elements are measured and which are calculated
   const meas=measNote(e);
-  return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}
+  return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}${ionq?'':promoPart(e)}
   ${ionq&&e.z<=36?'':neutralPart()}
   ${ionFig(e,x.i||[])}`;
 }

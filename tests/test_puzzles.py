@@ -175,3 +175,14 @@ def test_study_card(open_page):
     page.check('input[value="cardb"]')
     page.click('#prGo')
     assert 'Oxigén' not in page.text_content('#prC')
+
+
+def test_four_mystery_elements(open_page):
+    page = open_page('#view=cat&level=higher')
+    page.click('#pzB')
+    page.click('#pzt-set')
+    q = page.text_content('.pzq')
+    assert q.startswith('X, Y, Z and W are four main-group elements')
+    for z in (2, 10, 18, 36):
+        page.click(f'#pt .tile[data-z="{z}"]')
+    assert 'X = ' in page.text_content('.pzf')

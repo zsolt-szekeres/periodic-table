@@ -64,6 +64,8 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 .ax .rn{display:block;font-size:10px;line-height:11px;font-weight:600;opacity:.85}html[lang=en] .ax .rn{display:none}
 #prC table{border-collapse:collapse;width:100%;font:14px Figtree,Arial,sans-serif;color:#000}#prC th{text-align:left;width:34%;padding:7px 8px;border:1px solid #000;font-weight:600}#prC td{padding:7px 8px;border:1px solid #000;height:22px}#prC h1{font:800 30px Figtree,Arial,sans-serif;margin:0 0 4px}#prC p{margin:0 0 10px;font:14px Figtree,Arial,sans-serif}
 .nhl{fill:none;stroke:#ff3d7f;stroke-width:1.8}.npin{fill:none;stroke:var(--ink);stroke-width:1.6}
+.qpr{display:grid;gap:8px}.qpr>div>small{display:block;color:var(--mute);margin-bottom:2px}
+#pt.short .tile.sfB .z,#pt.short .tile.sfB .s,#pt.short .tile.sfB .v{text-align:right}#pt.short .tile.sfB{background-clip:padding-box}#pt.short .sfh{font-weight:700}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -317,7 +319,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
  <p class="note" data-i>Your browser's print dialog can also save a PDF. Choose landscape for the whole table.</p></div>
 <main>
   <div id="prT" class="ponly"></div><div id="prC" class="ponly"></div>
-  <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
+  <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button><button data-sh="short" data-i>Short form, 8 groups</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
   <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
   <div id="pz" role="dialog" aria-labelledby="pzH" hidden></div>
@@ -328,7 +330,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=6a4d8d02"></script>
+<script src="hu.js?v=3fc30b79"></script>
 <script src="about.js?v=b8507a19"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -343,7 +345,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=d6620c32"></script>
+<script src="quantum.js?v=b48cc4b6"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
@@ -949,21 +951,31 @@ const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
 const JANET=(()=>{const S=[];for(let s=1;s<=8;s++)for(let n=1;n<=s;n++){const l=s-n;if(l<n&&l<=3)S.push([n,l])}const P={};let z=0;for(const[n,l]of S)for(let k=1;k<=2*(2*l+1);k++){z++;if(z<=118)P[z]=[[30,24,14,0][l]+k,n+l]}return P})();
+// Mendeleev's short form: eight groups; from period 4 each period takes two rows, with Fe Co Ni and their heavier kin as the three cells of group VIII
+const SHORT=e=>{const z=e.z,g=e.grp,p=e.per;
+  if(z===57||z===89)return[3,2*p-4];
+  if(z>=58&&z<=71)return[1+(z-58)%7,13+Math.floor((z-58)/7)];if(z>=90&&z<=103)return[1+(z-90)%7,15+Math.floor((z-90)/7)];
+  if(g===18)return[8,p<4?p:2*p-3];if(p<4)return[g<=2?g:g-10,p];
+  const b=g>=11,c=g<=2?g:g<=10?g:g<=12?g-10:g-10;return[g>=8&&g<=10?g:c,2*p-4+(b?1:0)]};
+const subB=e=>e.grp>=3&&e.grp<=12||e.z===57||e.z===89;
 function cellOf(e){
+  if(shape==='short')return SHORT(e);
   if(shape==='32'){const f=(e.z>=57&&e.z<=70)||(e.z>=89&&e.z<=102);return[f?3+e.z-(e.z<89?57:89):e.z===71||e.z===103?17:e.x<=2?e.x:e.x+14,e.per]}
   if(shape==='janet')return JANET[e.z];
   return[e.x,e.y];
 }
 function applyShape(){
-  const wide=shape!=='18';pt.classList.toggle('wide',wide);
-  pt.style.gridTemplateColumns=wide?'14px repeat(32,minmax(0,1fr))':'';pt.style.gridTemplateRows=wide?`auto repeat(${shape==='janet'?8:7},auto)`:'';pt.style.minWidth=wide?'900px':'';
+  const sh=shape==='short',wide=shape!=='18'&&!sh;pt.classList.toggle('short',sh);E.forEach((e,i)=>tiles[i].classList.toggle('sfB',sh&&subB(e)));pt.classList.toggle('wide',wide);
+  pt.style.gridTemplateColumns=wide?'14px repeat(32,minmax(0,1fr))':sh?'14px repeat(10,minmax(0,1fr))':'';pt.style.gridTemplateRows=wide?`auto repeat(${shape==='janet'?8:7},auto)`:sh?'auto repeat(11,auto) 10px repeat(4,auto)':'';pt.style.minWidth=wide?'900px':'';
   E.forEach((e,i)=>{const[x,y]=cellOf(e);tiles[i].style.gridColumn=x+1;tiles[i].style.gridRow=y+1});
-  pt.querySelectorAll('.ph').forEach(p=>p.hidden=wide);
-  pt.querySelectorAll('.ax').forEach(a=>{const g=+a.dataset.g,p=+a.dataset.p;a.hidden=shape==='janet'||(shape==='32'&&p>7);if(g)a.style.gridColumn=(shape==='32'&&g>2?g+14:g)+1});
-  key.style.gridColumn=shape==='32'?'5/17':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';
+  pt.querySelectorAll('.ph').forEach(p=>p.hidden=wide||sh);
+  pt.querySelectorAll('.sfh').forEach(h=>h.remove());
+  if(sh)pt.insertAdjacentHTML('beforeend',['I','II','III','IV','V','VI','VII','VIII'].map((r,i)=>`<span class="ax sfh" aria-hidden="true" style="grid-column:${i+2}${i===7?'/span 3':''};grid-row:1">${r}</span>`).join('')+[1,2,3,4,5,6,7].map(p=>`<span class="ax sfh" aria-hidden="true" style="grid-column:1;grid-row:${(p<4?p:2*p-3)+1}${p>3?'/span 2':''}">${p}</span>`).join(''));
+  pt.querySelectorAll('.ax:not(.sfh)').forEach(a=>{const g=+a.dataset.g,p=+a.dataset.p;a.hidden=shape==='janet'||sh||(shape==='32'&&p>7);if(g)a.style.gridColumn=(shape==='32'&&g>2?g+14:g)+1});
+  key.style.gridColumn=shape==='32'?'5/17':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';key.hidden=sh;key2.style.gridRow=sh?'18':'';
   $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));
   const n=$('shapeN');if(n)n.remove();
-  if(wide)$('shape').insertAdjacentHTML('afterend',`<p class="note" id="shapeN">${tr(shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
+  if(wide||sh)$('shape').insertAdjacentHTML('afterend',`<p class="note" id="shapeN">${tr(sh?'Mendeleev\'s short form, still used in Russian schools: eight groups, each split into a main group (A, symbols on the left) and a side group (B, on the right). From period 4 each period takes two rows; group VIII holds the noble gases and, in three cells, iron, cobalt, nickel and their heavier kin. The lanthanides and actinides sit below.':shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
   if(typeof fitKey==='function')requestAnimationFrame(fitKey);
 }
 $('shape').addEventListener('click',ev=>{const b=ev.target.closest('[data-sh]');if(!b)return;shape=b.dataset.sh;touched=true;applyShape();sync()});
@@ -971,6 +983,7 @@ const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('
 // The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
 let keyAll=[];
 function fitKey(){
+  if(shape==='short'){key2.append(...keyAll);return}
   key.append(...keyAll);key.style.alignSelf='start';
   const room=3*pt.querySelector('.tile').offsetHeight+6,low=n=>key2.prepend(n);
   const tall=()=>key.offsetHeight>room+1,rest=keyAll.filter(n=>n.tagName!=='H2').reverse();
@@ -1586,7 +1599,7 @@ function fromHash(){
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
   crustA=P.by==='atoms';
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
-  shape=['32','janet'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
+  shape=['32','janet','short'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }
@@ -1695,7 +1708,7 @@ function tourGo(i,s){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['ab','A, B, both or neither?',2],['iej','Ionisation energy jumps',3],['ar','Atomic mass from isotopes',2],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
+const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['ab','A, B, both or neither?',2],['iej','Ionisation energy jumps',3],['ar','Atomic mass from isotopes',2],['set','Four mystery elements',3],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
@@ -1753,6 +1766,27 @@ const PZ={
    [3,()=>tr('Its electrons occupy exactly {0} subshells.',QU.subs(B)),e=>QU.subs(e)===QU.subs(B),e=>tr('{0} subshells',QU.subs(e))]].filter(s=>s[0]<=L4());
   const s=rp(S),a=!!s[2](A),b=!!s[2](B),k=a&&b?2:a?0:b?1:3;
   return{ab:k,abn:[A.s,B.s],mark:[A.z,B.z],text:tr('A = {0}, B = {1}.',nm(A),nm(B))+' '+s[1](),why:`${A.s}: ${s[3](A)}; ${B.s}: ${s[3](B)}.`};
+ },
+ set(){
+  // Gaokao style: four main-group elements of one period, each with one clue; kept only when exactly one way of naming them fits every clue
+  const KIND=e=>{const o=(OXD[e.s]||[]).map(x=>x[1]);return o.length===1?o[0]:null},HI=e=>Math.max(...e.oxC,-9);
+  const REL=[['en',1,'{0} is the most electronegative of the four.'],['en',0,'{0} is the least electronegative of the four.'],['rad',1,'{0} has the largest atoms of the four.'],['rad',0,'{0} has the smallest atoms of the four.'],['ie',1,'{0} has the highest first ionisation energy of the four.'],['ie',0,'{0} has the lowest first ionisation energy of the four.']];
+  const okC=(c,a,S)=>{const e=S[a];if(c[0]==='rel'){const[,p,hi]=c[1],v=S.map(x=>x[p]);if(v.some(x=>x==null))return false;const m=hi?Math.max(...v):Math.min(...v);return e[p]===m&&v.filter(x=>x===m).length===1}
+    if(c[0]==='ox')return KIND(e)===c[1];if(c[0]==='st')return state(e,298)===c[1];if(c[0]==='hi')return HI(e)===c[1];return false};
+  for(let k=0;k<600;k++){
+   const per=rp([2,3,3,4]),pool=E.filter(e=>e.per===per&&(e.grp<=2||e.grp>=13&&e.grp<=17)),S=[...pool].sort(()=>Math.random()-.5).slice(0,4);if(S.length<4)continue;
+   const clue=[];
+   for(let a=0;a<4;a++){const e=S[a],c=[];
+     for(const r of REL)if(okC(['rel',r],a,S))c.push(['rel',r]);
+     if(KIND(e))c.push(['ox',KIND(e)]);if(!clue.some(q=>q[0]==='st'))c.push(['st',state(e,298)]);if(HI(e)>0&&!clue.some(q=>q[0]==='hi'))c.push(['hi',HI(e)]);
+     if(!c.length)break;clue.push(rp(c))}
+   if(clue.length<4)continue;
+   // count every way of picking four different elements from the period that fits all four clues
+   let n=0;for(const a of pool)for(const b of pool)for(const c of pool)for(const d of pool){const T=[a,b,c,d];if(new Set(T).size<4)continue;if(clue.every((q,i)=>okC(q,i,T))&&++n>1)break}
+   if(n!==1)continue;
+   const Ls=['X','Y','Z','W'],txt=(q,i)=>q[0]==='rel'?tr(q[1][2],Ls[i]):q[0]==='ox'?tr({B:'The oxide of {0} is basic.',A:'The oxide of {0} is amphoteric.',C:'The oxide of {0} is acidic.',N:'The oxide of {0} is neutral.'}[q[1]],Ls[i]):q[0]==='st'?tr({solid:'{0} is a solid at 25 °C.',liquid:'{0} is a liquid at 25 °C.',gas:'{0} is a gas at 25 °C.'}[q[1]],Ls[i]):tr('The highest common oxidation state of {0} is {1}.',Ls[i],'+'+q[1]);
+   return{seq:S.map(e=>e.z),got:[],tries:0,text:tr('X, Y, Z and W are four main-group elements of period {0}.',per)+' '+clue.map(txt).join(' ')+' '+tr('Click X, then Y, Z and W.'),why:S.map((e,i)=>`${Ls[i]} = ${nm(e)}`).join(', ')+'.'}}
+  return PZ.who();
  },
  ar(){
   // two natural isotopes: work out the relative atomic mass, then find the element
@@ -1822,6 +1856,8 @@ function pzNew(){if(!pzOK(pz.t))pz.t='mix';const t=pz.t==='mix'?rp(PZT.map(p=>p[
 function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
 function pzClick(z){
   if(!pz||!pz.q||pz.q.done||pz.q.tf!=null||pz.q.ab!=null)return false;const q=pz.q;
+  if(q.seq){if(q.seq[q.got.length]===z){q.got.push(z);if(q.got.length===4)pzEnd(true);else pz.msg=tr('Right, that is {0}. Now {1}.',['X','Y','Z','W'][q.got.length-1],['X','Y','Z','W'][q.got.length]);pzDraw();return true}
+    q.tries++;const t=tiles[z-1];t.classList.add('pzno');setTimeout(()=>t.classList.remove('pzno'),900);if(q.tries>=4)pzEnd(false);else pz.msg=tr('Not {0}. Try again.',nm(E[z-1]));pzDraw();return true}
   if(q.rank){if(!q.mark.includes(z)){pz.msg=tr('Pick one of the four marked elements.');pzDraw();return true}if(q.got.includes(z))return true;
     q.got.push(z);if(q.rank[q.got.length-1]!==z)pzEnd(false);else if(q.got.length===4)pzEnd(true);else pz.msg='';pzDraw();return true}
   if(z===q.z||q.zs&&q.zs.includes(z)){q.z=z;pzEnd(true);pzDraw();return true}

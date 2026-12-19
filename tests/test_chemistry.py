@@ -194,3 +194,13 @@ def test_atomic_mass_puzzle(open_page):
         a = page.text_content('.pzq').split('mass number ')[1].split(',')[0]
         page.click(f'#pt .tile[data-z="{sym[a]}"]')
         assert '✓' in page.text_content('.pzf')
+
+
+def test_promotion_valences(open_page):
+    page = open_page('#chlorine&view=spin&level=higher')
+    s = [x.text_content() for x in page.query_selector_all('.qpr small')]
+    assert [t.split(' · ')[1] for t in s] == ['1 unpaired', '3 unpaired', '5 unpaired', '7 unpaired']
+    page = open_page('#chlorine&view=spin&level=core')
+    assert not page.query_selector('.qpr')
+    page = open_page('#nitrogen&view=spin&level=higher')
+    assert not page.query_selector('.qpr')
