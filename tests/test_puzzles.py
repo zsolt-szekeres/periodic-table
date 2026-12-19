@@ -55,7 +55,7 @@ def test_legend_links_to_a_pattern_question(open_page):
     page = open_page('#view=mp')
     page.click('#key .ql a')
     page.wait_for_timeout(500)
-    assert 'question=5' in page.url and 'level=intermediate' in page.url
+    assert 'question=5' in page.url and 'level=core' in page.url
 
 
 def test_print_dialog_and_svg(open_page):
@@ -90,3 +90,17 @@ def test_panel_sections_fold(open_page):
     assert 'iso' not in shut() and 'oxid' not in shut()
     page2 = open_page('#iron&view=ox&level=intermediate')
     assert 'oxid' not in page2.evaluate("[...document.querySelectorAll('#info>section.shut')].map(n=>n.classList[1])")
+
+
+def test_four_levels_and_old_links(open_page):
+    page = open_page('#iron&view=cat&level=intermediate')
+    assert page.get_attribute('#level [data-lv="3"]', 'aria-pressed') == 'true'
+    page = open_page('#iron&view=cat&level=core')
+    assert page.is_hidden('[data-m="lat"]') and page.is_visible('[data-m="ox"]')
+    assert 'Electron affinity' not in page.inner_text('#info')
+    page = open_page('#iron&view=cat&level=higher')
+    assert page.is_visible('[data-m="lat"]') and page.is_hidden('[data-m="rel"]')
+    assert 'Electron affinity' in page.inner_text('#info')
+    page = open_page('#iron&view=cat&level=university', 'hu')
+    assert page.is_visible('[data-m="rel"]')
+    assert 'Egyetem' in page.get_attribute('#level [data-lv="4"]', 'title')

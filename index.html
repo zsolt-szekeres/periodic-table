@@ -278,7 +278,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <p class="made"><button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
-  <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Beginner</button><button data-lv="2" data-i>Intermediate</button><button data-lv="3" data-i>Advanced</button></div>
+  <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Starter</button><button data-lv="2" data-i>Core</button><button data-lv="3" data-i>Advanced</button><button data-lv="4" data-i>University</button></div>
   <button type="button" class="sm" id="tourB" data-i>Guided tours</button><button type="button" class="sm" id="pzB" data-i>Puzzles</button>
   <button type="button" class="sm" id="share" data-i>Copy link</button><button type="button" class="sm" id="prB" aria-expanded="false" aria-controls="prd" data-i>Print / SVG</button><button type="button" class="sm" id="projB" aria-pressed="false" data-i>Projector</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
@@ -322,8 +322,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=1fd3845c"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c7ceda53"></script>
-<script src="about.js?v=d65c07ab"></script>
+<script src="hu.js?v=1ba85b97"></script>
+<script src="about.js?v=27bd4f0e"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -337,11 +337,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=fa5fad17"></script>
+<script src="quantum.js?v=bb01bd71"></script>
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=3df864e0"></script>
+<script src="tours.js?v=04824b22"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
 <script src="nuclides.js?v=5d2d2d51"></script>
 <script src="analysis.js?v=b9683e11"></script>
@@ -539,14 +539,15 @@ pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:$
 const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
-const LEVELS=['beginner','intermediate','advanced'],MINLV={nuc:2,oxa:2,scat:2,bond:2,sim:2,lat:2,rad:2,vol:2,met:2,ion:2,vdw:2,ox:2,redox:2,ie:2,ea:3,eta:3,cp:2,cond:2,iso:2,hl:2,spin:2,blk:2,exc:3,rel:3,pol:3};
+// four levels: 1 starter (grades 7-8), 2 core (grades 9-10), 3 advanced (grades 11-12, advanced school-leaving exam), 4 university
+const LEVELS=['starter','core','higher','university'],OLDLV={beginner:1,intermediate:3,advanced:4},MINLV={nuc:4,oxa:2,scat:2,bond:3,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,cond:2,iso:2,hl:2,spin:2,blk:2,exc:4,rel:4,pol:4};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 // a chemistry question in the legend that opens the matching chart in Patterns
 const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:16,iso:17};
 const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1])return'';const l=Math.max(level,need('scat'));return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a></p>`};
 // level on the planned four-level scale (1 starter … 4 university); until then beginner = 1, intermediate = 3, advanced = 4
-const L4=()=>[1,3,4][level-1];
+const L4=()=>level;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
 
 // colour helpers
@@ -1060,7 +1061,7 @@ const FROST={Mn:[[0,0,'Mn'],[2,-2.37,'Mn^2+'],[4,0.08,'MnO2'],[7,5.18,'MnO4^-']]
 const FROSTN={Mn:'Mn²⁺ sits lowest. The steep line up to MnO₄⁻ means permanganate is readily reduced: a strong oxidising agent.',Cr:'Cr³⁺ sits lowest. The steep line up to dichromate makes it an oxidising agent; Cr²⁺, above Cr³⁺, is easily oxidised.',Cu:'Cu⁺ lies above the line from Cu to Cu²⁺, so in water it disproportionates: 2 Cu⁺ → Cu + Cu²⁺.',Fe:'Fe²⁺ sits lowest; the very steep line up to ferrate, FeO₄²⁻, makes it one of the strongest oxidising agents.',N:'NH₄⁺ and N₂ sit low; the oxygen-containing forms lie higher on steep lines, so nitric acid and its relatives are oxidising agents. N₂, held together by a triple bond, reacts only slowly.'};
 const chemU=f=>f.replace(/([A-Za-z)\]])(\d+)/g,(m,a,n)=>a+[...n].map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')).replace(/\^(\d*)([+-])/g,(m,n,q)=>[...n].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')+(q==='-'?'⁻':'⁺'));
 function frostFig(e){
-  const D=FROST[e.s];if(!D||level<3)return'';
+  const D=FROST[e.s];if(!D||level<4)return'';
   const W=300,H=180,l=38,r=12,t=12,b=30,xs=D.map(d=>d[0]),ys=D.map(d=>d[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,...ys)-.5,y1=Math.max(...ys)+.6,X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>H-b-(v-y0)/(y1-y0)*(H-t-b);
   const tick=[];for(let v=Math.ceil(y0);v<=y1;v+=y1-y0>5?2:1)tick.push(v);
   return`<div class="frost"><h4>${tr('Frost diagram')}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Frost diagram of {0}',e.name)}: ${D.map(d=>`${oxs(d[0])} ${dec(d[1].toFixed(2))} V`).join(', ')}">${tick.map(v=>`<path d="M${l} ${Y(v).toFixed(1)}H${W-r}" class="fg"/><text x="${l-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}${xs.map(v=>`<text x="${X(v).toFixed(1)}" y="${H-b+13}" text-anchor="middle">${oxs(v)}</text>`).join('')}<path d="${D.map((d,i)=>(i?'L':'M')+X(d[0]).toFixed(1)+' '+Y(d[1]).toFixed(1)).join('')}" class="fl"/>${D.map(d=>`<circle cx="${X(d[0]).toFixed(1)}" cy="${Y(d[1]).toFixed(1)}" r="3.5"/><text x="${X(d[0]).toFixed(1)}" y="${(Y(d[1])-7).toFixed(1)}" text-anchor="middle" class="fs">${chemU(d[2])}</text>`).join('')}${D.slice(1,-1).map((d,i)=>{const p=D[i],n=D[i+2],yl=p[1]+(n[1]-p[1])*(d[0]-p[0])/(n[0]-p[0]);return d[1]>yl+.05?`<path d="M${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}L${X(n[0]).toFixed(1)} ${Y(n[1]).toFixed(1)}" class="fd"/>`:''}).join('')}<text x="${(l+W-r)/2}" y="${H-2}" text-anchor="middle">${tr('oxidation state')}</text><text x="10" y="${(t+H-b)/2}" transform="rotate(-90 10 ${(t+H-b)/2})" text-anchor="middle">N·E°, V</text></svg><p class="note">${tr('Standard conditions in acidic water. The slope of the line between two points is the reduction potential of that couple: a steep positive slope means the higher state is readily reduced, by a partner of lower potential. A point above the line joining its neighbours tends to break up into them. Low points are thermodynamically favoured, though reactions can be slow.')} ${tr(FROSTN[e.s])}</p></div>`;
@@ -1324,7 +1325,8 @@ function plainProps(e){
 }
 // everyday compounds: formula, English, Hungarian
 const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","salétrom"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue crystals","kék kristály (rézgálic)"]],"Zn":[["ZnO","in sun cream","naptejben"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
-const moreBox=()=>level>2?'':`<section class="full more"><p>${tr(level<2?'Want to go deeper? The intermediate level adds crystal lattices, orbitals, oxidation states, isotopes and trend graphs.':'Want to go deeper? The advanced level adds measured excited states, term symbols, relativistic effects and notes for calculations.')}</p><button type="button" class="sm" id="lvup">${tr(level<2?'Switch to intermediate':'Switch to advanced')}</button></section>`;
+const MORE=['Want to go deeper? The core level adds orbitals, oxidation states, isotopes, redox potentials and trend graphs.','Want to go deeper? The advanced level adds crystal structures, the bond map, similar elements, electron affinity and more patterns to explore.','Want to go deeper? The university level adds measured excited states, term symbols, relativistic effects, crystal-field splitting, Frost diagrams and the chart of nuclides.'];
+const moreBox=()=>level>3?'':`<section class="full more"><p>${tr(MORE[level-1])}</p><button type="button" class="sm" id="lvup">${tr(['Switch to core','Switch to advanced','Switch to university'][level-1])}</button></section>`;
 function show(){
   if(!sel){info.innerHTML=`<div class="pick full"><div class="start"><h2>${tr('New here?')}</h2><p>${tr('Start with a guided tour: a few short steps show you how to read the table and what to try.')}</p><div class="row"><button class="pri" id="tour1">${tr('Start the first tour')}</button><button class="sm" id="tourL">${tr('All tours')}</button></div></div><h2>${tr('Choose an element')}</h2><p>${tr('Click any tile to see its photos, atom, data and story here.')}</p></div>`;latM=null;stoDraw();
     $('tour1').onclick=()=>tourGo(window.TOURS.findIndex(t=>t.lv===level),0);$('tourL').onclick=()=>{tour=[-1,0];tourDraw();$('tour').querySelector('[data-t]').focus()};return}
@@ -1337,7 +1339,7 @@ function show(){
   <nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(l)}</button>`).join('')}</nav>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
-  ${mode==='lat'||level<2?'':latFig(e)}
+  ${mode==='lat'||level<3?'':latFig(e)}
   <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}${outerN(e)!=null?`<div class="lwms"><figure class="lwm"><span class="bigl"><span class="s lw" style="display:inline-block;position:relative;padding:.24em .28em;margin-bottom:.15em">${e.s}${lewisDots(e)}</span></span><figcaption>${tr('Lewis symbol')}<small>${tr('{0} outer electrons',outerN(e))}</small></figcaption></figure>${(LMOL[e.s]||[]).map(lewisMol).join('')}</div>${LMOL[e.s]?`<p class="note">${tr('Lewis formulas show bonds and lone pairs; the angles are schematic. Water is bent, ammonia a pyramid, BF₃ a flat triangle.')}</p>`:''}`:''}<dl>
    ${level>1?`<dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>`:''}
@@ -1412,7 +1414,7 @@ document.addEventListener('keydown',v=>{if(!stoOpen||mode!=='story')return;if(v.
   const s=$('sto');if(v.key!=='Tab'||s.getAttribute('aria-modal')!=='true')return;
   const f=[...s.querySelectorAll('button:not(:disabled),a[href],summary')].filter(n=>n.offsetParent),a=document.activeElement,i=f.indexOf(a);
   if(v.shiftKey?i<=0:i<0||i===f.length-1){v.preventDefault();f[v.shiftKey?f.length-1:0].focus()}});
-const SECLV={lattice:2,atom:1,quantum:2,iso:2,oxid:2,props:1};
+const SECLV={lattice:3,atom:1,quantum:2,iso:2,oxid:2,props:1};
 const SECT=[['lattice','Lattice'],['atom','Atom'],['quantum','Quantum'],['iso','Isotopes'],['oxid','Oxidation'],['props','Data']];
 const secOf=s=>info.querySelector(`section.${s}`),inner=()=>getComputedStyle(info).position==='sticky'; // on wide screens the panel scrolls by itself
 // bring a section to the top; where the panel scrolls by itself, leave the page (and the table) alone
@@ -1476,7 +1478,8 @@ function groupUI(){
 }
 $('mgt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;grpSel=+b.dataset.g;groupUI();$('mgt').querySelector('[aria-selected=true]').focus()});
 $('mgt').addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;const B=[...$('mgt').children],n=B[(B.indexOf(document.activeElement)+d+B.length)%B.length];if(n)n.click()});
-function levelUI(){try{if(pz){if(!pzOK(pz.t))pz.t='mix';pzNew();pzDraw()}}catch(x){/* puzzles not set up yet */}
+const LVN=['Starter','Core','Advanced','University'],LVT=['Grades 7–8: what things are made of, and how to read the table','Grades 9–10: orbitals, oxidation states, isotopes, redox','Grades 11–12 and the advanced school-leaving exam: crystal structures, bonding, finer trends','University: spectroscopy, relativity, crystal fields, nuclei'];
+function levelUI(){for(const b of $('level').children)b.title=tr(LVT[b.dataset.lv-1]);try{if(pz){if(!pzOK(pz.t))pz.t='mix';pzNew();pzDraw()}}catch(x){/* puzzles not set up yet */}
   for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);
   for(const b of modeBtns)b.hidden=need(b.dataset.m)>level;
   for(const g of $('modes').children)g.hidden=[...g.querySelectorAll('button')].every(b=>b.hidden);
@@ -1524,8 +1527,8 @@ function fromHash(){
   if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}
   if(P.tab==='story')P.view='story'; // an older form of the link
   // a link without a level still opens what it points to
-  if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;
-  if(P.quantum==='excited'||P.quantum==='calc')level=3;
+  if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;else if(OLDLV[P.level])level=OLDLV[P.level]; // links made before there were four levels
+  if(P.quantum==='excited'||P.quantum==='calc')level=4;
   if(Object.hasOwn(MODES,P.view||'')){
     level=Math.max(level,need(P.view));
     mode=P.view;stoOpen=mode==='story';catF=latF=oxF=magF=hazF=null;isoAll=mode==='iso'&&P.all==='1';
@@ -1607,12 +1610,12 @@ const tourNext=i=>{const T=window.TOURS||[],at=n=>T.findIndex(t=>t.en===n),o=(TN
 function tourDraw(){
   const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
   const x=`<span class="tx">${tour[0]>=0?`<button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
-  if(tour[0]<0){const LV=['Beginner','Intermediate','Advanced'],grp=v=>T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v).map(([t,i])=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('');
+  if(tour[0]<0){const LV=LVN,grp=v=>T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v).map(([t,i])=>`<li><button class="sm" data-t="${i}">${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('');
     c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p>
-    <h3>${tr(LV[level-1])}</h3><ul class="tl">${grp(level)}</ul>${[1,2,3].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary><ul class="tl">${grp(v)}</ul></details>`).join('')}`}
+    <h3>${tr(LV[level-1])}</h3><ul class="tl">${grp(level)}</ul>${[1,2,3,4].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary><ul class="tl">${grp(v)}</ul></details>`).join('')}`}
   else{const t=T[tour[0]],n=t.steps.length,s=tour[1],last=s===n;
     c.innerHTML=`${x}<p class="tn">${esc(t[L])} · ${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="sr">${esc(t[L])}</h2>
-    ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${esc(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${esc(q.a[L])}</p></li>`).join('')}</ol><h3>${tr('Where next?')}</h3><ul class="tl">${tourNext(tour[0]).map(k=>`<li><button class="sm" data-t="${k}">${esc(T[k][L])} <span class="tn">· ${tr(['Beginner','Intermediate','Advanced'][T[k].lv-1])}</span></button></li>`).join('')}</ul>`:`<p>${esc(t.steps[s][L])}</p>`}
+    ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${esc(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${esc(q.a[L])}</p></li>`).join('')}</ol><h3>${tr('Where next?')}</h3><ul class="tl">${tourNext(tour[0]).map(k=>`<li><button class="sm" data-t="${k}">${esc(T[k][L])} <span class="tn">· ${tr(LVN[T[k].lv-1])}</span></button></li>`).join('')}</ul>`:`<p>${esc(t.steps[s][L])}</p>`}
     <div class="tr"><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
   $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};

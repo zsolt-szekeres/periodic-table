@@ -76,7 +76,7 @@ function ionPart(e){
   const lone=o?Object.entries(o).reduce((s,[k,m])=>s+Math.min(m,CAP(k)-m),0):0;
   const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=3||n<=0?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b><span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=-3?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>`;
   return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd></dl>
-  ${q>0&&e.z>=21&&e.z<=30&&A.level()>2?cfPart(o['3d']||0):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
+  ${q>0&&e.z>=21&&e.z<=30&&A.level()>3?cfPart(o['3d']||0):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
   <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=intermediate">${tr('Compare ion sizes')}</a></p>`:''}`];
 }
 // octahedral complex: the five 3d orbitals split into three lower (t₂g) and two higher (e_g)
@@ -257,7 +257,7 @@ function calcTab(e){
   <p class="note">${tr('All of this is for the single, neutral atom. In a molecule or crystal the spin and the charge differ, so treat it as a starting point.')}</p>`;
 }
 
-const adv=()=>A.level()>2,tabs=()=>adv()?TABS:TABS.slice(0,2);
+const adv=()=>A.level()>3,tabs=()=>adv()?TABS:TABS.slice(0,2);
 const TABS=[['ground','Ground state',groundTab],['orbitals','Orbitals',orbTab],['excited','Excited states',excTab],['calc','Calculation',calcTab]];
 function fig(e){
   if(last!==e.z){last=e.z;orb=null;lev=0;ang=0;ionq=0;cf='free';isoMark([])}

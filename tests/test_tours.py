@@ -6,7 +6,7 @@ import pytest
 def test_every_tour_walks_through(open_page, lang):
     page = open_page('', lang)
     tours = page.evaluate('window.TOURS')
-    assert {t['lv'] for t in tours} == {1, 2, 3} and len(tours) >= 10
+    assert {t['lv'] for t in tours} == {1, 2, 3, 4} and len(tours) >= 10
     for i, t in enumerate(tours):
         if not page.is_visible('#tour'):
             page.click('#tourB')
@@ -35,7 +35,7 @@ def test_the_list_starts_with_the_tours_of_the_current_level(open_page):
     page = open_page('#view=cat&level=advanced')
     page.click('#tourB')
     first = page.evaluate("+document.querySelector('#tour .tl [data-t]').dataset.t")
-    assert page.evaluate('n=>window.TOURS[n].lv', first) == 3
+    assert page.evaluate('n=>window.TOURS[n].lv', first) == 4
 
 
 def test_a_beginner_view_in_a_link_keeps_the_beginner_level(open_page):
