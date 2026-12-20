@@ -72,7 +72,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 .chip.fh{background-image:repeating-linear-gradient(135deg,transparent 0 6px,#ffffff99 6px 9px)}
 .sw{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px #0003}
 .ponly{display:none}
-body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
+body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj header>div:first-child p{display:none}body.proj h1{font-size:26px;margin:0}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
  body{background:#fff!important}main{display:block;padding:0;max-width:none}.ponly{display:block;font:700 18px Figtree,sans-serif;margin:0 0 6px;color:#000}
  .tile,.chip,#key *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile{box-shadow:inset 0 0 0 1px #0003}.tile .v{display:block}
@@ -1748,7 +1748,16 @@ $('prGo').onclick=()=>{const o=prOpts();if(o.k==='card'||o.k==='cardb'){if(!prCa
     document.body.classList.add('prCard');$('prd').hidden=true;const d=()=>{document.body.classList.remove('prCard');window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);setTimeout(()=>{window.print();setTimeout(d,500)},50);return}
   const c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
-$('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on)};
+$('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on);projFit()};
+// in projector mode the table is sized to fit the window under the controls, so the whole table is on the screen
+function projFit(){
+  const p=$('pt');if(!p)return;
+  if(!document.body.classList.contains('proj')){if(p.style.maxWidth){p.style.maxWidth=p.style.minWidth=p.style.marginInline=''}return}
+  const r=p.getBoundingClientRect();if(!r.width)return;
+  const avail=innerHeight-(r.top+scrollY)-12,par=p.parentElement.clientWidth,w=Math.max(480,Math.min(par,avail*r.width/r.height));
+  if(Math.abs(w-r.width)>2){p.style.minWidth='0';p.style.maxWidth=w+'px';p.style.marginInline='auto'}
+}
+{let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;projFit()})};addEventListener('resize',f);new ResizeObserver(f).observe($('pt'))}
 // inside a Claude artifact a page may only save through its downloads capability; elsewhere a plain link does it
 const saveFile=async(name,text,type)=>{let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(x){}
   if(dl){try{await dl.save({filename:name,data:text})}catch(x){}return}
