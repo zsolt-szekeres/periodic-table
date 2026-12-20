@@ -110,3 +110,19 @@ def test_card_can_hide_its_text(open_page):
     page.click('#tourN')
     page.wait_for_timeout(300)
     assert page.evaluate("document.getElementById('tour').classList.contains('min')")
+
+
+def test_the_card_can_be_dragged_and_put_back(open_page):
+    page = open_page('', width=1400, height=900)
+    page.click('#tour1')
+    g = page.locator('#tourG').bounding_box()
+    page.mouse.move(g['x'] + 5, g['y'] + 5)
+    page.mouse.down()
+    page.mouse.move(700, 300, steps=5)
+    page.mouse.up()
+    b = page.locator('#tour').bounding_box()
+    assert abs(b['y'] - 300) < 60
+    page.click('#tourN')
+    assert abs(page.locator('#tour').bounding_box()['y'] - b['y']) < 2
+    page.dblclick('#tourG')
+    assert page.evaluate("(s=>s.left==='16px'||s.right==='16px')(document.getElementById('tour').style)")
