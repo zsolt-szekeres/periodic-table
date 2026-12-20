@@ -184,7 +184,7 @@ def test_four_mystery_elements(open_page):
     page.click('#pzB')
     page.click('#pzt-set')
     q = page.text_content('.pzq')
-    assert q.startswith('X, Y, Z and W are four main-group elements')
+    assert q.startswith('X, Y, Z and W are four different elements')
     for z in (2, 10, 18, 36):
         page.click(f'#pt .tile[data-z="{z}"]')
     assert 'X = ' in page.text_content('.pzf')

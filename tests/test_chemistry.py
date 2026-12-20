@@ -191,7 +191,7 @@ def test_atomic_mass_puzzle(open_page):
     sym = {'6': 3, '10': 5, '35': 17, '63': 29, '69': 31, '79': 35, '85': 37, '107': 47, '121': 51, '151': 63, '185': 75, '191': 77, '203': 81}
     for _ in range(4):
         page.click('#pzt-ar')
-        a = page.text_content('.pzq').split('mass number ')[1].split(',')[0]
+        a = page.text_content('.pzq').split('mass number ')[1].split(' ')[0]
         page.click(f'#pt .tile[data-z="{sym[a]}"]')
         assert '✓' in page.text_content('.pzf')
 
@@ -235,3 +235,27 @@ def test_zoomed_chart_keeps_axes(open_page):
     page.mouse.dblclick(box['x'] + box['width'] * .66, box['y'] + box['height'] * .33)
     ticks = [t.text_content() for t in page.query_selector_all('.nzax text')]
     assert 'N →' in ticks and any(t.isdigit() for t in ticks)
+
+
+def test_puzzle_fixes_from_review(open_page):
+    page = open_page('#view=cat&level=university')
+    page.click('#pzB')
+    seen, rel = set(), 0
+    for _ in range(20):
+        page.click('#pzt-set')
+        q = page.text_content('.pzq')
+        assert 'groups 1, 2 and 13–17' in q
+        seen.add(q)
+        rel += 'of the four' in q
+    assert len(seen) == 20 and rel > 0
+    for _ in range(6):
+        page.click('#pzt-ar')
+        q = page.text_content('.pzq')
+        p = [float(x.split('%')[0].split()[-1]) for x in q.split('%')[:2]] if False else None
+        nums = [float(w.rstrip('%')) for w in q.replace(',', '').split() if w.endswith('%')]
+        assert abs(sum(nums) - 100) < 1e-9
+    for _ in range(4):
+        page.click('#pzt-iej')
+        assert page.text_content('.pzq').count('→') == 5
+    page.click('#pzt-nuc')
+    assert 'tantalum' not in page.text_content('.pzq').lower()

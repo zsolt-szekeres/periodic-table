@@ -334,7 +334,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=2a03bd6e"></script>
+<script src="hu.js?v=c43316a5"></script>
 <script src="about.js?v=a3cfc5d0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1738,7 +1738,7 @@ let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["toothpaste that protects the teeth", "fogkrém, amely védi a fogakat"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"], ["sandpaper", "csiszolópapír"]], "P": [["cola", "kóla"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["white paint", "fehér festék"]], "Cr": [["green pigment", "zöld festék"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["sun cream", "naptej"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["toothpaste", "fogkrém"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
 const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['ab','A, B, both or neither?',2],['iej','Ionisation energy jumps',3],['ar','Atomic mass from isotopes',2],['set','Four mystery elements',3],['part','Particles',2],['decay','Decay',3],['elec','Electrons',3],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
-const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)];
+const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)],shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=ri(i+1);[b[i],b[j]]=[b[j],b[i]]}return b};
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 const PZ={
  who(){
@@ -1784,15 +1784,15 @@ const PZ={
  ab(){
   // two elements, one statement: does it hold for A, B, both or neither? Everything is worked out from the data
   const P=rp([['Zn','Ar'],['Na','Cl'],['Fe','Cu'],['C','Si'],['Mg','Ca'],['N','P'],['O','S'],['K','Br'],['Al','Si'],['Ne','Na'],['Ca','Zn'],['He','Be']]).map(s=>E[zOf(s)-1]);
-  const[A,B]=Math.random()<.5?P:[P[1],P[0]],sh=e=>QU.shells(e),full=e=>sh(e).filter((x,i)=>x===2*(i+1)**2).length,H=lang==='hu';
+  const[A,B]=Math.random()<.5?P:[P[1],P[0]],RA=rp([A,B]),RB=rp([A,B]),sh=e=>QU.shells(e),full=e=>sh(e).filter((x,i)=>x===2*(i+1)**2).length,H=lang==='hu';
   const S=[
    [1,()=>tr('It is a metal.'),e=>'aetplc'.includes(e.cat),e=>tr(CATS[e.cat]).toLowerCase()],
    [1,()=>tr('It is a solid at 25 °C.'),e=>state(e,298)==='solid',e=>tr(state(e,298))],
    [1,()=>tr('Its atoms have more than 15 protons.'),e=>e.z>15,e=>tr('{0} protons',e.z)],
    [1,()=>tr('It stands in period 3.'),e=>e.per===3,e=>tr('period {0}',e.per)],
    [2,()=>tr('All its electrons are paired in the ground state.'),e=>QU.unp(e)===0,e=>tr('{0} unpaired',QU.unp(e))],
-   [2,()=>tr('Its atoms have exactly {0} completely filled shells.',full(A)),e=>full(e)===full(A),e=>tr('shells {0}',sh(e).join(', '))],
-   [3,()=>tr('Its electrons occupy exactly {0} subshells.',QU.subs(B)),e=>QU.subs(e)===QU.subs(B),e=>tr('{0} subshells',QU.subs(e))]].filter(s=>s[0]<=L4());
+   [2,()=>tr('Its atoms have exactly {0} completely filled shells (a full shell n holds 2n² electrons).',full(RA)),e=>full(e)===full(RA),e=>tr('shells {0}',sh(e).join(', '))],
+   [3,()=>tr('Its electrons occupy exactly {0} subshells.',QU.subs(RB)),e=>QU.subs(e)===QU.subs(RB),e=>tr('{0} subshells',QU.subs(e))]].filter(s=>s[0]<=L4());
   const s=rp(S),a=!!s[2](A),b=!!s[2](B),k=a&&b?2:a?0:b?1:3;
   return{ab:k,abn:[A.s,B.s],mark:[A.z,B.z],text:tr('A = {0}, B = {1}.',nm(A),nm(B))+' '+s[1](),why:`${A.s}: ${s[3](A)}; ${B.s}: ${s[3](B)}.`};
  },
@@ -1800,10 +1800,10 @@ const PZ={
   // Gaokao style: four main-group elements of one period, each with one clue; kept only when exactly one way of naming them fits every clue
   const KIND=e=>{const o=(OXD[e.s]||[]).map(x=>x[1]);return o.length===1?o[0]:null},HI=e=>Math.max(...e.oxC,-9);
   const REL=[['en',1,'{0} is the most electronegative of the four.'],['en',0,'{0} is the least electronegative of the four.'],['rad',1,'{0} has the largest atoms of the four.'],['rad',0,'{0} has the smallest atoms of the four.'],['ie',1,'{0} has the highest first ionisation energy of the four.'],['ie',0,'{0} has the lowest first ionisation energy of the four.']];
-  const okC=(c,a,S)=>{const e=S[a];if(c[0]==='rel'){const[,p,hi]=c[1],v=S.map(x=>x[p]);if(v.some(x=>x==null))return false;const m=hi?Math.max(...v):Math.min(...v);return e[p]===m&&v.filter(x=>x===m).length===1}
+  const okC=(c,a,S)=>{const e=S[a];if(c[0]==='rel'){const[p,hi]=c[1],v=S.map(x=>x[p]);if(v.some(x=>x==null))return false;const m=hi?Math.max(...v):Math.min(...v);return e[p]===m&&v.filter(x=>x===m).length===1}
     if(c[0]==='ox')return KIND(e)===c[1];if(c[0]==='st')return state(e,298)===c[1];if(c[0]==='hi')return HI(e)===c[1];return false};
   for(let k=0;k<600;k++){
-   const per=rp([2,3,3,4]),pool=E.filter(e=>e.per===per&&(e.grp<=2||e.grp>=13&&e.grp<=17)),S=[...pool].sort(()=>Math.random()-.5).slice(0,4);if(S.length<4)continue;
+   const per=rp([2,3,3,4]),pool=E.filter(e=>e.per===per&&(e.grp<=2||e.grp>=13&&e.grp<=17)),S=shuf(pool).slice(0,4);if(S.length<4)continue;
    const clue=[];
    for(let a=0;a<4;a++){const e=S[a],c=[];
      for(const r of REL)if(okC(['rel',r],a,S))c.push(['rel',r]);
@@ -1814,20 +1814,21 @@ const PZ={
    let n=0;for(const a of pool)for(const b of pool)for(const c of pool)for(const d of pool){const T=[a,b,c,d];if(new Set(T).size<4)continue;if(clue.every((q,i)=>okC(q,i,T))&&++n>1)break}
    if(n!==1)continue;
    const Ls=['X','Y','Z','W'],txt=(q,i)=>q[0]==='rel'?tr(q[1][2],Ls[i]):q[0]==='ox'?tr({B:'The oxide of {0} is basic.',A:'The oxide of {0} is amphoteric.',C:'The oxide of {0} is acidic.',N:'The oxide of {0} is neutral.'}[q[1]],Ls[i]):q[0]==='st'?tr({solid:'{0} is a solid at 25 °C.',liquid:'{0} is a liquid at 25 °C.',gas:'{0} is a gas at 25 °C.'}[q[1]],Ls[i]):tr('The highest common oxidation state of {0} is {1}.',Ls[i],'+'+q[1]);
-   return{seq:S.map(e=>e.z),got:[],tries:0,text:tr('X, Y, Z and W are four main-group elements of period {0}.',per)+' '+clue.map(txt).join(' ')+' '+tr('Click X, then Y, Z and W.'),why:S.map((e,i)=>`${Ls[i]} = ${nm(e)}`).join(', ')+'.'}}
+   return{seq:S.map(e=>e.z),got:[],tries:0,text:tr('X, Y, Z and W are four different elements of period {0}, from groups 1, 2 and 13–17. Use the oxides and common oxidation states shown on this page.',per)+' '+clue.map(txt).join(' ')+' '+tr('Click X, then Y, Z and W.'),why:S.map((e,i)=>`${Ls[i]} = ${nm(e)}`).join(', ')+'.'}}
   return PZ.who();
  },
  ar(){
-  // two natural isotopes: work out the relative atomic mass, then find the element
-  const e=E[zOf(rp(['Li','B','Cl','Cu','Ga','Br','Rb','Ag','Sb','Eu','Re','Ir','Tl']))-1],L=ISO[e.z-1].filter(i=>i.n).sort((a,b)=>a.a-b.a),tot=L.reduce((s,i)=>s+i.n,0),ar=L.reduce((s,i)=>s+i.a*i.n,0)/tot;
-  return{z:e.z,view:'iso',text:tr('An element has two isotopes in nature: {0}. Work out its relative atomic mass, then click the element.',L.map(i=>tr('mass number {0}, {1}%',i.a,dec(+(i.n/tot*100).toFixed(1)))).join('; ')),
-   why:tr('{0}: {1} ≈ {2}; the table gives {3}.',nm(e),L.map(i=>`${i.a}·${dec((i.n/tot).toFixed(3))}`).join(' + '),dec(ar.toFixed(2)),dec(String(e.mass)))};
+  // two natural isotopes: percentages to 0.01 that add up to 100 exactly; the estimate uses only the numbers shown
+  const e=E[zOf(rp(['Li','B','Cl','Cu','Ga','Br','Rb','Ag','Sb','Eu','Re','Ir','Tl']))-1],L=ISO[e.z-1].filter(i=>i.n).sort((a,b)=>a.a-b.a),tot=L.reduce((s,i)=>s+i.n,0);
+  const p0=Math.round(L[0].n/tot*1e4),P=[p0,1e4-p0],ar=(L[0].a*P[0]+L[1].a*P[1])/1e4,pc=x=>dec((x/100).toFixed(2));
+  return{z:e.z,view:'iso',text:tr('In a sample, {0}% of the atoms have mass number {1} and {2}% have mass number {3}. Estimate the relative atomic mass from the mass numbers, then click the element.',pc(P[0]),L[0].a,pc(P[1]),L[1].a),
+   why:tr('{0}: {1} ≈ {2}; the table gives {3}, because the real isotope masses are not exactly the mass numbers.',nm(e),`${L[0].a}·${dec((P[0]/1e4).toFixed(4))} + ${L[1].a}·${dec((P[1]/1e4).toFixed(4))}`,dec(ar.toFixed(2)),dec(String(e.mass)))};
  },
  iej(){
   // successive ionisation energies of a period-3 element: the big jump shows where the noble-gas core starts
-  const e=E[zOf(rp(['Na','Mg','Al','Si']))-1],v=e.grp>2?e.grp-10:e.grp,I=QU.ies(e).slice(0,v+2).map(x=>Math.round(x/10)*10);
+  const e=E[zOf(rp(['Na','Mg','Al','Si']))-1],v=e.grp>2?e.grp-10:e.grp,I=QU.ies(e).slice(0,6).map(x=>Math.round(x/10)*10);
   return{z:e.z,view:'ie',text:tr('An element of period 3 needs these energies to lose its 1st, 2nd, 3rd… electron: {0} kJ/mol. Click it on the table.',I.map(x=>fmt(x,0)).join(' → ')),
-   why:tr('{0}: the jump after the {1}. electron shows that it has {1} outer electrons; the next one would come from the noble-gas core.',nm(e),v)};
+   why:tr('{0}: the jump after the {1} electron shows that it has {2} outer electrons; the next one would come from the noble-gas core.',nm(e),tr(['first','second','third','fourth'][v-1]),v)};
  },
  tf(){
   const L=[
@@ -1865,23 +1866,25 @@ const PZ={
   const st=[];E.forEach(e=>ISO[e.z-1].forEach(i=>{if(i.t==null)st.push([e.z,i.a])}));
   const K=[
    ['Click an element that has a stable isotope with fewer neutrons than protons.',([z,a])=>a-z<z],
-   ['Click an element with an isotope marked stable here whose proton and neutron numbers are both odd (the long-lived state tantalum-180m counts).',([z,a])=>z%2&&(a-z)%2],
+   ['Click an element with an isotope marked stable on this page whose proton and neutron numbers are both odd.',([z,a])=>z%2&&(a-z)%2],
    ['Click the heaviest element that has a stable isotope with exactly as many neutrons as protons.',([z,a])=>a===2*z,'max']];
   const[text,f,m]=rp(K),hit=st.filter(f),zs=[...new Set(hit.map(x=>x[0]))],z1=m?Math.max(...zs):zs[0];
-  return{z:z1,zs:m?[z1]:zs,text:tr(text),why:tr('Stable isotopes that fit: {0}.',hit.filter(x=>!m||x[0]===z1).map(([z,a])=>`${E[z-1].s}-${a}${z===73&&a===180?'m':''}`).join(', '))};
+  return{z:z1,zs:m?[z1]:zs,text:tr(text),why:tr('Stable isotopes that fit: {0}.',hit.filter(x=>!m||x[0]===z1).map(([z,a])=>`${E[z-1].s}-${a}${z===73&&a===180?'m':''}`).join(', '))+(hit.some(([z,a])=>z===73&&a===180)?' '+tr('Tantalum-180m is a long-lived excited state counted as stable here; no decay of it has been seen.'):'')};
  },
  rank(){
   const P=[['dens','Density',e=>e.d],['mp','Melting point',e=>e.mp],['mass','Relative atomic mass',e=>parseFloat(e.mass)],...(L4()>1?[['rad','Covalent radius',e=>e.rad],['en','Electronegativity',e=>e.en]]:[]),...(L4()>2?[['ie','Ionisation energy',e=>e.ie]]:[])];
   for(let n=0;n<200;n++){const[k,name,g]=rp(P);let S;
    if(Math.random()<.5){const G=rp([1,2,13,14,15,16,17]),c=E.filter(e=>e.grp===G&&e.z<=86),o=ri(Math.max(1,c.length-3));S=c.slice(o,o+4)}
-   else{const p=rp([2,3,4,5]),c=E.filter(e=>e.per===p&&e.y<=7&&(e.grp<=2||e.grp>=13));S=[...c].sort(()=>Math.random()-.5).slice(0,4)}
+   else{const p=rp([2,3,4,5]),c=E.filter(e=>e.per===p&&e.y<=7&&(e.grp<=2||e.grp>=13));S=shuf(c).slice(0,4)}
    if(S.length<4)continue;const v=S.map(g);if(v.some(x=>x==null||isNaN(x))||new Set(v).size<4||S.some(e=>estV(k,e))||k==='mp'&&S.some(e=>e.s==='C'||e.s==='As'))continue;
-   const ord=[...S].sort((a,b)=>g(a)-g(b)),sh=[...S].sort(()=>Math.random()-.5);
+   const ord=[...S].sort((a,b)=>g(a)-g(b)),sh=shuf(S);
    return{rank:ord.map(e=>e.z),mark:sh.map(e=>e.z),view:k,text:tr('Click them in order, from the smallest to the largest value. Property: {0}. Elements: {1}.',tr(name),sh.map(e=>e.s).join(', '))+(['dens','mp'].includes(k)&&ord.some(e=>FORMS[e.s])?' '+tr('For elements with several forms, the main form counts.'):''),why:ord.map(e=>`${e.s} ${dec(+g(e).toPrecision(3))}${UNIT[k]||''}`).join(' < ')}}
  }};
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
-function pzNew(){if(!pzOK(pz.t))pz.t='mix';const t=pz.t==='mix'?rp(PZT.map(p=>p[0]).filter(k=>k!=='mix'&&pzOK(k))):pz.t;pz.q=PZ[t]();pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
+function pzNew(){if(!pzOK(pz.t))pz.t='mix';pz.hist=pz.hist||[];let t,q,key;
+  for(let k=0;k<12;k++){t=pz.t==='mix'?rp(PZT.map(p=>p[0]).filter(k=>k!=='mix'&&pzOK(k))):pz.t;q=PZ[t]();key=t+'|'+(q.seq?[...q.seq].sort().join():q.text);if(!pz.hist.includes(key))break}
+  pz.hist=[key,...pz.hist].slice(0,12);pz.q=q;pz.q.kind=t;pz.q.tries=0;pz.q.got=[];pz.msg='';pzDraw()}
 function pzEnd(ok){const q=pz.q;q.done=true;pz.score[1]++;if(ok)pz.score[0]++;pz.msg=(ok?'✓ ':'')+(q.rank?tr(ok?'Right: {0}.':'The order is: {0}.',q.why):ok?tr('Right!')+' '+q.why:q.why)}
 function pzClick(z){
   if(!pz||!pz.q||pz.q.done||pz.q.tf!=null||pz.q.ab!=null)return false;const q=pz.q;
