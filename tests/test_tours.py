@@ -126,3 +126,18 @@ def test_the_card_can_be_dragged_and_put_back(open_page):
     assert abs(page.locator('#tour').bounding_box()['y'] - b['y']) < 2
     page.dblclick('#tourG')
     assert page.evaluate("(s=>s.left==='16px'||s.right==='16px')(document.getElementById('tour').style)")
+
+
+def test_the_story_window_can_be_moved(open_page):
+    page = open_page('#gold&view=story', width=1500, height=900)
+    if page.locator('#sto').is_hidden():
+        page.click('#stoB')
+    h = page.locator('#sto .sh h2').bounding_box()
+    page.mouse.move(h['x'] + 2, h['y'] + 5)
+    page.mouse.down()
+    page.mouse.move(200, 120, steps=5)
+    page.mouse.up()
+    b = page.locator('#sto').bounding_box()
+    assert b['x'] < 400 and b['y'] > 40
+    page.dblclick('#stoG')
+    assert page.evaluate("document.getElementById('sto').style.left") == ''

@@ -239,7 +239,7 @@ aside section{scroll-margin-top:60px}
 .sn:has(>:nth-child(2):last-child){justify-content:flex-start;gap:14px}
 #sto{position:fixed;z-index:30;top:12px;right:12px;bottom:12px;width:clamp(560px,60vw,1040px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 50px #0005;padding:0 26px 22px;container-type:inline-size}
 #sto:focus{outline:none}#sto:focus-visible{outline:3px solid #4b7bff;outline-offset:-3px}
-.sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--panel);margin:0 -26px;padding:16px 26px 14px;border-bottom:1px solid var(--line)}
+.sh{cursor:move;touch-action:none;user-select:none}.sh button{cursor:pointer}.sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--panel);margin:0 -26px;padding:16px 26px 14px;border-bottom:1px solid var(--line)}
 .sh .bt{width:62px;height:62px;padding:6px 8px;border-radius:12px;font-size:12px}.sh .bt b{font-size:26px}.sh h2{margin:0;font-size:30px;line-height:1.1}.sh p{margin:2px 0 0;color:var(--mute)}.sh>button{margin-left:auto;width:46px;min-height:46px;font-size:18px;padding:0}
 .mk0{font-weight:500;font-size:12px;color:var(--mute);white-space:nowrap;margin-left:4px}.mk0.ok::before{content:'✓ '}.mk0.ok{color:var(--ink)}.rf0{font-size:11px;line-height:0;margin-left:2px}.rf0 a{color:inherit;padding:4px 2px}.sb{display:grid;gap:22px;padding:20px 0 24px}.sb .hero{margin:0}.sb .story{display:grid;gap:18px}.sb .story>div>h4{font-size:17px;margin-bottom:4px}.eco p+p{margin-top:6px!important}.sb .story>div>p{font-size:17px;line-height:1.6;max-width:62ch}
 @container(min-width:680px){.sb{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.sp{position:sticky;top:112px}.sb .hero img{aspect-ratio:4/5;max-height:none}}
@@ -336,7 +336,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=d912fa25"></script>
+<script src="hu.js?v=42fe60a9"></script>
 <script src="about.js?v=a7f4b811"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1562,7 +1562,7 @@ function stoDraw(){
   s.hidden=!on;if(!on)return;
   s.setAttribute('aria-modal',matchMedia('(max-width:700px)').matches); // on a phone it covers everything
   const e=E[sel-1];
-  s.innerHTML=`<div class="sh"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b></div><div><h2 id="stoH">${e.name}</h2><p>${tr(CATS[e.cat])}</p></div><button class="sm" id="stoX" aria-label="${tr('Close')}">✕</button></div>
+  s.innerHTML=`<div class="sh"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b></div><div><h2 id="stoH">${e.name}</h2><p>${tr(CATS[e.cat])}</p></div><button class="sm grip" id="stoG" aria-label="${tr('Move the window')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button><button class="sm" id="stoX" aria-label="${tr('Close')}">✕</button></div>
   <div class="sb"><div class="sp">${heroFig(e,PH[e.s]||[],298)}</div>${storyFig(e)}</div>
   <div class="nav"><button class="sm" id="stoP"${e.z===1?' disabled':''}>← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="stoN"${e.z===118?' disabled':''}>${e.z<118?E[e.z].name:''} →</button></div>`;
   $('stoX').onclick=stoClose;$('stoP').onclick=()=>pick(sel-1);$('stoN').onclick=()=>pick(sel+1);
@@ -1570,14 +1570,24 @@ function stoDraw(){
   if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});else if(foc)s.focus({preventScroll:true});
 }
 // the story window goes to the side where it leaves the chosen element visible, and narrows if it must
+let stoPos=null;
 function stoSide(){
-  const s=$('sto');s.style.left=s.style.right=s.style.width='';if(s.hidden||matchMedia('(max-width:700px)').matches)return;
+  const s=$('sto');s.style.left=s.style.right=s.style.width=s.style.top=s.style.bottom=s.style.height='';if(s.hidden||matchMedia('(max-width:700px)').matches)return;
+  if(stoPos){const w=s.getBoundingClientRect().width,y=clamp(stoPos[1],4,innerHeight-120);s.style.right=s.style.bottom='auto';s.style.left=clamp(stoPos[0],4,Math.max(4,innerWidth-w-4))+'px';s.style.top=y+'px';s.style.height=Math.min(stoPos[2],innerHeight-y-12)+'px';return}
   const t=tiles[sel-1];if(!t)return;const r=t.getBoundingClientRect(),W=innerWidth,w=s.getBoundingClientRect().width,R=W-r.right-24,L=r.left-24;
   if(w<=R)return;const left=L>R,room=left?L:R;
   if(left){s.style.right='auto';s.style.left='12px'}
   if(room<w)s.style.width=Math.max(420,room-12)+'px';
 }
 addEventListener('resize',()=>{if(!$('sto').hidden)stoSide()});
+// the story window can be dragged by its header, or moved with the arrow keys on its grip; double-click or Home puts it back
+{const s=$('sto'),grab=t=>t.closest('#stoG')||(t.closest('.sh')&&!t.closest('button'));
+ s.addEventListener('pointerdown',ev=>{if(!grab(ev.target)||matchMedia('(max-width:700px)').matches)return;ev.preventDefault();const b=s.getBoundingClientRect(),dx=ev.clientX-b.left,dy=ev.clientY-b.top,h=b.height;
+  const mv=e=>{stoPos=[e.clientX-dx,e.clientY-dy,h];stoSide()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ s.addEventListener('dblclick',ev=>{if(grab(ev.target)){stoPos=null;stoSide()}});
+ s.addEventListener('keydown',ev=>{if(!ev.target.closest('#stoG'))return;const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];
+  if(ev.key==='Home'){stoPos=null;stoSide();ev.preventDefault();return}if(!d)return;ev.preventDefault();const b=s.getBoundingClientRect();stoPos=[b.left+d[0],b.top+d[1],stoPos?stoPos[2]:b.height];stoSide()});}
 function stoClose(){const inside=$('sto').contains(document.activeElement);stoOpen=false;stoDraw();if(inside)tiles[sel-1].focus({preventScroll:true})}
 document.addEventListener('keydown',v=>{if(!stoOpen||mode!=='story')return;if(v.key==='Escape')return stoClose();
   const s=$('sto');if(v.key!=='Tab'||s.getAttribute('aria-modal')!=='true')return;
