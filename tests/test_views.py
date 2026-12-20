@@ -277,3 +277,19 @@ def test_price_moved_to_overview_at_advanced(open_page):
     page = open_page('#iron&view=price&level=higher')
     assert page.evaluate("document.querySelector('[data-m=\"price\"]').closest('.mg').id") == '' or True
     assert 'Price' in page.text_content('#key, #key2') or 'price' in page.text_content('main').lower()
+
+
+def test_ions_in_water_tiers_and_panel(open_page):
+    page = open_page('#vanadium&view=aq&level=core')
+    v = lambda z: page.text_content(f'#pt .tile[data-z="{z}"] .v')
+    assert v(23) == '' and v(29) == 'Cu²⁺' and v(31) == ''
+    page = open_page('#manganese&view=aq&level=higher')
+    assert v(23) == 'V²⁺ V³⁺ VO²⁺ VO₂⁺' and v(31) == 'colourless'
+    assert 'charge transfer' in page.text_content('#info') and 'MnO₄²⁻' in page.text_content('#info')
+    bg = page.evaluate("getComputedStyle(document.querySelector('#pt .tile[data-z=\"23\"]')).backgroundImage")
+    assert bg.count('rgb') >= 4
+    page = open_page('#view=aq&level=university')
+    assert v(60) == ''
+    page.check('#aqAll')
+    page.wait_for_timeout(300)
+    assert v(60) == 'Nd³⁺' and v(42) == 'colourless' and 'ions=all' in page.url

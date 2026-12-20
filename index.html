@@ -70,6 +70,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 .nlab text{fill:#111!important;opacity:1;font-size-adjust:none;pointer-events:none;font-family:Figtree,Arial,sans-serif}.nlab text.lw{fill:#fff!important}.nlab text.lb{fill:var(--bg)!important}.nzr{align-items:center;gap:6px;margin:4px 0}.nzr .note{margin:0}.nuc svg{user-select:none;-webkit-user-select:none}
 .nzb{fill:var(--bg)}.nzax text{fill:var(--ink);font-family:Figtree,Arial,sans-serif;pointer-events:none}.nzax{pointer-events:none}
 .chip.fh{background-image:repeating-linear-gradient(135deg,transparent 0 6px,#ffffff99 6px 9px)}
+.sw{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px #0003}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -336,8 +337,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=34c5021c"></script>
-<script src="about.js?v=a3cfc5d0"></script>
+<script src="hu.js?v=eb9f5ff2"></script>
+<script src="about.js?v=35d76879"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -498,9 +499,27 @@ let flameAll=false;const flameOK=s=>{const f=FLAME[s];return!!f&&(f[2]===1||f[2]
 const LIFE={core:['Building blocks of biomolecules','#2f7de1','H C N O P S'],bulk:['Major minerals, ions of body fluids','#1aa37a','Na K Mg Ca Cl'],trace:['Essential trace elements','#e0a21b','Fe Zn Cu Mn Mo Co I Se'],maybe:['Debated, or needed only by some living things','#b9a7e0','Cr Ni V B Si F Br']},LIFEOF={};
 for(const k in LIFE)for(const s of LIFE[k][2].split(' '))LIFEOF[s]=k;
 // colours of ions in water, after AQA's A-level resource and Wikipedia's list of aqueous ions; colourless: no colour of their own
-const AQ={Ti:[['Ti³⁺','violet','#8a63c8']],V:[['V²⁺','violet','#7b5cc0'],['V³⁺','green','#4f9a55'],['VO²⁺','blue','#3f7fd0'],['VO₂⁺','yellow','#e5c31f']],Cr:[['Cr³⁺','green','#3f8f5a'],['Cr₂O₇²⁻','orange','#ee7d1d'],['CrO₄²⁻','yellow','#f0cc19']],
-  Mn:[['Mn²⁺','faint pink','#f2c6d2'],['MnO₄⁻','purple','#8e1c8a']],Fe:[['Fe²⁺','pale green','#a9d49a'],['Fe³⁺','yellow-brown','#c98b2a']],Co:[['Co²⁺','pink','#e98aa8']],Ni:[['Ni²⁺','green','#38a865']],Cu:[['Cu²⁺','blue','#2f86d6']],Pr:[['Pr³⁺','green','#8fc27a']],Nd:[['Nd³⁺','lilac','#c4a3df']]},
-  AQ0={Li:'Li⁺',Na:'Na⁺',K:'K⁺',Rb:'Rb⁺',Cs:'Cs⁺',Be:'Be²⁺',Mg:'Mg²⁺',Ca:'Ca²⁺',Sr:'Sr²⁺',Ba:'Ba²⁺',Al:'Al³⁺',Sc:'Sc³⁺',Y:'Y³⁺',La:'La³⁺',Zn:'Zn²⁺',Cd:'Cd²⁺',Ag:'Ag⁺',Pb:'Pb²⁺'};
+// ions in water: [ion, colour, hex, tier, cause, d or f electrons, note]. Tier 1 from the core level (the school ions), 2 from the advanced level,
+// 3 at university when switched on. Cause: dd = d–d transition, ct = charge transfer from oxygen (LMCT), ff = f–f transition
+const AQ={
+  Cr:[['Cr³⁺','green; the pure ion is violet','#3f8f5a',1,'dd','3d³','the pure [Cr(H₂O)₆]³⁺ ion is violet; chloride or sulfate taking the place of water makes ordinary solutions green'],['Cr₂O₇²⁻','orange','#ee7d1d',1,'ct','3d⁰','in acid; turns into yellow chromate in alkali'],['CrO₄²⁻','yellow','#f0cc19',1,'ct','3d⁰','in alkali'],['Cr²⁺','sky blue','#4fa3e3',2,'dd','3d⁴','a strong reducing agent; air turns it back to Cr³⁺ at once']],
+  Mn:[['Mn²⁺','very pale pink','#f2c6d2',1,'dd','3d⁵','almost colourless when dilute: every d–d step would have to flip an electron spin'],['MnO₄⁻','purple','#8e1c8a',1,'ct','3d⁰','so intense that a trace colours a whole beaker'],['MnO₄²⁻','dark green','#1f8a5b',2,'dd','3d¹','manganate, stable only in strongly alkaline solution']],
+  Fe:[['Fe²⁺','pale green','#a9d49a',1,'dd','3d⁶','slowly turns yellow-brown in air as it is oxidised to Fe³⁺'],['Fe³⁺','yellow-brown','#c98b2a',1,'ct','3d⁵','the pure [Fe(H₂O)₆]³⁺ ion is pale violet; ordinary solutions are yellow-brown because some of it loses a proton']],
+  Co:[['Co²⁺','pink','#e98aa8',1,'dd','3d⁷','turns blue in concentrated hydrochloric acid, as [CoCl₄]²⁻']],
+  Ni:[['Ni²⁺','green','#38a865',1,'dd','3d⁸','turns blue-violet with excess ammonia']],
+  Cu:[['Cu²⁺','blue','#2f86d6',1,'dd','3d⁹','turns deep blue with ammonia and yellow-green in concentrated hydrochloric acid']],
+  Ti:[['Ti³⁺','violet','#8a63c8',2,'dd','3d¹','the textbook ion with a single d electron; air oxidises it to colourless titanium(IV)']],
+  V:[['V²⁺','violet','#7b5cc0',2,'dd','3d³',''],['V³⁺','green','#4f9a55',2,'dd','3d²',''],['VO²⁺','blue','#3f7fd0',2,'dd','3d¹',''],['VO₂⁺','yellow','#e5c31f',2,'ct','3d⁰','zinc in acid reduces it step by step: yellow, blue, green, violet']],
+  Ce:[['Ce⁴⁺','orange-yellow','#e89c24',2,'ct','4f⁰','a strong oxidising agent; Ce³⁺ is colourless']],
+  Pr:[['Pr³⁺','green','#8fc27a',3,'ff','4f²','']],Nd:[['Nd³⁺','lilac','#c4a3df',3,'ff','4f³','']],Sm:[['Sm³⁺','pale yellow','#f2e69b',3,'ff','4f⁵','']],
+  Dy:[['Dy³⁺','pale yellow-green','#dce6a3',3,'ff','4f⁹','']],Ho:[['Ho³⁺','yellow','#ecd289',3,'ff','4f¹⁰','']],Er:[['Er³⁺','pink','#ef9ec0',3,'ff','4f¹¹','']],Tm:[['Tm³⁺','pale green','#a8d5a2',3,'ff','4f¹²','']],
+  U:[['U⁴⁺','green','#3b9460',3,'ff','5f²',''],['UO₂²⁺','yellow','#e8d52a',3,'ct','5f⁰','uranyl; its salts glow green in ultraviolet light']]},
+  AQ0={Li:['Li⁺',1],Na:['Na⁺',1],K:['K⁺',1],Rb:['Rb⁺',1],Cs:['Cs⁺',1],Be:['Be²⁺',1],Mg:['Mg²⁺',1],Ca:['Ca²⁺',1],Sr:['Sr²⁺',1],Ba:['Ba²⁺',1],Al:['Al³⁺',1],Zn:['Zn²⁺',1],Ag:['Ag⁺',1],Pb:['Pb²⁺',1],
+  Sc:['Sc³⁺',2],Y:['Y³⁺',2],La:['La³⁺',2],Cd:['Cd²⁺',2],Hg:['Hg²⁺',2],Sn:['Sn²⁺',2],Bi:['Bi³⁺',2],Ga:['Ga³⁺',2],In:['In³⁺',2],Tl:['Tl⁺',2],
+  Zr:['Zr⁴⁺',3],Hf:['Hf⁴⁺',3],Mo:['MoO₄²⁻',3],W:['WO₄²⁻',3],Tc:['TcO₄⁻',3],Re:['ReO₄⁻',3],Gd:['Gd³⁺',3],Yb:['Yb³⁺',3],Lu:['Lu³⁺',3],Th:['Th⁴⁺',3]};
+let aqAll=false;const aqOK=tier=>tier===1||tier===2&&level>2||tier===3&&level>3&&aqAll,aqIons=s=>(AQ[s]||[]).filter(x=>aqOK(x[3])),aq0=s=>AQ0[s]&&aqOK(AQ0[s][1])&&!aqIons(s).length?AQ0[s][0]:null;
+const bands=c=>c.length===1?c[0]:`linear-gradient(135deg,${c.map((x,i)=>`${x} ${(i*100/c.length).toFixed(1)}% ${((i+1)*100/c.length).toFixed(1)}%`).join(',')})`;
+const AQM={dd:'d–d',ct:'charge transfer',ff:'f–f'};
 const CATS={a:'Alkali metal',e:'Alkaline earth metal',t:'Transition metal',p:'Post-transition metal',m:'Metalloid',n:'Reactive nonmetal',h:'Halogen',g:'Noble gas',l:'Lanthanide',c:'Actinide'};
 const ORG={B:['Big Bang','#7fb2ff'],C:['Cosmic-ray collisions','#ff9ecf'],L:['Dying low-mass stars','#a9e3a0'],M:['Exploding massive stars','#ffbd6b'],W:['Exploding white dwarfs','#7fd6c8'],N:['Neutron star mergers and other rare explosions','#c3a8ff'],R:['Radioactive decay only','#f4c9a2'],H:['Made by people','#c9ccd3']};
 let lang=/^hu/i.test(navigator.language||'')?'hu':'en';
@@ -790,9 +809,13 @@ const MODES={
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
     tile:e=>MODES.photo.tile(e),val:e=>e.name},
-  aq:{key:()=>`<h2>${tr('Ions in water')}</h2><div class="chips">${Object.entries(AQ).flatMap(([s,L])=>L.map(([i,n,c])=>`<span class="chip" style="background:${c};color:${inkOn(c)}">${i} ${tr(n)}</span>`)).join('')}<span class="chip" style="background:#f4f6f9">${tr('colourless')}</span></div><p class="note">${tr('In water each metal ion is wrapped in water molecules. Ions with a partly filled d subshell absorb part of visible light, so their solutions are coloured; ions with an empty or full d subshell, like Na⁺, Zn²⁺ or Ag⁺, are colourless. The same element can give different colours in different oxidation states.')}</p>`,
-    col:e=>AQ[e.s]?(L=>L.length>1?`linear-gradient(to top right,${L[0][2]} 50%,${L[L.length-1][2]} 50.5%)`:L[0][2])(AQ[e.s]):AQ0[e.s]?'#f4f6f9':null,
-    val:e=>AQ[e.s]?AQ[e.s].map(x=>x[0]).join(' '):AQ0[e.s]?tr('colourless'):''},
+  aq:{key:()=>`<h2>${tr('Ions in water')}</h2><div class="chips">${Object.keys(AQ).flatMap(s=>aqIons(s).map(([i,n,c,tier])=>`<span class="chip${tier===3?' fh':''}" style="background:${c};color:${inkOn(c)}">${i} ${tr(n.split(';')[0])}</span>`)).join('')}<span class="chip" style="background:#f4f6f9;color:#111">${tr('colourless')}</span></div>
+    <p class="note">${tr('In water, metal ions are wrapped in water molecules, or in oxide ions in oxoanions such as MnO₄⁻ and Cr₂O₇²⁻. Many transition-metal ions are coloured, and the colour changes with the oxidation state (Fe²⁺ against Fe³⁺) and with what surrounds the ion (Co²⁺ is pink in water, blue with chloride). Ions of the main-group metals, and Zn²⁺ or Ag⁺, are colourless.')}</p>
+    ${level>2?`<p class="note">${tr('There are two causes. Ions with a partly filled d subshell (Ti³⁺ to Cu²⁺) absorb light as a d electron jumps across the crystal-field gap (d–d). Ions with no d electrons at all, VO₂⁺, CrO₄²⁻, Cr₂O₇²⁻ and MnO₄⁻, get their much more intense colour from charge transfer: an electron jumps from an oxide ion onto the empty d orbitals of the metal. Pure [Cr(H₂O)₆]³⁺ and [Fe(H₂O)₆]³⁺ are violet; ordinary solutions look green (chloride or sulfate replaces water) or yellow-brown (the ion loses a proton).')}</p>`:''}
+    ${level>3?`<label class="note"><input type="checkbox" id="aqAll" ${aqAll?'checked':''}> ${tr('Show the lanthanides, uranium and the colourless 4d and 5d ions (hatched)')}</label>
+    <p class="note">${tr('In lanthanide ions the 4f electrons are buried under the 5s and 5p shells, so their f–f bands are sharp, pale and barely change with the surroundings; the colours mirror each other around the half-filled 4f⁷ of Gd³⁺ (Pr³⁺ and Tm³⁺ green, Nd³⁺ and Er³⁺ pink-lilac). MoO₄²⁻, WO₄²⁻ and ReO₄⁻ have no d electrons, like MnO₄⁻, yet are colourless: high oxidation states are much harder to reduce in the 4d and 5d metals, so the charge-transfer band moves into the ultraviolet.')}</p>`:''}`,
+    col:e=>{const L=aqIons(e.s);return L.length?bands(L.map(x=>x[2])):aq0(e.s)?'#f4f6f9':null},dot:e=>{const L=aqIons(e.s);return L.length?L[0][2]:aq0(e.s)?'#f4f6f9':null},
+    val:e=>{const L=aqIons(e.s);return L.length?L.map(x=>x[0]).join(' '):aq0(e.s)?tr('colourless'):''}},
   life:{key:()=>`<h2>${tr('Elements of life')}</h2><div class="chips">${Object.values(LIFE).map(([n,c])=>`<span class="chip" style="background:${c};color:#fff">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The human body needs about 20 elements. The first two groups make up more than 99% of its mass; the trace elements are needed in milligrams a day or less, but without them enzymes and hormones fail.')}</p>`,
     col:e=>LIFEOF[e.s]?LIFE[LIFEOF[e.s]][1]:null,val:e=>LIFEOF[e.s]?tr({core:'core',bulk:'major',trace:'trace element',maybe:'debated'}[LIFEOF[e.s]]):''},
   flame:{key:()=>`<h2>${tr('Flame colour')}</h2><div class="chips">${Object.entries(FLAME).filter(([s])=>flameOK(s)).map(([s,[c,n,tier]])=>`<span class="chip${tier===3?' fh':''}" style="background:${c};color:${inkOn(c)}">${s}: ${tr(n)}</span>`).join('')}</div>
@@ -869,7 +892,7 @@ const oxRare=e=>e.oxA.filter(v=>v&&!e.oxC.includes(v)).sort((a,b)=>a-b);
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('rare: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&AQ[e.s]?AQ[e.s].map(([i,n])=>`${i} ${tr(n)}`).join(', '):mode==='aq'&&AQ0[e.s]?`${AQ0[e.s]} ${tr('colourless')}`:mode==='cond'?condT(e)+(COND2[e.s]?'; '+tr(COND2[e.s][1]):''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('rare: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(COND2[e.s]?'; '+tr(COND2[e.s][1]):''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
@@ -1028,6 +1051,7 @@ function drawKey(){
   key.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{magF=magF===b.dataset.g?null:b.dataset.g;drawKey();paint()});
   key.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hazF=hazF===b.dataset.h?null:b.dataset.h;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
+  const qa=$('aqAll');if(qa)qa.onchange=()=>{aqAll=qa.checked;drawKey();paint();sync()};
   const fa=$('flAll');if(fa)fa.onchange=()=>{flameAll=fa.checked;drawKey();paint();sync()};
   key.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{crustA=b.dataset.ca==='1';drawKey();paint();sync()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
@@ -1437,6 +1461,7 @@ function show(){
    <dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
+   ${level>1&&(aqIons(e.s).length||aq0(e.s))?`<dt>${tr('Ions in water')}</dt><dd>${aqIons(e.s).length?aqIons(e.s).map(([i,n,c,,m,cf,no])=>`<span class="sw" style="background:${c}"></span>${i} ${tr(n)}${level>2?` · ${cf}, ${tr(AQM[m])}`:''}${no?`<br><small>${tr(no)}</small>`:''}`).join('<br>'):`${aq0(e.s)} ${tr('colourless')}`}</dd>`:''}
    ${flameOK(e.s)?`<dt>${tr('Flame colour')}</dt><dd>${tr(FLAME[e.s][1])}${level>1&&FLAME[e.s][3]?` · ${tr(FLAME[e.s][3])}, ${tr(FLAME[e.s][4])}`:''}${FLAME[e.s][5]?`<br><small>${tr(FLAME[e.s][5])}</small>`:''}</dd>`:''}
    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}
    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}</dd>
@@ -1595,6 +1620,7 @@ function toHash(){
   if(mode==='year')o.push('year='+YEAR);
   if(mode==='crust'&&crustA)o.push('by=atoms');
   if(mode==='flame'&&flameAll)o.push('tests=all');
+  if(mode==='aq'&&aqAll)o.push('ions=all');
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');
   o.push(...QU.hash(mode),...AN.hash(mode));
@@ -1629,7 +1655,7 @@ function fromHash(){
     }
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
-  crustA=P.by==='atoms';flameAll=P.tests==='all';
+  crustA=P.by==='atoms';flameAll=P.tests==='all';aqAll=P.ions==='all';
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
   shape=['32','janet','short'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
