@@ -508,6 +508,16 @@ window.TOURS=[
     "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell, ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga."
    },
    {
+    "h": "#oxygen&view=look&t=77&level=core",
+    "en": "Cooled to −196 °C, the temperature of liquid nitrogen, most gases become liquids or solids. Liquid nitrogen is as clear as water, but liquid oxygen is pale blue: pairs of O₂ molecules that collide in the liquid absorb some yellow and red light together, and we see the blue that is left. Fluorine is a bright yellow liquid. Frozen radon glows by its own radiation; the next tour tells how.",
+    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk. A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról a következő túra szól."
+   },
+   {
+    "h": "#sulfur&view=look&t=480&level=core",
+    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows thousands of times thicker and turns dark red. Drag the temperature slider between 390 and 540 K to watch it.",
+    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék sok ezerszer sűrűbben folyó lesz, és sötétvörösre színeződik. Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld."
+   },
+   {
     "h": "#sodium&view=flame&level=core",
     "en": "In a flame it works the other way round: atoms give light out instead of absorbing it. The heat lifts an electron to a higher energy level; when it falls back, the atom sends out light of one exact energy, and so of one exact colour. Each element has its own set of these lines, so the colour of a flame can show which metal is in a sample. Sodium's yellow, at 589 nm, is so strong that a trace of sodium hides the other colours.",
     "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában. A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt."
@@ -572,6 +582,164 @@ window.TOURS=[
     "a": {
      "en": "Purple permanganate turns into almost colourless Mn²⁺ as it reacts, so the first drop in excess leaves a lasting pink.",
      "hu": "A lila permanganát reakció közben szinte színtelen Mn²⁺-ionná alakul, így az első fölöslegben lévő csepp maradandó rózsaszínt ad."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Light from heat and radiation",
+  "hu": "Fény hőből és sugárzásból",
+  "steps": [
+   {
+    "h": "#iron&view=look&t=1000&level=higher",
+    "en": "So far colour came from light that a substance absorbs. A hot body makes light itself. Every opaque solid starts to glow dull red at about 525 °C (798 K), the Draper point, whatever it is made of. At 1000 K the metals here glow faintly red, while the dotted gases stay dark: a thin gas does not glow like this.",
+    "hu": "Eddig a szín abból a fényből jött, amelyet az anyag elnyel. A forró test viszont maga termel fényt. Minden átlátszatlan szilárd anyag kb. 525 °C-on (798 K, Draper-pont) kezd tompa vörösen izzani, bármiből áll is. Itt, 1000 K-en a fémek halványan vörösen izzanak, a pöttyözött gázok viszont sötétek maradnak: a ritka gáz nem izzik így."
+   },
+   {
+    "h": "#iron&view=look&t=1500&level=higher",
+    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament, yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material, because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.",
+    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén, sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig, mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban."
+   },
+   {
+    "h": "#tungsten&view=look&t=5772&level=higher",
+    "en": "At 5772 K, the temperature of the Sun's surface, the glow is white. Only tungsten and rhenium are still liquid; all the other elements shown have boiled away. Sunlight is close to the light of a black body at this temperature, which is why it holds every colour.",
+    "hu": "5772 K-en, a Nap felszínének hőmérsékletén az izzás fehér. Már csak a volfrám és a rénium folyékony; a többi feltüntetett elem elforrt. A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez, ezért van benne minden szín."
+   },
+   {
+    "h": "#sodium&view=flame&level=higher",
+    "en": "A glowing solid gives a continuous rainbow of colours; a flame coloured by sodium gives only a few sharp lines. Through a prism the difference is plain. Between 1859 and 1861 Robert Bunsen and Gustav Kirchhoff found two new elements from unknown lines: caesium, named after its sky-blue lines, and rubidium, after its deep red ones. Kirchhoff also showed that dark lines in sunlight, where sodium's yellow would be, mean that there is sodium in the Sun.",
+    "hu": "Az izzó szilárd test folytonos szivárványt ad, a nátriummal festett láng csak néhány éles vonalat. Prizmán át a különbség jól látszik. 1859 és 1861 között Robert Bunsen és Gustav Kirchhoff ismeretlen vonalak alapján két új elemet talált: a céziumot, amelyet égszínkék vonalairól, és a rubídiumot, amelyet mélyvörös vonalairól neveztek el. Kirchhoff azt is megmutatta, hogy a napfény sötét vonalai ott, ahol a nátrium sárgája lenne, azt jelentik, hogy a Napban nátrium van."
+   },
+   {
+    "h": "#neon&view=look&t=298&level=higher",
+    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, and each glows in its own colour: neon red-orange, argon violet, krypton whitish, xenon blue. This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.",
+    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, és mindegyik a maga színében világít: a neon vörösesnarancs, az argon ibolya, a kripton fehéres, a xenon kék. Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé."
+   },
+   {
+    "h": "#radon&view=look&t=150&level=higher",
+    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows yellow from its own alpha radiation and turns orange-red as it is cooled towards −180 °C. This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
+    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától sárgán világít, és −180 °C felé hűtve narancsvörösre vált. Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást."
+   },
+   {
+    "h": "#actinium&view=look&t=298&level=higher",
+    "en": "Actinium, polonium and einsteinium glow pale blue in the dark, and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites. Radiation also changes colours: glass kept near radium turns brown or violet, and the brown of smoky quartz comes from natural radiation in the rock. And decay gives heat: a lump of plutonium feels warm, and einsteinium damages its own crystal.",
+    "hu": "Az aktínium, a polónium és az einsteinium sötétben halványkéken dereng, a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti. A sugárzás színt is változtat: a rádium közelében tartott üveg barnára vagy lilára színeződik, a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza. A bomlás hőt is termel: egy darab plutónium tapintásra meleg, az einsteinium pedig a saját kristályát rongálja."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why do hot iron and hot copper glow nearly the same colour at the same temperature?",
+     "hu": "Miért izzik a forró vas és a forró réz azonos hőmérsékleten közel azonos színnel?"
+    },
+    "a": {
+     "en": "The glow comes from the heat motion of the particles, and its colour depends on the temperature, hardly on the material: it is close to black-body light.",
+     "hu": "Az izzás a részecskék hőmozgásából ered, és színe a hőmérséklettől függ, az anyagtól alig: közel áll a fekete test fényéhez."
+    }
+   },
+   {
+    "q": {
+     "en": "How does the light of a sodium flame differ from the light of a glowing wire?",
+     "hu": "Miben különbözik a nátriummal festett láng fénye egy izzó drót fényétől?"
+    },
+    "a": {
+     "en": "The flame gives a few sharp lines; the wire gives a continuous band of all colours.",
+     "hu": "A láng néhány éles vonalat ad, a drót minden szín folytonos sávját."
+    }
+   },
+   {
+    "q": {
+     "en": "How were caesium and rubidium discovered?",
+     "hu": "Hogyan fedezték fel a céziumot és a rubídiumot?"
+    },
+    "a": {
+     "en": "Bunsen and Kirchhoff saw unknown lines with a spectroscope and named the elements after the colours of those lines.",
+     "hu": "Bunsen és Kirchhoff színképelemzővel ismeretlen vonalakat láttak, és az elemeket e vonalak színéről nevezték el."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does solid radon glow even when it is cold?",
+     "hu": "Miért világít a szilárd radon akkor is, ha hideg?"
+    },
+    "a": {
+     "en": "Its own alpha decay excites the atoms of the crystal: radioluminescence, not heat.",
+     "hu": "Saját alfa-bomlása gerjeszti a kristály atomjait: ez radiolumineszcencia, nem hő."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 4,
+  "en": "Why ions are coloured",
+  "hu": "Mitől színes egy ion?",
+  "steps": [
+   {
+    "h": "#copper&view=aq&level=university",
+    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves from a ligand, such as an oxide ion, onto the metal. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
+    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron egy ligandumról, például egy oxidionról lép át a fémre. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
+   },
+   {
+    "h": "#manganese&view=aq&level=university",
+    "en": "A second rule forbids an electron to flip its spin as it jumps. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too; its yellow-brown comes from charge transfer, after part of it has lost a proton.",
+    "hu": "Egy második szabály tiltja, hogy az elektron ugrás közben megfordítsa a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵; sárgásbarna színe töltésátvitelből ered, miután egy része protont veszített."
+   },
+   {
+    "h": "#neodymium&view=aq&level=university&ions=all",
+    "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound. The colours roughly mirror each other around Gd³⁺, whose seven 4f electrons half-fill the subshell: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green, Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.",
+    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s és 5p héj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. A színek nagyjából tükrözik egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
+   },
+   {
+    "h": "#uranium&view=aq&level=university&ions=all",
+    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranyl salts and uranium glass glow bright green. The ion absorbs the ultraviolet, the excited electron falls back, and the energy comes out as visible light. This is fluorescence, light made from absorbed light, unlike the radioluminescence of radon.",
+    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uranilsók és az uránüveg élénkzölden világítanak. Az ion elnyeli az ultraibolyát, a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fluoreszcencia, elnyelt fényből keletkező fény, szemben a radon radiolumineszcenciájával."
+   },
+   {
+    "h": "#gold&view=rel&level=university",
+    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band. In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. This map shows how much the outermost s orbital shrinks across the table.",
+    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat. Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is a permanganate solution far more intensely coloured than a Cu²⁺ solution?",
+     "hu": "Miért sokkal mélyebb színű a permanganát oldata, mint a Cu²⁺-oldat?"
+    },
+    "a": {
+     "en": "Permanganate absorbs by charge transfer, which is allowed; the d–d absorption of Cu²⁺ is nearly forbidden by the Laporte rule.",
+     "hu": "A permanganát töltésátvitellel nyel el, ami megengedett; a Cu²⁺ d–d elnyelését a Laporte-szabály szinte tiltja."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is Mn²⁺ almost colourless?",
+     "hu": "Miért szinte színtelen a Mn²⁺?"
+    },
+    "a": {
+     "en": "It is high-spin 3d⁵: every d–d jump would have to flip a spin, so all are spin-forbidden as well.",
+     "hu": "Nagy spinű 3d⁵: minden d–d ugráshoz egy spinnek meg kellene fordulnia, így mind spintiltott is."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do the colours of lanthanide ions hardly depend on what surrounds them?",
+     "hu": "Miért alig függ a lantanoidaionok színe a környezetüktől?"
+    },
+    "a": {
+     "en": "The 4f orbitals are shielded by the filled 5s and 5p shells, so the ligands barely affect them.",
+     "hu": "A 4f-pályákat a betöltött 5s és 5p héj árnyékolja, így a ligandumok alig hatnak rájuk."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is silver white but gold yellow?",
+     "hu": "Miért fehér az ezüst, és miért sárga az arany?"
+    },
+    "a": {
+     "en": "In silver the 5d-to-6s-type jump needs ultraviolet light; in gold relativity narrows the gap until blue light is absorbed.",
+     "hu": "Az ezüstben a d→s ugráshoz ultraibolya fény kell; az aranyban a relativitás annyira szűkíti a rést, hogy a kék fényt nyeli el."
     }
    }
   ]
