@@ -238,3 +238,11 @@ def test_phosphorus_lattice_forms(open_page):
     tip = page.text_content('#tip')
     assert 'ibolya' in tip and 'fekete foszfor' in tip
     assert page.text_content('#pt .tile[data-z="15"] .v').count('/') == 1
+
+
+def test_carbon_lattice_forms(open_page):
+    page = open_page('#view=ltype')
+    page.hover('#pt .tile[data-z="6"]')
+    page.wait_for_timeout(300)
+    tip = page.text_content('#tip')
+    assert 'fullerene' in tip and 'molecular' in tip and 'graphite' in tip and 'nanotubes' in tip
