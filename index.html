@@ -335,10 +335,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=61ffa39e"></script>
+<script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=cfdea04d"></script>
-<script src="about.js?v=35d76879"></script>
+<script src="hu.js?v=c0dc3e54"></script>
+<script src="about.js?v=0296075d"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -619,13 +619,19 @@ const HEAT=[[255,244,196],[255,198,96],[245,112,60],[196,32,72],[92,22,86]];
 const DIV=[[38,84,196],[120,170,232],[244,241,234],[240,150,110],[196,36,52]];
 const heat=t=>rgb(interp(HEAT,t)),divc=t=>rgb(interp(DIV,t));
 const grad=S=>`linear-gradient(90deg,${S.map(s=>rgb(s)).join(',')})`;
-function bb(T){ // black-body colour, Tanner Helland approximation
-  const t=T/100;let r,g;
-  if(t<=66){r=255;g=99.47*Math.log(t)-161.12}else{r=329.7*(t-60)**-0.1332;g=288.12*(t-60)**-0.0755}
-  const b=t>=66?255:t<=19?0:138.52*Math.log(t-10)-305.04;
-  return[r,g,b].map(v=>Math.round(clamp(v,0,255)));
+// black-body colour: Planck's law weighted by the CIE 1931 2° colour-matching functions (380–700 nm, 20 nm steps), to sRGB (D65)
+const BB_L=[380,400,420,440,460,480,500,520,540,560,580,600,620,640,660,680,700],
+  BB_X=[.0014,.0143,.1344,.3483,.2908,.0956,.0049,.0633,.2904,.5945,.9163,1.0622,.8544,.4479,.1649,.0468,.0114],
+  BB_Y=[0,.0004,.004,.023,.06,.139,.323,.71,.954,.995,.87,.631,.381,.175,.061,.017,.0041],
+  BB_Z=[.0065,.0679,.6456,1.7471,1.6692,.813,.272,.0782,.0203,.0039,.0017,.0008,.0002,0,0,0,0];
+function bb(T){
+  let X=0,Y=0,Z=0;
+  for(let i=0;i<17;i++){const l=BB_L[i],x=1.4387769e7/(l*T);if(x>700)continue;const B=1/((l/1000)**5*(Math.exp(x)-1));X+=B*BB_X[i];Y+=B*BB_Y[i];Z+=B*BB_Z[i]}
+  const r=Math.max(0,3.2406*X-1.5372*Y-.4986*Z),g=Math.max(0,-.9689*X+1.8758*Y+.0415*Z),b=Math.max(0,.0557*X-.204*Y+1.057*Z),m=Math.max(r,g,b)||1;
+  return[r,g,b].map(u=>{u/=m;return Math.round(clamp(u<=.0031308?12.92*u:1.055*u**(1/2.4)-.055,0,1)*255)});
 }
-const glowA=T=>clamp((T-700)/1600,0,.8);
+// visible glow starts at the Draper point, 798 K (525 °C), and covers almost all of the element's own colour by about 2500 K
+const glowA=T=>T<798?0:.96*Math.min(1,(T-798)/1700)**.85;
 const hot=(base,T)=>glowA(T)?mix(base,bb(T),glowA(T)):base;
 
 const OXC=v=>v<0?rgb(interp([[200,224,250],[92,140,226]],(-v-1)/4)):v===0?'#dcdfe4':heat((v-1)/7.6);
@@ -685,11 +691,31 @@ function timeS(s){
 }
 const plain=h=>h.replace(/<sup>(.*?)<\/sup>/g,'^$1');
 
+// colours that change within one phase
+const ramp=(a,b,t0,t1,t)=>'#'+mix(hex2(a),hex2(b),clamp((t-t0)/(t1-t0),0,1)).map(v=>v.toString(16).padStart(2,'0')).join('');
+function rawC(e,ph,t){
+  if(e.s==='S'&&ph==='liquid')return t<432?ramp('#f2cf3d','#e6b428',388,432,t):ramp('#d96e1c','#7d1410',432,540,t);
+  if(e.s==='Rn'&&ph==='solid')return ramp('#e05226','#f0c93a',100,180,t);
+  return ph==='solid'?e.cs:ph==='liquid'?e.cl:e.cg;
+}
+const CLEAR=/^(H|He|N|Ne|Ar|Kr|Xe|Rn)$/;
+// a line under the appearance text for what happens at this temperature
+function lookNote(e,t){
+  const ph=state(e,t),n=[];if(e.cs==='?'||ph==='unknown')return'';
+  if(e.s==='S'&&ph==='liquid')n.push(tr(t<432?'Just above its melting point, molten sulfur is a runny pale yellow liquid of S₈ rings.':'Above 159 °C (432 K) the S₈ rings open into long chains: the melt grows thousands of times thicker and turns dark red.'));
+  if(e.s==='Rn'&&ph==='solid')n.push(tr('Solid radon glows by its own alpha radiation (radioluminescence): yellow just below its freezing point, orange-red when cooled towards −180 °C.'));
+  if(e.s==='Sn'&&t<286.4)n.push(tr('Below 13 °C, grey tin is the stable form, but the change (tin pest) is slow; it goes fastest at around −30 °C or when started by a grey crystal.'));
+  if(CLEAR.test(e.s)&&ph==='liquid')n.push(tr('A clear, colourless liquid, unlike pale blue liquid oxygen.'));
+  if(/^(Si|Ge)$/.test(e.s)&&ph==='liquid')n.push(tr('On melting, the brittle semiconductor turns into a denser, silvery liquid metal.'));
+  if(e.s==='P'&&t>500)n.push(tr('Heated above about 250 °C without air, white phosphorus turns into red phosphorus, which sublimes at about 416 °C.'));
+  if(ph!=='gas'&&t>=798)n.push(tr('Above 798 K (525 °C, the Draper point) hot solids and liquids glow red, then orange, then white; drawn here as an ideal black body.'));
+  return n.length?`<p class="note">${n.join(' ')}</p>`:'';
+}
 // what an element looks like at temperature t
 function looks(e,t){
   const ph=state(e,t);
   if(e.cs==='?'||ph==='unknown')return{ph:'unknown'};
-  const c=ph==='solid'?e.cs:ph==='liquid'?e.cl:e.cg;
+  const c=rawC(e,ph,t);
   if(ph==='gas')return{ph,c:c?hex2(c):null};
   if(c==='-'||c==='?')return{ph,c:null};
   return{ph,c:hot(hex2(c),t),glow:glowA(t)};
@@ -824,7 +850,7 @@ const MODES={
     ${level>2?`<label class="note"><input type="checkbox" id="flAll" ${flameAll?'checked':''}> ${tr('Show faint and special tests (hatched): lead, arsenic, antimony, selenium, tellurium, molybdenum, phosphorus')}</label>
     <p class="note">${tr('Why do so few elements colour a flame? At about 1800 K, every extra electronvolt of excitation energy makes excited atoms some 600 times rarer. The yellow line of sodium needs 2.1 eV, the violet line of potassium 3.1 eV, so potassium glows several hundred times more weakly. Magnesium, beryllium, zinc and mercury atoms need 4–6 eV, ultraviolet light: their flames stay colourless. The white light of burning magnesium and the sparks of aluminium, iron or titanium in fireworks come from glowing hot particles, not from a flame colour; noble gases need an electric discharge, as in neon lights.')} <a href="#view=exc&level=university">${tr('Excitation energies →')}</a></p>`:''}`,
     col:e=>{if(!flameOK(e.s))return null;const[c,,tier]=FLAME[e.s];return tier===3?`repeating-linear-gradient(135deg,${c} 0 6px,#ffffff 6px 9px)`:c},dot:e=>flameOK(e.s)?FLAME[e.s][0]:null,val:e=>flameOK(e.s)?tr(FLAME[e.s][1]):''},
-  look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.')}</p>`,
+  look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; clear liquids are drawn colourless, and of the liquid elements only oxygen is really pale blue. Solids and liquids glow above 525 °C. Hatched: never seen in bulk, or state not known. All at 1 atm.')}${level>2?' '+tr('The glow is calculated from Planck\'s law and the CIE 1931 colour-matching functions for an ideal black body; shiny metals glow less than this. The colours of the elements themselves are illustrations, not measurements.'):''}</p>`,
     tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
   ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tiles list the common states; a star means rarer ones are known too, shown in the panel. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
@@ -993,7 +1019,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,photo:25,look:26,story:26};
+const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,look:36,photo:25,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
@@ -1072,7 +1098,7 @@ function bohr(e){
 }
 const DOTS=[[38,58],[60,50],[50,74],[66,70],[34,76],[56,62],[44,46],[70,58]];
 function phasePic(e,ph,t){
-  const raw=ph==='solid'?e.cs:ph==='liquid'?e.cl:e.cg;
+  const raw=rawC(e,ph,t);
   if(e.cs==='?')return`<svg viewBox="0 0 100 100" aria-hidden="true"><rect class="dash" x="20" y="20" width="60" height="64" rx="10"/><text class="qm" x="50" y="63" text-anchor="middle">?</text></svg>`;
   if(raw==='-')return`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="dash" d="M24 20V80q0 8 8 8h36q8 0 8-8V20"/><text class="na" x="50" y="58" text-anchor="middle">${tr('none at 1 atm')}</text></svg>`;
   if(ph==='gas'){
@@ -1448,7 +1474,7 @@ function show(){
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${mode==='lat'||level<3?'':latFig(e)}
-  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p></section>
+  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p>${lookNote(e,tc)}</section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}${outerN(e)!=null?`<div class="lwms"><figure class="lwm"><span class="bigl"><span class="s lw" style="display:inline-block;position:relative;padding:.24em .28em;margin-bottom:.15em">${e.s}${lewisDots(e)}</span></span><figcaption>${tr('Lewis symbol')}<small>${tr('{0} outer electrons',outerN(e))}</small></figcaption></figure>${(LMOL[e.s]||[]).map(lewisMol).join('')}</div>${LMOL[e.s]?`<p class="note">${tr('Lewis formulas show bonds and lone pairs; the angles are schematic. Water is bent, ammonia a pyramid, BF₃ a flat triangle.')}</p>`:''}`:''}<dl>
    ${level>1?`<dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>`:''}
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
