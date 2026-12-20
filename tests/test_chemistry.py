@@ -210,3 +210,22 @@ def test_separation_energy_steps(open_page):
     page = open_page('#tin&view=nuc&level=university&colour=separation')
     assert page.is_visible('.sng') and 'colour=separation' in page.url
     assert 'magic number' in page.text_content('#ana')
+
+
+def test_nuclide_chart_zoom_and_labels(open_page):
+    page = open_page('#uranium&view=nuc&level=university')
+    box = page.query_selector('.nuc svg').bounding_box()
+    full = page.get_attribute('.nuc svg', 'viewBox')
+    assert not page.query_selector('.nlab text')
+    for _ in range(3):
+        page.mouse.dblclick(box['x'] + box['width'] * .66, box['y'] + box['height'] * .33)
+    assert page.get_attribute('.nuc svg', 'viewBox') != full
+    labels = [t.text_content() for t in page.query_selector_all('.nlab text')]
+    assert 'Pt' in labels and '195' in ''.join(labels)
+    page.click('.nz0')
+    assert page.get_attribute('.nuc svg', 'viewBox').replace('.00', '') == full.replace('.00', '')
+    page.mouse.move(box['x'] + 300, box['y'] + 300)
+    page.keyboard.down('Control')
+    page.mouse.wheel(0, -400)
+    page.keyboard.up('Control')
+    assert page.get_attribute('.nuc svg', 'viewBox') != full

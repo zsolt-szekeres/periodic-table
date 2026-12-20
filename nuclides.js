@@ -56,12 +56,41 @@ function info(){
   if(!hover)return`<p class="note">${tr('Point at or tap a square. The black squares (white in dark mode) are the nuclei marked stable, the valley of stability; grey ones have no main decay given; it bends away from the N = Z line because heavy nuclei need extra neutrons. The lines mark the magic numbers 2, 8, 20, 28, 50, 82 and 126, closed shells of protons or neutrons: tin (Z = 50) has the most stable isotopes, and nothing beyond lead (Z = 82) is stable.')}</p>`;
   const x=hover;return`<p><b>${A.isoN(x.z,x.z+x.n)}</b>: ${tr('{0} protons, {1} neutrons',x.z,x.n)}; ${x.s.t==null?tr('stable'):`${tr('half-life')} ${A.isoT(x.s.t)}, ${kind(x)}`}${(([B,sp])=>(B!=null&&x.z+x.n>1?` · ${A.dec(B.toFixed(2))} MeV/${tr('nucleon')}`:'')+(sp?` · ${tr('spin')} ${sp}`:''))(A.nuc(x.z,x.z+x.n))}${MAGIC.includes(x.z)||MAGIC.includes(x.n)?` · <b>${tr(MAGIC.includes(x.z)&&MAGIC.includes(x.n)?'doubly magic':'magic')}</b>`:''}</p>`;
 }
-function at(svg,v){const r=svg.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width,px=(v.clientX-r.left)/k,py=(v.clientY-r.top)/k,n=Math.floor((px-geo.l)/geo.cs),z=geo.maxZ-Math.floor((py-geo.t)/geo.cs);return all.find(x=>x.n===n&&x.z===z)||null}
+function at(svg,v){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal,k=r.width/b.width,px=b.x+(v.clientX-r.left)/k,py=b.y+(v.clientY-r.top)/k,n=Math.floor((px-geo.l)/geo.cs),z=geo.maxZ-Math.floor((py-geo.t)/geo.cs);return all.find(x=>x.n===n&&x.z===z)||null}
+// zoom and pan: the view is a window (vb) onto the whole chart, kept between redraws; past a certain size each square is labelled like ²³⁸₉₂U
+let vb=null;
+function zoomable(s0,box){
+  const S=()=>box.querySelector('.nuc svg')||s0,s=s0;
+  const H0=+s.getAttribute('viewBox').split(' ')[3],W0=+s.getAttribute('viewBox').split(' ')[2];
+  if(!vb||vb.W0!==W0)vb={x:0,y:0,w:W0,W0,H0};
+  const h=()=>vb.w*H0/W0,toSvg=(cx,cy)=>{const r=S().getBoundingClientRect(),k=vb.w/r.width;return[vb.x+(cx-r.left)*k,vb.y+(cy-r.top)*k]};
+  const set=()=>{vb.w=Math.min(W0,Math.max(W0/40,vb.w));vb.x=Math.min(Math.max(0,vb.x),W0-vb.w);vb.y=Math.min(Math.max(0,vb.y),H0-h());
+    const s=S();s.setAttribute('viewBox',`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${h().toFixed(2)}`);const z=vb.w<W0-.5;s.style.touchAction=z?'none':'pan-y';s.style.cursor=z?'grab':'crosshair';labels()};
+  const zoom=(f,cx,cy)=>{const nw=Math.min(W0,Math.max(W0/40,vb.w/f)),k=nw/vb.w;vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.w=nw;set()};
+  function labels(){
+    const s=S();s.querySelector('.nlab')?.remove();const r=s.getBoundingClientRect(),px=geo.cs*r.width/vb.w;if(px<24)return;
+    const{l,t,cs,maxZ}=geo,n0=Math.floor((vb.x-l)/cs)-1,n1=Math.ceil((vb.x+vb.w-l)/cs)+1,z1=maxZ-Math.floor((vb.y-t)/cs)+1,z0=maxZ-Math.ceil((vb.y+h()-t)/cs)-1;
+    const dark=x=>by==='sn'?(v=>v!=null&&v<16)(S2n(x)):by==='decay'&&x.s.t==null;
+    const g=all.filter(x=>x.n>=n0&&x.n<=n1&&x.z>=z0&&x.z<=z1).map(x=>{const X=l+x.n*cs,Y=t+(maxZ-x.z)*cs,c=dark(x)?' class="lw"':'';
+      return`<text${c} x="${(X+cs*.1).toFixed(2)}" y="${(Y+cs*.62).toFixed(2)}" style="font-size:${(cs*.18).toFixed(2)}px"><tspan dy="${(-cs*.2).toFixed(2)}">${x.z+x.n}</tspan><tspan x="${(X+cs*.1).toFixed(2)}" dy="${(cs*.4).toFixed(2)}">${x.z}</tspan></text><text x="${(X+cs*.62).toFixed(2)}" y="${(Y+cs*.63).toFixed(2)}" text-anchor="middle"${c} style="font-size:${(cs*.34).toFixed(2)}px;font-weight:700">${A.E[x.z-1].s}</text>`}).join('');
+    s.insertAdjacentHTML('beforeend',`<g class="nlab" aria-hidden="true">${g}</g>`)}
+  s.addEventListener('wheel',v=>{if(!v.ctrlKey&&!v.metaKey)return;v.preventDefault();zoom(Math.exp(-v.deltaY*.004),...toSvg(v.clientX,v.clientY))},{passive:false});
+  s.ondblclick=v=>{v.preventDefault();zoom(2.5,...toSvg(v.clientX,v.clientY))};
+  // pointers: one drags the view (once zoomed), two pinch
+  const P=new Map();let moved=0,pinch=0;
+  s.onpointerdown=v=>{if(v.pointerType==='touch'&&vb.w>=W0-.5&&!P.size&&!v.isPrimary)return;P.set(v.pointerId,[v.clientX,v.clientY]);moved=0;if(P.size===2){const[a,b]=[...P.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}};
+  s.onpointermove=v=>{if(!P.has(v.pointerId))return;const o=P.get(v.pointerId),n=[v.clientX,v.clientY];P.set(v.pointerId,n);
+    if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){zoom(d/pinch,...toSvg((a[0]+b[0])/2,(a[1]+b[1])/2))}pinch=d;moved=99;return}
+    if(vb.w<W0-.5){const r=S().getBoundingClientRect(),k=vb.w/r.width;vb.x-=(n[0]-o[0])*k;vb.y-=(n[1]-o[1])*k;moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);if(moved>4){s.setPointerCapture(v.pointerId);s.style.cursor='grabbing'}set()}};
+  const up=v=>{P.delete(v.pointerId);if(P.size<2)pinch=0;if(!P.size&&vb.w<W0-.5)s.style.cursor='grab'};s.onpointerup=up;s.onpointercancel=up;
+  s.addEventListener('click',v=>{if(moved>4){v.stopImmediatePropagation();moved=0}},true);
+  box.querySelector('.nzin').onclick=()=>zoom(2,vb.x+vb.w/2,vb.y+h()/2);box.querySelector('.nzout').onclick=()=>zoom(.5,vb.x+vb.w/2,vb.y+h()/2);box.querySelector('.nz0').onclick=()=>{vb.x=vb.y=0;vb.w=W0;set()};
+  set()}
 function draw(box){
-  box.innerHTML=`<div class="ac"><div class="row" role="group" aria-label="${tr('Colour')}"><button class="sm" data-nb="decay" aria-pressed="${by==='decay'}">${tr('Main decay')}</button><button class="sm" data-nb="hl" aria-pressed="${by==='hl'}">${tr('Half-life')}</button><button class="sm" data-nb="sn" aria-pressed="${by==='sn'}">${tr('Separation energy')}</button></div><div class="row" role="group" aria-label="${tr('Mark')}">${[['iso','Isotopes'],['bar','Isobars'],['ton','Isotones']].map(([k,n])=>`<button class="sm" data-nm="${k}" aria-pressed="${mk===k}">${tr(n)}</button>`).join('')}</div></div><div class="av nuc">${chart(box)}</div>${legend()}<div class="nmk">${mkNote()}</div><div class="ai" aria-live="polite">${info()}</div>`;
+  box.innerHTML=`<div class="ac"><div class="row" role="group" aria-label="${tr('Colour')}"><button class="sm" data-nb="decay" aria-pressed="${by==='decay'}">${tr('Main decay')}</button><button class="sm" data-nb="hl" aria-pressed="${by==='hl'}">${tr('Half-life')}</button><button class="sm" data-nb="sn" aria-pressed="${by==='sn'}">${tr('Separation energy')}</button></div><div class="row" role="group" aria-label="${tr('Mark')}">${[['iso','Isotopes'],['bar','Isobars'],['ton','Isotones']].map(([k,n])=>`<button class="sm" data-nm="${k}" aria-pressed="${mk===k}">${tr(n)}</button>`).join('')}</div></div><div class="row nzr"><button class="sm nzin" aria-label="${tr('Zoom in')}">+</button><button class="sm nzout" aria-label="${tr('Zoom out')}">−</button><button class="sm nz0">${tr('Whole chart')}</button><small class="note">${tr('Zoom: pinch, double-click or Ctrl + wheel; drag to move. Close up, each square shows its nuclide.')}</small></div><div class="av nuc">${chart(box)}</div>${legend()}<div class="nmk">${mkNote()}</div><div class="ai" aria-live="polite">${info()}</div>`;
   box.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{mk=mk===b.dataset.nm?'':b.dataset.nm;draw(box);A.sync()});
   box.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{by=b.dataset.nb;draw(box);A.sync()});
-  const s=box.querySelector('.nuc svg'),ai=box.querySelector('.ai');
+  const s=box.querySelector('.nuc svg'),ai=box.querySelector('.ai');zoomable(s,box);
   s.onmousemove=v=>{const x=at(s,v);if(x!==hover){hover=x;ai.innerHTML=info()}};
   s.onmouseleave=()=>{hover=null;ai.innerHTML=info()};
   s.onclick=v=>{const x=at(s,v);if(x){hover=x;pin=x;A.pickIso(x.z,x.z+x.n);if(mk)draw(box)}};
