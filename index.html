@@ -134,9 +134,8 @@ h3 small{font-weight:500;color:var(--mute);font-size:14px}
 #bohr circle.o{fill:none;stroke:var(--line);stroke-width:1.2}
 #bohr circle.el{fill:var(--ink)}
 #bohr text{fill:var(--tink);font:800 13px Figtree,sans-serif}
-.orb{transform-origin:100px 100px;animation:spin linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.orb{animation:none}.tile{transition:none}.tile:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:15px}
 dt{color:var(--mute)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 sup{font-size:.7em}
@@ -337,7 +336,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=ff3ace38"></script>
+<script src="hu.js?v=076665e2"></script>
 <script src="about.js?v=a7f4b811"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1116,11 +1115,11 @@ function bohr(e){
   let svg=`<svg id="bohr" viewBox="0 0 200 200" role="img" aria-label="${tr('Bohr model of {0}: {1} electrons per shell',e.name,sh.join(', '))}"><circle cx="100" cy="100" r="15" fill="var(--${e.cat})"/><text x="100" y="104.5" text-anchor="middle">${e.s}</text>`;
   sh.forEach((k,i)=>{
     const r=22+(i+1)*(R-22)/n;
-    svg+=`<circle class="o" cx="100" cy="100" r="${r.toFixed(1)}"/><g class="orb" style="animation-duration:${8+i*5}s;animation-direction:${i%2?'reverse':'normal'}">`;
+    svg+=`<circle class="o" cx="100" cy="100" r="${r.toFixed(1)}"/><g>`;
     for(let j=0;j<k;j++){const a=j/k*2*Math.PI;svg+=`<circle class="el" cx="${(100+r*Math.cos(a)).toFixed(1)}" cy="${(100+r*Math.sin(a)).toFixed(1)}" r="${k>18?1.8:2.6}"/>`}
     svg+='</g>';
   });
-  return svg+'</svg>';
+  return svg+`</svg><p class="note">${tr('Bohr\'s picture of 1913: the number of electrons in each shell is right, but electrons do not circle on orbits; the Orbitals view shows their real clouds.')}</p>`;
 }
 const DOTS=[[38,58],[60,50],[50,74],[66,70],[34,76],[56,62],[44,46],[70,58]];
 function phasePic(e,ph,t){
