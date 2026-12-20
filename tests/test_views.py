@@ -293,3 +293,19 @@ def test_ions_in_water_tiers_and_panel(open_page):
     page.check('#aqAll')
     page.wait_for_timeout(300)
     assert v(60) == 'Nd³⁺' and v(42) == 'colourless' and 'ions=all' in page.url
+
+
+def test_table_builder(open_page):
+    page = open_page('#view=cat', width=1500, height=950)
+    page.click('#bldB')
+    assert page.locator('#bld .bs .bxt').count() == 119
+    page.select_option('#bldV', 'en')
+    page.select_option('[data-k="x1"]', 'en')
+    assert 'Pauling' in page.inner_text('#bld .bk')
+    assert page.inner_text('#bld .bs').count('2.19') >= 2
+    page.uncheck('[data-k="name"]')
+    assert 'Phosphorus' not in page.inner_text('#bld .bs')
+    page.select_option('[data-k="grp"]', 'old')
+    assert 'VIII.A' in page.inner_text('#bld .bs')
+    page.keyboard.press('Escape')
+    assert page.locator('#bld').is_hidden()

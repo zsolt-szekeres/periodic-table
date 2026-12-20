@@ -39,6 +39,22 @@ header .made{font-size:14px}
 .tile.pzm{outline:3px dashed #15803d;outline-offset:1px}.tile.pzok{outline:4px solid #15803d;outline-offset:1px}.tile.pzno{outline:4px solid #c0392b;outline-offset:1px}.tile[data-pzn]::after{content:attr(data-pzn);position:absolute;top:1px;right:4px;font-weight:800;font-size:15px;color:#15803d}
 @media(max-width:700px){#pz{top:auto!important;bottom:16px!important;left:16px!important;right:16px!important;width:auto;max-height:42vh}}
 #tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:70px}#tour p{margin:6px 0;line-height:1.5}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
+#bld{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;grid-template-columns:320px 1fr;overflow:hidden}#bld[hidden]{display:none}
+#bld .ctl{overflow:auto;padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}#bld .ctl h2{margin:0 0 4px}
+#bld label{display:flex;flex-direction:column;gap:3px}#bld label.ck{flex-direction:row;align-items:center;gap:6px}#bld input:not([type=checkbox]),#bld select,#bld textarea{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+#bld fieldset{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:6px}#bld .pv{overflow:auto;padding:16px;background:light-dark(#d9dde3,#2a2f36)}
+#bldS{transform-origin:top left}
+.bs{background:#fff;color:#111;font-family:inherit;display:flex;flex-direction:column;padding:0;box-shadow:0 4px 24px #0004;color-scheme:light}
+.bs.A4{width:283mm;height:196mm}.bs.A3{width:406mm;height:283mm}
+.bs h1{font-size:7mm;margin:0;font-weight:700}.bs .bsub{font-size:3.4mm;margin:.5mm 0 0;color:#444}.bs .bft{font-size:2.6mm;margin:1mm 0 0;color:#333}
+.bs .bg{flex:1;display:grid;gap:.6mm;min-height:0;margin-top:2mm}.bs .bg>*{min-height:0;min-width:0;overflow:hidden}
+.bs .bxt{border:.25mm solid #333;border-radius:.6mm;padding:.4mm .7mm;display:flex;flex-direction:column;overflow:hidden;line-height:1.05;box-sizing:border-box;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bs .bxt.lt{color:#fff}.bs .bxt .bsy{font-weight:700;line-height:1}.bs .bxt .bn,.bs .bxt .bl,.bs .bxt .bm{white-space:nowrap;overflow:hidden}
+.bs .gh{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:2.6mm;line-height:1.1;color:#333}.bs .gh .o{font-size:2.4mm}
+.bs .pn{display:flex;align-items:center;justify-content:center;font-size:3mm;color:#333}.bs .phd{border:.25mm dashed #888;border-radius:.6mm;display:flex;align-items:center;justify-content:center;font-size:2.4mm;color:#555}
+.bs .bk{display:flex;gap:4mm;align-items:flex-start;font-size:2.6mm;color:#222;overflow:hidden}.bs .bk{height:100%}.bs .bk .kt{display:flex;gap:2mm;align-items:stretch;height:100%;flex:none}.bs .bk .kls{display:flex;flex-direction:column;padding-top:calc(.65mm);text-align:right;white-space:nowrap}.bs .bk .kls span{display:flex;align-items:center;justify-content:flex-end;flex:none;box-sizing:border-box;padding:0;margin:0;border:0;overflow:hidden;line-height:1}
+.bs .bk .kt>div:last-child{display:grid;flex:none}.bs .bk .lg{flex:1;min-width:0;font-size:2.6mm}.bs .bk .lg h2{font-size:4mm;margin:0 0 1mm}
+@media print{body.bldp>*:not(#bld){display:none!important}body.bldp #bld{position:static;display:block;background:#fff}body.bldp #bld .ctl{display:none!important}body.bldp #bld .pv{padding:0;background:#fff;overflow:visible}body.bldp #bldS{transform:none!important}body.bldp .bs{box-shadow:none}}
 #tour .grip,#tour>p.tn{cursor:move;touch-action:none;user-select:none}#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
@@ -293,7 +309,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div><div class="seg" id="theme" role="group" aria-label="Colour theme"><button data-th="" data-i title="Follow the device">Auto</button><button data-th="light" data-i>Light</button><button data-th="dark" data-i>Dark</button></div>
   <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Starter</button><button data-lv="2" data-i>Core</button><button data-lv="3" data-i>Advanced</button><button data-lv="4" data-i>University</button></div>
   <button type="button" class="sm" id="tourB" data-i>Guided tours</button><button type="button" class="sm" id="pzB" data-i>Puzzles</button>
-  <button type="button" class="sm" id="share" data-i>Copy link</button><button type="button" class="sm" id="prB" aria-expanded="false" aria-controls="prd" data-i>Print / SVG</button><button type="button" class="sm" id="projB" aria-pressed="false" data-i>Projector</button>
+  <button type="button" class="sm" id="share" data-i>Copy link</button><button type="button" class="sm" id="prB" aria-expanded="false" aria-controls="prd" data-i>Print / SVG</button><button type="button" class="sm" id="projB" aria-pressed="false" data-i>Projector</button><button type="button" class="sm" id="bldB" data-i>Table builder</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
   <input id="q" type="search" placeholder="Name, symbol or number" aria-label="Search elements" autocomplete="off"></div>
 </header>
@@ -323,6 +339,30 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <label><input type="checkbox" id="prZ"> <span data-i>atomic numbers</span></label></fieldset>
  <div class="row"><button type="button" class="sm" id="prGo" data-i>Print or save as PDF</button><button type="button" class="sm" id="prSvg" data-i>Download SVG</button><button type="button" class="sm" id="prX" data-i>Close</button></div>
  <p class="note" data-i>Your browser's print dialog can also save a PDF. Choose landscape for the whole table.</p></div>
+<div id="bld" role="dialog" aria-labelledby="bldH" hidden><div class="ctl">
+ <h2 id="bldH" data-i>Table builder</h2>
+ <label><span data-i>Title</span><input data-k="title"></label>
+ <label><span data-i>Subtitle</span><input data-k="sub"></label>
+ <label><span data-i>Footnote</span><textarea data-k="foot" rows="2"></textarea></label>
+ <label><span data-i>Paper</span><select data-k="paper"><option value="A4" data-i>A4, landscape</option><option value="A3" data-i>A3, landscape</option></select></label>
+ <label><span data-i>Colouring</span><select data-k="view" id="bldV"></select></label>
+ <fieldset><legend data-i>On each tile</legend>
+  <label class="ck"><input type="checkbox" data-k="z"> <span data-i>atomic number</span></label>
+  <label class="ck"><input type="checkbox" data-k="sym"> <span data-i>symbol</span></label>
+  <label class="ck"><input type="checkbox" data-k="name"> <span data-i>name</span></label>
+  <label class="ck"><input type="checkbox" data-k="mass"> <span data-i>molar mass</span></label>
+  <label><span data-i>Decimals of the molar mass</span><select data-k="dec"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="t" data-i>as in the table</option></select></label>
+  <label><span data-i>Extra line 1</span><select data-k="x1" class="bldX"></select></label>
+  <label><span data-i>Extra line 2</span><select data-k="x2" class="bldX"></select></label></fieldset>
+ <fieldset><legend data-i>Around the table</legend>
+  <label><span data-i>Group numbers</span><select data-k="grp"><option value="both" data-i>1–18 and I.A–VIII.A</option><option value="iupac">1–18</option><option value="old">I.A–VIII.A</option><option value="none" data-i>none</option></select></label>
+  <label class="ck"><input type="checkbox" data-k="per"> <span data-i>period numbers</span></label>
+  <label class="ck"><input type="checkbox" data-k="key"> <span data-i>a sample tile that explains the lines</span></label>
+  <label><span data-i>Sample element (atomic number)</span><input type="number" min="1" max="118" data-k="kz"></label>
+  <label class="ck"><input type="checkbox" data-k="leg"> <span data-i>legend of the colouring</span></label></fieldset>
+ <div class="row"><button type="button" class="sm" id="bldGo" data-i>Print or save as PDF</button><button type="button" class="sm" id="bldX" data-i>Close</button></div>
+ <p class="note" data-i>In the print dialog choose landscape and turn off headers and footers; “Save as PDF” gives a file.</p>
+</div><div class="pv"><div id="bldS"></div></div></div>
 <main>
   <div id="prT" class="ponly"></div><div id="prC" class="ponly"></div>
   <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button><button data-sh="short" data-i>Short form, 8 groups</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
@@ -336,7 +376,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=42fe60a9"></script>
+<script src="hu.js?v=795df53c"></script>
 <script src="about.js?v=a7f4b811"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1758,6 +1798,69 @@ $('prGo').onclick=()=>{const o=prOpts();if(o.k==='card'||o.k==='cardb'){if(!prCa
     document.body.classList.add('prCard');$('prd').hidden=true;const d=()=>{document.body.classList.remove('prCard');window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);setTimeout(()=>{window.print();setTimeout(d,500)},50);return}
   const c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
+
+// Table builder: a printable table whose tiles, colouring, labels, sample tile and legend the reader chooses
+const BLD0={title:'',sub:'',foot:'',paper:'A4',view:'cat',z:true,sym:true,name:true,mass:true,dec:'2',x1:'',x2:'',grp:'both',per:true,key:true,kz:15,leg:true};
+let BLD=(()=>{try{return{...BLD0,...JSON.parse(localStorage.getItem('pt-bld')||'{}')}}catch(x){return{...BLD0}}})();
+const ROMAN=['I.A','II.A','III.B','IV.B','V.B','VI.B','VII.B','VIII.B','VIII.B','VIII.B','I.B','II.B','III.A','IV.A','V.A','VI.A','VII.A','VIII.A'];
+const vName=k=>{const b=document.querySelector(`#modes [data-m="${k}"]`);return b?b.textContent.trim():k};
+const bldViews=()=>[...document.querySelectorAll('#modes [data-m]')].map(b=>b.dataset.m).filter((k,i,a)=>a.indexOf(k)===i&&MODES[k]&&k!=='story');
+const bldPos=e=>e.z>=57&&e.z<=71?[e.z-54,9]:e.z>=89&&e.z<=103?[e.z-86,10]:[e.grp,e.z<=2?1:e.z<=10?2:e.z<=18?3:e.z<=36?4:e.z<=54?5:e.z<=86?6:7];
+const massS=e=>{const m=String(e.mass);if(/^\[/.test(m)||BLD.dec==='t')return dec(m);const v=parseFloat(m);return isNaN(v)?dec(m):dec(v.toFixed(+BLD.dec))};
+let BG={u:3,w:14,h:16};
+const bldF=(k,cap,sc=1)=>Math.min(BG.u*sc*k,BG.w*sc*cap);
+function bldTile(e,M,sc=1){
+  let bg='#fff',cls='';
+  if(M){if(M.tile)({bg,cls}=M.tile(e));else{bg=M.col(e)||'#fff';const m=String(bg).match(/^(?:linear-gradient\(to top right,)?rgb\((\d+),(\d+),(\d+)/);if(m&&lum(m.slice(1).map(Number))<130)cls='lt'}}
+  if(/var\(--u\)/.test(bg))bg='#fff';
+  const x=k=>{if(!k||!MODES[k])return'';const v=MODES[k].val(e);return v&&v!=='—'?`<span class="bl">${esc(v)}</span>`:'<span class="bl">&nbsp;</span>'};
+  const f=(k,cap,L=1.08)=>{const z=bldF(k,cap,sc);return`font-size:${z.toFixed(2)}mm;height:${(z*L).toFixed(2)}mm;line-height:${(z*L).toFixed(2)}mm;flex:none`};
+  return`<div class="bxt${cls==='lt'?' lt':''}" style="background:${bg}${sc>1?`;width:${(BG.w*sc).toFixed(1)}mm;height:${(BG.h*sc).toFixed(1)}mm`:''}">${BLD.z?`<span class="bz" style="${f(1.15,.24)}">${e.z}</span>`:''}${BLD.sym?`<span class="bsy" style="${f(2.5,.55,1)}">${e.s}</span>`:''}${BLD.name?`<span class="bn" style="${f(1,.14)}">${esc(e.name)}</span>`:''}${BLD.mass?`<span class="bm" style="${f(1.05,.17)}">${massS(e)}</span>`:''}`.replace(/<span class="bl">/g,`<span class="bl" style="${f(1.05,.17)}">`)+`${x(BLD.x1)}${x(BLD.x2)}`.replace(/<span class="bl">/g,`<span class="bl" style="${f(1.05,.17)}">`)+'</div>';
+}
+function bldDraw(){
+  const S=$('bldS');if($('bld').hidden)return;const saved=mode;
+  try{
+    if(BLD.view&&MODES[BLD.view])mode=BLD.view;const M=BLD.view?MODES[BLD.view]:null;
+    const [PW,PH]=BLD.paper==='A3'?[406,283]:[283,196],hr=BLD.grp==='none'?0:BLD.grp==='both'?6:3.5,gap=.6,
+      top=(BLD.title?10:0)+(BLD.sub?5:0)+(BLD.foot?8:0)+2,rowH=(PH-top-hr-2-10*gap)/9,colW=(PW-(BLD.per?5:0)-(BLD.per?18:17)*gap)/18,
+      wsum=(BLD.z?1.15:0)+(BLD.sym?2.5:0)+(BLD.name?1:0)+(BLD.mass?1.05:0)+(BLD.x1?1.05:0)+(BLD.x2?1.05:0)||1;
+    BG={u:(rowH-1.4)/wsum/1.1,w:colW,h:rowH};
+    const c0=BLD.per?1:0,col=x=>x+c0,cells=[];
+    if(BLD.grp!=='none')for(let g=1;g<=18;g++)cells.push(`<div class="gh" style="grid-column:${col(g)};grid-row:1">${BLD.grp!=='iupac'?`<span class="o">${ROMAN[g-1]}</span>`:''}${BLD.grp!=='old'?`<span>${g}</span>`:''}</div>`);
+    if(BLD.per)[1,2,3,4,5,6,7].forEach(p=>cells.push(`<div class="pn" style="grid-column:1;grid-row:${p+1}">${p}</div>`));
+    for(const e of E){const[x,y]=bldPos(e);if(!x)continue;cells.push(`<div style="grid-column:${col(x)};grid-row:${y+1};display:grid">${bldTile(e,M)}</div>`)}
+    cells.push(`<div class="phd" style="grid-column:${col(3)};grid-row:7">57–71</div><div class="phd" style="grid-column:${col(3)};grid-row:8">89–103</div>`);
+    if(BLD.key||BLD.leg){
+      const k=E[clamp(+BLD.kz||15,1,118)-1],ks=Math.min(2.2,(3*rowH+2*gap)/rowH*.92),lh=(k,cap,L=1.08)=>bldF(k,cap,ks)*L,lab=[BLD.z&&[tr('atomic number'),lh(1.15,.24)],BLD.sym&&[tr('symbol'),lh(2.5,.55,1)],BLD.name&&[tr('name'),lh(1,.14)],BLD.mass&&[tr('molar mass (g/mol)'),lh(1.05,.17)],BLD.x1&&[vName(BLD.x1),lh(1.05,.17)],BLD.x2&&[vName(BLD.x2),lh(1.05,.17)]].filter(Boolean);
+      cells.push(`<div class="bk" style="grid-column:${col(3)}/${col(13)};grid-row:2/5">${BLD.key?`<div class="kt"><div class="kls" style="height:${(BG.h*ks).toFixed(1)}mm">${lab.map(([l,h])=>`<span style="height:${h.toFixed(2)}mm">${esc(l)} –</span>`).join('')}</div><div>${bldTile(k,M,ks)}</div></div>`:''}${BLD.leg&&M&&M.key?`<div class="lg">${M.key()}</div>`:''}</div>`);
+    }
+    const W=BLD.per?'5mm ':'';
+    S.innerHTML=`<div class="bs ${BLD.paper}">${BLD.title?`<h1>${esc(BLD.title)}</h1>`:''}${BLD.sub?`<p class="bsub">${esc(BLD.sub)}</p>`:''}<div class="bg" style="flex:none;gap:${gap}mm;grid-template-columns:${W}repeat(18,${colW.toFixed(2)}mm);grid-template-rows:${hr}mm repeat(7,${rowH.toFixed(2)}mm) 2mm repeat(2,${rowH.toFixed(2)}mm)">${cells.join('')}</div>${BLD.foot?`<p class="bft">${esc(BLD.foot)}</p>`:''}</div>`;
+    S.querySelectorAll('.bk .lg button,.bk .lg input').forEach(b=>b.tabIndex=-1);
+  }finally{mode=saved}
+  const pv=S.parentElement,sh=S.firstElementChild;S.style.transform='';const z=Math.min(1,(pv.clientWidth-32)/sh.offsetWidth);S.style.transform=`scale(${z})`;S.style.height=sh.offsetHeight*z+'px';
+  try{localStorage.setItem('pt-bld',JSON.stringify(BLD))}catch(x){}
+}
+function bldOpen(){
+  const d=$('bld');d.hidden=false;
+  const vs=bldViews(),opt=k=>`<option value="${k}">${esc(vName(k))}</option>`;
+  $('bldV').innerHTML=`<option value="">${tr('no colour')}</option>`+vs.map(opt).join('');
+  d.querySelectorAll('.bldX').forEach(s=>s.innerHTML=`<option value="">${tr('none')}</option>`+vs.filter(k=>k!=='cat'&&k!=='look'&&k!=='photo').map(opt).join(''));
+  if(!BLD.title)BLD.title=tr('Periodic table');
+  if(!BLD.foot)BLD.foot=tr('For elements with no stable isotope, the mass number of the longest-lived isotope is given in brackets.');
+  if(BLD.view&&!MODES[BLD.view])BLD.view=mode;
+  d.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='checkbox')i.checked=!!BLD[k];else i.value=BLD[k]??''});
+  bldDraw();$('bldH').focus?.();
+}
+$('bldB').onclick=()=>{if(!localStorage.getItem('pt-bld'))BLD.view=mode;bldOpen()};
+$('bld').addEventListener('input',ev=>{const i=ev.target,k=i.dataset&&i.dataset.k;if(!k)return;BLD[k]=i.type==='checkbox'?i.checked:i.value;bldDraw()});
+$('bldX').onclick=()=>{$('bld').hidden=true;$('bldB').focus()};
+$('bld').addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('bld').hidden=true;$('bldB').focus()}});
+addEventListener('resize',()=>bldDraw());
+$('bldGo').onclick=()=>{
+  const st=document.createElement('style');st.textContent=`@media print{@page{size:${BLD.paper} landscape;margin:7mm}}`;document.head.append(st);document.body.classList.add('bldp');
+  const done=()=>{document.body.classList.remove('bldp');st.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>{print();setTimeout(done,500)},50);
+};
 $('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on);projFit();if(on)requestAnimationFrame(()=>scrollTo({top:$('pt').getBoundingClientRect().top+scrollY-8}))};
 // in projector mode the whole table, text and all, is scaled down to fit the window's height, and the page scrolls to it; the controls are a scroll up; its own layout stays as it is
 function projFit(){
