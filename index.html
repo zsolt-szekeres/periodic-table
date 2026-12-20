@@ -336,7 +336,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=48d9a5e3"></script>
+<script src="hu.js?v=d912fa25"></script>
 <script src="about.js?v=a7f4b811"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -943,7 +943,7 @@ const oxRare=e=>e.oxA.filter(v=>v&&!e.oxC.includes(v)).sort((a,b)=>a-b);
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('rare: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(COND2[e.s]?'; '+tr(COND2[e.s][1]):''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('rare: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
@@ -1334,7 +1334,15 @@ const FORM2={
  cond:{C:'graphite, varies with grade; diamond is an insulator',P:'white; black phosphorus is a semiconductor',As:'grey; yellow arsenic, made of As₄ molecules like white phosphorus, does not conduct',Se:'grey, depends strongly on purity; glassy selenium is an insulator in the dark but conducts in light, which made it the drum of early photocopiers',Sn:'white (β), measured at 0 °C; grey tin is a semiconductor'},
  mag:{O:'O₂; liquid oxygen visibly sticks to a magnet. Solid α-oxygen at ordinary pressure, long-range order:',Ce:'for β-cerium; α-cerium stays paramagnetic',Ho:'below about 20 K the moments form a cone with a net moment, above it a helix',Er:'below about 20 K a net moment; other ordered patterns up to about 85 K',Tm:'below about 32 K ferrimagnetic: opposing moments do not quite cancel',Sm:'order appears at some sites in the crystal near 106 K and at the rest near 14 K',Sn:'white (β); grey tin is diamagnetic'}};
 const small=t=>t?`<small>${t}</small>`:'';
-const condN=e=>small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
+// how each form of an element conducts, for the tooltip
+const CONDF={C:[['graphite','conducts; much better along the layers than across them, and the value varies with grade'],['diamond','insulator; with boron added it becomes a semiconductor'],['fullerene C₆₀','semiconductor; with potassium added (K₃C₆₀) it becomes a superconductor below 18 K'],['carbon nanotubes','metallic or semiconducting, depending on how the sheet is rolled up'],['graphene','a single layer of graphite; conducts very well']],
+  B:[['crystalline and amorphous boron','semiconductors; the value depends more on purity than on the form']],
+  P:[['white phosphorus','insulator'],['red phosphorus','hardly conducts'],['violet phosphorus','semiconductor'],['black phosphorus','semiconductor; conducts much better than the other forms']],
+  S:[['rhombic and monoclinic sulfur','insulators']],
+  As:[['grey arsenic','conducts like a metal'],['yellow arsenic','insulator: made of As₄ molecules, like white phosphorus']],
+  Se:[['grey selenium','semiconductor, depends strongly on purity; conducts better in light'],['red selenium','hardly conducts'],['glassy selenium','insulator in the dark but conducts in light: the drum of early photocopiers']],
+  Sn:[['white tin (β)','metal; the value is measured at 0 °C'],['grey tin (α)','semiconductor with an almost zero band gap']]};
+const condN=e=>CONDF[e.s]?small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho))+' ('+tr(CONDF[e.s][0][0])+')':'',...CONDF[e.s].map(([n,w])=>`${tr(n)}: ${tr(w)}`)].filter(Boolean).join('<br>')):small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
 const magN=e=>{const s=MAGS[e.s],f=FORM2.mag[e.s],kc=t=>`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`,L=s?s.map(([t,k],i)=>{const n={F:'ferromagnetic',A:'antiferromagnetic',I:'ferrimagnetic'}[k];return i?tr(n+' from {0} to {1}',kc(s[i-1][0]),kc(t)):tr(n+' below about {0}',kc(t))}).join(', ')+', '+tr('paramagnetic above'):'';return small([f&&tr(f),L].filter(Boolean).join(f&&f.endsWith(':')?' ':'; '))};
 // conditions a density belongs to
 const densAt=e=>e.d<.02?dec('0 °C, 1 atm'):'20–25 °C, 1 atm';
@@ -1610,7 +1618,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}${mode==='cond'&&CONDF[e.s]?CONDF[e.s].map(([n,w])=>`<span>• ${tr(n)}: ${tr(w)}</span>`).join(''):''}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
