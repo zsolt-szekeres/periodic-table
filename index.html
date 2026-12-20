@@ -337,8 +337,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c0dc3e54"></script>
-<script src="about.js?v=0296075d"></script>
+<script src="hu.js?v=ff3ace38"></script>
+<script src="about.js?v=a7f4b811"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -711,6 +711,32 @@ function lookNote(e,t){
   if(ph!=='gas'&&t>=798)n.push(tr('Above 798 K (525 °C, the Draper point) hot solids and liquids glow red, then orange, then white; drawn here as an ideal black body.'));
   return n.length?`<p class="note">${n.join(' ')}</p>`:'';
 }
+// a second form of the element in the tile's corner, where it looks clearly different: [name, colour word(s), colours by phase, phase at t or null]
+const LOOK2={C:['diamond','colourless, transparent',['#e6eef4'],(e,t)=>t<e.mp?'solid':null],
+  B:['amorphous boron','brown-black powder',['#6b4a2e'],(e,t)=>t<e.mp?'solid':null],
+  O:['ozone (O₃)',['violet-black','dark blue','pale blue'],['#2b2140','#1f3f9a','#9fbde8'],(e,t)=>t<81?'solid':t<161?'liquid':'gas'],
+  P:['red phosphorus','dark red',['#9e2b28'],(e,t)=>t<689?'solid':null,[['violet phosphorus','purple','#5b3a78'],['black phosphorus','black','#232427']]],
+  As:['yellow arsenic','yellow',['#e6d36c'],(e,t)=>t<543?'solid':null],
+  Se:['red selenium (α, monoclinic)','brick red',['#a8322c'],(e,t)=>t<e.mp?'solid':null,[['glassy selenium','black','#1d1b1d']]],
+  Sn:['grey tin (α)','dull grey',['#7d8186'],(e,t)=>t<286.4?'solid':null]};
+function corner(e,t){
+  const F=LOOK2[e.s];if(!F||e.cs==='?')return null;const ph=F[3](e,t);if(!ph)return null;
+  const i=Math.min({solid:0,liquid:1,gas:2}[ph],F[2].length-1),c=hex2(F[2][i]);
+  return{ph,f:F[0],w:Array.isArray(F[1])?F[1][i]:F[1],c:ph==='gas'?c:hot(c,t)};
+}
+function lookTile(e,t){
+  const b=lookBg(e,t),k=corner(e,t);if(!k)return b;
+  const col=k.ph==='gas'?`rgb(${k.c.join(' ')} / .6)`:rgb(k.c);
+  return{...b,bg:`linear-gradient(to top right,transparent 71%,#0005 71% 72.5%,${col} 72.5%),${b.bg}`};
+}
+const lookTip=e=>{if(mode!=='look')return'';const k=corner(e,T);return k?`<span>${tr('Corner: {0}, {1} ({2})',tr(k.f),tr(k.w),tr(k.ph))}</span>`:''};
+// every form side by side in the panel
+function lookForms(e,t){
+  const F=LOOK2[e.s];if(!F||e.cs==='?')return'';const sw=c=>`<span class="sw" style="background:${c}"></span>`,L=looks(e,t),k=corner(e,t);
+  const main=FORM[e.s]&&FORM[e.s][0]?tr(FORM[e.s][0]):e.name;
+  const rows=[`${L.c?sw(rgb(L.c)):''}${main}: ${tr(L.ph)}`,k?`${sw(k.ph==='gas'?`rgb(${k.c.join(' ')} / .6)`:rgb(k.c))}${tr(k.f)}: ${tr(k.w)}, ${tr(k.ph)}`:`${tr(F[0])}: ${tr('not stable at this temperature, or turned into another form')}`,...(F[4]||[]).map(([n,w,c])=>`${sw(c)}${tr(n)}: ${tr(w)}`)];
+  return`<p class="note"><b>${tr('The forms compared')}</b><br>${rows.join('<br>')}</p>`;
+}
 // what an element looks like at temperature t
 function looks(e,t){
   const ph=state(e,t);
@@ -850,8 +876,8 @@ const MODES={
     ${level>2?`<label class="note"><input type="checkbox" id="flAll" ${flameAll?'checked':''}> ${tr('Show faint and special tests (hatched): lead, arsenic, antimony, selenium, tellurium, molybdenum, phosphorus')}</label>
     <p class="note">${tr('Why do so few elements colour a flame? At about 1800 K, every extra electronvolt of excitation energy makes excited atoms some 600 times rarer. The yellow line of sodium needs 2.1 eV, the violet line of potassium 3.1 eV, so potassium glows several hundred times more weakly. Magnesium, beryllium, zinc and mercury atoms need 4–6 eV, ultraviolet light: their flames stay colourless. The white light of burning magnesium and the sparks of aluminium, iron or titanium in fireworks come from glowing hot particles, not from a flame colour; noble gases need an electric discharge, as in neon lights.')} <a href="#view=exc&level=university">${tr('Excitation energies →')}</a></p>`:''}`,
     col:e=>{if(!flameOK(e.s))return null;const[c,,tier]=FLAME[e.s];return tier===3?`repeating-linear-gradient(135deg,${c} 0 6px,#ffffff 6px 9px)`:c},dot:e=>flameOK(e.s)?FLAME[e.s][0]:null,val:e=>flameOK(e.s)?tr(FLAME[e.s][1]):''},
-  look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; clear liquids are drawn colourless, and of the liquid elements only oxygen is really pale blue. Solids and liquids glow above 525 °C. Hatched: never seen in bulk, or state not known. All at 1 atm.')}${level>2?' '+tr('The glow is calculated from Planck\'s law and the CIE 1931 colour-matching functions for an ideal black body; shiny metals glow less than this. The colours of the elements themselves are illustrations, not measurements.'):''}</p>`,
-    tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
+  look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; clear liquids are drawn colourless, and of the liquid elements only oxygen is really pale blue. Solids and liquids glow above 525 °C. Hatched: never seen in bulk, or state not known. All at 1 atm.')} ${tr('A cut corner shows a second form of the element that looks different, such as diamond beside graphite or ozone beside oxygen; point at the tile for its name.')}${level>2?' '+tr('The glow is calculated from Planck\'s law and the CIE 1931 colour-matching functions for an ideal black body; shiny metals glow less than this. The colours of the elements themselves are illustrations, not measurements.'):''}</p>`,
+    tile:e=>lookTile(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
   ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tiles list the common states; a star means rarer ones are known too, shown in the panel. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
@@ -1474,7 +1500,7 @@ function show(){
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${mode==='lat'||level<3?'':latFig(e)}
-  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p>${lookNote(e,tc)}</section>
+  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p>${lookNote(e,tc)}${mode==='look'?lookForms(e,tc):''}</section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}${outerN(e)!=null?`<div class="lwms"><figure class="lwm"><span class="bigl"><span class="s lw" style="display:inline-block;position:relative;padding:.24em .28em;margin-bottom:.15em">${e.s}${lewisDots(e)}</span></span><figcaption>${tr('Lewis symbol')}<small>${tr('{0} outer electrons',outerN(e))}</small></figcaption></figure>${(LMOL[e.s]||[]).map(lewisMol).join('')}</div>${LMOL[e.s]?`<p class="note">${tr('Lewis formulas show bonds and lone pairs; the angles are schematic. Water is bent, ammonia a pyramid, BF₃ a flat triangle.')}</p>`:''}`:''}<dl>
    ${level>1?`<dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>`:''}
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>
@@ -1585,7 +1611,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
