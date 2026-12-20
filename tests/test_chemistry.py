@@ -191,7 +191,7 @@ def test_atomic_mass_puzzle(open_page):
     sym = {'6': 3, '10': 5, '35': 17, '63': 29, '69': 31, '79': 35, '85': 37, '107': 47, '121': 51, '151': 63, '185': 75, '191': 77, '203': 81}
     for _ in range(4):
         page.click('#pzt-ar')
-        a = page.text_content('.pzq').split('mass number ')[1].split(' ')[0]
+        a = page.text_content('.pzq').split('mass number ')[1].split(',')[0].split('.')[0].strip()
         page.click(f'#pt .tile[data-z="{sym[a]}"]')
         assert '✓' in page.text_content('.pzf')
 
@@ -256,6 +256,6 @@ def test_puzzle_fixes_from_review(open_page):
         assert abs(sum(nums) - 100) < 1e-9
     for _ in range(4):
         page.click('#pzt-iej')
-        assert page.text_content('.pzq').count('→') == 5
+        assert page.text_content('.pzq').count('→') == 7
     page.click('#pzt-nuc')
     assert 'tantalum' not in page.text_content('.pzq').lower()

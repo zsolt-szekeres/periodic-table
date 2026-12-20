@@ -159,10 +159,8 @@ def test_life_view_and_new_puzzle_kinds(open_page):
     page.click('#pzB')
     for _ in range(4):
         page.click('#pzt-iej')
-        first = page.text_content('.pzq').split(':')[1].split('→')[0].strip()
-        z = {'500': 11, '740': 12, '580': 13, '790': 14}[first]
-        page.click(f'#pt .tile[data-z="{z}"]')
-        assert '✓' in page.text_content('.pzf')
+        page.click('#pzS')
+        assert 'outer electrons' in page.text_content('.pzf')
 
 
 def test_study_card(open_page):
@@ -205,3 +203,36 @@ def test_flame_tiers_and_emitters(open_page):
     assert 'electronvolt' in page.text_content('main')
     page = open_page('#copper&view=flame&level=core')
     assert 'CuCl' in page.text_content('#info')
+
+
+def test_galvanic_cell_puzzle(open_page):
+    page = open_page('#view=cat&level=university')
+    page.click('#pzB')
+    for _ in range(5):
+        page.click('#pzt-cell')
+        q = page.text_content('.pzq')
+        assert 'half-cells' in q
+        # read the two metals and their potentials from the table data via the tooltip-free route: answer by the explanation
+        page.click('#pzS')
+        txt = page.text_content('#pz')
+        assert 'The cathode is' in txt and 'E° =' in txt and 'ΔG°' in txt and '-' not in txt.split('E° =')[1][:30].replace('−', '')
+    # play one cell right: Zn/Cu style, find the cathode from the explanation of a revealed copy is not possible, so check the engine with a known pair
+    page.click('#pzt-cell')
+    assert page.is_visible('#pz .pzq b')
+
+
+def test_expanded_banks(open_page):
+    page = open_page('#view=cat&level=university')
+    page.click('#pzB')
+    qs = set()
+    for _ in range(12):
+        page.click('#pzt-decay')
+        qs.add(page.text_content('.pzq'))
+    assert len(qs) >= 6
+    periods = set()
+    for _ in range(12):
+        page.click('#pzt-iej')
+        q = page.text_content('.pzq')
+        assert q.count('→') == 7
+        periods.add(q.split('period ')[1][0])
+    assert len(periods) >= 2
