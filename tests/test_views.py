@@ -229,3 +229,12 @@ def test_short_form_table(open_page):
     assert cell(57)[0].startswith('4')                                    # La in group III
     assert page.evaluate("document.querySelector('#pt .tile[data-z=\"24\"]').classList.contains('sfB')")
     assert page.is_visible('.sfh') and 'shape=short' in page.url
+
+
+def test_phosphorus_lattice_forms(open_page):
+    page = open_page('#view=ltype', 'hu')
+    page.hover('#pt .tile[data-z="15"]')
+    page.wait_for_timeout(300)
+    tip = page.text_content('#tip')
+    assert 'ibolya' in tip and 'fekete foszfor' in tip
+    assert page.text_content('#pt .tile[data-z="15"] .v').count('/') == 1
