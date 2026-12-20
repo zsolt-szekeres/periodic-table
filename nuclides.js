@@ -67,13 +67,23 @@ function zoomable(s0,box){
   const set=()=>{vb.w=Math.min(W0,Math.max(W0/40,vb.w));vb.x=Math.min(Math.max(0,vb.x),W0-vb.w);vb.y=Math.min(Math.max(0,vb.y),H0-h());
     const s=S();s.setAttribute('viewBox',`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${h().toFixed(2)}`);const z=vb.w<W0-.5;s.style.touchAction=z?'none':'pan-y';s.style.cursor=z?'grab':'crosshair';labels()};
   const zoom=(f,cx,cy)=>{const nw=Math.min(W0,Math.max(W0/40,vb.w/f)),k=nw/vb.w;vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.w=nw;set()};
+  // when zoomed, the axes stay on the left and bottom edges of the view: proton and neutron numbers, with the element symbol once rows are tall enough
+  function axes(){
+    const s=S();s.querySelector('.nzax')?.remove();if(vb.w>=W0-.5)return;
+    const r=s.getBoundingClientRect(),k=vb.w/r.width,{l,t,cs,maxZ}=geo,px=cs/k,hh=h(),st=[1,2,5,10,20,50].find(v=>v*px>=(px>=14?16:26))||50;
+    const z0=Math.max(0,Math.ceil(maxZ-(vb.y+hh-t)/cs)),z1=Math.min(maxZ,Math.floor(maxZ-(vb.y-t)/cs)),n0=Math.max(0,Math.ceil((vb.x-l)/cs)),n1=Math.floor((vb.x+vb.w-l)/cs);
+    const fs=11*k,L=(px>=14?44:30)*k,B=18*k;let o=`<rect x="${vb.x}" y="${vb.y}" width="${L}" height="${hh}" class="nzb"/><rect x="${vb.x}" y="${vb.y+hh-B}" width="${vb.w}" height="${B}" class="nzb"/>`;
+    for(let z=Math.ceil(z0/st)*st;z<=z1;z+=st)if(z>0)o+=`<text x="${vb.x+L-4*k}" y="${t+(maxZ-z)*cs+cs/2+fs*.35}" text-anchor="end" style="font-size:${fs}px">${px>=14?A.E[z-1].s+' ':''}${z}</text>`;
+    for(let n=Math.ceil(n0/st)*st;n<=n1;n+=st)if(l+n*cs+cs/2>vb.x+L)o+=`<text x="${l+n*cs+cs/2}" y="${vb.y+hh-5*k}" text-anchor="middle" style="font-size:${fs}px">${n}</text>`;
+    o+=`<text x="${vb.x+4*k}" y="${vb.y+hh-5*k}" style="font-size:${fs}px;font-weight:700">N →</text><text x="${vb.x+4*k}" y="${vb.y+fs*1.2}" style="font-size:${fs}px;font-weight:700">Z ↑</text>`;
+    s.insertAdjacentHTML('beforeend',`<g class="nzax" aria-hidden="true">${o}</g>`)}
   function labels(){
-    const s=S();s.querySelector('.nlab')?.remove();const r=s.getBoundingClientRect(),px=geo.cs*r.width/vb.w;if(px<24)return;
+    const s=S();s.querySelector('.nlab')?.remove();const r=s.getBoundingClientRect(),px=geo.cs*r.width/vb.w;if(px<24){axes();return}
     const{l,t,cs,maxZ}=geo,n0=Math.floor((vb.x-l)/cs)-1,n1=Math.ceil((vb.x+vb.w-l)/cs)+1,z1=maxZ-Math.floor((vb.y-t)/cs)+1,z0=maxZ-Math.ceil((vb.y+h()-t)/cs)-1;
     const dark=x=>by==='sn'?(v=>v!=null&&v<16)(S2n(x)):by==='decay'&&x.s.t==null;
     const g=all.filter(x=>x.n>=n0&&x.n<=n1&&x.z>=z0&&x.z<=z1).map(x=>{const X=l+x.n*cs,Y=t+(maxZ-x.z)*cs,c=dark(x)?' class="lw"':'';
       return`<text${c} x="${(X+cs*.1).toFixed(2)}" y="${(Y+cs*.62).toFixed(2)}" style="font-size:${(cs*.18).toFixed(2)}px"><tspan dy="${(-cs*.2).toFixed(2)}">${x.z+x.n}</tspan><tspan x="${(X+cs*.1).toFixed(2)}" dy="${(cs*.4).toFixed(2)}">${x.z}</tspan></text><text x="${(X+cs*.62).toFixed(2)}" y="${(Y+cs*.63).toFixed(2)}" text-anchor="middle"${c} style="font-size:${(cs*.34).toFixed(2)}px;font-weight:700">${A.E[x.z-1].s}</text>`}).join('');
-    s.insertAdjacentHTML('beforeend',`<g class="nlab" aria-hidden="true">${g}</g>`)}
+    s.insertAdjacentHTML('beforeend',`<g class="nlab" aria-hidden="true">${g}</g>`);axes()}
   s.addEventListener('wheel',v=>{if(!v.ctrlKey&&!v.metaKey)return;v.preventDefault();zoom(Math.exp(-v.deltaY*.004),...toSvg(v.clientX,v.clientY))},{passive:false});
   s.ondblclick=v=>{v.preventDefault();zoom(2.5,...toSvg(v.clientX,v.clientY))};
   // pointers: one drags the view (once zoomed), two pinch

@@ -68,6 +68,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 #pt.short .tile.sfB .z,#pt.short .tile.sfB .s,#pt.short .tile.sfB .v{text-align:right}#pt.short .tile.sfB{background-clip:padding-box}#pt.short .sfh{font-weight:700}
 .sng{width:100%;max-width:420px;color:var(--ink)}.sng circle{fill:currentColor}.sng text{font-size:10px}
 .nlab text{fill:#111!important;opacity:1;font-size-adjust:none;pointer-events:none;font-family:Figtree,Arial,sans-serif}.nlab text.lw{fill:#fff!important}.nzr{align-items:center;gap:6px;margin:4px 0}.nzr .note{margin:0}.nuc svg{user-select:none;-webkit-user-select:none}
+.nzb{fill:var(--bg)}.nzax text{fill:var(--ink);font-family:Figtree,Arial,sans-serif;pointer-events:none}.nzax{pointer-events:none}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -332,7 +333,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=b2595d6d"></script>
+<script src="hu.js?v=85eda6bf"></script>
 <script src="about.js?v=b8507a19"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -353,7 +354,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="similar.js?v=58584670"></script>
 <script src="tours.js?v=f11aca8f"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
-<script src="nuclides.js?v=2d931c57"></script>
+<script src="nuclides.js?v=27a097a2"></script>
 <script src="analysis.js?v=b9683e11"></script>
 <script>
 {
@@ -1260,9 +1261,14 @@ function isoFig(e){
 }
 // how the element's atoms are shared among its natural isotopes; bars coloured as in the half-life chart
 // relative atomic mass as the weighted average of the mass numbers in the natural mix, as school mass-spectrum questions do
+// relative atomic mass from the natural mix: first with the mass numbers, as school questions do, then with the real isotope masses,
+// m = Z·m(¹H) + N·m(n) − B/931.494 u, from the binding energies (AME2020), which gives the table value
+const isoM=(z,a)=>{const b=nucOf(z,a)[0];return b==null?null:z*1.00782503+(a-z)*1.00866492-b*a/931.494};
 function isoAr(e,nat){
   if(nat.length<2)return'';const L=[...nat].sort((a,b)=>a.a-b.a),tot=L.reduce((s,i)=>s+i.n,0),ar=L.reduce((s,i)=>s+i.a*i.n,0)/tot,sh=L.length>4?L.filter(i=>i.n>=1):L;
-  return`<p class="note">${tr('A mass spectrometer shows the same picture: one peak for each isotope. Weighted average of the mass numbers:')} ${sh.map(i=>`${i.a}·${dec((i.n/tot).toFixed(3))}`).join(' + ')}${sh.length<L.length?' + …':''} ≈ <b>${dec(ar.toFixed(2))}</b>. ${tr('The table gives {0}: real isotope masses differ slightly from the mass numbers, mostly because of the binding energy of the nucleus.',dec(String(e.mass)))}</p>`}
+  const M=L.map(i=>isoM(e.z,i.a)),ok=M.every(m=>m!=null),am=ok?L.reduce((s,i,k)=>s+M[k]*i.n,0)/tot:null,sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const real=ok?` ${tr(Math.abs(am-parseFloat(String(e.mass).replace(/[\[\]()]/g,'')))<.006?'With the real isotope masses ({0}) the same average gives {1}, the table value.':'With the real isotope masses ({0}) the same average gives {1}, close to the table value {2}: the natural mix varies a little from place to place.',sh.map(i=>`${sup(i.a)}${e.s} ${dec(isoM(e.z,i.a).toFixed(3))}`).join(', ')+(sh.length<L.length?', …':''),`<b>${dec(am.toFixed(3))}</b>`,dec(String(e.mass)))} ${e.z===1?tr('The hydrogen-1 nucleus is a single proton with nothing to bind it, so the atom weighs a little more than one twelfth of a carbon-12 atom, whose protons and neutrons lost a little mass when they bound together.'):tr(am<ar?'Masses are counted in units of one twelfth of a carbon-12 atom. On average the protons and neutrons of {0} are bound more tightly than those of carbon-12, and the energy given off when they bound together carried away a little mass, so each isotope weighs slightly less than its mass number.':'Masses are counted in units of one twelfth of a carbon-12 atom. On average the protons and neutrons of {0} are bound less tightly than those of carbon-12, so each isotope weighs slightly more than its mass number.',e.name.toLowerCase())}`:'';
+  return`<p class="note">${tr('A mass spectrometer shows the same picture: one peak for each isotope. Weighted average of the mass numbers:')} ${sh.map(i=>`${i.a}·${dec((i.n/tot).toFixed(3))}`).join(' + ')}${sh.length<L.length?' + …':''} ≈ <b>${dec(ar.toFixed(2))}</b>.${real}</p>`}
 function isoMix(e,nat,s){
   const pc=n=>dec(+n.toPrecision(n>99?4:3)),h=`<h4>${tr('Natural mix on Earth')}</h4>`;
   if(!nat.length)return h+`<p class="note">${tr('No lasting natural supply: at most traces, made by decay or in laboratories.')}</p>`;

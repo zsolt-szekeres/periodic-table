@@ -178,7 +178,7 @@ def test_isobars_and_isotones(open_page):
 
 def test_mass_average_and_moment(open_page):
     page = open_page('#chlorine&view=iso&level=core')
-    assert '≈ 35.48' in page.text_content('#iso')
+    assert '≈ 35.48' in page.text_content('#iso') and '35.452, the table value' in page.text_content('#iso')
     page = open_page('#sulfur&view=spin&level=university&charge=2')
     assert '2.83 BM' in page.text_content('#info')
     page = open_page('#sulfur&view=spin&level=higher&charge=2')
@@ -226,3 +226,12 @@ def test_nuclide_chart_zoom_and_labels(open_page):
     assert page.get_attribute('.nuc svg', 'viewBox').replace('.00', '') == full.replace('.00', '')
     page.evaluate("(b=>document.querySelector('.nuc svg').dispatchEvent(new WheelEvent('wheel',{deltaY:-400,ctrlKey:true,clientX:b.x+300,clientY:b.y+300,bubbles:true,cancelable:true})))", box)
     assert page.get_attribute('.nuc svg', 'viewBox') != full
+
+
+def test_zoomed_chart_keeps_axes(open_page):
+    page = open_page('#uranium&view=nuc&level=university')
+    assert not page.query_selector('.nzax')
+    box = page.query_selector('.nuc svg').bounding_box()
+    page.mouse.dblclick(box['x'] + box['width'] * .66, box['y'] + box['height'] * .33)
+    ticks = [t.text_content() for t in page.query_selector_all('.nzax text')]
+    assert 'N →' in ticks and any(t.isdigit() for t in ticks)
