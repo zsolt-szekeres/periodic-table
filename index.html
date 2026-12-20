@@ -49,11 +49,11 @@ header .made{font-size:14px}
 .bs h1{font-size:7mm;margin:0;font-weight:700}.bs .bsub{font-size:3.4mm;margin:.5mm 0 0;color:#444}.bs .bft{font-size:2.6mm;margin:1mm 0 0;color:#333}
 .bs .bg{flex:1;display:grid;gap:.6mm;min-height:0;margin-top:2mm}.bs .bg>*{min-height:0;min-width:0;overflow:hidden}
 .bs .bxt{border:.25mm solid #333;border-radius:.6mm;padding:.4mm .7mm;display:flex;flex-direction:column;overflow:hidden;line-height:1.05;box-sizing:border-box;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.bs .bxt.lt{color:#fff}.bs .bxt .bsy{font-weight:700;line-height:1}.bs .bxt .bn,.bs .bxt .bl,.bs .bxt .bm{white-space:nowrap;overflow:hidden}
+.bs .bxt.lt{color:#fff}.bs .brow{display:flex;justify-content:space-between;align-items:flex-start;gap:.4mm;flex:none;min-width:0}.bs .brc{display:flex;flex-direction:column;align-items:flex-end;min-width:0;overflow:hidden}.bs .br{white-space:nowrap;text-align:right;overflow:hidden;max-width:100%}.bs .brow .bz,.bs .brow .bsy{flex:none}.bs .bxt .bsy{font-weight:700;line-height:1}.bs .bxt .bn,.bs .bxt .bl,.bs .bxt .bm{white-space:nowrap;overflow:hidden}
 .bs .gh{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:2.6mm;line-height:1.1;color:#333}.bs .gh .o{font-size:2.4mm}
 .bs .pn{display:flex;align-items:center;justify-content:center;font-size:3mm;color:#333}.bs .phd{border:.25mm dashed #888;border-radius:.6mm;display:flex;align-items:center;justify-content:center;font-size:2.4mm;color:#555}
-.bs .bk{display:flex;gap:4mm;align-items:flex-start;font-size:2.6mm;color:#222;overflow:hidden}.bs .bk{height:100%}.bs .bk .kt{display:flex;gap:2mm;align-items:stretch;height:100%;flex:none}.bs .bk .kls{display:flex;flex-direction:column;padding-top:calc(.65mm);text-align:right;white-space:nowrap}.bs .bk .kls span{display:flex;align-items:center;justify-content:flex-end;flex:none;box-sizing:border-box;padding:0;margin:0;border:0;overflow:hidden;line-height:1}
-.bs .bk .kt>div:last-child{display:grid;flex:none}.bs .bk .lg{flex:1;min-width:0;font-size:2.6mm}.bs .bk .lg h2{font-size:4mm;margin:0 0 1mm}
+.bs .bk{display:flex;gap:4mm;align-items:flex-start;font-size:2.6mm;color:#222;overflow:hidden}.bs .bk{height:100%}.bs .bk .kt{display:flex;gap:2mm;align-items:stretch;height:100%;flex:none}.bs .bk .kls{display:flex;flex-direction:column;padding-top:calc(.65mm);text-align:right;white-space:nowrap}.bs .bk .krs{display:flex;flex-direction:column;padding-top:.65mm;white-space:nowrap}.bs .bk .krs span{display:flex;align-items:center;flex:none;overflow:hidden;line-height:1}.bs .bk .kls span{display:flex;align-items:center;justify-content:flex-end;flex:none;box-sizing:border-box;padding:0;margin:0;border:0;overflow:hidden;line-height:1}
+.bs .bk .kt>.ktw{display:grid;flex:none}.bs .bk .lg{flex:1;min-width:0;font-size:2.6mm}.bs .bk .lg h2{font-size:4mm;margin:0 0 1mm}
 @media print{body.bldp>*:not(#bld){display:none!important}body.bldp #bld{position:static;display:block;background:#fff}body.bldp #bld .ctl{display:none!important}body.bldp #bld .pv{padding:0;background:#fff;overflow:visible}body.bldp #bldS{transform:none!important}body.bldp .bs{box-shadow:none}}
 #tour .grip,#tour>p.tn{cursor:move;touch-action:none;user-select:none}#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
@@ -354,6 +354,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <label><span data-i>Decimals of the molar mass</span><select data-k="dec"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="t" data-i>as in the table</option></select></label>
   <label><span data-i>Extra line 1</span><select data-k="x1" class="bldX"></select></label>
   <label><span data-i>Extra line 2</span><select data-k="x2" class="bldX"></select></label></fieldset>
+ <fieldset><legend data-i>On the right side of each tile</legend>
+  <label><span data-i>Top right, beside the atomic number</span><select data-k="rt" class="bldX"></select></label>
+  <label><span data-i>Beside the symbol, upper</span><select data-k="r1" class="bldX"></select></label>
+  <label><span data-i>Beside the symbol, lower</span><select data-k="r2" class="bldX"></select></label></fieldset>
  <fieldset><legend data-i>Around the table</legend>
   <label><span data-i>Group numbers</span><select data-k="grp"><option value="both" data-i>1–18 and I.A–VIII.A</option><option value="iupac">1–18</option><option value="old">I.A–VIII.A</option><option value="none" data-i>none</option></select></label>
   <label class="ck"><input type="checkbox" data-k="per"> <span data-i>period numbers</span></label>
@@ -376,7 +380,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=795df53c"></script>
+<script src="hu.js?v=14d9148f"></script>
 <script src="about.js?v=a7f4b811"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -1800,7 +1804,7 @@ $('prGo').onclick=()=>{const o=prOpts();if(o.k==='card'||o.k==='cardb'){if(!prCa
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
 
 // Table builder: a printable table whose tiles, colouring, labels, sample tile and legend the reader chooses
-const BLD0={title:'',sub:'',foot:'',paper:'A4',view:'cat',z:true,sym:true,name:true,mass:true,dec:'2',x1:'',x2:'',grp:'both',per:true,key:true,kz:15,leg:true};
+const BLD0={title:'',sub:'',foot:'',paper:'A4',view:'cat',z:true,sym:true,name:true,mass:true,dec:'2',x1:'',x2:'',rt:'',r1:'',r2:'',grp:'both',per:true,key:true,kz:15,leg:true};
 let BLD=(()=>{try{return{...BLD0,...JSON.parse(localStorage.getItem('pt-bld')||'{}')}}catch(x){return{...BLD0}}})();
 const ROMAN=['I.A','II.A','III.B','IV.B','V.B','VI.B','VII.B','VIII.B','VIII.B','VIII.B','I.B','II.B','III.A','IV.A','V.A','VI.A','VII.A','VIII.A'];
 const vName=k=>{const b=document.querySelector(`#modes [data-m="${k}"]`);return b?b.textContent.trim():k};
@@ -1815,7 +1819,12 @@ function bldTile(e,M,sc=1){
   if(/var\(--u\)/.test(bg))bg='#fff';
   const x=k=>{if(!k||!MODES[k])return'';const v=MODES[k].val(e);return v&&v!=='—'?`<span class="bl">${esc(v)}</span>`:'<span class="bl">&nbsp;</span>'};
   const f=(k,cap,L=1.08)=>{const z=bldF(k,cap,sc);return`font-size:${z.toFixed(2)}mm;height:${(z*L).toFixed(2)}mm;line-height:${(z*L).toFixed(2)}mm;flex:none`};
-  return`<div class="bxt${cls==='lt'?' lt':''}" style="background:${bg}${sc>1?`;width:${(BG.w*sc).toFixed(1)}mm;height:${(BG.h*sc).toFixed(1)}mm`:''}">${BLD.z?`<span class="bz" style="${f(1.15,.24)}">${e.z}</span>`:''}${BLD.sym?`<span class="bsy" style="${f(2.5,.55,1)}">${e.s}</span>`:''}${BLD.name?`<span class="bn" style="${f(1,.14)}">${esc(e.name)}</span>`:''}${BLD.mass?`<span class="bm" style="${f(1.05,.17)}">${massS(e)}</span>`:''}`.replace(/<span class="bl">/g,`<span class="bl" style="${f(1.05,.17)}">`)+`${x(BLD.x1)}${x(BLD.x2)}`.replace(/<span class="bl">/g,`<span class="bl" style="${f(1.05,.17)}">`)+'</div>';
+  const R=k=>{if(!k||!MODES[k])return'';const v=MODES[k].val(e);return v&&v!=='—'?esc(v):''},rs=(k,z,room)=>{if(!k)return'';const t=R(k),fz=Math.min(z,room/Math.max(1,t.length*.56));return`<span class="br" style="font-size:${fz.toFixed(2)}mm;line-height:${(z*1.08).toFixed(2)}mm;height:${(z*1.08).toFixed(2)}mm">${t}</span>`};
+  const zf=bldF(1.15,.24,sc),sf=bldF(2.5,.55,sc),rf=Math.min(bldF(.95,.13,sc),sf/2/1.08);
+  const top=BLD.z||BLD.rt?`<div class="brow" style="height:${(zf*1.08).toFixed(2)}mm">${BLD.z?`<span class="bz" style="${f(1.15,.24)}">${e.z}</span>`:'<span></span>'}${rs(BLD.rt,zf*.9,BG.w*sc-1.6-(BLD.z?String(e.z).length*zf*.6:0))}</div>`:'';
+  const sym=BLD.sym||BLD.r1||BLD.r2?`<div class="brow" style="height:${sf.toFixed(2)}mm">${BLD.sym?`<span class="bsy" style="${f(2.5,.55,1)}">${e.s}</span>`:'<span></span>'}<span class="brc">${rs(BLD.r1,rf,BG.w*sc-1.8-(BLD.sym?e.s.length*sf*.76:0))}${rs(BLD.r2,rf,BG.w*sc-1.8-(BLD.sym?e.s.length*sf*.76:0))}</span></div>`:'';
+  const xl=k=>{if(!k||!MODES[k])return'';const v=MODES[k].val(e);return`<span class="bl" style="${f(1.05,.17)}">${v&&v!=='—'?esc(v):'&nbsp;'}</span>`};
+  return`<div class="bxt${cls==='lt'?' lt':''}" style="background:${bg}${sc>1?`;width:${(BG.w*sc).toFixed(1)}mm;height:${(BG.h*sc).toFixed(1)}mm`:''}">${top}${sym}${BLD.name?`<span class="bn" style="${f(1,.14)}">${esc(e.name)}</span>`:''}${BLD.mass?`<span class="bm" style="${f(1.05,.17)}">${massS(e)}</span>`:''}${xl(BLD.x1)}${xl(BLD.x2)}</div>`;
 }
 function bldDraw(){
   const S=$('bldS');if($('bld').hidden)return;const saved=mode;
@@ -1832,7 +1841,7 @@ function bldDraw(){
     cells.push(`<div class="phd" style="grid-column:${col(3)};grid-row:7">57–71</div><div class="phd" style="grid-column:${col(3)};grid-row:8">89–103</div>`);
     if(BLD.key||BLD.leg){
       const k=E[clamp(+BLD.kz||15,1,118)-1],ks=Math.min(2.2,(3*rowH+2*gap)/rowH*.92),lh=(k,cap,L=1.08)=>bldF(k,cap,ks)*L,lab=[BLD.z&&[tr('atomic number'),lh(1.15,.24)],BLD.sym&&[tr('symbol'),lh(2.5,.55,1)],BLD.name&&[tr('name'),lh(1,.14)],BLD.mass&&[tr('molar mass (g/mol)'),lh(1.05,.17)],BLD.x1&&[vName(BLD.x1),lh(1.05,.17)],BLD.x2&&[vName(BLD.x2),lh(1.05,.17)]].filter(Boolean);
-      cells.push(`<div class="bk" style="grid-column:${col(3)}/${col(13)};grid-row:2/5">${BLD.key?`<div class="kt"><div class="kls" style="height:${(BG.h*ks).toFixed(1)}mm">${lab.map(([l,h])=>`<span style="height:${h.toFixed(2)}mm">${esc(l)} –</span>`).join('')}</div><div>${bldTile(k,M,ks)}</div></div>`:''}${BLD.leg&&M&&M.key?`<div class="lg">${M.key()}</div>`:''}</div>`);
+      cells.push(`<div class="bk" style="grid-column:${col(3)}/${col(13)};grid-row:2/5">${BLD.key?`<div class="kt"><div class="kls" style="height:${(BG.h*ks).toFixed(1)}mm">${lab.map(([l,h])=>`<span style="height:${h.toFixed(2)}mm">${esc(l)} –</span>`).join('')}</div><div class="ktw">${bldTile(k,M,ks)}</div>${BLD.rt||BLD.r1||BLD.r2?(()=>{const zf=bldF(1.15,.24,ks),sf=bldF(2.5,.55,ks),rf=Math.min(bldF(.95,.13,ks),sf/2/1.08),sp=(t,h)=>`<span style="height:${h.toFixed(2)}mm">${t?'– '+esc(t):''}</span>`;return`<div class="krs">${(BLD.z||BLD.rt)?sp(BLD.rt&&vName(BLD.rt),zf*1.08):''}${sp(BLD.r1&&vName(BLD.r1),rf*1.08)}${sp(BLD.r2&&vName(BLD.r2),rf*1.08)}</div>`})():''}</div>`:''}${BLD.leg&&M&&M.key?`<div class="lg">${M.key()}</div>`:''}</div>`);
     }
     const W=BLD.per?'5mm ':'';
     S.innerHTML=`<div class="bs ${BLD.paper}">${BLD.title?`<h1>${esc(BLD.title)}</h1>`:''}${BLD.sub?`<p class="bsub">${esc(BLD.sub)}</p>`:''}<div class="bg" style="flex:none;gap:${gap}mm;grid-template-columns:${W}repeat(18,${colW.toFixed(2)}mm);grid-template-rows:${hr}mm repeat(7,${rowH.toFixed(2)}mm) 2mm repeat(2,${rowH.toFixed(2)}mm)">${cells.join('')}</div>${BLD.foot?`<p class="bft">${esc(BLD.foot)}</p>`:''}</div>`;

@@ -309,3 +309,12 @@ def test_table_builder(open_page):
     assert 'VIII.A' in page.inner_text('#bld .bs')
     page.keyboard.press('Escape')
     assert page.locator('#bld').is_hidden()
+
+
+def test_table_builder_right_side(open_page):
+    page = open_page('#view=cat', width=1500, height=950)
+    page.click('#bldB')
+    page.select_option('[data-k="rt"]', 'en')
+    page.select_option('[data-k="r1"]', 'mp')
+    assert page.locator('#bld .bs .br').count() > 150
+    assert 'Electronegativity' in page.inner_text('#bld .krs')
