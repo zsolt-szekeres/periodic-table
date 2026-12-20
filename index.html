@@ -1748,14 +1748,13 @@ $('prGo').onclick=()=>{const o=prOpts();if(o.k==='card'||o.k==='cardb'){if(!prCa
     document.body.classList.add('prCard');$('prd').hidden=true;const d=()=>{document.body.classList.remove('prCard');window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);setTimeout(()=>{window.print();setTimeout(d,500)},50);return}
   const c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
-$('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on);projFit()};
-// in projector mode the table is sized to fit the window under the controls, so the whole table is on the screen
+$('projB').onclick=()=>{const on=document.body.classList.toggle('proj');$('projB').setAttribute('aria-pressed',on);projFit();if(on)requestAnimationFrame(()=>scrollTo({top:$('pt').getBoundingClientRect().top+scrollY-8}))};
+// in projector mode the whole table, text and all, is scaled down to fit the window's height, and the page scrolls to it; the controls are a scroll up; its own layout stays as it is
 function projFit(){
-  const p=$('pt');if(!p)return;
-  if(!document.body.classList.contains('proj')){if(p.style.maxWidth){p.style.maxWidth=p.style.minWidth=p.style.marginInline=''}return}
-  const r=p.getBoundingClientRect();if(!r.width)return;
-  const avail=innerHeight-(r.top+scrollY)-12,par=p.parentElement.clientWidth,w=Math.max(480,Math.min(par,avail*r.width/r.height));
-  if(Math.abs(w-r.width)>2){p.style.minWidth='0';p.style.maxWidth=w+'px';p.style.marginInline='auto'}
+  const p=$('pt');if(!p)return;p.style.transform=p.style.transformOrigin=p.style.marginBottom='';
+  if(!document.body.classList.contains('proj'))return;
+  const r=p.getBoundingClientRect(),avail=innerHeight-16;
+  if(r.height>avail&&avail>160){const z=avail/r.height;p.style.transformOrigin='top center';p.style.transform=`scale(${z.toFixed(4)})`;p.style.marginBottom=-(r.height*(1-z)).toFixed(1)+'px'}
 }
 {let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;projFit()})};addEventListener('resize',f);new ResizeObserver(f).observe($('pt'))}
 // inside a Claude artifact a page may only save through its downloads capability; elsewhere a plain link does it
