@@ -131,8 +131,10 @@ def test_textbook_quick_wins(open_page):
     assert '%' in v
     page = open_page('#view=flame', 'hu')
     assert page.text_content('#pt .tile[data-z="3"] .v') == 'kárminvörös'
-    assert page.text_content('.lens') == 'Egy atom tulajdonsága'
+    assert not page.query_selector('.lens')
     assert page.is_visible('.ax[data-g="13"] .rn')
+    page = open_page('#view=ie', 'hu')
+    assert page.text_content('.lens') == 'Egy atom tulajdonsága'
     page = open_page('#view=dens')
     assert 'substance' in page.text_content('.lens') and not page.is_visible('.ax[data-g="13"] .rn')
     page = open_page('#view=cat')
@@ -186,3 +188,20 @@ def test_four_mystery_elements(open_page):
     for z in (2, 10, 18, 36):
         page.click(f'#pt .tile[data-z="{z}"]')
     assert 'X = ' in page.text_content('.pzf')
+
+
+def test_flame_tiers_and_emitters(open_page):
+    page = open_page('#view=flame')
+    v = lambda z: page.text_content(f'#pt .tile[data-z="{z}"] .v')
+    assert v(5) == 'bright green' and v(49) == '' and v(82) == ''
+    assert 'ions of the salt' not in page.text_content('main')
+    page = open_page('#view=flame&level=core')
+    assert v(49) == 'indigo blue' and v(81) == 'pure green' and v(82) == ''
+    assert 'neutral atoms' in page.text_content('main')
+    page = open_page('#view=flame&level=higher')
+    page.check('#flAll')
+    page.wait_for_timeout(400)
+    assert v(82) == 'pale green' and 'tests=all' in page.url
+    assert 'electronvolt' in page.text_content('main')
+    page = open_page('#copper&view=flame&level=core')
+    assert 'CuCl' in page.text_content('#info')

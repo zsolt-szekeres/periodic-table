@@ -69,6 +69,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 .sng{width:100%;max-width:420px;color:var(--ink)}.sng circle{fill:currentColor}.sng text{font-size:10px}
 .nlab text{fill:#111!important;opacity:1;font-size-adjust:none;pointer-events:none;font-family:Figtree,Arial,sans-serif}.nlab text.lw{fill:#fff!important}.nzr{align-items:center;gap:6px;margin:4px 0}.nzr .note{margin:0}.nuc svg{user-select:none;-webkit-user-select:none}
 .nzb{fill:var(--bg)}.nzax text{fill:var(--ink);font-family:Figtree,Arial,sans-serif;pointer-events:none}.nzax{pointer-events:none}
+.chip.fh{background-image:repeating-linear-gradient(135deg,transparent 0 6px,#ffffff99 6px 9px)}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
 @media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.srcl,#key2{display:none!important}
@@ -333,8 +334,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=28e553f5"></script>
-<script src="about.js?v=b8507a19"></script>
+<script src="hu.js?v=2a03bd6e"></script>
+<script src="about.js?v=a3cfc5d0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -478,7 +479,19 @@ Ts,Tennessine,[294],h,,,,,2010
 Og,Oganesson,[294],g,,,,,2002`;
 
 // flame test colours as school textbooks give them (grade 7 shows Li, Na, K, Ca, Ba and Cu)
-const FLAME={Li:['#d01c3c','crimson'],Na:['#f2a20c','yellow'],K:['#a27ad6','lilac'],Rb:['#b5326e','red-violet'],Cs:['#6a5acd','blue-violet'],Ca:['#e2542a','brick red'],Sr:['#e0102f','crimson'],Ba:['#8fc43a','pale green'],Cu:['#16a89a','blue-green']};
+// flame tests: [colour, name, tier, what gives the light, wavelengths, condition]. Tier 1: the school tests; 2: reliable but toxic, from level 2;
+// 3: faint or special tests from Brush & Penfield's mineral tables, from level 3 when switched on
+const FLAME={Li:['#d01c3c','crimson',1,'lithium atoms','670.8 nm',''],Na:['#f2a20c','yellow',1,'sodium atoms','589.0 and 589.6 nm','so strong that a trace of sodium hides the other colours'],
+  K:['#a27ad6','lilac',1,'potassium atoms','violet near 404 nm, deep red 766–770 nm','view it through cobalt-blue glass, which holds back the yellow of sodium'],Rb:['#b5326e','red-violet',1,'rubidium atoms','violet near 420 nm, deep red 780–795 nm',''],
+  Cs:['#6a5acd','blue-violet',1,'caesium atoms','455.5 and 459.3 nm',''],Ca:['#e2542a','brick red',1,'calcium atoms and CaOH, CaCl molecules','orange-red, 600–650 nm','clearer after dipping in hydrochloric acid'],
+  Sr:['#e0102f','crimson',1,'strontium atoms and SrOH, SrCl molecules','red, 600–690 nm','the red of fireworks'],Ba:['#8fc43a','pale green',1,'barium ions (Ba⁺), atoms and BaCl molecules','green, 505–535 nm',''],
+  Cu:['#16a89a','green, blue with chloride',1,'copper atoms and CuOH molecules (green); CuCl molecules (blue)','green 510–522 nm; blue 420–490 nm','with chloride, from hydrochloric acid or in the Beilstein test for organic halogen compounds, the flame turns blue'],
+  B:['#2fbf4a','bright green',1,'BO₂ molecules','bands near 518 and 546 nm','needs a volatile borate: boric acid with methanol and a drop of sulfuric acid; methanol catches fire easily'],
+  In:['#3d4fd0','indigo blue',2,'indium atoms','451.1 nm','the element is named after this line'],Tl:['#2eb84a','pure green',2,'thallium atoms','535.0 nm','named after this line (Greek thallos, green shoot); thallium salts are very poisonous'],
+  Pb:['#cfe3b8','pale green',3,'','','weak, not decisive; lead spoils a platinum wire'],As:['#8fb4e8','blue',3,'','','with a garlic smell; arsenic fumes are poisonous'],Sb:['#cfe3b8','pale green',3,'','','weak, not decisive'],
+  Se:['#4aa3e0','azure blue',3,'','','with a smell of rotten radish; poisonous'],Te:['#cfe3b8','pale green',3,'','','weak, not decisive'],Mo:['#c8d86a','yellowish green',3,'','','from the oxide or sulfide'],P:['#9fd6c4','pale bluish green',3,'','','from phosphates; not decisive']};
+let flameAll=false;const flameOK=s=>{const f=FLAME[s];return!!f&&(f[2]===1||f[2]===2&&level>1||f[2]===3&&level>2&&flameAll)};
+
 // elements the human body needs: metals after Zoroddu et al. 2019; the last group is debated or needed only by some living things
 const LIFE={core:['Building blocks of biomolecules','#2f7de1','H C N O P S'],bulk:['Major minerals, ions of body fluids','#1aa37a','Na K Mg Ca Cl'],trace:['Essential trace elements','#e0a21b','Fe Zn Cu Mn Mo Co I Se'],maybe:['Debated, or needed only by some living things','#b9a7e0','Cr Ni V B Si F Br']},LIFEOF={};
 for(const k in LIFE)for(const s of LIFE[k][2].split(' '))LIFEOF[s]=k;
@@ -565,7 +578,7 @@ let stoOpen=false,level=1; // the page always opens at the beginner level, unles
 const need=m=>MINLV[m]||1;
 // a chemistry question in the legend that opens the matching chart in Patterns
 // a property of one atom, or of the element as a substance: textbooks print the two tables apart
-const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:'a',eta:'a',pol:'a',rel:'a',exc:'a',iso:'a',hl:'a',nuc:'a',mass:'a',flame:'a',
+const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:'a',eta:'a',pol:'a',rel:'a',exc:'a',iso:'a',hl:'a',nuc:'a',mass:'a',
   photo:'b',look:'b',state:'b',mp:'b',bp:'b',dens:'b',ltype:'b',lat:'b',vol:'b',met:'b',cond:'b',mag:'b',mohs:'b',cp:'b',redox:'b'};
 const lensLine=()=>!LENS[mode]?'':`<p class="lens lens-${LENS[mode]}">${tr(LENS[mode]==='a'?'A property of a single atom':'A property of the element as a substance, made of very many atoms')}</p>`;
 const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:16,iso:17};
@@ -780,8 +793,12 @@ const MODES={
     val:e=>AQ[e.s]?AQ[e.s].map(x=>x[0]).join(' '):AQ0[e.s]?tr('colourless'):''},
   life:{key:()=>`<h2>${tr('Elements of life')}</h2><div class="chips">${Object.values(LIFE).map(([n,c])=>`<span class="chip" style="background:${c};color:#fff">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The human body needs about 20 elements. The first two groups make up more than 99% of its mass; the trace elements are needed in milligrams a day or less, but without them enzymes and hormones fail.')}</p>`,
     col:e=>LIFEOF[e.s]?LIFE[LIFEOF[e.s]][1]:null,val:e=>LIFEOF[e.s]?tr({core:'core',bulk:'major',trace:'trace element',maybe:'debated'}[LIFEOF[e.s]]):''},
-  flame:{key:()=>`<h2>${tr('Flame colour')}</h2><div class="chips">${Object.entries(FLAME).map(([s,[c,n]])=>`<span class="chip" style="background:${c};color:${inkOn(c)}">${s}: ${tr(n)}</span>`).join('')}</div><p class="note">${tr('Hold a little of a salt of the element in a colourless flame. The heat lifts electrons to higher shells; as they fall back, each element gives out light of its own colours. Fireworks get their colours the same way.')}</p>`,
-    col:e=>FLAME[e.s]?FLAME[e.s][0]:null,val:e=>FLAME[e.s]?tr(FLAME[e.s][1]):''},
+  flame:{key:()=>`<h2>${tr('Flame colour')}</h2><div class="chips">${Object.entries(FLAME).filter(([s])=>flameOK(s)).map(([s,[c,n,tier]])=>`<span class="chip${tier===3?' fh':''}" style="background:${c};color:${inkOn(c)}">${s}: ${tr(n)}</span>`).join('')}</div>
+    <p class="note">${tr('Hold a little of a salt of the element in a colourless flame and the flame takes on a colour of its own: the basis of flame tests and of fireworks. Boron colours the flame only as a volatile borate. The yellow of sodium is so strong that a trace of it hides the other colours.')}</p>
+    ${level>1?`<p class="note">${tr('The light does not come from the ions of the salt. In the hot flame they turn into neutral atoms (lithium, sodium, potassium, rubidium, caesium, indium, thallium) or into short-lived small molecules such as CaOH, SrCl, BaCl, CuCl or BO₂. Electrons lifted by the heat fall back and give off light of set colours. That is why copper burns green on its own but blue with chloride. Indium and thallium are named after their flame lines; thallium is too poisonous for school.')}</p>`:''}
+    ${level>2?`<label class="note"><input type="checkbox" id="flAll" ${flameAll?'checked':''}> ${tr('Show faint and special tests (hatched): lead, arsenic, antimony, selenium, tellurium, molybdenum, phosphorus')}</label>
+    <p class="note">${tr('Why do so few elements colour a flame? At about 1800 K, every extra electronvolt of excitation energy makes excited atoms some 600 times rarer. The yellow line of sodium needs 2.1 eV, the violet line of potassium 3.1 eV, so potassium glows several hundred times more weakly. Magnesium, beryllium, zinc and mercury atoms need 4–6 eV, ultraviolet light: their flames stay colourless. The white light of burning magnesium and the sparks of aluminium, iron or titanium in fireworks come from glowing hot particles, not from a flame colour; noble gases need an electric discharge, as in neon lights.')} <a href="#view=exc&level=university">${tr('Excitation energies →')}</a></p>`:''}`,
+    col:e=>{if(!flameOK(e.s))return null;const[c,,tier]=FLAME[e.s];return tier===3?`repeating-linear-gradient(135deg,${c} 0 6px,#ffffff 6px 9px)`:c},dot:e=>flameOK(e.s)?FLAME[e.s][0]:null,val:e=>flameOK(e.s)?tr(FLAME[e.s][1]):''},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; hot solids and liquids glow. Hatched: never seen in bulk, or state not known.')}</p>`,
     tile:e=>lookBg(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
   ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tiles list the common states; a star means rarer ones are known too, shown in the panel. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
@@ -1008,6 +1025,7 @@ function drawKey(){
   key.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{magF=magF===b.dataset.g?null:b.dataset.g;drawKey();paint()});
   key.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hazF=hazF===b.dataset.h?null:b.dataset.h;drawKey();paint()});
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
+  const fa=$('flAll');if(fa)fa.onchange=()=>{flameAll=fa.checked;drawKey();paint();sync()};
   key.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{crustA=b.dataset.ca==='1';drawKey();paint();sync()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;drawKey();paint()});
   fitKey();
@@ -1416,6 +1434,7 @@ function show(){
    <dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
    <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
+   ${flameOK(e.s)?`<dt>${tr('Flame colour')}</dt><dd>${tr(FLAME[e.s][1])}${level>1&&FLAME[e.s][3]?` · ${tr(FLAME[e.s][3])}, ${tr(FLAME[e.s][4])}`:''}${FLAME[e.s][5]?`<br><small>${tr(FLAME[e.s][5])}</small>`:''}</dd>`:''}
    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}
    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}</dd>
    <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}</dd>
@@ -1572,6 +1591,7 @@ function toHash(){
   if(shape!=='18')o.push('shape='+shape);
   if(mode==='year')o.push('year='+YEAR);
   if(mode==='crust'&&crustA)o.push('by=atoms');
+  if(mode==='flame'&&flameAll)o.push('tests=all');
   if(f!=null)o.push('only='+f);
   if(mode==='iso'&&isoAll)o.push('all=1');
   o.push(...QU.hash(mode),...AN.hash(mode));
@@ -1606,7 +1626,7 @@ function fromHash(){
     }
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
-  crustA=P.by==='atoms';
+  crustA=P.by==='atoms';flameAll=P.tests==='all';
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
   shape=['32','janet','short'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
