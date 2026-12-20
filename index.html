@@ -356,7 +356,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=3b4c1285"></script>
+<script src="tours.js?v=3c791f8d"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
 <script src="nuclides.js?v=710072ff"></script>
 <script src="analysis.js?v=b9683e11"></script>
@@ -714,7 +714,7 @@ function lookNote(e,t){
 // a second form of the element in the tile's corner, where it looks clearly different: [name, colour word(s), colours by phase, phase at t or null]
 const LOOK2={C:['diamond','colourless, transparent',['#e6eef4'],(e,t)=>t<e.mp?'solid':null],
   B:['amorphous boron','brown-black powder',['#6b4a2e'],(e,t)=>t<e.mp?'solid':null],
-  O:['ozone (O₃)',['violet-black','dark blue','pale blue'],['#2b2140','#1f3f9a','#9fbde8'],(e,t)=>t<81?'solid':t<161?'liquid':'gas'],
+  O:['ozone (O₃)',['violet-black','dark blue','pale blue'],['#2b2140','#1f3f9a','#b9cfee'],(e,t)=>t<81?'solid':t<161?'liquid':'gas'],
   P:['red phosphorus','dark red',['#9e2b28'],(e,t)=>t<689?'solid':null,[['violet phosphorus','purple','#5b3a78'],['black phosphorus','black','#232427']]],
   As:['yellow arsenic','yellow',['#e6d36c'],(e,t)=>t<543?'solid':null],
   Se:['red selenium (α, monoclinic)','brick red',['#a8322c'],(e,t)=>t<e.mp?'solid':null,[['glassy selenium','black','#1d1b1d']]],
@@ -726,7 +726,7 @@ function corner(e,t){
 }
 function lookTile(e,t){
   const b=lookBg(e,t),k=corner(e,t);if(!k)return b;
-  const col=k.ph==='gas'?`rgb(${k.c.join(' ')} / .6)`:rgb(k.c);
+  const col=k.ph==='gas'?`rgb(${k.c.join(' ')} / .3)`:rgb(k.c);
   return{...b,bg:`linear-gradient(to top right,transparent 71%,#0005 71% 72.5%,${col} 72.5%),${b.bg}`};
 }
 const lookTip=e=>{if(mode!=='look')return'';const k=corner(e,T);return k?`<span>${tr('Corner: {0}, {1} ({2})',tr(k.f),tr(k.w),tr(k.ph))}</span>`:''};
@@ -734,7 +734,7 @@ const lookTip=e=>{if(mode!=='look')return'';const k=corner(e,T);return k?`<span>
 function lookForms(e,t){
   const F=LOOK2[e.s];if(!F||e.cs==='?')return'';const sw=c=>`<span class="sw" style="background:${c}"></span>`,L=looks(e,t),k=corner(e,t);
   const main=FORM[e.s]&&FORM[e.s][0]?tr(FORM[e.s][0]):e.name;
-  const rows=[`${L.c?sw(rgb(L.c)):''}${main}: ${tr(L.ph)}`,k?`${sw(k.ph==='gas'?`rgb(${k.c.join(' ')} / .6)`:rgb(k.c))}${tr(k.f)}: ${tr(k.w)}, ${tr(k.ph)}`:`${tr(F[0])}: ${tr('not stable at this temperature, or turned into another form')}`,...(F[4]||[]).map(([n,w,c])=>`${sw(c)}${tr(n)}: ${tr(w)}`)];
+  const rows=[`${L.c?sw(rgb(L.c)):''}${main}: ${tr(L.ph)}`,k?`${sw(k.ph==='gas'?`rgb(${k.c.join(' ')} / .5)`:rgb(k.c))}${tr(k.f)}: ${tr(k.w)}, ${tr(k.ph)}`:`${tr(F[0])}: ${tr('not stable at this temperature, or turned into another form')}`,...(F[4]||[]).map(([n,w,c])=>`${sw(c)}${tr(n)}: ${tr(w)}`)];
   return`<p class="note"><b>${tr('The forms compared')}</b><br>${rows.join('<br>')}</p>`;
 }
 // what an element looks like at temperature t
