@@ -67,7 +67,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 .qpr{display:grid;gap:8px}.qpr>div>small{display:block;color:var(--mute);margin-bottom:2px}
 #pt.short .tile.sfB .z,#pt.short .tile.sfB .s,#pt.short .tile.sfB .v{text-align:right}#pt.short .tile.sfB{background-clip:padding-box}#pt.short .sfh{font-weight:700}
 .sng{width:100%;max-width:420px;color:var(--ink)}.sng circle{fill:currentColor}.sng text{font-size:10px}
-.nlab text{fill:#111!important;opacity:1;font-size-adjust:none;pointer-events:none;font-family:Figtree,Arial,sans-serif}.nlab text.lw{fill:#fff!important}.nzr{align-items:center;gap:6px;margin:4px 0}.nzr .note{margin:0}.nuc svg{user-select:none;-webkit-user-select:none}
+.nlab text{fill:#111!important;opacity:1;font-size-adjust:none;pointer-events:none;font-family:Figtree,Arial,sans-serif}.nlab text.lw{fill:#fff!important}.nlab text.lb{fill:var(--bg)!important}.nzr{align-items:center;gap:6px;margin:4px 0}.nzr .note{margin:0}.nuc svg{user-select:none;-webkit-user-select:none}
 .nzb{fill:var(--bg)}.nzax text{fill:var(--ink);font-family:Figtree,Arial,sans-serif;pointer-events:none}.nzax{pointer-events:none}
 .chip.fh{background-image:repeating-linear-gradient(135deg,transparent 0 6px,#ffffff99 6px 9px)}
 .ponly{display:none}
@@ -271,6 +271,9 @@ header{padding:14px 16px 6px;gap:8px 16px;align-items:center}header>div:first-ch
 .bar0{padding:4px 16px 6px}#mgt{display:flex;flex-wrap:nowrap;justify-content:space-between;border-radius:12px 12px 0 0;padding-bottom:0}#mgt button{flex:1 1 auto;white-space:nowrap;padding:0 5px;color:var(--mute);border-radius:0;border-bottom:2px solid var(--line)}#mgt button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 #modes{display:block;padding:4px;border-radius:0 0 12px 12px}.mg{display:none;padding:0;margin:0;border:0}.mg.on{display:block}.mg>span{display:none}.mg>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mg button{flex:none;white-space:nowrap}
 main{padding:6px 16px 28px;gap:16px}#pt,#trend{min-width:680px}.tile{padding:3px}.wrap{padding:4px 0 8px}#trend{margin-top:14px}#credits,#about{padding-left:16px;padding-right:16px}}
+/* wide screens: the same two rows as on tablets, main groups as tabs and the chosen group's views below */
+@media(min-width:1401px){#mgt{display:flex;flex-wrap:nowrap;justify-content:space-between;border-radius:12px 12px 0 0;padding-bottom:0}#mgt button{flex:1 1 auto;white-space:nowrap;padding:0 5px;color:var(--mute);border-radius:0;border-bottom:2px solid var(--line)}#mgt button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+#modes{display:block;padding:4px;border-radius:0 0 12px 12px}.mg{display:none;padding:0;margin:0;border:0}.mg.on{display:block}.mg>span{display:none}.mg>div{flex-wrap:wrap}.mg button{flex:none;white-space:nowrap}}
 @media(min-width:1080px) and (max-width:1400px){main{grid-template-columns:minmax(0,1fr) clamp(320px,30vw,400px)}aside{padding:16px}.sn{top:-16px;margin:0 -16px;padding:2px 6px}.sn button{padding:0 3px}header .made{order:3;width:100%}.tools{justify-content:flex-end}.tools #q{flex:0 1 230px}}
 @media(min-width:701px) and (max-width:1079px){header .made{flex:1 1 300px}.tools{width:100%;flex-wrap:wrap}.tools #q{flex:1 1 200px}.wrap{display:contents}#ana{order:0;margin:0}#pt{order:1}#trend{order:3;margin-top:4px}
 aside{order:2;position:sticky;top:8px;height:max(460px,calc(100vh - 56vw - 60px));height:max(460px,calc(100dvh - 56vw - 60px));max-height:none;overscroll-behavior:auto;align-content:start;grid-auto-rows:max-content}
@@ -287,7 +290,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <p data-i>118 elements. Click one for its details, or recolour the table to see a trend.</p>
     <p class="made"><button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
-  <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
+  <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div><div class="seg" id="theme" role="group" aria-label="Colour theme"><button data-th="" data-i title="Follow the device">Auto</button><button data-th="light" data-i>Light</button><button data-th="dark" data-i>Dark</button></div>
   <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Starter</button><button data-lv="2" data-i>Core</button><button data-lv="3" data-i>Advanced</button><button data-lv="4" data-i>University</button></div>
   <button type="button" class="sm" id="tourB" data-i>Guided tours</button><button type="button" class="sm" id="pzB" data-i>Puzzles</button>
   <button type="button" class="sm" id="share" data-i>Copy link</button><button type="button" class="sm" id="prB" aria-expanded="false" aria-controls="prd" data-i>Print / SVG</button><button type="button" class="sm" id="projB" aria-pressed="false" data-i>Projector</button>
@@ -297,12 +300,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div class="bar0">
   <div class="seg" id="mgt" role="tablist"></div>
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="flame" data-i>Flame colour</button><button data-m="aq" data-i>Ions in water</button><button data-m="haz" data-i>Hazard</button><button data-m="story" data-i>Story</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="flame" data-i>Flame colour</button><button data-m="aq" data-i>Ions in water</button><button data-m="haz" data-i>Hazard</button><button data-m="story" data-i>Story</button><button data-m="price" data-i>Price</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal structure</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="lewis" data-i>Lewis symbols</button><button data-m="ox" data-i>Oxidation states</button><button data-m="oxa" data-i>Oxide character</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="life" data-i>Elements of life</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg6"><span id="mg6" data-i>Economy</span><div><button data-m="price" data-i>Price, Dec 2026</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button><button data-m="nuc" data-i>Chart of nuclides</button></div></div>
   </div>
@@ -334,7 +336,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=61ffa39e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=85faa8ed"></script>
+<script src="hu.js?v=9c188cd0"></script>
 <script src="about.js?v=a3cfc5d0"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -355,7 +357,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="similar.js?v=58584670"></script>
 <script src="tours.js?v=f11aca8f"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
-<script src="nuclides.js?v=27a097a2"></script>
+<script src="nuclides.js?v=c671e39e"></script>
 <script src="analysis.js?v=b9683e11"></script>
 <script>
 {
@@ -573,7 +575,7 @@ const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 // four levels: 1 starter (grades 7-8), 2 core (grades 9-10), 3 advanced (grades 11-12, advanced school-leaving exam), 4 university
-const LEVELS=['starter','core','higher','university'],OLDLV={beginner:1,intermediate:3,advanced:4},MINLV={aq:2,nuc:4,oxa:2,scat:2,bond:3,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,cond:2,iso:2,hl:2,spin:2,blk:2,exc:4,rel:4,pol:4};
+const LEVELS=['starter','core','higher','university'],OLDLV={beginner:1,intermediate:3,advanced:4},MINLV={price:3,aq:2,nuc:4,oxa:2,scat:2,bond:3,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,cond:2,iso:2,hl:2,spin:2,blk:2,exc:4,rel:4,pol:4};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 // a chemistry question in the legend that opens the matching chart in Patterns
@@ -915,8 +917,9 @@ function bioFig(e){
   const B=window.BIO;if(!B)return'';const s=B.src[e.s]||[];
   return`<div class="bio"><h4>${tr('In the living world')} ${s.length?`<small class="mk0 ok">${tr('main claim sourced')}</small>`:mark(0)}</h4><p>${(B[lang][e.s]||B[lang]['=']).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0')}${s.length?` <small>${tr('Sources')}: ${s.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(', ')}</small>`:''}</p></div>`;
 }
+// prices and the economy of an element are shown from the advanced level up
 function econFig(e){
-  const C=window.ECON&&window.ECON[lang];if(!C)return'';const t=C[e.s]||'=',p=pr(e);
+  const C=window.ECON&&window.ECON[lang];if(!C||level<3)return'';const t=C[e.s]||'=',p=pr(e);
   return`<div class="eco"><h4>${tr('Economy')}</h4><p>${t==='='?C['=']:t}</p>${p?`<p><b>${tr('Price')}: ${prNow(p)?'':'~'}${priceL(p[0])}</b> (${tr(p[1])}, ${prSrc(p[2],p[7])}, ${prD(p[3])}). ${p[4]?tr('Inside China: {0}.',priceL(p[4]))+' ':''}${p[lang==='hu'?6:5]}</p>`:''}</div>`;
 }
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
@@ -1393,7 +1396,7 @@ function plainProps(e){
   else{if(e.mp!=null)add('Melts at',C(e.mp)+est('mp'),tr(e.mp<90?'colder than liquid nitrogen':e.mp<273?'below the freezing point of water':e.mp<373?'cooler than boiling water':e.mp<700?'a kitchen oven or a little more is enough':e.mp<1400?'a hot fire can melt it':e.mp<2200?'needs a furnace':'among the hardest to melt'));
    if(e.bp!=null)add('Boils at',C(e.bp)+est('bp'))}
   if(e.d!=null){const x=e.d;add('Density',x<.01?tr('{0} g per litre',dec(+(x*1000).toPrecision(3))):fmtD(x)+' g/cm³',x<.01?tr(x<.0011?'a gas lighter than air':x<.00135?'a gas about as heavy as air':'a gas heavier than air'):x<.98?tr(e.cat==='a'?'it would float on water, if it did not react with it at once':'it would float on water'):tr('{0} times as heavy as the same amount of water',dec(x<10?x.toFixed(1):String(Math.round(x)))))}
-  if(pr(e))add('Price',priceRow(e));
+  if(pr(e)&&level>2)add('Price',priceRow(e));
   if(e.mohs!=null)add('Hardness (Mohs)',mohsS(e),tr(e.s==='C'?'graphite marks paper, diamond scratches everything':e.mohs<=.6?'a knife cuts it like cold butter':e.mohs<2.5?'a fingernail can scratch it':e.mohs<5.5?'a steel knife can scratch it':e.mohs<7?'it can scratch glass':'it scratches glass with ease'));
   if(e.rhoF||e.rho)add('Conducts electricity',tr(e.rho?(e.rho<30?'very well':e.rho<250?'yes':'aetplc'.includes(e.cat)?'yes, but poorly for a metal':'yes, but less well than metals'):e.rhoF==='s'?'a little (semiconductor)':'no'));
   if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
@@ -1449,7 +1452,7 @@ function show(){
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
    <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>
-   <dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>
+   ${level>2?`<dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>`:''}
    <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
    <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[magAt(e)][0]).toLowerCase()+' '+tr('at {0} K',dec(Math.round(T))):'—'}${magN(e)}</dd>
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
@@ -1965,11 +1968,17 @@ function setLang(l){
   $('abt').innerHTML=(window.ABOUT||{})[lang]||'';
   levelUI();$('level').setAttribute('aria-label',tr('Level of detail'));
   q.placeholder=tr('Name, symbol or number');q.setAttribute('aria-label',tr('Search elements'));
-  pt.setAttribute('aria-label',tr('Periodic table'));$('modes').setAttribute('aria-label',tr('Colour by'));$('lang').setAttribute('aria-label',tr('Language'));
+  pt.setAttribute('aria-label',tr('Periodic table'));$('modes').setAttribute('aria-label',tr('Colour by'));$('lang').setAttribute('aria-label',tr('Language'));$('theme').setAttribute('aria-label',tr('Colour theme'));for(const b of $('theme').children)b.title=b.dataset.th?'':tr('Follow the device');
   for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang);
   $('cl').innerHTML=E.flatMap(e=>(PH[e.s]||[]).map(p=>`<li>${e.name}: ${esc(capt(e,p))}. <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(tr(p.by))}, ${esc(tr(p.lic))}</a></li>`)).join('');
   drawKey();paint();show();tourDraw();
 }
+// colour theme: auto follows the device; light or dark is remembered in this browser. Drawings that read colours are redrawn
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};window.isDark=isDark;
+function setTheme(th,init){if(th)document.documentElement.dataset.theme=th;else delete document.documentElement.dataset.theme;for(const b of $('theme').children)b.setAttribute('aria-pressed',b.dataset.th===(th||''));if(init)return;
+  try{latDraw()}catch(x){}dispatchEvent(new Event('resize'));try{if(mode==='nuc'){drawKey();paint()}}catch(x){}}
+$('theme').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{if(b.dataset.th)localStorage.setItem('pt-theme',b.dataset.th);else localStorage.removeItem('pt-theme')}catch(x){}setTheme(b.dataset.th)});
+try{setTheme(localStorage.getItem('pt-theme')||'',1)}catch(x){setTheme('',1)}
 $('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l)}catch(x){}setLang(b.dataset.l)});
 fromHash();if(need(mode)>level)mode='cat';setLang(lang);
 }

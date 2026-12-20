@@ -96,13 +96,15 @@ def test_four_levels_and_old_links(open_page):
     page = open_page('#iron&view=cat&level=intermediate')
     assert page.get_attribute('#level [data-lv="3"]', 'aria-pressed') == 'true'
     page = open_page('#iron&view=cat&level=core')
-    assert page.is_hidden('[data-m="lat"]') and page.is_visible('[data-m="ox"]')
+    hid = lambda m: page.evaluate(f"document.querySelector('[data-m=\"{m}\"]').hidden")
+    assert hid('lat') and not hid('ox')
     assert 'Electron affinity' not in page.inner_text('#info')
     page = open_page('#iron&view=cat&level=higher')
-    assert page.is_visible('[data-m="lat"]') and page.is_hidden('[data-m="rel"]')
+    hid = lambda m: page.evaluate(f"document.querySelector('[data-m=\"{m}\"]').hidden")
+    assert not hid('lat') and hid('rel')
     assert 'Electron affinity' in page.inner_text('#info')
     page = open_page('#iron&view=cat&level=university', 'hu')
-    assert page.is_visible('[data-m="rel"]')
+    assert not page.evaluate("document.querySelector('[data-m=\"rel\"]').hidden")
     assert 'Egyetem' in page.get_attribute('#level [data-lv="4"]', 'title')
 
 

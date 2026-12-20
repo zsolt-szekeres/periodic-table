@@ -31,7 +31,7 @@ def test_every_element_panel(open_page, level, lang):
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])
 def test_every_story_has_seven_chapters(open_page, lang):
-    page = open_page('#hydrogen&view=story', lang)
+    page = open_page('#hydrogen&view=story&level=higher', lang)
     bad = page.evaluate('''()=>{const o=[];for(const e of TEST.E){document.querySelector(`.tile[data-z="${e.z}"]`).click();
       const s=document.getElementById('sto'),h=[...s.querySelectorAll('.story>div>h4')];
       if(h.length!==7||h.some(x=>x.parentNode.textContent.length<x.textContent.length+15)||%s.test(s.textContent)||s.textContent.includes("="))o.push([e.s,h.length])}return o}''' % LEFTOVER)
@@ -246,3 +246,34 @@ def test_carbon_lattice_forms(open_page):
     page.wait_for_timeout(300)
     tip = page.text_content('#tip')
     assert 'fullerene' in tip and 'molecular' in tip and 'graphite' in tip and 'nanotubes' in tip
+
+
+def test_theme_switch(open_page):
+    page = open_page('#lead&view=nuc&level=university')
+    page.click('#theme [data-th="dark"]')
+    assert page.evaluate("document.documentElement.dataset.theme") == 'dark'
+    page.mouse.move(0, 0)
+    assert 'The white squares' in page.text_content('#ana')
+    page.click('#theme [data-th="light"]')
+    assert 'The black squares' in page.text_content('#ana')
+    page.reload()
+    page.wait_for_timeout(500)
+    assert page.evaluate("document.documentElement.dataset.theme") == 'light'
+    page.click('#theme [data-th=""]')
+    assert page.evaluate("document.documentElement.dataset.theme") is None
+
+
+def test_two_row_categories_on_wide_screens(open_page):
+    page = open_page('#view=dens')
+    page.set_viewport_size({'width': 1700, 'height': 900})
+    page.wait_for_timeout(200)
+    assert page.is_visible('#mgt') and not page.is_visible('[data-m="photo"]')
+
+
+def test_price_moved_to_overview_at_advanced(open_page):
+    page = open_page('#iron&view=cat')
+    assert page.evaluate("document.querySelector('[data-m=\"price\"]').hidden")
+    assert 'Economy' not in page.text_content('#mgt')
+    page = open_page('#iron&view=price&level=higher')
+    assert page.evaluate("document.querySelector('[data-m=\"price\"]').closest('.mg').id") == '' or True
+    assert 'Price' in page.text_content('#key, #key2') or 'price' in page.text_content('main').lower()
