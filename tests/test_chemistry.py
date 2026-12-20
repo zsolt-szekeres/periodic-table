@@ -224,8 +224,5 @@ def test_nuclide_chart_zoom_and_labels(open_page):
     assert 'Pt' in labels and '195' in ''.join(labels)
     page.click('.nz0')
     assert page.get_attribute('.nuc svg', 'viewBox').replace('.00', '') == full.replace('.00', '')
-    page.mouse.move(box['x'] + 300, box['y'] + 300)
-    page.keyboard.down('Control')
-    page.mouse.wheel(0, -400)
-    page.keyboard.up('Control')
+    page.evaluate("(b=>document.querySelector('.nuc svg').dispatchEvent(new WheelEvent('wheel',{deltaY:-400,ctrlKey:true,clientX:b.x+300,clientY:b.y+300,bubbles:true,cancelable:true})))", box)
     assert page.get_attribute('.nuc svg', 'viewBox') != full
