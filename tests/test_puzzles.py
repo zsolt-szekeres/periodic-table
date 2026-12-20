@@ -238,3 +238,14 @@ def test_expanded_banks(open_page):
         assert q.count('→') == 7
         periods.add(q.split('period ')[1][0])
     assert len(periods) >= 2
+
+
+def test_subshell_puzzle(open_page):
+    page = open_page('#view=cat&level=core')
+    page.click('#pzB')
+    for _ in range(10):
+        page.click('#pzt-sub')
+        assert page.inner_text('#pz .pzq').strip()
+    page.click('#pzS')
+    assert page.inner_text('#pz .pzf').strip()
+    assert page.locator('.tile.pzok').count() >= 1

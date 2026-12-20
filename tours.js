@@ -376,8 +376,8 @@ window.TOURS=[
    },
    {
     "h": "#hydrogen&view=cat",
-    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Orbitals: the quantum atom”, at the next level, continues from here.",
-    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A következő szinten az „Atompályák: a kvantumos atom” túra innen folytatja."
+    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. At the next level, the tour “Shells and subshells: how do we know?” shows how the shells were found to split; the orbitals themselves come in “Orbitals: the quantum atom”, at the advanced level.",
+    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A következő szinten a „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról az emelt szintű „Atompályák: a kvantumos atom” túra szól."
    }
   ],
   "qs": [
@@ -746,6 +746,90 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "en": "Shells and subshells: how do we know?",
+  "hu": "Héjak és alhéjak: honnan tudjuk?",
+  "steps": [
+   {
+    "h": "#sodium&view=flame&level=core",
+    "en": "The letters s, p, d and f are older than any picture of the atom. In the 1870s and 1880s George Liveing and James Dewar sorted the spectral lines of the alkali metals into series and called them principal, sharp and diffuse; in 1907 Arno Bergmann found a fourth, which became the fundamental series. When these series were later traced to the electron, their initials became the names of the subshells.",
+    "hu": "Az s, p, d és f betűk régebbiek bármilyen atommodellnél. Az 1870-es és 1880-as években George Liveing és James Dewar sorozatokba rendezte az alkálifémek színképvonalait, és ezeket főnek (principal), élesnek (sharp) és elmosódottnak (diffuse) nevezte; 1907-ben Arno Bergmann talált egy negyediket, amelyből az alapsorozat (fundamental) lett. Amikor e sorozatokat később az elektronhoz kötötték, a kezdőbetűik lettek az alhéjak nevei."
+   },
+   {
+    "h": "#view=ie&level=core",
+    "en": "A second clue comes from the energy needed to pull the outermost electron off an atom, the first ionisation energy. If each shell were a single energy level, it would rise smoothly along a period as the nuclear charge grows. It mostly does, but not everywhere: look at the steps from beryllium to boron and from nitrogen to oxygen.",
+    "hu": "A második nyom abból jön, mennyi energia kell a legkülső elektron leszakításához: ez az első ionizációs energia. Ha minden héj egyetlen energiaszint volna, a periódus mentén a magtöltés növekedésével egyenletesen nőne. Többnyire nő is, de nem mindenütt: nézd meg a lépést a berilliumtól a bórig és a nitrogéntől az oxigénig."
+   },
+   {
+    "h": "#boron&view=ie&level=core",
+    "en": "Boron's outermost electron (801 kJ/mol) comes off more easily than beryllium's (900), although boron has one more proton. The same happens from magnesium to aluminium (738 to 578) and from zinc to gallium (906 to 579). After two electrons the next one has to go to a new, higher energy level within the same shell: a new subshell. The first two of a shell are its s electrons, the next ones its p electrons.",
+    "hu": "A bór legkülső elektronja (801 kJ/mol) könnyebben leszakad, mint a berilliumé (900), pedig a bórnak eggyel több protonja van. Ugyanez történik a magnéziumtól az alumíniumig (738 → 578) és a cinktől a galliumig (906 → 579). Két elektron után a következőnek ugyanazon a héjon belül egy új, magasabb energiaszintre kell kerülnie: ez egy új alhéj. Egy héj első két elektronja az s-elektronja, a következők a p-elektronjai."
+   },
+   {
+    "h": "#oxygen&view=ie&level=core",
+    "en": "From nitrogen (1402) to oxygen (1314), and from phosphorus to sulfur, the energy dips again. A p subshell has three places, and each place holds two electrons. The first three p electrons each take a place of their own; the fourth has to share one, and the repulsion of its partner makes it easier to remove. So the subshells hold 2 (s), 6 (p), 10 (d) and 14 (f) electrons: one, three, five and seven places of two.",
+    "hu": "A nitrogéntől (1402) az oxigénig (1314), és a foszfortól a kénig ismét visszaesik az energia. Egy p-alhéjon három hely van, és mindegyik két elektront fogad be. Az első három p-elektron külön-külön helyet foglal; a negyediknek már osztoznia kell egyen, és párja taszítása miatt könnyebb leszakítani. Az alhéjak tehát 2 (s), 6 (p), 10 (d) és 14 (f) elektront fogadnak be: egy, három, öt és hét kétszemélyes helyet."
+   },
+   {
+    "h": "#view=blk&level=core",
+    "en": "The theory followed the measurements. Bohr's circular orbits could not explain why some spectral lines are split into close pairs, so in 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell: the first form of subshells. Electrons do not really move on such paths, but the bookkeeping worked. In 1924 Edmund Stoner, from X-ray spectra and chemistry, gave the numbers 2; 2 + 6; 2 + 6 + 10 for the shells, and the chemist John David Main Smith reached a similar division independently, two years before Schrödinger's equation.",
+    "hu": "Az elmélet a mérések nyomában járt. Bohr körpályái nem magyarázták meg, miért hasad egyes színképvonal két közeli vonalra, ezért 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipszisen mozogjon: ez volt az alhéjak első formája. Ilyen pályán az elektronok valójában nem mozognak, de a nyilvántartás működött. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból felírta a héjakra a 2; 2 + 6; 2 + 6 + 10 számokat, és John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott, két évvel a Schrödinger-egyenlet előtt."
+   },
+   {
+    "h": "#potassium&view=blk&level=core",
+    "en": "The blocks of the table are the subshells: two columns of s, six of p, ten of d and fourteen of f. In atoms with many electrons the subshells of neighbouring shells overlap in energy. The 4s subshell lies below 3d, so potassium and calcium start the fourth period before the ten transition metals fill 3d. This is why the periods hold 2, 8, 8, 18, 18 and 32 elements.",
+    "hu": "A táblázat mezői az alhéjak: két s-oszlop, hat p, tíz d és tizennégy f. A sok elektront tartalmazó atomokban a szomszédos héjak alhéjai energiában átfednek. A 4s-alhéj a 3d alatt van, ezért a kálium és a kalcium előbb kezdi a negyedik periódust, mint hogy a tíz átmenetifém betöltené a 3d-t. Ezért fér a periódusokba 2, 8, 8, 18, 18 és 32 elem."
+   },
+   {
+    "h": "#iron&view=blk&level=core",
+    "en": "Subshells explain why the transition metals resemble each other: they differ in their inner d electrons, while their outermost s electrons stay alike. The lanthanides fill the 4f subshell, deeper still, which makes them so similar that separating them took chemists a century. Why a subshell holds exactly 2, 6, 10 or 14 electrons, and what the places look like, is answered by quantum mechanics: the tour “Orbitals: the quantum atom”, at the advanced level, continues from here.",
+    "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak. Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: az emelt szintű „Atompályák: a kvantumos atom” túra innen folytatja."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Where do the letters s, p, d and f come from?",
+     "hu": "Honnan származnak az s, p, d és f betűk?"
+    },
+    "a": {
+     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental.",
+     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap)."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is boron's first ionisation energy lower than beryllium's?",
+     "hu": "Miért kisebb a bór első ionizációs energiája, mint a berilliumé?"
+    },
+    "a": {
+     "en": "Boron's outermost electron is the first in the 2p subshell, which is higher in energy than 2s.",
+     "hu": "A bór legkülső elektronja az első a 2p-alhéjon, amely magasabb energiájú, mint a 2s."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is oxygen's first ionisation energy lower than nitrogen's?",
+     "hu": "Miért kisebb az oxigén első ionizációs energiája, mint a nitrogéné?"
+    },
+    "a": {
+     "en": "Oxygen's fourth p electron has to share a place with another electron, whose repulsion makes it easier to remove.",
+     "hu": "Az oxigén negyedik p-elektronjának egy helyen kell osztoznia egy másik elektronnal, és ennek taszítása miatt könnyebb leszakítani."
+    }
+   },
+   {
+    "q": {
+     "en": "How many electrons fit in the s, p, d and f subshells, and where does the table show it?",
+     "hu": "Hány elektron fér az s-, p-, d- és f-alhéjra, és hol mutatja ezt a táblázat?"
+    },
+    "a": {
+     "en": "2, 6, 10 and 14: the widths of the s, p, d and f blocks.",
+     "hu": "2, 6, 10 és 14: az s-, p-, d- és f-mező szélessége."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "en": "Why the table has this shape",
   "hu": "Miért ilyen alakú a táblázat?",
   "steps": [
@@ -756,8 +840,8 @@ window.TOURS=[
    },
    {
     "h": "#view=blk&level=core",
-    "en": "Each shell is made of subshells, called s, p, d and f, which hold 2, 6, 10 and 14 electrons; the first shell has only s, the second s and p. Coloured by block, the table shows these widths: two columns of s, six of p, ten of d and fourteen of f. That is why it is wide in the middle. The two rows below are moved out to save space; in this layout each shows the 14 elements of the f block, lanthanum to ytterbium and actinium to nobelium, plus lutetium or lawrencium, which belong to group 3, where the d block starts.",
-    "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük; az első héjon csak s, a másodikon s és p alhéj van. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben az f-mező 14 eleme áll, a lantántól az itterbiumig, illetve az aktíniumtól a nobéliumig, és mellettük a lutécium, illetve a laurencium, amelyek a 3. csoportba, a d-mező elejére tartoznak."
+    "en": "Each shell is made of subshells, called s, p, d and f, which hold 2, 6, 10 and 14 electrons; the first shell has only s, the second s and p. Coloured by block, the table shows these widths: two columns of s, six of p, ten of d and fourteen of f. That is why it is wide in the middle. The two rows below are moved out to save space; in this layout each shows the 14 elements of the f block, lanthanum to ytterbium and actinium to nobelium, plus lutetium or lawrencium, which belong to group 3, where the d block starts. How these subshells were found, from spectra and ionisation energies, is told in the tour “Shells and subshells: how do we know?”.",
+    "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük; az első héjon csak s, a másodikon s és p alhéj van. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben az f-mező 14 eleme áll, a lantántól az itterbiumig, illetve az aktíniumtól a nobéliumig, és mellettük a lutécium, illetve a laurencium, amelyek a 3. csoportba, a d-mező elejére tartoznak. Hogy ezeket az alhéjakat színképekből és ionizációs energiákból hogyan fedezték fel, arról a „Héjak és alhéjak: honnan tudjuk?” túra szól."
    },
    {
     "h": "#view=ie&level=core",
@@ -1659,44 +1743,44 @@ window.TOURS=[
   ]
  },
  {
-  "lv": 2,
+  "lv": 3,
   "en": "Orbitals: the quantum atom",
   "hu": "Atompályák: a kvantumos atom",
   "steps": [
    {
-    "h": "#hydrogen&view=blk&level=core&orbital=1s",
+    "h": "#hydrogen&view=blk&level=higher&orbital=1s",
     "en": "In quantum mechanics, from 1925 onwards (Heisenberg, Schrödinger), an electron has no exact path. It is described by a wave function ψ, and its squared magnitude, |ψ|², gives the probability density of finding the electron at each place. That wave function is an orbital. The picture shows hydrogen's 1s orbital as a cloud (1 for the first shell, s for a spherical orbital): each dot is one place where the electron could be found, and more dots in the same volume mean a higher probability.",
     "hu": "A kvantummechanikában, 1925-től (Heisenberg, Schrödinger), az elektronnak nincs pontos pályája. Egy hullámfüggvény írja le, amelynek abszolút értékének négyzete megmondja, mekkora eséllyel találjuk az elektront az egyes helyeken. Ez a hullámfüggvény az atompálya vagy orbitál. A kép a hidrogén 1s pályáját mutatja felhőként (az 1 az első héjat jelöli, az s gömbszimmetrikus pályát): minden pont egy hely, ahol az elektron előfordulhat, és azonos térfogatban több pont nagyobb valószínűséget jelez.",
     "sec": "quantum"
    },
    {
-    "h": "#hydrogen&view=blk&level=core&orbital=1s",
+    "h": "#hydrogen&view=blk&level=higher&orbital=1s",
     "en": "The graph below the cloud shows the chance of finding the electron at each distance from the nucleus. For hydrogen's 1s orbital it peaks at about 53 pm, exactly the radius of Bohr's first orbit: Bohr's number survives, but now as the most likely distance, not a fixed track. You can also drag the cloud to turn it; a 1s orbital looks the same from every side.",
     "hu": "A felhő alatti grafikon azt mutatja, mekkora eséllyel van az elektron az atommagtól különböző távolságokban. A hidrogén 1s pályájánál nagyjából 53 pm-nél van a csúcs, pontosan Bohr első pályájának sugaránál: Bohr száma megmarad, de most a legvalószínűbb távolságként, nem rögzített pályaként. A felhőt meg is foghatod és elforgathatod; az 1s pálya minden irányból ugyanolyan.",
     "sec": "quantum"
    },
    {
-    "h": "#hydrogen&view=blk&level=core&orbital=2s",
+    "h": "#hydrogen&view=blk&level=higher&orbital=2s",
     "en": "The 2s orbital is also a sphere, but with a shell inside it where the wave changes sign: orange on one side, blue on the other. Where the two meet, the wave is zero and the electron is never found. Such a place is called a node. In the distance graph it shows as a dip right down to zero.",
     "hu": "A 2s pálya is gömb, de belül van egy héj, ahol a hullám előjelet vált: az egyik oldalon narancs, a másikon kék. Ahol a kettő találkozik, a hullám nulla, ott az elektron soha nem található. Az ilyen helyet csomópontnak (csomófelületnek) nevezzük. A távolsággrafikonon ez egy egészen nulláig érő mélyedés.",
     "sec": "quantum"
    },
    {
-    "h": "#hydrogen&view=blk&level=core&orbital=2p",
+    "h": "#hydrogen&view=blk&level=higher&orbital=2p",
     "en": "A 2p orbital has two lobes in which the wave function has opposite signs (the sign belongs to the wave; the electron is negative everywhere), with a flat node between them through the nucleus. There are three of them, pointing along x, y and z; switch between them with the buttons below the picture, and drag the cloud to see that they are the same shape turned in space.",
     "hu": "A 2p pályának két lebenye van, ezekben a hullámfüggvény előjele ellentétes (az előjel a hullámé; az elektron töltése mindenütt negatív), köztük az atommagon átmenő sík csomófelülettel. Három ilyen pálya van, az x, y és z irány mentén; a kép alatti gombokkal válthatsz köztük, és a felhő forgatásával láthatod, hogy ugyanaz az alak, csak térben elfordítva.",
     "sec": "quantum",
     "act": "#qa1"
    },
    {
-    "h": "#iron&view=blk&level=core&orbital=3d",
+    "h": "#iron&view=blk&level=higher&orbital=3d",
     "en": "The d orbitals, here iron's 3d, have two nodes through the nucleus. Four of the five look like four-leaf clovers in different orientations; the fifth, z², has two lobes along z and a ring around the middle, with cone-shaped nodes between them. Electrons in iron's partly filled 3d orbitals help explain the colours of many iron compounds and, through interactions between neighbouring atoms, the magnetism of iron metal.",
     "hu": "A d-pályák mindegyikének, itt a vas öt 3d pályájának, két csomófelülete megy át az atommagon. Az öt közül négy különböző állású négylevelű lóherére hasonlít; az ötödik, a z², két lebenyből áll a z tengely mentén és egy gyűrűből középen, köztük kúp alakú csomófelületekkel. A vas részben betöltött 3d pályáin lévő elektronok segítenek megmagyarázni sok vasvegyület színét, a szomszédos atomok közötti kölcsönhatások révén pedig a fémvas mágnesességét is.",
     "sec": "quantum",
     "act": "#qa0"
    },
    {
-    "h": "#view=blk&level=core",
+    "h": "#view=blk&level=higher",
     "en": "Three numbers label every orbital: the shell n (1, 2, 3 …); the type ℓ, which runs from 0 to n − 1 and is written s, p, d, f for 0, 1, 2, 3; and a third number that picks one of the subshell's 2ℓ + 1 orbitals. So shell 2 has only 2s and 2p. A subshell of type s has 1 orbital, p has 3, d has 5 and f has 7, and each orbital holds at most two electrons, which differ in spin: every electron has spin ½, and the two have opposite projections along a chosen axis, +½ and −½. That gives 2, 6, 10 and 14, the widths of the blocks in this view. In hydrogen an orbital has n − 1 nodes in all: ℓ of them pass through the nucleus, the rest are spheres.",
     "hu": "Minden pályát három szám jellemez: a héj n (1, 2, 3 …); a típus ℓ, amely 0-tól n − 1-ig terjedhet, és a 0, 1, 2, 3 értéket s, p, d, f betűvel írjuk; végül egy harmadik szám, amely kiválasztja az alhéj 2ℓ + 1 pályájának egyikét. A második héjon ezért csak 2s és 2p alhéj van. Egy s-alhéjnak 1 pályája van, a p-nek 3, a d-nek 5, az f-nek 7, és minden pályán legfeljebb két elektron fér el, amelyek spinje eltér: minden elektron spinje ½, de a választott tengelyre vett vetületük ellentétes, +½ és −½. Ez adja a 2, 6, 10 és 14 elektront, vagyis a mezők szélességét ebben a nézetben. A hidrogénatomban egy pályának összesen n − 1 csomófelülete van: ebből ℓ megy át az atommagon, a többi gömb."
    }
@@ -1824,6 +1908,90 @@ window.TOURS=[
     "a": {
      "en": "For example Cl⁻ (17 + 1) and Ca²⁺ (20 − 2); S²⁻ and K⁺ also work.",
      "hu": "Például a Cl⁻ (17 + 1) és a Ca²⁺ (20 − 2); az S²⁻ és a K⁺ is jó."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Half-filled and filled subshells",
+  "hu": "Félig és teljesen telt alhéjak",
+  "steps": [
+   {
+    "h": "#chromium&view=spin&level=higher",
+    "en": "Half-filled and filled subshells are especially stable. Chromium is 3d⁵ 4s¹, not 3d⁴ 4s², and copper is 3d¹⁰ 4s¹, not 3d⁹ 4s²: one s electron moves over to make the d subshell half full or full. In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy).",
+    "hu": "A félig és a teljesen telt alhéjak különösen stabilak. A króm 3d⁵ 4s¹, nem 3d⁴ 4s², a réz 3d¹⁰ 4s¹, nem 3d⁹ 4s²: egy s-elektron átlép, hogy a d-alhéj félig vagy teljesen megteljen. Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia)."
+   },
+   {
+    "h": "#iron&view=ox&level=higher",
+    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. Zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full.",
+    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. A cink csak Zn²⁺-iont képez (3d¹⁰): d-alhéja telített marad."
+   },
+   {
+    "h": "#europium&view=ox&level=higher",
+    "en": "The lanthanides are almost all +3, with a few exceptions, and each exception reaches an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Eu²⁺ is stable in water; Yb²⁺ is a strong reducing agent that decomposes water.",
+    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak, néhány kivétellel, és minden kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Az Eu²⁺ vízben stabil; az Yb²⁺ erős redukálószer, amely elbontja a vizet."
+   },
+   {
+    "h": "#ytterbium&view=bp&level=higher",
+    "en": "The metals tell the same story. Europium and ytterbium keep their half-filled 4f⁷ and full 4f¹⁴ in the metal too, so each atom gives only two electrons to the metallic bond, like calcium, strontium and barium; the other lanthanides give three. The bond is weaker, and the boiling points drop: ytterbium 1469 K against 2223 K for thulium and 3675 K for lutetium, europium 1802 K against 2173 K for samarium and 3546 K for gadolinium. At 1500 K ytterbium is already a gas.",
+    "hu": "A fémek is ugyanezt mutatják. Az európium és az itterbium fémes állapotban is megtartja félig telt 4f⁷, illetve telített 4f¹⁴ alhéját, így atomonként csak két elektront ad a fémes kötésbe, mint a kalcium, a stroncium és a bárium; a többi lantanoida hármat. A kötés gyengébb, a forráspont alacsonyabb: az itterbiumé 1469 K, szemben a túlium 2223 és a lutécium 3675 K-ével, az európiumé 1802 K, szemben a szamárium 2173 és a gadolínium 3546 K-ével. 1500 K-en az itterbium már gáz."
+   },
+   {
+    "h": "#europium&view=met&level=higher",
+    "en": "With fewer bonding electrons the atoms sit farther apart. The metallic radius of europium, 198 pm, equals calcium's, and ytterbium's is 194 pm, while their neighbours are around 172–179 pm. They are lighter too: europium 5.24 g/cm³ against 7.52 for samarium and 7.90 for gadolinium, ytterbium 6.90 against 9.32 for thulium and 9.84 for lutetium.",
+    "hu": "Kevesebb kötő elektronnal az atomok távolabb kerülnek egymástól. Az európium fémes sugara, 198 pm, megegyezik a kalciuméval, az itterbiumé 194 pm, míg szomszédaiké 172–179 pm körül van. Sűrűségük is kisebb: az európiumé 5,24 g/cm³, szemben a szamárium 7,52 és a gadolínium 7,90 értékével, az itterbiumé 6,90, szemben a túlium 9,32 és a lutécium 9,84 értékével."
+   },
+   {
+    "h": "#calcium&view=cat&level=higher",
+    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions: each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.",
+    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva: minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is."
+   },
+   {
+    "h": "#gadolinium&view=mag&level=higher",
+    "en": "Gadolinium sits in the middle, with seven 4f electrons, all with parallel spins. That makes Gd³⁺ colourless and strongly magnetic: the metal is ferromagnetic below about 20 °C, and gadolinium compounds are used as contrast agents in MRI scans.",
+    "hu": "A gadolínium középen áll, hét 4f-elektronnal, mind párhuzamos spinnel. Ezért színtelen a Gd³⁺, és ezért erősen mágneses: a fém kb. 20 °C alatt ferromágneses, gadolíniumvegyületeket pedig kontrasztanyagként használnak az MR-vizsgálatokban."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is ytterbium's boiling point much lower than its neighbours'?",
+     "hu": "Miért sokkal alacsonyabb az itterbium forráspontja, mint a szomszédaié?"
+    },
+    "a": {
+     "en": "It keeps a full 4f¹⁴ subshell in the metal and gives only two electrons per atom to the metallic bond, not three.",
+     "hu": "Fémes állapotban is megtartja telített 4f¹⁴ alhéját, és atomonként csak két elektront ad a fémes kötésbe, nem hármat."
+    }
+   },
+   {
+    "q": {
+     "en": "Which ions of cerium, europium, terbium and ytterbium reach an empty, half-filled or full 4f subshell?",
+     "hu": "A cérium, az európium, a terbium és az itterbium mely ionja ér el üres, félig vagy teljesen telt 4f-alhéjat?"
+    },
+    "a": {
+     "en": "Ce⁴⁺ (4f⁰), Eu²⁺ and Tb⁴⁺ (4f⁷), Yb²⁺ (4f¹⁴).",
+     "hu": "Ce⁴⁺ (4f⁰), Eu²⁺ és Tb⁴⁺ (4f⁷), Yb²⁺ (4f¹⁴)."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does air oxidise iron(II) easily, while manganese(II) is stable in acid?",
+     "hu": "Miért oxidálja a levegő könnyen a vas(II)-t, miközben a mangán(II) savas oldatban stabil?"
+    },
+    "a": {
+     "en": "Fe²⁺ (3d⁶) becomes half-filled 3d⁵ as Fe³⁺; Mn²⁺ is already 3d⁵.",
+     "hu": "A Fe²⁺ (3d⁶) Fe³⁺-ként félig telt 3d⁵ lesz; a Mn²⁺ már 3d⁵."
+    }
+   },
+   {
+    "q": {
+     "en": "Which metals does europium resemble, and in what?",
+     "hu": "Mely fémekre hasonlít az európium, és miben?"
+    },
+    "a": {
+     "en": "Calcium, strontium and barium: two bonding electrons per atom, a similar metallic radius, a low boiling point, and blue solutions in liquid ammonia.",
+     "hu": "A kalciumra, a stronciumra és a báriumra: atomonként két kötő elektron, hasonló fémes sugár, alacsony forráspont, és kék oldat cseppfolyós ammóniában."
     }
    }
   ]
