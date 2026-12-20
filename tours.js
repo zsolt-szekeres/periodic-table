@@ -494,6 +494,90 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "en": "Colours in the chemistry of the elements",
+  "hu": "Színek az elemek kémiájában",
+  "steps": [
+   {
+    "h": "#copper&view=look&t=298&level=core",
+    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow. Caesium is pale gold for a similar reason. Explaining gold's colour fully needs relativity; the tour on heavy atoms tells how.",
+    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga. A cézium hasonló okból halvány aranyszínű. Az arany színének teljes magyarázatához a relativitáselmélet is kell; erről a nehéz atomokról szóló túra szól."
+   },
+   {
+    "h": "#bromine&view=look&t=298&level=core",
+    "en": "In nonmetals the electrons are held in bonds, and absorbing light lifts one of them to a higher energy level. Down the halogen group the molecules get larger and this step needs less energy, so the absorbed light moves from the violet end towards green, and the colour we see deepens: fluorine is pale yellow, chlorine yellow-green, bromine a red-brown liquid, and iodine violet-black crystals that give off violet vapour. Sulfur, another nonmetal, is bright yellow.",
+    "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell, ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga."
+   },
+   {
+    "h": "#sodium&view=flame&level=core",
+    "en": "In a flame it works the other way round: atoms give light out instead of absorbing it. The heat lifts an electron to a higher energy level; when it falls back, the atom sends out light of one exact energy, and so of one exact colour. Each element has its own set of these lines, so the colour of a flame can show which metal is in a sample. Sodium's yellow, at 589 nm, is so strong that a trace of sodium hides the other colours.",
+    "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában. A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt."
+   },
+   {
+    "h": "#potassium&view=flame&level=core",
+    "en": "Potassium colours the flame lilac; through cobalt-blue glass, which holds back sodium's yellow, it can be seen even beside sodium. Lithium and strontium give crimson, calcium brick red, barium pale green, and copper green, or blue with chloride. Some of these colours come from small molecules formed in the flame, such as CaOH or CuCl, not from free atoms. Fireworks use the same chemistry: strontium for red, barium for green, sodium for yellow and copper for blue.",
+    "hu": "A kálium fakóibolyára festi a lángot; kobaltkék üvegen át, amely visszatartja a nátrium sárgáját, nátrium mellett is látható. A lítium és a stroncium kárminvörös, a kalcium téglavörös, a bárium fakózöld, a réz zöld, kloriddal kék lángot ad. E színek egy részét nem szabad atomok, hanem a lángban képződő kis molekulák, például a CaOH vagy a CuCl adják. A tűzijáték ugyanezt használja: vöröshöz stronciumot, zöldhöz báriumot, sárgához nátriumot, kékhez rezet."
+   },
+   {
+    "h": "#copper&view=aq&level=core",
+    "en": "In water we are back to absorbed light. Many transition-metal ions are coloured because their d subshell is only partly filled. The water molecules around the ion split the d orbitals into two energy levels, and a d electron can jump the gap by absorbing visible light. Cu²⁺ absorbs orange and red light, so its solutions, such as copper(II) sulfate, look blue. Ions with no d electrons or a full d subshell, such as Na⁺, Mg²⁺, Al³⁺ and Zn²⁺, have no such jump and are colourless.",
+    "hu": "Vízben ismét az elnyelt fény számít. Sok átmenetifém-ion azért színes, mert a d-alhéja csak részben van betöltve. Az iont körülvevő vízmolekulák a d-pályákat két energiaszintre hasítják, és egy d-elektron látható fény elnyelésével átugorhatja a kettő közötti rést. A Cu²⁺ a narancs és a vörös fényt nyeli el, ezért oldatai, például a réz(II)-szulfát oldata, kéknek látszanak. Azoknak az ionoknak, amelyeknek nincs d-elektronjuk, vagy telített a d-alhéjuk, mint a Na⁺, a Mg²⁺, az Al³⁺ és a Zn²⁺, nincs ilyen ugrásuk, ezért színtelenek."
+   },
+   {
+    "h": "#iron&view=aq&level=core",
+    "en": "The colour depends on the charge of the ion and on what surrounds it. Fe²⁺ is pale green and Fe³⁺ yellow-brown, so a fresh iron(II) solution slowly turns yellow-brown in air as it is oxidised. Co²⁺ is pink in water but turns blue in concentrated hydrochloric acid, where chloride ions take the place of water and form [CoCl₄]²⁻. Silica gel drying agent with a cobalt indicator shows a similar change: blue when dry, pink when it has taken up water.",
+    "hu": "A szín függ az ion töltésétől és attól is, mi veszi körül. A Fe²⁺ fakózöld, a Fe³⁺ sárgásbarna, ezért egy frissen készült vas(II)-oldat levegőn lassan sárgásbarnává válik, ahogy oxidálódik. A Co²⁺ vízben rózsaszín, tömény sósavban viszont kék lesz, mert ott kloridionok lépnek a vízmolekulák helyére, és [CoCl₄]²⁻ keletkezik. A kobaltos jelzőanyagot tartalmazó szilikagél szárítószer hasonlóan változik: szárazon kék, vizet felvéve rózsaszín."
+   },
+   {
+    "h": "#manganese&view=aq&level=core",
+    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly: a trace of permanganate colours a whole beaker. When permanganate oxidises something it turns into almost colourless Mn²⁺, so in a titration it shows its own end point; orange dichromate turns green as it becomes Cr³⁺.",
+    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés: nyomnyi permanganát egy egész főzőpoharat megfest. Amikor a permanganát oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot; a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is a copper(II) sulfate solution blue, while zinc sulfate solution is colourless?",
+     "hu": "Miért kék a réz(II)-szulfát oldata, és miért színtelen a cink-szulfáté?"
+    },
+    "a": {
+     "en": "Cu²⁺ has a partly filled d subshell (3d⁹): a d electron absorbs orange and red light, and we see the blue that is left. Zn²⁺ has a full d subshell (3d¹⁰), so no such jump is possible.",
+     "hu": "A Cu²⁺ d-alhéja részben betöltött (3d⁹): egy d-elektron elnyeli a narancs és a vörös fényt, és mi a megmaradó kéket látjuk. A Zn²⁺ d-alhéja telített (3d¹⁰), így ilyen ugrás nem lehetséges."
+    }
+   },
+   {
+    "q": {
+     "en": "How can you see potassium's flame colour when sodium is also present?",
+     "hu": "Hogyan látható a kálium lángfestése, ha nátrium is van a mintában?"
+    },
+    "a": {
+     "en": "Look through cobalt-blue glass: it holds back sodium's yellow and lets potassium's lilac through.",
+     "hu": "Kobaltkék üvegen át kell nézni: visszatartja a nátrium sárgáját, a kálium fakóibolya fényét pedig átengedi."
+    }
+   },
+   {
+    "q": {
+     "en": "How does a flame colour differ from the colour of a solution?",
+     "hu": "Miben különbözik a lángfestés a színes oldatok színétől?"
+    },
+    "a": {
+     "en": "In a flame, hot atoms give out light at the energies of their electron jumps. A solution absorbs part of white light, and we see the rest.",
+     "hu": "A lángban a forró atomok kibocsátják a fényt, elektronugrásaik energiáján. Az oldat a fehér fény egy részét elnyeli, és mi a maradékot látjuk."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does a permanganate titration need no added indicator?",
+     "hu": "Miért nem kell külön indikátor a permanganátos titráláshoz?"
+    },
+    "a": {
+     "en": "Purple permanganate turns into almost colourless Mn²⁺ as it reacts, so the first drop in excess leaves a lasting pink.",
+     "hu": "A lila permanganát reakció közben szinte színtelen Mn²⁺-ionná alakul, így az első fölöslegben lévő csepp maradandó rózsaszínt ad."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "en": "Why the table has this shape",
   "hu": "Miért ilyen alakú a táblázat?",
   "steps": [
