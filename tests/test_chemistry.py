@@ -259,3 +259,8 @@ def test_puzzle_fixes_from_review(open_page):
         assert page.text_content('.pzq').count('→') == 7
     page.click('#pzt-nuc')
     assert 'tantalum' not in page.text_content('.pzq').lower()
+
+
+def test_valley_of_stability_explained(open_page):
+    page = open_page('#view=nuc&level=university', 'hu')
+    assert 'Miért völgy?' in page.text_content('#ana')
