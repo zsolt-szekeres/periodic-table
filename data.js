@@ -90,7 +90,7 @@ Pb|715.6|146|14||+2, +4|L|Pb²⁺ + 2e⁻ → Pb|-0.13|PbO₂ + SO₄²⁻ + 4H�
 Bi|702.9|148|0.0085||+3|N L|Bi³⁺ + 3e⁻ → Bi|0.31||#c9b9bf|||1|Silvery-pink metal that grows iridescent stair-step crystals.|Stomach remedies, lead-free solder
 Po|812.2|140|2e-10||−2, +2, +4|R|Po⁴⁺ + 4e⁻ → Po|0.76||#b8b8b8|||1|Silvery radioactive metal that glows blue from its own radiation.|Static eliminators, space heat sources
 At|899|150|3e-20||−1, +1|R||||?|||0|Never seen in bulk: any visible amount would vaporise from its own radioactive heat.|Research into targeted alpha cancer therapy
-Rn|1037.1|150|4e-13||0, +2|R||||#f0c93a|#f3f5f7||0|Colourless gas; the solid glows yellow, then orange-red as it is cooled further.|Radiotherapy; a lung-cancer hazard in homes
+Rn|1037.1|150|4e-13||0, +2|R||||#f0c93a|#f3f5f7||0|Colourless gas; the clear liquid and the solid glow from their own radiation, the solid steel-blue, then yellow, then orange-red as it is cooled.|Radiotherapy; a lung-cancer hazard in homes
 Fr|393|260|1e-18||+1|R|Fr⁺ + e⁻ → Fr|-2.9||?|||1|Never seen in bulk: at most a few hundred thousand atoms have been held at once.|Research only
 Ra|509.3|221|9e-7||+2|R|Ra²⁺ + 2e⁻ → Ra|-2.80||#e6e8ea|||1|Pure white metal that blackens in air; its compounds glow faintly blue.|Cancer therapy (Ra-223); once luminous dials
 Ac|519.1|215|5.5e-10||+3|R|Ac³⁺ + 3e⁻ → Ac|-2.20||#d6d7d9|||1|Soft silvery-white metal that glows pale blue in the dark.|Targeted alpha therapy, neutron sources
