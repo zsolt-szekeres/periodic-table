@@ -389,8 +389,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=ab846735"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=e2b96ef2"></script>
-<script src="about.js?v=268f52c4"></script>
+<script src="hu.js?v=f9e56395"></script>
+<script src="about.js?v=476015f9"></script>
 <script src="isotopes.js?v=e09a173d"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -399,18 +399,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="history.js?v=9c030154"></script>
 <script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=96fc8dca"></script>
 <script src="health.js?v=bc4e384e"></script>
-<script src="biology.js?v=6a660608"></script>
+<script src="biology.js?v=0bc6b842"></script>
 <script src="stories-hu.js?v=3e19bea4"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=b6b43826"></script>
+<script src="quantum.js?v=364444ae"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
-<script src="tours.js?v=429760ed"></script>
+<script src="tours.js?v=f2c28c84"></script>
 <script src="nucdata.js?v=acd46973"></script>
-<script src="nuclides.js?v=a5df6d47"></script>
+<script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=cfcd73ee"></script>
 <script>
 {
@@ -555,7 +555,7 @@ for(const k in LIFE)for(const s of LIFE[k][2].split(' '))LIFEOF[s]=k;
 // 3 at university when switched on. Cause: dd = d–d transition, ct = charge transfer from oxygen (LMCT), ff = f–f transition
 const AQ={
   Cr:[['Cr³⁺','green; the pure ion is violet','#3f8f5a',1,'dd','3d³','the pure [Cr(H₂O)₆]³⁺ ion is violet; chloride or sulfate taking the place of water makes ordinary solutions green'],['Cr₂O₇²⁻','orange','#ee7d1d',1,'ct','3d⁰','in acid; turns into yellow chromate in alkali'],['CrO₄²⁻','yellow','#f0cc19',1,'ct','3d⁰','in alkali'],['Cr²⁺','sky blue','#4fa3e3',2,'dd','3d⁴','a strong reducing agent; air turns it back to Cr³⁺ at once']],
-  Mn:[['Mn²⁺','very pale pink','#f2c6d2',1,'dd','3d⁵','almost colourless when dilute: every d–d step would have to flip an electron spin'],['MnO₄⁻','purple','#8e1c8a',1,'ct','3d⁰','so intense that a trace colours a whole beaker'],['MnO₄²⁻','dark green','#1f8a5b',2,'dd','3d¹','manganate, stable only in strongly alkaline solution']],
+  Mn:[['Mn²⁺','very pale pink','#f2c6d2',1,'dd','3d⁵','almost colourless when dilute: every d–d step would have to flip an electron spin'],['MnO₄⁻','purple','#8e1c8a',1,'ct','3d⁰','so intense that a trace colours a whole beaker'],['MnO₄²⁻','dark green','#1f8a5b',2,'ct','3d¹','manganate, stable only in strongly alkaline solution; the green comes from charge transfer, as in MnO₄⁻, not from its single d electron']],
   Fe:[['Fe²⁺','pale green','#a9d49a',1,'dd','3d⁶','slowly turns yellow-brown in air as it is oxidised to Fe³⁺'],['Fe³⁺','yellow-brown','#c98b2a',1,'ct','3d⁵','the pure [Fe(H₂O)₆]³⁺ ion is pale violet; ordinary solutions are yellow-brown because some water molecules on it give up a proton, and the hydroxide formed passes an electron to the iron when it absorbs light']],
   Co:[['Co²⁺','pink','#e98aa8',1,'dd','3d⁷','turns blue in concentrated hydrochloric acid, as [CoCl₄]²⁻']],
   Ni:[['Ni²⁺','green','#38a865',1,'dd','3d⁸','turns blue-violet with excess ammonia']],
@@ -887,6 +887,8 @@ const metR=e=>{const l=lat0(e);if(!l||l.pred||!'aetplc'.includes(e.cat)||e.z>98)
 E.forEach(e=>{e.vdw=RD.vdw[e.s]??null;e.vdwF=RD.few.includes(e.s);const i=IONS(e);e.ion=i.length?i[0][1]:null;e.ionQ=i.length?i[0][0]:null;e.met=metR(e);e.vol=e.d>.02?parseFloat(String(e.mass).replace('[',''))/e.d:null});
 // electronegativity depends on the oxidation state: state of the value shown, another state, its value
 const ENX={Sn:['+4','+2','1.80'],Tl:['+1','+3','2.04'],Pb:['+2','+4','2.33']};
+// positive charges that only describe how bond lengths are shared out
+const FORMAL=['B','C','Si','P'];
 // metals whose nearest neighbours are much closer than the rest
 const METN=['Mn','Ga','Sn','Bi','U','Np','Pu'];
 function sizeFig(e){
@@ -900,7 +902,7 @@ const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up t
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most. In flerovium and moscovium two of the 7p electrons are calculated to pair up, because spin–orbit coupling is so strong there.')}</p>`,
     col:e=>heat(QU.unp(e)/8.6),val:e=>String(QU.unp(e))},
-  blk:{key:()=>`<h2>${tr('Which kind of orbital is being filled')}</h2><div class="chips">${Object.entries(BLK).map(([k,n])=>`<span class="chip" style="background:${QU.BC[k]}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Under each symbol is the valence shell: the outer electrons that take part in bonding. In italics from mendelevium on: calculated, not measured. Tap an element to see its orbitals.')}</p>`,
+  blk:{key:()=>`<h2>${tr('Blocks of the table, named after orbitals')}</h2><div class="chips">${Object.entries(BLK).map(([k,n])=>`<span class="chip" style="background:${QU.BC[k]}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Under each symbol is the valence shell: the outer electrons that take part in bonding. The colour shows the block, not always the last electron: La, Ac and Th have no f electron in their ground state, and in Lr the last electron goes to 7p. In italics (Md, and from Lr on): calculated, not measured. Tap an element to see its orbitals.')}</p>`,
     col:e=>QU.BC[e.block],val:e=>QU.valence(e).map(([k,n])=>k+sup(n)).join('')},
   exc:H({t:'Energy of the first excited state, eV (log scale)',get:e=>QU.gap(e),f:v=>(Math.log10(v)+1.6)/2.95,lo:'0.03 nickel',hi:'19.8 helium',note:'From the ground state to the next different state of the single atom (NIST). Noble gases hold out longest; many metals have states crowded together. Splitting of the ground state itself is left out.',fmt:v=>v<1?dec(v.toFixed(2)):dec(+v.toPrecision(3))}),
   rel:H({t:'Relativistic shrinking of the outermost s orbital, %',get:e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)},f:v=>Math.sqrt(v/QRM),lo:'0 light atoms',get hi(){return`${Math.round(QRM)} ${QRT.name.toLowerCase()}`},note:'Near a heavy nucleus the innermost electrons move very fast, in gold at more than half the speed of light. The s orbitals shrink, while the outer d orbitals spread and rise in energy. In gold this narrows the gap between 5d and 6s: it absorbs blue light and looks yellow. In mercury it helps to keep the metal liquid. Shown: the change in the mean radius, calculated for this page (LDA). Other methods give somewhat different values, for gold about 17%. Palladium has no outermost s electron in its ground state; its value is for one electron moved from 4d to 5s.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
@@ -924,7 +926,7 @@ const MODES={
     tile:e=>MODES.photo.tile(e),val:e=>e.name},
   aq:{key:()=>`<h2>${tr('Ions in water')}</h2><div class="chips">${Object.keys(AQ).flatMap(s=>aqIons(s).map(([i,n,c,tier])=>`<span class="chip${tier===3?' fh':''}" style="background:${c};color:${inkOn(c)}">${i} ${tr(n.split(';')[0])}</span>`)).join('')}<span class="chip" style="background:#f4f6f9;color:#111">${tr('colourless')}</span></div>
     <p class="note">${tr('In water, metal ions are wrapped in water molecules, or in oxide ions in oxoanions such as MnO₄⁻ and Cr₂O₇²⁻. Many transition-metal ions are coloured, and the colour changes with the oxidation state (Fe²⁺ against Fe³⁺) and with what surrounds the ion (Co²⁺ is pink in water, blue with chloride). Ions of the main-group metals, and Zn²⁺ or Ag⁺, are colourless.')}</p>
-    ${level>2?`<p class="note">${tr('There are two causes. Ions with a partly filled d subshell (Ti³⁺ to Cu²⁺) absorb light as a d electron jumps across the crystal-field gap (d–d). Ions with no d electrons at all, VO₂⁺, CrO₄²⁻, Cr₂O₇²⁻ and MnO₄⁻, get their much more intense colour from charge transfer: an electron jumps from an oxide ion onto the empty d orbitals of the metal. Pure [Cr(H₂O)₆]³⁺ and [Fe(H₂O)₆]³⁺ are violet; ordinary solutions look green (chloride or sulfate replaces water) or yellow-brown (the ion loses a proton).')}</p>`:''}
+    ${level>2?`<p class="note">${tr('There are two causes. Ions with a partly filled d subshell (Ti³⁺ to Cu²⁺) absorb light as a d electron jumps across the crystal-field gap (d–d). Ions with no d electrons at all, VO₂⁺, CrO₄²⁻, Cr₂O₇²⁻ and MnO₄⁻, get their much more intense colour from charge transfer: an electron jumps from an oxide ion onto the empty d orbitals of the metal. Manganate, MnO₄²⁻, has one d electron, but its green is charge transfer too: its d–d band lies in the near infrared. Pure [Cr(H₂O)₆]³⁺ and [Fe(H₂O)₆]³⁺ are violet; ordinary solutions look green (chloride or sulfate replaces water) or yellow-brown (the ion loses a proton).')}</p>`:''}
     ${level>3?`<label class="note"><input type="checkbox" id="aqAll" ${aqAll?'checked':''}> ${tr('Show the lanthanides, uranium and the colourless 4d and 5d ions (hatched)')}</label>
     <p class="note">${tr('In lanthanide ions the 4f electrons are buried under the 5s and 5p shells, so their f–f bands are sharp, pale and barely change with the surroundings; the colours mirror each other around the half-filled 4f⁷ of Gd³⁺ (Pr³⁺ and Tm³⁺ green, Nd³⁺ and Er³⁺ pink-lilac). MoO₄²⁻, WO₄²⁻ and ReO₄⁻ have no d electrons, like MnO₄⁻, yet are colourless: high oxidation states are much harder to reduce in the 4d and 5d metals, so the charge-transfer band moves into the ultraviolet.')}</p>`:''}`,
     col:e=>{const L=aqIons(e.s);return L.length?bands(L.map(x=>x[2])):aq0(e.s)?'#f4f6f9':null},dot:e=>{const L=aqIons(e.s);return L.length?L[0][2]:aq0(e.s)?'#f4f6f9':null},
@@ -953,7 +955,7 @@ const MODES={
   vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. Usually larger than the covalent radius; the radius of a negative ion can be larger still (selenium, bromine, tellurium, iodine).',fmt:v=>Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   ...Object.fromEntries(['scat','bond','sim','nuc'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
-  mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: elements with no standard atomic weight, shown by the mass number of their longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
+  mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is usually not a whole number; for elements with a single natural isotope, such as fluorine or gold, it is the mass of that isotope, close to a whole number. It does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: elements with no standard atomic weight, shown by the mass number of their longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
   mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
@@ -976,7 +978,7 @@ const MODES={
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
-  org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Simplified from J. A. Johnson (2019).')}</p>`,
+  org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Radioactive decay only: the traces found on Earth today; whatever stars made of these elements decayed long ago. Simplified from J. A. Johnson (2019).')}</p>`,
     col:e=>{const c=e.org.map(o=>ORG[o][1]),n=c.length;return n<2?c[0]:`linear-gradient(135deg,${c.map((x,i)=>`${x} ${i/n*100}% ${(i+1)/n*100}%`).join(',')})`},val:e=>tr(ORG[e.org[0]][0])},
   year:{key:()=>`<h2>${tr('Known by {0}: {1} elements',`<span id="yy">${YEAR}</span>`,`<span id="yc">${E.filter(e=>e.yr<=YEAR).length}</span>`)}</h2><div class="range"><input id="y" type="range" min="1600" max="2026" value="${YEAR}" aria-label="${tr('Year')}"><button class="sm" id="mend">${tr('Mendeleev, 1869')}</button></div><p class="note">${tr('Ancient elements shown from the start; colour runs from early to recent finds.')}</p>`,
     col:e=>e.yr<=YEAR?(e.yr===0?heat(0):heat((e.yr-1600)/426)):null,val:e=>yrS(e.yr),dim:e=>e.yr>YEAR}
@@ -1136,13 +1138,14 @@ function applyShape(){
   if(sh)pt.insertAdjacentHTML('beforeend',['I','II','III','IV','V','VI','VII','VIII'].map((r,i)=>`<span class="ax sfh" aria-hidden="true" style="grid-column:${i+2}${i===7?'/span 3':''};grid-row:1">${r}</span>`).join('')+[1,2,3,4,5,6,7].map(p=>`<span class="ax sfh" aria-hidden="true" style="grid-column:1;grid-row:${(p<4?p:2*p-3)+1}${p>3?'/span 2':''}">${p}</span>`).join(''));
   pt.querySelectorAll('.ax:not(.sfh)').forEach(a=>{const g=+a.dataset.g,p=+a.dataset.p;a.hidden=shape==='janet'||sh||(shape==='32'&&p>7);if(g)a.style.gridColumn=(shape==='32'&&g>2?g+14:g)+1});
   key.style.gridColumn=shape==='32'?'5/17':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';key.hidden=sh;key2.style.gridRow=sh?'18':'';
-  $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));$('shapeL').textContent=$('shape').querySelector(`[data-sh="${shape}"]`)?.textContent||'';$('shapeW').hidden=level<2&&shape==='18';
+  $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));shapeLbl();$('shapeW').hidden=level<2&&shape==='18';
   const n=$('shapeN');if(n)n.remove();
   if(wide||sh)$('pt').insertAdjacentHTML('beforebegin',`<p class="note" id="shapeN">${tr(sh?'Mendeleev\'s short form, still used in Russian schools: eight groups, each split into a main group (A, symbols on the left) and a side group (B, on the right). From period 4 each period takes two rows; group VIII holds the noble gases and, in three cells, iron, cobalt, nickel and their heavier kin. The lanthanides and actinides sit below.':shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
   if(typeof fitKey==='function')requestAnimationFrame(fitKey);
 }
 $('shape').addEventListener('click',ev=>{const b=ev.target.closest('[data-sh]');if(!b)return;shape=b.dataset.sh;touched=true;shapeOpen(false);applyShape();sync()});
 // the shapes sit in a small drop-down, shown from the core level up (or whenever a shape other than 18 columns is in use)
+function shapeLbl(){$('shapeL').textContent=$('shape').querySelector(`[data-sh="${shape}"]`)?.textContent||''}
 function shapeOpen(o){const S=$('shape');S.hidden=!o;$('shapeB').setAttribute('aria-expanded',o);if(o){const r=$('shapeB').getBoundingClientRect(),w=S.offsetWidth;S.style.top=r.bottom+4+'px';S.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'}}
 addEventListener('scroll',()=>{if(!$('shape').hidden)shapeOpen(false)},{passive:true});
 $('shapeB').onclick=ev=>{ev.stopPropagation();shapeOpen($('shape').hidden)};
@@ -1213,7 +1216,7 @@ function phases(e,t,P){
   const at=ph=>{ if(now===ph)return t; if(ph==='solid')return Math.min(298,(e.mp??1e4)-1); if(ph==='liquid')return e.mp??e.bp??298; return e.bp??298};
   return['solid','liquid','gas'].map(ph=>{
     const i=P.findIndex(p=>p.ph===ph),pic=i<0?phasePic(e,ph,at(ph)):`<img class="pimg" src="${esc(P[i].f)}" alt="${esc(capt(e,P[i]))}" loading="lazy">`;
-    const inner=`${pic}<figcaption><b>${cap1(tr(ph))}</b><span>${i<0?rng[ph]:tr('photo · ')+rng[ph]}</span></figcaption>`;
+    const inner=`${pic}<figcaption><b>${cap1(tr(ph))}</b><span>${i<0?rng[ph]:tr('photo · ')+(P[i].cap==='Red phosphorus'?tr('white form below {0}; this red form sublimes at 689 K',K(e.mp)):rng[ph])}</span></figcaption>`;
     return`<figure class="${now===ph?'on':''}">${i<0?inner:`<button class="phb" data-p="${i}" aria-label="${tr('Show the {0} photo',tr(ph))}">${inner}</button>`}</figure>`;
   }).join('');
 }
@@ -1333,7 +1336,7 @@ function oxTip(b,e){
   const tip=$('tip');info.querySelectorAll('[data-x]').forEach(x=>x.removeAttribute('aria-expanded'));
   if(!b){tip.hidden=true;return}
   const v=+b.dataset.x,F=oxEx(e.s,v);
-  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`)+(v===0?carb18(e,F):'');
+  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`)+(v===0?carb18(e,F):'')+(e.s==='Cn'&&v===2?`<small class="cr">${tr('Inferred from a few atoms that stuck strongly to selenium. The compound itself has never been isolated.')}</small>`:'');
   b.setAttribute('aria-expanded','true');place(b);
 }
 function place(b){
@@ -1560,7 +1563,7 @@ function plainProps(e){
   {const D=DAILY[e.s],c=[...new Set((e.oxC.some(v=>v)?e.oxC:e.oxA).filter(v=>v).flatMap((v,i,a)=>oxEx(e.s,v).slice(0,a.length>2?1:2)))].slice(0,3);if(D)add('Some of its compounds',D.map(([f,a,b])=>`${chem(f)} (${lang==='hu'?b:a})`).join('<br>'));else if(c.length)add('Some of its compounds',c.map(chem).join(', '));else if(e.cat==='g'&&e.z<118)add('Some of its compounds',tr('none under normal conditions'))}
   if(e.crust!=null||TRACE.test(e.s))add("Earth's crust",/pp[mb]$/.test(crustS(e.crust))?rockS(e.crust):crustS(e.crust,e));
   add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
-  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '));add('Discovered',yrS(e.yr));String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr('averaged over the natural isotopes; hydrogen weighs 1'));
+  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '),e.org.includes('R')?tr('the traces on Earth today; whatever stars made of it decayed long ago'):'');add('Discovered',yrS(e.yr));String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr(ISO[e.z-1].filter(i=>i.n).length===1?'the mass of its only natural isotope; hydrogen weighs 1':'averaged over the natural isotopes; hydrogen weighs 1'));
   return`<section class="props"><h3>${tr('Quick facts')}</h3><dl>${rows.join('')}</dl>${formsTable(e)}</section>`;
 }
 // everyday compounds: formula, English, Hungarian
@@ -1599,7 +1602,7 @@ function show(){
    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}</dd>
    <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}${['Mn','Fe','Co'].includes(e.s)?`<small>${tr('low spin')}</small>`:''}</dd>
    ${e.met==null?'':`<dt>${tr("Metallic radius")}</dt><dd>${e.met} pm${METN.includes(e.s)?`<small>${tr('some neighbours sit unusually close, so this is smaller than in most tables')}</small>`:''}</dd>`}
-   ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>{const l=(RD.low[e.s]||{})[q];return`${ionT(e,q)} ${dec(r)} pm${l?`<small>${tr(e.s==='Co'&&q===3?'high spin; low spin, its usual state: {0} pm':'high spin; low spin: {0} pm',dec(l))}</small>`:'<br>'}`}).join('').replace(/<br>$/,'')}</dd>`}
+   ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>{const l=(RD.low[e.s]||{})[q];return`${ionT(e,q)} ${dec(r)} pm${l?`<small>${tr(e.s==='Co'&&q===3?'high spin; low spin, its usual state: {0} pm':'high spin; low spin: {0} pm',dec(l))}</small>`:FORMAL.includes(e.s)&&q>0?`<small>${tr('formal value: no bare ion like this exists in compounds')}</small>`:'<br>'}`}).join('').replace(/<br>$/,'')}</dd>`}
    ${e.vdw==null?'':`<dt>${tr("Van der Waals radius")}</dt><dd>${e.vdw} pm${e.vdwF?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</dd>`}
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>
@@ -1614,7 +1617,7 @@ function show(){
    <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[magAt(e)][0]).toLowerCase()+' '+tr('at {0} K',dec(Math.round(T))):'—'}${magN(e)}</dd>
    <dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
    <dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>
-   <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}</dd>
+   <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}${e.org.includes('R')?`<small>${tr('the traces on Earth today; whatever stars made of it decayed long ago')}</small>`:''}</dd>
    <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd></dl>${formsTable(e)}</section>`}
   ${moreBox()}
   <div class="nav full"><button class="sm" id="prev">← ${e.z>1?E[e.z-2].name:''}</button><button class="sm" id="next">${e.z<118?E[e.z].name:''} →</button></div>`;
@@ -2262,7 +2265,7 @@ function setLang(l){
     const h=lang==='hu'&&HEL[i]||[];
     e.name=h[0]||e.nameEn;e.look=h[1]||e.lookEn;e.use=h[2]||tr(e.useEn);
   });
-  I18N.forEach(([n,t])=>n.textContent=tr(t));
+  I18N.forEach(([n,t])=>n.textContent=tr(t));shapeLbl();
   $('abt').innerHTML=(window.ABOUT||{})[lang]||'';
   levelUI();$('level').setAttribute('aria-label',tr('Level of detail'));
   q.placeholder=tr('Name, symbol or number');q.setAttribute('aria-label',tr('Search elements'));

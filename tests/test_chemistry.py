@@ -290,3 +290,32 @@ def test_superheavy_story_names_its_own_half_life(open_page):
 def test_low_spin_radius_is_shown(open_page):
     page = open_page('#cobalt&level=university')
     assert 'usual state: 54.5 pm' in page.text_content('#info .props')
+
+
+def test_heaviest_7p_orbital_starts_as_a_sphere(open_page):
+    """7p1/2 is filled first in Nh to Og: a sphere, 26% closer in flerovium; lead keeps the usual three pictures."""
+    page = open_page('#flerovium&view=blk&orbital=7p&level=university')
+    text = page.text_content('#qbody')
+    assert '26% closer' in text and 'a sphere, not a dumbbell' in text and '0 through the nucleus' in text
+    page.click('#qa1')
+    assert '1 through the nucleus' in page.text_content('#qbody')
+    assert open_page('#lead&view=blk&orbital=6p&level=university').locator('#qbody [data-qa]').count() == 3
+
+
+def test_manganate_is_green_by_charge_transfer(open_page):
+    page = open_page('#manganese&view=aq&level=university')
+    text = page.text_content('#info .props')
+    assert '3d¹, charge transfer' in text and '3d¹, d–d' not in text
+
+
+def test_red_phosphorus_photo_has_its_own_temperature(open_page):
+    assert 'white form below 317 K; this red form sublimes at 689 K' in open_page('#phosphorus&level=university').text_content('#info .phases')
+
+
+def test_one_natural_isotope_is_not_an_average(open_page):
+    assert 'its only natural isotope' in open_page('#phosphorus&level=beginner').text_content('#info')
+    assert 'averaged over the natural isotopes' in open_page('#chlorine&level=beginner').text_content('#info')
+
+
+def test_table_shape_label_is_translated(open_page):
+    assert open_page('', lang='hu').text_content('#shapeL') == '18 oszlop'

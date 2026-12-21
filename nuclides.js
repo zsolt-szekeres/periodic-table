@@ -106,10 +106,10 @@ function draw(box){
   s.onclick=v=>{const x=at(s,v);if(x){hover=x;pin=x;A.pickIso(x.z,x.z+x.n);if(mk)draw(box)}};
 }
 return{draw,
-  key:()=>`<p class="note">${tr('Each square is one of the 3088 nuclei in the isotope table of this page. Tap an element in the table to mark its row of isotopes; tap a square below to open that isotope.')}</p>`,
+  key:()=>`<p class="note">${tr('Each square is one of the 3088 nuclei in the isotope table of this page: the stable ones and those with a measured half-life. About 250 more are known. Tap an element in the table to mark its row of isotopes; tap a square below to open that isotope.')}</p>`,
   tile:e=>({bg:e.z===A.sel()?'#4b7bff':'var(--u)',cls:e.z===A.sel()?'lt':''}),
-  val:e=>tr('{0} known',ISO[e.z-1].length),
-  text:e=>tr('{0} known isotopes, {1} stable',ISO[e.z-1].length,ISO[e.z-1].filter(i=>i.t==null).length),
+  val:e=>tr('{0} listed',ISO[e.z-1].length),
+  text:e=>tr('{0} isotopes in the table, {1} stable',ISO[e.z-1].length,ISO[e.z-1].filter(i=>i.t==null).length),
   hash:()=>(by==='hl'?['colour=halflife']:by==='sn'?['colour=separation']:[]).concat(mk?['mark='+{iso:'isotopes',bar:'isobars',ton:'isotones'}[mk]]:[]),
   from:P=>{by=P.colour==='halflife'?'hl':P.colour==='separation'?'sn':'decay';mk={isotopes:'iso',isobars:'bar',isotones:'ton'}[P.mark]||'';return 2},
   all,MAGIC};

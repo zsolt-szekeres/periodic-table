@@ -170,20 +170,22 @@ const subs=e=>Object.keys(D.O[e.z]||{}).sort(key);
 let loading=false;
 function need(){if(window.ORBITALS||loading)return;loading=true;const s=document.createElement('script');s.src='orbitals.js?v=19898700';s.onload=()=>{loading=false;again()};s.onerror=()=>{loading=false;s.remove();const c=document.getElementById('qerr');if(c)c.textContent=tr('The orbitals could not be loaded.')};document.head.append(s)}
 const pm=v=>{const p=v*A0;return(p<1?dec(p.toFixed(2)):p<10?dec(p.toFixed(1)):Math.round(p))+' pm'};
+// 7p of Nh to Og: the j = 1/2 level is filled first and has a spherical density
+const P12=['₁/₂',()=>1],shapes=e=>orb==='7p'&&e.z>112?[P12,...SH.p]:SH[orb[1]];
 function orbTab(e){
   const K=subs(e);if(!orb||!K.includes(orb))orb=e.z===1?'1s':blockSub(e);if(!K.includes(orb))orb=K[K.length-1];
-  const o=D.O[e.z][orb],l=LN.indexOf(orb[1]),n=+orb[0],S=SH[orb[1]];if(ang>=S.length)ang=0;
+  const o=D.O[e.z][orb],l=LN.indexOf(orb[1]),n=+orb[0],S=shapes(e),sph=S[0]===P12;if(ang>=S.length)ang=0;
   const mean=(o.r[0]*2*l+(o.r[1]??o.r[0])*(2*l+2))/(4*l+2),en=o.e.map(x=>x*HA),rel=o.n?(mean/o.n-1)*100:0,split=en.length>1?en[1]-en[0]:0;
   const E1=v=>'−'+dec(Math.abs(v)<100?Math.abs(v).toFixed(2):String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+$)/g,'\u00a0'))+' eV';
   return`${measNote(e)?`<p class="note">${tr(measNote(e))}</p>`:''}<div class="row qo" role="group" aria-label="${tr('Orbital')}">${K.map(k=>`<button class="sm" id="qo${k}" data-qo="${k}" aria-pressed="${k===orb}" style="--c:${BC[k[1]]}">${k}</button>`).join('')}</div>
   ${window.ORBITALS?`<canvas id="qcv" tabindex="0" role="img" aria-label="${tr('Cloud picture of the {0} orbital. Drag or use the arrow keys to turn it.',orb+(S[ang][0]?' '+S[ang][0]:''))}"></canvas>`:`<div class="qw" id="qerr">${tr('Loading…')}</div>`}
   ${S.length>1?`<div class="row" role="group" aria-label="${tr('Direction')}">${S.map(([t],i)=>`<button class="sm" id="qa${i}" data-qa="${i}" aria-pressed="${i===ang}">${t}</button>`).join('')}</div>`:''}
   <p class="note">${tr('Each dot is one place where the electron could be found; dense means likely. Orange and blue: the wave is positive or negative. Where they meet, the electron is never found.')}</p>
-  <p>${tr('Nodes, where the wave is zero: {0} through the nucleus (flat or cone-shaped) and {1} spherical.',l,n-l-1)}${e.z===1&&orb!=='1s'?' '+tr('In hydrogen this orbital is empty unless the atom is excited.'):''}</p>
+  ${sph?`<p>${tr('With spin–orbit coupling this strong, 7p splits in two. The lower level, 7p₁/₂, takes the first two electrons, and its cloud is a sphere, not a dumbbell. The z, x and y pictures leave the coupling out.')}</p>`:''}<p>${tr('Nodes, where the wave is zero: {0} through the nucleus (flat or cone-shaped) and {1} spherical.',sph&&!ang?0:l,n-l-1)}${e.z===1&&orb!=='1s'?' '+tr('In hydrogen this orbital is empty unless the atom is excited.'):''}</p>
   ${window.ORBITALS?radFig(e):''}
   <dl><dt>${tr('Electrons in it')}</dt><dd>${e.z===1?(orb==='1s'?'1':'0'):fill(e.z)[orb]} / ${CAP(orb)}<small>${tr('in the whole {0} subshell',orb)}</small></dd>
   <dt>${tr('Energy')}</dt><dd>${E1(en.length>1?(en[0]*l+en[1]*(l+1))/(2*l+1):en[0])}${split>.02&&adv()?`<small>${tr('split by spin–orbit coupling into {0} and {1}',E1(en[0]),E1(en[1]))}</small>`:''}</dd>
-  <dt>${tr('Average distance from the nucleus')}</dt><dd>${pm(mean)}${Math.abs(rel)>=1?`<small>${tr(rel<0?'{0}% closer because of relativity':'{0}% farther because of relativity',dec(Math.abs(rel).toFixed(Math.abs(rel)<10?1:0)))}</small>`:''}</dd></dl>
+  <dt>${tr('Average distance from the nucleus')}</dt><dd>${pm(mean)}${sph?`<small>${tr('7p₁/₂: {0}, {1}% closer; 7p₃/₂: {2}, {3}% farther because of relativity',pm(o.r[0]),Math.round((1-o.r[0]/o.n)*100),pm(o.r[1]),Math.round((o.r[1]/o.n-1)*100))}</small>`:Math.abs(rel)>=1?`<small>${tr(rel<0?'{0}% closer because of relativity':'{0}% farther because of relativity',dec(Math.abs(rel).toFixed(Math.abs(rel)<10?1:0)))}</small>`:''}</dd></dl>
   ${ladFig(e)}
   <p class="note">${e.z===1?tr('Hydrogen is solved exactly.'):tr('Calculated for this page with a relativistic average-field method (LDA), checked against NIST reference values for H to U. Energies of the outer electrons come out smaller than the measured ionisation energies.')}${split>1.5&&l&&adv()?' '+tr('With splitting this strong, the simple shapes are only a guide.'):''}</p>`;
 }
@@ -207,12 +209,13 @@ function ladFig(e){
   ${[...LN].map((s,c)=>K.some(k=>k[1]===s)?`<text x="${50+c*cw+(cw-34)/2}" y="${H-6}" text-anchor="middle">${s}</text>`:'').join('')}</svg><p class="note">${tr('In eV below a free electron, logarithmic scale. Deepest at the bottom; tap one to see it.')}</p>`;
 }
 function cloud(e){
-  const P=radial(e.z,orb),f=SH[orb[1]][ang][1],c=cum(P),id=e.z+orb+ang;if(pts&&pts.id===id)return;
+  const P=radial(e.z,orb),f=shapes(e)[ang][1],c=cum(P),id=e.z+orb+ang,O=D.O[e.z][orb],sc=f===P12[1]?O.r[0]/((2*O.r[0]+4*O.r[1])/6):1; // sc: the stored function is the average of the two levels
+  if(pts&&pts.id===id)return;
   let mx=0;const dir=()=>{const z=2*Math.random()-1,a=Math.random()*2*Math.PI,s=Math.sqrt(1-z*z);return[s*Math.cos(a),s*Math.sin(a),z]};
   for(let i=0;i<3000;i++){const d=dir();mx=Math.max(mx,f(...d)**2)}
   const N=5200,q=new Float32Array(N*4);
-  for(let i=0;i<N;){const d=dir(),v=f(...d);if(Math.random()*mx>v*v)continue;const r=rOf(c,Math.random());q.set([d[0]*r,d[1]*r,d[2]*r,v*at(P,r)>0?1:-1],4*i++)}
-  pts={id,q,R:rOf(c,.97)};
+  for(let i=0;i<N;){const d=dir(),v=f(...d);if(Math.random()*mx>v*v)continue;const r=rOf(c,Math.random());q.set([d[0]*r*sc,d[1]*r*sc,d[2]*r*sc,v*at(P,r)>0?1:-1],4*i++)}
+  pts={id,q,R:rOf(c,.97)*sc};
 }
 function paintCloud(){
   const el=document.getElementById('qcv');if(!el||!pts)return;
