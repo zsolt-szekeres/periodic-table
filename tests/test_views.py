@@ -215,6 +215,7 @@ def test_other_shapes_place_every_element_once(open_page, shape):
     assert len(cells) == 118 and len(set(cells)) == 118
     he, be = page.evaluate("['2','4'].map(z=>document.querySelector(`.tile[data-z='${z}']`).style.gridColumn)")
     assert (he == be) == (shape == 'janet')
+    page.click('#shapeB')
     page.click('#shape [data-sh="18"]')
     page.wait_for_timeout(500)  # the address is updated a moment later
     assert 'shape=' not in page.url

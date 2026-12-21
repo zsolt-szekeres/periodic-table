@@ -57,7 +57,7 @@ header .made{font-size:14px}
 @media print{body.bldp>*:not(#bld){display:none!important}body.bldp #bld{position:static;display:block;background:#fff}body.bldp #bld .ctl{display:none!important}body.bldp #bld .pv{padding:0;background:#fff;overflow:visible}body.bldp #bldS{transform:none!important}body.bldp .bs{box-shadow:none}}
 #pt .tile .v{font-size:max(7px,min(clamp(10px,22cqi,12px),calc(168cqi / var(--n,7))));letter-spacing:-.03em}.tmw{position:relative}#toolsM{position:absolute;right:0;top:calc(100% + 6px);z-index:70;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;min-width:230px;box-shadow:0 10px 32px #0003}#toolsM[hidden]{display:none}#toolsM .tml{display:grid;gap:4px;font-size:13px;color:var(--mute)}#toolsM>button{justify-content:flex-start;text-align:left}
 @media(min-width:1080px){header>div:first-child{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap}header>div:first-child p{margin:0}}
-@media(min-width:1080px){#modes{display:flex!important;align-items:center;gap:8px}#modes>.mg{flex:1 1 auto;min-width:0}#modes>#shape{margin:0 0 0 auto;flex:none}}@media(min-width:1080px){body.tdock main{grid-template-rows:auto 1fr}body.tdock .wrap{grid-row:1/span 2}body.tdock #tour{position:sticky;top:12px;grid-column:2;grid-row:1;width:auto;max-height:45vh;box-shadow:none;z-index:5}body.tdock aside#info{grid-row:2;top:calc(12px + var(--tdh,0px));max-height:calc(100vh - 24px - var(--tdh,0px))}body.tdock #info .start{display:none}}
+@media(min-width:1080px){#modes{display:flex!important;align-items:center;gap:8px}#modes>.mg{flex:1 1 auto;min-width:0}#modes>#shapeW{margin:0 0 0 auto;flex:none}}@media(min-width:1080px){body.tdock main{grid-template-rows:auto 1fr}body.tdock .wrap{grid-row:1/span 2}body.tdock #tour{position:sticky;top:12px;grid-column:2;grid-row:1;width:auto;max-height:45vh;box-shadow:none;z-index:5}body.tdock aside#info{grid-row:2;top:calc(12px + var(--tdh,0px));max-height:calc(100vh - 24px - var(--tdh,0px))}body.tdock #info .start{display:none}}
 #lang{padding:3px;gap:2px}#lang button{padding:0 5px;min-height:34px;display:flex;align-items:center;background:none}#lang svg{width:28px;height:19px;border-radius:3px;box-shadow:0 0 0 1px #0003;opacity:.45;transition:opacity .15s}#lang button[aria-pressed=true]{background:var(--line)}#lang button[aria-pressed=true] svg,#lang button:hover svg{opacity:1}
 #level{position:relative;background:none;padding:0 4px;gap:0;flex-wrap:nowrap;align-items:stretch;touch-action:none;min-width:300px}
 #level::before,#level::after{content:'';position:absolute;left:12.5%;top:11px;height:4px;border-radius:2px;background:var(--line)}#level::before{right:12.5%}#level::after{width:calc(75% * var(--p,0));background:#15803d;transition:width .15s}
@@ -75,7 +75,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:8px
 @media(max-width:1079px){main{grid-template-columns:minmax(0,1fr)}}
 .wrap{overflow-x:auto;padding:4px 2px 8px}
 #pt{display:grid;grid-template-columns:14px repeat(18,minmax(0,1fr));grid-template-rows:auto repeat(7,auto) 14px auto auto;gap:3px;min-width:717px}
-#shape{display:inline-flex;margin:0 0 6px;font-size:13px}#shape button{padding:0 10px;min-height:30px}#shapeN{margin:-2px 0 8px;max-width:760px}
+.shw{position:relative;display:inline-block;margin:0 0 6px;font-size:13px}#shapeB{font-size:13px}#shape{position:fixed;z-index:60;flex-direction:column;align-items:stretch;flex-wrap:nowrap;min-width:220px;box-shadow:0 10px 32px #0003;border:1px solid var(--line)}#shape[hidden]{display:none}#shape button{text-align:left;justify-content:flex-start}#shape button{padding:0 10px;min-height:30px}#shapeN{margin:-2px 0 8px;max-width:760px}
 .ax{align-self:center;text-align:center;font-size:12px;line-height:16px;color:var(--mute);border-radius:4px}
 .ax.on{background:var(--ink);color:var(--bg);font-weight:700}
 .tile{position:relative;aspect-ratio:1/1.12;border:0;border-radius:6px;padding:3px 4px;background:var(--u);color:var(--tink);font-family:inherit;cursor:pointer;text-align:left;container-type:inline-size;transition:opacity .2s,transform .15s;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 0 0 1px #0000000f}
@@ -378,7 +378,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 </div><div class="pv"><div id="bldS"></div></div></div>
 <main>
   <div id="prT" class="ponly"></div><div id="prC" class="ponly"></div>
-  <div class="wrap"><section id="ana" hidden></section><div id="shape" class="seg" role="group" aria-label="Shape of the table"><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button><button data-sh="short" data-i>Short form, 8 groups</button></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
+  <div class="wrap"><section id="ana" hidden></section><div id="shapeW" class="shw"><button type="button" class="sm" id="shapeB" aria-expanded="false" aria-controls="shape"><span data-i>Shape of the table</span>: <b id="shapeL"></b> ▾</button><div id="shape" class="seg" role="group" aria-label="Shape of the table" hidden><button data-sh="18" data-i>18 columns</button><button data-sh="32" data-i>32 columns</button><button data-sh="janet" data-i>Janet: left step</button><button data-sh="short" data-i>Short form, 8 groups</button></div></div><div id="pt" role="group" aria-label="Periodic table"></div><section id="trend" hidden></section></div>
   <aside id="info"></aside>
   <div id="tour" role="dialog" aria-labelledby="tourH" hidden></div>
   <div id="pz" role="dialog" aria-labelledby="pzH" hidden></div>
@@ -1127,12 +1127,18 @@ function applyShape(){
   if(sh)pt.insertAdjacentHTML('beforeend',['I','II','III','IV','V','VI','VII','VIII'].map((r,i)=>`<span class="ax sfh" aria-hidden="true" style="grid-column:${i+2}${i===7?'/span 3':''};grid-row:1">${r}</span>`).join('')+[1,2,3,4,5,6,7].map(p=>`<span class="ax sfh" aria-hidden="true" style="grid-column:1;grid-row:${(p<4?p:2*p-3)+1}${p>3?'/span 2':''}">${p}</span>`).join(''));
   pt.querySelectorAll('.ax:not(.sfh)').forEach(a=>{const g=+a.dataset.g,p=+a.dataset.p;a.hidden=shape==='janet'||sh||(shape==='32'&&p>7);if(g)a.style.gridColumn=(shape==='32'&&g>2?g+14:g)+1});
   key.style.gridColumn=shape==='32'?'5/17':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';key.hidden=sh;key2.style.gridRow=sh?'18':'';
-  $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));
+  $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));$('shapeL').textContent=$('shape').querySelector(`[data-sh="${shape}"]`)?.textContent||'';$('shapeW').hidden=level<2&&shape==='18';
   const n=$('shapeN');if(n)n.remove();
-  if(wide||sh)$('shape').insertAdjacentHTML('afterend',`<p class="note" id="shapeN">${tr(sh?'Mendeleev\'s short form, still used in Russian schools: eight groups, each split into a main group (A, symbols on the left) and a side group (B, on the right). From period 4 each period takes two rows; group VIII holds the noble gases and, in three cells, iron, cobalt, nickel and their heavier kin. The lanthanides and actinides sit below.':shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
+  if(wide||sh)$('pt').insertAdjacentHTML('beforebegin',`<p class="note" id="shapeN">${tr(sh?'Mendeleev\'s short form, still used in Russian schools: eight groups, each split into a main group (A, symbols on the left) and a side group (B, on the right). From period 4 each period takes two rows; group VIII holds the noble gases and, in three cells, iron, cobalt, nickel and their heavier kin. The lanthanides and actinides sit below.':shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
   if(typeof fitKey==='function')requestAnimationFrame(fitKey);
 }
-$('shape').addEventListener('click',ev=>{const b=ev.target.closest('[data-sh]');if(!b)return;shape=b.dataset.sh;touched=true;applyShape();sync()});
+$('shape').addEventListener('click',ev=>{const b=ev.target.closest('[data-sh]');if(!b)return;shape=b.dataset.sh;touched=true;shapeOpen(false);applyShape();sync()});
+// the shapes sit in a small drop-down, shown from the core level up (or whenever a shape other than 18 columns is in use)
+function shapeOpen(o){const S=$('shape');S.hidden=!o;$('shapeB').setAttribute('aria-expanded',o);if(o){const r=$('shapeB').getBoundingClientRect(),w=S.offsetWidth;S.style.top=r.bottom+4+'px';S.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'}}
+addEventListener('scroll',()=>{if(!$('shape').hidden)shapeOpen(false)},{passive:true});
+$('shapeB').onclick=ev=>{ev.stopPropagation();shapeOpen($('shape').hidden)};
+document.addEventListener('click',ev=>{if(!$('shape').hidden&&!ev.target.closest('#shapeW'))shapeOpen(false)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('shape').hidden){shapeOpen(false);$('shapeB').focus()}});
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 // The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
 let keyAll=[];
@@ -1715,7 +1721,7 @@ $('mgt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 $('mgt').addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;const B=[...$('mgt').children],n=B[(B.indexOf(document.activeElement)+d+B.length)%B.length];if(n)n.click()});
 const LVN=['Starter','Core','Advanced','University'],LVT=['Grades 7–8: what things are made of, and how to read the table','Grades 9–10: orbitals, oxidation states, isotopes, redox','Grades 11–12 and the advanced school-leaving exam: crystal structures, bonding, finer trends','University: spectroscopy, relativity, crystal fields, nuclei'];
 function levelUI(){for(const b of $('level').children)b.title=tr(LVT[b.dataset.lv-1]);try{if(pz){if(!pzOK(pz.t))pz.t='mix';pzNew();pzDraw()}}catch(x){/* puzzles not set up yet */}
-  for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);$('level').style.setProperty('--p',(level-1)/3);
+  for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);$('shapeW').hidden=level<2&&shape==='18';$('level').style.setProperty('--p',(level-1)/3);
   for(const b of modeBtns)b.hidden=need(b.dataset.m)>level;
   for(const g of $('modes').querySelectorAll(':scope>.mg'))g.hidden=[...g.querySelectorAll('button')].every(b=>b.hidden);
   $('modesel').innerHTML=[...$('modes').querySelectorAll(':scope>.mg')].filter(g=>!g.hidden).map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].filter(b=>!b.hidden).map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
@@ -1888,7 +1894,7 @@ $('bldGo').onclick=()=>{
 };
 
 // on wide screens the table-shape switch joins the row of views, so the table starts higher
-{const mq=matchMedia('(min-width:1080px)'),put=()=>{const S=$('shape');if(mq.matches)$('modes').append(S);else if(S.parentElement.id==='modes')$('pt').before(S)};put();mq.addEventListener('change',put)}
+{const mq=matchMedia('(min-width:1080px)'),put=()=>{const S=$('shapeW');if(mq.matches)$('modes').append(S);else if(S.parentElement.id==='modes')$('pt').before(S)};put();mq.addEventListener('change',put)}
 // the teacher's tools sit in one menu: colour theme, link, print, projector, builder
 {const B=$('toolsB'),M=$('toolsM'),set=o=>{M.hidden=!o;B.setAttribute('aria-expanded',o)};
  B.onclick=ev=>{ev.stopPropagation();set(M.hidden)};
@@ -1989,6 +1995,21 @@ function tourGo(i,s){
   if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.click();tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
+  setTimeout(()=>tourFocus(st&&st.sec),st&&st.sec?(st.act?750:520):60);
+}
+// what a step points at stays in view: the chosen tile is scrolled into the window, and a card the reader has moved
+// steps aside to the first corner where it covers neither the tile nor the panel section the step talks about
+function tourFocus(sec){
+  const c=$('tour');if(!tour||c.hidden)return;
+  const t=document.querySelector('#pt .tile.sel');if(t&&t.getClientRects().length&&!/^(scat|bond)$/.test(mode))t.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(!tourPos)return tourPlace();
+  const vis=r=>r&&r.width&&r.bottom>0&&r.top<innerHeight,R=[];
+  if(t)R.push(t.getBoundingClientRect());
+  const n=sec&&secOf(sec);if(n){const r=n.getBoundingClientRect();if(vis(r))R.push({left:r.left,right:r.right,top:Math.max(0,r.top),bottom:Math.min(innerHeight,r.top+Math.min(r.height,260))})}
+  const b=c.getBoundingClientRect(),w=b.width,h=b.height,hit=(x,y)=>R.some(r=>x<r.right+6&&x+w>r.left-6&&y<r.bottom+6&&y+h>r.top-6);
+  if(!hit(b.left,b.top))return;
+  const m=16,C=[[m,innerHeight-h-m],[innerWidth-w-m,innerHeight-h-m],[m,m],[innerWidth-w-m,m],[(innerWidth-w)/2,innerHeight-h-m]].filter(([x,y])=>x>=0&&y>=0);
+  const ok=C.find(([x,y])=>!hit(x,y));if(ok){tourPos=ok;tourPlace()}else{tourPos=null;tourPlace()}
 }
 // ===== Puzzles: questions answered by clicking a tile, generated from the page's own data =====
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}

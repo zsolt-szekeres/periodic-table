@@ -141,3 +141,24 @@ def test_the_story_window_can_be_moved(open_page):
     assert b['x'] < 400 and b['y'] > 40
     page.dblclick('#stoG')
     assert page.evaluate("document.getElementById('sto').style.left") == ''
+
+
+def test_a_moved_card_steps_aside_from_the_chosen_tile(open_page):
+    page = open_page('', width=1400, height=900)
+    i = page.evaluate("TOURS.findIndex(t=>t.steps.some(s=>/^#[a-z]+&/.test(s.h)))")
+    page.evaluate(f"tourGo({i},0)")
+    page.wait_for_timeout(300)
+    s = page.evaluate(f"TOURS[{i}].steps.findIndex(s=>/^#[a-z]+&/.test(s.h))")
+    page.evaluate(f"tourGo({i},{s})")
+    page.wait_for_timeout(800)
+    r = page.locator('#pt .tile.sel').bounding_box()
+    g = page.locator('#tourG').bounding_box()
+    page.mouse.move(g['x'] + 5, g['y'] + 5)
+    page.mouse.down()
+    page.mouse.move(r['x'] + 5, r['y'] + 5, steps=5)
+    page.mouse.up()
+    page.evaluate(f"tourGo({i},{s})")
+    page.wait_for_timeout(900)
+    c = page.locator('#tour').bounding_box()
+    over = c['x'] < r['x'] + r['width'] and c['x'] + c['width'] > r['x'] and c['y'] < r['y'] + r['height'] and c['y'] + c['height'] > r['y']
+    assert not over
