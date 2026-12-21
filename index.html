@@ -389,7 +389,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=2669108b"></script>
+<script src="hu.js?v=e3d0b64b"></script>
 <script src="about.js?v=bc5ba436"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -404,14 +404,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=fd6f9d8a"></script>
+<script src="quantum.js?v=bbc24cfb"></script>
 <script src="radii.js?v=f0902182"></script>
-<script src="hazard.js?v=ec9b5bf4"></script>
-<script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=43b068d4"></script>
+<script src="hazard.js?v=f9a7ed4d"></script>
+<script src="similar.js?v=75d19c8a"></script>
+<script src="tours.js?v=3ad7367a"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=a5df6d47"></script>
-<script src="analysis.js?v=c1e37aa6"></script>
+<script src="analysis.js?v=54f29510"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -537,7 +537,7 @@ Og,Oganesson,[294],g,,,,,2002`;
 // flame tests: [colour, name, tier, what gives the light, wavelengths, condition]. Tier 1: the school tests; 2: reliable but toxic, from level 2;
 // 3: faint or special tests from Brush & Penfield's mineral tables, from level 3 when switched on
 const FLAME={Li:['#d01c3c','crimson',1,'lithium atoms','670.8 nm',''],Na:['#f2a20c','yellow',1,'sodium atoms','589.0 and 589.6 nm','so strong that a trace of sodium hides the other colours'],
-  K:['#a27ad6','lilac',1,'potassium atoms','violet near 404 nm, deep red 766–770 nm','view it through cobalt-blue glass, which holds back the yellow of sodium'],Rb:['#b5326e','red-violet',1,'rubidium atoms','violet near 420 nm, deep red 780–795 nm',''],
+  K:['#a27ad6','lilac',1,'potassium atoms','violet near 404 nm, deep red 766–770 nm','view it through cobalt-blue glass, which holds back the yellow of sodium'],Rb:['#b5326e','red-violet',1,'rubidium atoms','violet near 420 nm; the strong lines at 780 and 795 nm lie at the very edge of sight and in the near infrared',''],
   Cs:['#6a5acd','blue-violet',1,'caesium atoms','455.5 and 459.3 nm',''],Ca:['#e2542a','brick red',1,'calcium atoms and CaOH, CaCl molecules','orange-red, 600–650 nm','clearer after dipping in hydrochloric acid'],
   Sr:['#e0102f','crimson',1,'strontium atoms and SrOH, SrCl molecules','red, 600–690 nm','the red of fireworks'],Ba:['#8fc43a','pale green',1,'barium ions (Ba⁺), atoms and BaCl molecules','green, 505–535 nm',''],
   Cu:['#16a89a','green, blue with chloride',1,'copper atoms and CuOH molecules (green); CuCl molecules (blue)','green 510–522 nm; blue 420–490 nm','with chloride, from hydrochloric acid or in the Beilstein test for organic halogen compounds, the flame turns blue'],
@@ -726,7 +726,8 @@ function state(e,t){
   return'unknown';
 }
 // true when the state rests on an estimate: no known boiling point, or (from fermium on) an estimated melting point
-const stateEst=(e,t)=>{const s=state(e,t);return s!=='unknown'&&(e.z>=100||(s==='liquid'&&e.bp==null))};
+// also when the melting or boiling point that decides the state is itself an estimate (francium, astatine and others)
+const stateEst=(e,t)=>{const s=state(e,t);return s!=='unknown'&&(e.z>=100||(s==='liquid'&&e.bp==null)||(s!=='gas'&&estV('mp',e))||(s!=='solid'&&estV('bp',e)))};
 const fmt=(v,d=2)=>v==null?'—':(+v.toFixed(d)).toLocaleString(lang);
 const fmtD=v=>v==null?'—':v<0.01?dec(v.toExponential(2)).replace(/e(-?)(\d+)/,(m,s,n)=>`×10<sup>${s?'−':''}${n}</sup>`):fmt(v,3);
 const yrS=y=>y===0?tr('Ancient'):String(y);
@@ -759,6 +760,7 @@ function lookNote(e,t){
   if(e.s==='S'&&ph==='liquid')n.push(tr(t<432?'Just above its melting point, molten sulfur is a runny pale yellow liquid of S₈ rings.':'Above 159 °C (432 K) the S₈ rings open into long chains: the melt grows thousands of times thicker and turns dark red.'));
   if(e.s==='Rn'&&ph==='solid')n.push(tr('Solid radon glows by its own alpha radiation (radioluminescence). Gray and Ramsay (1909) saw it steel-blue just below its freezing point, yellow when colder and brilliant orange-red in liquid air; on warming, the red faded sharply at −118 °C. They give no temperature for the change from blue to yellow.'));
   if(e.s==='Rn'&&ph==='liquid')n.push(tr('Liquid radon is clear and colourless like water, but it glows from its own radiation: Gray and Ramsay (1909) saw the glow blue in a silica tube, bluish-green or lilac in other glasses.'));
+  if(e.s==='O'&&t>=473)n.push(tr('Ozone breaks down to oxygen faster and faster as it is heated, so its corner is not shown at this temperature: there is no sharp temperature at which it goes, only a shorter and shorter life.'));
   if(e.s==='Sn'&&t<286.4)n.push(tr('Below 13 °C, grey tin is the stable form, but the change (tin pest) is slow; it goes fastest at around −30 °C or when started by a grey crystal.'));
   if(CLEAR.test(e.s)&&e.s!=='Rn'&&ph==='liquid')n.push(tr('A clear, colourless liquid, unlike pale blue liquid oxygen.'));
   if(/^(Si|Ge)$/.test(e.s)&&ph==='liquid')n.push(tr('On melting, the brittle semiconductor turns into a denser, silvery liquid metal.'));
@@ -769,7 +771,7 @@ function lookNote(e,t){
 // a second form of the element in the tile's corner, where it looks clearly different: [name, colour word(s), colours by phase, phase at t or null]
 const LOOK2={C:['diamond','colourless, transparent',['#e6eef4'],(e,t)=>t<e.mp?'solid':null],
   B:['amorphous boron','brown-black powder',['#6b4a2e'],(e,t)=>t<e.mp?'solid':null],
-  O:['ozone (O₃)',['violet-black','dark blue','pale blue'],['#2b2140','#1f3f9a','#b9cfee'],(e,t)=>t<81?'solid':t<161?'liquid':'gas'],
+  O:['ozone (O₃)',['violet-black','dark blue','pale blue'],['#2b2140','#1f3f9a','#b9cfee'],(e,t)=>t<81?'solid':t<161?'liquid':t<473?'gas':null],
   P:['red phosphorus','dark red',['#9e2b28'],(e,t)=>t<689?'solid':null,[['violet phosphorus','purple','#5b3a78'],['black phosphorus','black','#232427']]],
   As:['yellow arsenic','yellow',['#e6d36c'],(e,t)=>t<543?'solid':null],
   Se:['red selenium (α, monoclinic)','brick red',['#a8322c'],(e,t)=>t<e.mp?'solid':null,[['glassy selenium','black','#1d1b1d']]],
@@ -926,8 +928,8 @@ const MODES={
   life:{key:()=>`<h2>${tr('Elements of life')}</h2><div class="chips">${Object.values(LIFE).map(([n,c])=>`<span class="chip" style="background:${c};color:#fff">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The human body needs about 20 elements. The first two groups make up more than 99% of its mass; the trace elements are needed in milligrams a day or less, but without them enzymes and hormones fail.')}</p>`,
     col:e=>LIFEOF[e.s]?LIFE[LIFEOF[e.s]][1]:null,val:e=>LIFEOF[e.s]?tr({core:'core',bulk:'major',trace:'trace element',maybe:'debated'}[LIFEOF[e.s]]):''},
   flame:{key:()=>`<h2>${tr('Flame colour')}</h2><div class="chips">${Object.entries(FLAME).filter(([s])=>flameOK(s)).map(([s,[c,n,tier]])=>`<span class="chip${tier===3?' fh':''}" style="background:${c};color:${inkOn(c)}">${s}: ${tr(n)}</span>`).join('')}</div>
-    <p class="note">${tr('Hold a little of a salt of the element in a colourless flame and the flame takes on a colour of its own: the basis of flame tests and of fireworks. Boron colours the flame only as a volatile borate. The yellow of sodium is so strong that a trace of it hides the other colours.')}</p>
-    ${level>1?`<p class="note">${tr('The light does not come from the ions of the salt. In the hot flame they turn into neutral atoms (lithium, sodium, potassium, rubidium, caesium, indium, thallium) or into short-lived small molecules such as CaOH, SrCl, BaCl, CuCl or BO₂. Electrons lifted by the heat fall back and give off light of set colours. That is why copper burns green on its own but blue with chloride. Indium and thallium are named after their flame lines; thallium is too poisonous for school.')}</p>`:''}
+    <p class="note">${tr('A little of a salt of the element, held in a colourless flame, gives the flame a colour of its own: the basis of flame tests and of fireworks. Boron colours the flame only as a volatile borate. The yellow of sodium is so strong that a trace of it hides the other colours. This view is a guide to what is seen; flame tests belong in a supervised laboratory, and several of these salts are poisonous.')}</p>
+    ${level>1?`<p class="note">${tr('Mostly, the light does not come from the ions of the salt. In the hot flame they turn into neutral atoms (lithium, sodium, potassium, rubidium, caesium, indium, thallium), short-lived small molecules such as CaOH, SrCl, BaCl, CuCl or BO₂, and for barium partly Ba⁺ ions. Electrons lifted by the heat fall back and give off light of set colours; the colour we see depends on all the lines and bands together and on how sensitive the eye is to each. That is why copper burns green on its own but blue with chloride. Indium and thallium are named after their flame lines; thallium is too poisonous for school.')}</p>`:''}
     ${level>2?`<label class="note"><input type="checkbox" id="flAll" ${flameAll?'checked':''}> ${tr('Show faint and special tests (hatched): lead, arsenic, antimony, selenium, tellurium, molybdenum, phosphorus')}</label>
     <p class="note">${tr('Why do so few elements colour a flame? At about 1800 K, every extra electronvolt of excitation energy makes excited atoms some 600 times rarer. The yellow line of sodium needs 2.1 eV, the violet line of potassium 3.1 eV, so potassium glows several hundred times more weakly. Magnesium, beryllium, zinc and mercury atoms need 4–6 eV, ultraviolet light: their flames stay colourless. The white light of burning magnesium and the sparks of aluminium, iron or titanium in fireworks come from glowing hot particles, not from a flame colour; noble gases need an electric discharge, as in neon lights.')} <a href="#view=exc&level=university">${tr('Excitation energies →')}</a></p>`:''}`,
     col:e=>{if(!flameOK(e.s))return null;const[c,,tier]=FLAME[e.s];return tier===3?`repeating-linear-gradient(135deg,${c} 0 6px,#ffffff 6px 9px)`:c},dot:e=>flameOK(e.s)?FLAME[e.s][0]:null,val:e=>flameOK(e.s)?tr(FLAME[e.s][1]):''},
@@ -937,14 +939,14 @@ const MODES={
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
-  redox:H({t:'Standard reduction potential, volts',S:DIV,get:e=>e.E0,f:v=>(v+3.1)/6,lo:'−3.04 lithium: gives electrons away',hi:'+2.87 fluorine: grabs them',note:'Each element can reduce the oxidised forms of those to its right and oxidise the reduced forms of those to its left. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.',fmt:sgn}),
+  redox:H({t:'Standard reduction potential, volts',S:DIV,get:e=>e.E0,f:v=>(v+3.1)/6,lo:'−3.04 lithium: gives electrons away',hi:'+2.87 fluorine: grabs them',note:'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.',fmt:sgn}),
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
-  ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. Halogens gain the most; noble gases and atoms with full subshells gain nothing.',fmt:v=>v<0?'< 0':Math.round(v)}),
+  ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
   vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'The room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
   met:H({t:'Metallic radius, pm',get:e=>e.met,f:v=>(v-110)/157,lo:'111 beryllium',hi:'266 caesium',note:'Half the distance between neighbouring atoms in the metal’s own crystal, calculated from the lattices on this page. Grey: not a metal, or a lattice that was never measured. In gallium, manganese, uranium, neptunium and plutonium some neighbours sit unusually close, so their values are small.',fmt:v=>Math.round(v)}),
-  ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Atoms that lose electrons shrink, atoms that gain electrons swell. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
-  vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. The largest of the four radii.',fmt:v=>Math.round(v)}),
+  ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Positive ions are usually smaller and negative ions larger than the atom, but the covalent and ionic radii are measured in different ways, so the comparison shows a tendency, not one size measured twice. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
+  vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. Usually larger than the covalent radius; the radius of a negative ion can be larger still (selenium, bromine, tellurium, iodine).',fmt:v=>Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   ...Object.fromEntries(['scat','bond','sim','nuc'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
   mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: the mass number of the longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},

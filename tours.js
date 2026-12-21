@@ -78,8 +78,8 @@ window.TOURS=[
    },
    {
     "h": "#view=state&t=5772",
-    "en": "Now try about 5500 °C (5772 K on the slider), the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, and every element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
-    "hu": "Most próbáld ki a nagyjából 5500 °C-ot (a csúszkán 5772 K), a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, és minden elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
+    "en": "Now try about 5500 °C (5772 K on the slider), the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, because they boil above 5772 K; every other element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
+    "hu": "Most próbáld ki a nagyjából 5500 °C-ot (a csúszkán 5772 K), a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, mert 5772 K fölött forrnak; minden más elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
    },
    {
     "h": "#view=mp",
@@ -183,8 +183,8 @@ window.TOURS=[
      "hu": "Miért nem tudnak a csillagok közönséges magfúzióval aranyat előállítani?"
     },
     "a": {
-     "en": "Beyond iron, fusion costs energy instead of giving it. Heavier nuclei are mostly built by capturing neutrons.",
-     "hu": "A vason túl a fúzió már nem ad, hanem elvesz energiát. A nehezebb atommagok főként neutronbefogással épülnek fel."
+     "en": "Beyond the iron region, building much heavier nuclei by fusion gives the star no net energy, so its lasting, energy-giving fusion stops there. Heavier nuclei are mostly built by capturing neutrons.",
+     "hu": "A vas tájékán túl a jóval nehezebb atommagok fúzióval való felépítése már nem ad nettó energiát a csillagnak, ezért tartós, energiatermelő fúziója ott véget ér. A nehezebb atommagok főként neutronbefogással épülnek fel."
     }
    }
   ]
@@ -539,8 +539,8 @@ window.TOURS=[
    },
    {
     "h": "#manganese&view=aq&level=core",
-    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly: a trace of permanganate colours a whole beaker. When permanganate oxidises something it turns into almost colourless Mn²⁺, so in a titration it shows its own end point; orange dichromate turns green as it becomes Cr³⁺.",
-    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés: nyomnyi permanganát egy egész főzőpoharat megfest. Amikor a permanganát oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot; a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul."
+    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly: a trace of permanganate colours a whole beaker. When permanganate oxidises something in acid solution it turns into almost colourless Mn²⁺, so in a titration it shows its own end point (in neutral or alkaline solution brown MnO₂ forms instead); orange dichromate turns green as it becomes Cr³⁺.",
+    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés: nyomnyi permanganát egy egész főzőpoharat megfest. Amikor a permanganát savas oldatban oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot (semleges vagy lúgos oldatban barna MnO₂ keletkezik helyette); a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul."
    }
   ],
   "qs": [
@@ -576,12 +576,12 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "Why does a permanganate titration need no added indicator?",
-     "hu": "Miért nem kell külön indikátor a permanganátos titráláshoz?"
+     "en": "Why does a permanganate titration in acid solution need no added indicator?",
+     "hu": "Miért nem kell külön indikátor a savas közegű permanganátos titráláshoz?"
     },
     "a": {
-     "en": "Purple permanganate turns into almost colourless Mn²⁺ as it reacts, so the first drop in excess leaves a lasting pink.",
-     "hu": "A lila permanganát reakció közben szinte színtelen Mn²⁺-ionná alakul, így az első fölöslegben lévő csepp maradandó rózsaszínt ad."
+     "en": "In acid solution, purple permanganate turns into almost colourless Mn²⁺ as it reacts, so the first drop in excess leaves a lasting pale pink.",
+     "hu": "Savas közegben a lila permanganát reakció közben szinte színtelen Mn²⁺-ionná alakul, így az első fölöslegben lévő csepp maradandó halvány rózsaszínt ad."
     }
    }
   ]
@@ -603,8 +603,8 @@ window.TOURS=[
    },
    {
     "h": "#tungsten&view=look&t=5772&level=higher",
-    "en": "At 5772 K, the temperature of the Sun's surface, the glow is white. Only tungsten and rhenium are still liquid; all the other elements shown have boiled away. Sunlight is close to the light of a black body at this temperature, which is why it holds every colour.",
-    "hu": "5772 K-en, a Nap felszínének hőmérsékletén az izzás fehér. Már csak a volfrám és a rénium folyékony; a többi feltüntetett elem elforrt. A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez, ezért van benne minden szín."
+    "en": "At 5772 K, the temperature of the Sun's surface, the glow is white. Only tungsten and rhenium are still liquid; every other element whose boiling point is known has boiled away (for some heavy elements it is not known). Sunlight is close to the light of a black body at this temperature, which is why it holds every colour.",
+    "hu": "5772 K-en, a Nap felszínének hőmérsékletén az izzás fehér. Már csak a volfrám és a rénium folyékony; minden más elem, amelynek ismert a forráspontja, elforrt (néhány nehéz elemé nem ismert). A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez, ezért van benne minden szín."
    },
    {
     "h": "#sodium&view=flame&level=higher",
@@ -682,13 +682,13 @@ window.TOURS=[
    },
    {
     "h": "#manganese&view=aq&level=university",
-    "en": "A second rule forbids an electron to flip its spin as it jumps. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic), and light moves an electron from the hydroxide onto the iron.",
-    "hu": "Egy második szabály tiltja, hogy az elektron ugrás közben megfordítsa a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata), és a fény a hidroxidionról visz át egy elektront a vasra."
+    "en": "A second rule forbids the total spin to change as an electron jumps, so the electron may not flip its spin. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic), and light moves an electron from the hydroxide onto the iron.",
+    "hu": "Egy második szabály tiltja, hogy ugráskor megváltozzon a teljes spin, így az elektron nem fordíthatja meg a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata), és a fény a hidroxidionról visz át egy elektront a vasra."
    },
    {
     "h": "#neodymium&view=aq&level=university&ions=all",
     "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound. The colours roughly mirror each other around Gd³⁺, whose seven 4f electrons half-fill the subshell, because n electrons and n missing electrons (holes) in the 4f subshell give the same pattern of energy levels; 4fⁿ and 4f¹⁴⁻ⁿ therefore absorb at similar places, only shifted by the stronger spin–orbit coupling of the heavier ions: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green, Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.",
-    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s és 5p héj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. A színek nagyjából tükrözik egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat, mert a 4f-alhéjon n elektron és n hiányzó elektron (lyuk) ugyanolyan energiaszint-mintázatot ad; a 4fⁿ és a 4f¹⁴⁻ⁿ ezért hasonló helyeken nyel el, csak a nehezebb ionok erősebb spin–pálya csatolása tolja el kissé a sávokat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
+    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. A színek nagyjából tükrözik egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat, mert a 4f-alhéjon n elektron és n hiányzó elektron (lyuk) ugyanolyan energiaszint-mintázatot ad; a 4fⁿ és a 4f¹⁴⁻ⁿ ezért hasonló helyeken nyel el, csak a nehezebb ionok erősebb spin–pálya csatolása tolja el kissé a sávokat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
    },
    {
     "h": "#uranium&view=aq&level=university&ions=all",
@@ -729,7 +729,7 @@ window.TOURS=[
     },
     "a": {
      "en": "The 4f orbitals are shielded by the filled 5s and 5p shells, so the ligands barely affect them.",
-     "hu": "A 4f-pályákat a betöltött 5s és 5p héj árnyékolja, így a ligandumok alig hatnak rájuk."
+     "hu": "A 4f-pályákat a betöltött 5s- és 5p-alhéj árnyékolja, így a ligandumok alig hatnak rájuk."
     }
    },
    {
@@ -738,7 +738,7 @@ window.TOURS=[
      "hu": "Miért fehér az ezüst, és miért sárga az arany?"
     },
     "a": {
-     "en": "In silver the 5d-to-6s-type jump needs ultraviolet light; in gold relativity narrows the gap until blue light is absorbed.",
+     "en": "In silver the jump from the 4d band to the 5s band needs ultraviolet light; in gold relativity narrows the 5d-to-6s gap until blue light is absorbed.",
      "hu": "Az ezüstben a d→s ugráshoz ultraibolya fény kell; az aranyban a relativitás annyira szűkíti a rést, hogy a kék fényt nyeli el."
     }
    }
@@ -1924,13 +1924,13 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=ox&level=higher",
-    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. Zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full.",
-    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. A cink csak Zn²⁺-iont képez (3d¹⁰): d-alhéja telített marad."
+    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. In ordinary water solution zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full. (A +1 state occurs only in a few special compounds with a Zn–Zn bond.)",
+    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. Közönséges vizes oldatban a cink jellemző ionja a Zn²⁺ (3d¹⁰): d-alhéja telített marad. (+1-es oxidációs állapot csak néhány különleges, Zn–Zn kötést tartalmazó vegyületben fordul elő.)"
    },
    {
     "h": "#europium&view=ox&level=higher",
-    "en": "The lanthanides are almost all +3, with a few exceptions, and each exception reaches an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Eu²⁺ is stable in water; Yb²⁺ is a strong reducing agent that decomposes water.",
-    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak, néhány kivétellel, és minden kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Az Eu²⁺ vízben stabil; az Yb²⁺ erős redukálószer, amely elbontja a vizet."
+    "en": "The lanthanides are almost all +3. Several common exceptions reach an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Other states exist too, such as Sm²⁺ (4f⁶). Eu²⁺ survives in water kept free of oxygen but is easily oxidised in air; Yb²⁺ is a strong reducing agent that decomposes water.",
+    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak. Több gyakori kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Más állapotok is léteznek, például a Sm²⁺ (4f⁶). Az Eu²⁺ oxigénmentes vizes oldatban fennmarad, levegőn viszont könnyen oxidálódik; az Yb²⁺ erős redukálószer, amely elbontja a vizet."
    },
    {
     "h": "#ytterbium&view=bp&level=higher",
@@ -1980,8 +1980,8 @@ window.TOURS=[
      "hu": "Miért oxidálja a levegő könnyen a vas(II)-t, miközben a mangán(II) savas oldatban stabil?"
     },
     "a": {
-     "en": "Fe²⁺ (3d⁶) becomes half-filled 3d⁵ as Fe³⁺; Mn²⁺ is already 3d⁵.",
-     "hu": "A Fe²⁺ (3d⁶) Fe³⁺-ként félig telt 3d⁵ lesz; a Mn²⁺ már 3d⁵."
+     "en": "Fe²⁺ (3d⁶) becomes half-filled 3d⁵ as Fe³⁺; Mn²⁺ is already 3d⁵. How readily this happens also depends on the redox potentials and the pH.",
+     "hu": "A Fe²⁺ (3d⁶) Fe³⁺-ként félig telt 3d⁵ lesz; a Mn²⁺ már 3d⁵. Hogy ez mennyire könnyen megy végbe, az a redoxpotenciáloktól és a pH-tól is függ."
     }
    },
    {
