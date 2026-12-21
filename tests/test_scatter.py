@@ -102,3 +102,21 @@ def test_calculated_axes_are_explained(open_page, lang, how, careful):
     text = open_page('#iron&view=scat&x=vol&y=dens&level=advanced', lang).evaluate(NOTES)
     assert careful in text and ('/ density' in text or '/ sűrűség' in text)
     assert careful not in open_page('#iron&view=scat&x=rad&y=mp&level=advanced', lang).evaluate(NOTES)
+
+
+def test_review_fixes_periods_blocks_and_gaps(open_page):
+    # lanthanides and actinides keep their period, the d block is not translated as a day, and what is left out is counted by its reason
+    page = open_page('#view=scat&x=z&y=pol&colour=per&level=university')
+    chips = page.evaluate("[...document.querySelectorAll('.chips .chip')].map(c=>c.textContent.trim())")
+    assert chips == ['Period 1 2', 'Period 2 8', 'Period 3 8', 'Period 4 18', 'Period 5 18', 'Period 6 32', 'Period 7 32']
+    page = open_page('#view=scat&question=11&level=university', 'hu')
+    chips = page.evaluate("[...document.querySelectorAll('.chips .chip')].map(c=>c.textContent.trim())")
+    assert 'd 31' in chips and not any('nap' in c for c in chips)
+    page = open_page('#view=scat&question=13&level=university')
+    t = page.text_content('main')
+    assert 'not defined for them here' in t and '(F, La' in t
+
+
+def test_free_ion_moment_counts_4s(open_page):
+    page = open_page('#zinc&view=spin&charge=1&level=university')
+    assert '1.73 BM' in page.text_content('#info')

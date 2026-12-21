@@ -10,7 +10,7 @@ const pos=v=>v!=null&&v>0?v:null,cell=e=>e.d!=null&&e.d>.02?e.d:null,mass=e=>par
 const HBP={C:111.7,Si:161,Ge:185,Sn:221,N:239.8,P:185.4,As:210.7,Sb:256,O:373.15,S:213.6,Se:231.9,Te:271,F:292.7,Cl:188.1,Br:206.4,I:237.6};
 const PR={
  z:['Atomic number','',e=>e.z],
- per:['Period','',e=>e.grp==null?null:e.per],
+ per:['Period','',e=>e.per],
  en:['Electronegativity','',e=>e.en,0,e=>A.est('en',e)],
  ie:['Ionisation energy','kJ/mol',e=>e.ie],
  ea:['Electron affinity','kJ/mol',e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],
@@ -44,8 +44,8 @@ const PAL=['#ff8a7a','#ffbd6b','#ffe07a','#a9e3a0','#7fd6c8','#8ec5ff','#c3b1ff'
 const CB={
  type:['Metal or nonmetal',e=>'aetplc'.includes(e.cat)?0:e.cat==='m'?1:2,()=>[['Metals',PAL[2]],['Metalloids',PAL[4]],['Nonmetals',PAL[5]]]],
  cat:['Category',e=>'aetpmnhglc'.indexOf(e.cat),()=>[...'aetpmnhglc'].map(c=>[A.CATS[c],`var(--${c})`])],
- grp:['Main group',e=>e.block==='f'?9:e.grp<=2?e.grp-1:e.grp>=13?e.grp-11:8,()=>[1,2,13,14,15,16,17,18].map((g,i)=>[tr('Group {0}',g),PAL[i]]).concat([['Groups 3 to 12','#b7bcc6'],['Lanthanides and actinides','#e3d3bd']])],
- per:['Period',e=>(e.y>7?e.y-2:e.y)-1,()=>[1,2,3,4,5,6,7].map(p=>[tr('Period {0}',p),PAL[p-1]])],
+ grp:['Main group',e=>e.block==='f'?9:(g=>g<=2?g-1:g>=13?g-11:8)(e.grp??3),()=>[1,2,13,14,15,16,17,18].map((g,i)=>[tr('Group {0}',g),PAL[i]]).concat([['Groups 3 to 12','#b7bcc6'],['Lanthanides and actinides','#e3d3bd']])],
+ per:['Period',e=>e.per-1,()=>[1,2,3,4,5,6,7].map(p=>[tr('Period {0}',p),PAL[p-1]])],
  blk:['Block',e=>'spdf'.indexOf(e.block),()=>[['s',PAL[0]],['p',PAL[5]],['d',PAL[2]],['f',PAL[8]]]],
  state:['State at 25 °C',e=>['solid','liquid','gas','unknown'].indexOf(A.state(e,298)),()=>[['solid','#9fb6ff'],['liquid','#5fd3c2'],['gas','#ffd36b'],['unknown','#c9ccd3']]],
  org:['Cosmic origin',e=>Object.keys(A.ORG).indexOf(e.org[0]),()=>Object.values(A.ORG)],
@@ -134,12 +134,14 @@ function scatCtl(){
 }
 function scatInfo(R){
   const q=S.q!=null&&QS[S.q],adv=A.level()>2,leg=CB[S.c][2](),cnt=leg.map((_,i)=>R.P.filter(e=>CB[S.c][1](e)===i).length);
-  const miss=E.filter(e=>val(S.x,e)==null||val(S.y,e)==null),S1=pickSet?E.filter(e=>pickSet.has(e.z)):[];
+  // count separately what the question leaves out by design, what a definition excludes, what has no known value and what falls outside the scale
+  const inQ=e=>!(q&&q.blk&&!q.blk.includes(e.block)),noDef=(k,e)=>k==='val'?e.block==='f'||e.grp==null:k==='oxmax'?e.oxA.length>0&&!e.oxA.some(v=>v>0):false,
+   defd=E.filter(e=>inQ(e)&&(noDef(S.x,e)||noDef(S.y,e))),miss=E.filter(e=>inQ(e)&&!defd.includes(e)&&(val(S.x,e)==null||val(S.y,e)==null)),cut=E.filter(e=>inQ(e)&&val(S.x,e)!=null&&val(S.y,e)!=null&&!ok(e)),S1=pickSet?E.filter(e=>pickSet.has(e.z)):[];
   const est=R.P.some(e=>PR[S.x][4]&&PR[S.x][4](e)||PR[S.y][4]&&PR[S.y][4](e));
-  return`<div class="chips">${leg.map(([n,c],i)=>cnt[i]?`<button class="chip" data-cl="${i}" aria-pressed="${cls===i}" style="background:${c}">${tr(n)} ${cnt[i]}</button>`:'').join('')}</div>
+  return`<div class="chips">${leg.map(([n,c],i)=>cnt[i]?`<button class="chip" data-cl="${i}" aria-pressed="${cls===i}" style="background:${c}">${n.length===1?n:tr(n)} ${cnt[i]}</button>`:'').join('')}</div>
   ${S1.length?`<p class="as"><b>${tr('Selected: {0}',S1.length)}</b> ${S1.map(e=>`<button class="lk" data-z="${e.z}">${e.name}</button>`).join(', ')} <button class="sm" data-a="clear">${tr('Clear')}</button></p>`:''}
   ${q?`<p>${L2(q.ne,q.nh)}</p>`:''}
-  <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`+(Math.abs(R.rho)<.5?' '+tr('This number only measures a steady rise or fall: a repeating pattern can hide behind a value near zero.'):'')} ${builtNote()} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${R.ns?tr('Small diamonds: {0} elements with no value for the chosen size.',R.ns)+' ':''}${adv&&!(q&&q.ref)?tr('A link alone does not show which one causes the other.')+' ':''}${q&&q.y==='hbp'?tr('Only the simple hydrides of groups 14 to 17 are shown; period 6 is left out, because those hydrides are too unstable to measure well.'):miss.length?tr('{0} elements are missing because a value is not known.',miss.length):''}${adv&&miss.length&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''}</p>`;
+  <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`+(Math.abs(R.rho)<.5?' '+tr('This number only measures a steady rise or fall: a repeating pattern can hide behind a value near zero.'):'')} ${builtNote()} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${R.ns?tr('Small diamonds: {0} elements with no value for the chosen size.',R.ns)+' ':''}${adv&&!(q&&q.ref)?tr('A link alone does not show which one causes the other.')+' ':''}${q&&q.y==='hbp'?tr('Only the simple hydrides of groups 14 to 17 are shown; period 6 is left out, because those hydrides are too unstable to measure well.'):[miss.length?tr('{0} elements are missing because a value is not known.',miss.length)+(adv&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''):'',defd.length?tr('{0} are left out because the quantity is not defined for them here.',defd.length)+(adv&&defd.length<45?' ('+defd.map(e=>e.s).join(', ')+')':''):'',cut.length?tr('{0} fall outside the range shown.',cut.length)+(adv?' ('+cut.map(e=>e.s).join(', ')+')':''):''].filter(Boolean).join(' ')}</p>`;
 }
 /* ---------- bond map ---------- */
 // formula | two elements | kind (i ionic, m molecules, n covalent network, a metal or alloy, b in between) | English | Hungarian | remark EN | remark HU

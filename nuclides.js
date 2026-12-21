@@ -82,7 +82,7 @@ function zoomable(s0,box){
     const{l,t,cs,maxZ}=geo,n0=Math.floor((vb.x-l)/cs)-1,n1=Math.ceil((vb.x+vb.w-l)/cs)+1,z1=maxZ-Math.floor((vb.y-t)/cs)+1,z0=maxZ-Math.ceil((vb.y+h()-t)/cs)-1;
     const dark=x=>by==='sn'?((v=>v!=null&&v<16)(S2n(x))?'lw':''):x.s.t==null&&by!=='sn'?'lb':'';
     const g=all.filter(x=>x.n>=n0&&x.n<=n1&&x.z>=z0&&x.z<=z1).map(x=>{const X=l+x.n*cs,Y=t+(maxZ-x.z)*cs,c=dark(x)?` class="${dark(x)}"`:'';
-      return`<text${c} x="${(X+cs*.1).toFixed(2)}" y="${(Y+cs*.62).toFixed(2)}" style="font-size:${(cs*.18).toFixed(2)}px"><tspan dy="${(-cs*.2).toFixed(2)}">${x.z+x.n}</tspan><tspan x="${(X+cs*.1).toFixed(2)}" dy="${(cs*.4).toFixed(2)}">${x.z}</tspan></text><text x="${(X+cs*.62).toFixed(2)}" y="${(Y+cs*.63).toFixed(2)}" text-anchor="middle"${c} style="font-size:${(cs*.34).toFixed(2)}px;font-weight:700">${A.E[x.z-1].s}</text>`}).join('');
+      return`<text${c} x="${(X+cs*.1).toFixed(2)}" y="${(Y+cs*.62).toFixed(2)}" style="font-size:${(cs*.18).toFixed(2)}px"><tspan dy="${(-cs*.2).toFixed(2)}">${x.z+x.n}${x.z===73&&x.n===107?"m":""}</tspan><tspan x="${(X+cs*.1).toFixed(2)}" dy="${(cs*.4).toFixed(2)}">${x.z}</tspan></text><text x="${(X+cs*.62).toFixed(2)}" y="${(Y+cs*.63).toFixed(2)}" text-anchor="middle"${c} style="font-size:${(cs*.34).toFixed(2)}px;font-weight:700">${A.E[x.z-1].s}</text>`}).join('');
     s.insertAdjacentHTML('beforeend',`<g class="nlab" aria-hidden="true">${g}</g>`);axes()}
   s.addEventListener('wheel',v=>{if(!v.ctrlKey&&!v.metaKey)return;v.preventDefault();zoom(Math.exp(-v.deltaY*.004),...toSvg(v.clientX,v.clientY))},{passive:false});
   s.ondblclick=v=>{v.preventDefault();zoom(2.5,...toSvg(v.clientX,v.clientY))};
