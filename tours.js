@@ -618,8 +618,8 @@ window.TOURS=[
    },
    {
     "h": "#radon&view=look&t=150&level=higher",
-    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows yellow from its own alpha radiation and turns orange-red as it is cooled towards −180 °C. This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
-    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától sárgán világít, és −180 °C felé hűtve narancsvörösre vált. Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást."
+    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows from its own alpha radiation: steel-blue just below its freezing point, then yellow, and orange-red as it is cooled towards −180 °C. Even the liquid glows faintly. This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
+    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától világít: közvetlenül a fagyáspontja alatt acélkéken, aztán sárgán, −180 °C felé hűtve pedig narancsvörösen. Halványan már a folyadék is világít. Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást."
    },
    {
     "h": "#actinium&view=look&t=298&level=higher",

@@ -389,8 +389,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=4db3fc39"></script>
-<script src="about.js?v=9d66514c"></script>
+<script src="hu.js?v=962d30af"></script>
+<script src="about.js?v=bc5ba436"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -408,7 +408,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=ec9b5bf4"></script>
 <script src="similar.js?v=58584670"></script>
-<script src="tours.js?v=60c74ce3"></script>
+<script src="tours.js?v=43b068d4"></script>
 <script src="nucdata.js?v=bf6d0cd8"></script>
 <script src="nuclides.js?v=710072ff"></script>
 <script src="analysis.js?v=b9683e11"></script>
@@ -747,7 +747,9 @@ const plain=h=>h.replace(/<sup>(.*?)<\/sup>/g,'^$1');
 const ramp=(a,b,t0,t1,t)=>'#'+mix(hex2(a),hex2(b),clamp((t-t0)/(t1-t0),0,1)).map(v=>v.toString(16).padStart(2,'0')).join('');
 function rawC(e,ph,t){
   if(e.s==='S'&&ph==='liquid')return t<432?ramp('#f2cf3d','#e6b428',388,432,t):ramp('#d96e1c','#7d1410',432,540,t);
-  if(e.s==='Rn'&&ph==='solid')return ramp('#e05226','#f0c93a',100,180,t);
+  // Gray and Ramsay 1909: liquid clear but glowing (blue in silica); solid steel-blue just below freezing, yellow colder, orange-red in liquid air, the red going sharply above −118 °C
+  if(e.s==='Rn'&&ph==='liquid')return'#d3e0f6';
+  if(e.s==='Rn'&&ph==='solid')return t<170?ramp('#e05226','#f0c93a',150,160,t):ramp('#f0c93a','#8fb4e8',182,188,t);
   return ph==='solid'?e.cs:ph==='liquid'?e.cl:e.cg;
 }
 const CLEAR=/^(H|He|N|Ne|Ar|Kr|Xe|Rn)$/;
@@ -755,9 +757,10 @@ const CLEAR=/^(H|He|N|Ne|Ar|Kr|Xe|Rn)$/;
 function lookNote(e,t){
   const ph=state(e,t),n=[];if(e.cs==='?'||ph==='unknown')return'';
   if(e.s==='S'&&ph==='liquid')n.push(tr(t<432?'Just above its melting point, molten sulfur is a runny pale yellow liquid of S₈ rings.':'Above 159 °C (432 K) the S₈ rings open into long chains: the melt grows thousands of times thicker and turns dark red.'));
-  if(e.s==='Rn'&&ph==='solid')n.push(tr('Solid radon glows by its own alpha radiation (radioluminescence): yellow just below its freezing point, orange-red when cooled towards −180 °C.'));
+  if(e.s==='Rn'&&ph==='solid')n.push(tr('Solid radon glows by its own alpha radiation (radioluminescence). Gray and Ramsay (1909) saw it steel-blue just below its freezing point, yellow when colder and brilliant orange-red in liquid air; on warming, the red faded sharply at −118 °C. They give no temperature for the change from blue to yellow.'));
+  if(e.s==='Rn'&&ph==='liquid')n.push(tr('Liquid radon is clear and colourless like water, but it glows from its own radiation: Gray and Ramsay (1909) saw the glow blue in a silica tube, bluish-green or lilac in other glasses.'));
   if(e.s==='Sn'&&t<286.4)n.push(tr('Below 13 °C, grey tin is the stable form, but the change (tin pest) is slow; it goes fastest at around −30 °C or when started by a grey crystal.'));
-  if(CLEAR.test(e.s)&&ph==='liquid')n.push(tr('A clear, colourless liquid, unlike pale blue liquid oxygen.'));
+  if(CLEAR.test(e.s)&&e.s!=='Rn'&&ph==='liquid')n.push(tr('A clear, colourless liquid, unlike pale blue liquid oxygen.'));
   if(/^(Si|Ge)$/.test(e.s)&&ph==='liquid')n.push(tr('On melting, the brittle semiconductor turns into a denser, silvery liquid metal.'));
   if(e.s==='P'&&t>500)n.push(tr('Heated above about 250 °C without air, white phosphorus turns into red phosphorus, which sublimes at about 416 °C.'));
   if(ph!=='gas'&&t>=798)n.push(tr('Above 798 K (525 °C, the Draper point) hot solids and liquids glow red, then orange, then white; drawn here as an ideal black body.'));
