@@ -390,7 +390,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
 <script src="hu.js?v=3970e936"></script>
-<script src="about.js?v=a7f4b811"></script>
+<script src="about.js?v=1443d9f6"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -1746,7 +1746,8 @@ q.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const qs=norm(q.val
 
 // The address after # holds the whole view, such as #sulfur&view=state&t=1500 (older links with only an element still work)
 // links point to this copy where it has an address of its own, otherwise to the public page
-const SITE=/(^localhost|^127\.0\.0\.1|\.github\.io)$/.test(location.hostname)?location.origin+location.pathname:'https://zsolt-szekeres.github.io/periodic-table/';
+// links copied from the page point to where it is served; from a copy elsewhere (an embed, a saved file) they point to the live site
+const SITE=/(^localhost|^127\.0\.0\.1|\.github\.io|\.pages\.dev)$/.test(location.hostname)?location.origin+location.pathname:'https://periodic-table.pages.dev/';
 let pairSet=false;
 function toHash(){
   const e=E[sel-1],o=[...(e?[e.nameEn.toLowerCase()]:[]),'view='+mode,...(level>1?['level='+LEVELS[level-1]]:[])],f={cat:catF,lat:latF,ox:oxF,mag:magF,haz:hazF}[mode];

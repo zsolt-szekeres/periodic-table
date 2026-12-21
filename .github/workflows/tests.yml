@@ -1,8 +1,11 @@
 name: Tests
 on:
+  # tests run where the work happens (dev) and on anything proposed for the live branch
   push:
-    branches: [main]
+    branches: [dev]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
