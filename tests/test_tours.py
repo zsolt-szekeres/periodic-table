@@ -17,9 +17,9 @@ def test_every_tour_walks_through(open_page, lang):
         for step in t['steps']:
             want = step['h'].split('view=')[1].split('&')[0]
             try:
-                page.wait_for_function("v=>document.querySelector('#modes [aria-pressed=true]')?.dataset.m===v", arg=want, timeout=15000)
+                page.wait_for_function("v=>document.querySelector('#modes [data-m][aria-pressed=true]')?.dataset.m===v", arg=want, timeout=15000)
             except Exception:
-                got = page.evaluate("[document.querySelector('#modes [aria-pressed=true]')?.dataset.m,location.hash]")
+                got = page.evaluate("[document.querySelector('#modes [data-m][aria-pressed=true]')?.dataset.m,location.hash]")
                 raise AssertionError(f"tour {i} {t['en']!r}, step {step['h']}: view {got}")
             assert page.inner_text('#tour p:not(.tn)') == step[lang]
             page.click('#tourN')
@@ -125,7 +125,7 @@ def test_the_card_can_be_dragged_and_put_back(open_page):
     page.click('#tourN')
     assert abs(page.locator('#tour').bounding_box()['y'] - b['y']) < 2
     page.dblclick('#tourG')
-    assert page.evaluate("(s=>s.left==='16px'||s.right==='16px')(document.getElementById('tour').style)")
+    assert page.evaluate("document.body.classList.contains('tdock')||(s=>s.left==='16px'||s.right==='16px')(document.getElementById('tour').style)")
 
 
 def test_the_story_window_can_be_moved(open_page):

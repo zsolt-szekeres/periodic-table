@@ -11,7 +11,7 @@ LEFTOVER = r'/\bNaN\b(?![₀-₉])|undefined|Infinity|\[object/'
 @pytest.mark.parametrize('level', LEVELS)
 def test_every_view(open_page, level, lang):
     page = open_page(f'#copper&view=cat&level={level}', lang)
-    seen, bad = page.evaluate('''()=>{const bad=[],m=[...document.querySelectorAll('#modes button')].filter(b=>!b.hidden);
+    seen, bad = page.evaluate('''()=>{const bad=[],m=[...document.querySelectorAll('#modes button[data-m]')].filter(b=>!b.hidden);
       for(const b of m){b.click();for(const id of['pt','key','trend','ana']){const n=document.getElementById(id);if(n&&%s.test(n.textContent+[...n.querySelectorAll('[aria-label]')].map(x=>x.getAttribute('aria-label')).join(' ')))bad.push([b.dataset.m,id])}
         if([...document.querySelectorAll('#trend circle')].some(c=>/gradient/.test(c.getAttribute('fill'))))bad.push([b.dataset.m,'gradient in a graph']);
         if(b.getAttribute('aria-pressed')!=='true')bad.push([b.dataset.m,'not selected'])}
@@ -49,7 +49,7 @@ def test_source_button_opens_its_entry(open_page):
     page = open_page('#iron&view=vdw&level=advanced')
     page.click('#srcb')
     assert page.evaluate('document.activeElement.textContent') == 'Van der Waals radius'
-    missing = page.evaluate('''()=>[...document.querySelectorAll('#modes button')].filter(b=>{b.click();return!document.getElementById('srcb')}).map(b=>b.dataset.m)''')
+    missing = page.evaluate('''()=>[...document.querySelectorAll('#modes button[data-m]')].filter(b=>{b.click();return!document.getElementById('srcb')}).map(b=>b.dataset.m)''')
     assert set(missing) <= {'cat', 'state', 'scat'}
 
 
@@ -57,7 +57,7 @@ def test_source_button_opens_its_entry(open_page):
 @pytest.mark.parametrize('width', [390, 744, 820, 1080, 1440])
 def test_nothing_sticks_out_sideways(open_page, width, lang):
     page = open_page('#copper&view=mp&level=advanced', lang, width, 900, touch=width < 1100)
-    wide = page.evaluate('''()=>[...document.querySelectorAll('#modes button')].filter(b=>{b.click();return document.documentElement.scrollWidth>innerWidth}).map(b=>b.dataset.m)''')
+    wide = page.evaluate('''()=>[...document.querySelectorAll('#modes button[data-m]')].filter(b=>{b.click();return document.documentElement.scrollWidth>innerWidth}).map(b=>b.dataset.m)''')
     assert not wide
 
 
@@ -67,7 +67,7 @@ def test_the_rows_stay_together(open_page, width, lang):
     """A long legend moves under the table instead of pushing the first three periods apart."""
     page = open_page('#copper&view=look&level=advanced', lang, width, 900, touch=width < 1200)
     apart = page.evaluate('''async()=>{const t=z=>document.querySelector(`.tile[data-z="${z}"]`).getBoundingClientRect(),gap=()=>Math.max(t(3).top-t(1).bottom,t(11).top-t(3).bottom,t(19).top-t(11).bottom);
-      const bad=[];for(const b of document.querySelectorAll('#modes button')){b.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(gap()>5)bad.push(b.dataset.m)}return bad}''')
+      const bad=[];for(const b of document.querySelectorAll('#modes button[data-m]')){b.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(gap()>5)bad.push(b.dataset.m)}return bad}''')
     assert not apart
     page.evaluate("document.querySelector('#modes [data-m=haz]').click()")
     page.locator('#pt [data-h]').first.click()
@@ -250,6 +250,7 @@ def test_carbon_lattice_forms(open_page):
 
 def test_theme_switch(open_page):
     page = open_page('#lead&view=nuc&level=university')
+    page.click('#toolsB')
     page.click('#theme [data-th="dark"]')
     assert page.evaluate("document.documentElement.dataset.theme") == 'dark'
     page.mouse.move(0, 0)
@@ -259,6 +260,7 @@ def test_theme_switch(open_page):
     page.reload()
     page.wait_for_timeout(500)
     assert page.evaluate("document.documentElement.dataset.theme") == 'light'
+    page.click('#toolsB')
     page.click('#theme [data-th=""]')
     assert page.evaluate("document.documentElement.dataset.theme") is None
 
@@ -297,6 +299,7 @@ def test_ions_in_water_tiers_and_panel(open_page):
 
 def test_table_builder(open_page):
     page = open_page('#view=cat', width=1500, height=950)
+    page.click('#toolsB')
     page.click('#bldB')
     assert page.locator('#bld .bs .bxt').count() == 119
     page.select_option('#bldV', 'en')
@@ -313,8 +316,20 @@ def test_table_builder(open_page):
 
 def test_table_builder_right_side(open_page):
     page = open_page('#view=cat', width=1500, height=950)
+    page.click('#toolsB')
     page.click('#bldB')
     page.select_option('[data-k="rt"]', 'en')
     page.select_option('[data-k="r1"]', 'mp')
     assert page.locator('#bld .bs .br').count() > 150
     assert 'Electronegativity' in page.inner_text('#bld .krs')
+
+
+def test_names_fit_and_tools_menu(open_page):
+    page = open_page('#view=cat', 'hu', width=1536, height=826)
+    cut = page.evaluate("[...document.querySelectorAll('#pt .tile .v')].filter(v=>v.scrollWidth>v.clientWidth+1).length")
+    assert cut == 0
+    assert page.locator('#prB').is_hidden()
+    page.click('#toolsB')
+    assert page.locator('#prB').is_visible()
+    page.keyboard.press('Escape')
+    assert page.locator('#prB').is_hidden()

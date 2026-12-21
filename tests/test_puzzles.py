@@ -60,6 +60,7 @@ def test_legend_links_to_a_pattern_question(open_page):
 
 def test_print_dialog_and_svg(open_page):
     page = open_page('#view=dens', 'hu')
+    page.click('#toolsB')
     page.click('#prB')
     assert page.is_visible('#prd')
     with page.expect_download() as d:
@@ -72,6 +73,7 @@ def test_print_dialog_and_svg(open_page):
     svg = open(d.value.path(), encoding='utf8').read()
     assert '>Os<' not in svg and '>76<' in svg and 'Név' in svg
     page.click('#prX')
+    page.click('#toolsB')
     page.click('#projB')
     assert page.evaluate("document.body.classList.contains('proj')")
     assert not page.is_visible('aside#info')
@@ -168,11 +170,13 @@ def test_life_view_and_new_puzzle_kinds(open_page):
 def test_study_card(open_page):
     page = open_page('#oxygen', 'hu')
     page.evaluate('window.print=()=>{}')
+    page.click('#toolsB')
     page.click('#prB')
     page.check('input[value="card"]')
     page.click('#prGo')
     txt = page.text_content('#prC')
     assert 'Oxigén' in txt and 'g/dm³' in txt and '219 °C' in txt
+    page.click('#toolsB')
     page.click('#prB')
     page.check('input[value="cardb"]')
     page.click('#prGo')
