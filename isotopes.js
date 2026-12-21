@@ -124,6 +124,8 @@ window.ISO=`1:%99.99 2:%0.0145 3:3.89e08b 4:1.39e-22n 5:8.6e-23m 6:2.94e-22n 7:6
 293:0.025a 294:0.07a
 294:0.0007a 295:0.68u`;
 
+// standard uncertainty of the half-life in seconds, for the longest-lived isotopes of the elements from 104 on (CIAAW list, December 2026)
+window.ISO_U={"Rf-267":1080,"Db-268":18000,"Sg-267":480,"Sg-269":240,"Bh-270":180,"Bh-274":27,"Hs-269":5,"Hs-270":4,"Hs-271":40,"Mt-276":3,"Mt-278":3,"Ds-281":4.5,"Ds-282":102,"Rg-282":50,"Cn-285":7,"Cn-286":57,"Cn-287":23,"Nh-285":0.5,"Nh-286":5,"Nh-290":6,"Fl-289":0.5,"Fl-291":2.6,"Lv-291":0.012,"Lv-292":0.005,"Lv-293":0.03,"Ts-294":0.03,"Og-295":0.54};
 // what some isotopes are known for: [English, Hungarian]
 window.ISO_NOTE={
 "H-1": [

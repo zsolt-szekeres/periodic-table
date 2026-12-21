@@ -5,6 +5,8 @@ window.SIMILAR=A=>{
 const{E,tr,esc}=A,L2=(en,h)=>A.lang()==='hu'?h:en,lg=v=>v>0?Math.log10(v):null;
 // key: value used for comparing (null = unknown or only estimated)
 // noble gases bind no extra electron and have no redox potential because they hardly react: that is knowledge, not a gap. Helium, neon and argon have no electronegativity for the same reason
+// carbon and nitrogen: only their most typical states; with the whole organic range carbon would resemble almost every nonmetal
+const OXT={C:[-4,2,4],N:[-3,3,5]},oxS=e=>OXT[e.s]||e.oxC;
 const ng=e=>e.cat==='g'&&e.z<87,inert=e=>ng(e)&&!e.oxC.some(v=>v),NR=2; // NR: difference between an element that does not react and one that does
 // state, colour (CIELAB; a colourless gas is "clear") and name of the colour at 25 °C
 const seen=e=>e.cs!=='?'&&A.state(e,298)!=='unknown';
@@ -13,7 +15,7 @@ const hexOf=e=>{const p=A.state(e,298);return p==='solid'?e.cs:p==='liquid'?e.cl
 const CN={B:['brownish black','barnásfekete'],C:['black','fekete'],F:['pale yellow','halványsárga'],P:['waxy white','viaszfehér'],S:['yellow','sárga'],Cl:['yellow-green','sárgászöld'],Cu:['red','vörös'],Se:['grey','szürke'],Br:['red-brown','vörösbarna'],I:['violet-black','ibolyásfekete'],Cs:['pale gold','halványarany'],Au:['gold','aranysárga'],Bi:['pinkish silver','rózsaszínes ezüst'],Si:['bluish grey','kékesszürke']};
 const PD={gasliquid:1.4,liquidsolid:1.4,gassolid:2.4};
 const F={
- en:e=>A.est('en',e)?null:e.en,ie:e=>lg(e.ie),ea:e=>ng(e)?0:e.ea==null||e.eaEst?null:Math.max(0,e.ea),rad:e=>e.rad,redox:e=>e.E0,ox:e=>e.oxC.length?e.oxC:null,
+ en:e=>A.est('en',e)?null:e.en,ie:e=>lg(e.ie),ea:e=>ng(e)?0:e.ea==null||e.eaEst?null:Math.max(0,e.ea),rad:e=>e.rad,redox:e=>e.E0,ox:e=>oxS(e).length?oxS(e):null,
  phase:e=>seen(e)?A.state(e,298):null,col:e=>seen(e)?tone(e):null,shine:e=>seen(e)?+e.metal:null,haz:e=>A.hz(e)?A.hzK[A.hz(e).c][3]:null,
  dens:e=>lg(e.d),mp:e=>A.est('mp',e)?null:lg(e.mp),mohs:e=>e.mohs,
  // semiconductors and insulators get fixed places below the poorest metal
@@ -80,7 +82,7 @@ const pct=p=>{const x=Math.min(99.9,Math.floor(p*1000)/10);return(x>=99?x.toFixe
 const NM={phase:['State at 25 °C','Halmazállapot 25 °C-on'],col:['Colour','Szín'],shine:['Metallic shine','Fémes fény'],haz:['Hazard','Veszélyesség']};
 const nm=k=>NM[k]?L2(...NM[k]):k==='ox'?tr('Oxidation states'):A.name(k),low=s=>s.startsWith('Mohs')?s:s[0].toLowerCase()+s.slice(1),az=s=>(/^[aáeéiíoóöőuúüű]/i.test(s)?'az ':'a ')+low(s);
 const oxT=a=>a.map(n=>(n>0?'+':n<0?'−':'')+Math.abs(n)).join(', ');
-const show=(k,e)=>k==='phase'?(seen(e)?tr(A.state(e,298)):'—'):k==='shine'?(seen(e)?e.metal?L2('yes','van'):L2('no','nincs'):'—'):k==='haz'?(A.hz(e)?A.hzK[A.hz(e).c][A.lang()==='hu'?1:0]:'—'):k==='col'?(!seen(e)?'—':`${hexOf(e)?`<i class="cw" style="background:${hexOf(e)}"></i>`:''}${CN[e.s]?L2(...CN[e.s]):hexOf(e)?L2('silvery','ezüstös'):L2('colourless','színtelen')}`):k==='ox'?(e.oxC.length?oxT(e.oxC):'—'):k==='cond'&&!e.rho?(e.rhoF==='s'?tr('Semiconductor'):e.rhoF==='i'?tr('Insulator'):'—'):k==='dens'&&e.d!=null?`${A.show(k,e)} <small class="mu">${A.at(e)}</small>`:A.show(k,e);
+const show=(k,e)=>k==='phase'?(seen(e)?tr(A.state(e,298)):'—'):k==='shine'?(seen(e)?e.metal?L2('yes','van'):L2('no','nincs'):'—'):k==='haz'?(A.hz(e)?A.hzK[A.hz(e).c][A.lang()==='hu'?1:0]:'—'):k==='col'?(!seen(e)?'—':`${hexOf(e)?`<i class="cw" style="background:${hexOf(e)}"></i>`:''}${CN[e.s]?L2(...CN[e.s]):hexOf(e)?L2('silvery','ezüstös'):L2('colourless','színtelen')}`):k==='ox'?(oxS(e).length?oxT(oxS(e)):'—'):k==='cond'&&!e.rho?(e.rhoF==='s'?tr('Semiconductor'):e.rhoF==='i'?tr('Insulator'):'—'):k==='dens'&&e.d!=null?`${A.show(k,e)} <small class="mu">${A.at(e)}</small>`:A.show(k,e);
 const noR=(k,a,b)=>{const f=k==='redox'?ng:k==='en'?inert:null;return!f?'':f(a)&&f(b)?L2('neither reacts readily','egyik sem reagál könnyen'):f(a)||f(b)?L2('only one of them reacts readily','csak az egyik reagál könnyen'):''};
 const list=(i,n=6)=>{const{D}=tab(v);return D[i].map((d,j)=>[d,j]).filter(Boolean).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])};
 const keys=()=>V[v][2].flat();

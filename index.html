@@ -387,27 +387,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=be969d80"></script>
+<script src="data.js?v=ab846735"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=76d4e6d4"></script>
-<script src="about.js?v=acd9a69e"></script>
-<script src="isotopes.js?v=1ab7ff44"></script>
+<script src="hu.js?v=e2b96ef2"></script>
+<script src="about.js?v=268f52c4"></script>
+<script src="isotopes.js?v=e09a173d"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
-<script src="stories-en.js?v=3b985e21"></script>
+<script src="stories-en.js?v=6eff4c61"></script>
 <script src="economy.js?v=399a572d"></script>
 <script src="history.js?v=9c030154"></script>
 <script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=96fc8dca"></script>
 <script src="health.js?v=bc4e384e"></script>
-<script src="biology.js?v=b4625af2"></script>
-<script src="stories-hu.js?v=267dd921"></script>
+<script src="biology.js?v=6a660608"></script>
+<script src="stories-hu.js?v=3e19bea4"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=27afe16f"></script>
-<script src="quantum.js?v=bbc24cfb"></script>
-<script src="radii.js?v=f0902182"></script>
+<script src="quantum.js?v=b6b43826"></script>
+<script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
-<script src="similar.js?v=75d19c8a"></script>
+<script src="similar.js?v=d152d789"></script>
 <script src="tours.js?v=429760ed"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=a5df6d47"></script>
@@ -885,6 +885,10 @@ const ionT=(e,q)=>e.s+(Math.abs(q)>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[Math.abs(q)]:
 // half the distance between nearest atoms in the metal's own crystal (lattice.js); no value where the lattice is only predicted or too irregular
 const metR=e=>{const l=lat0(e);if(!l||l.pred||!'aetplc'.includes(e.cat)||e.z>98)return null;try{const n=LT.facts(l).nn;return n>1&&isFinite(n)?Math.round(n*50):null}catch(x){return null}};
 E.forEach(e=>{e.vdw=RD.vdw[e.s]??null;e.vdwF=RD.few.includes(e.s);const i=IONS(e);e.ion=i.length?i[0][1]:null;e.ionQ=i.length?i[0][0]:null;e.met=metR(e);e.vol=e.d>.02?parseFloat(String(e.mass).replace('[',''))/e.d:null});
+// electronegativity depends on the oxidation state: state of the value shown, another state, its value
+const ENX={Sn:['+4','+2','1.80'],Tl:['+1','+3','2.04'],Pb:['+2','+4','2.33']};
+// metals whose nearest neighbours are much closer than the rest
+const METN=['Mn','Ga','Sn','Bi','U','Np','Pu'];
 function sizeFig(e){
   const L=[['Covalent',e.rad,'#8ec5ff'],['Metallic',e.met,'#ffe07a'],['Ionic',e.ion,e.ionQ<0?'#a9e3a0':'#ff9d8f',e.ionQ&&ionT(e,e.ionQ)],['Van der Waals',e.vdw,'#d3c4f7']].filter(x=>x[1]!=null);if(L.length<2)return'';
   const k=.115,W=340,Hh=118,tot=L.reduce((s,x)=>s+2*x[1]*k,0),g=(W-tot)/(L.length+1);let x=g;
@@ -894,12 +898,12 @@ const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nu
   price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
-  spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most.')}</p>`,
+  spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most. In flerovium and moscovium two of the 7p electrons are calculated to pair up, because spin–orbit coupling is so strong there.')}</p>`,
     col:e=>heat(QU.unp(e)/8.6),val:e=>String(QU.unp(e))},
   blk:{key:()=>`<h2>${tr('Which kind of orbital is being filled')}</h2><div class="chips">${Object.entries(BLK).map(([k,n])=>`<span class="chip" style="background:${QU.BC[k]}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('The shape of the orbitals sets the shape of the table: 2, 6, 10 and 14 columns. Under each symbol is the valence shell: the outer electrons that take part in bonding. In italics from mendelevium on: calculated, not measured. Tap an element to see its orbitals.')}</p>`,
     col:e=>QU.BC[e.block],val:e=>QU.valence(e).map(([k,n])=>k+sup(n)).join('')},
   exc:H({t:'Energy of the first excited state, eV (log scale)',get:e=>QU.gap(e),f:v=>(Math.log10(v)+1.6)/2.95,lo:'0.03 nickel',hi:'19.8 helium',note:'From the ground state to the next different state of the single atom (NIST). Noble gases hold out longest; many metals have states crowded together. Splitting of the ground state itself is left out.',fmt:v=>v<1?dec(v.toFixed(2)):dec(+v.toPrecision(3))}),
-  rel:H({t:'Relativistic shrinking of the outermost s orbital, %',get:e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)},f:v=>Math.sqrt(v/QRM),lo:'0 light atoms',get hi(){return`${Math.round(QRM)} ${QRT.name.toLowerCase()}`},note:'Near a heavy nucleus electrons move close to the speed of light, and s orbitals shrink. This gives gold its colour and keeps mercury liquid. Calculated for this page. Palladium has no outermost s electron in its ground state; its value is for one electron moved from 4d to 5s.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
+  rel:H({t:'Relativistic shrinking of the outermost s orbital, %',get:e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)},f:v=>Math.sqrt(v/QRM),lo:'0 light atoms',get hi(){return`${Math.round(QRM)} ${QRT.name.toLowerCase()}`},note:'Near a heavy nucleus the innermost electrons move very fast, in gold at more than half the speed of light. The s orbitals shrink, while the outer d orbitals spread and rise in energy. In gold this narrows the gap between 5d and 6s: it absorbs blue light and looks yellow. In mercury it helps to keep the metal liquid. Shown: the change in the mean radius, calculated for this page (LDA). Other methods give somewhat different values, for gold about 17%. Palladium has no outermost s electron in its ground state; its value is for one electron moved from 4d to 5s.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   pol:H({t:'Polarisability, atomic units (log scale)',get:e=>QU.pol(e),f:v=>(Math.log10(v)-.14)/2.47,lo:'1.4 helium',hi:'401 caesium',note:'How easily an electric field distorts the electron cloud. Large, loosely held atoms are the softest, which strengthens the weak attraction between molecules.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   cat:{key:()=>`<h2>${tr('Element categories')}</h2><div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${tr('The metalloids lie along the staircase line that runs from boron to astatine: metals to its left, nonmetals to its right.')} ${tr('Tap a category to pick it out.')}</p>`,
     col:e=>`var(--${e.cat})`,val:e=>e.name},
@@ -931,11 +935,11 @@ const MODES={
     <p class="note">${tr('A little of a salt of the element, held in a colourless flame, gives the flame a colour of its own: the basis of flame tests and of fireworks. Boron colours the flame only as a volatile borate. The yellow of sodium is so strong that a trace of it hides the other colours. This view is a guide to what is seen; flame tests belong in a supervised laboratory, and several of these salts are poisonous.')}</p>
     ${level>1?`<p class="note">${tr('Mostly, the light does not come from the ions of the salt. In the hot flame they turn into neutral atoms (lithium, sodium, potassium, rubidium, caesium, indium, thallium), short-lived small molecules such as CaOH, SrCl, BaCl, CuCl or BO₂, and for barium partly Ba⁺ ions. Electrons lifted by the heat fall back and give off light of set colours; the colour we see depends on all the lines and bands together and on how sensitive the eye is to each. That is why copper burns green on its own but blue with chloride. Indium and thallium are named after their flame lines; thallium is too poisonous for school.')}</p>`:''}
     ${level>2?`<label class="note"><input type="checkbox" id="flAll" ${flameAll?'checked':''}> ${tr('Show faint and special tests (hatched): lead, arsenic, antimony, selenium, tellurium, molybdenum, phosphorus')}</label>
-    <p class="note">${tr('Why do so few elements colour a flame? At about 1800 K, every extra electronvolt of excitation energy makes excited atoms some 600 times rarer. The yellow line of sodium needs 2.1 eV, the violet line of potassium 3.1 eV, so potassium glows several hundred times more weakly. Magnesium, beryllium, zinc and mercury atoms need 4–6 eV, ultraviolet light: their flames stay colourless. The white light of burning magnesium and the sparks of aluminium, iron or titanium in fireworks come from glowing hot particles, not from a flame colour; noble gases need an electric discharge, as in neon lights.')} <a href="#view=exc&level=university">${tr('Excitation energies →')}</a></p>`:''}`,
+    <p class="note">${tr('Why do so few elements colour a flame? At about 1800 K, every extra electronvolt of excitation energy makes excited atoms some 600 times rarer. The yellow line of sodium needs 2.1 eV, the violet line of potassium 3.1 eV, so that line is several hundred times weaker. The strongest light of potassium is deep red (766 and 770 nm, 1.6 eV), but the eye hardly sees it. Magnesium, beryllium, zinc and mercury atoms need 4–6 eV, ultraviolet light: their flames stay colourless. The white light of burning magnesium and the sparks of aluminium, iron or titanium in fireworks come from glowing hot particles, not from a flame colour; noble gases need an electric discharge, as in neon lights.')} <a href="#view=exc&level=university">${tr('Excitation energies →')}</a></p>`:''}`,
     col:e=>{if(!flameOK(e.s))return null;const[c,,tier]=FLAME[e.s];return tier===3?`repeating-linear-gradient(135deg,${c} 0 6px,#ffffff 6px 9px)`:c},dot:e=>flameOK(e.s)?FLAME[e.s][0]:null,val:e=>flameOK(e.s)?tr(FLAME[e.s][1]):''},
   look:{key:()=>tempKey(tTitle())+`<p class="note">${tr('Dotted tiles are gases; clear liquids are drawn colourless, and of the liquid elements only oxygen is really pale blue (liquid radon is tinted by its own glow). Solids and liquids glow above 525 °C. Hatched: never seen in bulk, or state not known. All at 1 atm.')} ${tr('A cut corner shows a second form of the element that looks different, such as diamond beside graphite or ozone beside oxygen; point at the tile for its name.')}${level>2?' '+tr('The glow is calculated from Planck\'s law and the CIE 1931 colour-matching functions for an ideal black body; shiny metals glow less than this. The colours of the elements themselves are illustrations, not measurements.'):''}</p>`,
     tile:e=>lookTile(e,T),val:e=>{const p=looks(e,T).ph;return tr(p==='unknown'&&state(e,T)==='unknown'&&e.cs!=='?'?'unknown':p==='unknown'?'unseen':p)}},
-  ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tiles list the common states; a star means rarer ones are known too, shown in the panel. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), rare but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
+  ox:{key:()=>`<h2>${tr('Oxidation states')}</h2><div class="chips oxk">${[...Array(15)].map((_,i)=>i-5).map(v=>`<button class="chip${v>5?' ltc':''}" data-o="${v}" aria-pressed="${oxF===v}" style="background:${OXC(v)}">${oxs(v)}</button>`).join('')}</div><p class="note">${oxF==null?tr('Coloured by the highest common state. Tiles list the common states; a star means rarer ones are known too, shown in the panel. Tap a number to see which elements can take it.'):oxF===0?tr('As a pure element, every element is at 0. Pale: also 0 inside some compounds, such as nickel in Ni(CO)₄. Grey: noble gases, which rarely or never form compounds.'):tr('{0}: common in {1} elements (full colour), less common but known in {2} more (pale).',oxs(oxF),E.filter(e=>e.oxC.includes(oxF)).length,E.filter(e=>!e.oxC.includes(oxF)&&e.oxA.includes(oxF)).length)}</p>`,
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
@@ -944,7 +948,7 @@ const MODES={
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
   vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'The room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
-  met:H({t:'Metallic radius, pm',get:e=>e.met,f:v=>(v-110)/157,lo:'111 beryllium',hi:'266 caesium',note:'Half the distance between neighbouring atoms in the metal’s own crystal, calculated from the lattices on this page. Grey: not a metal, or a lattice that was never measured. In gallium, manganese, uranium, neptunium and plutonium some neighbours sit unusually close, so their values are small.',fmt:v=>Math.round(v)}),
+  met:H({t:'Metallic radius, pm',get:e=>e.met,f:v=>(v-110)/157,lo:'111 beryllium',hi:'266 caesium',note:'Half the distance between neighbouring atoms in the metal’s own crystal, calculated from the lattices on this page. Grey: not a metal, or a lattice that was never measured. In gallium, manganese, tin, bismuth, uranium, neptunium and plutonium some neighbours sit unusually close, so their values are smaller than in most tables.',fmt:v=>Math.round(v)}),
   ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Positive ions are usually smaller and negative ions larger than the atom, but the covalent and ionic radii are measured in different ways, so the comparison shows a tendency, not one size measured twice. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
   vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. Usually larger than the covalent radius; the radius of a negative ion can be larger still (selenium, bromine, tellurium, iodine).',fmt:v=>Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
@@ -1001,7 +1005,7 @@ const oxRare=e=>e.oxA.filter(v=>v&&!e.oxC.includes(v)).sort((a,b)=>a-b);
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('rare: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
+  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
@@ -1285,7 +1289,7 @@ function frostFig(e){
 }
 function oxFig(e){
   const none=!e.oxC.length&&!e.oxA.length;
-  return`<section class="full oxid"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'rare')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: rare. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}</p>${frostFig(e)}`}</section>`;
+  return`<section class="full oxid"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'less common')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: less common. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}${e.s==='C'?' '+tr('In organic compounds every state of carbon from −4 to +4 is ordinary; in formaldehyde it is 0.'):''}</p>${frostFig(e)}`}</section>`;
 }
 // formula text to markup: digits after a symbol or bracket go down, the charge after ^ goes up
 const chem=f=>{return esc(f).replace(/([A-Za-z)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+-])/g,(m,n,q)=>`<sup>${n}${q==='-'?'−':q}</sup>`)};
@@ -1471,6 +1475,7 @@ function isoDraw(e){
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
    <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z).replace(/\b1 (proton|neutron)s/g,'1 $1')}</dd>
    <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}</dd>
+   ${(u=>u?`<dt>${tr('Uncertainty')}</dt><dd>± ${isoT(u)}<small>${tr('measured on only a few atoms')}</small></dd>`:'')((window.ISO_U||{})[`${e.s}-${s.a}`])}
    ${(([B,sp])=>`${B!=null&&s.a>1?`<dt>${tr('Binding energy per nucleon')}</dt><dd>${dec(B.toFixed(2))} MeV${MAGICN.includes(e.z)||MAGICN.includes(s.a-e.z)?`<small>${tr(MAGICN.includes(e.z)&&MAGICN.includes(s.a-e.z)?'doubly magic: both the protons and the neutrons fill a shell':MAGICN.includes(e.z)?'magic number of protons: a closed shell':'magic number of neutrons: a closed shell')}</small>`:''}</dd>`:''}${sp?`<dt>${tr('Nuclear spin')}</dt><dd>${sp}${(s.t==null||s.n)&&sp!=='0'?`<small>${tr('not zero, so this nucleus is NMR-active')}</small>`:''}${e.z===73&&s.a===180?`<small>${tr('This is the long-lived excited state ¹⁸⁰ᵐTa found in nature; the ground state has spin 1 and a half-life of about 8 hours.')}</small>`:''}</dd>`:''}`)(nucOf(e.z,s.a))}
    ${s.d.length?`<dt>${tr('Decay')}</dt><dd>${dec1}</dd>`:''}
    <dt>${tr('In nature')}</dt><dd>${s.n?dec(+s.n.toPrecision(4))+'%':tr('none, or only traces')}</dd></dl>
@@ -1494,7 +1499,7 @@ function storyFig(e){
   return`<section class="full story" aria-label="${tr('Story')}">
   <div class="tl" role="img" aria-label="${tr('Made by: {0}',e.org.map(o=>tr(ORG[o][0])).join(', '))}"><div class="tb">${rows}<u style="left:${X(9.2)}%"></u></div><div class="tx"><span>${tr('Big Bang')}</span><span style="left:${X(9.2)}%">${tr('Sun and Earth')}</span><span>${tr('Today')}</span></div>
   <div class="tk">${e.org.map(o=>`<span><i style="background:${ORG[o][1]}"></i>${tr(ORG[o][0])}</span>`).join('')}</div></div>
-  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2]:t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):i===0?srcP(window.BIRTH_SRC,e,x):i===1?srcP(window.BONDS_SRC,e,x):srcP(window.TODAY_SRC,e,x);return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
+  ${c.map((t,i)=>{const x=(t==='='?D[i<2?0:i-2].replace('{0}',timeS(e.hl)):t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0'),[p,m]=i===4?srcP(window.HEALTH_SRC,e,x):i===2?srcP(window.HISTORY_SRC,e,x):i===0?srcP(window.BIRTH_SRC,e,x):i===1?srcP(window.BONDS_SRC,e,x):srcP(window.TODAY_SRC,e,x);return`${i===4?econFig(e)+bioFig(e):''}<div><h4>${H[i]} ${m}</h4><p>${p}</p></div>`}).join('')}
   <p class="note">${tr('Written by Claude from general knowledge, except where a source is linked. Not medical advice.')}</p></section>`;
 }
 function latFig(e){
@@ -1586,15 +1591,15 @@ function show(){
   ${mode==='iso'||level<2?'':isoFig(e)}
   ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3><dl>
    <dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
-   <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}</dd>
+   <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}${ENX[e.s]?`<small>${tr('for the {0} state; for {1}: {2}',ENX[e.s][0],ENX[e.s][1],dec(ENX[e.s][2]))}</small>`:''}</dd>
    <dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
    ${level>1&&(aqIons(e.s).length||aq0(e.s))?`<dt>${tr('Ions in water')}</dt><dd>${aqIons(e.s).length?aqIons(e.s).map(([i,n,c,,m,cf,no])=>`<span class="sw" style="background:${c}"></span>${i} ${tr(n)}${level>2?` · ${cf}, ${tr(AQM[m])}`:''}${no?`<br><small>${tr(no)}</small>`:''}`).join('<br>'):`${aq0(e.s)} ${tr('colourless')}`}</dd>`:''}
    ${flameOK(e.s)?`<dt>${tr('Flame colour')}</dt><dd>${tr(FLAME[e.s][1])}${level>1&&FLAME[e.s][3]?` · ${tr(FLAME[e.s][3])}, ${tr(FLAME[e.s][4])}`:''}${FLAME[e.s][5]?`<br><small>${tr(FLAME[e.s][5])}</small>`:''}</dd>`:''}
    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}
    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}</dd>
-   <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}</dd>
-   ${e.met==null?'':`<dt>${tr("Metallic radius")}</dt><dd>${e.met} pm</dd>`}
-   ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>`${ionT(e,q)} ${dec(r)} pm`).join('<br>')}</dd>`}
+   <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}${['Mn','Fe','Co'].includes(e.s)?`<small>${tr('low spin')}</small>`:''}</dd>
+   ${e.met==null?'':`<dt>${tr("Metallic radius")}</dt><dd>${e.met} pm${METN.includes(e.s)?`<small>${tr('some neighbours sit unusually close, so this is smaller than in most tables')}</small>`:''}</dd>`}
+   ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>{const l=(RD.low[e.s]||{})[q];return`${ionT(e,q)} ${dec(r)} pm${l?`<small>${tr(e.s==='Co'&&q===3?'high spin; low spin, its usual state: {0} pm':'high spin; low spin: {0} pm',dec(l))}</small>`:'<br>'}`}).join('').replace(/<br>$/,'')}</dd>`}
    ${e.vdw==null?'':`<dt>${tr("Van der Waals radius")}</dt><dd>${e.vdw} pm${e.vdwF?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</dd>`}
    <dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>

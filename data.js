@@ -10,8 +10,8 @@ He|2372.3|28|0.008||0|B||||-|#f3f5f7||0|Colourless gas. Liquid helium is clear a
 Li|520.2|128|20||+1|B C L|Li⁺ + e⁻ → Li|-3.04||#c8c9cc|||1|Soft silvery-white metal, the lightest of all; floats on oil and tarnishes dark grey in air.|Rechargeable batteries, mood-stabilising drugs, ceramics
 Be|899.5|96|2.8||+2|C|Be²⁺ + 2e⁻ → Be|-1.85||#b8bdc4|||1|Steel-grey, hard and brittle metal.|X-ray windows, aerospace alloys, telescope mirrors
 B|800.6|84|10||+3|C|H₃BO₃ + 3H⁺ + 3e⁻ → B + 3H₂O|-0.87||#3b3330|#4a4040||0|Black-brown, very hard lustrous crystals, or a brown powder.|Borosilicate glass, detergents, neutron absorbers
-C|1086.5|76|200||−4, +2, +4|L M|CO₂ + 4H⁺ + 4e⁻ → C + 2H₂O|0.21||#222222|-||0|Black, soft graphite or transparent, ultra-hard diamond. At normal pressure it turns straight to vapour near 4100 K.|Steel, fuels, plastics, and all known life
-N|1402.3|71|19||−3, +3, +5|L M|NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O|0.96||#f2f4f5|#f3f5f7||0|Colourless gas making up 78% of air; a clear liquid at 77 K and a white solid.|Fertilisers, explosives, cryogenic freezing
+C|1086.45|76|200||−4, −3, −2, −1, +1, +2, +3, +4|L M|CO₂ + 4H⁺ + 4e⁻ → C + 2H₂O|0.21||#222222|-||0|Black, soft graphite or transparent, ultra-hard diamond. At normal pressure it turns straight to vapour near 4100 K.|Steel, fuels, plastics, and all known life
+N|1402.3|71|19||−3, +2, +3, +4, +5|L M|NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O|0.96||#f2f4f5|#f3f5f7||0|Colourless gas making up 78% of air; a clear liquid at 77 K and a white solid.|Fertilisers, explosives, cryogenic freezing
 O|1313.9|66|461000||−2, −1|M|O₂ + 4H⁺ + 4e⁻ → 2H₂O|1.23|H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O:1.78|#a8c9ef|#8fb7ec||0|Colourless gas; liquid and solid oxygen are pale blue and are pulled towards a magnet.|Breathing, steelmaking, rocket oxidiser
 F|1681|57|585||−1|M L|F₂ + 2e⁻ → 2F⁻|2.87||#f4f0b8|#f1e36a|#e3e08a|0|Pale yellow, ferociously reactive gas; condenses to a bright yellow liquid.|Toothpaste fluoride, Teflon, uranium enrichment
 Ne|2080.7|58|0.005||0|M||||#f2f4f5|#f3f5f7||0|Colourless gas that glows red-orange in a discharge tube.|Neon signs, lasers, cryogenics
@@ -30,19 +30,19 @@ Ti|658.8|160|5650||+4, +3, +2|M W|Ti²⁺ + 2e⁻ → Ti|-1.63||#a8a9ad|||1|Lust
 V|650.9|153|120||+5, +4, +3, +2|W M|V²⁺ + 2e⁻ → V|-1.13|VO₂⁺ + 2H⁺ + e⁻ → VO²⁺ + H₂O:1.00|#a7adb5|||1|Steel-blue-grey metal whose ions run through violet, green, blue and yellow.|Tool steels, flow batteries
 Cr|652.9|139|102||+6, +3, +2|W M|Cr³⁺ + 3e⁻ → Cr|-0.74|Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O:1.33|#c6cbd2|||1|Hard, mirror-bright bluish-silver metal.|Chrome plating, stainless steel
 Mn|717.3|139|950||+7, +4, +2|W M|Mn²⁺ + 2e⁻ → Mn|-1.19|MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O:1.51|#9a9a98|||1|Hard, brittle grey-white metal.|Steel, batteries, permanganate
-Fe|762.5|132|56300||+2, +3|W M|Fe²⁺ + 2e⁻ → Fe|-0.44|Fe³⁺ + e⁻ → Fe²⁺:0.77|#9c9ea2|||1|Lustrous grey metal that rusts red-brown.|Steel, haemoglobin, magnets
+Fe|762.47|132|56300||+2, +3|W M|Fe²⁺ + 2e⁻ → Fe|-0.44|Fe³⁺ + e⁻ → Fe²⁺:0.77|#9c9ea2|||1|Lustrous grey metal that rusts red-brown.|Steel, haemoglobin, magnets
 Co|760.4|126|25||+2, +3|M W|Co²⁺ + 2e⁻ → Co|-0.28|Co³⁺ + e⁻ → Co²⁺:1.92|#a5a8ae|||1|Hard, bluish-silver magnetic metal.|Battery cathodes, blue glass, vitamin B12
 Ni|737.1|124|84||+2|W M|Ni²⁺ + 2e⁻ → Ni|-0.26||#bdb7a8|||1|Silvery metal with a faint golden tinge.|Stainless steel, coins, batteries
-Cu|745.5|132|60||+1, +2|M|Cu²⁺ + 2e⁻ → Cu|0.34|Cu⁺ + e⁻ → Cu:0.52|#c87a4f|||1|Reddish-orange metal that weathers to green.|Wiring, plumbing, bronze and brass
+Cu|745.48|132|60||+1, +2|M|Cu²⁺ + 2e⁻ → Cu|0.34|Cu⁺ + e⁻ → Cu:0.52|#c87a4f|||1|Reddish-orange metal that weathers to green.|Wiring, plumbing, bronze and brass
 Zn|906.4|122|70||+2|M|Zn²⁺ + 2e⁻ → Zn|-0.76||#b5bcc4|||1|Bluish-silver metal, brittle when cold.|Galvanising, brass, batteries
 Ga|578.8|122|19||+3|M L|Ga³⁺ + 3e⁻ → Ga|-0.55||#c3c7cc|||1|Soft silvery metal that melts in your hand at 30 °C.|LEDs, semiconductors, thermometers
 Ge|762.2|120|1.5||+2, +4|M L|Ge²⁺ + 2e⁻ → Ge|0.24||#b4b6b8|#c2c8cf||1|Brittle, lustrous grey-white metalloid.|Fibre optics, infrared lenses, transistors
-As|944.5|119|1.8||−3, +3, +5|M|H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O|0.24||#8d8f92|-||1|Brittle metallic-grey crystals, plus a yellow form. Turns straight to vapour at 889 K.|Gallium arsenide chips; once wood preservative
+As|944.45|119|1.8||−3, +3, +5|M|H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O|0.24||#8d8f92|-||1|Brittle metallic-grey crystals, plus a yellow form. Turns straight to vapour at 889 K.|Gallium arsenide chips; once wood preservative
 Se|941|120|0.05||−2, +4, +6|M|Se + 2H⁺ + 2e⁻ → H₂Se|-0.40||#7a7e85|#3a2628|#d8b23e|0|Grey metallic crystals, a red powder or a black glass; the grey form conducts better in light.|Glass decolouring, photocopiers, essential nutrient
 Br|1139.9|120|2.4||−1, +1, +5|M|Br₂ + 2e⁻ → 2Br⁻|1.07||#5a1a12|#7d1e12|#b8502a|0|Dark red-brown fuming liquid, one of only two elements liquid at room temperature.|Flame retardants, water treatment
 Kr|1350.8|116|0.0001||0, +2|M L||||#f2f4f5|#f3f5f7||0|Colourless gas; glows smoky white in a discharge.|Photo flash lamps, insulating windows
 Rb|403|220|90||+1|L M|Rb⁺ + e⁻ → Rb|-2.98||#d0cec8|||1|Very soft silvery-white metal that ignites in air.|Atomic clocks, research
-Sr|549.5|195|370||+2|L M|Sr²⁺ + 2e⁻ → Sr|-2.90||#d4d0c4|||1|Soft silvery metal that yellows in air; burns crimson.|Red fireworks, ferrite magnets
+Sr|549.47|195|370||+2|L M|Sr²⁺ + 2e⁻ → Sr|-2.90||#d4d0c4|||1|Soft silvery metal that yellows in air; burns crimson.|Red fireworks, ferrite magnets
 Y|599.9|190|33||+3|L|Y³⁺ + 3e⁻ → Y|-2.37||#c4c6c9|||1|Silvery metal.|LED phosphors, YBCO superconductors
 Zr|640.1|175|165||+4|L|Zr⁴⁺ + 4e⁻ → Zr|-1.45||#bfbdb6|||1|Lustrous grey-white, corrosion-proof metal.|Nuclear fuel cladding, ceramics, cubic zirconia
 Nb|652.1|164|20||+5|L|Nb³⁺ + 3e⁻ → Nb|-1.10||#a9adb6|||1|Grey metal that anodises to vivid colours.|Superconducting magnets, steel, jewellery
@@ -103,7 +103,7 @@ Am|576.4|180|||+3|H|Am³⁺ + 3e⁻ → Am|-2.05||#c2c4c6|||1|Soft silvery-white
 Cm|578.2|169|||+3|H|Cm³⁺ + 3e⁻ → Cm|-2.04||#b9babc|||1|Silvery metal that glows purple-red from its own radiation.|X-ray spectrometers on Mars rovers
 Bk|598||||+3, +4|H||||#bfc0c2|||1|Silvery radioactive metal, made a few milligrams at a time.|Target for making heavier elements
 Cf|606.1||||+3|H||||#c3c4c5|||1|Silvery metal; only milligrams have ever been isolated.|Neutron sources for reactor start-up and ore analysis
-Es|614.5||||+3|H||||#c9cacc|||1|Silvery metal that glows blue and damages its own crystal lattice with radiation.|Research only
+Es|614.46||||+3|H||||#c9cacc|||1|Silvery metal that glows blue and damages its own crystal lattice with radiation.|Research only
 Fm|627.2||||+3|H||||?|||1||
 Md|634.9||||+2, +3|H||||?|||1||
 No|639.3||||+2|H||||?|||1||

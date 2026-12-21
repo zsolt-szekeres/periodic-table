@@ -264,3 +264,29 @@ def test_puzzle_fixes_from_review(open_page):
 def test_valley_of_stability_explained(open_page):
     page = open_page('#view=nuc&level=university', 'hu')
     assert 'Miért völgy?' in page.text_content('#ana')
+
+
+def test_flerovium_and_moscovium_follow_spin_orbit_coupling(open_page):
+    """7p1/2 fills first in the heaviest p elements: no lone electron in Fl, one in Mc."""
+    page = open_page('#view=spin&level=university')
+    tile = lambda z: page.text_content(f'#pt .tile[data-z="{z}"] .v').split()[0]
+    assert [tile(z) for z in (82, 113, 114, 115, 116, 117, 118)] == ['2', '1', '0', '1', '2', '1', '0']
+    page.click('.tile[data-z="114"]')
+    assert 'pair up' in page.inner_text('#qbody') and '4.1 eV' in page.inner_text('#qbody')
+
+
+def test_ionisation_energy_is_rounded_once(open_page):
+    """The NIST values are kept with two decimals where one decimal would end in 5 and round the wrong way."""
+    page = open_page('#view=ie')
+    assert [page.text_content(f'#pt .tile[data-z="{z}"] .v') for z in (6, 26, 29, 33, 38, 99)] == ['1086', '762', '745', '944', '549', '614']
+
+
+def test_superheavy_story_names_its_own_half_life(open_page):
+    page = open_page('#flerovium&level=university&view=story')
+    text = page.text_content('#info')
+    assert 'about 4.8 s' in text and 'two months' not in text and '{0}' not in text
+
+
+def test_low_spin_radius_is_shown(open_page):
+    page = open_page('#cobalt&level=university')
+    assert 'usual state: 54.5 pm' in page.text_content('#info .props')

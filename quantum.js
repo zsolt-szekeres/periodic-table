@@ -29,7 +29,10 @@ function full(e,i){
 }
 // how many electrons sit alone in their orbital when every subshell follows Hund's rule
 const single=o=>Object.entries(o).reduce((s,[k,n])=>s+Math.min(n,CAP(k)-n),0);
-const unp=e=>single(fill(e.z));
+// Fl and Mc: spin–orbit coupling is stronger than Hund's rule, so two 7p electrons pair up in 7p1/2 (quasi-closed shell: Yakushev et al. 2014, 10.1021/ic4026766).
+// Livermorium (two) and tennessine (one) come out the same either way.
+const JJ={114:0,115:1},unp=e=>JJ[e.z]??single(fill(e.z));
+const jjGap=e=>{const p=D.O[e.z]&&D.O[e.z]['7p'];return p?(p.e[1]-p.e[0])*HA:null};
 const gap=e=>{const l=levels(e);return l.length>1?l[1][2][0][1]:null};
 const blockSub=e=>{const o=fill(e.z),k=(e.block==='s'||e.block==='p'?e.per:e.block==='d'?e.per-1:e.per-2)+e.block;return o[k]?k:Object.keys(o).filter(x=>x[0]>=4&&'df'.includes(x[1])&&o[x]<CAP(x)).sort(key).pop()||Object.keys(o).pop()};
 const eta=e=>e.ie==null||e.ea==null?null:(e.ie-Math.max(0,e.ea))/2/96.48533;
@@ -51,7 +54,7 @@ function boxes(e,i){
   const plan={};let f=flip;for(const k of [...K].sort((a,b)=>Math.min(o[a],CAP(a)-o[a])-Math.min(o[b],CAP(b)-o[b])||key(b,a))){const n=Math.min(o[k],CAP(k)-o[k]);plan[k]=Math.min(f,n);f-=plan[k]}
   const say=K.map(k=>`${k}: ${o[k]}`).join(', ');
   return`<div class="qb" role="img" aria-label="${tr('Orbital boxes')}: ${say}"><div class="qc">${core?`[${E[core-1].s}]`:''}${sh.map(k=>` ${k}${supN(o[k])}`).join('')}</div>${K.reverse().map(k=>{
-    const w=CAP(k)/2,n=o[k],pair=Math.max(0,n-w),solo=n-2*pair;let c='';
+    const w=CAP(k)/2,n=o[k],pair=!i&&k==='7p'&&e.z in JJ?1:Math.max(0,n-w),solo=n-2*pair;let c='';
     for(let j=0;j<w;j++){const two=j<pair,one=!two&&j<pair+solo,dn=one&&j>=pair+solo-plan[k];c+=`<i><svg viewBox="0 0 30 26">${two||(one&&!dn)?`<path d="M${two?10:15} 22V5m-4 5l4-5 4 5"/>`:''}${two||(one&&dn)?`<path d="M${two?20:15} 4V21m-4-5l4 5 4-5"/>`:''}</svg></i>`}
     return`<div class="qr"><span>${k}</span><div style="--c:${BC[k[1]]}">${c}</div></div>`}).join('')}</div>`;
 }
@@ -118,9 +121,9 @@ function promoPart(e){
 const LW=['S','P','D','F','G','H','I','K','L'];
 const measNote=e=>e.z===101?'Calculated: no spectrum of mendelevium has been measured yet; its chemistry matches a late actinide.':e.z===102?'Measured: laser spectroscopy on single nobelium atoms (2016) confirmed the 7s² ground state.':e.z===103?'Calculated: no spectrum has been measured. The ionisation energy measured in 2015 is the lowest among the actinides, as a weakly bound 7p electron predicts.':e.z>103?'Calculated, not measured: these elements are made a few atoms at a time and live too briefly for spectroscopy so far.':'';
 function groundTab(e){
-  const neutralPart=()=>`${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}
+  const neutralPart=()=>`${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}${e.z in JJ&&jjGap(e)?`<p>${tr('The usual rule, one electron in each orbital before any pairs, fails here. In so heavy an atom spin–orbit coupling splits 7p: room for two electrons (7p₁/₂) lies {0} eV below the rest (7p₃/₂) in this page’s calculation, so the first two 7p electrons pair up.',dec(jjGap(e).toFixed(1)))}</p>`:''}
     ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
-    ${!adv()?`<p>${tr('Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
+    ${!adv()?`<p>${tr(e.z in JJ?'Each box is an orbital, a home for at most two electrons; the arrows are their spins.':'Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
     <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>
     ${so&&adv()?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
     ${x.z?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>`;
@@ -267,7 +270,7 @@ function calcTab(e){
   const g=ground(e),q=g&&ls(g[1]),u=unp(e),x=D.X[e.z]||{},c=contr(e),d=gap(e),s=outerS(e),I=e.ie?e.ie/96.48533:null,a=e.ea==null?null:Math.max(0,e.ea)/96.48533,m=q?q.m:u+1;
   const bas=x.d?`def2-TZVP: ${tr('{0} functions',x.d[0])}<small>${x.d[1]?tr('its {0} inner electrons are replaced by a core potential, which also covers relativity',x.d[1]):tr('all electrons included')}</small>`:x.a?`ANO-RCC-VTZP: ${tr('{0} functions',x.a[0])}<small>${tr('all electrons, for relativistic calculations; def2 does not cover this element')}</small>`:tr('none of the common sets checked covers it');
   return`<dl>
-  <dt>${tr('Spin multiplicity')}</dt><dd>${m}${!q?' '+tr('(expected)'):''}<small>${e.z===58?tr('an open-shell singlet: two lone electrons with opposite spins'):u?tr('open shell: {0} unpaired, so use an unrestricted or open-shell method',u):tr('closed shell: a restricted method will do')}</small></dd>
+  <dt>${tr('Spin multiplicity')}</dt><dd>${m}${!q?' '+tr('(expected)'):''}<small>${e.z===58?tr('an open-shell singlet: two lone electrons with opposite spins'):u?tr('open shell: {0} unpaired, so use an unrestricted or open-shell method',u):tr('closed shell: a restricted method will do')}${e.z>112&&e.z<118?'; '+tr('with spin–orbit coupling this strong, spin alone is a poor label; use a method that includes the coupling'):''}</small></dd>
   ${d!=null?`<dt>${tr('Gap to the next state')}</dt><dd>${eV(d)} eV<small>${tr(d<1?'small: several states compete, so one configuration may not describe the atom well; check with a multireference method':d<3?'moderate':'large: one configuration describes the atom well')}</small></dd>`:''}
   ${c!=null?`<dt>${tr('Relativity')}</dt><dd>${c>-.05?tr('negligible'):tr('{0} shrinks by {1}%',e.z===46?'5s':s,dec(Math.abs(c).toFixed(1)))}<small>${e.z===46?tr('its 5s orbital is empty in the ground state; calculated with one electron moved there from 4d')+'; ':''}${tr(e.z<=18?'can be left out for most purposes':e.z<=36?'small but worth including for accurate energies':e.z<=86?'must be included, through a core potential or a relativistic Hamiltonian':'dominant, spin–orbit coupling included')}</small></dd>`:''}
   <dt>${tr('Triple-zeta basis set')}</dt><dd>${bas}</dd>
