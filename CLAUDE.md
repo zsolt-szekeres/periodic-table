@@ -1,4 +1,4 @@
-# Working on Elementarium
+# Working on Elementography
 
 An interactive periodic table in English and Hungarian, for school and university learners. Static files, no build step beyond copying (see Deploy).
 
@@ -10,10 +10,10 @@ An interactive periodic table in English and Hungarian, for school and universit
 
 ## Branches and deploy
 
-- Work on `dev`. Push to `dev` deploys a preview at https://dev.elementarium.pages.dev/ (Cloudflare Pages, noindex) and runs the GitHub tests.
-- Live: `main` → https://elementarium.pages.dev/. Move to live only when Zsolt says so: `git push origin dev:main` (fast-forward).
+- Work on `dev`. Push to `dev` deploys a preview at https://dev.elementography.pages.dev/ (Cloudflare Pages, noindex) and runs the GitHub tests.
+- Live: `main` → https://elementography.pages.dev/. Move to live only when Zsolt says so: `git push origin dev:main` (fast-forward).
 - Cloudflare builds with `sh tools/build.sh` into `dist/` (copies `index.html`, `*.js`, `sources.csv`, `img/`; adds `X-Robots-Tag: noindex` on any branch but `main`). Files such as this one are not deployed.
-- The repository is private. Feedback goes to elementarium.feedback@gmail.com (in `about.js`).
+- The repository is private. Feedback goes to elementography.feedback@gmail.com (in `about.js`).
 - After a deploy, look at the live page in a browser to confirm.
 
 ## Before every commit
