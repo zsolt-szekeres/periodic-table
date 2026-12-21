@@ -3,7 +3,9 @@ window.ABOUT={en:`
 <h3>What this is</h3>
 <p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It has three levels of detail: beginner, intermediate and advanced. It is free to use.</p>
 <h3>Who made it</h3>
-<p>Zsolt Szekeres directed the project. Claude Opus 5.5, an AI model, wrote the code and the texts and compiled the data. Two other AI models reviewed this work in several rounds, independently of each other: GPT Astra 6.3 (in ChatGPT, later in Codex) and Gemini Neon (in the Antigravity CLI). They tested how the live page works and whether its data agree, and checked the code, the pictures and accessibility. They compared the sentences of the stories one by one with the cited sources. They walked through the guided tours step by step on a computer and on a phone, and judged how well the texts teach. The two reviews often found different things, so both were useful. Where they disagreed, Claude decided from the sources what goes on the page, and automated tests guard against many of the errors found. A source check shows whether the reference supports the sentence, not whether the source itself is right. The three models may also share blind spots, and no chemist or physicist has checked the page as a whole. So please do not use it as your only source for anything that matters.</p>
+<p><a href="https://www.linkedin.com/in/zsoltszekeres/" target="_blank" rel="noopener">Zsolt Szekeres</a> directed the project. Claude Opus 5.5, an AI model, wrote the code and the texts and compiled the data. Two other AI models reviewed this work in several rounds, independently of each other: GPT Astra 6.3 (in ChatGPT, later in Codex) and Gemini Neon (in the Antigravity CLI). They tested how the live page works and whether its data agree, and checked the code, the pictures and accessibility. They compared the sentences of the stories one by one with the cited sources. They walked through the guided tours step by step on a computer and on a phone, and judged how well the texts teach. The two reviews often found different things, so both were useful. Where they disagreed, Claude decided from the sources what goes on the page, and automated tests guard against many of the errors found. A source check shows whether the reference supports the sentence, not whether the source itself is right. The three models may also share blind spots, and no chemist or physicist has checked the page as a whole. So please do not use it as your only source for anything that matters.</p>
+<h3>Found a mistake?</h3>
+<p>Please write to <a href="mailto:elementarium.feedback@gmail.com?subject=Elementarium%20feedback">elementarium.feedback@gmail.com</a>, naming the element and the view. Data last revised in December 2026.</p>
 <h3>Where the data come from</h3>
 <p>In December 2026 every number was compared with a published table, element by element. <a href="sources.csv" target="_blank" rel="noopener">The full list</a> gives value, unit, source and remarks for more than 1,500 figures.</p>
 <dl>
@@ -60,14 +62,14 @@ window.ABOUT={en:`
 <li>The health chapters are general information, not medical advice.</li>
 </ul>
 <h3>Privacy</h3>
-<p>The page sets no cookies and collects nothing. It remembers your language in your own browser. Its typeface is loaded from Google Fonts.</p>
-<h3>Found a mistake?</h3>
-<p>Please write to <a href="mailto:elementarium.feedback@gmail.com?subject=Elementarium%20feedback">elementarium.feedback@gmail.com</a>, naming the element and the view. Data last revised in December 2026.</p>`,
+<p>The page sets no cookies and collects nothing. It remembers your language in your own browser. Its typeface is loaded from Google Fonts.</p>`,
 hu:`
 <h3>Mi ez?</h3>
 <p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Három részletességi szintje van: kezdő, középhaladó és haladó. Ingyenesen használható.</p>
 <h3>Ki készítette?</h3>
-<p>A projektet Szekeres Zsolt irányította. A kódot és a szövegeket a Claude Opus 5.5 nevű mesterséges intelligencia írta, és az adatokat is az gyűjtötte össze. Munkáját két másik MI-modell több körben, egymástól függetlenül nézte át: a GPT Astra 6.3 (a ChatGPT-ben, később a Codexben) és a Gemini Neon (az Antigravity CLI-ben). Ellenőrizték az élő oldal működését és az adatok összhangját, a kódot, a képeket és a hozzáférhetőséget. A történetek mondatait egyenként vetették össze a hivatkozott forrásokkal. A vezetett túrákat asztali gépen és telefonon is lépésről lépésre végigjárták, és a szövegek tanítási felépítését is értékelték. A két átnézés gyakran mást talált, ezért mindkettő hasznos volt. Ahol eltértek, Claude a forrásokkal döntötte el, mi kerüljön az oldalra, és sok hibára automatikus teszt is őrködik. A forrásellenőrzés azt mutatja meg, hogy a hivatkozás alátámasztja-e a mondatot, nem azt, hogy maga a forrás helyes-e. A három modell vakfoltjai is hasonlíthatnak, és egészében sem kémikus, sem fizikus nem nézte át az oldalt. Ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
+<p>A projektet <a href="https://www.linkedin.com/in/zsoltszekeres/" target="_blank" rel="noopener">Szekeres Zsolt</a> irányította. A kódot és a szövegeket a Claude Opus 5.5 nevű mesterséges intelligencia írta, és az adatokat is az gyűjtötte össze. Munkáját két másik MI-modell több körben, egymástól függetlenül nézte át: a GPT Astra 6.3 (a ChatGPT-ben, később a Codexben) és a Gemini Neon (az Antigravity CLI-ben). Ellenőrizték az élő oldal működését és az adatok összhangját, a kódot, a képeket és a hozzáférhetőséget. A történetek mondatait egyenként vetették össze a hivatkozott forrásokkal. A vezetett túrákat asztali gépen és telefonon is lépésről lépésre végigjárták, és a szövegek tanítási felépítését is értékelték. A két átnézés gyakran mást talált, ezért mindkettő hasznos volt. Ahol eltértek, Claude a forrásokkal döntötte el, mi kerüljön az oldalra, és sok hibára automatikus teszt is őrködik. A forrásellenőrzés azt mutatja meg, hogy a hivatkozás alátámasztja-e a mondatot, nem azt, hogy maga a forrás helyes-e. A három modell vakfoltjai is hasonlíthatnak, és egészében sem kémikus, sem fizikus nem nézte át az oldalt. Ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
+<h3>Hibát találtál?</h3>
+<p>Kérlek, írj az <a href="mailto:elementarium.feedback@gmail.com?subject=Elementarium%20visszajelz%C3%A9s">elementarium.feedback@gmail.com</a> címre, és írd meg, melyik elemről és nézetről van szó. Az adatok utolsó átnézése: 2026. december.</p>
 <h3>Honnan vannak az adatok?</h3>
 <p>2026 decemberében minden számot elemenként összevetettünk egy közzétett táblázattal. <a href="sources.csv" target="_blank" rel="noopener">A teljes lista</a> több mint 1500 adathoz adja meg az értéket, a mértékegységet, a forrást és a megjegyzéseket (angolul).</p>
 <dl>
@@ -124,6 +126,4 @@ hu:`
 <li>Az egészségről szóló részek általános tájékoztatást adnak, nem orvosi tanácsot.</li>
 </ul>
 <h3>Adatvédelem</h3>
-<p>Az oldal nem használ sütiket, és semmit sem gyűjt. A nyelvet a saját böngésződ jegyzi meg. A betűtípust a Google Fontsról tölti be.</p>
-<h3>Hibát találtál?</h3>
-<p>Kérlek, írj az <a href="mailto:elementarium.feedback@gmail.com?subject=Elementarium%20visszajelz%C3%A9s">elementarium.feedback@gmail.com</a> címre, és írd meg, melyik elemről és nézetről van szó. Az adatok utolsó átnézése: 2026. december.</p>`};
+<p>Az oldal nem használ sütiket, és semmit sem gyűjt. A nyelvet a saját böngésződ jegyzi meg. A betűtípust a Google Fontsról tölti be.</p>`};
