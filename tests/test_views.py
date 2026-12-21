@@ -349,3 +349,12 @@ def test_level_slider_and_flags(open_page):
     assert page.get_attribute('#level [data-lv="3"]', 'aria-pressed') == 'true'
     page.click('#lang [data-l="hu"]')
     assert page.inner_text('#tourB') == 'Vezetett túrák'
+
+
+def test_ions_stop_at_stable_ones_below_advanced(open_page):
+    page = open_page('#sodium&view=spin&level=core&charge=1')
+    assert page.is_disabled('#qim')
+    page = open_page('#sodium&view=spin&level=higher&charge=1')
+    page.click('#qim')
+    assert 'not a stable ion' in page.inner_text('.qi')
+    assert 'noble-gas shell' in page.inner_text('.qwn')
