@@ -63,8 +63,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=state&t=298",
-    "en": "In a solid the atoms hold their places, in a liquid they slide past one another, and in a gas they fly apart. At room temperature, 25 °C, most elements are solid and eleven are gases. Only two are known to be liquid: mercury and bromine.",
-    "hu": "Szilárd anyagban az atomok a helyükön maradnak, folyadékban elcsúsznak egymás mellett, gázban pedig szétrepülnek. Szobahőmérsékleten, 25 °C-on az elemek többsége szilárd, tizenegy gáz. Csak kettőről tudjuk biztosan, hogy folyékony: a higanyról és a brómról."
+    "en": "In a solid the atoms hold their places and only vibrate about them, in a liquid they slide past one another, and in a gas they fly apart. At room temperature, 25 °C, most elements are solid and eleven are gases. Only two are known to be liquid: mercury and bromine.",
+    "hu": "Szilárd anyagban az atomok a helyükön maradnak, és csak rezegnek körülötte, folyadékban elcsúsznak egymás mellett, gázban pedig szétrepülnek. Szobahőmérsékleten, 25 °C-on az elemek többsége szilárd, tizenegy gáz. Csak kettőről tudjuk biztosan, hogy folyékony: a higanyról és a brómról."
    },
    {
     "h": "#view=state&t=303",
@@ -206,8 +206,8 @@ window.TOURS=[
    },
    {
     "h": "#copper&view=cat",
-    "en": "Metals conduct electricity and heat well, and they can be hammered into sheets or drawn into wires: copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct, and the solid ones are brittle. In reactions metals tend to give away electrons and nonmetals to take them: in table salt, sodium gives one to chlorine.",
-    "hu": "A fémek jól vezetik az áramot és a hőt, és lemezzé kalapálhatók vagy dróttá húzhatók: a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetnek, a szilárdak pedig ridegek. Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat: a konyhasóban a nátrium egy elektront ad át a klórnak."
+    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires: copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly), and the solid ones are brittle. In reactions metals tend to give away electrons and nonmetals to take them: in table salt, sodium gives one to chlorine.",
+    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható: a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt), a szilárdak pedig ridegek. Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat: a konyhasóban a nátrium egy elektront ad át a klórnak."
    },
    {
     "h": "#view=dens",
@@ -1102,8 +1102,8 @@ window.TOURS=[
    },
    {
     "h": "#view=iso&level=core",
-    "en": "Coloured by the number of stable isotopes. Tin has the most, ten. Elements with an even atomic number have far more than their odd neighbours, because protons and neutrons are most stable in pairs.",
-    "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz. A páros rendszámú elemeknek sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak."
+    "en": "Coloured by the number of stable isotopes. Tin has the most, ten. Elements with an even atomic number tend to have far more than their odd neighbours, because protons and neutrons are most stable in pairs.",
+    "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz. A páros rendszámú elemeknek általában sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak."
    },
    {
     "h": "#view=hl&level=core",
@@ -1497,8 +1497,8 @@ window.TOURS=[
    },
    {
     "h": "#oxygen&view=bond&level=higher&with=hydrogen",
-    "en": "With oxygen chosen, hydrogen forms a polar covalent bond: the electrons are shared, but they spend more time near oxygen. That is what makes water molecules stick to each other so well.",
-    "hu": "Ha az oxigén a kiválasztott, a hidrogén poláris kovalens kötést alkot vele: az elektronokon osztoznak, de több időt töltenek az oxigén közelében. Ettől tapadnak egymáshoz olyan jól a vízmolekulák."
+    "en": "With oxygen chosen, hydrogen forms a polar covalent bond: the electrons are shared, but they spend more time near oxygen. That is what makes water molecules stick to each other so well: the hydrogen of one molecule is drawn to the oxygen of the next, which is called a hydrogen bond.",
+    "hu": "Ha az oxigén a kiválasztott, a hidrogén poláris kovalens kötést alkot vele: az elektronokon osztoznak, de több időt töltenek az oxigén közelében. Ettől tapadnak egymáshoz olyan jól a vízmolekulák: az egyik molekula hidrogénjét vonzza a szomszéd oxigénje, ezt hidrogénkötésnek nevezzük."
    },
    {
     "h": "#view=scat&level=higher&question=14",
@@ -1593,8 +1593,8 @@ window.TOURS=[
    },
    {
     "h": "#boron&view=lewis&level=core",
-    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in gaseous beryllium chloride, BeCl₂, beryllium has four. Such molecules readily accept an electron pair: when BF₃ meets ammonia, ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight. The panel shows BF₃; the flat drawing counts electrons and does not show the shape (BF₃ is a flat triangle).",
-    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a gáz halmazállapotú berillium-kloridban (BeCl₂) a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés közös elektronpárjának mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a lapos rajz az elektronok számbavételét segíti, az alakot nem mutatja (a BF₃ síkháromszög alakú).",
+    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in single BeCl₂ molecules of hot beryllium chloride gas, beryllium has four. Such molecules readily accept an electron pair: when BF₃ meets ammonia, ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight. The panel shows BF₃; the flat drawing counts electrons and does not show the shape (BF₃ is a flat triangle).",
+    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a forró berillium-klorid-gáz különálló BeCl₂-molekuláiban a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés közös elektronpárjának mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a lapos rajz az elektronok számbavételét segíti, az alakot nem mutatja (a BF₃ síkháromszög alakú).",
     "sec": "atom"
    },
    {
@@ -1675,8 +1675,8 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=lat&level=higher",
-    "en": "The crystal matters as well. Ordinary iron, α-iron, has a body-centred cubic lattice and stays ferromagnetic up to 770 °C, its Curie temperature. Above 912 °C iron rearranges into face-centred γ-iron, whose structure is not ferromagnetic at any temperature. That is why some stainless steels, which keep this structure at room temperature, do not stick to a magnet.",
-    "hu": "A kristály is számít. A közönséges vas, az α-vas tércentrált köbös rácsú, és 770 °C-ig, a Curie-hőmérsékletéig ferromágneses marad. 912 °C fölött a vas lapcentrált γ-vassá rendeződik át, amelynek a szerkezete semmilyen hőmérsékleten nem ferromágneses. Ezért nem fogja a mágnes egyes rozsdamentes acélokat, amelyek szobahőmérsékleten is ezt a szerkezetet őrzik."
+    "en": "The crystal matters as well. Ordinary iron, α-iron, has a body-centred cubic lattice and stays ferromagnetic up to 770 °C, its Curie temperature. Above 912 °C iron rearranges into face-centred γ-iron, which is not ferromagnetic in ordinary conditions. That is why some stainless steels, which keep this structure at room temperature, do not stick to a magnet.",
+    "hu": "A kristály is számít. A közönséges vas, az α-vas tércentrált köbös rácsú, és 770 °C-ig, a Curie-hőmérsékletéig ferromágneses marad. 912 °C fölött a vas lapcentrált γ-vassá rendeződik át, amely szokásos körülmények között nem ferromágneses. Ezért nem fogja a mágnes egyes rozsdamentes acélokat, amelyek szobahőmérsékleten is ezt a szerkezetet őrzik."
    },
    {
     "h": "#chromium&view=mag&level=higher&t=298",

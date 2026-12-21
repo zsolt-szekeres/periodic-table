@@ -389,7 +389,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=e3d0b64b"></script>
+<script src="hu.js?v=17075685"></script>
 <script src="about.js?v=bc5ba436"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -408,10 +408,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=f0902182"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=75d19c8a"></script>
-<script src="tours.js?v=3ad7367a"></script>
+<script src="tours.js?v=429760ed"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=a5df6d47"></script>
-<script src="analysis.js?v=54f29510"></script>
+<script src="analysis.js?v=cfcd73ee"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -949,7 +949,7 @@ const MODES={
   vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. Usually larger than the covalent radius; the radius of a negative ion can be larger still (selenium, bromine, tellurium, iodine).',fmt:v=>Math.round(v)}),
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   ...Object.fromEntries(['scat','bond','sim','nuc'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
-  mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: the mass number of the longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
+  mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is not a whole number, and it does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: elements with no standard atomic weight, shown by the mass number of their longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements with no stable form, shown by their longest-lived one.'},fmt:v=>v}),val:e=>dec(e.mass)},
   mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',note:'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.',fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
@@ -2056,8 +2056,8 @@ const PZ={
   const top=f=>E.filter(f).reduce((a,b)=>b.z>a.z?b:a);
   const L=[
    [3,()=>top(e=>stab(e)>0),'Which element with the highest atomic number still has a stable isotope?','Melyik a legnagyobb rendszámú elem, amelynek még van stabil izotópja?','Lead. Bismuth-209 was long thought stable too, but it decays, with a half-life more than a billion times the age of the Universe.','Az ólom. A bizmut-209-et is sokáig stabilnak hitték, de elbomlik, a felezési ideje több mint egymilliárdszorosa a Világegyetem korának.','iso'],
-   [1,()=>top(e=>e.z<=100&&state(e,298)==='gas'),'Which element with the highest atomic number is still a gas at 25 °C?','Melyik a legnagyobb rendszámú elem, amely 25 °C-on még gáz?','Radon, a radioactive noble gas. Oganesson, below it, is expected to be a solid.','A radon, egy radioaktív nemesgáz. Az alatta álló oganeszon várhatóan szilárd.','state'],
-   [1,()=>top(e=>e.z<=100&&state(e,298)==='liquid'),'Which element with the highest atomic number is still a liquid at 25 °C?','Melyik a legnagyobb rendszámú elem, amely 25 °C-on még folyékony?','Mercury. The only other liquid is bromine; gallium and caesium melt just above room temperature.','A higany. Rajta kívül csak a bróm folyékony; a gallium és a cézium kicsivel a szobahőmérséklet fölött olvad.','state'],
+   [1,()=>top(e=>e.z<=100&&state(e,298)==='gas'),'Which element with the highest atomic number is known to be a gas at 25 °C and normal pressure?','Melyik a legnagyobb rendszámú elem, amelyről tudjuk, hogy 25 °C-on, normál nyomáson gáz?','Radon, a radioactive noble gas. Oganesson, below it, is expected to be a solid.','A radon, egy radioaktív nemesgáz. Az alatta álló oganeszon várhatóan szilárd.','state'],
+   [1,()=>top(e=>e.z<=100&&state(e,298)==='liquid'),'Which element with the highest atomic number is known to be a liquid at 25 °C and normal pressure?','Melyik a legnagyobb rendszámú elem, amelyről tudjuk, hogy 25 °C-on, normál nyomáson folyékony?','Mercury. The only other liquid is bromine; gallium and caesium melt just above room temperature.','A higany. Rajta kívül csak a bróm folyékony; a gallium és a cézium kicsivel a szobahőmérséklet fölött olvad.','state'],
    [1,()=>top(e=>e.yr<1800),'Which element with the highest atomic number was already known before 1800?','Melyik a legnagyobb rendszámú elem, amelyet 1800 előtt már ismertek?',null,null,'year'],
    [1,()=>top(e=>e.org.includes('B')),'Which element with the highest atomic number is marked here as made in the Big Bang?','A táblázat szerint melyik a legnagyobb rendszámú elem az ősrobbanásban keletkezettek közül?','Lithium. Heavier elements formed later, in stars and their explosions, and some, such as boron, when cosmic rays break up larger nuclei.','A lítium. A nehezebb elemek később keletkeztek, a csillagokban és robbanásaikban, egyesek, például a bór, pedig úgy, hogy a kozmikus sugárzás nagyobb atommagokat hasított szét.','org'],
    [3,()=>E[3],'Which element with the highest atomic number has only s electrons in its atoms?','Melyik a legnagyobb rendszámú elem, amelynek atomjaiban csak s-elektronok vannak?','Beryllium, 1s² 2s². In boron the next electron goes into a 2p orbital.','A berillium, 1s² 2s². A bórban a következő elektron már 2p-pályára kerül.','blk'],
@@ -2130,7 +2130,7 @@ const PZ={
   // eight successive ionisation energies; an element is used only if the largest step (ratio ≥ 2, at least 15 % above the next largest) falls after its outer electrons
   const ok=E.filter(e=>e.per>=2&&e.per<=6&&(e.grp<=2||e.grp>=13&&e.grp<=17)).map(e=>{const v=e.grp>2?e.grp-10:e.grp,I=QU.ies(e).slice(0,8);if(I.length<8)return null;const r=I.slice(1).map((x,k)=>x/I[k]),s=[...r].sort((a,b)=>b-a);return r.indexOf(s[0])===v-1&&s[0]>=2&&s[0]>=1.15*s[1]?[e,v,I]:null}).filter(Boolean);
   const[e,v,I0]=rp(ok),I=I0.map(x=>Math.round(x/10)*10);
-  return{z:e.z,view:'ie',text:tr('An element of period {0} needs these energies to lose its 1st, 2nd, 3rd… electron: {1} kJ/mol. Click it on the table.',e.per,I.map(x=>fmt(x,0)).join(' → ')),
+  return{z:e.z,view:'ie',text:tr('An element of period {0} needs these energies to lose its 1st, 2nd, 3rd… electron: {1} kJ/mol. Look for the largest ratio between two neighbouring values, not the largest difference, then click the element.',e.per,I.map(x=>fmt(x,0)).join(' → ')),
    why:tr('{0}: the jump after the {1} electron shows that it has {2} outer electrons; the next one would come from the noble-gas core.',nm(e),tr(['first','second','third','fourth','fifth','sixth','seventh'][v-1]),v)};
  },
  tf(){
