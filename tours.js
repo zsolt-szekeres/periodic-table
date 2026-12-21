@@ -196,8 +196,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat",
-    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself. Silicon is a metalloid: it conducts electricity a little, far less than a metal, which makes it a semiconductor.",
-    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek. A szilícium félfém: egy kicsit vezeti az áramot, de sokkal gyengébben, mint egy fém, ezért félvezető."
+    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself. Silicon is a metalloid: shiny like a metal but brittle, and a semiconductor. Pure silicon conducts electricity poorly, but unlike a metal it conducts better when it is warmed or lit, and a trace of another element, a few atoms in a million or fewer, raises its conductivity enormously. That is why chips are made from it.",
+    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek. A szilícium félfém: fémesen csillog, de rideg, és félvezető. A tiszta szilícium rosszul vezeti az áramot, de a fémekkel ellentétben melegítve vagy megvilágítva jobban vezet, és egy másik elem nyomnyi mennyisége, milliónyi atomra néhány vagy még kevesebb, óriási mértékben megnöveli a vezetését. Ezért készülnek belőle a csipek."
    },
    {
     "h": "#view=look&t=298",
@@ -218,12 +218,12 @@ window.TOURS=[
   "qs": [
    {
     "q": {
-     "en": "Silicon sits on the staircase and conducts electricity a little, far less than a metal. What is such an element called?",
-     "hu": "A szilícium a lépcsőn ül, és egy kicsit vezeti az áramot, de sokkal gyengébben, mint egy fém. Hogy hívják az ilyen elemet?"
+     "en": "Silicon sits on the staircase, shines like a metal but is brittle, and conducts electricity poorly, yet better when it is warmed. What is such an element called?",
+     "hu": "A szilícium a lépcsőn ül, fémesen csillog, de rideg, és rosszul vezeti az áramot, melegítve viszont jobban. Hogy hívják az ilyen elemet?"
     },
     "a": {
-     "en": "A metalloid; as a material, silicon is a semiconductor.",
-     "hu": "Félfém; anyagként a szilícium félvezető."
+     "en": "A metalloid; as a material, silicon is a semiconductor: unlike a metal, it conducts better when warmer.",
+     "hu": "Félfém; anyagként a szilícium félvezető: a fémekkel ellentétben melegebben jobban vezet."
     }
    },
    {
