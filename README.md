@@ -2,7 +2,7 @@
 
 An interactive periodic table of all 118 elements, in English and Hungarian.
 
-Live page: https://zsolt-szekeres.github.io/periodic-table/
+Live page: https://elementarium.pages.dev/
 
 - Colour the table by category, state, redox potential, electronegativity, density, specific heat, electrical conductivity, magnetism, half-life, cosmic origin, excitation energy, relativistic effect, Mohs and chemical hardness and more.
 - Three levels of detail: beginner, intermediate and advanced.
