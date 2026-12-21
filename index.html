@@ -1017,8 +1017,11 @@ function paint(){
     t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))));
     t.classList.toggle('sel',e.z===sel);
   });
-  trendDraw();AN.draw(mode);sync();
+  trendDraw();AN.draw(mode);sync();requestAnimationFrame(fitNames);
 }
+// a name that is still too wide for its tile (another font, a narrow window) is shrunk a little more
+function fitNames(){const vs=tiles.map(t=>t.querySelector('.v'));vs.forEach(v=>v.style.fontSize='');const w=vs.map(v=>[v.scrollWidth,v.clientWidth]);vs.forEach((v,i)=>{const[a,b]=w[i];if(b&&a>b+1){const f=parseFloat(getComputedStyle(v).fontSize);v.style.fontSize=Math.max(6.5,f*b/a-.2).toFixed(2)+'px'}})}
+addEventListener('resize',()=>requestAnimationFrame(fitNames));
 // Trend graph: the value shown on the tiles against atomic number. Each entry: value, logarithmic?, estimated?
 // Prices: US dollars per kilogram of the form named; "~" marks the ones not from December 2026
 const pr=e=>(window.PRICE||{})[e.s]||null,prNow=p=>p[3].startsWith('2026-12')||p[3]==='2026-11-30';
