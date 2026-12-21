@@ -1,0 +1,39 @@
+# Working on Elementarium
+
+An interactive periodic table in English and Hungarian, for school and university learners. Static files, no build step beyond copying (see Deploy).
+
+## The person
+
+- Zsolt Szekeres, a Hungarian chemist, directs the project; he checks the chemistry and often brings reviews from other models (GPT Astra/Codex, Gemini Neon). Weigh those reviews on the evidence; agree or disagree with reasons.
+- Reply in the language of his latest message, usually Hungarian. Keep replies short. Say a change is "frissült" / "updated", not "published".
+- Before deciding a factual question, check a primary or authoritative source and say which.
+
+## Branches and deploy
+
+- Work on `dev`. Push to `dev` deploys a preview at https://dev.elementarium.pages.dev/ (Cloudflare Pages, noindex) and runs the GitHub tests.
+- Live: `main` → https://elementarium.pages.dev/. Move to live only when Zsolt says so: `git push origin dev:main` (fast-forward).
+- Cloudflare builds with `sh tools/build.sh` into `dist/` (copies `index.html`, `*.js`, `sources.csv`, `img/`; adds `X-Robots-Tag: noindex` on any branch but `main`). Files such as this one are not deployed.
+- The repository is private. Feedback goes to elementarium.feedback@gmail.com (in `about.js`).
+- After a deploy, look at the live page in a browser to confirm.
+
+## Before every commit
+
+1. `python3 tools/stamp.py` (stamps `?v=hash` on the script links).
+2. `node --check` every changed `.js` file; for the inline scripts in `index.html` check them too.
+3. Tests: `pytest tests -q` (Playwright, about 10 minutes for the whole set). Read the result before committing; never chain the commit after `pytest … | tail`, which hides a failure. Where a tool limits one command to 10 minutes, run the test files in two groups.
+4. Commit as `git -c user.name=Claude -c user.email=noreply@anthropic.com commit`, ending the message with `Co-Authored-By: Claude <noreply@anthropic.com>`.
+
+## Code
+
+- `index.html` holds the page, styles and most code; other features live in their own files (`analysis.js`, `quantum.js`, `nuclides.js`, `similar.js`, `tours.js`, …). Most code sits inside closures: top-level `let`/`const` are not on `window`. `window.PZ_` exposes the puzzle generators to tests.
+- Texts are written in English and passed through `tr()`. Every new English string needs its Hungarian in `hu.js` (`window.HU_UI`); the translation test fails on a missing key. Insert new keys right after `'Hide text':'Szöveg elrejtése',`, written with `json.dumps(…, ensure_ascii=False)`. Changing an English string makes a new key: add the Hungarian for the whole new string.
+- Tours are JSON in `tours.js` (`window.TOURS`: `lv`, `en`, `hu`, `steps`, `qs`); each step has `h` (the view it opens), `en`, `hu`.
+- Element data: `data.js`; every number's source: `sources.csv`; the About text with all sources: `about.js` (English and Hungarian). When data or a method changes, update the source note there too.
+- Four levels: Starter, Core, Advanced, University (`level=beginner|core|higher|university` in links). Keep each level's text at its level.
+- Mark estimates as estimates (hatching, "?", hollow dots) and say which source a value comes from.
+
+## Style of the texts
+
+- Plain, exact sentences a school student can follow; no exaggeration. Prefer "usually" over "always" unless it is always.
+- Say what a model or rule of thumb is, and where it fails.
+- Safety: describe what is seen, not steps to try at home; name poisonous or dangerous materials.

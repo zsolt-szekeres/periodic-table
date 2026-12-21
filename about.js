@@ -1,7 +1,7 @@
 // The About section, in both languages.
 window.ABOUT={en:`
 <h3>What this is</h3>
-<p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It has three levels of detail: beginner, intermediate and advanced. It is free to use.</p>
+<p>An interactive periodic table for anyone curious about the elements, in English and Hungarian. It has four levels of detail: starter, core, advanced and university. It is free to use.</p>
 <h3>Who made it</h3>
 <p><a href="https://www.linkedin.com/in/zsoltszekeres/" target="_blank" rel="noopener">Zsolt Szekeres</a> directed the project. Claude Opus 5.5, an AI model, wrote the code and the texts and compiled the data. Two other AI models reviewed this work in several rounds, independently of each other: GPT Astra 6.3 (in ChatGPT, later in Codex) and Gemini Neon (in the Antigravity CLI). They tested how the live page works and whether its data agree, and checked the code, the pictures and accessibility. They compared the sentences of the stories one by one with the cited sources. They walked through the guided tours step by step on a computer and on a phone, and judged how well the texts teach. The two reviews often found different things, so both were useful. Where they disagreed, Claude decided from the sources what goes on the page, and automated tests guard against many of the errors found. A source check shows whether the reference supports the sentence, not whether the source itself is right. The three models may also share blind spots, and no chemist or physicist has checked the page as a whole. So please do not use it as your only source for anything that matters.</p>
 <h3>Found a mistake?</h3>
@@ -65,7 +65,7 @@ window.ABOUT={en:`
 <p>The page sets no cookies and collects nothing. It remembers your language in your own browser. Its typeface is loaded from Google Fonts.</p>`,
 hu:`
 <h3>Mi ez?</h3>
-<p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Három részletességi szintje van: kezdő, középhaladó és haladó. Ingyenesen használható.</p>
+<p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Négy részletességi szintje van: alap, közép, emelt és egyetemi. Ingyenesen használható.</p>
 <h3>Ki készítette?</h3>
 <p>A projektet <a href="https://www.linkedin.com/in/zsoltszekeres/" target="_blank" rel="noopener">Szekeres Zsolt</a> irányította. A kódot és a szövegeket a Claude Opus 5.5 nevű mesterséges intelligencia írta, és az adatokat is az gyűjtötte össze. Munkáját két másik MI-modell több körben, egymástól függetlenül nézte át: a GPT Astra 6.3 (a ChatGPT-ben, később a Codexben) és a Gemini Neon (az Antigravity CLI-ben). Ellenőrizték az élő oldal működését és az adatok összhangját, a kódot, a képeket és a hozzáférhetőséget. A történetek mondatait egyenként vetették össze a hivatkozott forrásokkal. A vezetett túrákat asztali gépen és telefonon is lépésről lépésre végigjárták, és a szövegek tanítási felépítését is értékelték. A két átnézés gyakran mást talált, ezért mindkettő hasznos volt. Ahol eltértek, Claude a forrásokkal döntötte el, mi kerüljön az oldalra, és sok hibára automatikus teszt is őrködik. A forrásellenőrzés azt mutatja meg, hogy a hivatkozás alátámasztja-e a mondatot, nem azt, hogy maga a forrás helyes-e. A három modell vakfoltjai is hasonlíthatnak, és egészében sem kémikus, sem fizikus nem nézte át az oldalt. Ezért fontos dologban ne ez legyen az egyetlen forrásod.</p>
 <h3>Hibát találtál?</h3>

@@ -5,7 +5,7 @@ An interactive periodic table of all 118 elements, in English and Hungarian.
 Live page: https://elementarium.pages.dev/
 
 - Colour the table by category, state, redox potential, electronegativity, density, specific heat, electrical conductivity, magnetism, half-life, cosmic origin, excitation energy, relativistic effect, Mohs and chemical hardness and more.
-- Three levels of detail: beginner, intermediate and advanced.
+- Four levels of detail: starter, core, advanced and university.
 - Click an element for photos, a Bohr diagram, a galvanic cell builder and its properties.
 - The Quantum section shows orbital boxes, term symbols, 3D orbitals, excited states, spectra and notes for calculations.
 - Plain static files with no build step: open `index.html` or serve the folder.
