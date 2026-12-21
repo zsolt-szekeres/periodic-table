@@ -58,6 +58,12 @@ header .made{font-size:14px}
 #pt .tile .v{font-size:max(7px,min(clamp(10px,22cqi,12px),calc(168cqi / var(--n,7))));letter-spacing:-.03em}.tmw{position:relative}#toolsM{position:absolute;right:0;top:calc(100% + 6px);z-index:70;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;min-width:230px;box-shadow:0 10px 32px #0003}#toolsM[hidden]{display:none}#toolsM .tml{display:grid;gap:4px;font-size:13px;color:var(--mute)}#toolsM>button{justify-content:flex-start;text-align:left}
 @media(min-width:1080px){header>div:first-child{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap}header>div:first-child p{margin:0}}
 @media(min-width:1080px){#modes{display:flex!important;align-items:center;gap:8px}#modes>.mg{flex:1 1 auto;min-width:0}#modes>#shape{margin:0 0 0 auto;flex:none}}@media(min-width:1080px){body.tdock main{grid-template-rows:auto 1fr}body.tdock .wrap{grid-row:1/span 2}body.tdock #tour{position:sticky;top:12px;grid-column:2;grid-row:1;width:auto;max-height:45vh;box-shadow:none;z-index:5}body.tdock aside#info{grid-row:2;top:calc(12px + var(--tdh,0px));max-height:calc(100vh - 24px - var(--tdh,0px))}body.tdock #info .start{display:none}}
+#lang{padding:3px;gap:2px}#lang button{padding:0 5px;min-height:34px;display:flex;align-items:center;background:none}#lang svg{width:28px;height:19px;border-radius:3px;box-shadow:0 0 0 1px #0003;opacity:.45;transition:opacity .15s}#lang button[aria-pressed=true]{background:var(--line)}#lang button[aria-pressed=true] svg,#lang button:hover svg{opacity:1}
+#level{position:relative;background:none;padding:0 4px;gap:0;flex-wrap:nowrap;align-items:stretch;touch-action:none;min-width:300px}
+#level::before,#level::after{content:'';position:absolute;left:12.5%;top:11px;height:4px;border-radius:2px;background:var(--line)}#level::before{right:12.5%}#level::after{width:calc(75% * var(--p,0));background:#15803d;transition:width .15s}
+#level button{flex:1 1 0;position:relative;z-index:1;padding:22px 4px 2px;min-height:44px;font-size:12px;background:none!important;color:var(--mute);white-space:nowrap}
+#level button::before{content:'';position:absolute;top:7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--line);box-sizing:border-box;transition:all .15s}
+#level button[aria-pressed=true]{color:var(--ink)!important;font-weight:700}#level button[aria-pressed=true]::before{width:20px;height:20px;top:3px;margin-left:-10px;background:#15803d;border-color:#fff;box-shadow:0 1px 4px #0005}
 #tour .grip,#tour>p.tn{cursor:move;touch-action:none;user-select:none}#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
@@ -309,7 +315,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <p data-i>118 elements. Click one for its details, or recolour the table to see a trend.</p>
     <p class="made"><button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
-  <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hu" lang="hu">Magyar</button></div>
+  <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fuk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button data-l="hu" lang="hu" aria-label="Magyar" title="Magyar"><svg viewBox="0 0 6 3" aria-hidden="true"><rect width="6" height="1" fill="#CD2A3E"/><rect y="1" width="6" height="1" fill="#fff"/><rect y="2" width="6" height="1" fill="#436F4D"/></svg></button></div>
   <div class="seg" id="level" role="group" aria-label="Level"><button data-lv="1" data-i>Starter</button><button data-lv="2" data-i>Core</button><button data-lv="3" data-i>Advanced</button><button data-lv="4" data-i>University</button></div>
   <button type="button" class="sm" id="tourB" data-i>Guided tours</button><button type="button" class="sm" id="pzB" data-i>Puzzles</button>
   <span id="nores" hidden><span data-i>No matching elements</span> <button class="sm" id="noresB" data-i>Clear search</button></span><span id="noresT" class="sr" role="status"></span>
@@ -1709,7 +1715,7 @@ $('mgt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 $('mgt').addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;const B=[...$('mgt').children],n=B[(B.indexOf(document.activeElement)+d+B.length)%B.length];if(n)n.click()});
 const LVN=['Starter','Core','Advanced','University'],LVT=['Grades 7–8: what things are made of, and how to read the table','Grades 9–10: orbitals, oxidation states, isotopes, redox','Grades 11–12 and the advanced school-leaving exam: crystal structures, bonding, finer trends','University: spectroscopy, relativity, crystal fields, nuclei'];
 function levelUI(){for(const b of $('level').children)b.title=tr(LVT[b.dataset.lv-1]);try{if(pz){if(!pzOK(pz.t))pz.t='mix';pzNew();pzDraw()}}catch(x){/* puzzles not set up yet */}
-  for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);
+  for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);$('level').style.setProperty('--p',(level-1)/3);
   for(const b of modeBtns)b.hidden=need(b.dataset.m)>level;
   for(const g of $('modes').querySelectorAll(':scope>.mg'))g.hidden=[...g.querySelectorAll('button')].every(b=>b.hidden);
   $('modesel').innerHTML=[...$('modes').querySelectorAll(':scope>.mg')].filter(g=>!g.hidden).map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].filter(b=>!b.hidden).map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
@@ -1721,6 +1727,10 @@ function setLevel(n){
   levelUI();drawKey();paint();show();panelTop();tourDraw();
 }
 $('level').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setLevel(+b.dataset.lv)});
+// the level switch works as a slider too: drag along it, or use the arrow keys
+{const L=$('level'),at=x=>{const r=L.getBoundingClientRect();return clamp(Math.floor((x-r.left)/r.width*4)+1,1,4)};
+ L.addEventListener('pointerdown',ev=>{if(ev.button)return;const mv=e=>{const v=at(e.clientX);if(v!==level)setLevel(v)},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+ L.addEventListener('keydown',ev=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[ev.key];if(!d)return;ev.preventDefault();const v=clamp(level+d,1,4);if(v!==level){setLevel(v);L.querySelector(`[data-lv="${v}"]`).focus()}});}
 function setMode(m){mode=m;stoOpen=m==='story';QU.mode(m);drawKey();paint();show();panelTop()}
 $('modes').addEventListener('click',ev=>{const b=ev.target.closest('button[data-m]');if(b){setMode(b.dataset.m);if(mode==='story')$('sto').focus()}});
 $('modesel').addEventListener('change',ev=>setMode(ev.target.value));

@@ -333,3 +333,18 @@ def test_names_fit_and_tools_menu(open_page):
     assert page.locator('#prB').is_visible()
     page.keyboard.press('Escape')
     assert page.locator('#prB').is_hidden()
+
+
+def test_level_slider_and_flags(open_page):
+    page = open_page('#view=cat', width=1536, height=826)
+    b = page.locator('#level').bounding_box()
+    page.mouse.move(b['x'] + 10, b['y'] + 12)
+    page.mouse.down()
+    page.mouse.move(b['x'] + b['width'] - 10, b['y'] + 12, steps=6)
+    page.mouse.up()
+    assert page.get_attribute('#level [data-lv="4"]', 'aria-pressed') == 'true'
+    page.focus('#level [data-lv="4"]')
+    page.keyboard.press('ArrowLeft')
+    assert page.get_attribute('#level [data-lv="3"]', 'aria-pressed') == 'true'
+    page.click('#lang [data-l="hu"]')
+    assert page.inner_text('#tourB') == 'Vezetett túrák'

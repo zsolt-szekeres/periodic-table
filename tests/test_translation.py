@@ -13,7 +13,7 @@ def test_no_text_is_left_in_english(open_page):
       document.querySelector('[data-m=iso]').click();document.querySelector('[data-iso="1"]').click();
       for(const l of'1234'){document.querySelector(`[data-lv="${l}"]`).click();all()}
     }''')
-    page.fill('#q', 'zzz')
+    page.evaluate("(()=>{const q=document.getElementById('q');q.value='zzz';q.dispatchEvent(new Event('input',{bubbles:true}))})()")
     credits = set(page.evaluate('Object.values(window.PHOTOS).flat().flatMap(p=>[p.by,p.lic])'))
     missing = {m for m in page.evaluate('[...(window.MISSING||[])]') if not m[:1].isdigit()} - credits - SAME
     assert not missing
