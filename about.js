@@ -62,7 +62,7 @@ window.ABOUT={en:`
 <h3>Privacy</h3>
 <p>The page sets no cookies and collects nothing. It remembers your language in your own browser. Its typeface is loaded from Google Fonts.</p>
 <h3>Found a mistake?</h3>
-<p>Please <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">report it on GitHub</a>. Data last revised in December 2026.</p>`,
+<p>Please write to <a href="mailto:elementarium.feedback@gmail.com?subject=Elementarium%20feedback">elementarium.feedback@gmail.com</a>, naming the element and the view. Data last revised in December 2026.</p>`,
 hu:`
 <h3>Mi ez?</h3>
 <p>Interaktív periódusos rendszer mindenkinek, akit érdekelnek az elemek, magyarul és angolul. Három részletességi szintje van: kezdő, középhaladó és haladó. Ingyenesen használható.</p>
@@ -126,4 +126,4 @@ hu:`
 <h3>Adatvédelem</h3>
 <p>Az oldal nem használ sütiket, és semmit sem gyűjt. A nyelvet a saját böngésződ jegyzi meg. A betűtípust a Google Fontsról tölti be.</p>
 <h3>Hibát találtál?</h3>
-<p>Kérlek, <a href="https://github.com/zsolt-szekeres/periodic-table/issues" target="_blank" rel="noopener">jelezd a GitHubon</a>. Az adatok utolsó átnézése: 2026. december.</p>`};
+<p>Kérlek, írj az <a href="mailto:elementarium.feedback@gmail.com?subject=Elementarium%20visszajelz%C3%A9s">elementarium.feedback@gmail.com</a> címre, és írd meg, melyik elemről és nézetről van szó. Az adatok utolsó átnézése: 2026. december.</p>`};
