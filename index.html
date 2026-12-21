@@ -389,7 +389,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=5b9d4531"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=3970e936"></script>
+<script src="hu.js?v=4db3fc39"></script>
 <script src="about.js?v=9d66514c"></script>
 <script src="isotopes.js?v=1ab7ff44"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -2082,11 +2082,12 @@ const PZ={
   do{[A,B]=shuf(C).slice(0,2)}while(Math.abs(A.E0-B.E0)<.1);
   const[an,ca]=A.E0<B.E0?[A,B]:[B,A],v=ca.E0-an.E0,ia=ionOf(an),ic=ionOf(ca),g=(a,b)=>b?g(b,a%b):a,n=ia.n*ic.n/g(ia.n,ic.n),fa=n/ia.n,fc=n/ic.n,co=x=>x>1?x:'';
   const eq=`${co(fa)}${an.s} + ${co(fc)}${ic.ion} → ${co(fa)}${ia.ion} + ${co(fc)}${ca.s}`,V=x=>`${dec(x.toFixed(2)).replace('-','−')} V`;
-  const vo=shuf([...new Map([[v,1],[Math.abs(an.E0)+Math.abs(ca.E0),0],[-v,0],[v*fc,0],[v*fa,0],[(an.E0+ca.E0),0]].map(([x,k])=>[x.toFixed(2),[x,k]])).values()].filter(([x],i,a)=>i===0||Math.abs(x-v)>.005).slice(0,4));
+  // options unique to the centivolt, the right one kept first so that no wrong option can replace it
+  const uq=(xs,r)=>{const m=new Map;xs.forEach((x,i)=>{const q=Math.round(r(x));if(!m.has(q))m.set(q,[x,i?0:1])});return[...m.values()]},vo=shuf(uq([v,Math.abs(an.E0)+Math.abs(ca.E0),-v,v*fc,v*fa,an.E0+ca.E0],x=>100*x).slice(0,4));
   const st=[{t:'tile',z:ca.z,p:tr('Step 1: click the metal that is the cathode, where reduction happens.'),w:tr('The cathode is {0}: its standard potential, {1}, is the higher one, so its ions take up electrons.',nm(ca),V(ca.E0))},
     {t:'ch',p:tr('Step 2: which way do electrons flow in the outer wire?'),o:[tr('from {0} to {1}',an.s,ca.s),tr('from {0} to {1}',ca.s,an.s),tr('through the salt bridge'),tr('no current flows')],a:0,w:tr('From {0} to {1}: {0} is oxidised, {2}, and gives up the electrons.',an.s,ca.s,`${an.s} → ${ia.ion} + ${ia.n>1?ia.n:''}e⁻`)},
     {t:'ch',p:tr('Step 3: what is the standard voltage of the cell? The cell reaction is {0}.',eq),o:vo.map(([x])=>V(x)),a:vo.findIndex(([,k])=>k),w:tr('E° = {0} − ({1}) = {2}. The potentials are not multiplied by the numbers in the equation.',V(ca.E0),V(an.E0),V(v))}];
-  if(L4()>3){const G=x=>`${String(dec(Math.round(x))).replace('-','−')} kJ/mol`,go=shuf([[-n*96.485*v,1],[n*96.485*v,0],[-96.485*v,0],[-2*n*96.485*v,0]]);
+  if(L4()>3){const G=x=>`${String(dec(Math.round(x))).replace('-','−')} kJ/mol`,go=shuf(uq([-n*96.485*v,n*96.485*v,-96.485*v,-2*n*96.485*v,-96.485*v/n],x=>x).slice(0,4));
     st.push({t:'ch',p:tr('Step 4: what is ΔG° for the reaction as written ({0} electrons change hands)?',n),o:go.map(([x])=>G(x)),a:go.findIndex(([,k])=>k),w:tr('ΔG° = −nFE° = −{0} × 96.485 kJ/(V·mol) × {1} = {2}.',n,V(v),G(-n*96.485*v))})}
   return{steps:st,k:0,log:[],mark:[A.z,B.z],view:'redox',text:tr('A galvanic cell is built from two half-cells: {0} metal in a solution of {1} ions, and {2} metal in a solution of {3} ions, joined by a salt bridge.',A.name.toLowerCase(),ionOf(A).ion,B.name.toLowerCase(),ionOf(B).ion),why:''};
  },
@@ -2095,7 +2096,7 @@ const PZ={
   const KIND=e=>{const o=(OXD[e.s]||[]).map(x=>x[1]);return o.length===1?o[0]:null},HI=e=>Math.max(...e.oxC,-9);
   const REL=[['en',1,'{0} is the most electronegative of the four.'],['en',0,'{0} is the least electronegative of the four.'],['rad',1,'{0} has the largest atoms of the four.'],['rad',0,'{0} has the smallest atoms of the four.'],['ie',1,'{0} has the highest first ionisation energy of the four.'],['ie',0,'{0} has the lowest first ionisation energy of the four.']];
   const okC=(c,a,S)=>{const e=S[a];if(c[0]==='rel'){const[p,hi]=c[1],v=S.map(x=>x[p]);if(v.some(x=>x==null))return false;const m=hi?Math.max(...v):Math.min(...v);return e[p]===m&&v.filter(x=>x===m).length===1}
-    if(c[0]==='ox')return KIND(e)===c[1];if(c[0]==='st')return state(e,298)===c[1];if(c[0]==='hi')return HI(e)===c[1];return false};
+    if(c[0]==='ox')return(OXD[e.s]||[]).some(x=>x[1]===c[1]);if(c[0]==='st')return state(e,298)===c[1];if(c[0]==='hi')return HI(e)===c[1];return false};
   for(let k=0;k<600;k++){
    const per=rp([2,3,3,4]),pool=E.filter(e=>e.per===per&&(e.grp<=2||e.grp>=13&&e.grp<=17)),S=shuf(pool).slice(0,4);if(S.length<4)continue;
    const clue=[];
@@ -2117,7 +2118,7 @@ const PZ={
   const raw=L.map(i=>i.n/tot*1e4),P=raw.map(Math.floor);let left=1e4-P.reduce((s,x)=>s+x,0);raw.map((x,k)=>[x-P[k],k]).sort((a,b)=>b[0]-a[0]).forEach(([,k])=>{if(left>0){P[k]++;left--}});
   const ar=L.reduce((s,i,k)=>s+i.a*P[k],0)/1e4,pc=x=>dec((x/100).toFixed(2)),list=L.map((i,k)=>tr('{0}% with mass number {1}',pc(P[k]),i.a)).join(', ');
   return{z:e.z,view:'iso',text:tr('In a sample of an element, the atoms are: {0}. Estimate the relative atomic mass from the mass numbers, then click the element.',list),
-   why:tr('{0}: {1} ≈ {2}; the table gives {3}, because the real isotope masses are not exactly the mass numbers.',nm(e),L.map((i,k)=>`${i.a}·${dec((P[k]/1e4).toFixed(4))}`).join(' + '),dec(ar.toFixed(2)),dec(String(e.mass)))};
+   why:tr('{0}: {1} ≈ {2}; the table gives {3}. The estimate uses mass numbers, not the real isotope masses, and the table’s standard value stands for natural samples, whose make-up can differ from this one.',nm(e),L.map((i,k)=>`${i.a}·${dec((P[k]/1e4).toFixed(4))}`).join(' + '),dec(ar.toFixed(2)),dec(String(e.mass)))};
  },
  iej(){
   // eight successive ionisation energies; an element is used only if the largest step (ratio ≥ 2, at least 15 % above the next largest) falls after its outer electrons
@@ -2178,7 +2179,7 @@ const PZ={
   const X=rp([0,0,0,1,2,3]);
   if(X===1){const z1=cnt.indexOf(most)+1;return{z:z1,view:'iso',text:tr('Click the element with the most isotopes marked stable on this page.'),why:tr('{0}, with {1}: its proton number, 50, is a magic number.',nm(E[z1-1]),most)}}
   if(X===2){const zs=cnt.map((c,i)=>c===k7?i+1:0).filter(Boolean);return{z:zs[0],zs,view:'iso',text:tr('Click an element that has exactly {0} isotopes marked stable on this page.',k7),why:tr('Elements with {0}: {1}.',k7,zs.map(z=>nm(E[z-1])).join(', '))}}
-  if(X===3)return{z:dz,view:'nuc',text:tr('A stable nucleus has {0} protons and {1} neutrons, both magic numbers. Click the element.',dz,dn),why:tr('{0}-{1}: a doubly magic nucleus, with closed shells of both protons and neutrons, so it is especially tightly bound.',nm(E[dz-1]),dz+dn)};
+  if(X===3)return{z:dz,view:'nuc',text:tr('A doubly magic nucleus has {0} protons and {1} neutrons. Click the element.',dz,dn),why:tr('{0}-{1}: a doubly magic nucleus, with closed shells of both protons and neutrons, so it is especially tightly bound.',nm(E[dz-1]),dz+dn)+(dz===20&&dn===28?' '+tr('Closed shells do not guarantee stability: calcium-48 decays extremely slowly, by double beta decay, to titanium-48.'):'')};
   const[text,f,m]=rp(K),hit=st.filter(f),zs=[...new Set(hit.map(x=>x[0]))],z1=m?Math.max(...zs):zs[0];
   return{z:z1,zs:m?[z1]:zs,text:tr(text),why:tr('Stable isotopes that fit: {0}.',hit.filter(x=>!m||x[0]===z1).map(([z,a])=>`${E[z-1].s}-${a}${z===73&&a===180?'m':''}`).join(', '))+(hit.some(([z,a])=>z===73&&a===180)?' '+tr('Tantalum-180m is a long-lived excited state counted as stable here; no decay of it has been seen.'):'')};
  },
@@ -2191,6 +2192,7 @@ const PZ={
    const ord=[...S].sort((a,b)=>g(a)-g(b)),sh=shuf(S);
    return{rank:ord.map(e=>e.z),mark:sh.map(e=>e.z),view:k,text:tr('Click them in order, from the smallest to the largest value. Property: {0}. Elements: {1}.',tr(name),sh.map(e=>e.s).join(', '))+(['dens','mp'].includes(k)&&ord.some(e=>FORMS[e.s])?' '+tr('For elements with several forms, the main form counts'+(ord.some(e=>e.s==='P')?' (for phosphorus, white phosphorus).':'.')):'')+(k==='dens'&&ord.some(e=>state(e,298)==='gas')?' '+tr('Gases are taken at 0 °C and 1 atm.'):''),why:ord.map(e=>`${e.s} ${dec(+g(e).toPrecision(3))}${UNIT[k]||''}`).join(' < ')}}
  }};
+window.PZ_=PZ;
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
 function pzNew(){if(!pzOK(pz.t))pz.t='mix';pz.hist=pz.hist||[];let t,q,key;

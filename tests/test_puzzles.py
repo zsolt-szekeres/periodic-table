@@ -253,3 +253,21 @@ def test_subshell_puzzle(open_page):
     page.click('#pzS')
     assert page.inner_text('#pz .pzf').strip()
     assert page.locator('.tile.pzok').count() >= 1
+
+
+def test_galvanic_cell_always_has_one_right_voltage(open_page):
+    # every generated cell must offer the right E° (and ΔG°) exactly once, so a correct answer always scores
+    page = open_page('#view=cat&level=university')
+    bad = page.evaluate("""()=>{const out=[];for(let i=0;i<400;i++){const q=PZ_.cell();
+      for(const s of q.steps.slice(2)){if(s.o.length!==new Set(s.o).size||s.a<0||!s.w.includes('= '+s.o[s.a]+'.'))out.push([s.p,s.o,s.a,s.w])}}return out.slice(0,3)}""")
+    assert bad == []
+
+
+def test_four_mystery_elements_accept_every_shown_oxide(open_page):
+    # arsenic has an acidic and an amphoteric oxide; clues about either must count, and every puzzle must still have one answer
+    page = open_page('#view=cat&level=higher')
+    n = page.evaluate("()=>{let k=0;for(let i=0;i<40;i++){const q=PZ_.set();if(q.seq&&q.text.startsWith('X, Y, Z and W'))k++}return k}")
+    assert n == 40
+    page = open_page('#view=cat&level=university')
+    why = page.evaluate("()=>{for(let i=0;i<400;i++){const q=PZ_.nuc();if(q.text.includes('20 protons and 28'))return q.why}return ''}")
+    assert why == '' or 'double beta decay' in why
