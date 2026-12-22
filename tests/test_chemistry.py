@@ -99,7 +99,7 @@ def test_finished_tour_suggests_next_ones(open_page):
     assert 1 <= nxt.count() <= 3
     name = nxt.first.text_content().split(' · ')[0]
     nxt.first.click()
-    assert name in page.locator('#tour .tn').first.inner_text()
+    assert name in page.inner_text('#tourH')
 
 
 def test_crystal_field_switch_and_carbonyl_count(open_page):

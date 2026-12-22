@@ -38,13 +38,16 @@ header .made{font-size:14px}
 #pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:40px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px;color:var(--mute)}#pz .pzt select{font-size:15px;padding:8px 10px;max-width:100%}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
 .tile.pzm{outline:3px dashed #15803d;outline-offset:1px}.tile.pzok{outline:4px solid #15803d;outline-offset:1px}.tile.pzno{outline:4px solid #c0392b;outline-offset:1px}.tile[data-pzn]::after{content:attr(data-pzn);position:absolute;top:1px;right:4px;font-weight:800;font-size:15px;color:#15803d}
 @media(max-width:700px){#pz{top:auto!important;bottom:16px!important;left:16px!important;right:16px!important;width:auto;max-height:42vh}}
-#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:104px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
+#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:104px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour h2.tt{font-size:23px;line-height:1.2;margin:16px 0 8px;padding:0;text-wrap:balance}#tour h2.tt+.pre{padding-right:0}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
 #bld{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;grid-template-columns:320px 1fr;overflow:hidden}#bld[hidden]{display:none}
 #bld .ctl{overflow:auto;padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}#bld .ctl h2{margin:0 0 4px}
 #bld label{display:flex;flex-direction:column;gap:3px}#bld label.ck{flex-direction:row;align-items:center;gap:6px}#bld input:not([type=checkbox]),#bld select,#bld textarea{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
 #bld fieldset{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:6px}#bld .pv{overflow:auto;padding:16px;background:light-dark(#d9dde3,#2a2f36)}
 #bldS{transform-origin:top left}
 #tour.fig:not(.min){max-height:86vh}body.tdock #tour.fig:not(.min){max-height:max(340px,calc(100vh - var(--ttop,230px) - 12px))}.tfig{display:block;width:100%;margin:16px 0 2px;padding:0;border:0;background:none;color:inherit;cursor:zoom-in;border-radius:8px}.tf{display:block;width:100%;height:auto}.tf text{font:500 12px Figtree,sans-serif}.tf .k{fill:var(--ink)}.tf .d{fill:#dbe2ea}
+#tour.sized:not([hidden]){display:flex;flex-direction:column}#tour.sized>*{flex:none}#tour.sized>.tr{margin-top:auto!important}#tour .tfr{container-type:inline-size}#tour .tfg>p{margin:6px 0}@container(min-width:600px){.tfg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}.tfg>p{margin-top:14px!important}}
+.fch{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fch button{min-width:36px;min-height:32px;padding:0 6px;border-radius:8px;border:2px solid transparent;font:700 14px Figtree,sans-serif;cursor:pointer}.fch button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.rz{position:absolute;bottom:0;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);touch-action:none}.rz.l{left:0;cursor:nesw-resize}.rz.r{right:0;cursor:nwse-resize}.rz::after{content:'';position:absolute;bottom:5px;width:11px;height:11px;border:solid currentColor;border-width:0 0 3px 3px;border-radius:0 0 0 4px;left:5px}.rz.r::after{left:auto;right:5px;border-width:0 3px 3px 0;border-radius:0 0 4px 0}.rz:hover{color:#15803d}body.tdock .rz.r{display:none}@media(max-width:700px),(pointer:coarse){.rz{display:none}}
 #figZ{width:min(1000px,96vw);max-width:none;max-height:94vh;padding:12px;border:0;border-radius:14px;background:var(--bg);color:var(--ink)}#figZ::backdrop{background:#000a}#figZ>div{overflow:auto}#figZ .tf{min-width:640px}#figZ .row{justify-content:space-between;align-items:center;margin-top:8px}#figZ p{margin:0;flex:1}
 .bs{background:#fff;color:#111;font-family:inherit;display:flex;flex-direction:column;padding:0;box-shadow:0 4px 24px #0004;color-scheme:light}
 .bs.A4{width:283mm;height:196mm}.bs.A3{width:406mm;height:283mm}
@@ -66,7 +69,7 @@ header .made{font-size:14px}
 #level button{flex:1 1 0;position:relative;z-index:1;padding:22px 4px 2px;min-height:44px;font-size:12px;background:none!important;color:var(--mute);white-space:nowrap}
 #level button::before{content:'';position:absolute;top:7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--line);box-sizing:border-box;transition:all .15s}
 #level button[aria-pressed=true]{color:var(--ink)!important;font-weight:700}#level button[aria-pressed=true]::before{width:20px;height:20px;top:3px;margin-left:-10px;background:#15803d;border-color:#fff;box-shadow:0 1px 4px #0005}
-.qwarn{font-size:12px;font-weight:700;color:#9a3412;background:#ffedd5;border:1px solid #fdba74;border-radius:6px;padding:1px 6px}:root[data-theme=dark] .qwarn{color:#fed7aa;background:#431407;border-color:#9a3412}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qwarn{color:#fed7aa;background:#431407;border-color:#9a3412}}.qwn{color:#9a3412}:root[data-theme=dark] .qwn{color:#fdba74}#tour .grip,#tour>p.tn{cursor:move;touch-action:none;user-select:none}#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq,#tour.min .tfig{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour h4{font-size:13px;margin:10px 0 0;color:var(--mute)}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
+.qwarn{font-size:12px;font-weight:700;color:#9a3412;background:#ffedd5;border:1px solid #fdba74;border-radius:6px;padding:1px 6px}:root[data-theme=dark] .qwarn{color:#fed7aa;background:#431407;border-color:#9a3412}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qwarn{color:#fed7aa;background:#431407;border-color:#9a3412}}.qwn{color:#9a3412}:root[data-theme=dark] .qwn{color:#fdba74}#tour .grip,#tour>p.tn{cursor:move;touch-action:none;user-select:none}#tour .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#tour .tx{position:absolute;top:8px;right:8px;display:flex;gap:4px}#tour.min>p:not(.tn),#tour.min .tq,#tour.min .tfr,#tour.min .rz{display:none}#tour.min{padding-top:10px}@media(max-width:700px){#tour{max-height:42vh}}#tour .ans{border-left:3px solid var(--ink);padding-left:10px}#tour h3{font-size:14px;margin:12px 0 0}#tour h4{font-size:13px;margin:10px 0 0;color:var(--mute)}#tour details{margin-top:10px}#tour summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}#tour .tq{padding-left:20px;margin:6px 0}#tour .tq li{margin-bottom:8px}#tour .tq li>p:first-child{margin-bottom:4px}
 
 #nores{font-size:14px;display:inline-flex;gap:8px;align-items:center}#nores[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -392,8 +395,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=dc6b3842"></script>
-<script src="about.js?v=72d90865"></script>
+<script src="hu.js?v=c983f90f"></script>
+<script src="about.js?v=a760999f"></script>
 <script src="isotopes.js?v=e09a173d"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -411,8 +414,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
-<script src="tours.js?v=ffff9198"></script>
-<script src="tourfigs.js?v=324d1a29"></script>
+<script src="tours.js?v=d5aef055"></script>
+<script src="tourfigs.js?v=d565f9f4"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -1755,6 +1758,7 @@ info.addEventListener('scroll',secMark,{passive:true});addEventListener('scroll'
 const panelTop=()=>{info.scrollTop=0;secMark()};
 function pick(z,focus){
   if(z<1||z>118)return;sel=z;hero=null;al=null;lv=0;if(mode==='story')stoOpen=true;paint();show();panelTop();$('noresT').textContent=E[z-1].name; // said aloud by screen readers instead of the whole panel
+  if(typeof tour!=='undefined'&&tour&&$('tourF'))tourDraw(); // a figure that follows the chosen element
   if(focus)tiles[z-1].focus();
 }
 
@@ -2010,10 +2014,11 @@ $('share').addEventListener('click',async()=>{
 // guided tours: a small card that steps through views by changing the address
 let tour=null; // [tour index or -1 for the list, step]
 // keep the card off the chosen element: try the four corners, the first that does not cover it wins
-let tourPos=null;
+let tourPos=null,tourSize=null; // where the reader has put the card and how large they made it, in pixels
 // on a wide screen the active tour sits at the top of the right-hand column, above the element's panel; dragged, it floats
 const tourDock=()=>!!tour&&tour[0]>=0&&!tourPos&&$('sto').hidden&&matchMedia('(min-width:1080px)').matches&&!document.body.classList.contains('proj');
 function tourPlace(){
+  {const c=$('tour'),z=tourPos&&tourSize&&matchMedia('(min-width:701px)').matches&&!c.classList.contains('min')&&tour&&tour[0]>=0;c.style.width=z?Math.min(tourSize[0],innerWidth-8)+'px':'';c.style.height=z?Math.min(tourSize[1],innerHeight-8)+'px':'';c.style.maxHeight=z?'none':'';c.classList.toggle('sized',!!z)}
   {const c=$('tour'),d=!c.hidden&&tourDock();document.body.classList.toggle('tdock',d);if(d){c.style.left=c.style.right=c.style.top=c.style.bottom='';document.body.style.setProperty('--ttop',Math.round(document.querySelector('main').getBoundingClientRect().top+scrollY)+'px');document.body.style.setProperty('--tdh',c.offsetHeight+12+'px');return}}
   // a card the reader has moved stays where they put it, kept inside the window
   {const c=$('tour');if(!c.hidden&&tourPos){const b=c.getBoundingClientRect();c.style.right=c.style.bottom='auto';c.style.left=clamp(tourPos[0],4,Math.max(4,innerWidth-b.width-4))+'px';c.style.top=clamp(tourPos[1],4,Math.max(4,innerHeight-Math.min(b.height,innerHeight*.5)-4))+'px';return}}
@@ -2033,12 +2038,18 @@ addEventListener('resize',tourPlace);
  c.addEventListener('pointerdown',ev=>{if(!grab(ev.target))return;ev.preventDefault();const b=c.getBoundingClientRect(),dx=ev.clientX-b.left,dy=ev.clientY-b.top;
   const mv=e=>{tourPos=[e.clientX-dx,e.clientY-dy];tourPlace()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
- c.addEventListener('dblclick',ev=>{if(grab(ev.target)){tourPos=null;tourPlace()}});
+ c.addEventListener('dblclick',ev=>{if(grab(ev.target)||ev.target.closest('.rz')){tourPos=tourSize=null;tourPlace()}});
+ // the lower corners resize the card; the opposite upper corner stays where it is
+ const size=(b,l,w,h)=>{w=clamp(w,300,innerWidth-8);h=clamp(h,220,innerHeight-8);if(l){w=Math.min(w,b.right-4)}tourPos=[l?b.right-w:b.left,b.top];tourSize=[w,h];tourPlace()};
+ c.addEventListener('pointerdown',ev=>{const r=ev.target.closest('.rz');if(!r)return;ev.preventDefault();const b=c.getBoundingClientRect(),l=r.dataset.rz==='l',x=ev.clientX,y=ev.clientY;
+  const mv=e=>{if(!tourSize&&Math.hypot(e.clientX-x,e.clientY-y)<4)return;size(b,l,b.width+(l?x-e.clientX:e.clientX-x),b.height+e.clientY-y)},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ c.addEventListener('keydown',ev=>{const r=ev.target.closest('.rz'),d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];if(!r||!d)return;ev.preventDefault();const b=c.getBoundingClientRect(),l=r.dataset.rz==='l';size(b,l,b.width+(l?-d[0]:d[0]),b.height+d[1])});
  c.addEventListener('keydown',ev=>{if(!ev.target.closest('#tourG'))return;const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];
   if(ev.key==='Home'){tourPos=null;tourPlace();ev.preventDefault();return}if(!d)return;ev.preventDefault();const b=c.getBoundingClientRect();tourPos=[(tourPos?tourPos[0]:b.left)+d[0],(tourPos?tourPos[1]:b.top)+d[1]];tourPlace()});}addEventListener('scroll',()=>requestAnimationFrame(tourPlace),{passive:true});
 // a figure in the card (tourfigs.js); a click shows it large
-const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl}):{},figOf=st=>st&&st.fig&&TF[st.fig]?TF[st.fig]():null;
-const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${esc(f.alt)} ${tr('Enlarge the figure')}">${f.svg}</button><p class="tn">${f.note} ${tr('Tap the figure to enlarge it.')}</p>`:'';
+const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl,sel:()=>sel?{s:E[sel-1].s,name:nm(E[sel-1])}:null,flame:()=>Object.entries(FLAME).filter(([s,f])=>f[2]<3&&flameOK(s)).map(([s,f])=>[s,f[0],nm(E[zOf(s)-1])])}):{},figOf=st=>st&&st.fig&&TF[st.fig]?TF[st.fig]():null;
+const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${esc(f.alt)} ${tr('Enlarge the figure')}">${f.svg}</button>${f.pick?`<div class="fch" role="group" aria-label="${tr('Element in the flame')}">${f.pick.map(([s,c,n])=>`<button type="button" data-fe="${s}" aria-pressed="${s===f.sym}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c};color:${inkOn(c)}">${s}</button>`).join('')}</div>`:''}<p class="tn">${f.note} ${tr('Tap the figure to enlarge it.')}</p>`:'';
 function figZoom(f){
   const d=document.createElement('dialog');d.id='figZ';d.setAttribute('aria-label',f.alt);
   d.innerHTML=`<div tabindex="0">${f.svg}</div><div class="row"><p class="tn">${f.note}</p><button type="button" class="sm" autofocus>${tr('Close')}</button></div>`;
@@ -2057,13 +2068,15 @@ function tourDraw(){
     c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p>
     <h3>${tr(LV[level-1])}</h3>${grp(level)}${[1,2,3,4].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary>${grp(v)}</details>`).join('')}`}
   else{const t=T[tour[0]],n=t.steps.length,s=tour[1],last=s===n;
-    c.innerHTML=`${x}<p class="tn">${esc(t[L])} · ${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="sr">${esc(t[L])}</h2>${s===0?`<p class="tn pre">${(t.pre||[]).length?`${tr('Builds on:')} ${t.pre.map(n=>T.findIndex(x=>x.en===n)).map(k=>`<button class="lk" data-t="${k}">${esc(T[k][L])}</button>`).join(' · ')}`:tr('You need no earlier tour for this one.')}</p>`:''}
-    ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${sub(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${sub(q.a[L])}</p></li>`).join('')}</ol><h3>${tr('Where next?')}</h3><ul class="tl">${tourNext(tour[0]).map(k=>`<li><button class="sm" data-t="${k}">${esc(T[k][L])} <span class="tn">· ${tr(LVN[T[k].lv-1])}</span></button></li>`).join('')}</ul>`:`${figBox(figOf(t.steps[s]))}<p>${sub(t.steps[s][L])}</p>`}
-    <div class="tr"><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
+    c.innerHTML=`${x}<p class="tn">${s?esc(t[L])+' · ':''}${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="${s?'sr':'tt'}">${esc(t[L])}</h2>${s===0?`<p class="tn pre">${(t.pre||[]).length?`${tr('Builds on:')} ${t.pre.map(n=>T.findIndex(x=>x.en===n)).map(k=>`<button class="lk" data-t="${k}">${esc(T[k][L])}</button>`).join(' · ')}`:tr('You need no earlier tour for this one.')}</p>`:''}
+    ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${sub(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${sub(q.a[L])}</p></li>`).join('')}</ol><h3>${tr('Where next?')}</h3><ul class="tl">${tourNext(tour[0]).map(k=>`<li><button class="sm" data-t="${k}">${esc(T[k][L])} <span class="tn">· ${tr(LVN[T[k].lv-1])}</span></button></li>`).join('')}</ul>`:(f=>f?`<div class="tfr"><div class="tfg"><div>${figBox(f)}</div><p>${sub(t.steps[s][L])}</p></div></div>`:`<p>${sub(t.steps[s][L])}</p>`)(figOf(t.steps[s]))}
+    <div class="tr"><button class="rz l" data-rz="l" aria-label="${tr('Resize the card')}" title="${tr('Drag to resize')}"></button><button class="rz r" data-rz="r" aria-label="${tr('Resize the card')}" title="${tr('Drag to resize')}"></button><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
   $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
-  const P=$('tourP'),N=$('tourN'),G=$('tourF');c.classList.toggle('fig',!!G);if(G)G.onclick=()=>figZoom(figOf(window.TOURS[tour[0]].steps[tour[1]]));
+  const P=$('tourP'),N=$('tourN'),G=$('tourF');c.classList.toggle('fig',!!G);
+  c.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{const s=b.dataset.fe,y=scrollY;pick(zOf(s));scrollTo(0,y);const n=c.querySelector(`[data-fe=${s}]`);if(n)n.focus({preventScroll:true})});
+if(G)G.onclick=()=>figZoom(figOf(window.TOURS[tour[0]].steps[tour[1]]));
   if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());
   if(N)N.onclick=()=>{const t=window.TOURS[tour[0]];if(tour[1]<t.steps.length)tourGo(tour[0],tour[1]+1);else{tour=null;tourDraw();$('tourB').focus()}};
   if(foc)(N||c.querySelector('[data-t]')||$('tourX')).focus({preventScroll:true});
@@ -2094,7 +2107,7 @@ function tourFocus(sec){
   const b=c.getBoundingClientRect(),w=b.width,h=b.height,hit=(x,y)=>R.some(r=>x<r.right+6&&x+w>r.left-6&&y<r.bottom+6&&y+h>r.top-6);
   if(!hit(b.left,b.top))return;
   const m=16,C=[[m,innerHeight-h-m],[innerWidth-w-m,innerHeight-h-m],[m,m],[innerWidth-w-m,m],[(innerWidth-w)/2,innerHeight-h-m]].filter(([x,y])=>x>=0&&y>=0);
-  const ok=C.find(([x,y])=>!hit(x,y));if(ok){tourPos=ok;tourPlace()}else{tourPos=null;tourPlace()}
+  const ok=C.find(([x,y])=>!hit(x,y));if(ok)tourPos=ok;else if(!tourSize)tourPos=null;tourPlace()
 }
 // ===== Puzzles: questions answered by clicking a tile, generated from the page's own data =====
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}

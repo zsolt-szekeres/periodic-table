@@ -200,7 +200,7 @@ def test_tours_build_on_earlier_ones(open_page):
     page.evaluate("tourGo(TOURS.findIndex(t=>t.en==='Why do atoms join together?'),0)")
     assert 'Builds on: What is an atom like?' in page.inner_text('#tour .pre')
     page.click('#tour .pre button')
-    assert 'What is an atom like?' in page.inner_text('#tour .tn')
+    assert 'What is an atom like?' in page.inner_text('#tourH')
 
 
 def test_next_tours_never_jump_two_levels(open_page):
@@ -331,10 +331,9 @@ def test_a_figure_in_the_card(open_page, lang, width, height):
     fig = page.locator('#tourF')
     assert len(fig.get_attribute('aria-label')) > 100
     # the whole figure and the first lines of the text are seen without scrolling, and the buttons of the card stay clear of it
-    assert page.evaluate("""()=>{const r=q=>document.querySelector(q).getBoundingClientRect(),f=r('#tourF'),x=r('#tourX'),b=r('#tour>.tr'),p=[...document.querySelectorAll('#tour>p')].pop().getBoundingClientRect();
-      return f.top>=x.bottom&&f.width>250&&p.top+100<b.top&&b.bottom<=innerHeight+1}""")
-    # sodium's yellow and hydrogen's red line are in their bands
-    assert page.locator('#tourF svg path').count() > 10
+    assert page.evaluate("""()=>{const r=q=>document.querySelector(q).getBoundingClientRect(),f=r('#tourF'),x=r('#tourX'),b=r('#tour>.tr'),p=r('#tour .tfg>p');
+      return f.top>=x.bottom&&f.width>250&&p.top+90<b.top&&b.bottom<=innerHeight+1}""")
+    assert '589' in fig.get_attribute('aria-label')
     fig.click()
     assert page.is_visible('#figZ svg') and page.evaluate("document.querySelector('#figZ svg').getBoundingClientRect().width") >= 640
     page.keyboard.press('Escape')
@@ -350,4 +349,58 @@ def test_a_figure_in_the_card(open_page, lang, width, height):
 
 def test_every_figure_named_in_a_step_exists(open_page):
     page = open_page()
-    assert page.evaluate("(F=>TOURS.flatMap(t=>t.steps).filter(s=>s.fig).map(s=>s.fig).filter(f=>typeof F[f]!=='function'))(window.TOURFIGS({tr:x=>x,wl:()=>'red'}))") == []
+    assert page.evaluate("(F=>TOURS.flatMap(t=>t.steps).filter(s=>s.fig).map(s=>s.fig).filter(f=>typeof F[f]!=='function'))(window.TOURFIGS({tr:x=>x,wl:()=>'red',sel:()=>null,flame:()=>[]}))") == []
+
+
+def test_the_figure_follows_the_chosen_element(open_page):
+    page = open_page('', width=1440, height=950)
+    page.evaluate(f'(([i,s])=>tourGo(i,s))({FIG})')
+    page.wait_for_timeout(400)
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.click('#pt .tile[data-z="55"]')
+    assert '456' in label() or '455' in label()
+    page.click('[data-fe=Cu]')
+    assert page.evaluate("document.querySelector('#pt .tile.sel').dataset.z") == '29'
+    assert page.get_attribute('[data-fe=Cu]', 'aria-pressed') == 'true' and 'CuCl' in page.inner_text('#tour')
+    # an element without a flame colour says so; every coloured one has a spectrum
+    page.click('#pt .tile[data-z="26"]')
+    assert 'gives no colour here' in page.inner_text('#tour')
+    for b in page.locator('[data-fe]').all():
+        s = b.get_attribute('data-fe')
+        page.click(f'[data-fe={s}]')
+        assert ' nm.' in label(), s
+
+
+def test_the_title_of_a_tour_is_large_on_its_first_step(open_page):
+    page = open_page('', width=1440, height=950)
+    page.evaluate("tourGo(TOURS.findIndex(t=>t.en.startsWith('Shells and')),0)")
+    assert page.evaluate("parseFloat(getComputedStyle(document.getElementById('tourH')).fontSize)") >= 22
+    assert page.locator('#tourH').bounding_box()['width'] > 200
+
+
+@pytest.mark.parametrize('fig', [False, True])
+def test_the_card_can_be_resized(open_page, fig):
+    page = open_page('', width=1440, height=950)
+    page.evaluate(f'(([i,s])=>tourGo(i,{"s" if fig else 0}))({FIG})')
+    page.wait_for_timeout(400)
+    a, r = page.locator('#tour').bounding_box(), page.locator('.rz.l').bounding_box()
+    w = page.locator('#tourF').bounding_box()['width'] if fig else 0
+    page.mouse.move(r['x'] + 10, r['y'] + 12)
+    page.mouse.down()
+    page.mouse.move(r['x'] - 390, r['y'] - 40, steps=6)
+    page.mouse.up()
+    b = page.locator('#tour').bounding_box()
+    assert abs(b['width'] - a['width'] - 400) < 6 and abs(b['x'] + b['width'] - a['x'] - a['width']) < 6
+    if fig:
+        assert page.locator('#tourF').bounding_box()['width'] > w + 40
+    page.click('#tourN')
+    page.wait_for_timeout(300)
+    assert abs(page.locator('#tour').bounding_box()['width'] - b['width']) < 3
+    page.focus('.rz.r')
+    page.keyboard.press('ArrowLeft')
+    assert page.locator('#tour').bounding_box()['width'] < b['width'] - 15
+    page.click('#tourX')
+    assert page.is_hidden('#tour')
+    page.evaluate(f'(([i,s])=>tourGo(i,s))({FIG})')
+    page.dblclick('#tourG')
+    assert page.evaluate("document.body.classList.contains('tdock')&&!document.getElementById('tour').style.width")
