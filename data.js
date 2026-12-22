@@ -132,6 +132,9 @@ window.PTCP='14.304 5.193 3.582 1.825 1.026 0.709 1.04 0.918 0.824 1.03 1.228 1.
 // Electrical resistivity near 20 °C, nΩ·m; from Wikipedia's "Electrical resistivities of the elements (data page)"
 // * measured at 0 °C, ~ estimate, s semiconductor, i insulator
 window.PTRHO='i i 92.8 35.6 s 13750 i i i i 47.7 43.9 26.5 s i i i i 72 33.6 562 420 197 125 1440 96.1 62.4 69.3 16.78 59 136* s 333 s i i 128 132 596 421 152* 53.4 200 71* 43.3* 105.4 15.87 72.7 83.7 115* 417 s i i 205 332 615 744 700 643 750~ 940 900 1310 1150 926 814 860 676 250 582 331 131 52.8 193 81.2* 47.1 105 22.14 961 180 208 1290 400* - i - 1000 - 154 191 280* 1220 1460* 689 1250 - - - - - - - - - - - - - - - - - - - - - -';
+// Thermal conductivity at 300 K (gases at 1 atm), W/(m·K); Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100, read from the scanned tables
+// ~ estimated or extrapolated there, ! a rough estimate good to about ±50 %, - left out. Carbon (Acheson graphite), gallium, selenium and tellurium: plain average over the directions of the sample
+window.PTTC='0.1815 0.152 84.7 200 27.0 134 0.02598 0.02674 0.0279 0.0493 141 156 237 148 0.235 0.269 0.0089 0.01772 102.4 201~ 15.8 21.9 30.7 93.7 7.82 80.2 100 90.7 401 116 48.3 59.9 50.0 2.37 0.122 0.00949 58.2 35.3~ 17.2~ 22.7 53.7 138 50.6 117 150 71.8 429 96.8 81.6 66.6 24.3 2.43 0.449 0.00569 35.9 18.4~ 13.5 11.4 12.5 16.5 17.9~ 13.3 13.9~ 10.5 11.1 10.7 16.2 14.3 16.9 34.9~ 16.4 23.0 57.5 174 47.9 87.6 147 71.6 317 8.34 46.1 35.3 7.86 20! - 0.00364~ - 18.6! 12! 54.0 47! 27.6 6.3~ 6.74 10! 10! 10! 10!';
 // Magnetic type at 25 °C: F ferro-, A antiferro-, P para-, D diamagnetic
 window.PTMAG='DDPDDDDPDDPPPDDDDDPPPPPAPFFFDDDDDDDDPPPPPPPPPPDDDPDDDDPPPPPPPPPPPPPPPPPPPPPPPPDDDDD--D---PPPPPPPPPP-------------------';
 // Mohs hardness (Wikipedia, checked against pymatgen). Carbon: graphite; diamond is 10. Mercury: frozen.

@@ -78,3 +78,15 @@ def test_a_bar_of_the_natural_mix_opens_its_isotope(open_page):
     page.click('#iso .mix g[data-ia="37"]')
     assert 'Chlorine-37' in page.inner_text('#iso .ic')
     assert page.get_attribute('#iso .mix g[data-ia="37"]', 'class') == 'on'
+
+
+def test_thermal_conductivity_matches_source_table(open_page, rows):
+    """Value and kind (measured, estimated, rough) of every element, and nothing for the ones never seen in bulk."""
+    shown = {e['z']: (e['tc'], e['tcF']) for e in open_page().evaluate('TEST.E.map(e=>({...e}))') if e['tc'] is not None}
+    kind = {'': '', 'estimated or extrapolated': '~', 'rough estimate (about ±50%)': '!'}
+    listed = {int(r['Z']): (float(r['value']), kind[r['status']]) for r in rows if r['property'] == 'thermal conductivity'}
+    assert shown == listed and len(listed) == 96
+    assert {85, 87, 99, 118}.isdisjoint(shown)
+    # averages over the directions of the crystal: c axis once, across it twice; gallium has three different axes
+    for z, k in {6: (165, 119, 119), 31: (40.6, 88.3, 15.9), 34: (4.52, 1.30, 1.30), 52: (3.37, 1.96, 1.96)}.items():
+        assert shown[z][0] == pytest.approx(sum(k) / 3, rel=0.003)

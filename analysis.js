@@ -30,6 +30,7 @@ const PR={
  cp:['Specific heat','J/(g·K)',e=>e.cp,1],
  cm:['Molar heat capacity','J/(mol·K)',e=>e.cp?e.cp*mass(e):null,0,null,['cp','mass']],
  cond:['Electrical conductivity','MS/m',e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
+ tc:['Thermal conductivity','W/(m·K)',e=>e.tc,1,e=>!!e.tcF],
  mohs:['Mohs hardness','',e=>e.mohs],
  crust:['Abundance','mg/kg',e=>pos(e.crust),1,e=>A.est('crust',e)],
  price:['Price, Dec 2026','USD/kg',e=>A.price(e),1,e=>A.priceOld(e)],

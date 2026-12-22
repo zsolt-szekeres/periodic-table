@@ -358,3 +358,26 @@ def test_ions_stop_at_stable_ones_below_advanced(open_page):
     page.click('#qim')
     assert 'not a stable ion' in page.inner_text('.qi')
     assert 'noble-gas shell' in page.inner_text('.qwn')
+
+
+@pytest.mark.parametrize('lang, tile, diamond, tin', [
+    ('en', '0.182', 'diamond: 895 to 2300', 'grey tin (α): no measured value found'),
+    ('hu', '0,182', 'gyémánt: 895–2300', 'szürke (α) ón: nem találtunk mért értéket')])
+def test_thermal_conductivity_view(open_page, lang, tile, diamond, tin):
+    """Split tiles for the forms, a question mark for estimates, stripes for rough ones."""
+    page = open_page('#gold&view=tc&level=core', lang)
+    value = lambda z: page.text_content(f'#pt .tile[data-z="{z}"] .v')
+    assert value(1) == tile and value(6) == '134/2300' and value(20) == '201?' and value(118) == '—'
+    look = lambda z: page.evaluate(f"document.querySelector('#pt .tile[data-z=\"{z}\"]').style.background")
+    assert 'repeating' in look(84) and 'repeating' not in look(20)
+    for z, text in ((6, diamond), (50, tin)):
+        page.hover(f'#pt .tile[data-z="{z}"]')
+        page.wait_for_timeout(200)
+        assert text in page.inner_text('#tip')
+    assert '10.1063/1.3253100' in page.get_attribute('#key .srcl a, .srcl a', 'href')
+    page.click('#srcb')
+    assert page.evaluate('document.activeElement.textContent') == {'en': 'Thermal conductivity', 'hu': 'Hővezetés'}[lang]
+
+
+def test_thermal_conductivity_starts_at_core_level(open_page):
+    assert not open_page('#view=cat&level=starter').is_visible('[data-m="tc"]')

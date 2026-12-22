@@ -328,7 +328,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
     <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="photo" data-i>Photos</button><button data-m="cat" data-i>Category</button><button data-m="state" data-i>State</button><button data-m="look" data-i>Appearance</button><button data-m="flame" data-i>Flame colour</button><button data-m="aq" data-i>Ions in water</button><button data-m="haz" data-i>Hazard</button><button data-m="story" data-i>Story</button><button data-m="price" data-i>Price</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>Structure</span><div><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal structure</button><button data-m="vol" data-i>Atomic volume</button><button data-m="rad" data-i>Covalent radius</button><button data-m="met" data-i>Metallic radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>Chemistry</span><div><button data-m="lewis" data-i>Lewis symbols</button><button data-m="ox" data-i>Oxidation states</button><button data-m="oxa" data-i>Oxide character</button><button data-m="redox" data-i>Redox potential</button><button data-m="en" data-i>Electronegativity</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="ea" data-i>Electron affinity</button><button data-m="eta" data-i>Chemical hardness</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Physical properties</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="dens" data-i>Density</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="cp" data-i>Specific heat</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="tc" data-i>Thermal conductivity</button><button data-m="mag" data-i>Magnetism</button><button data-m="mohs" data-i>Mohs hardness</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Nature and history</span><div><button data-m="crust" data-i>Abundance</button><button data-m="life" data-i>Elements of life</button><button data-m="iso" data-i>Isotopes</button><button data-m="hl" data-i>Half-life</button><button data-m="org" data-i>Cosmic origin</button><button data-m="year" data-i>Discovery</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg5"><span id="mg5" data-i>Quantum</span><div><button data-m="spin" data-i>Unpaired electrons</button><button data-m="blk" data-i>Orbitals</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="pol" data-i>Polarisability</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg7"><span id="mg7" data-i>Analysis</span><div><button data-m="bond" data-i>Bond map</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button><button data-m="nuc" data-i>Chart of nuclides</button></div></div>
@@ -387,10 +387,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=ab846735"></script>
+<script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=f9e56395"></script>
-<script src="about.js?v=476015f9"></script>
+<script src="hu.js?v=675c2384"></script>
+<script src="about.js?v=7c6da78b"></script>
 <script src="isotopes.js?v=e09a173d"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -411,7 +411,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="tours.js?v=f03b6814"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
-<script src="analysis.js?v=cfcd73ee"></script>
+<script src="analysis.js?v=79ef225e"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -607,7 +607,7 @@ function plainFill(z){const m={};let left=z;for(const[n,l]of ORDER){if(!left)bre
 function shells(z){const f=fill(z),out=[];for(const k in f){const n=+k[0];out[n-1]=(out[n-1]||0)+f[k]}return out}
 
 const BOUNDS=[0,2,10,18,36,54,86,118];
-const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' '),OXA=(window.PTOX||'').split(';'),CPS=(window.PTCP||'').split(' '),RHO=(window.PTRHO||'').split(' ');
+const X=(window.PTX||'').split('\n'),EA=(window.PTEA||'').split(' '),OXA=(window.PTOX||'').split(';'),CPS=(window.PTCP||'').split(' '),RHO=(window.PTRHO||'').split(' '),TCS=(window.PTTC||'').split(' ');
 // example compounds of element s in oxidation state v; a state with no example is not shown
 const oxEx=(s,v)=>(((window.OXEX||{})[s]||'').split(';').map(t=>t.trim().split(' ')).find(t=>t[0]===String(v))||[]).slice(1);
 const oxs=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
@@ -625,7 +625,7 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=z===71||z===103?'d':y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,mohs:parseFloat((window.PTMOHS||'').split(',')[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,mohs:parseFloat((window.PTMOHS||'').split(',')[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',tc:parseFloat(TCS[i])||null,tcF:/[~!]$/.test(TCS[i]||'')?TCS[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1', /* metallic lustre, for drawing; not the metal category */look:f[14]||'',use:f[15]||'Research only'};
 });
@@ -646,13 +646,13 @@ const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 // four levels: 1 starter (grades 7-8), 2 core (grades 9-10), 3 advanced (grades 11-12, advanced school-leaving exam), 4 university
-const LEVELS=['starter','core','higher','university'],OLDLV={beginner:1,intermediate:3,advanced:4},MINLV={price:3,aq:2,nuc:4,oxa:2,scat:2,bond:3,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,cond:2,iso:2,hl:2,spin:2,blk:2,exc:4,rel:4,pol:4};
+const LEVELS=['starter','core','higher','university'],OLDLV={beginner:1,intermediate:3,advanced:4},MINLV={price:3,aq:2,nuc:4,oxa:2,scat:2,bond:3,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,cond:2,tc:2,iso:2,hl:2,spin:2,blk:2,exc:4,rel:4,pol:4};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 // a chemistry question in the legend that opens the matching chart in Patterns
 // a property of one atom, or of the element as a substance: textbooks print the two tables apart
 const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:'a',eta:'a',pol:'a',rel:'a',exc:'a',iso:'a',hl:'a',nuc:'a',mass:'a',
-  photo:'b',look:'b',state:'b',mp:'b',bp:'b',dens:'b',ltype:'b',lat:'b',vol:'b',met:'b',cond:'b',mag:'b',mohs:'b',cp:'b',redox:'b'};
+  photo:'b',look:'b',state:'b',mp:'b',bp:'b',dens:'b',ltype:'b',lat:'b',vol:'b',met:'b',cond:'b',tc:'b',mag:'b',mohs:'b',cp:'b',redox:'b'};
 const lensLine=()=>!LENS[mode]?'':`<p class="lens lens-${LENS[mode]}">${tr(LENS[mode]==='a'?'A property of a single atom':'A property of the element as a substance, made of very many atoms')}</p>`;
 const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:16,iso:17};
 const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1])return'';const l=Math.max(level,need('scat'));return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a></p>`};
@@ -696,6 +696,7 @@ const magAt=(e,t=T)=>{const s=MAGS[e.s];if(!s||!e.mag)return e.mag;for(const[k,m
 const magChips=()=>Object.entries(MAG).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${magF===k}" style="background:${v[2]}">${tr(v[0])} <span>${E.filter(e=>magAt(e)===k).length}</span></button>`).join('');
 const SEMI='#b5dcc3',INSUL='#e3e8ef';
 const sig3=v=>dec(+v.toPrecision(3));
+const sigT=v=>sig3(v*(1+1e-9)); // 0.1815 is stored a hair below itself: round it up
 const condS=e=>e.rho?sig3(1000/e.rho):null; // MS/m
 // isotopes of each element: mass number a, half-life t in seconds (null = stable), decays [[kind, share]], natural share n in %
 const ISO=(window.ISO||'').split('\n').map(l=>l.split(' ').map(t=>{
@@ -966,6 +967,7 @@ const MODES={
   cond:{key:()=>`<h2>${tr('Electrical conductivity, MS/m (log scale)')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${tr('0.07 carbon (graphite)')}</span><span>${tr('63 silver')}</span></div><div class="chips"><span class="chip" style="background:${SEMI}">${tr('Semiconductor')}</span><span class="chip" style="background:${INSUL}">${tr('Insulator')}</span></div><p class="note">${tr('Around room temperature. Silver, copper and gold lead. Forms: graphite, white phosphorus, grey arsenic, grey selenium, white tin; the corner shows a second form that conducts very differently: diamond, black phosphorus, yellow arsenic, glassy selenium, grey tin.')}</p>`,
     dot:e=>e.rho?heat((Math.log10(1000/e.rho)+1.2)/3):e.rhoF==='s'?SEMI:e.rhoF==='i'?INSUL:null,
     col:e=>{const c=e.rho?heat((Math.log10(1000/e.rho)+1.2)/3):e.rhoF==='s'?SEMI:e.rhoF==='i'?INSUL:null,f=COND2[e.s];return c&&f?`linear-gradient(to top right,${c} 66%,${f[0]} 66.5%)`:c},val:e=>condS(e)||(e.rhoF==='s'?tr('semi'):e.rhoF==='i'?tr('insul.'):'—')},
+  tc:(b=>({...b,dot:b.col,col:e=>{const c=b.col(e),d=TC2[e.s];return!c?c:d===0?`linear-gradient(to top right,${c} 66%,transparent 66.5%),repeating-linear-gradient(45deg,var(--line) 0 3px,var(--panel) 3px 6px)`:d?`linear-gradient(to top right,${c} 64%,#0007 64.5% 66.5%,${heat(tcP(d))} 67%)`:e.tcF==='!'?`repeating-linear-gradient(135deg,#fffd 0 4px,#fff8 4px 9px),${c}`:c},val:e=>b.val(e)+(TC2[e.s]?'/'+sig3(TC2[e.s]):'')+(e.tcF?'?':'')}))(H({t:'Thermal conductivity, W/(m·K) (log scale)',get:e=>e.tc,f:v=>tcP(v),lo:'0.0036 radon',hi:'2300 diamond',note:'How well heat travels through the element at 27 °C, gases at 1 atm. In metals mostly the free electrons carry it, so good conductors of electricity usually conduct heat well too. Diamond is an electrical insulator, yet it conducts heat best of all, through the vibrations of its stiff crystal. In gases only conduction counts here; a gas that flows carries much more heat. Split tiles: graphite and diamond, white and black phosphorus, grey and glassy selenium; hatched corner: no measured value found for grey tin. A question mark is an estimate, stripes a rough one (about ±50%).',fmt:sigT})),
   haz:{key:()=>`<h2>${tr('Hazard')}</h2><div class="chips">${Object.entries(HZ.K).map(([k,v])=>`<button class="chip" data-h="${k}" aria-pressed="${hazF===k}" style="background:${v[2]}">${v[lang==='hu'?1:0]} ${E.filter(e=>hz(e)&&hz(e).c===k).length}</button>`).join('')}</div><p class="note">${tr('What the element itself does to people, mostly after the official classification of the European Union (CLP Regulation); compounds can differ greatly. Not classified does not mean harmless: gases can suffocate, metal powders can burn. Tap a class to pick it out.')}</p>`,
     col:e=>hz(e)?HZ.K[hz(e).c][2]:null,val:e=>hz(e)?HZ.K[hz(e).c][lang==='hu'?5:4]:'—',dim:e=>hazF&&(!hz(e)||hz(e).c!==hazF)},
   mag:{key:()=>`<h2><span id="tt">${tTitle()}</span></h2><div class="range"><input id="t" type="range" min="0" max="1400" step="1" value="${T}" aria-label="${tr('Temperature in kelvin')}"></div><div class="range">${[[4,'Liquid helium'],[77,'Liquid nitrogen'],[195,'Dry ice'],[298,'Room'],[1043,'Iron loses its magnetism']].map(([v,n])=>`<button class="sm" data-t="${v}">${tr(n)}</button>`).join('')}</div><div class="chips" id="mc">${magChips()}</div><p class="note">${tr('A magnet strongly attracts ferro-, weakly attracts para- and weakly repels diamagnets; in antiferromagnets the atoms cancel out. Warmed past a certain temperature, every ferro- and antiferromagnet becomes paramagnetic; some rare earths order only in the cold. Tap a type to pick it out.')}</p>`,
@@ -1000,6 +1002,18 @@ function rank(e,qs){
 }
 // the value shown on a tile, spelled out with its unit, for the hover card and screen readers
 const UNIT={vol:' cm³/mol',met:' pm',ion:' pm',vdw:' pm',price:' USD/kg',eta:' eV',exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',mp:' K',bp:' K',redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
+// thermal conductivity: position on the log scale, the second form in the corner (0: hatched, no value) and every form's value
+const tcP=v=>(Math.log10(v)+2.45)/5.82,TC2={C:2300,P:12.1,Se:.528,Sn:0};
+const TCF={C:[['graphite','119 to 165 in an ordinary grade, depending on the direction; in very well ordered graphite 1950 along the layers and only 5.7 across them'],['diamond','895 to 2300, highest in the purest crystals'],['glassy carbon','about 5 to 6 (maker’s data)'],['amorphous carbon','1.6'],['fullerene C₆₀','about 0.4']],
+  P:[['white phosphorus','0.235'],['black phosphorus','12.1, many small crystals together; in a single crystal about 84 to 101, 26 to 36 and 4 to 6 in the three directions'],['red phosphorus','no reliable value found']],
+  S:[['rhombic sulfur','0.269'],['monoclinic sulfur','0.154, measured at 95 °C'],['amorphous sulfur','0.206']],
+  Se:[['grey selenium','4.52 along the chains of atoms, 1.30 across them; the value shown is the average over the directions'],['glassy selenium','0.528']],
+  Sn:[['white tin (β)','66.6'],['grey tin (α)','no measured value found']],
+  Ga:[['gallium','40.6, 88.3 and 15.9 along the three axes of the crystal; the value shown is their average']],
+  Te:[['tellurium','3.37 along the chains of atoms, 1.96 across them; the value shown is the average over the directions']]};
+const tcNum=w=>lang==='hu'?w.replace(/(\d)\.(\d)/g,'$1,$2'):w;
+const tcT=e=>e.tc==null?'—':`${sigT(e.tc)} W/(m·K)`+(e.tcF?` (${tr(e.tcF==='!'?'rough estimate, about ±50%':'estimate')})`:TC2[e.s]!=null?` (${tr(TCF[e.s][0][0])})`:'');
+const tcRows=e=>(TCF[e.s]||[]).map(([n,w])=>`${tr(n)}: ${tcNum(tr(w))}`);
 // a second form with very different conduction, drawn in the tile's corner
 const inkOn=c=>{const n=parseInt(c.slice(1),16);return lum([n>>16,n>>8&255,n&255])>150?'#111':'#fff'};
 const COND2={C:[INSUL,'diamond: insulator'],P:[SEMI,'black phosphorus: semiconductor'],As:[INSUL,'yellow arsenic: insulator'],Se:[INSUL,'glassy selenium: insulator'],Sn:[SEMI,'grey tin: semiconductor']};
@@ -1007,7 +1021,7 @@ const oxRare=e=>e.oxA.filter(v=>v&&!e.oxC.includes(v)).sort((a,b)=>a-b);
 const condT=e=>e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
 function fact(e){
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
-  let v=mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
+  let v=mode==='tc'?tcT(e):mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
@@ -1066,7 +1080,7 @@ function econFig(e){
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
 // values that are estimates, besides everything from fermium on
 const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
-const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en,0,e=>estV('en',e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],
+const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en,0,e=>estV('en',e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
  crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
@@ -1111,8 +1125,8 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,look:36,photo:25,look:26,story:26};
-const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e']};
+const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,tc:37,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,look:36,photo:25,look:26,story:26};
+const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e'],tc:['Ho, Powell & Liley 1972','10.1063/1.3253100']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
 const JANET=(()=>{const S=[];for(let s=1;s<=8;s++)for(let n=1;n<=s;n++){const l=s-n;if(l<n&&l<=3)S.push([n,l])}const P={};let z=0;for(const[n,l]of S)for(let k=1;k<=2*(2*l+1);k++){z++;if(z<=118)P[z]=[[30,24,14,0][l]+k,n+l]}return P})();
@@ -1611,6 +1625,7 @@ function show(){
    ${oxaTxt(e)?`<dt>${tr('Oxide')}</dt><dd>${oxaTxt(e)}</dd>`:''}
    <dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>
    <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
+   <dt>${tr('Thermal conductivity')}</dt><dd>${tcT(e)}${small(tcRows(e).join('<br>'))}</dd>
    <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>
    ${level>2?`<dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>`:''}
    <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
@@ -1704,7 +1719,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}${mode==='cond'&&CONDF[e.s]?CONDF[e.s].map(([n,w])=>`<span>• ${tr(n)}: ${tr(w)}</span>`).join(''):''}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}${mode==='cond'&&CONDF[e.s]?CONDF[e.s].map(([n,w])=>`<span>• ${tr(n)}: ${tr(w)}</span>`).join(''):''}${mode==='tc'?tcRows(e).map(r=>`<span>• ${r}</span>`).join(''):''}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;
@@ -1831,7 +1846,7 @@ function prCard(blank){
   const e=E[sel-1];if(!e)return false;const t0=T;T=298;
   const row=(l,v)=>`<tr><th>${l}</th><td>${blank?'':v}</td></tr>`,mv=m=>{try{const v=MODES[m].val(e);return v==null||v==='—'?'':v}catch(x){return''}};
   const R=[[tr('Atomic number'),e.z],[tr('Relative atomic mass'),lang==='hu'?String(e.mass).replace('.',','):e.mass],[tr('Category'),tr(CATS[e.cat])],[tr('State at 25 °C'),mv('state')],[tr('Appearance'),e.look],
-    [tr('Melting point'),e.mp?fmt(e.mp-273.15,0)+' °C':''],[tr('Boiling point'),e.bp?fmt(e.bp-273.15,0)+' °C':''],[tr('Density'),!e.d?'':state(e,298)==='gas'?fmt(e.d*1000,2)+' g/dm³ (0 °C)':fmt(e.d,2)+' g/cm³'],[tr('Electrical conductivity'),(()=>{try{return condT(e).replace(/<[^>]*>/g,'')}catch(x){return''}})()],[tr('Lattice type'),mv('ltype')],
+    [tr('Melting point'),e.mp?fmt(e.mp-273.15,0)+' °C':''],[tr('Boiling point'),e.bp?fmt(e.bp-273.15,0)+' °C':''],[tr('Density'),!e.d?'':state(e,298)==='gas'?fmt(e.d*1000,2)+' g/dm³ (0 °C)':fmt(e.d,2)+' g/cm³'],[tr('Electrical conductivity'),(()=>{try{return condT(e).replace(/<[^>]*>/g,'')}catch(x){return''}})()],[tr('Thermal conductivity'),e.tc==null?'':tcT(e)],[tr('Lattice type'),mv('ltype')],
     [tr('Abundance in the crust'),mv('crust')],[tr('Reactions (burning, with water, with acids)'),''],[tr('Where it is found'),''],[tr('How it is made'),''],[tr('Uses'),e.use],[tr('Hazards'),mv('haz')]];
   T=t0;
   $('prC').innerHTML=`<h1>${blank?'____':e.s} · ${blank?'______________':e.name}</h1><p>${tr('Study card')} — ${tr('Name')}: ______________________</p><table>${R.map(([l,v])=>row(l,v)).join('')}</table>`;return true}
