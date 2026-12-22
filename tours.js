@@ -2221,8 +2221,8 @@ window.TOURS=[
    },
    {
     "h": "#gallium&view=bp&level=university",
-    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, and Zhang and co-workers (2011), whose value stands on this tile, 2673 K: a spread of almost 200 degrees, about 8%. The cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high.",
-    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t, Zhang és munkatársai (2011), akiknek az értéke ezen a csempén áll, 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. Az ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott."
+    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, the value on this tile, and Zhang and co-workers (2011) 2673 K: a spread of almost 200 degrees, about 8%. The cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high. We show the CRC value because the measured pressures point to about 2500 K.",
+    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t (ez áll a csempén), Zhang és munkatársai (2011) 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. Az ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott. Azért a CRC értékét mutatjuk, mert a mért nyomásokból kb. 2500 K adódik."
    },
    {
     "h": "#tungsten&view=bp&level=university",
@@ -2317,8 +2317,8 @@ window.TOURS=[
      "hu": "Hogyan írnád le őszintén a gallium forráspontját?"
     },
     "a": {
-     "en": "With its spread or its source: for example “about 2480 to 2670 K, depending on the source”, or “2502 K (CRC Handbook)”. “2673 K” alone suggests a certainty nobody has.",
-     "hu": "A szórásával vagy a forrásával együtt: például „forrástól függően kb. 2480–2670 K” vagy „2502 K (CRC-kézikönyv)”. A puszta „2673 K” olyan bizonyosságot sugall, amely senkinek sincs meg."
+     "en": "With its spread or its source: for example “about 2480 to 2670 K, depending on the source”, or “2502 K (CRC Handbook)”. “2502 K” alone suggests a certainty nobody has.",
+     "hu": "A szórásával vagy a forrásával együtt: például „forrástól függően kb. 2480–2670 K” vagy „2502 K (CRC-kézikönyv)”. A puszta „2502 K” olyan bizonyosságot sugall, amely senkinek sincs meg."
     }
    }
   ]
