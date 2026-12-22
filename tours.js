@@ -534,6 +534,7 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Atom and bond",
   "en": "How we came to know the atom",
   "hu": "Hogyan ismertük meg az atomot?",
   "pre": [
@@ -607,40 +608,333 @@ window.TOURS=[
  },
  {
   "lv": 2,
-  "en": "One element, many forms",
-  "hu": "Egy elem, több arc: a módosulatok",
+  "th": "Atom and bond",
+  "en": "Ions: atoms with a charge",
+  "hu": "Ionok: töltéssel rendelkező atomok",
   "pre": [
-   "Solid, liquid or gas",
    "Why do atoms join together?"
   ],
   "steps": [
    {
-    "h": "#carbon&view=ltype",
-    "en": "Some elements come in several forms, called allotropes: the same atoms, arranged differently, with very different properties. Each carbon atom has four outer electrons. In diamond every carbon atom uses all four to bond to four neighbours in all directions, which makes it the hardest natural material. In graphite the atoms form flat layers of hexagons; each atom bonds to three neighbours, and its fourth outer electron can move along the layer. So graphite conducts electricity, and its layers slide over each other: when you write, tiny flakes rub off onto the paper.",
-    "hu": "Egyes elemek több formában, úgynevezett módosulatban léteznek: ugyanazok az atomok másképp rendeződnek, és egészen más tulajdonságokat mutatnak. Minden szénatomnak négy külső elektronja van. A gyémántban mind a négyet kötésre használja, és négy szomszédjához kötődik minden irányban, ezért ez a legkeményebb természetes anyag. A grafitban az atomok hatszögekből álló sík rétegeket alkotnak; minden atom három szomszédjához kötődik, negyedik külső elektronja pedig a réteg mentén mozoghat. Ezért vezeti a grafit az áramot, és rétegei elcsúsznak egymáson: íráskor apró grafitpikkelyek tapadnak a papírra."
+    "h": "#sodium&view=ion&level=core&charge=1",
+    "en": "A sodium atom has 11 protons and 11 electrons. It gives up its single outer electron easily; 10 electrons then face 11 protons, so one positive charge is left over. This is the sodium ion, written Na⁺. In the panel, press + e⁻ to give the electron back and − e⁻ to take it away again.",
+    "hu": "A nátriumatomban 11 proton és 11 elektron van. Egyetlen külső elektronját könnyen leadja; ekkor 10 elektron áll szemben 11 protonnal, és marad egy pozitív töltés. Ez a nátriumion, a jele Na⁺. A panelen a + e⁻ gombbal visszaadhatod az elektront, a − e⁻ gombbal újra elveheted.",
+    "sec": "quantum"
    },
    {
-    "h": "#carbon&view=dens",
+    "h": "#chlorine&view=ion&level=core&charge=-1",
+    "en": "Chlorine goes the other way. It has seven outer electrons and takes up one more: 18 electrons against 17 protons make the chloride ion, Cl⁻. Metals usually form positive ions and nonmetals negative ones. The names of simple negative ions change their ending: chlorine gives chloride, oxygen oxide, sulfur sulfide.",
+    "hu": "A klór fordítva viselkedik. Hét külső elektronja van, és felvesz még egyet: 17 protonra 18 elektron jut, ez a kloridion, Cl⁻. A fémekből többnyire pozitív, a nemfémekből negatív ion lesz. Az egyszerű negatív ionok nevének más a végződése: a klórból klorid, az oxigénből oxid, a kénből szulfid lesz.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#magnesium&view=ion&level=core&charge=2",
+    "en": "How large is the charge? In the main groups the outer electrons usually tell. Magnesium gives up two and becomes Mg²⁺, aluminium three, Al³⁺. Oxygen is two short of eight and becomes O²⁻. The next electron would have to come out of a full inner shell, and that takes several times more energy, so Mg³⁺ does not form in chemistry.",
+    "hu": "Mekkora a töltés? A főcsoportokban ezt többnyire a külső elektronok megmondják. A magnézium kettőt ad le, Mg²⁺ lesz belőle, az alumínium hármat, ebből lesz az Al³⁺. Az oxigénnek kettő hiányzik a nyolchoz, ezért O²⁻. A következő elektront már egy betelt belső héjról kellene elvenni, ehhez többszörös energia kell, ezért Mg³⁺ a kémiában nem képződik.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#calcium&view=ion&level=core&charge=2",
+    "en": "The charges give the formula. A compound of ions is neutral as a whole, so the charges have to balance. One Na⁺ goes with one Cl⁻: NaCl. One Ca²⁺ needs two Cl⁻: CaCl₂. One O²⁻ needs two Na⁺: Na₂O. For Al³⁺ and O²⁻ the smallest match is two and three, because 2 × 3 = 3 × 2: Al₂O₃.",
+    "hu": "A töltésekből adódik a képlet. Az ionokból álló vegyület kifelé semleges, ezért a töltéseknek ki kell egyenlíteniük egymást. Egy Na⁺-hoz egy Cl⁻ tartozik: NaCl. Egy Ca²⁺-hoz két Cl⁻ kell: CaCl₂. Egy O²⁻-hoz két Na⁺: Na₂O. Az Al³⁺ és az O²⁻ esetében kettő és három a legkisebb egyezés, mert 2 × 3 = 3 × 2: Al₂O₃.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#sodium&view=ion&level=core&charge=1",
+    "en": "Na⁺ has ten electrons, exactly as many as neon. So do O²⁻, F⁻, Mg²⁺ and Al³⁺; the table marks such partners with a green frame. With the same electrons, the nucleus with more protons pulls harder, and the ion is smaller: from O²⁻ (8 protons, 140 pm) through Na⁺ (11 protons, 102 pm) to Al³⁺ (13 protons, 54 pm). (1 pm, a picometre, is a billionth of a millimetre.)",
+    "hu": "A Na⁺-nak tíz elektronja van, pontosan annyi, mint a neonnak. Ugyanennyi van az O²⁻-nak, az F⁻-nak, az Mg²⁺-nak és az Al³⁺-nak; a táblázat zöld kerettel jelöli az ilyen társakat. Azonos elektronszámnál a több protont tartalmazó mag erősebben húz, és az ion kisebb: az O²⁻-tól (8 proton, 140 pm) a Na⁺-on át (11 proton, 102 pm) az Al³⁺-ig (13 proton, 54 pm). (1 pm, pikométer, a milliméter milliárdod része.)",
+    "sec": "quantum"
+   },
+   {
+    "h": "#view=scat&level=core&question=9",
+    "en": "How does the size change when an atom becomes an ion? Metals give up their outer electrons, often the whole outer shell, and shrink a lot: they lie below the dashed line. In many nonmetals the extra electron pushes the others away, and the electron cloud swells: they lie above it.",
+    "hu": "Hogyan változik a méret, ha az atomból ion lesz? A fémek leadják a külső elektronjaikat, gyakran az egész külső héjat, és jócskán összemennek: ezek a szaggatott vonal alatt vannak. Sok nemfémben a többletelektron taszítja a többit, és az elektronfelhő kitágul: ezek a vonal fölött vannak."
+   },
+   {
+    "h": "#iron&view=aq&level=core",
+    "en": "Many transition metals form more than one ion. Iron forms Fe²⁺ and Fe³⁺, so their compounds are called iron(II) and iron(III). Groups of atoms can carry a charge too: OH⁻ is hydroxide, NO₃⁻ nitrate, SO₄²⁻ sulfate, NH₄⁺ ammonium. This view shows the colours of ions in water.",
+    "hu": "Sok átmenetifém többféle iont is képez. A vasnak Fe²⁺ és Fe³⁺ ionja van, a vegyületeiket ezért hívjuk vas(II)- és vas(III)-vegyületnek. Atomcsoportoknak is lehet töltésük: az OH⁻ a hidroxidion, a NO₃⁻ a nitrát-, az SO₄²⁻ a szulfát-, az NH₄⁺ az ammóniumion. Ez a nézet az ionok színét mutatja vízben."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What is the formula of the compound of magnesium and chlorine?",
+     "hu": "Mi a magnézium és a klór vegyületének képlete?"
+    },
+    "a": {
+     "en": "MgCl₂: one Mg²⁺ needs two Cl⁻.",
+     "hu": "MgCl₂: egy Mg²⁺-hoz két Cl⁻ kell."
+    }
+   },
+   {
+    "q": {
+     "en": "Which is larger, a sodium atom or a sodium ion?",
+     "hu": "Melyik nagyobb, a nátriumatom vagy a nátriumion?"
+    },
+    "a": {
+     "en": "The atom. The ion has lost its only outer-shell electron, and with it the whole outer shell.",
+     "hu": "Az atom. Az ion elvesztette egyetlen külső elektronját, és vele együtt az egész külső héjat."
+    }
+   },
+   {
+    "q": {
+     "en": "Which is larger, a chlorine atom or a chloride ion?",
+     "hu": "Melyik nagyobb, a klóratom vagy a kloridion?"
+    },
+    "a": {
+     "en": "The chloride ion: 181 pm against 102 pm. The extra electron makes the electrons push each other apart.",
+     "hu": "A kloridion: 181 pm, szemben a 102 pm-rel. A plusz elektron miatt az elektronok jobban taszítják egymást."
+    }
+   },
+   {
+    "q": {
+     "en": "Which is larger, F⁻ or Na⁺? Both have 10 electrons.",
+     "hu": "Melyik nagyobb, az F⁻ vagy a Na⁺? Mindkettőnek 10 elektronja van."
+    },
+    "a": {
+     "en": "F⁻: its nucleus has only 9 protons, Na⁺ has 11, which pull the same electrons closer.",
+     "hu": "Az F⁻: a magjában csak 9 proton van, a Na⁺-éban 11, amelyek közelebb húzzák ugyanazokat az elektronokat."
+    }
+   },
+   {
+    "q": {
+     "en": "Argon has 18 electrons. Name two ions with that many.",
+     "hu": "Az argonatomnak 18 elektronja van. Nevezz meg két ugyanennyi elektront tartalmazó iont!"
+    },
+    "a": {
+     "en": "For example Cl⁻ (17 + 1) and Ca²⁺ (20 − 2); S²⁻ and K⁺ also work.",
+     "hu": "Például a Cl⁻ (17 + 1) és a Ca²⁺ (20 − 2); az S²⁻ és a K⁺ is jó."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Atom and bond",
+  "en": "The octet rule and its limits",
+  "hu": "Az oktettszabály és határai",
+  "pre": [
+   "Why do atoms join together?",
+   "Ions: atoms with a charge"
+  ],
+  "steps": [
+   {
+    "h": "#neon&view=lewis&level=core",
+    "en": "The familiar noble gases hardly react, and all of them have eight electrons in their outer shell (helium has two, because its only shell holds no more). In 1916 Walther Kossel explained bonding by electron transfer and Gilbert N. Lewis by shared electron pairs: both ways, atoms reach such an arrangement. Irving Langmuir called this the octet rule in 1919. It is a rule of thumb, not a law. This view draws the outer electrons as dots around the symbol: these are Lewis symbols.",
+    "hu": "A jól ismert nemesgázok alig reagálnak, és mindegyiknek nyolc elektron van a külső héján (a héliumnak kettő, mert az egyetlen héján több nem fér el). 1916-ban Walther Kossel elektronátadással, Gilbert N. Lewis közös elektronpárokkal magyarázta a kötést: az atomok mindkét úton ilyen elrendeződést érnek el. Irving Langmuir 1919-ben ezt oktettszabálynak nevezte. Ökölszabály, nem törvény. Ez a nézet a külső elektronokat pontokkal rajzolja a vegyjel köré: ezek a Lewis-jelek."
+   },
+   {
+    "h": "#sodium&view=lewis&level=core",
+    "en": "Giving and taking you already know from the tour on ions. Sodium's single dot moves over to chlorine's seven. Na⁺ is left with a full shell of eight, like neon, and Cl⁻ now has eight too, like argon. In the same way calcium gives its two dots away, and oxygen takes two.",
+    "hu": "Az adást és a vételt már ismered az ionokról szóló túrából. A nátrium egyetlen pontja átkerül a klór hét pontja mellé. A Na⁺-nak így nyolcas, betelt héja marad, mint a neonnak, és a Cl⁻-nak is nyolc külső elektronja lesz, mint az argonnak. Ugyanígy a kalcium két pontot ad le, az oxigén kettőt vesz fel."
+   },
+   {
+    "h": "#nitrogen&view=lewis&level=core",
+    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. Nitrogen has five outer electrons and is three short of eight, so it forms three bonds; oxygen forms two, fluorine one, carbon four. For hydrogen two electrons are enough. The panel draws ammonia, NH₃, in Lewis's way: lines are shared pairs, two dots an unshared (lone) pair.",
+    "hu": "Osztozás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. A nitrogénnek öt külső elektronja van, három hiányzik a nyolchoz, ezért három kötést létesít; az oxigén kettőt, a fluor egyet, a szén négyet. A hidrogénnek két elektron is elég. A panel Lewis módján rajzolja le az ammóniát, NH₃: a vonal közös elektronpár, a két pont nemkötő elektronpár.",
+    "sec": "atom"
+   },
+   {
+    "h": "#oxygen&view=lewis&level=core",
+    "en": "Two atoms can share more than one pair. In O₂ two oxygen atoms share two pairs: a double bond, O=O. In N₂ two nitrogen atoms share three: a triple bond, N≡N, one of the strongest there is, which is why the nitrogen in the air reacts so little. In carbon dioxide the carbon has a double bond to each oxygen, O=C=O.",
+    "hu": "Két atom több elektronpáron is osztozhat. Az O₂-ben két oxigénatom két páron osztozik: ez kettős kötés, O=O. A N₂-ben két nitrogénatom hármon: ez hármas kötés, N≡N, az egyik legerősebb kötés, ezért reagál olyan nehezen a levegő nitrogénje. A szén-dioxidban a szén mindkét oxigénhez kettős kötéssel kapcsolódik: O=C=O."
+   },
+   {
+    "h": "#boron&view=lewis&level=core",
+    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it. Such a molecule readily accepts an electron pair: when BF₃ meets ammonia, the ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO), cannot give every atom eight. The panel shows BF₃; the drawing counts electrons and is not meant to show the shape.",
+    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban, a BF₃-ban a bór körül csak hat elektron van. Az ilyen molekula szívesen befogad egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO), nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a rajz az elektronok számolását segíti, nem a molekula alakját mutatja.",
+    "sec": "atom"
+   },
+   {
+    "h": "#sulfur&view=lewis&level=core",
+    "en": "The second limit: more than eight. In the Lewis drawing of sulfur hexafluoride, SF₆, we count twelve electrons around sulfur, in phosphorus pentachloride, PCl₅, ten around phosphorus. Such molecules occur from period 3 on, where the atoms are larger and more neighbours fit around them. The atoms of the second period, from carbon to fluorine, do not go beyond eight. The panel draws SF₆ beside H₂S.",
+    "hu": "A második határ: nyolcnál több. A kén-hexafluorid, az SF₆ Lewis-képletében tizenkét elektront számolunk a kén körül, a foszfor-pentakloridéban, a PCl₅-ében tízet a foszfor körül. Ilyen molekulák a 3. periódustól fordulnak elő, ahol az atomok nagyobbak, és több szomszéd fér el körülöttük. A 2. periódus atomjai, a széntől a fluorig, nem lépik túl a nyolcat. A panel a H₂S mellett az SF₆-ot is lerajzolja.",
+    "sec": "atom"
+   },
+   {
+    "h": "#iron&view=ox&level=core",
+    "en": "The third limit: transition metals. Iron forms Fe²⁺ and Fe³⁺, and neither has the arrangement of a noble gas. In these metals inner electrons take part in bonding as well, so counting to eight does not help. The octet rule works best for the main groups, above all for carbon, nitrogen, oxygen and fluorine.",
+    "hu": "A harmadik határ: az átmenetifémek. A vasnak Fe²⁺ és Fe³⁺ ionja van, és egyiknek sincs nemesgáz-elektronszerkezete. Ezekben a fémekben belső elektronok is részt vesznek a kötésben, ezért a nyolcig számolás nem segít. Az oktettszabály a főcsoportokra működik a legjobban, mindenekelőtt a szénre, a nitrogénre, az oxigénre és a fluorra."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "How many covalent bonds does nitrogen form in ammonia, and why?",
+     "hu": "Hány kovalens kötést létesít a nitrogén az ammóniában, és miért?"
+    },
+    "a": {
+     "en": "Three: nitrogen has five outer electrons, so three shared pairs bring it to eight.",
+     "hu": "Hármat: a nitrogénnek öt külső elektronja van, így három közös elektronpárral éri el a nyolcat."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does BF₃ break the octet rule, and what does it do about it?",
+     "hu": "Miért szegi meg a BF₃ az oktettszabályt, és mit tesz ez ellen?"
+    },
+    "a": {
+     "en": "Boron has only three outer electrons, so with three bonds it has six. It readily accepts an electron pair, for example from ammonia.",
+     "hu": "A bórnak csak három külső elektronja van, így három kötéssel is csak hat elektron veszi körül. Szívesen befogad egy elektronpárt, például az ammóniától."
+    }
+   },
+   {
+    "q": {
+     "en": "How many electrons do the six single bonds put around sulfur in the Lewis drawing of SF₆?",
+     "hu": "Hány elektron veszi körül a ként az SF₆ Lewis-képletében a hat egyszeres kötés révén?"
+    },
+    "a": {
+     "en": "Twelve. The same drawing for oxygen would go beyond its octet, which second-period atoms do not do.",
+     "hu": "Tizenkettő. Ugyanez a rajz az oxigénnél túllépné az oktettet, a 2. periódus atomjai pedig ezt nem teszik."
+    }
+   },
+   {
+    "q": {
+     "en": "How many electron pairs do the two atoms of N₂ share, and why?",
+     "hu": "Hány elektronpáron osztozik a N₂ két atomja, és miért?"
+    },
+    "a": {
+     "en": "Three: each nitrogen has five outer electrons and is three short of eight.",
+     "hu": "Hármon: mindkét nitrogénnek öt külső elektronja van, és három hiányzik a nyolchoz."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Atom and bond",
+  "en": "Chemical bonds",
+  "hu": "Kémiai kötések",
+  "pre": [
+   "The octet rule and its limits"
+  ],
+  "steps": [
+   {
+    "h": "#view=en&level=core",
+    "en": "Two atoms rarely pull equally on the electrons they share. Electronegativity measures how hard an atom pulls: fluorine pulls hardest (3.98), caesium among the least (0.79). What matters for a bond is the difference between the two atoms. As it grows, the bond passes gradually from equal sharing to giving and taking.",
+    "hu": "Két atom ritkán húzza egyformán a közös elektronokat. Azt, hogy milyen erősen húz egy atom, az elektronegativitás méri: a fluor húz a legerősebben (3,98), a cézium a leggyengébbek között (0,79). A kötés szempontjából a két atom közti különbség számít. Ahogy ez nő, a kötés fokozatosan megy át az egyenlő osztozásból az adásba és vételbe."
+   },
+   {
+    "h": "#carbon&view=bond&level=core&with=hydrogen",
+    "en": "Equal or nearly equal pull: a nonpolar covalent bond. In Cl₂ both atoms are the same, so the shared pair belongs equally to both. Carbon (2.55) and hydrogen (2.20) differ little too, so the bonds in methane, CH₄, are practically nonpolar. The bond map colours every element by the bond it would form with the chosen one, here with carbon.",
+    "hu": "Egyforma vagy majdnem egyforma húzás: apoláris kovalens kötés. A Cl₂-ban a két atom azonos, ezért a közös elektronpár egyformán mindkettőé. A szén (2,55) és a hidrogén (2,20) is alig különbözik, így a metán, a CH₄ kötései gyakorlatilag apolárisak. A kötéstérkép minden elemet aszerint színez, milyen kötést alkotna a kiválasztottal, itt a szénnel."
+   },
+   {
+    "h": "#oxygen&view=bond&level=core&with=hydrogen",
+    "en": "Unequal sharing: a polar covalent bond. Oxygen (3.44) pulls harder than hydrogen (2.20), so the shared electrons spend more time near oxygen. That end of the bond becomes slightly negative, the hydrogen end slightly positive. This is why water molecules attract each other strongly; the advanced tour “Forces between molecules” goes on from here.",
+    "hu": "Egyenlőtlen osztozás: poláris kovalens kötés. Az oxigén (3,44) erősebben húz, mint a hidrogén (2,20), ezért a közös elektronok több időt töltenek az oxigén közelében. A kötésnek ez a vége kissé negatív, a hidrogén felőli kissé pozitív lesz. Ezért vonzzák egymást erősen a vízmolekulák; innen az emelt szintű „Erők a molekulák között” túra folytatja."
+   },
+   {
+    "h": "#sodium&view=bond&level=core&with=chlorine",
+    "en": "A large difference: an ionic bond. Chlorine (3.16) practically takes over sodium's (0.93) electron, and the solid is a lattice of Na⁺ and Cl⁻ ions. Each ion is surrounded by opposite charges and held firmly, so salt melts only at about 800 °C, and it breaks rather than bends. The solid does not conduct electricity; molten or dissolved in water it does, because then the ions can move.",
+    "hu": "Nagy különbség: ionos kötés. A klór (3,16) gyakorlatilag átveszi a nátrium (0,93) elektronját, és a szilárd anyag Na⁺- és Cl⁻-ionok rácsa. Minden iont ellentétes töltések vesznek körül és tartanak erősen, ezért a só csak nagyjából 800 °C-on olvad meg, és inkább törik, mint hajlik. Szilárdan nem vezeti az áramot, megolvadva vagy vízben oldva viszont igen, mert akkor az ionok mozoghatnak."
+   },
+   {
+    "h": "#copper&view=cond&level=core",
+    "en": "Between metals there is a third way: the metallic bond. The outer electrons belong to no single atom but move through the whole piece. That is why metals conduct electricity, and why many can be bent and hammered: when the atoms slide past each other, the shared electrons still hold them together. Silver, copper and gold conduct best.",
+    "hu": "A fémek között harmadik út van: a fémes kötés. A külső elektronok nem tartoznak egyetlen atomhoz sem, hanem az egész darabban mozognak. Ezért vezetik a fémek az áramot, és ezért hajlítható és kalapálható sok közülük: ha az atomok elcsúsznak egymáson, a közös elektronok továbbra is összetartják őket. A legjobban az ezüst, a réz és az arany vezet."
+   },
+   {
+    "h": "#view=ltype&level=core",
+    "en": "These bonds decide what a solid is like. In a metallic lattice shared electrons hold the atoms together. In diamond or silicon covalent bonds run through the whole crystal, so these are hard and melt at high temperatures. In iodine (I₂) or sulfur (S₈) the bonds are strong inside each molecule but weak between molecules, so they melt easily. The fourth type, the ionic lattice, needs two kinds of ions, so no pure element has one.",
+    "hu": "Ezek a kötések döntik el, milyen a szilárd anyag. A fémrácsban közös elektronok tartják össze az atomokat. A gyémántban vagy a szilíciumban kovalens kötések futnak végig az egész kristályon, ezért kemények, és magas hőmérsékleten olvadnak. A jódban (I₂) vagy a kénben (S₈) a molekulán belül erős a kötés, a molekulák között viszont gyenge az összetartás, ezért könnyen olvadnak. A negyedik típushoz, az ionrácshoz kétféle ion kell, ezért egyetlen tiszta elem sem alkot ilyet."
+   },
+   {
+    "h": "#fluorine&view=bond&level=core&with=hydrogen",
+    "en": "How far can you trust the map? It is a rule of thumb. Hydrogen and fluorine differ by 1.78, more than sodium and iodine (1.73), which form a salt, and yet hydrogen fluoride is made of separate HF molecules. There is no sharp border between polar covalent and ionic: most bonds have a share of both. The dots are real substances, coloured by how they really behave.",
+    "hu": "Mennyire bízhatsz a térképben? Ez ökölszabály. A hidrogén és a fluor különbsége 1,78, nagyobb, mint a sót alkotó nátriumé és jódé (1,73), a hidrogén-fluorid mégis különálló HF-molekulákból áll. A poláris kovalens és az ionos kötés között nincs éles határ: a legtöbb kötésben mindkettőből van valamennyi. A pontok valódi anyagok, aszerint színezve, ahogyan valójában viselkednek."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What kind of bond holds table salt together?",
+     "hu": "Milyen kötés tartja össze a konyhasót?"
+    },
+    "a": {
+     "en": "An ionic bond: sodium gives an electron to chlorine, and the ions attract each other.",
+     "hu": "Ionos kötés: a nátrium átad egy elektront a klórnak, és az ionok vonzzák egymást."
+    }
+   },
+   {
+    "q": {
+     "en": "Electronegativities: H 2.20, F 3.98, Cl 3.16. Which bond is more polar, H–F or H–Cl?",
+     "hu": "Elektronegativitások: H 2,20, F 3,98, Cl 3,16. Melyik kötés polárisabb, a H–F vagy a H–Cl?"
+    },
+    "a": {
+     "en": "H–F: the difference is 1.78, against 0.96 for H–Cl.",
+     "hu": "A H–F: a különbség 1,78, a H–Cl-nél csak 0,96."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does copper conduct electricity but sulfur hardly at all?",
+     "hu": "Miért vezeti a réz az áramot, a kén pedig alig?"
+    },
+    "a": {
+     "en": "In copper the outer electrons move freely through the whole metal. Solid sulfur is made of separate S₈ rings whose electrons stay in the bonds inside each ring, so almost nothing can carry a current.",
+     "hu": "A rézben a külső elektronok szabadon mozognak az egész fémben. A szilárd kén különálló S₈-gyűrűkből áll, amelyek elektronjai a gyűrűn belüli kötésekben maradnak, így szinte semmi sem tud áramot szállítani."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does silicon melt at a much higher temperature than iodine?",
+     "hu": "Miért olvad a szilícium sokkal magasabb hőmérsékleten, mint a jód?"
+    },
+    "a": {
+     "en": "Melting silicon means breaking a network of strong covalent bonds. In iodine only the weaker forces between I₂ molecules have to give way.",
+     "hu": "A szilícium megolvasztásakor erős kovalens kötések hálózatát kell megbontani. A jódban elég az I₂-molekulák közötti gyengébb erőket legyőzni."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does solid salt not conduct electricity, although molten salt does?",
+     "hu": "Miért nem vezeti az áramot a szilárd só, a megolvadt viszont igen?"
+    },
+    "a": {
+     "en": "In the solid the ions are fixed in their places; in the melt they can move and carry the charge.",
+     "hu": "A szilárd anyagban az ionok a helyükhöz vannak kötve; az olvadékban elmozdulhatnak, és szállítják a töltést."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Atom and bond",
+  "en": "One element, many forms",
+  "hu": "Egy elem, több arc: a módosulatok",
+  "pre": [
+   "Chemical bonds"
+  ],
+  "steps": [
+   {
+    "h": "#carbon&view=ltype&level=core",
+    "en": "Some elements come in several forms, called allotropes: the same atoms, arranged differently, with very different properties. Each carbon atom has four outer electrons. In diamond every carbon atom uses all four for covalent bonds to four neighbours in all directions, which makes it the hardest natural material. In graphite the atoms form flat layers of hexagons; each atom bonds to three neighbours, and its fourth outer electron can move along the layer. So graphite conducts electricity, and its layers slide over each other: when you write, tiny flakes rub off onto the paper.",
+    "hu": "Egyes elemek több formában, úgynevezett módosulatban léteznek: ugyanazok az atomok másképp rendeződnek, és egészen más tulajdonságokat mutatnak. Minden szénatomnak négy külső elektronja van. A gyémántban mind a néggyel kovalens kötést létesít négy szomszédjához, minden irányban, ezért ez a legkeményebb természetes anyag. A grafitban az atomok hatszögekből álló sík rétegeket alkotnak; minden atom három szomszédjához kötődik, negyedik külső elektronja pedig a réteg mentén mozoghat. Ezért vezeti a grafit az áramot, és rétegei elcsúsznak egymáson: íráskor apró grafitpikkelyek tapadnak a papírra."
+   },
+   {
+    "h": "#carbon&view=dens&level=core",
     "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³, because its atoms are packed more tightly. Point at a split tile to see what each part shows. Carbon has still more forms: fullerenes, hollow cages of carbon atoms, such as C₆₀ and C₇₀ (solid C₆₀: 1.65 g/cm³); graphene, a single layer of graphite; nanotubes, graphene rolled into tubes; and glassy carbon, about 1.4–1.5 g/cm³, used for electrodes and crucibles.",
     "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³, mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent. A szénnek ennél is több formája van: a fullerének szénatomokból álló üreges kalitkák, például a C₆₀ és a C₇₀ (a szilárd C₆₀ sűrűsége 1,65 g/cm³); a grafén egyetlen grafitréteg; a nanocsövek csővé tekert grafénből állnak; az üvegszén sűrűsége kb. 1,4–1,5 g/cm³, elektródokat és tégelyeket készítenek belőle."
    },
    {
-    "h": "#oxygen&view=ltype",
+    "h": "#oxygen&view=ltype&level=core",
     "en": "Oxygen has two forms too. The oxygen we breathe is O₂. Ozone, O₃, is a pale blue gas with a sharp smell that forms in lightning and around high-voltage equipment. Near the ground it irritates the lungs, but high in the atmosphere the ozone layer absorbs much of the Sun's harmful ultraviolet light.",
     "hu": "Az oxigénnek is két formája van. Amit belélegzünk, az az O₂. Az ózon, O₃, szúrós szagú, halványkék gáz, amely villámláskor és nagyfeszültségű berendezések körül keletkezik. A talaj közelében izgatja a tüdőt, magasan a légkörben viszont az ózonréteg elnyeli a Nap káros ultraibolya sugárzásának nagy részét."
    },
    {
-    "h": "#phosphorus&view=ltype",
+    "h": "#phosphorus&view=ltype&level=core",
     "en": "Phosphorus shows how much the arrangement matters. White phosphorus is made of separate P₄ molecules: it is soft and waxy, glows in the dark and can catch fire in air at little above room temperature, so it is kept under water. Red phosphorus is a network of linked atoms, far more stable. In 1836 the Hungarian student János Irinyi made quiet matches with white phosphorus and lead dioxide; safety matches today keep red phosphorus on the striking strip of the box.",
     "hu": "A foszfor jól mutatja, mennyit számít az elrendeződés. A fehérfoszfor különálló P₄-molekulákból áll: puha, viaszszerű, sötétben világít, és levegőn már alig szobahőmérséklet fölött meggyulladhat, ezért víz alatt tárolják. A vörösfoszfor egymáshoz kapcsolódó atomok hálózata, sokkal stabilabb. 1836-ban a magyar Irinyi János, még diákként, fehérfoszforból és ólom-dioxidból zajtalan gyufát készített; a mai biztonsági gyufáknál a vörösfoszfor a doboz oldalán, a dörzsfelületen van."
    },
    {
-    "h": "#sulfur&view=mp",
+    "h": "#sulfur&view=mp&level=core",
     "en": "Sulfur is made of crown-shaped S₈ rings. At room temperature they pack into rhombic crystals; above about 95 °C they rearrange into monoclinic crystals, which melt near 120 °C. Tables usually give about 115 °C for sulfur, the value on the tile. The hatched corner marks the rhombic form, which usually changes before it melts: point at it to read the details.",
     "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin kristályokká alakulnak, és ezek kb. 120 °C-on olvadnak meg. A táblázatok a kénre általában kb. 115 °C-ot adnak meg, ez áll a csempén. A sraffozott sarok a rombos ként jelöli, amely olvadás előtt általában átalakul: vidd rá az egeret a részletekért."
    },
    {
-    "h": "#tin&view=ltype",
+    "h": "#tin&view=ltype&level=core",
     "en": "Tin is a metal, but below about 13 °C a second form, grey tin, is the stable one. Grey tin has the same crystal structure as diamond and is a brittle semiconductor, not a metal. As white tin turns grey it expands by about a quarter and can crumble to powder. The change is very slow, but in long, hard cold tin objects can fall apart; this is called tin pest.",
     "hu": "Az ón fém, de kb. 13 °C alatt egy másik formája, a szürke ón a stabil. A szürke ón kristályszerkezete ugyanolyan, mint a gyémánté, és rideg félvezető, nem fém. Amikor a fehér ón szürke ónná alakul, térfogata nagyjából negyedével megnő, és porrá morzsolódhat. Az átalakulás nagyon lassú, de tartós, kemény hidegben az óntárgyak szétmállhatnak; ezt nevezik ónpestisnek."
    }
@@ -690,119 +984,101 @@ window.TOURS=[
  },
  {
   "lv": 2,
-  "en": "Colours in the chemistry of the elements",
-  "hu": "Színek az elemek kémiájában",
+  "th": "The order of the table",
+  "en": "How much is a mole?",
+  "hu": "Mennyi egy mól?",
   "pre": [
-   "Why do atoms join together?",
-   "How we came to know the atom"
+   "What is an atom like?"
   ],
   "steps": [
    {
-    "h": "#copper&view=look&t=298&level=core",
-    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow. Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint. Explaining gold's colour fully needs relativity; the tour on heavy atoms tells how.",
-    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga. A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú. Az arany színének teljes magyarázatához a relativitáselmélet is kell; erről a nehéz atomokról szóló túra szól."
+    "h": "#carbon&view=mass&level=core",
+    "en": "A single atom is far too light for any kitchen scale: a carbon atom weighs about 0.000 000 000 000 000 000 000 02 grams. So chemists compare. The relative atomic mass on the tiles tells how heavy an atom is on a scale where carbon-12 is exactly 12. Hydrogen is about 1, oxygen about 16, iron about 56.",
+    "hu": "Egyetlen atom túl könnyű bármilyen mérleghez: egy szénatom nagyjából 0,000 000 000 000 000 000 000 02 gramm. A vegyészek ezért összehasonlítanak. A csempéken álló relatív atomtömeg azt mutatja, milyen nehéz az atom egy olyan skálán, ahol a szén-12 pontosan 12. A hidrogén nagyjából 1, az oxigén 16, a vas 56."
    },
    {
-    "h": "#bromine&view=look&t=298&level=core",
-    "en": "In nonmetals the electrons are held in bonds, and absorbing light lifts one of them to a higher energy level. Down the halogen group the molecules get larger and this step needs less energy, so the absorbed light moves from the violet end towards green, and the colour we see deepens: fluorine is pale yellow, chlorine yellow-green, bromine a red-brown liquid, and iodine violet-black crystals that give off violet vapour. Sulfur, another nonmetal, is bright yellow.",
-    "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell, ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga."
+    "h": "#oxygen&view=mass&level=core",
+    "en": "Now a trick: count by weighing, as a bank does with coins. An oxygen atom is 16 times as heavy as a hydrogen atom. So 16 grams of oxygen contain as many atoms as 1 gram of hydrogen, and as 12 grams of carbon. Take as many grams of any element as its relative atomic mass, and you always have the same number of atoms.",
+    "hu": "Most jön egy ügyes fogás: számolás méréssel, ahogy a bankban az érméket számolják. Egy oxigénatom 16-szor olyan nehéz, mint egy hidrogénatom. Ezért 16 gramm oxigénben ugyanannyi atom van, mint 1 gramm hidrogénben, vagy mint 12 gramm szénben. Vegyél bármelyik elemből annyi grammot, amennyi a relatív atomtömege, és mindig ugyanannyi atomod lesz."
    },
    {
-    "h": "#oxygen&view=look&t=77&level=core",
-    "en": "Cooled to −196 °C, the temperature of liquid nitrogen, most gases become liquids or solids. Liquid nitrogen is as clear as water, but liquid oxygen is pale blue: pairs of O₂ molecules that collide in the liquid absorb some yellow and red light together, and we see the blue that is left. Fluorine is a bright yellow liquid. Frozen radon glows by its own radiation; the next tour tells how.",
-    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk. A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról a következő túra szól."
+    "h": "#view=mass&level=core",
+    "en": "This number is about 602 000 000 000 000 000 000 000, or 6.02 × 10²³, and that many particles are one mole (mol). It is a counting word, like a dozen, only enormous: counting one per second, you would need over a million times the age of the Universe. Since 2019 the mole has been defined by a fixed number, 6.022 140 76 × 10²³.",
+    "hu": "Ez a szám nagyjából 602 000 000 000 000 000 000 000, vagyis 6,02 × 10²³, és ennyi részecske egy mól (jele: mol). Számnév, mint a tucat, csak óriási: ha másodpercenként egyet számolnál, a Világegyetem koránál több mint egymilliószor hosszabb időre volna szükséged. 2019 óta a mólt egy rögzített szám határozza meg: 6,022 140 76 × 10²³."
    },
    {
-    "h": "#sulfur&view=look&t=480&level=core",
-    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows thousands of times thicker and turns dark red. Drag the temperature slider between 390 and 540 K to watch it.",
-    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék sok ezerszer sűrűbben folyó lesz, és sötétvörösre színeződik. Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld."
+    "h": "#iron&view=mass&level=core",
+    "en": "The mass of one mole is the molar mass, in grams per mole. For an element, read the number on the tile: iron, 55.85 g/mol. For a compound, add up the atoms of the formula: water, H₂O, 2 × 1.0 + 16.0 = 18 g/mol, one good gulp. The amount is the mass divided by the molar mass: 36 g of water is 36 ÷ 18 = 2 mol.",
+    "hu": "Egy mól anyag tömege a moláris tömeg, gramm per mólban. Elemnél olvasd le a csempéről: a vasé 55,85 g/mol. Vegyületnél add össze a képletben szereplő atomokat: a vízé, a H₂O-é 2 × 1,0 + 16,0 = 18 g/mol, egy jó korty. Az anyagmennyiség a tömeg osztva a moláris tömeggel: 36 g víz 36 ÷ 18 = 2 mol."
    },
    {
-    "h": "#sodium&view=flame&level=core",
-    "en": "In a flame it works the other way round: atoms give light out instead of absorbing it. The heat lifts an electron to a higher energy level; when it falls back, the atom sends out light of one exact energy, and so of one exact colour. Each element has its own set of these lines, so the colour of a flame can show which metal is in a sample. Sodium's yellow, at 589 nm, is so strong that a trace of sodium hides the other colours.",
-    "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában. A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt."
+    "h": "#sodium&view=vol&level=core",
+    "en": "How much room does one mole take up? Divide the molar mass by the density. For sodium 22.99 g/mol ÷ 0.968 g/cm³ ≈ 23.8 cm³/mol: a cube with edges of almost 3 cm. This is the atomic volume shown on the tiles. Gases need far more room: one mole of any gas fills about 24 litres at room temperature and normal pressure, whichever gas it is.",
+    "hu": "Mennyi helyet foglal el egy mól? Oszd el a moláris tömeget a sűrűséggel. A nátriumnál 22,99 g/mol ÷ 0,968 g/cm³ ≈ 23,8 cm³/mol: ez egy majdnem 3 cm élű kocka. Ez a csempéken látható atomtérfogat. A gázok sokkal több helyet kérnek: egy mól gáz szobahőmérsékleten, normál nyomáson nagyjából 24 litert tölt ki, bármelyik gáz legyen is."
    },
    {
-    "h": "#potassium&view=flame&level=core",
-    "en": "Potassium colours the flame lilac; through cobalt-blue glass, which holds back sodium's yellow, it can be seen even beside sodium. Lithium and strontium give crimson, calcium brick red, barium pale green, and copper green, or blue with chloride. Some of these colours come from small molecules formed in the flame, such as CaOH or CuCl, not from free atoms. Fireworks use the same chemistry: strontium for red, barium for green, sodium for yellow and copper for blue.",
-    "hu": "A kálium fakóibolyára festi a lángot; kobaltkék üvegen át, amely visszatartja a nátrium sárgáját, nátrium mellett is látható. A lítium és a stroncium kárminvörös, a kalcium téglavörös, a bárium fakózöld, a réz zöld, kloriddal kék lángot ad. E színek egy részét nem szabad atomok, hanem a lángban képződő kis molekulák, például a CaOH vagy a CuCl adják. A tűzijáték ugyanezt használja: vöröshöz stronciumot, zöldhöz báriumot, sárgához nátriumot, kékhez rezet."
-   },
-   {
-    "h": "#copper&view=aq&level=core",
-    "en": "In water we are back to absorbed light. Many transition-metal ions are coloured because their d subshell is only partly filled. The water molecules around the ion split the d orbitals into two energy levels, and a d electron can jump the gap by absorbing visible light. Cu²⁺ absorbs orange and red light, so its solutions, such as copper(II) sulfate, look blue. Ions with no d electrons or a full d subshell, such as Na⁺, Mg²⁺, Al³⁺ and Zn²⁺, have no such jump and are colourless.",
-    "hu": "Vízben ismét az elnyelt fény számít. Sok átmenetifém-ion azért színes, mert a d-alhéja csak részben van betöltve. Az iont körülvevő vízmolekulák a d-pályákat két energiaszintre hasítják, és egy d-elektron látható fény elnyelésével átugorhatja a kettő közötti rést. A Cu²⁺ a narancs és a vörös fényt nyeli el, ezért oldatai, például a réz(II)-szulfát oldata, kéknek látszanak. Azoknak az ionoknak, amelyeknek nincs d-elektronjuk, vagy telített a d-alhéjuk, mint a Na⁺, a Mg²⁺, az Al³⁺ és a Zn²⁺, nincs ilyen ugrásuk, ezért színtelenek."
-   },
-   {
-    "h": "#iron&view=aq&level=core",
-    "en": "The colour depends on the charge of the ion and on what surrounds it. Fe²⁺ is pale green and Fe³⁺ yellow-brown, so a fresh iron(II) solution slowly turns yellow-brown in air as it is oxidised. Co²⁺ is pink in water but turns blue in concentrated hydrochloric acid, where chloride ions take the place of water and form [CoCl₄]²⁻. Silica gel drying agent with a cobalt indicator shows a similar change: blue when dry, pink when it has taken up water.",
-    "hu": "A szín függ az ion töltésétől és attól is, mi veszi körül. A Fe²⁺ fakózöld, a Fe³⁺ sárgásbarna, ezért egy frissen készült vas(II)-oldat levegőn lassan sárgásbarnává válik, ahogy oxidálódik. A Co²⁺ vízben rózsaszín, tömény sósavban viszont kék lesz, mert ott kloridionok lépnek a vízmolekulák helyére, és [CoCl₄]²⁻ keletkezik. A kobaltos jelzőanyagot tartalmazó szilikagél szárítószer hasonlóan változik: szárazon kék, vizet felvéve rózsaszín."
-   },
-   {
-    "h": "#manganese&view=aq&level=core",
-    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly: a trace of permanganate colours a whole beaker. When permanganate oxidises something in acid solution it turns into almost colourless Mn²⁺, so in a titration it shows its own end point (in neutral or alkaline solution brown MnO₂ forms instead); orange dichromate turns green as it becomes Cr³⁺.",
-    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés: nyomnyi permanganát egy egész főzőpoharat megfest. Amikor a permanganát savas oldatban oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot (semleges vagy lúgos oldatban barna MnO₂ keletkezik helyette); a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul."
+    "h": "#sodium&view=ie&level=core",
+    "en": "Energies are given per mole too. Pulling the outermost electron off a sodium atom takes a tiny energy; for one mole of atoms, 23 grams of sodium vapour, it adds up to 496 kilojoules, written 496 kJ/mol. That would heat about one and a half litres of water from 20 °C to boiling. In this view every value is of this kind.",
+    "hu": "Az energiát is egy mólra adjuk meg. Egyetlen nátriumatom legkülső elektronjának leszakításához parányi energia kell; egy mól atomnál, vagyis 23 gramm nátriumgőznél ez összesen 496 kilojoule, így írjuk: 496 kJ/mol. Ennyi energia nagyjából másfél liter vizet melegítene fel 20 °C-ról forrásig. Ebben a nézetben minden érték ilyen."
    }
   ],
   "qs": [
    {
     "q": {
-     "en": "Why is a copper(II) sulfate solution blue, while zinc sulfate solution is colourless?",
-     "hu": "Miért kék a réz(II)-szulfát oldata, és miért színtelen a cink-szulfáté?"
+     "en": "How many moles are 24 grams of carbon?",
+     "hu": "Hány mól 24 gramm szén?"
     },
     "a": {
-     "en": "Cu²⁺ has a partly filled d subshell (3d⁹): a d electron absorbs orange and red light, and we see the blue that is left. Zn²⁺ has a full d subshell (3d¹⁰), so no such jump is possible.",
-     "hu": "A Cu²⁺ d-alhéja részben betöltött (3d⁹): egy d-elektron elnyeli a narancs és a vörös fényt, és mi a megmaradó kéket látjuk. A Zn²⁺ d-alhéja telített (3d¹⁰), így ilyen ugrás nem lehetséges."
+     "en": "2: the molar mass of carbon is 12 g/mol, and 24 ÷ 12 = 2.",
+     "hu": "2: a szén moláris tömege 12 g/mol, és 24 ÷ 12 = 2."
     }
    },
    {
     "q": {
-     "en": "How can you see potassium's flame colour when sodium is also present?",
-     "hu": "Hogyan látható a kálium lángfestése, ha nátrium is van a mintában?"
+     "en": "Which holds more atoms, 1 gram of iron or 1 gram of gold?",
+     "hu": "Miben van több atom, 1 gramm vasban vagy 1 gramm aranyban?"
     },
     "a": {
-     "en": "Look through cobalt-blue glass: it holds back sodium's yellow and lets potassium's lilac through.",
-     "hu": "Kobaltkék üvegen át kell nézni: visszatartja a nátrium sárgáját, a kálium fakóibolya fényét pedig átengedi."
+     "en": "In the iron: an iron atom is lighter (56 against 197), so more of them make up a gram.",
+     "hu": "A vasban: a vasatom könnyebb (56 a 197-tel szemben), ezért több kell belőle egy grammhoz."
     }
    },
    {
     "q": {
-     "en": "How does a flame colour differ from the colour of a solution?",
-     "hu": "Miben különbözik a lángfestés a színes oldatok színétől?"
+     "en": "What is the molar mass of carbon dioxide, CO₂?",
+     "hu": "Mennyi a szén-dioxid, a CO₂ moláris tömege?"
     },
     "a": {
-     "en": "In a flame, hot atoms give out light at the energies of their electron jumps. A solution absorbs part of white light, and we see the rest.",
-     "hu": "A lángban a forró atomok kibocsátják a fényt, elektronugrásaik energiáján. Az oldat a fehér fény egy részét elnyeli, és mi a maradékot látjuk."
+     "en": "12 + 2 × 16 = 44 g/mol.",
+     "hu": "12 + 2 × 16 = 44 g/mol."
     }
    },
    {
     "q": {
-     "en": "Why does a permanganate titration in acid solution need no added indicator?",
-     "hu": "Miért nem kell külön indikátor a savas közegű permanganátos titráláshoz?"
+     "en": "What does “900 kJ/mol” mean for beryllium in the view of ionisation energy?",
+     "hu": "Mit jelent a berilliumnál a „900 kJ/mol” az Ionizációs energia nézetben?"
     },
     "a": {
-     "en": "In acid solution, purple permanganate turns into almost colourless Mn²⁺ as it reacts, so the first drop in excess leaves a lasting pale pink.",
-     "hu": "Savas közegben a lila permanganát reakció közben szinte színtelen Mn²⁺-ionná alakul, így az első fölöslegben lévő csepp maradandó halvány rózsaszínt ad."
+     "en": "That it takes 900 kilojoules to pull one electron off every atom in a mole of beryllium atoms in the gas.",
+     "hu": "Azt, hogy 900 kilojoule kell ahhoz, hogy egy mól gáz halmazállapotú berilliumatom mindegyikéről leszakítsunk egy-egy elektront."
     }
    }
   ]
  },
  {
   "lv": 2,
+  "th": "The order of the table",
   "en": "Shells and subshells: how do we know?",
   "hu": "Héjak és alhéjak: honnan tudjuk?",
   "pre": [
-   "How we came to know the atom"
+   "How we came to know the atom",
+   "How much is a mole?"
   ],
   "steps": [
    {
-    "h": "#sodium&view=flame&level=core",
-    "en": "The letters s, p, d and f are older than any picture of the atom. In the 1870s and 1880s George Liveing and James Dewar sorted the spectral lines of the alkali metals into series and called them principal, sharp and diffuse; in 1907 Arno Bergmann found a fourth, which became the fundamental series. When these series were later traced to the electron, their initials became the names of the subshells.",
-    "hu": "Az s, p, d és f betűk régebbiek bármilyen atommodellnél. Az 1870-es és 1880-as években George Liveing és James Dewar sorozatokba rendezte az alkálifémek színképvonalait, és ezeket főnek (principal), élesnek (sharp) és elmosódottnak (diffuse) nevezte; 1907-ben Arno Bergmann talált egy negyediket, amelyből az alapsorozat (fundamental) lett. Amikor e sorozatokat később az elektronhoz kötötték, a kezdőbetűik lettek az alhéjak nevei."
-   },
-   {
     "h": "#view=ie&level=core",
-    "en": "A second clue comes from the energy needed to pull the outermost electron off an atom, the first ionisation energy. If each shell were a single energy level, it would rise smoothly along a period as the nuclear charge grows. It mostly does, but not everywhere: look at the steps from beryllium to boron and from nitrogen to oxygen.",
-    "hu": "A második nyom abból jön, mennyi energia kell a legkülső elektron leszakításához: ez az első ionizációs energia. Ha minden héj egyetlen energiaszint volna, a periódus mentén a magtöltés növekedésével egyenletesen nőne. Többnyire nő is, de nem mindenütt: nézd meg a lépést a berilliumtól a bórig és a nitrogéntől az oxigénig."
+    "en": "The best clue comes from the energy needed to pull the outermost electron off an atom, the first ionisation energy, given for one mole of atoms. If each shell were a single energy level, it would rise smoothly along a period as the nuclear charge grows. It mostly does, but not everywhere: look at the steps from beryllium to boron and from nitrogen to oxygen.",
+    "hu": "A legjobb nyom abból jön, mennyi energia kell az atom legkülső elektronjának leszakításához: ez az első ionizációs energia, egy mól atomra megadva. Ha minden héj egyetlen energiaszint volna, a periódus mentén a magtöltés növekedésével egyenletesen nőne. Többnyire nő is, de nem mindenütt: nézd meg a lépést a berilliumtól a bórig és a nitrogéntől az oxigénig."
    },
    {
     "h": "#boron&view=ie&level=core",
@@ -815,14 +1091,19 @@ window.TOURS=[
     "hu": "A nitrogéntől (1402) az oxigénig (1314), és a foszfortól a kénig ismét visszaesik az energia. Egy p-alhéjon három hely van, és mindegyik két elektront fogad be. Az első három p-elektron külön-külön helyet foglal; a negyediknek már osztoznia kell egyen, és párja taszítása miatt könnyebb leszakítani. Az alhéjak tehát 2 (s), 6 (p), 10 (d) és 14 (f) elektront fogadnak be: egy, három, öt és hét kétszemélyes helyet."
    },
    {
-    "h": "#view=blk&level=core",
-    "en": "The theory followed the measurements. Bohr's circular orbits could not explain why some spectral lines are split into close pairs, so in 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell: the first form of subshells. Electrons do not really move on such paths, but the bookkeeping worked. In 1924 Edmund Stoner, from X-ray spectra and chemistry, gave the numbers 2; 2 + 6; 2 + 6 + 10 for the shells, and the chemist John David Main Smith reached a similar division independently, two years before Schrödinger's equation.",
-    "hu": "Az elmélet a mérések nyomában járt. Bohr körpályái nem magyarázták meg, miért hasad egyes színképvonal két közeli vonalra, ezért 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipszisen mozogjon: ez volt az alhéjak első formája. Ilyen pályán az elektronok valójában nem mozognak, de a nyilvántartás működött. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból felírta a héjakra a 2; 2 + 6; 2 + 6 + 10 számokat, és John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott, két évvel a Schrödinger-egyenlet előtt."
+    "h": "#sodium&view=flame&level=core",
+    "en": "The letters s, p, d and f come from another clue, the light of glowing atoms, and are older than any picture of the atom. In the 1870s and 1880s George Liveing and James Dewar sorted the spectral lines of the alkali metals into series and called them principal, sharp and diffuse; in 1907 Arno Bergmann found a fourth, which became the fundamental series. When these series were later traced to the electron, their initials became the names of the subshells.",
+    "hu": "Az s, p, d és f betűk egy másik nyomból, az izzó atomok fényéből származnak, és régebbiek bármilyen atommodellnél. Az 1870-es és 1880-as években George Liveing és James Dewar sorozatokba rendezte az alkálifémek színképvonalait, és ezeket főnek (principal), élesnek (sharp) és elmosódottnak (diffuse) nevezte; 1907-ben Arno Bergmann talált egy negyediket, amelyből az alapsorozat (fundamental) lett. Amikor e sorozatokat később az elektronhoz kötötték, a kezdőbetűik lettek az alhéjak nevei."
    },
    {
     "h": "#potassium&view=blk&level=core",
     "en": "The blocks of the table are the subshells: two columns of s, six of p, ten of d and fourteen of f. In atoms with many electrons the subshells of neighbouring shells overlap in energy. The 4s subshell lies below 3d, so potassium and calcium start the fourth period before the ten transition metals fill 3d. This is why the periods hold 2, 8, 8, 18, 18 and 32 elements.",
     "hu": "A táblázat mezői az alhéjak: két s-oszlop, hat p, tíz d és tizennégy f. A sok elektront tartalmazó atomokban a szomszédos héjak alhéjai energiában átfednek. A 4s-alhéj a 3d alatt van, ezért a kálium és a kalcium előbb kezdi a negyedik periódust, mint hogy a tíz átmenetifém betöltené a 3d-t. Ezért fér a periódusokba 2, 8, 8, 18, 18 és 32 elem."
+   },
+   {
+    "h": "#view=blk&level=core",
+    "en": "The theory followed the measurements. Bohr's circular orbits could not explain why some spectral lines are split into close pairs, so in 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell: the first form of subshells. Electrons do not really move on such paths, but the bookkeeping worked. In 1924 Edmund Stoner, from X-ray spectra and chemistry, gave the numbers 2; 2 + 6; 2 + 6 + 10 for the shells, and the chemist John David Main Smith reached a similar division independently, two years before Schrödinger's equation.",
+    "hu": "Az elmélet a mérések nyomában járt. Bohr körpályái nem magyarázták meg, miért hasad egyes színképvonal két közeli vonalra, ezért 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipszisen mozogjon: ez volt az alhéjak első formája. Ilyen pályán az elektronok valójában nem mozognak, de a nyilvántartás működött. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból felírta a héjakra a 2; 2 + 6; 2 + 6 + 10 számokat, és John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott, két évvel a Schrödinger-egyenlet előtt."
    },
    {
     "h": "#iron&view=blk&level=core",
@@ -831,16 +1112,6 @@ window.TOURS=[
    }
   ],
   "qs": [
-   {
-    "q": {
-     "en": "Where do the letters s, p, d and f come from?",
-     "hu": "Honnan származnak az s, p, d és f betűk?"
-    },
-    "a": {
-     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental.",
-     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap)."
-    }
-   },
    {
     "q": {
      "en": "Why is boron's first ionisation energy lower than beryllium's?",
@@ -870,11 +1141,22 @@ window.TOURS=[
      "en": "2, 6, 10 and 14: the widths of the s, p, d and f blocks.",
      "hu": "2, 6, 10 és 14: az s-, p-, d- és f-mező szélessége."
     }
+   },
+   {
+    "q": {
+     "en": "Where do the letters s, p, d and f come from?",
+     "hu": "Honnan származnak az s, p, d és f betűk?"
+    },
+    "a": {
+     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental.",
+     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap)."
+    }
    }
   ]
  },
  {
   "lv": 2,
+  "th": "The order of the table",
   "en": "Why the table has this shape",
   "hu": "Miért ilyen alakú a táblázat?",
   "pre": [
@@ -893,8 +1175,8 @@ window.TOURS=[
    },
    {
     "h": "#view=ie&level=core",
-    "en": "How do we know that each row really is a new shell? From the energy needed to pull one electron off a free atom in its ground state: its first ionisation energy. The more tightly an atom holds its outermost electron, the higher this energy. It is low at the left, at the alkali metals, and high at the top right, at the noble gases. Helium holds on hardest of all.",
-    "hu": "Honnan tudjuk, hogy minden sor valóban új héj? Abból, mennyi energia kell ahhoz, hogy egy alapállapotú, szabad atomról egy elektront leszakítsunk: ez az első ionizációs energia. Minél erősebben tartja az atom a legkülső elektronját, annál nagyobb ez az energia. Bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy. A hélium ragaszkodik a legjobban."
+    "en": "How do we know that each row really is a new shell? From the first ionisation energy, which you met in the tour “Shells and subshells: how do we know?”. The more tightly an atom holds its outermost electron, the higher it is: low at the left, at the alkali metals, and high at the top right, at the noble gases. Helium holds on hardest of all.",
+    "hu": "Honnan tudjuk, hogy minden sor valóban új héj? Az első ionizációs energiából, amelyet a „Héjak és alhéjak: honnan tudjuk?” túrában ismertél meg. Minél erősebben tartja az atom a legkülső elektronját, annál nagyobb: bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy. A hélium ragaszkodik a legjobban."
    },
    {
     "h": "#view=scat&level=core&question=11",
@@ -972,6 +1254,600 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "The order of the table",
+  "en": "Atoms large and small",
+  "hu": "Nagy és kicsi atomok",
+  "pre": [
+   "How much is a mole?",
+   "Shells and subshells: how do we know?"
+  ],
+  "steps": [
+   {
+    "h": "#view=rad&level=core",
+    "en": "An atom has no sharp edge, so its size is measured from its neighbours. The covalent radius is half the distance between two atoms joined by a single bond. Atoms shrink from left to right, because the nucleus gains protons and pulls the same shell closer, and they grow down a column, because each row adds a shell.",
+    "hu": "Az atomnak nincs éles széle, ezért a méretét a szomszédaihoz mérik. A kovalens sugár két, egyszeres kötéssel összekapcsolt atom távolságának a fele. Az atomok balról jobbra zsugorodnak, mert az atommagban nő a protonok száma, és közelebb húzza ugyanazt a héjat, lefelé egy oszlopban pedig nőnek, mert minden sor egy héjjal többet ad."
+   },
+   {
+    "h": "#caesium&view=rad&level=core",
+    "en": "So the largest atoms are at the bottom left: caesium (244 pm) and francium. The smallest is helium, at the top right, followed by hydrogen. One picometre (pm) is a billionth of a millimetre.",
+    "hu": "Ezért a legnagyobb atomok a bal alsó sarokban vannak: a cézium (244 pm) és a francium. A legkisebb a jobb felső sarokban álló hélium, utána a hidrogén. Egy pikométer (pm) a milliméter milliárdod része."
+   },
+   {
+    "h": "#view=scat&level=core&question=2",
+    "en": "The space one mole of atoms takes up in the solid, the atomic volume, tells about size too. Lothar Meyer worked it out in 1870 by dividing each atomic weight by the density, as in the tour on the mole, and plotted it against atomic weight; here the axis is the atomic number. It rises and falls in waves, with an alkali metal on each peak: the repetition is visible at a glance.",
+    "hu": "A méretről az is árulkodik, mekkora helyet foglal el egy mól atom a szilárd anyagban: ez az atomtérfogat. Lothar Meyer 1870-ben úgy számolta ki, hogy az atomtömeget elosztotta a sűrűséggel, ahogy a mólról szóló túrában láttad, és az atomtömeg függvényében ábrázolta; itt a vízszintes tengelyen a rendszám van. Hullámzik, minden csúcson egy alkálifémmel: az ismétlődés egy pillantással látszik."
+   },
+   {
+    "h": "#view=scat&level=core&question=4",
+    "en": "Size matters for chemistry: in a large atom the outer electron is far from the nucleus and shielded by inner shells, so it leaves easily. Large atoms have a low ionisation energy.",
+    "hu": "A méret számít a kémiában: egy nagy atomban a külső elektron messze van az atommagtól, és a belső héjak árnyékolják, ezért könnyen távozik. A nagy atomok ionizációs energiája kicsi."
+   },
+   {
+    "h": "#beryllium&view=en&level=core",
+    "en": "One step to the right makes atoms smaller and more electronegative, one step down larger and less so. Going diagonally, the two roughly cancel, so some diagonal neighbours resemble each other in some respects: lithium and magnesium, beryllium and aluminium, boron and silicon. Their electronegativities are close (0.98 and 1.31, 1.57 and 1.61, 2.04 and 1.90). Lithium and magnesium both form nitrides when they burn in air; the oxides of beryllium and aluminium both react with acids and with strong bases, which is called amphoteric behaviour; boron and silicon both form acidic oxides and glassy networks, as in borosilicate glass.",
+    "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok bizonyos tekintetben hasonlítanak egymásra: a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja savakkal és erős bázisokkal is reagál, ezt nevezzük amfoter viselkedésnek; a bór és a szilícium savas oxidot és üvegszerű hálózatot alkot, például a boroszilikát üvegben."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why do atoms get smaller from left to right across a row?",
+     "hu": "Miért lesznek kisebbek az atomok egy soron belül balról jobbra?"
+    },
+    "a": {
+     "en": "The nucleus gains protons while the electrons stay in the same shell, so it pulls them closer.",
+     "hu": "Az atommagban nő a protonok száma, az elektronok viszont ugyanazon a héjon maradnak, ezért közelebb húzza őket."
+    }
+   },
+   {
+    "q": {
+     "en": "Where in the table are the largest atoms, and why?",
+     "hu": "Hol vannak a táblázatban a legnagyobb atomok, és miért?"
+    },
+    "a": {
+     "en": "At the bottom left: many shells, and few protons compared with the noble gas at the end of the row to pull the outer one in.",
+     "hu": "A bal alsó sarokban: sok héjuk van, és a sor végén álló nemesgázhoz képest kevés protonjuk húzza a külsőt."
+    }
+   },
+   {
+    "q": {
+     "en": "Beryllium and aluminium are diagonal neighbours. In what do they resemble each other?",
+     "hu": "A berillium és az alumínium átlós szomszédok. Miben hasonlítanak?"
+    },
+    "a": {
+     "en": "Their electronegativities are close (1.57 and 1.61), and the oxides of both react with acids and with strong bases.",
+     "hu": "Az elektronegativitásuk közeli (1,57 és 1,61), és mindkettő oxidja reagál savakkal és erős bázisokkal is."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Reactions",
+  "en": "Oxidation states",
+  "hu": "Oxidációs számok",
+  "pre": [
+   "Ions: atoms with a charge",
+   "Chemical bonds"
+  ],
+  "steps": [
+   {
+    "h": "#view=ox&level=core",
+    "en": "When atoms bond, electrons shift towards the atom that pulls harder. The oxidation state is a bookkeeping number that counts this as if the shift were complete: both electrons of a bond go to the atom that pulls harder (fluorine pulls hardest, oxygen next), and identical atoms share them equally. An atom that gives electrons away counts +, one that takes them −. The tiles show the common states of each element.",
+    "hu": "Amikor az atomok kötést alkotnak, az elektronok az erősebben húzó atom felé tolódnak. Az oxidációs szám olyan könyvelés, amely ezt úgy számolja, mintha az eltolódás teljes lenne: a kötés mindkét elektronja az erősebben húzó atomhoz kerül (a fluor húz a legerősebben, utána az oxigén), azonos atomok pedig egyenlően osztoznak. Az elektront leadó atom +, a felvevő − előjelet kap. A csempék az egyes elemek gyakori oxidációs számait mutatják."
+   },
+   {
+    "h": "#sulfur&view=ox&level=core",
+    "en": "Four rules are enough for most formulas. 1. In a pure element every atom is 0. 2. In a simple ion it equals the charge: +2 in Fe²⁺. 3. In compounds hydrogen is usually +1, oxygen usually −2, fluorine always −1. 4. The sum equals the charge of the whole: 0 for a molecule. So in SO₂ two oxygens count −4, and sulfur has to be +4. (Exceptions exist: in hydrogen peroxide, H₂O₂, oxygen is −1.)",
+    "hu": "A legtöbb képlethez elég négy szabály. 1. Tiszta elemben minden atomé 0. 2. Egyszerű ionban a töltéssel egyenlő: a Fe²⁺-ban +2. 3. Vegyületben a hidrogéné többnyire +1, az oxigéné többnyire −2, a fluoré mindig −1. 4. Az összeg az egész töltésével egyenlő: molekulánál 0. Az SO₂-ban a két oxigén −4-et ér, a kéné ezért +4. (Vannak kivételek: a hidrogén-peroxidban, a H₂O₂-ban az oxigéné −1.)"
+   },
+   {
+    "h": "#sulfur&view=ox&level=core",
+    "en": "Sulfur climbs the whole ladder from −2 to +6. It is −2 in hydrogen sulfide, H₂S, the gas that smells of rotten eggs; 0 in sulfur itself; +4 in sulfur dioxide, SO₂; and +6 in sulfuric acid, H₂SO₄. Tap a highlighted number in the panel for an example compound.",
+    "hu": "A kén a teljes létrát bejárja −2-től +6-ig. A kén-hidrogénben, a záptojásszagú H₂S-ben −2, magában a kénben 0, a kén-dioxidban, az SO₂-ban +4, a kénsavban, a H₂SO₄-ben +6. Egy példavegyületért koppints a panel valamelyik kiemelt számára.",
+    "sec": "oxid",
+    "act": "#ox6"
+   },
+   {
+    "h": "#nitrogen&view=ox&level=core",
+    "en": "Nitrogen spans an equally wide range, from −3 to +5: −3 in ammonia, NH₃; 0 in the nitrogen of the air, N₂; +2 in nitrogen monoxide, NO; +4 in the brown gas nitrogen dioxide, NO₂; and +5 in nitric acid, HNO₃. In laughing gas, N₂O, the two nitrogen atoms together are +2, an average of +1 each.",
+    "hu": "A nitrogén oxidációs számai ugyanilyen széles tartományt fognak át, −3-tól +5-ig: az ammóniában, az NH₃-ban −3, a levegő nitrogénjében, az N₂-ben 0, a nitrogén-monoxidban, az NO-ban +2, a barna nitrogén-dioxidban, az NO₂-ben +4, a salétromsavban, a HNO₃-ban +5. A kéjgázban, az N₂O-ban a két nitrogénatom oxidációs számának összege +2, átlagosan tehát +1.",
+    "sec": "oxid",
+    "act": "#ox5"
+   },
+   {
+    "h": "#manganese&view=ox&level=core",
+    "en": "Manganese has many states, from +2 in its pale pink salts to +7 in purple permanganate. The panel has scrolled to its Oxidation section and opened +7: the card lists compounds in that state and draws their structure, with the manganese atoms marked. Point at or tap the other numbers to compare.",
+    "hu": "A mangánnak sok oxidációs száma van, a halvány rózsaszín sóiban +2-től a lila permanganátban +7-ig. A panel az Oxidáció részhez görgetett, és megnyitotta a +7-et: a kártya felsorolja az ilyen oxidációs számú vegyületeket, és felrajzolja a szerkezetüket, a mangánatomokat kiemelve. Mutass rá vagy koppints a többi számra is, és hasonlítsd össze őket.",
+    "sec": "oxid",
+    "act": "#ox7"
+   },
+   {
+    "h": "#iron&view=ox&level=core",
+    "en": "An oxidation state belongs to a single atom and is usually a whole number. Sometimes a formula seems to give a fraction: in magnetite, Fe₃O₄, the four oxygens count −8, so iron is +8/3 on average. Formally one iron is +2 and two are +3; the average hides the difference. (In the real crystal some electrons hop between iron atoms, so the formal states are a model.) The example opened here is a compound in which iron is +3.",
+    "hu": "Az oxidációs szám egyetlen atomhoz tartozik, és rendszerint egész szám. Néha egy képlet törtet ad: a magnetitben, a Fe₃O₄-ben a négy oxigén −8-at ér, így a vas átlagosan +8/3. Formálisan egy vas +2-es, kettő pedig +3-as; az átlag eltakarja a különbséget. (A valódi kristályban egyes elektronok vasatomok között ugrálnak, így a formális oxidációs számok modellt írnak le.) Az itt megnyitott példa olyan vegyület, amelyben a vas +3-as.",
+    "sec": "oxid",
+    "act": "#ox3"
+   },
+   {
+    "h": "#view=scat&level=core&question=13",
+    "en": "Valence electrons are the ones an atom can use for bonding; here they are counted from the group. Can an element give all of them away? Up to group 8 or 9 often yes, and the dots sit on the dashed line. After that the inner electrons hold on.",
+    "hu": "A vegyértékelektronok azok, amelyeket egy atom kötésre használhat; itt a csoport alapján számoljuk őket. Odaadhatja-e egy elem mindet? A 8. vagy 9. csoportig gyakran igen, a pontok a szaggatott vonalon ülnek. Azután a belső elektronok már ragaszkodnak a helyükhöz."
+   },
+   {
+    "h": "#view=scat&level=core&question=15",
+    "en": "Against atomic number the highest oxidation state rises and falls in waves, one wave per period. This is periodicity again, seen through chemistry.",
+    "hu": "A rendszám függvényében a legmagasabb oxidációs szám hullámokban emelkedik és esik, periódusonként egy hullámmal. Ez megint a periodicitás, ezúttal a kémia szemüvegén át."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "In sulfuric acid, H₂SO₄, hydrogen is +1 and oxygen −2. What is sulfur?",
+     "hu": "A kénsavban, a H₂SO₄-ben a hidrogén +1, az oxigén −2. Mennyi a kéné?"
+    },
+    "a": {
+     "en": "+6, its highest state: two hydrogens and four oxygens add up to −6, and the molecule is neutral. It matches sulfur's six outer electrons.",
+     "hu": "+6, a legmagasabb oxidációs száma: a két hidrogén és a négy oxigén összesen −6, a molekula pedig semleges. Ez megegyezik a kén hat külső elektronjával."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the oxidation state of oxygen in water?",
+     "hu": "Mennyi az oxigén oxidációs száma a vízben?"
+    },
+    "a": {
+     "en": "−2: oxygen pulls harder than hydrogen, so both bonding pairs are counted for oxygen, and each hydrogen is +1.",
+     "hu": "−2: az oxigén erősebben húz, mint a hidrogén, ezért mindkét kötő elektronpárt neki számoljuk, és mindkét hidrogén +1."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does fluorine never have a positive oxidation state?",
+     "hu": "Miért nincs a fluornak soha pozitív oxidációs száma?"
+    },
+    "a": {
+     "en": "It pulls on electrons harder than any other element, so it never gives them away.",
+     "hu": "Minden más elemnél erősebben húzza az elektronokat, ezért soha nem adja le őket."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the average oxidation state of iron in Fe₃O₄, and how is it split formally?",
+     "hu": "Mennyi a vas átlagos oxidációs száma a Fe₃O₄-ben, és hogyan oszlik meg formálisan?"
+    },
+    "a": {
+     "en": "+8/3 on average. Formally one iron is +2 and two are +3.",
+     "hu": "Átlagosan +8/3. Formálisan egy vas +2-es, kettő +3-as."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the oxidation state of sulfur in SO₂ and in H₂S?",
+     "hu": "Mennyi a kén oxidációs száma az SO₂-ban és a H₂S-ben?"
+    },
+    "a": {
+     "en": "+4 in SO₂ (two oxygens count −4) and −2 in H₂S (two hydrogens count +2).",
+     "hu": "Az SO₂-ban +4 (a két oxigén −4-et ér), a H₂S-ben −2 (a két hidrogén +2-t ér)."
+    }
+   },
+   {
+    "q": {
+     "en": "Which compound in this tour contains nitrogen at +5?",
+     "hu": "A túrán bemutatott vegyületek közül melyikben +5 a nitrogén oxidációs száma?"
+    },
+    "a": {
+     "en": "Nitric acid, HNO₃.",
+     "hu": "A salétromsavban, a HNO₃-ban."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Reactions",
+  "en": "Acids, bases and the amphoteric staircase",
+  "hu": "Savak, bázisok és az amfoter lépcső",
+  "pre": [
+   "Ions: atoms with a charge",
+   "Oxidation states"
+  ],
+  "steps": [
+   {
+    "h": "#chlorine&view=oxa&level=core",
+    "en": "First, what is an acid? A substance that gives hydrogen ions, H⁺, away: single protons, which a water molecule takes up. Hydrogen chloride does this in water: HCl + H₂O → H₃O⁺ + Cl⁻; the solution is hydrochloric acid. A base takes up H⁺. Ammonia does: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Sodium hydroxide brings its OH⁻ ions along ready-made.",
+    "hu": "Először is: mi a sav? Olyan anyag, amely hidrogéniont, H⁺-t ad le: ez egyetlen proton, amelyet egy vízmolekula vesz át. A hidrogén-klorid vízben ezt teszi: HCl + H₂O → H₃O⁺ + Cl⁻; az oldat a sósav. A bázis H⁺-t vesz fel. Ilyen az ammónia: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. A nátrium-hidroxid készen hozza magával az OH⁻-ionjait."
+   },
+   {
+    "h": "#hydrogen&view=oxa&level=core",
+    "en": "The pH tells how acidic a solution is. Pure water is neutral at pH 7 (at 25 °C); below that a solution is acidic, above it basic. Each step of 1 means ten times as many H₃O⁺ ions: lemon juice, near pH 2, has about 100 000 times as many as water. When an acid and a base meet, H₃O⁺ and OH⁻ form water, and a salt is left: this is neutralisation. Strong acids and bases burn skin and eyes.",
+    "hu": "Azt, hogy mennyire savas egy oldat, a pH mutatja. A tiszta víz pH-ja 7, ez semleges (25 °C-on); ez alatt az oldat savas, fölötte lúgos. Minden 1-es lépés tízszer annyi H₃O⁺-iont jelent: a 2 körüli pH-jú citromlében nagyjából százezerszer annyi van, mint a vízben. Ha egy sav és egy bázis találkozik, a H₃O⁺ és az OH⁻ vízzé alakul, és só marad: ez a közömbösítés. Az erős savak és lúgok marják a bőrt és a szemet."
+   },
+   {
+    "h": "#view=oxa&level=core",
+    "en": "Most elements combine with oxygen, and how the oxide behaves follows the table. Many metal oxides are basic: sodium oxide gives sodium hydroxide with water, a strong base (Na₂O + H₂O → 2 NaOH). Many nonmetal oxides are acidic: sulfur trioxide gives sulfuric acid (SO₃ + H₂O → H₂SO₄). Some oxides, such as silicon dioxide, do not react with water; for them we look at how they react with acids or bases. Blue marks basic, red acidic.",
+    "hu": "A legtöbb elem egyesül az oxigénnel, és hogy az oxid hogyan viselkedik, az a táblázatot követi. Sok fémoxid bázikus: a nátrium-oxid vízzel nátrium-hidroxidot, erős bázist ad (Na₂O + H₂O → 2 NaOH). Sok nemfém-oxid savas: a kén-trioxid vízzel kénsavat ad (SO₃ + H₂O → H₂SO₄). Egyes oxidok, például a szilícium-dioxid, vízzel nem reagálnak; ezeknél azt vizsgáljuk, hogyan reagálnak savakkal vagy bázisokkal. A kék a bázikus, a piros a savas jelleget jelöli."
+   },
+   {
+    "h": "#sodium&view=oxa&level=core",
+    "en": "Walk along period 3 from left to right. Na₂O is basic; MgO is basic too and reacts slowly with water, forming magnesium hydroxide, Mg(OH)₂. Al₂O₃ is amphoteric, meaning that it reacts with both acids and bases. SiO₂, P₄O₁₀, SO₃ and Cl₂O₇ are acidic. As the elements become less metallic, their oxides turn from basic to acidic.",
+    "hu": "Haladj végig a 3. perióduson balról jobbra. A Na₂O bázikus; az MgO is bázikus, vízzel lassan reagál, és magnézium-hidroxid, Mg(OH)₂ keletkezik. Az Al₂O₃ amfoter, vagyis savakkal és bázisokkal is reagál. Az SiO₂, a P₄O₁₀, az SO₃ és a Cl₂O₇ savas. Ahogy az elemek egyre kevésbé fémesek, oxidjaik bázikusból savassá válnak."
+   },
+   {
+    "h": "#aluminium&view=oxa&level=core",
+    "en": "Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and reacts with hot concentrated sodium hydroxide solution, giving aluminate ions, [Al(OH)₄]⁻. (Strongly heated oxide, like the mineral corundum, hardly dissolves in either.) Zinc oxide behaves the same way and forms zincate ions, [Zn(OH)₄]²⁻. The elements with amphoteric oxides form a rough band across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
+    "hu": "Az alumínium-oxid sósavban alumínium-kloriddá oldódik, forró, tömény nátrium-hidroxid-oldattal pedig aluminátionokat, [Al(OH)₄]⁻ képez. (Az erősen kihevített oxid, akárcsak a korund ásvány, egyikben sem igen oldódik.) A cink-oxid ugyanígy viselkedik, belőle cinkátionok, [Zn(OH)₄]²⁻ keletkeznek. Az amfoter oxidú elemek nagyjából egy sávot rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon."
+   },
+   {
+    "h": "#chromium&view=oxa&level=core",
+    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water CrO₃ gives chromic acid. Manganese goes the same way, up to Mn₂O₇ (+7). For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
+    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad. A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7). Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok."
+   },
+   {
+    "h": "#carbon&view=oxa&level=core",
+    "en": "A few oxides, such as carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O), normally show neither acidic nor basic behaviour in water. Water itself can do both: it gives H⁺ to ammonia and takes it from hydrogen chloride. Of the noble gases, xenon forms several oxides, including the explosive XeO₃ and XeO₄; the lighter noble gases form none under ordinary conditions.",
+    "hu": "Néhány oxid, például a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O) vízben általában sem savas, sem bázikus jelleget nem mutat. Maga a víz mindkettőre képes: az ammóniának H⁺-t ad, a hidrogén-kloridtól átveszi. A nemesgázok közül a xenonnak több oxidja is van, köztük a robbanékony XeO₃ és XeO₄; a könnyebb nemesgázok szokásos körülmények között nem képeznek oxidot."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "In HCl + H₂O → H₃O⁺ + Cl⁻, which is the acid and which the base?",
+     "hu": "A HCl + H₂O → H₃O⁺ + Cl⁻ folyamatban melyik a sav, és melyik a bázis?"
+    },
+    "a": {
+     "en": "HCl gives the H⁺, so it is the acid; water takes it, so here it is the base.",
+     "hu": "A HCl adja a H⁺-t, tehát ő a sav; a víz felveszi, tehát itt ő a bázis."
+    }
+   },
+   {
+    "q": {
+     "en": "One solution has pH 3, another pH 5. Which is more acidic, and by how much?",
+     "hu": "Az egyik oldat pH-ja 3, a másiké 5. Melyik savasabb, és mennyivel?"
+    },
+    "a": {
+     "en": "The one with pH 3: it has 10 × 10 = 100 times as many H₃O⁺ ions in the same volume.",
+     "hu": "A 3-as pH-jú: ugyanakkora térfogatában 10 × 10 = 100-szor annyi H₃O⁺-ion van."
+    }
+   },
+   {
+    "q": {
+     "en": "Which oxide gives sulfuric acid with water, and which slowly forms Mg(OH)₂?",
+     "hu": "Melyik oxidból lesz vízzel kénsav, és melyikből képződik lassan Mg(OH)₂?"
+    },
+    "a": {
+     "en": "SO₃ gives the acid, so it is acidic; MgO gives the hydroxide, so it is basic.",
+     "hu": "Az SO₃-ból kénsav lesz, tehát savas; az MgO-ból magnézium-hidroxid, tehát bázikus."
+    }
+   },
+   {
+    "q": {
+     "en": "What happens when aluminium oxide is heated with concentrated sodium hydroxide solution?",
+     "hu": "Mi történik, ha az alumínium-oxidot tömény nátrium-hidroxid-oldattal melegítjük?"
+    },
+    "a": {
+     "en": "It reacts to form soluble aluminate, because aluminium oxide is amphoteric.",
+     "hu": "Oldható aluminát keletkezik, mert az alumínium-oxid amfoter."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is CrO₃ acidic but CrO basic?",
+     "hu": "Miért savas a CrO₃, és miért bázikus a CrO?"
+    },
+    "a": {
+     "en": "In CrO₃ chromium has oxidation number +6, in CrO +2. At +6 it draws electron density away from the oxygens more strongly, so they are less able to accept a proton, and the oxide behaves like a nonmetal's.",
+     "hu": "A króm oxidációs száma a CrO₃-ban +6, a CrO-ban +2. +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, így azok nehezebben vesznek fel protont, és az oxid úgy viselkedik, mint egy nemfémé."
+    }
+   },
+   {
+    "q": {
+     "en": "Name an oxide that is neither acidic nor basic.",
+     "hu": "Mondj egy oxidot, amely sem savas, sem bázikus!"
+    },
+    "a": {
+     "en": "Carbon monoxide (or nitrogen monoxide, or laughing gas).",
+     "hu": "A szén-monoxid (vagy a nitrogén-monoxid, vagy a kéjgáz)."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Reactions",
+  "en": "Who gives, who takes: the activity series",
+  "hu": "Ki ad, ki kap: az aktivitási sor",
+  "pre": [
+   "Oxidation states",
+   "Acids, bases and the amphoteric staircase"
+  ],
+  "steps": [
+   {
+    "h": "#zinc&view=redox&level=core",
+    "en": "Put a strip of zinc into blue copper(II) sulfate solution, and red-brown copper settles on it while the blue fades. Electrons have changed hands: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. Copper ions take them up: this is reduction. One never happens without the other; together they are a redox reaction.",
+    "hu": "Tegyél egy cinklemezt kék réz(II)-szulfát-oldatba: vörösbarna réz válik ki rajta, és a kék szín elhalványul. Elektronok cseréltek gazdát: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézionok felveszik őket: ez a redukció. Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció.",
+    "sec": "redox"
+   },
+   {
+    "h": "#copper&view=redox&level=core",
+    "en": "The reverse does not happen: copper stays unchanged in zinc sulfate. Compare the metals in pairs like this, and you can line them up. This is the activity series, shown in the panel: potassium, calcium, sodium, magnesium, aluminium, zinc, iron … copper, silver, gold. A metal gives electrons to the ions of those standing after it and so pushes them out of their dissolved salts.",
+    "hu": "Fordítva nem megy: a réz a cink-szulfát oldatában változatlan marad. Hasonlítsd össze így páronként a fémeket, és sorba állíthatod őket. Ez az aktivitási sor, a panel is mutatja: kálium, kalcium, nátrium, magnézium, alumínium, cink, vas … réz, ezüst, arany. A fém elektront ad az utána állók ionjainak, és így kiszorítja őket az oldott sóikból.",
+    "sec": "redox"
+   },
+   {
+    "h": "#sodium&view=redox&level=core",
+    "en": "Hydrogen has a place in the series too, because the H⁺ ions of water and acids can also take electrons. Potassium, calcium and sodium react even with cold water, sodium and potassium violently. Zinc and iron, before hydrogen, release hydrogen gas from dilute hydrochloric acid; lead hardly does, because a poorly soluble layer soon covers it. Copper, silver and gold stand after hydrogen, and hydrochloric acid does not dissolve them.",
+    "hu": "A hidrogénnek is van helye a sorban, mert a víz és a savak H⁺-ionjai is felvehetnek elektront. A kálium, a kalcium és a nátrium már hideg vízzel is reagál, a nátrium és a kálium hevesen. A hidrogén előtt álló cink és vas híg sósavból hidrogéngázt fejleszt; az ólom alig, mert hamar rosszul oldódó réteg vonja be. A réz, az ezüst és az arany a hidrogén után áll, a sósav nem oldja őket.",
+    "sec": "redox"
+   },
+   {
+    "h": "#aluminium&view=redox&level=core",
+    "en": "The series is a rough guide to how hard it is to win a metal from its ore. Gold, at the end, is found as metal. Iron is made in the blast furnace, where carbon monoxide made from coke takes the oxygen away from the ore. Aluminium holds oxygen so tightly that this does not pay: it is made with electricity from molten material, which takes a great deal of energy. In the air a thin, tough oxide skin protects aluminium.",
+    "hu": "A sor durva támpontot ad arról is, milyen nehéz egy fémet kinyerni az ércéből. A sor végén álló arany fémként is előfordul. A vasat nagyolvasztóban állítják elő, ahol a kokszból képződő szén-monoxid vonja el az érc oxigénjét. Az alumínium olyan erősen köti az oxigént, hogy ez nála nem kifizetődő: olvadékból, elektromos árammal gyártják, ami nagyon sok energiát igényel. Levegőn vékony, ellenálló oxidréteg védi az alumíniumot.",
+    "sec": "redox"
+   },
+   {
+    "h": "#iron&view=redox&level=core",
+    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc stands before iron, so where the coating is scratched and wet, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Food cans are coated with tin. Tin stands after iron: a whole layer shields the iron, but at a scratch the iron is the one that gives up electrons, and it can rust even faster.",
+    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink a vas előtt áll, ezért ahol a bevonat megsérül és nedves lesz, a cink adja le előbb az elektronjait, a vas ép marad: a cink feláldozza magát. A konzervdobozt ón borítja. Az ón a vas után áll: az ép réteg véd, de egy karcolásnál a vas adja le az elektronokat, és még gyorsabban rozsdásodhat.",
+    "sec": "redox"
+   },
+   {
+    "h": "#chlorine&view=redox&level=core",
+    "en": "The halogens make a series of their own, for taking electrons: fluorine, chlorine, bromine, iodine. A halogen higher up pushes the lower ones out of their salts. Chlorine water turns potassium bromide solution yellow-brown with bromine: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂. From potassium iodide it frees iodine, which turns starch blue-black. The reverse does not happen. Chlorine and bromine are poisonous.",
+    "hu": "A halogének saját sort alkotnak, az elektronfelvétel szerint: fluor, klór, bróm, jód. A feljebb álló halogén kiszorítja az alatta lévőket a sóikból. A klóros víz sárgásbarnára színezi a kálium-bromid oldatát, mert bróm szabadul fel: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂. Kálium-jodidból jódot tesz szabaddá, amely a keményítőt kékesfeketére festi. Fordítva ez nem történik meg. A klór és a bróm mérgező.",
+    "sec": "redox"
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "In Zn + Cu²⁺ → Zn²⁺ + Cu, what is oxidised and what is reduced?",
+     "hu": "A Zn + Cu²⁺ → Zn²⁺ + Cu folyamatban mi oxidálódik, és mi redukálódik?"
+    },
+    "a": {
+     "en": "Zinc is oxidised: it gives two electrons away. The copper ion is reduced: it takes them up.",
+     "hu": "A cink oxidálódik: két elektront ad le. A rézion redukálódik: felveszi őket."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does zinc dissolve in hydrochloric acid but copper does not?",
+     "hu": "Miért oldódik a cink sósavban, a réz pedig miért nem?"
+    },
+    "a": {
+     "en": "Zinc stands before hydrogen in the series and gives its electrons to the H⁺ ions; copper stands after it and does not.",
+     "hu": "A cink a hidrogén előtt áll a sorban, és átadja az elektronjait a H⁺-ionoknak; a réz mögötte áll, ezért nem."
+    }
+   },
+   {
+    "q": {
+     "en": "Which of these release hydrogen from dilute hydrochloric acid: magnesium, iron, copper, silver?",
+     "hu": "Melyek fejlesztenek hidrogént híg sósavból: magnézium, vas, réz, ezüst?"
+    },
+    "a": {
+     "en": "Magnesium and iron: they stand before hydrogen.",
+     "hu": "A magnézium és a vas: ők a hidrogén előtt állnak."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is aluminium not made in a blast furnace, like iron?",
+     "hu": "Miért nem nagyolvasztóban állítják elő az alumíniumot, mint a vasat?"
+    },
+    "a": {
+     "en": "Aluminium oxide is so stable that carbon cannot reduce it economically in an ordinary furnace. Aluminium is made by electrolysis of alumina dissolved in molten cryolite.",
+     "hu": "Az alumínium-oxid olyan stabil, hogy közönséges kohóban szénnel nem lehet gazdaságosan redukálni. Az alumíniumot olvadt kriolitban oldott timföld elektrolízisével állítják elő."
+    }
+   },
+   {
+    "q": {
+     "en": "Will bromine free iodine from potassium iodide solution? And iodine bromine from potassium bromide?",
+     "hu": "Kiszorítja-e a bróm a jódot a kálium-jodid-oldatból? És a jód a brómot a kálium-bromidból?"
+    },
+    "a": {
+     "en": "Bromine frees iodine, because it stands above it in the group; iodine cannot free bromine.",
+     "hu": "A bróm kiszorítja a jódot, mert fölötte áll a csoportban; a jód a brómot nem."
+    }
+   },
+   {
+    "q": {
+     "en": "Does a scratched tin coating protect iron? And a scratched zinc coating?",
+     "hu": "Megvédi-e a vasat a megkarcolt ónbevonat? És a megkarcolt cinkbevonat?"
+    },
+    "a": {
+     "en": "Zinc does: it stands before iron and gives up its electrons in its place. Tin does not: it stands after iron, so at a scratch the iron corrodes.",
+     "hu": "A cink igen: a vas előtt áll, és helyette adja le az elektronjait. Az ón nem: a vas után áll, így a karcolásnál a vas korrodál."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Light, nucleus, history",
+  "en": "Colours in the chemistry of the elements",
+  "hu": "Színek az elemek kémiájában",
+  "pre": [
+   "Chemical bonds",
+   "How we came to know the atom"
+  ],
+  "steps": [
+   {
+    "h": "#copper&view=look&t=298&level=core",
+    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow. Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint. Gold's colour is fully explained only at the university level, in the tour on heavy atoms.",
+    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga. A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú. Az arany színét teljesen csak egyetemi szinten, a nehéz atomokról szóló túrában magyarázzuk meg."
+   },
+   {
+    "h": "#bromine&view=look&t=298&level=core",
+    "en": "In nonmetals the electrons are held in bonds, and absorbing light lifts one of them to a higher energy level. Down the halogen group the molecules get larger and this step needs less energy, so the absorbed light moves from the violet end towards green, and the colour we see deepens: fluorine is pale yellow, chlorine yellow-green, bromine a red-brown liquid, and iodine violet-black crystals that give off violet vapour. Sulfur, another nonmetal, is bright yellow.",
+    "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell, ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga."
+   },
+   {
+    "h": "#oxygen&view=look&t=77&level=core",
+    "en": "Cooled to −196 °C, the temperature of liquid nitrogen, most gases become liquids or solids. Liquid nitrogen is as clear as water, but liquid oxygen is pale blue: pairs of O₂ molecules that collide in the liquid absorb some yellow and red light together, and we see the blue that is left. Fluorine is a bright yellow liquid. Frozen radon glows by its own radiation; the advanced tour “Light from heat and radiation” tells how.",
+    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk. A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról az emelt szintű „Fény hőből és sugárzásból” túra szól."
+   },
+   {
+    "h": "#sulfur&view=look&t=480&level=core",
+    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows thousands of times thicker and turns dark red. Drag the temperature slider between 390 and 540 K to watch it.",
+    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék sok ezerszer sűrűbben folyó lesz, és sötétvörösre színeződik. Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld."
+   },
+   {
+    "h": "#sodium&view=flame&level=core",
+    "en": "In a flame it works the other way round: atoms give light out instead of absorbing it. The heat lifts an electron to a higher energy level; when it falls back, the atom sends out light of one exact energy, and so of one exact colour. Each element has its own set of these lines, so the colour of a flame can show which metal is in a sample. Sodium's yellow, at 589 nm, is so strong that a trace of sodium hides the other colours.",
+    "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában. A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt."
+   },
+   {
+    "h": "#potassium&view=flame&level=core",
+    "en": "Potassium colours the flame lilac; through cobalt-blue glass, which holds back sodium's yellow, it can be seen even beside sodium. Lithium and strontium give crimson, calcium brick red, barium pale green, and copper green, or blue with chloride. Some of these colours come from small molecules formed in the flame, such as CaOH or CuCl, not from free atoms. Fireworks use the same chemistry: strontium for red, barium for green, sodium for yellow and copper for blue.",
+    "hu": "A kálium fakóibolyára festi a lángot; kobaltkék üvegen át, amely visszatartja a nátrium sárgáját, nátrium mellett is látható. A lítium és a stroncium kárminvörös, a kalcium téglavörös, a bárium fakózöld, a réz zöld, kloriddal kék lángot ad. E színek egy részét nem szabad atomok, hanem a lángban képződő kis molekulák, például a CaOH vagy a CuCl adják. A tűzijáték ugyanezt használja: vöröshöz stronciumot, zöldhöz báriumot, sárgához nátriumot, kékhez rezet."
+   },
+   {
+    "h": "#copper&view=aq&level=core",
+    "en": "In water we are back to absorbed light. Copper(II) ions absorb the orange and red part of white light, so copper(II) sulfate solution looks blue. Many ions of the transition metals are coloured, while the ions of the main groups, such as Na⁺, Mg²⁺, Al³⁺ and Cl⁻, are colourless. The reason lies in their inner electrons; the advanced tour “Colours of transition-metal ions” explains it.",
+    "hu": "Vízben ismét az elnyelt fény számít. A réz(II)-ionok a fehér fény narancs és vörös részét nyelik el, ezért a réz(II)-szulfát oldata kéknek látszik. Sok átmenetifém-ion színes, a főcsoportok ionjai, például a Na⁺, a Mg²⁺, az Al³⁺ és a Cl⁻ viszont színtelenek. Az ok a belső elektronjaikban rejlik; az emelt szintű „Az átmenetifémek ionjainak színe” túra magyarázza meg."
+   },
+   {
+    "h": "#iron&view=aq&level=core",
+    "en": "The colour depends on the charge of the ion and on what surrounds it. Fe²⁺ is pale green and Fe³⁺ yellow-brown, so a fresh iron(II) solution slowly turns yellow-brown in air, as oxygen takes an electron from each Fe²⁺. Co²⁺ is pink in water but turns blue in concentrated hydrochloric acid, where chloride ions take the place of water. Silica gel drying agent with a cobalt indicator shows a similar change: blue when dry, pink when it has taken up water.",
+    "hu": "A szín függ az ion töltésétől és attól is, mi veszi körül. A Fe²⁺ fakózöld, a Fe³⁺ sárgásbarna, ezért egy frissen készült vas(II)-oldat levegőn lassan sárgásbarnává válik, ahogy az oxigén egy-egy elektront vesz el a Fe²⁺-ionoktól. A Co²⁺ vízben rózsaszín, tömény sósavban viszont kék lesz, mert ott kloridionok lépnek a vízmolekulák helyére. A kobaltos jelzőanyagot tartalmazó szilikagél szárítószer hasonlóan változik: szárazon kék, vizet felvéve rózsaszín."
+   },
+   {
+    "h": "#manganese&view=aq&level=core",
+    "en": "Ions made of several atoms can have strong colours too. Permanganate, MnO₄⁻, is deep purple: a few grains colour a whole beaker. Dichromate, Cr₂O₇²⁻, is orange and chromate, CrO₄²⁻, yellow; compounds of chromium(VI) are poisonous and cause cancer, so they are avoided in schools today.",
+    "hu": "Több atomból álló ionoknak is lehet erős színük. A permanganát, MnO₄⁻, mélylila: néhány szemcséje egy egész főzőpoharat megfest. A dikromát, Cr₂O₇²⁻, narancssárga, a kromát, CrO₄²⁻, sárga; a króm(VI) vegyületei mérgezők és rákkeltők, ezért az iskolákban ma már kerülik őket."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Copper(II) sulfate solution looks blue. What happens to the orange and red light?",
+     "hu": "A réz(II)-szulfát oldata kéknek látszik. Mi történik a narancs és a vörös fénnyel?"
+    },
+    "a": {
+     "en": "The copper ions absorb it, and we see what is left.",
+     "hu": "A rézionok elnyelik, és mi a maradékot látjuk."
+    }
+   },
+   {
+    "q": {
+     "en": "How can you see potassium's flame colour when sodium is also present?",
+     "hu": "Hogyan látható a kálium lángfestése, ha nátrium is van a mintában?"
+    },
+    "a": {
+     "en": "Look through cobalt-blue glass: it holds back sodium's yellow and lets potassium's lilac through.",
+     "hu": "Kobaltkék üvegen át kell nézni: visszatartja a nátrium sárgáját, a kálium fakóibolya fényét pedig átengedi."
+    }
+   },
+   {
+    "q": {
+     "en": "How does a flame colour differ from the colour of a solution?",
+     "hu": "Miben különbözik a lángfestés a színes oldatok színétől?"
+    },
+    "a": {
+     "en": "In a flame, hot atoms give out light at the energies of their electron jumps. A solution absorbs part of white light, and we see the rest.",
+     "hu": "A lángban a forró atomok kibocsátják a fényt, elektronugrásaik energiáján. Az oldat a fehér fény egy részét elnyeli, és mi a maradékot látjuk."
+    }
+   },
+   {
+    "q": {
+     "en": "Which are usually coloured, the ions of the main groups or of the transition metals?",
+     "hu": "Melyek színesek többnyire, a főcsoportok vagy az átmenetifémek ionjai?"
+    },
+    "a": {
+     "en": "Those of the transition metals, such as Cu²⁺, Fe³⁺ or Co²⁺.",
+     "hu": "Az átmenetifémeké, például a Cu²⁺, a Fe³⁺ vagy a Co²⁺."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Light, nucleus, history",
+  "en": "Isotopes and radioactivity",
+  "hu": "Izotópok és radioaktivitás",
+  "pre": [
+   "What is an atom like?"
+  ],
+  "steps": [
+   {
+    "h": "#carbon&view=iso&level=core",
+    "en": "All atoms of one element have the same number of protons, but the number of neutrons can differ. These versions are called isotopes, and they are named by their mass number, protons plus neutrons. Carbon has two stable isotopes, carbon-12 and carbon-13, and many radioactive ones.",
+    "hu": "Egy elem minden atomjában ugyanannyi proton van, a neutronok száma viszont eltérhet. Ezeket a változatokat izotópoknak hívjuk, és a tömegszámukkal, a protonok és neutronok összegével nevezzük meg őket. A szénnek két stabil izotópja van, a szén-12 és a szén-13, és sok radioaktív."
+   },
+   {
+    "h": "#view=iso&level=core",
+    "en": "Coloured by the number of stable isotopes. Tin has the most, ten. Elements with an even atomic number tend to have far more than their odd neighbours, because protons and neutrons are most stable in pairs.",
+    "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz. A páros rendszámú elemeknek általában sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak."
+   },
+   {
+    "h": "#view=hl&level=core",
+    "en": "A radioactive nucleus changes by itself, often into the nucleus of another element. Its half-life is the time after which half of the nuclei in a large sample have decayed. 80 elements have at least one stable isotope, and lead is the heaviest of them. Technetium and promethium have none: even technetium's longest-lived isotope has a half-life of only about 4 million years.",
+    "hu": "A radioaktív atommag magától átalakul, gyakran egy másik elem atommagjává. A felezési idő az az idő, amely alatt egy nagy minta atommagjainak fele elbomlik. 80 elemnek van legalább egy stabil izotópja, közülük az ólom a legnehezebb. A technéciumnak és a prométiumnak nincs: a technécium leghosszabb életű izotópjának felezési ideje is csak nagyjából 4 millió év."
+   },
+   {
+    "h": "#uranium&view=hl&level=core",
+    "en": "Uranium-238 has a half-life of 4.5 billion years, about the age of the Earth, so roughly half of what the Earth started with is still here. Its slow decay helps keep the inside of the Earth hot.",
+    "hu": "Az urán-238 felezési ideje 4,5 milliárd év, nagyjából a Föld kora, ezért a Föld eredeti készletének körülbelül fele még megvan. Lassú bomlása segít melegen tartani a Föld belsejét."
+   },
+   {
+    "h": "#uranium&view=iso&level=core&isotope=238",
+    "en": "Two kinds of decay are the most common. In α decay the nucleus throws out two protons and two neutrons together: the atomic number falls by two, the mass number by four. So uranium-238 becomes thorium-234. In β⁻ decay a neutron turns into a proton and an electron flies out: the atomic number rises by one, the mass number stays. So carbon-14 becomes nitrogen-14.",
+    "hu": "Kétféle bomlás a leggyakoribb. Alfa-bomláskor az atommag két protont és két neutront lök ki egyszerre: a rendszám kettővel, a tömegszám néggyel csökken. Így lesz az urán-238-ból tórium-234. Béta-mínusz bomláskor egy neutron protonná alakul, és egy elektron repül ki: a rendszám eggyel nő, a tömegszám nem változik. Így lesz a szén-14-ből nitrogén-14.",
+    "sec": "iso"
+   },
+   {
+    "h": "#carbon&view=iso&level=core&isotope=14",
+    "en": "Carbon-14 is made in the air by cosmic rays and taken up by every living thing. After death no new carbon comes in, and the carbon-14 decays with a half-life of about 5,700 years. Measuring what is left dates wood, bone and cloth up to about 50,000 years old.",
+    "hu": "A szén-14 a levegőben keletkezik a kozmikus sugárzás hatására, és minden élőlény felveszi. A halál után nem jön új szén, a szén-14 pedig nagyjából 5700 éves felezési idővel elbomlik. A megmaradt mennyiség méréséből nagyjából 50 000 éves korig megállapítható a fa, a csont és a textil kora."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What is the difference between carbon-12 and carbon-14?",
+     "hu": "Mi a különbség a szén-12 és a szén-14 között?"
+    },
+    "a": {
+     "en": "Carbon-14 has two more neutrons: 8 instead of 6. Both have 6 protons.",
+     "hu": "A szén-14-ben két neutronnal több van: 6 helyett 8. Mindkettőben 6 proton van."
+    }
+   },
+   {
+    "q": {
+     "en": "How much of a sample of carbon-14 is left after about 11,400 years?",
+     "hu": "Mennyi marad egy szén-14-mintából nagyjából 11 400 év után?"
+    },
+    "a": {
+     "en": "About a quarter: two half-lives have passed, and each halves what is left.",
+     "hu": "Nagyjából a negyede: két felezési idő telt el, és mindegyik megfelezi a maradékot."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is there still uranium in the Earth, but hardly any technetium?",
+     "hu": "Miért van még urán a Földben, technécium viszont szinte egyáltalán nincs?"
+    },
+    "a": {
+     "en": "Uranium-238 has a half-life of about 4.5 billion years, about the age of the Earth, so roughly half of the original is still here. For technetium, over a thousand of even its longest half-lives have passed since the Earth formed, so what it started with is gone.",
+     "hu": "Az urán-238 felezési ideje nagyjából 4,5 milliárd év, körülbelül a Föld kora, így az eredeti mennyiség nagyjából fele még megvan. A technéciumnál a Föld kialakulása óta még a leghosszabb felezési idejéből is több mint ezer telt el, ezért ami kezdetben volt belőle, eltűnt."
+    }
+   },
+   {
+    "q": {
+     "en": "Radium-226 gives off an α particle. What does it become?",
+     "hu": "A rádium-226 alfa-részecskét bocsát ki. Mi lesz belőle?"
+    },
+    "a": {
+     "en": "Radon-222: two protons fewer (88 → 86) and four nucleons fewer (226 → 222).",
+     "hu": "Radon-222: két protonnal kevesebb (88 → 86) és négy nukleonnal kevesebb (226 → 222)."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "th": "Light, nucleus, history",
   "en": "How the periodic table was found",
   "hu": "Hogyan találták meg a periódusos rendszert?",
   "pre": [
@@ -1058,665 +1934,6 @@ window.TOURS=[
     "a": {
      "en": "The frequencies of the characteristic X-rays of the elements. They showed that the atomic number counts the positive elementary charges in the nucleus.",
      "hu": "Az elemek jellegzetes röntgensugárzásának frekvenciáját. Kiderült belőle, hogy a rendszám azt adja meg, hány pozitív elemi töltése van az atommagnak."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Atoms large and small",
-  "hu": "Nagy és kicsi atomok",
-  "pre": [
-   "Shells and subshells: how do we know?"
-  ],
-  "steps": [
-   {
-    "h": "#view=rad&level=core",
-    "en": "An atom has no sharp edge, so its size is measured from its neighbours. The covalent radius is half the distance between two atoms joined by a single bond. Atoms shrink from left to right, because the nucleus gains protons and pulls the same shell closer, and they grow down a column, because each row adds a shell.",
-    "hu": "Az atomnak nincs éles széle, ezért a méretét a szomszédaihoz mérik. A kovalens sugár két, egyszeres kötéssel összekapcsolt atom távolságának a fele. Az atomok balról jobbra zsugorodnak, mert az atommagban nő a protonok száma, és közelebb húzza ugyanazt a héjat, lefelé egy oszlopban pedig nőnek, mert minden sor egy héjjal többet ad."
-   },
-   {
-    "h": "#caesium&view=rad&level=core",
-    "en": "So the largest atoms are at the bottom left: caesium (244 pm) and francium. The smallest is helium, at the top right, followed by hydrogen. One picometre (pm) is a billionth of a millimetre.",
-    "hu": "Ezért a legnagyobb atomok a bal alsó sarokban vannak: a cézium (244 pm) és a francium. A legkisebb a jobb felső sarokban álló hélium, utána a hidrogén. Egy pikométer (pm) a milliméter milliárdod része."
-   },
-   {
-    "h": "#view=scat&level=core&question=2",
-    "en": "Atomic volume is the space one mole of atoms takes up in the solid. Lothar Meyer worked it out in 1870 by dividing the atomic weight (molar mass) of each element by its density: for sodium, 22.99 g/mol ÷ 0.968 g/cm³ ≈ 23.8 cm³/mol. He plotted it against atomic weight; here the axis is the atomic number. It rises and falls in waves, with an alkali metal on each peak, and showed periodicity at a glance.",
-    "hu": "Az atomtérfogat az a tér, amelyet egy mól atom a szilárd anyagban elfoglal. Lothar Meyer 1870-ben úgy számolta ki, hogy minden elem atomtömegét (moláris tömegét) elosztotta a sűrűségével: a nátriumnál 22,99 g/mol ÷ 0,968 g/cm³ ≈ 23,8 cm³/mol. Ő az atomtömeg függvényében ábrázolta, itt a vízszintes tengelyen a rendszám van. Hullámzik, minden csúcson egy alkálifémmel, és egy pillantással megmutatta a periodicitást."
-   },
-   {
-    "h": "#view=scat&level=core&question=4",
-    "en": "Size matters for chemistry: in a large atom the outer electron is far from the nucleus and shielded by inner shells, so it leaves easily. Large atoms have a low ionisation energy.",
-    "hu": "A méret számít a kémiában: egy nagy atomban a külső elektron messze van az atommagtól, és a belső héjak árnyékolják, ezért könnyen távozik. A nagy atomok ionizációs energiája kicsi."
-   },
-   {
-    "h": "#view=scat&level=core&question=9",
-    "en": "An ion is an atom that has lost or gained electrons. Metals lose electrons and shrink a lot; many nonmetals gain them and swell. The size of an ion also depends on its charge and its surroundings. Points below the dashed line shrink, points above it swell.",
-    "hu": "Az ion olyan atom, amely elektronokat adott le vagy vett fel. A fémek leadják őket, és jócskán összemennek; sok nemfém felveszi őket, és megduzzad. Az ion mérete a töltésétől és a környezetétől is függ. A szaggatott vonal alatti pontok összemennek, a fölötte lévők megduzzadnak."
-   },
-   {
-    "h": "#beryllium&view=en&level=core",
-    "en": "One step to the right makes atoms smaller and more electronegative, one step down larger and less so. Going diagonally, the two roughly cancel, so some diagonal neighbours resemble each other in some respects: lithium and magnesium, beryllium and aluminium, boron and silicon. Their electronegativities are close (0.98 and 1.31, 1.57 and 1.61, 2.04 and 1.90). Lithium and magnesium both form nitrides when they burn in air; the oxides of beryllium and aluminium both react with acids and with strong bases, which is called amphoteric behaviour; boron and silicon both form acidic oxides and glassy networks, as in borosilicate glass.",
-    "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok bizonyos tekintetben hasonlítanak egymásra: a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja savakkal és erős bázisokkal is reagál, ezt nevezzük amfoter viselkedésnek; a bór és a szilícium savas oxidot és üvegszerű hálózatot alkot, például a boroszilikát üvegben."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Which is larger, a sodium atom or a sodium ion?",
-     "hu": "Melyik nagyobb, a nátriumatom vagy a nátriumion?"
-    },
-    "a": {
-     "en": "The atom. The ion has lost its only outer-shell electron, and with it the whole outer shell.",
-     "hu": "Az atom. Az ion elvesztette egyetlen külső elektronját, és vele együtt az egész külső héjat."
-    }
-   },
-   {
-    "q": {
-     "en": "Which is larger, a chlorine atom or a chloride ion?",
-     "hu": "Melyik nagyobb, a klóratom vagy a kloridion?"
-    },
-    "a": {
-     "en": "The chloride ion: 181 pm against 102 pm. The extra electron makes the electrons push each other apart.",
-     "hu": "A kloridion: 181 pm, szemben a 102 pm-rel. A plusz elektron miatt az elektronok jobban taszítják egymást."
-    }
-   },
-   {
-    "q": {
-     "en": "Why do atoms get smaller from left to right across a row?",
-     "hu": "Miért lesznek kisebbek az atomok egy soron belül balról jobbra?"
-    },
-    "a": {
-     "en": "The nucleus gains protons while the electrons stay in the same shell, so it pulls them closer.",
-     "hu": "Az atommagban nő a protonok száma, az elektronok viszont ugyanazon a héjon maradnak, ezért közelebb húzza őket."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does lithium resemble magnesium more than sodium in some ways?",
-     "hu": "Miért hasonlít a lítium bizonyos tekintetben jobban a magnéziumra, mint a nátriumra?"
-    },
-    "a": {
-     "en": "Their ions are similar in size: Li⁺ about 76 pm and Mg²⁺ about 72 pm with six neighbours (Na⁺ is 102 pm). Both metals form nitrides when they burn in air.",
-     "hu": "Ionjaik hasonló méretűek: hat szomszéd esetén a Li⁺ kb. 76, a Mg²⁺ kb. 72 pm (a Na⁺ 102 pm). Levegőn égve mindkét fém nitridet is képez."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Isotopes and radioactivity",
-  "hu": "Izotópok és radioaktivitás",
-  "pre": [
-   "What is an atom like?"
-  ],
-  "steps": [
-   {
-    "h": "#carbon&view=iso&level=core",
-    "en": "All atoms of one element have the same number of protons, but the number of neutrons can differ. These versions are called isotopes, and they are named by their mass number, protons plus neutrons. Carbon has two stable isotopes, carbon-12 and carbon-13, and many radioactive ones.",
-    "hu": "Egy elem minden atomjában ugyanannyi proton van, a neutronok száma viszont eltérhet. Ezeket a változatokat izotópoknak hívjuk, és a tömegszámukkal, a protonok és neutronok összegével nevezzük meg őket. A szénnek két stabil izotópja van, a szén-12 és a szén-13, és sok radioaktív."
-   },
-   {
-    "h": "#view=iso&level=core",
-    "en": "Coloured by the number of stable isotopes. Tin has the most, ten. Elements with an even atomic number tend to have far more than their odd neighbours, because protons and neutrons are most stable in pairs.",
-    "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz. A páros rendszámú elemeknek általában sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak."
-   },
-   {
-    "h": "#view=hl&level=core",
-    "en": "A radioactive nucleus changes by itself, often into the nucleus of another element. Its half-life is the time after which half of the nuclei in a large sample have decayed. 80 elements have at least one stable isotope, and lead is the heaviest of them. Technetium and promethium have none: even technetium's longest-lived isotope has a half-life of only about 4 million years.",
-    "hu": "A radioaktív atommag magától átalakul, gyakran egy másik elem atommagjává. A felezési idő az az idő, amely alatt egy nagy minta atommagjainak fele elbomlik. 80 elemnek van legalább egy stabil izotópja, közülük az ólom a legnehezebb. A technéciumnak és a prométiumnak nincs: a technécium leghosszabb életű izotópjának felezési ideje is csak nagyjából 4 millió év."
-   },
-   {
-    "h": "#uranium&view=hl&level=core",
-    "en": "Uranium-238 has a half-life of 4.5 billion years, about the age of the Earth, so roughly half of what the Earth started with is still here. Its slow decay helps keep the inside of the Earth hot.",
-    "hu": "Az urán-238 felezési ideje 4,5 milliárd év, nagyjából a Föld kora, ezért a Föld eredeti készletének körülbelül fele még megvan. Lassú bomlása segít melegen tartani a Föld belsejét."
-   },
-   {
-    "h": "#uranium&view=iso&level=core&isotope=238",
-    "sec": "iso",
-    "en": "A decay often leads to another radioactive nucleus. Uranium-238 gives off an α particle and becomes thorium-234, which decays by β⁻ mainly to an excited state, protactinium-234m, which mostly decays on to uranium-234, and so on, fourteen steps in all, until it reaches stable lead-206. Each α decay lowers the atomic number by two, each β⁻ decay raises it by one. The panel lists the whole decay chain: tap any member to jump to it.",
-    "hu": "Egy bomlás gyakran újabb radioaktív atommaghoz vezet. Az urán-238 alfa-részecskét bocsát ki, és tórium-234 lesz belőle, ez béta-mínusz bomlással főként gerjesztett állapotú protaktínium-234m-mé alakul, ez pedig többnyire urán-234-gyé bomlik, és így tovább, összesen tizennégy lépésen át, míg el nem éri a stabil ólom-206-ot. Alfa-bomláskor a rendszám kettővel csökken, béta-mínusz bomláskor eggyel nő. A panel felsorolja a teljes bomlási sort: bármelyik tagjára koppintva odaugorhatsz."
-   },
-   {
-    "h": "#carbon&view=iso&level=core&isotope=14",
-    "en": "Carbon-14 is made in the air by cosmic rays and taken up by every living thing. After death no new carbon comes in, and the carbon-14 decays with a half-life of about 5,700 years. Measuring what is left dates wood, bone and cloth up to about 50,000 years old.",
-    "hu": "A szén-14 a levegőben keletkezik a kozmikus sugárzás hatására, és minden élőlény felveszi. A halál után nem jön új szén, a szén-14 pedig nagyjából 5700 éves felezési idővel elbomlik. A megmaradt mennyiség méréséből nagyjából 50 000 éves korig megállapítható a fa, a csont és a textil kora."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "What is the difference between carbon-12 and carbon-14?",
-     "hu": "Mi a különbség a szén-12 és a szén-14 között?"
-    },
-    "a": {
-     "en": "Carbon-14 has two more neutrons: 8 instead of 6. Both have 6 protons.",
-     "hu": "A szén-14-ben két neutronnal több van: 6 helyett 8. Mindkettőben 6 proton van."
-    }
-   },
-   {
-    "q": {
-     "en": "How much of a sample of carbon-14 is left after about 11,400 years?",
-     "hu": "Mennyi marad egy szén-14-mintából nagyjából 11 400 év után?"
-    },
-    "a": {
-     "en": "About a quarter: two half-lives have passed, and each halves what is left.",
-     "hu": "Nagyjából a negyede: két felezési idő telt el, és mindegyik megfelezi a maradékot."
-    }
-   },
-   {
-    "q": {
-     "en": "Why is there still uranium in the Earth, but hardly any technetium?",
-     "hu": "Miért van még urán a Földben, technécium viszont szinte egyáltalán nincs?"
-    },
-    "a": {
-     "en": "Uranium-238 has a half-life of about 4.5 billion years, about the age of the Earth, so roughly half of the original is still here. For technetium, over a thousand of even its longest half-lives have passed since the Earth formed, so what it started with is gone.",
-     "hu": "Az urán-238 felezési ideje nagyjából 4,5 milliárd év, körülbelül a Föld kora, így az eredeti mennyiség nagyjából fele még megvan. A technéciumnál a Föld kialakulása óta még a leghosszabb felezési idejéből is több mint ezer telt el, ezért ami kezdetben volt belőle, eltűnt."
-    }
-   },
-   {
-    "q": {
-     "en": "Radium-226 gives off an α particle. What does it become?",
-     "hu": "A rádium-226 alfa-részecskét bocsát ki. Mi lesz belőle?"
-    },
-    "a": {
-     "en": "Radon-222: two protons fewer (88 → 86) and four nucleons fewer (226 → 222).",
-     "hu": "Radon-222: két protonnal kevesebb (88 → 86) és négy nukleonnal kevesebb (226 → 222)."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Oxidation states",
-  "hu": "Oxidációs számok",
-  "pre": [
-   "Why do atoms join together?"
-  ],
-  "steps": [
-   {
-    "h": "#view=ox&level=core",
-    "en": "When atoms bond, electrons shift towards the atom that pulls harder. The oxidation state is a bookkeeping number that counts this as if the shift were complete: both electrons of a bond go to the atom that pulls harder (fluorine pulls hardest, oxygen next), and identical atoms share them equally. An atom that gives electrons away counts +, one that takes them −. The tiles show the common states of each element.",
-    "hu": "Amikor az atomok kötést alkotnak, az elektronok az erősebben húzó atom felé tolódnak. Az oxidációs szám olyan könyvelés, amely ezt úgy számolja, mintha az eltolódás teljes lenne: a kötés mindkét elektronja az erősebben húzó atomhoz kerül (a fluor húz a legerősebben, utána az oxigén), azonos atomok pedig egyenlően osztoznak. Az elektront leadó atom +, a felvevő − előjelet kap. A csempék az egyes elemek gyakori oxidációs számait mutatják."
-   },
-   {
-    "h": "#manganese&view=ox&level=core",
-    "en": "Manganese has many states, from +2 in its pale pink salts to +7 in purple permanganate. The panel has scrolled to its Oxidation section and opened +7: the card lists compounds in that state and draws their structure, with the manganese atoms marked. Point at or tap the other numbers to compare.",
-    "hu": "A mangánnak sok oxidációs száma van, a halvány rózsaszín sóiban +2-től a lila permanganátban +7-ig. A panel az Oxidáció részhez görgetett, és megnyitotta a +7-et: a kártya felsorolja az ilyen oxidációs számú vegyületeket, és felrajzolja a szerkezetüket, a mangánatomokat kiemelve. Mutass rá vagy koppints a többi számra is, és hasonlítsd össze őket.",
-    "sec": "oxid",
-    "act": "#ox7"
-   },
-   {
-    "h": "#iron&view=ox&level=core",
-    "en": "An oxidation state belongs to a single atom and is usually a whole number. Sometimes a formula seems to give a fraction: in magnetite, Fe₃O₄, the four oxygens count −8, so iron is +8/3 on average. Formally one iron is +2 and two are +3; the average hides the difference. (In the real crystal some electrons hop between iron atoms, so the formal states are a model.) The example opened here is a compound in which iron is +3.",
-    "hu": "Az oxidációs szám egyetlen atomhoz tartozik, és rendszerint egész szám. Néha egy képlet törtet ad: a magnetitben, a Fe₃O₄-ben a négy oxigén −8-at ér, így a vas átlagosan +8/3. Formálisan egy vas +2-es, kettő pedig +3-as; az átlag eltakarja a különbséget. (A valódi kristályban egyes elektronok vasatomok között ugrálnak, így a formális oxidációs számok modellt írnak le.) Az itt megnyitott példa olyan vegyület, amelyben a vas +3-as.",
-    "sec": "oxid",
-    "act": "#ox3"
-   },
-   {
-    "h": "#sulfur&view=ox&level=core",
-    "en": "Sulfur climbs the whole ladder from −2 to +6. It is −2 in hydrogen sulfide, H₂S, the gas that smells of rotten eggs; 0 in sulfur itself; +4 in sulfur dioxide, SO₂; and +6 in sulfuric acid, H₂SO₄. Tap a highlighted number in the panel for an example compound; in the element itself the oxidation number is zero.",
-    "hu": "A kén a teljes létrát bejárja −2-től +6-ig. A kén-hidrogénben, a záptojásszagú H₂S-ben −2, magában a kénben 0, a kén-dioxidban, az SO₂-ban +4, a kénsavban, a H₂SO₄-ben +6. Egy példavegyületért koppints a panel valamelyik kiemelt számára; magában az elemben az oxidációs szám nulla.",
-    "sec": "oxid",
-    "act": "#ox6"
-   },
-   {
-    "h": "#nitrogen&view=ox&level=core",
-    "en": "Nitrogen spans an equally wide range, from −3 to +5: −3 in ammonia, NH₃; 0 in the nitrogen of the air, N₂; +2 in nitrogen monoxide, NO; +4 in the brown gas nitrogen dioxide, NO₂; and +5 in nitric acid, HNO₃. In laughing gas, N₂O, the two nitrogen atoms together are +2, an average of +1 each. For these neutral oxides, count −2 for each oxygen and make the sum zero.",
-    "hu": "A nitrogén oxidációs számai ugyanilyen széles tartományt fognak át, −3-tól +5-ig: az ammóniában, az NH₃-ban −3, a levegő nitrogénjében, az N₂-ben 0, a nitrogén-monoxidban, az NO-ban +2, a barna nitrogén-dioxidban, az NO₂-ben +4, a salétromsavban, a HNO₃-ban +5. A kéjgázban, az N₂O-ban a két nitrogénatom oxidációs számának összege +2, átlagosan tehát +1. Ezekben a semleges oxidokban minden oxigénre −2-t számolj, és az összeg legyen nulla.",
-    "sec": "oxid",
-    "act": "#ox5"
-   },
-   {
-    "h": "#view=scat&level=core&question=13",
-    "en": "Valence electrons are the ones an atom can use for bonding; here they are counted from the group. Can an element give all of them away? Up to group 8 or 9 often yes, and the dots sit on the dashed line. After that the d electrons hold on.",
-    "hu": "A vegyértékelektronok azok, amelyeket egy atom kötésre használhat; itt a csoport alapján számoljuk őket. Odaadhatja-e egy elem mindet? A 8. vagy 9. csoportig gyakran igen, a pontok a szaggatott vonalon ülnek. Azután a d-elektronok már ragaszkodnak a helyükhöz."
-   },
-   {
-    "h": "#view=scat&level=core&question=15",
-    "en": "Against atomic number the highest oxidation state rises and falls in waves, one wave per period. This is periodicity again, seen through chemistry.",
-    "hu": "A rendszám függvényében a legmagasabb oxidációs szám hullámokban emelkedik és esik, periódusonként egy hullámmal. Ez megint a periodicitás, ezúttal a kémia szemüvegén át."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "In sulfuric acid, H₂SO₄, hydrogen is +1 and oxygen −2. What is sulfur?",
-     "hu": "A kénsavban, a H₂SO₄-ben a hidrogén +1, az oxigén −2. Mennyi a kéné?"
-    },
-    "a": {
-     "en": "+6, its highest state: two hydrogens and four oxygens add up to −6, and the molecule is neutral. It matches sulfur's six outer electrons.",
-     "hu": "+6, a legmagasabb oxidációs száma: a két hidrogén és a négy oxigén összesen −6, a molekula pedig semleges. Ez megegyezik a kén hat külső elektronjával."
-    }
-   },
-   {
-    "q": {
-     "en": "What is the oxidation state of oxygen in water?",
-     "hu": "Mennyi az oxigén oxidációs száma a vízben?"
-    },
-    "a": {
-     "en": "−2: oxygen pulls harder than hydrogen, so both bonding pairs are counted for oxygen, and each hydrogen is +1.",
-     "hu": "−2: az oxigén erősebben húz, mint a hidrogén, ezért mindkét kötő elektronpárt neki számoljuk, és mindkét hidrogén +1."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does fluorine never have a positive oxidation state?",
-     "hu": "Miért nincs a fluornak soha pozitív oxidációs száma?"
-    },
-    "a": {
-     "en": "It pulls on electrons harder than any other element, so it never gives them away.",
-     "hu": "Minden más elemnél erősebben húzza az elektronokat, ezért soha nem adja le őket."
-    }
-   },
-   {
-    "q": {
-     "en": "What is the average oxidation state of iron in Fe₃O₄, and how is it split formally?",
-     "hu": "Mennyi a vas átlagos oxidációs száma a Fe₃O₄-ben, és hogyan oszlik meg formálisan?"
-    },
-    "a": {
-     "en": "+8/3 on average. Formally one iron is +2 and two are +3.",
-     "hu": "Átlagosan +8/3. Formálisan egy vas +2-es, kettő +3-as."
-    }
-   },
-   {
-    "q": {
-     "en": "What is the oxidation state of sulfur in SO₂ and in H₂S?",
-     "hu": "Mennyi a kén oxidációs száma az SO₂-ban és a H₂S-ben?"
-    },
-    "a": {
-     "en": "+4 in SO₂ (two oxygens count −4) and −2 in H₂S (two hydrogens count +2).",
-     "hu": "Az SO₂-ban +4 (a két oxigén −4-et ér), a H₂S-ben −2 (a két hidrogén +2-t ér)."
-    }
-   },
-   {
-    "q": {
-     "en": "Which compound in this tour contains nitrogen at +5?",
-     "hu": "A túrán bemutatott vegyületek közül melyikben +5 a nitrogén oxidációs száma?"
-    },
-    "a": {
-     "en": "Nitric acid, HNO₃.",
-     "hu": "A salétromsavban, a HNO₃-ban."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Who gives, who takes: redox potentials",
-  "hu": "Ki ad, ki kap: redoxpotenciálok",
-  "pre": [
-   "Oxidation states"
-  ],
-  "steps": [
-   {
-    "h": "#view=en&level=core",
-    "en": "Electronegativity, as you may remember, measures how hard an atom pulls on the electrons it shares in a bond. A related question is what happens in water, where atoms can hand electrons over completely and become ions.",
-    "hu": "Az elektronegativitás, ahogy talán emlékszel, azt méri, mennyire húzza az atom a kötésben közös elektronokat. Rokon kérdés, mi történik vízben, ahol az atomok teljesen át is adhatják az elektronjaikat, és ionokká válhatnak."
-   },
-   {
-    "h": "#view=redox&level=core",
-    "en": "The standard redox potential, E°, measures in volts how eagerly an element and its ion trade electrons in water, compared with hydrogen at 0 V. Very negative means the metal gives electrons away easily, a strong reducing agent, like lithium at −3.04 V. Very positive means the substance grabs electrons, a strong oxidising agent, like fluorine at +2.87 V.",
-    "hu": "A standard redoxpotenciál, az E° voltban méri, mennyire szívesen cserél elektront egy elem és az ionja vízben, a 0 V-os hidrogénhez képest. Erősen negatív érték: a fém könnyen leadja az elektronjait, erős redukálószer, mint a −3,04 V-os lítium. Erősen pozitív érték: az anyag elragadja az elektronokat, erős oxidálószer, mint a +2,87 V-os fluor."
-   },
-   {
-    "h": "#view=scat&level=core&question=3",
-    "en": "The two scales rank the elements almost alike, although one is about bonds and the other about reactions in water. Metals on the left pull weakly and give electrons easily; nonmetals on the right pull hard and take them.",
-    "hu": "A két skála szinte ugyanúgy rangsorolja az elemeket, pedig az egyik a kötésekről, a másik a vizes reakciókról szól. A bal oldali fémek gyengén húznak, és könnyen adnak elektront; a jobb oldali nemfémek erősen húznak, és elveszik azt."
-   },
-   {
-    "h": "#lithium&view=redox&level=core",
-    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium: removing it from a gas atom costs 376 against 520 kJ/mol. Yet in water lithium edges ahead as a reducing agent (−3.04 V against −3.03 V). The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 265 for the large Cs⁺. That bonus makes up for the harder start.",
-    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium: gázállapotú atomjáról eltávolítani 376 kJ/mol-ba kerül, a lítiumnál 520-ba. Vízben mégis a lítium a valamivel erősebb redukálószer (−3,04 V a −3,03 V-tal szemben). Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 265. Ez a többlet ellensúlyozza a nehezebb kezdést."
-   },
-   {
-    "h": "#copper&view=redox&level=core",
-    "en": "Metals with a positive E°, such as copper (+0.34 V), silver (+0.80 V) and gold (+1.50 V), do not give electrons to the hydrogen ions of an acid, so hydrochloric acid does not dissolve them. That is one reason why they can be found as pure metal in nature, and why coins and jewellery are made of them. Zinc, at −0.76 V, fizzes in the same acid.",
-    "hu": "A pozitív E°-jű fémek, mint a réz (+0,34 V), az ezüst (+0,80 V) és az arany (+1,50 V), nem adnak elektront egy sav hidrogénionjainak, ezért a sósav nem oldja őket. Részben ezért fordulnak elő a természetben színfémként, és ezért készül belőlük pénzérme és ékszer. A −0,76 V-os cink ugyanabban a savban pezsegve oldódik."
-   },
-   {
-    "h": "#zinc&view=redox&level=core",
-    "en": "Put the metals in order of E° and you get the activity series used at school: potassium −2.93, calcium −2.87, sodium −2.71, magnesium −2.37, aluminium −1.66, zinc −0.76, iron −0.44, lead −0.13, then hydrogen at 0, then copper, silver and gold. (School lists sometimes swap sodium and calcium, because sodium reacts faster with water.) Potassium, calcium and sodium react even with cold water. Many metals before hydrogen release hydrogen from dilute hydrochloric acid, unless a surface layer stops them (lead is soon coated with poorly soluble lead chloride). A more active metal can also push a less active one out of its dissolved salt, if it does not react with the water first: a zinc strip in blue copper sulfate solution turns red-brown with copper while the blue fades.",
-    "hu": "Rendezd a fémeket E° szerint, és megkapod az iskolai aktivitási (redukáló) sort: kálium −2,93, kalcium −2,87, nátrium −2,71, magnézium −2,37, alumínium −1,66, cink −0,76, vas −0,44, ólom −0,13, aztán a hidrogén 0-val, végül a réz, az ezüst és az arany. (Az iskolai sorokban a nátrium és a kalcium néha helyet cserél, mert a nátrium gyorsabban reagál a vízzel.) A kálium, a kalcium és a nátrium már hideg vízzel is reagál. A hidrogén előtt álló fémek közül sok híg sósavból hidrogént fejleszt, ha egy felületi réteg nem gátolja (az ólmot hamar rosszul oldódó ólom-klorid vonja be). Az aktívabb fém a kevésbé aktívat ki is szoríthatja oldott sójából, ha előbb nem reagál a vízzel: a kék réz-szulfát-oldatba tett cinklemez vörösbarna rézzel vonódik be, a kék szín pedig elhalványul."
-   },
-   {
-    "h": "#aluminium&view=redox&level=core",
-    "en": "The same order is a rough guide to how hard it is to win a metal from its ore, although furnaces work hot and dry, not in water. Gold, far above zero, is found as metal. Iron is made from haematite in the blast furnace, where carbon monoxide made from coke takes most of the oxygen away. Aluminium oxide is so stable that carbon cannot reduce it economically, so alumina from bauxite is dissolved in molten cryolite and split by electricity, which takes a great deal of energy. (Aluminium looks less reactive than its E° suggests because a thin oxide skin protects it.)",
-    "hu": "Ugyanez a sorrend durva támpontot ad arról, milyen nehéz egy fémet kinyerni az érceiből, bár a kohókban magas hőmérsékleten, nem vízben folyik a reakció. A nullánál jóval feljebb álló arany fémként található a természetben. A vasat a nagyolvasztóban állítják elő hematitból: ott a kokszból képződő szén-monoxid vonja el az oxigén nagy részét. Az alumínium-oxid olyan stabil, hogy szénnel nem lehet gazdaságosan redukálni, ezért a bauxitból nyert timföldet olvadt kriolitban oldják, és elektromos árammal bontják, ami nagyon sok energiát igényel. (Az alumínium kevésbé tűnik reakcióképesnek, mint ahogy az E°-je alapján várnánk, mert vékony oxidréteg védi.)"
-   },
-   {
-    "h": "#iron&view=redox&level=core",
-    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V), so where the coating is scratched and water completes the circuit, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Tinplate, used for food cans, is coated with tin, E° −0.14 V, higher than iron. While the tin layer is whole it shields the iron, but once it is scratched the iron becomes the side that gives up electrons, and in damp air the exposed iron can rust even faster.",
-    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V), ezért ahol a bevonat megsérül, és a karcolásba jutó víz zárja az áramkört, a cink adja le előbb az elektronjait, és a vas ép marad: a cink feláldozza magát. A konzervdobozok ónozott lemezét ón borítja, amelynek E°-je −0,14 V, nagyobb a vasénál. Amíg az ónréteg ép, véd, de ha megkarcolódik, a vas lesz az elektronokat leadó fél, és nedves levegőn a szabaddá vált vas még gyorsabban rozsdásodhat."
-   },
-   {
-    "h": "#chlorine&view=redox&level=core",
-    "en": "The halogens make a series of their own: chlorine +1.36 V, bromine +1.07 V and iodine +0.54 V. Down the group the pull on electrons weakens, so a halogen higher up pushes the lower ones out of their salts. Chlorine water added to potassium bromide solution turns it yellow-brown with bromine; with potassium iodide it gives iodine, which turns the solution brown, and added starch turns it blue-black. The reverse does not happen.",
-    "hu": "A halogének saját sort alkotnak: klór +1,36 V, bróm +1,07 V, jód +0,54 V. A csoportban lefelé gyengül az elektronvonzás, ezért a feljebb álló halogén kiszorítja az alatta lévőket a sóikból. Ha kálium-bromid-oldathoz klóros vizet öntünk, a felszabaduló bróm sárgásbarnára színezi; kálium-jodiddal jód keletkezik, amely barnára színezi az oldatot, keményítőoldat hozzáadására pedig kékesfekete lesz. Fordítva ez nem történik meg."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Which is the strongest reducing agent in water, and why is it not caesium?",
-     "hu": "Melyik a legerősebb redukálószer vízben, és miért nem a cézium?"
-    },
-    "a": {
-     "en": "Lithium. Its tiny ion attracts water molecules so strongly that the hydration energy outweighs its higher ionisation energy.",
-     "hu": "A lítium. Parányi ionja olyan erősen vonzza a vízmolekulákat, hogy a hidratációs energia ellensúlyozza a nagyobb ionizációs energiáját."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does zinc dissolve in hydrochloric acid but copper does not?",
-     "hu": "Miért oldódik a cink sósavban, a réz pedig miért nem?"
-    },
-    "a": {
-     "en": "Zinc has a negative potential (−0.76 V) and gives electrons to the hydrogen ions; copper's is positive (+0.34 V), so it does not.",
-     "hu": "A cink potenciálja negatív (−0,76 V), ezért átadja az elektronjait a hidrogénionoknak; a rézé pozitív (+0,34 V), ezért nem."
-    }
-   },
-   {
-    "q": {
-     "en": "Which element is the strongest oxidising agent?",
-     "hu": "Melyik elem a legerősebb oxidálószer?"
-    },
-    "a": {
-     "en": "Fluorine, at +2.87 V: it takes electrons from almost anything.",
-     "hu": "A fluor, +2,87 V-tal: szinte bármitől elveszi az elektronokat."
-    }
-   },
-   {
-    "q": {
-     "en": "Which of these release hydrogen from dilute hydrochloric acid: magnesium, iron, copper, silver?",
-     "hu": "Melyek fejlesztenek hidrogént híg sósavból: magnézium, vas, réz, ezüst?"
-    },
-    "a": {
-     "en": "Magnesium and iron: their E° is below zero. Copper and silver are above hydrogen.",
-     "hu": "A magnézium és a vas: az E°-jük nulla alatt van. A réz és az ezüst a hidrogén fölött áll."
-    }
-   },
-   {
-    "q": {
-     "en": "Why is aluminium not made in a blast furnace, like iron?",
-     "hu": "Miért nem nagyolvasztóban állítják elő az alumíniumot, mint a vasat?"
-    },
-    "a": {
-     "en": "Aluminium oxide is so stable that carbon cannot reduce it economically in an ordinary furnace. Aluminium is made by electrolysis of alumina dissolved in molten cryolite.",
-     "hu": "Az alumínium-oxid olyan stabil, hogy közönséges kohóban szénnel nem lehet gazdaságosan redukálni. Az alumíniumot olvadt kriolitban oldott timföld elektrolízisével állítják elő."
-    }
-   },
-   {
-    "q": {
-     "en": "Will bromine free iodine from potassium iodide solution? And iodine bromine from potassium bromide?",
-     "hu": "Kiszorítja-e a bróm a jódot a kálium-jodid-oldatból? És a jód a brómot a kálium-bromidból?"
-    },
-    "a": {
-     "en": "Bromine frees iodine (+1.07 V against +0.54 V), but iodine cannot free bromine.",
-     "hu": "A bróm kiszorítja a jódot (+1,07 V a +0,54 V-tal szemben), a jód viszont a brómot nem."
-    }
-   },
-   {
-    "q": {
-     "en": "Does a scratched tin coating protect iron? And a scratched zinc coating?",
-     "hu": "Megvédi-e a vasat a megkarcolt ónbevonat? És a megkarcolt cinkbevonat?"
-    },
-    "a": {
-     "en": "Zinc does: it is less noble than iron and corrodes in its place. Tin does not: it is more noble, so at a scratch the iron corrodes even faster.",
-     "hu": "A cink igen: kevésbé nemes a vasnál, és helyette korrodálódik. Az ón nem: nemesebb a vasnál, így a karcolásnál a vas még gyorsabban rozsdásodik."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Acids, bases and the amphoteric staircase",
-  "hu": "Savak, bázisok és az amfoter lépcső",
-  "pre": [
-   "Oxidation states"
-  ],
-  "steps": [
-   {
-    "h": "#view=oxa&level=core",
-    "en": "Most elements combine with oxygen, and how the oxide behaves follows the table. Many metal oxides are basic: sodium oxide gives sodium hydroxide with water, a strong base (Na₂O + H₂O → 2 NaOH). Many nonmetal oxides are acidic: sulfur trioxide gives sulfuric acid (SO₃ + H₂O → H₂SO₄). Some oxides, such as silicon dioxide, do not react with water; for them we look at how they react with acids or bases. Blue marks basic, red acidic.",
-    "hu": "A legtöbb elem egyesül az oxigénnel, és hogy az oxid hogyan viselkedik, az a táblázatot követi. Sok fémoxid bázikus: a nátrium-oxid vízzel nátrium-hidroxidot, erős bázist ad (Na₂O + H₂O → 2 NaOH). Sok nemfém-oxid savas: a kén-trioxid vízzel kénsavat ad (SO₃ + H₂O → H₂SO₄). Egyes oxidok, például a szilícium-dioxid, vízzel nem reagálnak; ezeknél azt vizsgáljuk, hogyan reagálnak savakkal vagy bázisokkal. A kék a bázikus, a piros a savas jelleget jelöli."
-   },
-   {
-    "h": "#sodium&view=oxa&level=core",
-    "en": "Walk along period 3 from left to right. Na₂O is basic; MgO is basic too and reacts slowly with water, forming magnesium hydroxide, Mg(OH)₂. Al₂O₃ is amphoteric, meaning that it reacts with both acids and bases. SiO₂, P₄O₁₀, SO₃ and Cl₂O₇ are acidic. As the elements become less metallic, their oxides turn from basic to acidic.",
-    "hu": "Haladj végig a 3. perióduson balról jobbra. A Na₂O bázikus; az MgO is bázikus, vízzel lassan reagál, és magnézium-hidroxid, Mg(OH)₂ keletkezik. Az Al₂O₃ amfoter, vagyis savakkal és bázisokkal is reagál. Az SiO₂, a P₄O₁₀, az SO₃ és a Cl₂O₇ savas. Ahogy az elemek egyre kevésbé fémesek, oxidjaik bázikusból savassá válnak."
-   },
-   {
-    "h": "#aluminium&view=oxa&level=core",
-    "en": "Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and reacts with hot concentrated sodium hydroxide solution, giving aluminate ions, [Al(OH)₄]⁻. (Strongly heated oxide, like the mineral corundum, hardly dissolves in either.) Zinc oxide behaves the same way and forms zincate ions, [Zn(OH)₄]²⁻. The elements with amphoteric oxides form a rough band across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
-    "hu": "Az alumínium-oxid sósavban alumínium-kloriddá oldódik, forró, tömény nátrium-hidroxid-oldattal pedig aluminátionokat, [Al(OH)₄]⁻ képez. (Az erősen kihevített oxid, akárcsak a korund ásvány, egyikben sem igen oldódik.) A cink-oxid ugyanígy viselkedik, belőle cinkátionok, [Zn(OH)₄]²⁻ keletkeznek. Az amfoter oxidú elemek nagyjából egy sávot rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon."
-   },
-   {
-    "h": "#chromium&view=oxa&level=core",
-    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water CrO₃ gives chromic acid. Manganese goes the same way, up to Mn₂O₇ (+7). For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
-    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad. A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7). Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok."
-   },
-   {
-    "h": "#carbon&view=oxa&level=core",
-    "en": "A few oxides, such as carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O), normally show neither acidic nor basic behaviour in water. Pure water is itself neutral, yet it can both give and accept a proton. Of the noble gases, xenon forms several oxides, including the explosive XeO₃ and XeO₄; the lighter noble gases form none under ordinary conditions.",
-    "hu": "Néhány oxid, például a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O) vízben általában sem savas, sem bázikus jelleget nem mutat. Maga a tiszta víz semleges, mégis képes protont leadni és felvenni. A nemesgázok közül a xenonnak több oxidja is van, köztük a robbanékony XeO₃ és XeO₄; a könnyebb nemesgázok szokásos körülmények között nem képeznek oxidot."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Which oxide gives sulfuric acid with water, and which slowly forms Mg(OH)₂?",
-     "hu": "Melyik oxidból lesz vízzel kénsav, és melyikből képződik lassan Mg(OH)₂?"
-    },
-    "a": {
-     "en": "SO₃ gives the acid, so it is acidic; MgO gives the hydroxide, so it is basic.",
-     "hu": "Az SO₃-ból kénsav lesz, tehát savas; az MgO-ból magnézium-hidroxid, tehát bázikus."
-    }
-   },
-   {
-    "q": {
-     "en": "What happens when aluminium oxide is heated with concentrated sodium hydroxide solution?",
-     "hu": "Mi történik, ha az alumínium-oxidot tömény nátrium-hidroxid-oldattal melegítjük?"
-    },
-    "a": {
-     "en": "It reacts to form soluble aluminate, because aluminium oxide is amphoteric.",
-     "hu": "Oldható aluminát keletkezik, mert az alumínium-oxid amfoter."
-    }
-   },
-   {
-    "q": {
-     "en": "Why is CrO₃ acidic but CrO basic?",
-     "hu": "Miért savas a CrO₃, és miért bázikus a CrO?"
-    },
-    "a": {
-     "en": "In CrO₃ chromium has oxidation number +6, in CrO +2. At +6 it draws electron density away from the oxygens more strongly, so they are less able to accept a proton, and the oxide behaves like a nonmetal's.",
-     "hu": "A króm oxidációs száma a CrO₃-ban +6, a CrO-ban +2. +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, így azok nehezebben vesznek fel protont, és az oxid úgy viselkedik, mint egy nemfémé."
-    }
-   },
-   {
-    "q": {
-     "en": "Name an oxide that is neither acidic nor basic.",
-     "hu": "Mondj egy oxidot, amely sem savas, sem bázikus!"
-    },
-    "a": {
-     "en": "Carbon monoxide (or nitrogen monoxide, or laughing gas).",
-     "hu": "A szén-monoxid (vagy a nitrogén-monoxid, vagy a kéjgáz)."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "The octet rule and its limits",
-  "hu": "Az oktettszabály és határai",
-  "pre": [
-   "Why do atoms join together?",
-   "Shells and subshells: how do we know?"
-  ],
-  "steps": [
-   {
-    "h": "#neon&view=lewis&level=core",
-    "en": "The familiar noble gases hardly react, and their outer s and p subshells are full: eight electrons (helium has just two, in 1s). In 1916 Walther Kossel explained bonding by electron transfer, which gives ions with such arrangements, and Gilbert N. Lewis described bonds as shared electron pairs. Irving Langmuir called the idea the octet rule in 1919. It is a rule of thumb, not a law, but it explains a great deal. This view draws the outer electrons of main-group atoms as dots around the symbol: the Lewis symbols.",
-    "hu": "A jól ismert nemesgázok alig reagálnak, és a külső s- és p-alhéjuk betelt: nyolc elektron (a héliumnak csak kettő, az 1s alhéjon). 1916-ban Walther Kossel elektronátadással magyarázta a kötést, amelyből ilyen elrendeződésű ionok keletkeznek, Gilbert N. Lewis pedig közös elektronpárokként írta le a kötéseket. Irving Langmuir 1919-ben nevezte ezt oktettszabálynak. Ökölszabály, nem törvény, de sok mindent megmagyaráz. Ez a nézet a főcsoportbeli atomok külső elektronjait pontokként rajzolja a vegyjel köré: ezek a Lewis-jelek."
-   },
-   {
-    "h": "#sodium&view=spin&level=core&charge=1",
-    "en": "Giving and taking: sodium loses its single outer electron, and Na⁺ has the 10 electrons of neon; chlorine gains one, and Cl⁻ has the 18 of argon. Na⁺ is already shown: press + e⁻ to see neutral sodium, then − e⁻ to return to Na⁺; the table marks the species with the same number of electrons. In the same way magnesium, with 12 electrons, loses two and Mg²⁺ keeps 10; oxygen gains two (O²⁻) and fluorine one (F⁻).",
-    "hu": "Leadás és felvétel: a nátrium elveszíti egyetlen külső elektronját, és a Na⁺-nak a neonéval egyező 10 elektronja van; a klór felvesz egyet, és a Cl⁻-nak az argonéval egyező 18. Már a Na⁺ látható: nyomd meg a + e⁻ gombot, hogy a semleges nátriumot lásd, majd a − e⁻ gombot, hogy visszatérj a Na⁺-hoz; a táblázat megjelöli az azonos elektronszámú részecskéket. Ugyanígy a 12 elektronos magnézium kettőt lead, és az Mg²⁺-nak 10 marad; az oxigén kettőt vesz fel (O²⁻), a fluor egyet (F⁻).",
-    "sec": "quantum"
-   },
-   {
-    "h": "#nitrogen&view=lewis&level=core",
-    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. In the simple molecules CH₄, NH₃, H₂O and HF, eight minus the central atom's outer electrons gives its usual number of single bonds: 4, 3, 2 and 1. Hydrogen is content with two electrons, like helium. Lewis drew shared pairs as lines and unshared (lone) pairs as dots: the Lewis structures still used today. The panel draws ammonia this way: three bonds and one lone pair, eight electrons around nitrogen. Open carbon, oxygen or fluorine for CH₄, H₂O and HF.",
-    "hu": "Megosztás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. A CH₄, NH₃, H₂O és HF egyszerű molekuláiban a központi atom külső elektronjainak számát nyolcból kivonva megkapjuk a szokásos egyszeres kötések számát: 4, 3, 2 és 1. A hidrogénnek két elektron elég, mint a héliumnak. Lewis a közös elektronpárokat vonallal, a nemkötő párokat pontokkal rajzolta: ezek a ma is használt Lewis-képletek. A panel így rajzolja le az ammóniát: három kötés és egy nemkötő pár, nyolc elektron a nitrogén körül. A szénnél, az oxigénnél és a fluornál a CH₄, a H₂O és a HF látható.",
-    "sec": "atom"
-   },
-   {
-    "h": "#boron&view=lewis&level=core",
-    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in single BeCl₂ molecules of hot beryllium chloride gas, beryllium has four. Such molecules readily accept an electron pair: when BF₃ meets ammonia, ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight. The panel shows BF₃; the flat drawing counts electrons and does not show the shape (BF₃ is a flat triangle).",
-    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a forró berillium-klorid-gáz különálló BeCl₂-molekuláiban a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés közös elektronpárjának mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a lapos rajz az elektronok számbavételét segíti, az alakot nem mutatja (a BF₃ síkháromszög alakú).",
-    "sec": "atom"
-   },
-   {
-    "h": "#sulfur&view=lewis&level=core",
-    "en": "The second limit: more than eight. In the Lewis drawings of gaseous phosphorus pentachloride, PCl₅, and of sulfur hexafluoride, SF₆, we count ten and twelve electrons around the central atom, and xenon forms XeF₂ and XeF₄. Such molecules occur from period 3 on, where atoms are larger and fit more neighbours. The old explanation, that empty d orbitals take the extra electrons, is no longer accepted; some of these bonds can be modelled with electrons shared over three atoms. Second-period atoms, from carbon to fluorine, do not go beyond eight. The panel draws SF₆ beside H₂S; phosphorus shows PCl₅ and xenon XeF₄.",
-    "hu": "A második határ: nyolcnál több. A gáz halmazállapotú foszfor-pentaklorid (PCl₅), illetve a kén-hexafluorid (SF₆) Lewis-képletében tíz, illetve tizenkét elektront számolunk a központi atom körül, és a xenon is képez XeF₂-t és XeF₄-et. Ilyen molekulák a 3. periódustól fordulnak elő, ahol az atomok nagyobbak, és több szomszéd fér el körülöttük. A régi magyarázatot, hogy a többletelektronokat üres d-pályák fogadják, ma már elvetik; egyes ilyen kötések olyan modellel írhatók le, amelyben az elektronokon három atom osztozik. A 2. periódus atomjai, a széntől a fluorig, nem lépik túl a nyolcat. A panel a H₂S mellett az SF₆-ot is lerajzolja; a foszfornál a PCl₅, a xenonnál a XeF₄ látható.",
-    "sec": "atom"
-   },
-   {
-    "h": "#iron&view=spin&level=core&charge=3",
-    "en": "The third limit: transition metals. Fe³⁺ is shown: [Ar] 3d⁵, which is not the arrangement of a noble gas, and neither is Fe²⁺. For these metals the d subshell counts, not an octet. In complexes, where groups called ligands are attached to a central metal, chemists often count to 18 instead, since s, p and d together hold 2 + 6 + 10. Select chromium, open Oxidation and choose 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. So the octet rule works best for the main groups, especially for the second period.",
-    "hu": "A harmadik határ: az átmenetifémek. Most az Fe³⁺ látható: [Ar] 3d⁵, ez nem nemesgáz-elektronszerkezet, és az Fe²⁺-é sem az. Ezeknél a fémeknél a d-alhéj számít, nem az oktett. A komplexekben, ahol a központi fémhez úgynevezett ligandumok kapcsolódnak, a vegyészek gyakran 18-ig számolnak, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. Válaszd ki a krómot, majd az oxidációs számoknál a 0-t: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabály ezért a főcsoportokra, különösen a 2. periódusra érvényes a legjobban.",
-    "sec": "quantum"
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "How many covalent bonds does nitrogen form in ammonia, and why?",
-     "hu": "Hány kovalens kötést létesít a nitrogén az ammóniában, és miért?"
-    },
-    "a": {
-     "en": "Three: nitrogen has five outer electrons, so three shared pairs bring it to eight.",
-     "hu": "Hármat: a nitrogénnek öt külső elektronja van, így három közös elektronpárral éri el a nyolcat."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does BF₃ break the octet rule, and what does it do about it?",
-     "hu": "Miért szegi meg a BF₃ az oktettszabályt, és mit tesz ez ellen?"
-    },
-    "a": {
-     "en": "Boron has only three outer electrons, so with three bonds it has six. It readily accepts an electron pair, for example from ammonia.",
-     "hu": "A bórnak csak három külső elektronja van, így három kötéssel is csak hat elektron veszi körül. Szívesen befogad egy elektronpárt, például az ammóniától."
-    }
-   },
-   {
-    "q": {
-     "en": "How many electrons do the six single bonds put around sulfur in the Lewis drawing of SF₆?",
-     "hu": "Hány elektron veszi körül a ként az SF₆ Lewis-képletében a hat egyszeres kötés révén?"
-    },
-    "a": {
-     "en": "Twelve. The same drawing for oxygen would go beyond its octet, which second-period atoms do not do.",
-     "hu": "Tizenkettő. Ugyanez a rajz az oxigénnél túllépné az oktettet, a 2. periódus atomjai pedig ezt nem teszik."
-    }
-   },
-   {
-    "q": {
-     "en": "Which noble gas has the same electrons as Mg²⁺?",
-     "hu": "Melyik nemesgáznak van ugyanannyi elektronja, mint az Mg²⁺-nak?"
-    },
-    "a": {
-     "en": "Neon: both have 10 electrons.",
-     "hu": "A neonnak: mindkettőnek 10 elektronja van."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Electrons, ions and exceptions",
-  "hu": "Elektronok, ionok és kivételek",
-  "pre": [
-   "The octet rule and its limits"
-  ],
-  "steps": [
-   {
-    "h": "#chromium&view=spin&level=core",
-    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals. Half-filled subshells are especially favourable, because electrons with parallel spins avoid each other.",
-    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van. A félig betöltött alhéj különösen kedvező, mert az azonos spinű elektronok kerülik egymást.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#copper&view=spin&level=core",
-    "en": "Copper does the same with a full subshell: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s². Silver and gold follow it. In the metal, such loosely held outer electrons move freely and carry the current. Copper forms both Cu⁺ and Cu²⁺; which one is favoured depends on its surroundings.",
-    "hu": "A réz ugyanezt teszi a teli alhéjjal: [Ar] 3d¹⁰ 4s¹, nem 3d⁹ 4s². Az ezüst és az arany is így tesz. A fémben az ilyen lazán kötött külső elektronok szabadon mozognak, és ezek szállítják az áramot. A réz Cu⁺ és Cu²⁺ iont is képez; a környezettől függ, melyik a kedvezőbb.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#iron&view=spin&level=core&charge=2",
-    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although 4s filled first, its electrons also leave first. Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
-    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a 4s töltődött be előbb, az elektronjai távoznak először is. Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#iron&view=spin&level=core&charge=3",
-    "en": "Fe³⁺ is shown: 3d⁵, a half-filled subshell, with all five 3d electrons unpaired in the free ion. Iron(III) compounds are common, from rust to the iron of the soil: dissolved oxygen oxidises Fe²⁺ to Fe³⁺, at a rate that depends strongly on pH.",
-    "hu": "Az Fe³⁺ látható: 3d⁵, félig betöltött alhéj, a szabad ionban mind az öt 3d-elektron párosítatlan. A vas(III)-vegyületek gyakoriak a rozsdától a talaj vasáig: az oldott oxigén az Fe²⁺-ionokat Fe³⁺-ionokká oxidálja, a folyamat sebessége erősen függ a pH-tól.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#sodium&view=spin&level=core&charge=1",
-    "en": "Many light main-group atoms form ions with the arrangement of a noble gas. Na⁺, O²⁻, F⁻, Mg²⁺ and Al³⁺ each have ten electrons, like neon. Species with the same number of electrons are isoelectronic; the table marks them.",
-    "hu": "Sok könnyű főcsoportbeli elem atomjából nemesgáz-elektronszerkezetű ion képződik. A Na⁺, az O²⁻, az F⁻, az Mg²⁺ és az Al³⁺ egyaránt tíz elektront tartalmaz, akárcsak a neon. Az azonos elektronszámú részecskék izoelektronosak; a táblázat megjelöli őket.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#sodium&view=ion&level=core",
-    "en": "Same electrons, different nuclei. From O²⁻ (8 protons) to Al³⁺ (13 protons) the same 10 electrons are pulled ever harder, and the ion shrinks: about 140, 133, 102, 72 and 54 pm (Shannon, six neighbours). In this ten-electron series, the more protons, the smaller the ion.",
-    "hu": "Ugyanazok az elektronok, különböző atommagok. Az O²⁻-tól (8 proton) az Al³⁺-ig (13 proton) ugyanazt a 10 elektront egyre erősebben vonzza a mag, és az ion zsugorodik: kb. 140, 133, 102, 72 és 54 pm (Shannon, hat szomszéddal). Ebben a tízelektronos sorban minél több proton van az atommagban, annál kisebb az ion."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Which arrangement is lower in energy in copper, 3d¹⁰ 4s¹ or 3d⁹ 4s²?",
-     "hu": "Melyik elrendezés energiája kisebb a rézatomban, a 3d¹⁰ 4s¹-é vagy a 3d⁹ 4s²-é?"
-    },
-    "a": {
-     "en": "[Ar] 3d¹⁰ 4s¹, with a filled 3d subshell.",
-     "hu": "Az [Ar] 3d¹⁰ 4s¹-é, amelyben a 3d-alhéj betelt."
-    }
-   },
-   {
-    "q": {
-     "en": "Which electrons does iron lose first when it forms Fe²⁺?",
-     "hu": "Mely elektronjait veszíti el először a vas, amikor Fe²⁺ lesz belőle?"
-    },
-    "a": {
-     "en": "The two 4s electrons, although 4s filled before 3d.",
-     "hu": "A két 4s-elektront, bár a 4s töltődött be a 3d előtt."
-    }
-   },
-   {
-    "q": {
-     "en": "Which is larger, F⁻ or Na⁺? Both have 10 electrons.",
-     "hu": "Melyik nagyobb, az F⁻ vagy a Na⁺? Mindkettőnek 10 elektronja van."
-    },
-    "a": {
-     "en": "F⁻: its nucleus has only 9 protons, Na⁺ has 11, which pull the same electrons closer.",
-     "hu": "Az F⁻: a magjában csak 9 proton van, a Na⁺-éban 11, amelyek közelebb húzzák ugyanazokat az elektronokat."
-    }
-   },
-   {
-    "q": {
-     "en": "Argon has 18 electrons. Name two ions with that many.",
-     "hu": "Az argonatomnak 18 elektronja van. Nevezz meg két ugyanennyi elektront tartalmazó iont!"
-    },
-    "a": {
-     "en": "For example Cl⁻ (17 + 1) and Ca²⁺ (20 − 2); S²⁻ and K⁺ also work.",
-     "hu": "Például a Cl⁻ (17 + 1) és a Ca²⁺ (20 − 2); az S²⁻ és a K⁺ is jó."
     }
    }
   ]
@@ -1813,26 +2030,137 @@ window.TOURS=[
  },
  {
   "lv": 3,
-  "en": "Chemical bonds",
-  "hu": "Kémiai kötések",
+  "en": "Half-filled and filled subshells",
+  "hu": "Félig és teljesen telt alhéjak",
   "pre": [
-   "The octet rule and its limits"
+   "Ions: atoms with a charge",
+   "Orbitals: the quantum atom"
   ],
   "steps": [
    {
-    "h": "#view=en&level=higher",
-    "en": "Electronegativity measures how hard an atom pulls on shared electrons. As a rule of thumb, the larger the difference between two atoms, the more unevenly they share and the more ionic the bond: a small difference between nonmetals gives a covalent bond, where the electrons are shared, a large one an ionic bond, where one atom practically takes them. Two metals usually form a metallic bond instead. The bond map uses both the difference and the average.",
-    "hu": "Az elektronegativitás azt méri, mennyire húzza az atom a közös elektronokat. Ökölszabályként minél nagyobb a két atom közti különbség, annál egyenlőtlenebb az osztozkodás, és annál ionosabb a kötés: nemfémek között kis különbségnél kovalens kötés jön létre, amelyben osztoznak az elektronokon, nagynál ionos, amelyben az egyik atom gyakorlatilag elveszi őket. Két fém között viszont általában fémes kötés alakul ki. A kötéstérkép a különbséget és az átlagot is figyelembe veszi."
+    "h": "#chromium&view=spin&level=higher",
+    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals. In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy).",
+    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van. Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia).",
+    "sec": "quantum"
    },
    {
-    "h": "#sodium&view=bond&level=higher&with=chlorine",
-    "en": "The bond map colours every element by the bond it would form with the chosen one, here sodium. Chlorine pulls much harder than sodium, so table salt is ionic: a lattice of Na⁺ and Cl⁻ ions.",
-    "hu": "A kötéstérkép minden elemet aszerint színez, milyen kötést alkotna a kiválasztottal, itt a nátriummal. A klór sokkal erősebben húz, mint a nátrium, ezért a konyhasó ionos: Na⁺- és Cl⁻-ionokból álló rács."
+    "h": "#copper&view=spin&level=higher",
+    "en": "Copper does the same with a full subshell: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s². Silver and gold follow it. This is a tendency, not a law: tungsten, two rows below chromium, is 5d⁴ 6s². Copper forms both Cu⁺ (3d¹⁰) and Cu²⁺ (3d⁹); which one is favoured depends on its surroundings.",
+    "hu": "A réz ugyanezt teszi a teli alhéjjal: [Ar] 3d¹⁰ 4s¹, nem 3d⁹ 4s². Az ezüst és az arany is így tesz. Ez hajlam, nem törvény: a volfrám, két sorral a króm alatt, 5d⁴ 6s². A réz Cu⁺ (3d¹⁰) és Cu²⁺ (3d⁹) iont is képez; a környezettől függ, melyik a kedvezőbb.",
+    "sec": "quantum"
    },
+   {
+    "h": "#iron&view=spin&level=higher&charge=2",
+    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although 4s filled first, its electrons also leave first. Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
+    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a 4s töltődött be előbb, az elektronjai távoznak először is. Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#iron&view=ox&level=higher",
+    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. In ordinary water solution zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full. (A +1 state occurs only in a few special compounds with a Zn–Zn bond.)",
+    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. Közönséges vizes oldatban a cink jellemző ionja a Zn²⁺ (3d¹⁰): d-alhéja telített marad. (+1-es oxidációs állapot csak néhány különleges, Zn–Zn kötést tartalmazó vegyületben fordul elő.)"
+   },
+   {
+    "h": "#europium&view=ox&level=higher",
+    "en": "The lanthanides are almost all +3. Several common exceptions reach an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Other states exist too, such as Sm²⁺ (4f⁶). Eu²⁺ survives in water kept free of oxygen but is easily oxidised in air; Yb²⁺ is a strong reducing agent that decomposes water.",
+    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak. Több gyakori kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Más állapotok is léteznek, például a Sm²⁺ (4f⁶). Az Eu²⁺ oxigénmentes vizes oldatban fennmarad, levegőn viszont könnyen oxidálódik; az Yb²⁺ erős redukálószer, amely elbontja a vizet."
+   },
+   {
+    "h": "#ytterbium&view=bp&level=higher",
+    "en": "The metals tell the same story. Europium and ytterbium keep their half-filled 4f⁷ and full 4f¹⁴ in the metal too, so each atom gives only two electrons to the metallic bond, like calcium, strontium and barium; the other lanthanides give three. The bond is weaker, and the boiling points drop: ytterbium 1469 K against 2223 K for thulium and 3675 K for lutetium, europium 1802 K against 2173 K for samarium and 3546 K for gadolinium. At 1500 K ytterbium is already a gas.",
+    "hu": "A fémek is ugyanezt mutatják. Az európium és az itterbium fémes állapotban is megtartja félig telt 4f⁷, illetve telített 4f¹⁴ alhéját, így atomonként csak két elektront ad a fémes kötésbe, mint a kalcium, a stroncium és a bárium; a többi lantanoida hármat. A kötés gyengébb, a forráspont alacsonyabb: az itterbiumé 1469 K, szemben a túlium 2223 és a lutécium 3675 K-ével, az európiumé 1802 K, szemben a szamárium 2173 és a gadolínium 3546 K-ével. 1500 K-en az itterbium már gáz."
+   },
+   {
+    "h": "#europium&view=met&level=higher",
+    "en": "With fewer bonding electrons the atoms sit farther apart. The metallic radius of europium, 198 pm, equals calcium's, and ytterbium's is 194 pm, while their neighbours are around 172–179 pm. They are lighter too: europium 5.24 g/cm³ against 7.52 for samarium and 7.90 for gadolinium, ytterbium 6.90 against 9.32 for thulium and 9.84 for lutetium.",
+    "hu": "Kevesebb kötő elektronnal az atomok távolabb kerülnek egymástól. Az európium fémes sugara, 198 pm, megegyezik a kalciuméval, az itterbiumé 194 pm, míg szomszédaiké 172–179 pm körül van. Sűrűségük is kisebb: az európiumé 5,24 g/cm³, szemben a szamárium 7,52 és a gadolínium 7,90 értékével, az itterbiumé 6,90, szemben a túlium 9,32 és a lutécium 9,84 értékével."
+   },
+   {
+    "h": "#calcium&view=cat&level=higher",
+    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions: each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.",
+    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva: minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is."
+   },
+   {
+    "h": "#gadolinium&view=mag&level=higher",
+    "en": "Gadolinium sits in the middle, with seven 4f electrons, all with parallel spins. That makes Gd³⁺ colourless and strongly magnetic: the metal is ferromagnetic below about 20 °C, and gadolinium compounds are used as contrast agents in MRI scans.",
+    "hu": "A gadolínium középen áll, hét 4f-elektronnal, mind párhuzamos spinnel. Ezért színtelen a Gd³⁺, és ezért erősen mágneses: a fém kb. 20 °C alatt ferromágneses, gadolíniumvegyületeket pedig kontrasztanyagként használnak az MR-vizsgálatokban."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Which arrangement is lower in energy in copper, 3d¹⁰ 4s¹ or 3d⁹ 4s²?",
+     "hu": "Melyik elrendezés energiája kisebb a rézatomban, a 3d¹⁰ 4s¹-é vagy a 3d⁹ 4s²-é?"
+    },
+    "a": {
+     "en": "[Ar] 3d¹⁰ 4s¹, with a filled 3d subshell.",
+     "hu": "Az [Ar] 3d¹⁰ 4s¹-é, amelyben a 3d-alhéj betelt."
+    }
+   },
+   {
+    "q": {
+     "en": "Which electrons does iron lose first when it forms Fe²⁺?",
+     "hu": "Mely elektronjait veszíti el először a vas, amikor Fe²⁺ lesz belőle?"
+    },
+    "a": {
+     "en": "The two 4s electrons, although 4s filled before 3d.",
+     "hu": "A két 4s-elektront, bár a 4s töltődött be a 3d előtt."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is ytterbium's boiling point much lower than its neighbours'?",
+     "hu": "Miért sokkal alacsonyabb az itterbium forráspontja, mint a szomszédaié?"
+    },
+    "a": {
+     "en": "It keeps a full 4f¹⁴ subshell in the metal and gives only two electrons per atom to the metallic bond, not three.",
+     "hu": "Fémes állapotban is megtartja telített 4f¹⁴ alhéját, és atomonként csak két elektront ad a fémes kötésbe, nem hármat."
+    }
+   },
+   {
+    "q": {
+     "en": "Which ions of cerium, europium, terbium and ytterbium reach an empty, half-filled or full 4f subshell?",
+     "hu": "A cérium, az európium, a terbium és az itterbium mely ionja ér el üres, félig vagy teljesen telt 4f-alhéjat?"
+    },
+    "a": {
+     "en": "Ce⁴⁺ (4f⁰), Eu²⁺ and Tb⁴⁺ (4f⁷), Yb²⁺ (4f¹⁴).",
+     "hu": "Ce⁴⁺ (4f⁰), Eu²⁺ és Tb⁴⁺ (4f⁷), Yb²⁺ (4f¹⁴)."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does air oxidise iron(II) easily, while manganese(II) is stable in acid?",
+     "hu": "Miért oxidálja a levegő könnyen a vas(II)-t, miközben a mangán(II) savas oldatban stabil?"
+    },
+    "a": {
+     "en": "Fe²⁺ (3d⁶) becomes half-filled 3d⁵ as Fe³⁺; Mn²⁺ is already 3d⁵. How readily this happens also depends on the redox potentials and the pH.",
+     "hu": "A Fe²⁺ (3d⁶) Fe³⁺-ként félig telt 3d⁵ lesz; a Mn²⁺ már 3d⁵. Hogy ez mennyire könnyen megy végbe, az a redoxpotenciáloktól és a pH-tól is függ."
+    }
+   },
+   {
+    "q": {
+     "en": "Which metals does europium resemble, and in what?",
+     "hu": "Mely fémekre hasonlít az európium, és miben?"
+    },
+    "a": {
+     "en": "Calcium, strontium and barium: two bonding electrons per atom, a similar metallic radius, a low boiling point, and blue solutions in liquid ammonia.",
+     "hu": "A kalciumra, a stronciumra és a báriumra: atomonként két kötő elektron, hasonló fémes sugár, alacsony forráspont, és kék oldat cseppfolyós ammóniában."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Forces between molecules",
+  "hu": "Erők a molekulák között",
+  "pre": [
+   "Chemical bonds"
+  ],
+  "steps": [
    {
     "h": "#oxygen&view=bond&level=higher&with=hydrogen",
-    "en": "With oxygen chosen, hydrogen forms a polar covalent bond: the electrons are shared, but they spend more time near oxygen. That is what makes water molecules stick to each other so well: the hydrogen of one molecule is drawn to the oxygen of the next, which is called a hydrogen bond.",
-    "hu": "Ha az oxigén a kiválasztott, a hidrogén poláris kovalens kötést alkot vele: az elektronokon osztoznak, de több időt töltenek az oxigén közelében. Ettől tapadnak egymáshoz olyan jól a vízmolekulák: az egyik molekula hidrogénjét vonzza a szomszéd oxigénje, ezt hidrogénkötésnek nevezzük."
+    "en": "The O–H bond is polar: the oxygen end is slightly negative, the hydrogen end slightly positive. The water molecule is bent, so the two bonds do not cancel, and the whole molecule has a negative and a positive side: it is a dipole. In carbon dioxide the two C=O bonds are polar too, but the molecule is straight and they pull in opposite directions, so it is nonpolar as a whole.",
+    "hu": "Az O–H kötés poláris: az oxigén felőli vége kissé negatív, a hidrogén felőli kissé pozitív. A vízmolekula hajlott, ezért a két kötés hatása nem oltja ki egymást, és az egész molekulának van egy negatív és egy pozitív oldala: dipólus. A szén-dioxid két C=O kötése is poláris, de a molekula egyenes, a két hatás ellentétes irányú, ezért a molekula egészében apoláris."
    },
    {
     "h": "#view=scat&level=higher&question=14",
@@ -1840,57 +2168,22 @@ window.TOURS=[
     "hu": "Kötések a molekulák között is hatnak. Itt az egyszerű hidridek, például a CH₄, az NH₃, a H₂O és a HF forráspontja látható. Csoportonként lefelé nőnek, mert a nagyobb elektronfelhő könnyebben torzul, és erősödnek a molekulák közötti diszperziós kölcsönhatások, de az ammónia, a víz és a hidrogén-fluorid kilóg a sorból: hidrogénjeik kicsi, erősen elektronegatív atomhoz kötődnek, és hidrogénkötést létesítenek a szomszéd molekulákkal. Ezért folyékony a víz szobahőmérsékleten."
    },
    {
-    "h": "#view=cond&level=higher",
-    "en": "Metals hold together in a third way. Their outer electrons belong to no single atom but move freely through the whole piece: this metallic bond is why metals conduct electricity. Silver, copper and gold conduct best.",
-    "hu": "A fémek egy harmadik módon tartanak össze. A külső elektronjaik nem tartoznak egyetlen atomhoz sem, hanem szabadon mozognak az egész darabban: ez a fémes kötés, és ezért vezetik a fémek az áramot. Az ezüst, a réz és az arany vezet a legjobban."
+    "h": "#nitrogen&view=en&level=higher",
+    "en": "A hydrogen bond forms when a hydrogen bound to nitrogen, oxygen or fluorine comes close to a lone pair of another such atom. It is far weaker than a covalent bond: in water about 20 kJ/mol, while the O–H bond inside the molecule takes about 460. But there are many of them. They keep water liquid, hold the molecules of ice in an open lattice, so that ice floats, and join the two strands of DNA.",
+    "hu": "Hidrogénkötés akkor jön létre, ha egy nitrogénhez, oxigénhez vagy fluorhoz kötött hidrogén egy másik ilyen atom nemkötő elektronpárjának közelébe kerül. Sokkal gyengébb a kovalens kötésnél: vízben nagyjából 20 kJ/mol, míg a molekulán belüli O–H kötés felszakításához kb. 460 kell. De nagyon sok van belőle. Ettől folyékony a víz, ez tartja a jég molekuláit laza rácsban, ezért úszik a jég, és ez köti össze a DNS két szálát."
    },
    {
-    "h": "#view=ltype&level=higher",
-    "en": "The same bonds decide how a solid element is held together. Metals form a metallic lattice: the atoms share a sea of electrons. In diamond, silicon and germanium, covalent bonds form a three-dimensional network, one giant molecule. Elements made of small molecules, such as iodine (I₂) or sulfur (S₈), form a molecular lattice: strong bonds inside each molecule, but only weak forces between the molecules, which is why iodine turns to vapour so easily. The fourth school type, the ionic lattice, is built of positive and negative ions, as in table salt, so no element forms one on its own.",
-    "hu": "Ugyanezek a kötések döntik el, mi tartja össze a szilárd elemet. A fémek fémrácsot alkotnak: az atomok közös elektrontengeren osztoznak. A gyémántban, a szilíciumban és a germániumban kovalens kötések alkotnak térbeli hálózatot, egyetlen óriásmolekulát: ez az atomrács. A kis molekulákból álló elemek, például a jód (I₂) vagy a kén (S₈) molekularácsot alkotnak: a molekulákon belül erős kötések, a molekulák között csak gyenge erők hatnak, ezért szublimál a jód olyan könnyen. A negyedik iskolai rácstípus, az ionrács pozitív és negatív ionokból épül fel, mint a konyhasó, ezért egyetlen elem önmagában nem alkot ilyet."
+    "h": "#iodine&view=bp&level=higher",
+    "en": "Nonpolar molecules attract each other as well. The electrons are always moving, so for an instant one side of a molecule is slightly negative, and this shifts the electrons of its neighbour: the attraction is called dispersion. The more electrons, the stronger it is. Go down the halogens: fluorine and chlorine are gases, bromine a liquid, iodine a solid. The noble gases follow the same trend, from helium (4 K) to radon (211 K).",
+    "hu": "Az apoláris molekulák is vonzzák egymást. Az elektronok folyton mozognak, ezért egy-egy pillanatra a molekula egyik oldala kissé negatív, és ez eltolja a szomszéd elektronjait: ezt a vonzást diszperziós kölcsönhatásnak hívjuk. Minél több az elektron, annál erősebb. Menj végig lefelé a halogéneken: a fluor és a klór gáz, a bróm folyadék, a jód szilárd. A nemesgázok forráspontja ugyanígy nő, a héliumtól (4 K) a radonig (211 K)."
+   },
+   {
+    "h": "#iodine&view=vdw&level=higher",
+    "en": "How close do atoms come that are not bonded to each other? As far as their electron clouds allow: this distance gives the van der Waals radius. For iodine it is 204 pm, against a covalent radius of 139 pm. In solid iodine the two atoms of a molecule are close together and the molecules lie farther apart, held only by the weak forces, so iodine turns into violet vapour when gently warmed.",
+    "hu": "Milyen közel kerülnek egymáshoz a nem kötődő atomok? Addig, ameddig az elektronfelhőik engedik: ebből a távolságból adódik a Van der Waals-sugár. A jódé 204 pm, a kovalens sugara 139 pm. A szilárd jódban a molekula két atomja közel van egymáshoz, a molekulák viszont távolabb, és csak gyenge erők tartják össze őket, ezért a jód enyhe melegítésre ibolyaszínű gőzzé alakul."
    }
   ],
   "qs": [
-   {
-    "q": {
-     "en": "What kind of bond holds table salt together?",
-     "hu": "Milyen kötés tartja össze a konyhasót?"
-    },
-    "a": {
-     "en": "An ionic bond: sodium gives an electron to chlorine, and the ions attract each other.",
-     "hu": "Ionos kötés: a nátrium átad egy elektront a klórnak, és az ionok vonzzák egymást."
-    }
-   },
-   {
-    "q": {
-     "en": "Electronegativities: H 2.20, F 3.98, Cl 3.16. Which bond is more polar, H–F or H–Cl?",
-     "hu": "Elektronegativitások: H 2,20, F 3,98, Cl 3,16. Melyik kötés polárisabb, a H–F vagy a H–Cl?"
-    },
-    "a": {
-     "en": "H–F: the difference is 1.78, against 0.96 for H–Cl.",
-     "hu": "A H–F: a különbség 1,78, a H–Cl-nél csak 0,96."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does copper conduct electricity but sulfur hardly at all?",
-     "hu": "Miért vezeti a réz az áramot, a kén pedig alig?"
-    },
-    "a": {
-     "en": "In copper the outer electrons move freely through the whole metal. Solid sulfur is made of separate S₈ rings whose electrons stay in the bonds inside each ring, so almost nothing can carry a current.",
-     "hu": "A rézben a külső elektronok szabadon mozognak az egész fémben. A szilárd kén különálló S₈-gyűrűkből áll, amelyek elektronjai a gyűrűn belüli kötésekben maradnak, így szinte semmi sem tud áramot szállítani."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does silicon melt at a much higher temperature than iodine?",
-     "hu": "Miért olvad a szilícium sokkal magasabb hőmérsékleten, mint a jód?"
-    },
-    "a": {
-     "en": "Melting silicon means breaking a network of strong covalent bonds. In iodine only the weaker forces between I₂ molecules have to give way.",
-     "hu": "A szilícium megolvasztásakor erős kovalens kötések hálózatát kell megbontani. A jódban elég az I₂-molekulák közötti gyengébb erőket legyőzni."
-    }
-   },
    {
     "q": {
      "en": "Why does H₂O boil at 100 °C while H₂S boils at −60 °C?",
@@ -1899,6 +2192,266 @@ window.TOURS=[
     "a": {
      "en": "Water molecules hold each other with hydrogen bonds; oxygen is small and strongly electronegative, sulfur is not.",
      "hu": "A vízmolekulákat hidrogénkötések tartják össze; az oxigén kicsi és erősen elektronegatív, a kén nem."
+    }
+   },
+   {
+    "q": {
+     "en": "Carbon dioxide has two polar bonds. Why is the molecule nonpolar?",
+     "hu": "A szén-dioxidban két poláris kötés van. Miért apoláris a molekula?"
+    },
+    "a": {
+     "en": "It is straight, so the two bonds pull equally in opposite directions and cancel.",
+     "hu": "Egyenes, ezért a két kötés egyforma erősen, ellentétes irányba húz, és kioltják egymást."
+    }
+   },
+   {
+    "q": {
+     "en": "Chlorine is a gas and iodine a solid at room temperature. Why?",
+     "hu": "A klór szobahőmérsékleten gáz, a jód szilárd. Miért?"
+    },
+    "a": {
+     "en": "Iodine molecules have many more electrons, so the dispersion forces between them are stronger.",
+     "hu": "A jódmolekulákban sokkal több az elektron, ezért erősebb közöttük a diszperziós kölcsönhatás."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Why some elements are magnetic",
+  "hu": "Miért mágneses egyik-másik elem?",
+  "pre": [
+   "Orbitals: the quantum atom"
+  ],
+  "steps": [
+   {
+    "h": "#view=mag&level=higher&t=298",
+    "en": "A magnet acts on every substance, but in different ways. Ferromagnets, like iron, are strongly attracted and can become magnets themselves. Paramagnets are weakly attracted, diamagnets weakly pushed away, and in antiferromagnets the atomic magnets cancel out. At 25 °C only iron, cobalt and nickel are ferromagnetic; gadolinium joins them just below 20 °C.",
+    "hu": "A mágnes minden anyagra hat, de különbözőképpen. A ferromágneses anyagokat, mint a vasat, erősen vonzza, és maguk is mágnessé válhatnak. A paramágneseseket gyengén vonzza, a diamágneseseket gyengén taszítja, az antiferromágneses anyagokban pedig az atomi mágnesek kioltják egymást. 25 °C-on csak a vas, a kobalt és a nikkel ferromágneses; a gadolínium 20 °C alatt csatlakozik hozzájuk."
+   },
+   {
+    "h": "#view=spin&level=higher",
+    "en": "Each electron is a tiny magnet. In a filled orbital two electrons point opposite ways and cancel; only an electron alone in its orbital, an unpaired electron, leaves a magnet behind. Half-filled subshells have the most: gadolinium and curium atoms have eight: seven in the half-filled f subshell and one in d.",
+    "hu": "Minden elektron egy parányi mágnes. Egy betöltött pályán két elektron ellentétes irányba áll, és kioltják egymást; csak a pályáján egyedül álló, párosítatlan elektron hagy maga után mágnest. A félig betöltött alhéjakban van a legtöbb: a gadolínium és a kűrium atomjában nyolc: hét a félig betöltött f-alhéjon, egy a d-n."
+   },
+   {
+    "h": "#iron&view=spin&level=higher",
+    "en": "An iron atom has four unpaired electrons. That alone is not enough: a copper atom has one, yet copper metal is not attracted at all (it is weakly diamagnetic), and gadolinium has eight but loses its ferromagnetism above 20 °C. In a ferromagnet the unpaired electrons of neighbouring atoms must also line up with each other across the crystal, and heat shakes that order apart.",
+    "hu": "A vasatomnak négy párosítatlan elektronja van. Ez önmagában nem elég: a rézatomnak is van egy, a fém rezet mégsem vonzza a mágnes (gyengén diamágneses), a gadolíniumnak nyolc van, de 20 °C fölött elveszíti a ferromágnességét. Egy ferromágnesben a szomszédos atomok párosítatlan elektronjainak is egy irányba kell állniuk az egész kristályban, és a hő ezt a rendet felborítja."
+   },
+   {
+    "h": "#iron&view=lat&level=higher",
+    "en": "The crystal matters as well. Ordinary iron, α-iron, has a body-centred cubic lattice and stays ferromagnetic up to 770 °C, its Curie temperature. Above 912 °C iron rearranges into face-centred γ-iron, which is not ferromagnetic in ordinary conditions. That is why some stainless steels, which keep this structure at room temperature, do not stick to a magnet.",
+    "hu": "A kristály is számít. A közönséges vas, az α-vas tércentrált köbös rácsú, és 770 °C-ig, a Curie-hőmérsékletéig ferromágneses marad. 912 °C fölött a vas lapcentrált γ-vassá rendeződik át, amely szokásos körülmények között nem ferromágneses. Ezért nem fogja a mágnes egyes rozsdamentes acélokat, amelyek szobahőmérsékleten is ezt a szerkezetet őrzik."
+   },
+   {
+    "h": "#chromium&view=mag&level=higher&t=298",
+    "en": "In chromium the unpaired electrons of neighbouring atoms point in opposite directions, so on average they cancel: below about 38 °C it is antiferromagnetic. (Strictly, its magnetism varies in a long wave through the crystal.) So the metal right before manganese and iron, with plenty of unpaired electrons, is no magnet.",
+    "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, így átlagosan kioltják egymást: nagyjából 38 °C alatt antiferromágneses. (Pontosabban a mágnesessége hosszú hullámban változik a kristályban.) Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes."
+   },
+   {
+    "h": "#gadolinium&view=mag&level=higher&t=100",
+    "en": "Temperature decides whether the order survives. Heat disturbs the magnetic order; above a certain temperature, the Curie temperature for ferromagnets and the Néel temperature for antiferromagnets, the order is lost and the metal becomes paramagnetic. Some metals first change from one ordered pattern to another. In this view the slider sets the temperature. At 100 K (−173 °C) gadolinium and terbium are ferromagnetic, and dysprosium, holmium and samarium are antiferromagnetic. Slide up to room temperature: gadolinium loses its ferromagnetic order near 293 K, about 20 °C, and at 1043 K (770 °C) even iron gives up. Slide down to 4 K, the temperature of liquid helium, and most of the lanthanides become ordered magnets.",
+    "hu": "A hőmérséklet dönti el, megmarad-e a rend. Melegítéskor a hőmozgás megzavarja a mágneses rendet; egy bizonyos hőmérséklet fölött – ferromágneseknél ez a Curie-, antiferromágneseknél a Néel-hőmérséklet – a rend megszűnik, és a fém paramágnessé válik. Egyes fémekben előbb másfajta rendeződés alakul ki. Ebben a nézetben a csúszkával a hőmérsékletet állíthatod. 100 K-en (−173 °C) a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses. Csúsztasd fel szobahőmérsékletig: a gadolínium ferromágneses rendje kb. 293 K-en, vagyis 20 °C körül szűnik meg, 1043 K-en (770 °C) pedig már a vas is feladja. Csúsztasd le 4 K-ig, a folyékony hélium hőmérsékletére, és a lantanoidák többsége rendezett mágnes lesz."
+   },
+   {
+    "h": "#oxygen&view=mag&level=higher&t=298",
+    "en": "Molecules count too. An oxygen molecule, O₂, has two unpaired electrons, so it is paramagnetic: liquid oxygen visibly sticks between the poles of a strong magnet. In the nitrogen molecule all electrons are paired, and it is diamagnetic.",
+    "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között. A nitrogénmolekulában minden elektron párban van, ezért diamágneses."
+   },
+   {
+    "h": "#bismuth&view=mag&level=higher&t=298",
+    "en": "Diamagnetism is in all matter: a magnetic field slightly changes how electrons circle and pushes the substance away. It shows where no unpaired electrons are left to outweigh it, as in copper, gold and above all bismuth, the most diamagnetic metal.",
+    "hu": "A diamágnesség minden anyagban megvan: a mágneses tér kissé megváltoztatja az elektronok mozgását, és eltaszítja az anyagot. Ott látszik, ahol nem maradt párosítatlan elektron, amely felülmúlná, például a rézben, az aranyban és főleg a bizmutban, a legerősebben diamágneses fémben."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is iron magnetic but copper is not?",
+     "hu": "Miért mágneses a vas, és miért nem a réz?"
+    },
+    "a": {
+     "en": "Iron atoms have four unpaired electrons, and in the metal their magnets line up in large regions called domains. In copper metal the single outer electron of each atom joins the shared sea of electrons and no such order forms; a weak opposing response wins, so copper is slightly diamagnetic.",
+     "hu": "A vasatomnak négy párosítatlan elektronja van, és a fémben ezek mágnesei nagy tartományokban, úgynevezett doménekben egy irányba állnak. A fém rézben az atomok egyetlen külső elektronja beolvad a közös elektrontengerbe, és nem alakul ki ilyen rend; egy gyenge, ellentétes hatás érvényesül, ezért a réz gyengén diamágneses."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does liquid oxygen stick to a magnet?",
+     "hu": "Miért tapad a folyékony oxigén a mágneshez?"
+    },
+    "a": {
+     "en": "Each O₂ molecule has two unpaired electrons, which makes it paramagnetic.",
+     "hu": "Minden O₂-molekulának két párosítatlan elektronja van, ettől paramágneses."
+    }
+   },
+   {
+    "q": {
+     "en": "What happens to iron above 770 °C?",
+     "hu": "Mi történik a vassal 770 °C fölött?"
+    },
+    "a": {
+     "en": "It passes its Curie temperature: the order of its atomic magnets breaks down, and it is no longer ferromagnetic.",
+     "hu": "Túllépi a Curie-hőmérsékletét: az atomi mágnesek rendje felbomlik, és már nem ferromágneses."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does gadolinium respond so differently to a magnet at 10 °C and at 30 °C?",
+     "hu": "Miért viselkedik a gadolínium olyan másképp a mágnes közelében 10 °C-on és 30 °C-on?"
+    },
+    "a": {
+     "en": "Below about 20 °C it is ferromagnetic and strongly attracted. Above it, it is only paramagnetic: a magnet still attracts it, but far more weakly.",
+     "hu": "Kb. 20 °C alatt ferromágneses, és a mágnes erősen vonzza. Fölötte csak paramágneses: a mágnes ekkor is vonzza, de sokkal gyengébben."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Redox potentials and the galvanic cell",
+  "hu": "Redoxpotenciál és galvánelem",
+  "pre": [
+   "Who gives, who takes: the activity series"
+  ],
+  "steps": [
+   {
+    "h": "#zinc&view=redox&level=higher&pair=copper",
+    "en": "In the zinc and copper reaction the electrons jump straight across. Separate the two halves, and they have to take a wire: this is a galvanic cell. Zinc dips into a zinc salt solution, copper into a copper salt solution, and a salt bridge, a tube soaked with salt solution, lets ions through so that no charge builds up. At the anode zinc is oxidised, at the cathode copper ions are reduced. The panel builds the cell: 1.10 V.",
+    "hu": "A cink és a réz reakciójában az elektronok közvetlenül ugranak át. Ha szétválasztjuk a két felet, dróton kell menniük: ez a galvánelem. A cink egy cinksó, a réz egy rézsó oldatába merül, és egy sóhíd, sóoldattal átitatott cső engedi át az ionokat, hogy ne halmozódjon fel töltés. Az anódon a cink oxidálódik, a katódon a rézionok redukálódnak. A panel összerakja a cellát: 1,10 V.",
+    "sec": "redox"
+   },
+   {
+    "h": "#view=redox&level=higher",
+    "en": "The standard redox potential, E°, measures in volts how eagerly an element and its ion trade electrons in water, compared with hydrogen at 0 V. Very negative means the metal gives electrons away easily, a strong reducing agent, like lithium at −3.04 V. Very positive means the substance grabs electrons, a strong oxidising agent, like fluorine at +2.87 V.",
+    "hu": "A standard redoxpotenciál, az E° voltban méri, mennyire szívesen cserél elektront egy elem és az ionja vízben, a 0 V-os hidrogénhez képest. Erősen negatív érték: a fém könnyen leadja az elektronjait, erős redukálószer, mint a −3,04 V-os lítium. Erősen pozitív érték: az anyag elragadja az elektronokat, erős oxidálószer, mint a +2,87 V-os fluor."
+   },
+   {
+    "h": "#silver&view=redox&level=higher&pair=copper",
+    "en": "The voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V. The half with the higher potential is always the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar.",
+    "hu": "Egy cella feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V. Mindig a nagyobb potenciálú fél a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent.",
+    "sec": "redox"
+   },
+   {
+    "h": "#view=scat&level=higher&question=3",
+    "en": "The two scales rank the elements almost alike, although one is about bonds and the other about reactions in water. Metals on the left pull weakly and give electrons easily; nonmetals on the right pull hard and take them.",
+    "hu": "A két skála szinte ugyanúgy rangsorolja az elemeket, pedig az egyik a kötésekről, a másik a vizes reakciókról szól. A bal oldali fémek gyengén húznak, és könnyen adnak elektront; a jobb oldali nemfémek erősen húznak, és elveszik azt."
+   },
+   {
+    "h": "#lithium&view=redox&level=higher",
+    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium: removing it from a gas atom costs 376 against 520 kJ/mol. Yet in water lithium edges ahead as a reducing agent (−3.04 V against −3.03 V). The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 265 for the large Cs⁺. That bonus makes up for the harder start.",
+    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium: gázállapotú atomjáról eltávolítani 376 kJ/mol-ba kerül, a lítiumnál 520-ba. Vízben mégis a lítium a valamivel erősebb redukálószer (−3,04 V a −3,03 V-tal szemben). Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 265. Ez a többlet ellensúlyozza a nehezebb kezdést."
+   },
+   {
+    "h": "#iron&view=redox&level=higher&pair=zinc",
+    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V), so where the coating is scratched and water completes the circuit, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Tinplate, used for food cans, is coated with tin, E° −0.14 V, higher than iron. While the tin layer is whole it shields the iron, but once it is scratched the iron becomes the side that gives up electrons, and in damp air the exposed iron can rust even faster. The cell builder in the panel pairs iron with zinc: zinc is the anode.",
+    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V), ezért ahol a bevonat megsérül, és a karcolásba jutó víz zárja az áramkört, a cink adja le előbb az elektronjait, és a vas ép marad: a cink feláldozza magát. A konzervdobozok ónozott lemezét ón borítja, amelynek E°-je −0,14 V, nagyobb a vasénál. Amíg az ónréteg ép, véd, de ha megkarcolódik, a vas lesz az elektronokat leadó fél, és nedves levegőn a szabaddá vált vas még gyorsabban rozsdásodhat. A panel galvánelem-építője a vasat a cinkkel párosítja: a cink az anód.",
+    "sec": "redox"
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Which is the strongest reducing agent in water, and why is it not caesium?",
+     "hu": "Melyik a legerősebb redukálószer vízben, és miért nem a cézium?"
+    },
+    "a": {
+     "en": "Lithium. Its tiny ion attracts water molecules so strongly that the hydration energy outweighs its higher ionisation energy.",
+     "hu": "A lítium. Parányi ionja olyan erősen vonzza a vízmolekulákat, hogy a hidratációs energia ellensúlyozza a nagyobb ionizációs energiáját."
+    }
+   },
+   {
+    "q": {
+     "en": "Which element is the strongest oxidising agent?",
+     "hu": "Melyik elem a legerősebb oxidálószer?"
+    },
+    "a": {
+     "en": "Fluorine, at +2.87 V: it takes electrons from almost anything.",
+     "hu": "A fluor, +2,87 V-tal: szinte bármitől elveszi az elektronokat."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the standard voltage of a cell made of zinc (−0.76 V) and silver (+0.80 V)?",
+     "hu": "Mekkora a cinkből (−0,76 V) és ezüstből (+0,80 V) álló cella standard feszültsége?"
+    },
+    "a": {
+     "en": "0.80 V − (−0.76 V) = 1.56 V; zinc is the anode.",
+     "hu": "0,80 V − (−0,76 V) = 1,56 V; a cink az anód."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the salt bridge for?",
+     "hu": "Mire való a sóhíd?"
+    },
+    "a": {
+     "en": "It lets ions move between the two solutions, so that no charge builds up and the current can go on flowing.",
+     "hu": "Átengedi az ionokat a két oldat között, így nem halmozódik fel töltés, és tovább folyhat az áram."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Colours of transition-metal ions",
+  "hu": "Az átmenetifémek ionjainak színe",
+  "pre": [
+   "Colours in the chemistry of the elements",
+   "Orbitals: the quantum atom"
+  ],
+  "steps": [
+   {
+    "h": "#copper&view=aq&level=higher",
+    "en": "In water we are back to absorbed light. Many transition-metal ions are coloured because their d subshell is only partly filled. The water molecules around the ion split the d orbitals into two energy levels, and a d electron can jump the gap by absorbing visible light. Cu²⁺ absorbs orange and red light, so its solutions, such as copper(II) sulfate, look blue. Ions with no d electrons or a full d subshell, such as Na⁺, Mg²⁺, Al³⁺ and Zn²⁺, have no such jump and are colourless.",
+    "hu": "Vízben ismét az elnyelt fény számít. Sok átmenetifém-ion azért színes, mert a d-alhéja csak részben van betöltve. Az iont körülvevő vízmolekulák a d-pályákat két energiaszintre hasítják, és egy d-elektron látható fény elnyelésével átugorhatja a kettő közötti rést. A Cu²⁺ a narancs és a vörös fényt nyeli el, ezért oldatai, például a réz(II)-szulfát oldata, kéknek látszanak. Azoknak az ionoknak, amelyeknek nincs d-elektronjuk, vagy telített a d-alhéjuk, mint a Na⁺, a Mg²⁺, az Al³⁺ és a Zn²⁺, nincs ilyen ugrásuk, ezért színtelenek."
+   },
+   {
+    "h": "#cobalt&view=aq&level=higher",
+    "en": "How wide the gap is depends on what surrounds the ion. Co²⁺ is pink in water; in concentrated hydrochloric acid chloride ions take the place of water, [CoCl₄]²⁻ forms with four neighbours instead of six, the gap becomes smaller, and the solution turns blue. The charge counts as well: Fe²⁺ is pale green, Fe³⁺ yellow-brown.",
+    "hu": "Hogy mekkora a rés, az az ion környezetétől függ. A Co²⁺ vízben rózsaszín; tömény sósavban kloridionok lépnek a víz helyére, hat szomszéd helyett néggyel [CoCl₄]²⁻ keletkezik, a rés kisebb lesz, és az oldat megkékül. A töltés is számít: a Fe²⁺ fakózöld, a Fe³⁺ sárgásbarna."
+   },
+   {
+    "h": "#manganese&view=aq&level=higher",
+    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly: a trace of permanganate colours a whole beaker.",
+    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés: nyomnyi permanganát egy egész főzőpoharat megfest."
+   },
+   {
+    "h": "#manganese&view=aq&level=higher",
+    "en": "When permanganate oxidises something in acid solution it turns into almost colourless Mn²⁺, so in a titration it shows its own end point (in neutral or alkaline solution brown MnO₂ forms instead); orange dichromate turns green as it becomes Cr³⁺.",
+    "hu": "Amikor a permanganát savas oldatban oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot (semleges vagy lúgos oldatban barna MnO₂ keletkezik helyette); a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is a copper(II) sulfate solution blue, while zinc sulfate solution is colourless?",
+     "hu": "Miért kék a réz(II)-szulfát oldata, és miért színtelen a cink-szulfáté?"
+    },
+    "a": {
+     "en": "Cu²⁺ has a partly filled d subshell (3d⁹): a d electron absorbs orange and red light, and we see the blue that is left. Zn²⁺ has a full d subshell (3d¹⁰), so no such jump is possible.",
+     "hu": "A Cu²⁺ d-alhéja részben betöltött (3d⁹): egy d-elektron elnyeli a narancs és a vörös fényt, és mi a megmaradó kéket látjuk. A Zn²⁺ d-alhéja telített (3d¹⁰), így ilyen ugrás nem lehetséges."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does a permanganate titration in acid solution need no added indicator?",
+     "hu": "Miért nem kell külön indikátor a savas közegű permanganátos titráláshoz?"
+    },
+    "a": {
+     "en": "In acid solution, purple permanganate turns into almost colourless Mn²⁺ as it reacts, so the first drop in excess leaves a lasting pale pink.",
+     "hu": "Savas közegben a lila permanganát reakció közben szinte színtelen Mn²⁺-ionná alakul, így az első fölöslegben lévő csepp maradandó halvány rózsaszínt ad."
+    }
+   },
+   {
+    "q": {
+     "en": "Permanganate contains manganese with no d electrons left. Why is it still coloured?",
+     "hu": "A permanganátban a mangánnak nem maradt d-elektronja. Miért színes mégis?"
+    },
+    "a": {
+     "en": "Light moves an electron from an oxygen onto the manganese: this is charge transfer, and it absorbs strongly.",
+     "hu": "A fény egy oxigénatomról visz át egy elektront a mangánra: ez a töltésátvitel, és nagyon erős elnyelés."
     }
    }
   ]
@@ -1992,181 +2545,56 @@ window.TOURS=[
  },
  {
   "lv": 3,
-  "en": "Why some elements are magnetic",
-  "hu": "Miért mágneses egyik-másik elem?",
+  "en": "Decay chains",
+  "hu": "Bomlási sorok",
   "pre": [
-   "Electrons, ions and exceptions",
-   "Orbitals: the quantum atom"
+   "Isotopes and radioactivity"
   ],
   "steps": [
    {
-    "h": "#view=mag&level=higher&t=298",
-    "en": "A magnet acts on every substance, but in different ways. Ferromagnets, like iron, are strongly attracted and can become magnets themselves. Paramagnets are weakly attracted, diamagnets weakly pushed away, and in antiferromagnets the atomic magnets cancel out. At 25 °C only iron, cobalt and nickel are ferromagnetic; gadolinium joins them just below 20 °C.",
-    "hu": "A mágnes minden anyagra hat, de különbözőképpen. A ferromágneses anyagokat, mint a vasat, erősen vonzza, és maguk is mágnessé válhatnak. A paramágneseseket gyengén vonzza, a diamágneseseket gyengén taszítja, az antiferromágneses anyagokban pedig az atomi mágnesek kioltják egymást. 25 °C-on csak a vas, a kobalt és a nikkel ferromágneses; a gadolínium 20 °C alatt csatlakozik hozzájuk."
+    "h": "#radium&view=iso&level=higher&isotope=226",
+    "en": "What is left after a decay is often radioactive itself. Radium-226 gives off an α particle, the nucleus of a helium atom: ²²⁶Ra → ²²²Rn + ⁴He. Top and bottom must balance: mass numbers 226 = 222 + 4, protons 88 = 86 + 2. Marie and Pierre Curie discovered radium in 1898 in uranium ore, where it forms again and again.",
+    "hu": "Ami egy bomlás után marad, gyakran maga is radioaktív. A rádium-226 alfa-részecskét, vagyis héliumatommagot bocsát ki: ²²⁶Ra → ²²²Rn + ⁴He. Mindennek egyeznie kell: a tömegszámok 226 = 222 + 4, a protonok 88 = 86 + 2. Marie és Pierre Curie 1898-ban fedezte fel a rádiumot uránércben, ahol folyton újratermelődik.",
+    "sec": "iso"
    },
    {
-    "h": "#view=spin&level=higher",
-    "en": "Each electron is a tiny magnet. In a filled orbital two electrons point opposite ways and cancel; only an electron alone in its orbital, an unpaired electron, leaves a magnet behind. Half-filled subshells have the most: gadolinium and curium atoms have eight: seven in the half-filled f subshell and one in d.",
-    "hu": "Minden elektron egy parányi mágnes. Egy betöltött pályán két elektron ellentétes irányba áll, és kioltják egymást; csak a pályáján egyedül álló, párosítatlan elektron hagy maga után mágnest. A félig betöltött alhéjakban van a legtöbb: a gadolínium és a kűrium atomjában nyolc: hét a félig betöltött f-alhéjon, egy a d-n."
+    "h": "#uranium&view=iso&level=higher&isotope=238",
+    "sec": "iso",
+    "en": "A decay often leads to another radioactive nucleus. Uranium-238 gives off an α particle and becomes thorium-234, which decays by β⁻ mainly to an excited state, protactinium-234m, which mostly decays on to uranium-234, and so on, fourteen steps in all, until it reaches stable lead-206. Each α decay lowers the atomic number by two, each β⁻ decay raises it by one. The panel lists the whole decay chain: tap any member to jump to it.",
+    "hu": "Egy bomlás gyakran újabb radioaktív atommaghoz vezet. Az urán-238 alfa-részecskét bocsát ki, és tórium-234 lesz belőle, ez béta-mínusz bomlással főként gerjesztett állapotú protaktínium-234m-mé alakul, ez pedig többnyire urán-234-gyé bomlik, és így tovább, összesen tizennégy lépésen át, míg el nem éri a stabil ólom-206-ot. Alfa-bomláskor a rendszám kettővel csökken, béta-mínusz bomláskor eggyel nő. A panel felsorolja a teljes bomlási sort: bármelyik tagjára koppintva odaugorhatsz."
    },
    {
-    "h": "#iron&view=spin&level=higher",
-    "en": "An iron atom has four unpaired electrons. That alone is not enough: a copper atom has one, yet copper metal is not attracted at all (it is weakly diamagnetic), and gadolinium has eight but loses its ferromagnetism above 20 °C. In a ferromagnet the unpaired electrons of neighbouring atoms must also line up with each other across the crystal, and heat shakes that order apart.",
-    "hu": "A vasatomnak négy párosítatlan elektronja van. Ez önmagában nem elég: a rézatomnak is van egy, a fém rezet mégsem vonzza a mágnes (gyengén diamágneses), a gadolíniumnak nyolc van, de 20 °C fölött elveszíti a ferromágnességét. Egy ferromágnesben a szomszédos atomok párosítatlan elektronjainak is egy irányba kell állniuk az egész kristályban, és a hő ezt a rendet felborítja."
+    "h": "#radon&view=iso&level=higher&isotope=222",
+    "en": "One member of the chain is a gas. Radon-222, with a half-life of 3.8 days, seeps out of rock and soil and can collect in cellars and ground-floor rooms. It is itself breathed out again, but its solid decay products stay in the lungs. According to the World Health Organization it is one of the leading causes of lung cancer after smoking. Airing and sealing the floor help.",
+    "hu": "A sor egyik tagja gáz. A 3,8 nap felezési idejű radon-222 kiszivárog a kőzetből és a talajból, és pincékben, földszinti helyiségekben összegyűlhet. Maga a radon nagyrészt kilélegezhető, de szilárd bomlástermékei a tüdőben maradnak. Az Egészségügyi Világszervezet szerint a dohányzás után a tüdőrák egyik vezető oka. Szellőztetéssel és a padló tömítésével csökkenthető.",
+    "sec": "iso"
    },
    {
-    "h": "#iron&view=lat&level=higher",
-    "en": "The crystal matters as well. Ordinary iron, α-iron, has a body-centred cubic lattice and stays ferromagnetic up to 770 °C, its Curie temperature. Above 912 °C iron rearranges into face-centred γ-iron, which is not ferromagnetic in ordinary conditions. That is why some stainless steels, which keep this structure at room temperature, do not stick to a magnet.",
-    "hu": "A kristály is számít. A közönséges vas, az α-vas tércentrált köbös rácsú, és 770 °C-ig, a Curie-hőmérsékletéig ferromágneses marad. 912 °C fölött a vas lapcentrált γ-vassá rendeződik át, amely szokásos körülmények között nem ferromágneses. Ezért nem fogja a mágnes egyes rozsdamentes acélokat, amelyek szobahőmérsékleten is ezt a szerkezetet őrzik."
-   },
-   {
-    "h": "#chromium&view=mag&level=higher&t=298",
-    "en": "In chromium the unpaired electrons of neighbouring atoms point in opposite directions, so on average they cancel: below about 38 °C it is antiferromagnetic. (Strictly, its magnetism varies in a long wave through the crystal.) So the metal right before manganese and iron, with plenty of unpaired electrons, is no magnet.",
-    "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, így átlagosan kioltják egymást: nagyjából 38 °C alatt antiferromágneses. (Pontosabban a mágnesessége hosszú hullámban változik a kristályban.) Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes."
-   },
-   {
-    "h": "#gadolinium&view=mag&level=higher&t=100",
-    "en": "Temperature decides whether the order survives. Heat disturbs the magnetic order; above a certain temperature, the Curie temperature for ferromagnets and the Néel temperature for antiferromagnets, the order is lost and the metal becomes paramagnetic. Some metals first change from one ordered pattern to another. In this view the slider sets the temperature. At 100 K (−173 °C) gadolinium and terbium are ferromagnetic, and dysprosium, holmium and samarium are antiferromagnetic. Slide up to room temperature: gadolinium loses its ferromagnetic order near 293 K, about 20 °C, and at 1043 K (770 °C) even iron gives up. Slide down to 4 K, the temperature of liquid helium, and most of the lanthanides become ordered magnets.",
-    "hu": "A hőmérséklet dönti el, megmarad-e a rend. Melegítéskor a hőmozgás megzavarja a mágneses rendet; egy bizonyos hőmérséklet fölött – ferromágneseknél ez a Curie-, antiferromágneseknél a Néel-hőmérséklet – a rend megszűnik, és a fém paramágnessé válik. Egyes fémekben előbb másfajta rendeződés alakul ki. Ebben a nézetben a csúszkával a hőmérsékletet állíthatod. 100 K-en (−173 °C) a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses. Csúsztasd fel szobahőmérsékletig: a gadolínium ferromágneses rendje kb. 293 K-en, vagyis 20 °C körül szűnik meg, 1043 K-en (770 °C) pedig már a vas is feladja. Csúsztasd le 4 K-ig, a folyékony hélium hőmérsékletére, és a lantanoidák többsége rendezett mágnes lesz."
-   },
-   {
-    "h": "#oxygen&view=mag&level=higher&t=298",
-    "en": "Molecules count too. An oxygen molecule, O₂, has two unpaired electrons, so it is paramagnetic: liquid oxygen visibly sticks between the poles of a strong magnet. In the nitrogen molecule all electrons are paired, and it is diamagnetic.",
-    "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között. A nitrogénmolekulában minden elektron párban van, ezért diamágneses."
-   },
-   {
-    "h": "#bismuth&view=mag&level=higher&t=298",
-    "en": "Diamagnetism is in all matter: a magnetic field slightly changes how electrons circle and pushes the substance away. It shows where no unpaired electrons are left to outweigh it, as in copper, gold and above all bismuth, the most diamagnetic metal.",
-    "hu": "A diamágnesség minden anyagban megvan: a mágneses tér kissé megváltoztatja az elektronok mozgását, és eltaszítja az anyagot. Ott látszik, ahol nem maradt párosítatlan elektron, amely felülmúlná, például a rézben, az aranyban és főleg a bizmutban, a legerősebben diamágneses fémben."
+    "h": "#lead&view=iso&level=higher&isotope=206",
+    "en": "The chain ends at stable lead-206. Two other natural chains, from uranium-235 and thorium-232, end at lead-207 and lead-208. The older a uranium mineral, the more lead has gathered in it: from the ratio its age follows. The oldest known zircon crystals, dated this way, are about 4.4 billion years old.",
+    "hu": "A sor a stabil ólom-206-nál ér véget. Két másik természetes bomlási sor, az urán-235-é és a tórium-232-é, az ólom-207-nél és az ólom-208-nál végződik. Minél idősebb egy urántartalmú ásvány, annál több ólom gyűlt fel benne: az arányból kiszámítható a kora. A legidősebb ismert cirkonkristályok, így mérve, nagyjából 4,4 milliárd évesek.",
+    "sec": "iso"
    }
   ],
   "qs": [
    {
     "q": {
-     "en": "Why is iron magnetic but copper is not?",
-     "hu": "Miért mágneses a vas, és miért nem a réz?"
+     "en": "Uranium-238 ends as lead-206. How many α decays are in the chain?",
+     "hu": "Az urán-238-ból végül ólom-206 lesz. Hány alfa-bomlás van a sorban?"
     },
     "a": {
-     "en": "Iron atoms have four unpaired electrons, and in the metal their magnets line up in large regions called domains. In copper metal the single outer electron of each atom joins the shared sea of electrons and no such order forms; a weak opposing response wins, so copper is slightly diamagnetic.",
-     "hu": "A vasatomnak négy párosítatlan elektronja van, és a fémben ezek mágnesei nagy tartományokban, úgynevezett doménekben egy irányba állnak. A fém rézben az atomok egyetlen külső elektronja beolvad a közös elektrontengerbe, és nem alakul ki ilyen rend; egy gyenge, ellentétes hatás érvényesül, ezért a réz gyengén diamágneses."
+     "en": "Eight: only α decay changes the mass number, by four each time, and 238 − 206 = 32 = 8 × 4.",
+     "hu": "Nyolc: a tömegszámot csak az alfa-bomlás változtatja, mindig néggyel, és 238 − 206 = 32 = 8 × 4."
     }
    },
    {
     "q": {
-     "en": "Why does liquid oxygen stick to a magnet?",
-     "hu": "Miért tapad a folyékony oxigén a mágneshez?"
+     "en": "Why is there still radium in uranium ore, although its half-life is only about 1,600 years?",
+     "hu": "Miért van még rádium az uránércben, pedig a felezési ideje csak nagyjából 1600 év?"
     },
     "a": {
-     "en": "Each O₂ molecule has two unpaired electrons, which makes it paramagnetic.",
-     "hu": "Minden O₂-molekulának két párosítatlan elektronja van, ettől paramágneses."
-    }
-   },
-   {
-    "q": {
-     "en": "What happens to iron above 770 °C?",
-     "hu": "Mi történik a vassal 770 °C fölött?"
-    },
-    "a": {
-     "en": "It passes its Curie temperature: the order of its atomic magnets breaks down, and it is no longer ferromagnetic.",
-     "hu": "Túllépi a Curie-hőmérsékletét: az atomi mágnesek rendje felbomlik, és már nem ferromágneses."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does gadolinium respond so differently to a magnet at 10 °C and at 30 °C?",
-     "hu": "Miért viselkedik a gadolínium olyan másképp a mágnes közelében 10 °C-on és 30 °C-on?"
-    },
-    "a": {
-     "en": "Below about 20 °C it is ferromagnetic and strongly attracted. Above it, it is only paramagnetic: a magnet still attracts it, but far more weakly.",
-     "hu": "Kb. 20 °C alatt ferromágneses, és a mágnes erősen vonzza. Fölötte csak paramágneses: a mágnes ekkor is vonzza, de sokkal gyengébben."
-    }
-   }
-  ]
- },
- {
-  "lv": 3,
-  "en": "Half-filled and filled subshells",
-  "hu": "Félig és teljesen telt alhéjak",
-  "pre": [
-   "Electrons, ions and exceptions",
-   "Orbitals: the quantum atom"
-  ],
-  "steps": [
-   {
-    "h": "#chromium&view=spin&level=higher",
-    "en": "Half-filled and filled subshells are especially stable. Chromium is 3d⁵ 4s¹, not 3d⁴ 4s², and copper is 3d¹⁰ 4s¹, not 3d⁹ 4s²: one s electron moves over to make the d subshell half full or full. In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy). This is a tendency, not a law: tungsten, two rows below chromium, is 5d⁴ 6s².",
-    "hu": "A félig és a teljesen telt alhéjak különösen stabilak. A króm 3d⁵ 4s¹, nem 3d⁴ 4s², a réz 3d¹⁰ 4s¹, nem 3d⁹ 4s²: egy s-elektron átlép, hogy a d-alhéj félig vagy teljesen megteljen. Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia). Ez hajlam, nem törvény: a volfrám, két sorral a króm alatt, 5d⁴ 6s²."
-   },
-   {
-    "h": "#iron&view=ox&level=higher",
-    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. In ordinary water solution zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full. (A +1 state occurs only in a few special compounds with a Zn–Zn bond.)",
-    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. Közönséges vizes oldatban a cink jellemző ionja a Zn²⁺ (3d¹⁰): d-alhéja telített marad. (+1-es oxidációs állapot csak néhány különleges, Zn–Zn kötést tartalmazó vegyületben fordul elő.)"
-   },
-   {
-    "h": "#europium&view=ox&level=higher",
-    "en": "The lanthanides are almost all +3. Several common exceptions reach an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Other states exist too, such as Sm²⁺ (4f⁶). Eu²⁺ survives in water kept free of oxygen but is easily oxidised in air; Yb²⁺ is a strong reducing agent that decomposes water.",
-    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak. Több gyakori kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Más állapotok is léteznek, például a Sm²⁺ (4f⁶). Az Eu²⁺ oxigénmentes vizes oldatban fennmarad, levegőn viszont könnyen oxidálódik; az Yb²⁺ erős redukálószer, amely elbontja a vizet."
-   },
-   {
-    "h": "#ytterbium&view=bp&level=higher",
-    "en": "The metals tell the same story. Europium and ytterbium keep their half-filled 4f⁷ and full 4f¹⁴ in the metal too, so each atom gives only two electrons to the metallic bond, like calcium, strontium and barium; the other lanthanides give three. The bond is weaker, and the boiling points drop: ytterbium 1469 K against 2223 K for thulium and 3675 K for lutetium, europium 1802 K against 2173 K for samarium and 3546 K for gadolinium. At 1500 K ytterbium is already a gas.",
-    "hu": "A fémek is ugyanezt mutatják. Az európium és az itterbium fémes állapotban is megtartja félig telt 4f⁷, illetve telített 4f¹⁴ alhéját, így atomonként csak két elektront ad a fémes kötésbe, mint a kalcium, a stroncium és a bárium; a többi lantanoida hármat. A kötés gyengébb, a forráspont alacsonyabb: az itterbiumé 1469 K, szemben a túlium 2223 és a lutécium 3675 K-ével, az európiumé 1802 K, szemben a szamárium 2173 és a gadolínium 3546 K-ével. 1500 K-en az itterbium már gáz."
-   },
-   {
-    "h": "#europium&view=met&level=higher",
-    "en": "With fewer bonding electrons the atoms sit farther apart. The metallic radius of europium, 198 pm, equals calcium's, and ytterbium's is 194 pm, while their neighbours are around 172–179 pm. They are lighter too: europium 5.24 g/cm³ against 7.52 for samarium and 7.90 for gadolinium, ytterbium 6.90 against 9.32 for thulium and 9.84 for lutetium.",
-    "hu": "Kevesebb kötő elektronnal az atomok távolabb kerülnek egymástól. Az európium fémes sugara, 198 pm, megegyezik a kalciuméval, az itterbiumé 194 pm, míg szomszédaiké 172–179 pm körül van. Sűrűségük is kisebb: az európiumé 5,24 g/cm³, szemben a szamárium 7,52 és a gadolínium 7,90 értékével, az itterbiumé 6,90, szemben a túlium 9,32 és a lutécium 9,84 értékével."
-   },
-   {
-    "h": "#calcium&view=cat&level=higher",
-    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions: each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.",
-    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva: minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is."
-   },
-   {
-    "h": "#gadolinium&view=mag&level=higher",
-    "en": "Gadolinium sits in the middle, with seven 4f electrons, all with parallel spins. That makes Gd³⁺ colourless and strongly magnetic: the metal is ferromagnetic below about 20 °C, and gadolinium compounds are used as contrast agents in MRI scans.",
-    "hu": "A gadolínium középen áll, hét 4f-elektronnal, mind párhuzamos spinnel. Ezért színtelen a Gd³⁺, és ezért erősen mágneses: a fém kb. 20 °C alatt ferromágneses, gadolíniumvegyületeket pedig kontrasztanyagként használnak az MR-vizsgálatokban."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Why is ytterbium's boiling point much lower than its neighbours'?",
-     "hu": "Miért sokkal alacsonyabb az itterbium forráspontja, mint a szomszédaié?"
-    },
-    "a": {
-     "en": "It keeps a full 4f¹⁴ subshell in the metal and gives only two electrons per atom to the metallic bond, not three.",
-     "hu": "Fémes állapotban is megtartja telített 4f¹⁴ alhéját, és atomonként csak két elektront ad a fémes kötésbe, nem hármat."
-    }
-   },
-   {
-    "q": {
-     "en": "Which ions of cerium, europium, terbium and ytterbium reach an empty, half-filled or full 4f subshell?",
-     "hu": "A cérium, az európium, a terbium és az itterbium mely ionja ér el üres, félig vagy teljesen telt 4f-alhéjat?"
-    },
-    "a": {
-     "en": "Ce⁴⁺ (4f⁰), Eu²⁺ and Tb⁴⁺ (4f⁷), Yb²⁺ (4f¹⁴).",
-     "hu": "Ce⁴⁺ (4f⁰), Eu²⁺ és Tb⁴⁺ (4f⁷), Yb²⁺ (4f¹⁴)."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does air oxidise iron(II) easily, while manganese(II) is stable in acid?",
-     "hu": "Miért oxidálja a levegő könnyen a vas(II)-t, miközben a mangán(II) savas oldatban stabil?"
-    },
-    "a": {
-     "en": "Fe²⁺ (3d⁶) becomes half-filled 3d⁵ as Fe³⁺; Mn²⁺ is already 3d⁵. How readily this happens also depends on the redox potentials and the pH.",
-     "hu": "A Fe²⁺ (3d⁶) Fe³⁺-ként félig telt 3d⁵ lesz; a Mn²⁺ már 3d⁵. Hogy ez mennyire könnyen megy végbe, az a redoxpotenciáloktól és a pH-tól is függ."
-    }
-   },
-   {
-    "q": {
-     "en": "Which metals does europium resemble, and in what?",
-     "hu": "Mely fémekre hasonlít az európium, és miben?"
-    },
-    "a": {
-     "en": "Calcium, strontium and barium: two bonding electrons per atom, a similar metallic radius, a low boiling point, and blue solutions in liquid ammonia.",
-     "hu": "A kalciumra, a stronciumra és a báriumra: atomonként két kötő elektron, hasonló fémes sugár, alacsony forráspont, és kék oldat cseppfolyós ammóniában."
+     "en": "Because it is formed again all the time from the decaying uranium.",
+     "hu": "Mert a bomló uránból folyton újratermelődik."
     }
    }
   ]
@@ -2176,8 +2604,7 @@ window.TOURS=[
   "en": "Why ions are coloured",
   "hu": "Mitől színes egy ion?",
   "pre": [
-   "Colours in the chemistry of the elements",
-   "Orbitals: the quantum atom"
+   "Colours of transition-metal ions"
   ],
   "steps": [
    {
@@ -2204,6 +2631,13 @@ window.TOURS=[
     "h": "#gold&view=rel&level=university",
     "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band. In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
     "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat. Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
+   },
+   {
+    "h": "#chromium&view=ox&level=university",
+    "en": "Complexes have a counting rule of their own. For main-group atoms chemists count to eight; around a transition metal they often count to 18, since s, p and d together hold 2 + 6 + 10. The panel shows chromium at oxidation state 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. Like the octet rule it has limits: the coloured ions of this tour do not follow it.",
+    "hu": "A komplexeknek saját számolási szabályuk van. A főcsoportbeli atomoknál nyolcig számolunk, egy átmenetifém körül gyakran 18-ig, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. A panel a 0 oxidációs számú krómot mutatja: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabályhoz hasonlóan ennek is vannak határai: a túra színes ionjai nem követik.",
+    "sec": "oxid",
+    "act": "#ox0"
    }
   ],
   "qs": [
@@ -2331,8 +2765,8 @@ window.TOURS=[
   "en": "Electrons in and out",
   "hu": "Elektronok be és ki",
   "pre": [
-   "Electrons, ions and exceptions",
-   "Atoms large and small"
+   "Atoms large and small",
+   "Orbitals: the quantum atom"
   ],
   "steps": [
    {

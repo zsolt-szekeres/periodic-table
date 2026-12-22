@@ -296,3 +296,60 @@ def test_what_am_i_has_one_answer(open_page):
         else{const L=[];for(let k=3;k<=20;k++){const s=S(k);if(s.length===n[0]&&s[s.length-1]===n[1])L.push(k)}z=L.length===1?L[0]:-1}
         if(z!==q.z)bad.push([t,q.z])}return bad}""")
     assert not bad
+
+
+def draws(page, name, n=60):
+    return page.evaluate("([q,n])=>[...Array(n)].map(()=>{const p=PZ_[q]();return{text:p.text,mark:p.mark,steps:p.steps}})", [name, n])
+
+
+def test_formula_puzzle_balances_the_charges(open_page):
+    """Checked against valences written down here, not taken from the page."""
+    import re
+    page = open_page('')
+    val = {**dict.fromkeys(['Li', 'Na', 'K', 'H', 'F', 'Cl', 'Br', 'I'], 1), **dict.fromkeys(['Mg', 'Ca', 'Ba', 'O', 'S'], 2), 'Al': 3, 'N': 3, 'P': 3, 'C': 4, 'Si': 4}
+    ok = lambda f: (lambda a: len(a) == 2 and val[a[0][0]] * int(a[0][1] or 1) == val[a[1][0]] * int(a[1][1] or 1))(re.findall(r'([A-Z][a-z]?)(\d*)', re.sub('<[^>]+>', '', f)))
+    for p in draws(page, 'form', 200):
+        s = p['steps'][0]
+        assert len(set(s['o'])) == 4
+        assert [ok(x) for x in s['o']] == [i == s['a'] for i in range(4)], s
+
+
+def test_bond_puzzle_follows_the_electronegativities(open_page):
+    page = open_page('')
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.z,[e.s,e.en,e.cat]]))")
+    for p in draws(page, 'kind', 120):
+        a = e[str(p['mark'][0])]
+        b = e[str(p['mark'][-1])]
+        d, k = abs(a[1] - b[1]), p['steps'][0]['a']
+        metals = sum(x[2] in 'aetplc' for x in (a, b))
+        assert k == (3 if metals == 2 else 0 if metals else 1 if d >= .45 else 2), (a, b)
+        assert (len(p['steps']) == 2) == (k == 1)
+        if k == 1:
+            assert e[str(p['steps'][1]['z'])][1] == max(a[1], b[1])
+
+
+def test_activity_puzzle_follows_the_series(open_page):
+    page = open_page('')
+    series = ['Mg', 'Zn', 'Fe', 'Ni', 'Sn', 'Pb', 'H', 'Cu', 'Ag', 'Au']
+    sym = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.z,e.s]))")
+    seen = set()
+    for p in draws(page, 'push', 150):
+        a, b = (sym[str(z)] for z in p['mark'])
+        goes = 'Cl Br I'.split().index(a) < 'Cl Br I'.split().index(b) if a in ('Cl', 'Br', 'I') else series.index(a) < series.index(b)
+        assert (p['steps'][0]['a'] == 0) == goes == (len(p['steps']) == 2), (a, b)
+        if goes:
+            assert sym[str(p['steps'][1]['z'])] == (b if a in ('Cl', 'Br', 'I') else a)
+        seen.add((a in ('Cl', 'Br', 'I'), b == 'H', goes))
+        # sodium, potassium and calcium react with the water, aluminium hides under its oxide, tin and lead are too close
+        assert not {a, b} & {'Na', 'K', 'Ca', 'Al'} and {a, b} != {'Sn', 'Pb'}
+    assert len(seen) == 6
+
+
+def test_core_has_the_activity_series_without_volts(open_page):
+    page = open_page('#zinc&view=redox&level=core')
+    assert page.inner_text('#modes [data-m=redox]') == 'Activity series'
+    assert ' V' not in page.inner_text('#info').split('Isotopes')[0].split('Redox')[-1]
+    assert page.evaluate("[...document.querySelectorAll('#pt .tile .v')].every(v=>!/\\d/.test(v.textContent))")
+    assert page.is_hidden('#trend')
+    page = open_page('#zinc&view=redox&level=higher')
+    assert page.inner_text('#modes [data-m=redox]') == 'Redox potential' and '−0.76 V' in page.inner_text('#info')

@@ -96,8 +96,9 @@ def test_finished_tour_suggests_next_ones(open_page):
     page.wait_for_timeout(300)
     nxt = page.locator('#tour .tl [data-t]')
     assert 1 <= nxt.count() <= 3
+    name = nxt.first.text_content().split(' · ')[0]
     nxt.first.click()
-    assert 'octet' in page.locator('#tour .tn').first.inner_text()
+    assert name in page.locator('#tour .tn').first.inner_text()
 
 
 def test_crystal_field_switch_and_carbonyl_count(open_page):
@@ -202,7 +203,7 @@ def test_promotion_valences(open_page):
     page = open_page('#chlorine&view=spin&level=higher')
     s = [x.text_content() for x in page.query_selector_all('.qpr small')]
     assert [t.split(' · ')[1] for t in s] == ['1 unpaired', '3 unpaired', '5 unpaired', '7 unpaired']
-    page = open_page('#chlorine&view=spin&level=core')
+    page = open_page('#chlorine&view=ion&level=core')
     assert not page.query_selector('.qpr')
     page = open_page('#nitrogen&view=spin&level=higher')
     assert not page.query_selector('.qpr')

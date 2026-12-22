@@ -83,7 +83,7 @@ function ionPart(e){
   const C=CION[e.s]||[],free=A.level()>2,hi=free?3:Math.max(0,...C),lo=free?-3:Math.min(0,...C),stable=!q||C.includes(q),NG=[2,10,18,36];
   const why=stable?'':q>0&&NG.includes(n+1)?tr('Not a stable ion: this electron came out of a full noble-gas shell, which takes several times more energy, so it does not form in chemistry.'):q<0&&NG.includes(n-1)?tr('Not a stable ion: the extra electron would have to start a new shell, so it does not form in chemistry.'):tr('Not among the common simple ions listed here for this element: {0}.',C.length?C.map(c=>ionName(e,c)).join(', '):tr('none'));
   const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=hi||n<=0?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b>${stable?'':`<span class="qwarn">${tr((q>0&&NG.includes(n+1))||(q<0&&NG.includes(n-1))?'not a stable ion':'not a common ion')}</span>`}<span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=lo?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>${why?`<p class="note qwn">⚠ ${why}</p>`:''}${!free&&lo===0&&hi===0?`<p class="note">${tr('This element does not usually form simple ions; from the advanced level you can still try.')}</p>`:''}`;
-  return[row,`${q?`<dl><dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd>${A.level()>3&&!(q>0&&e.z>=21&&e.z<=30)?`<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${lone}·${lone+2}) = ${A.dec(Math.sqrt(lone*(lone+2)).toFixed(2))} BM</dd>`:''}</dl>
+  return[row,`${q?`<dl>${A.level()>2?`<dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd>`:''}${A.level()>3&&!(q>0&&e.z>=21&&e.z<=30)?`<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${lone}·${lone+2}) = ${A.dec(Math.sqrt(lone*(lone+2)).toFixed(2))} BM</dd>`:''}</dl>
   ${q>0&&e.z>=21&&e.z<=30&&A.level()>3?cfPart(o['3d']||0,lone):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
   <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=${['starter','core','higher','university'][Math.max(A.level(),2)-1]}">${tr('Compare ion sizes')}</a></p>`:''}`];
 }
@@ -124,7 +124,7 @@ function groundTab(e){
   const neutralPart=()=>`${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}${A.level()>2&&e.z in JJ&&jjGap(e)?`<p>${tr('The usual rule, one electron in each orbital before any pairs, fails here. In so heavy an atom spin–orbit coupling splits 7p: room for two electrons (7p₁/₂) lies {0} eV below the rest (7p₃/₂) in this page’s calculation, so the first two 7p electrons pair up.',dec(jjGap(e).toFixed(1)))}</p>`:''}
     ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
     ${A.level()<3?`<p>${tr(e.z in JJ?'Each box has room for two electrons.':'Each box has room for two electrons. In a subshell the electrons spread out before they pair up.')}</p>`:!adv()?`<p>${tr(e.z in JJ?'Each box is an orbital, a home for at most two electrons; the arrows are their spins.':'Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
-    <dl><dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>
+    <dl>${A.level()>2?`<dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>`:''}
     ${so&&adv()?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
     ${x.z&&A.level()>2?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>`;
   const g=ground(e),q=g&&ls(g[1]),u=unp(e),x=D.X[e.z]||{},J=g&&g[2][0][0],so=g&&g[2].length>1?g[2].reduce((a,b)=>b[1]>a[1]?b:a):null;
@@ -315,7 +315,7 @@ function wire(e){
   bind(e);
 }
 addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
-const TAB={spin:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
+const TAB={spin:'ground',ion:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
 return{fig,wire,eta,unp,gap,contr,blockSub,valence,
   // electrons per shell n, and how many subshells hold electrons
   shells:e=>{const o=fill(e.z),s=[];for(const k in o){const n=+k[0];s[n-1]=(s[n-1]||0)+o[k]}return[...s].map(x=>x||0)},subs:e=>Object.keys(fill(e.z)).length,

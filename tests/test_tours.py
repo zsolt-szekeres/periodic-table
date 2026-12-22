@@ -207,3 +207,44 @@ def test_next_tours_never_jump_two_levels(open_page):
     page = open_page('')
     jumps = page.evaluate("""TOURS.flatMap((t,i)=>{tourGo(i,t.steps.length);return[...document.querySelectorAll('#tour .tl [data-t]')].map(b=>TOURS[b.dataset.t]).filter(n=>n.lv>t.lv+1).map(n=>[t.en,n.en])})""")
     assert not jumps
+
+
+def test_the_core_tours_stand_in_four_threads(open_page):
+    page = open_page('#view=cat&level=core', 'hu')
+    page.click('#tourB')
+    seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Fény, atommag, történelem', 3]]
+
+
+def test_every_step_opens_at_the_level_of_its_tour(open_page):
+    page = open_page('')
+    names = ['starter', 'core', 'higher', 'university']
+    for t in page.evaluate('window.TOURS'):
+        for s in t['steps']:
+            level = s['h'].split('level=')[1].split('&')[0] if 'level=' in s['h'] else 'starter'
+            assert {'beginner': 1, 'intermediate': 3, 'advanced': 4}.get(level) == t['lv'] or names.index(level) + 1 == t['lv'], (t['en'], s['h'])
+
+
+def test_core_tours_leave_volts_and_orbitals_to_the_advanced_level(open_page):
+    page = open_page('')
+    for t in page.evaluate('window.TOURS.filter(t=>t.lv===2)'):
+        text = ' '.join(x['en'] for x in t['steps'] + [y[k] for y in t['qs'] for k in 'qa'])
+        for word in (' V)', ' V ', 'E°', ' volt', '18-electron', 'charge transfer', 'spin'):
+            assert word not in text, (t['en'], word)
+
+
+def test_the_new_tours_quote_the_values_on_the_page(open_page):
+    page = open_page('')
+    text = dict(page.evaluate("window.TOURS.map(t=>[t.en,t.steps.map(s=>s.en).join(' ')])"))
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.s,e]))")
+    ions = text['Ions: atoms with a charge']
+    for s, protons in (('O', 8), ('Na', 11), ('Al', 13)):
+        assert f"({protons} protons, {e[s]['ion']:.0f} pm)" in ions
+    mole = text['How much is a mole?']
+    assert abs(float(e['Fe']['mass']) - 55.85) < .01 and '55.85 g/mol' in mole and f"{e['Na']['ie']:.0f} kJ/mol" in mole and '23.8 cm³/mol' in mole
+    assert abs(e['Na']['vol'] - 23.8) < 0.2
+    bonds = text['Chemical bonds']
+    for s in ('F', 'Cs', 'C', 'H', 'O', 'Na', 'Cl'):
+        assert f"{e[s]['en']:.2f}" in bonds, s
+    cell = text['Redox potentials and the galvanic cell']
+    assert f"{e['Cu']['E0'] - e['Zn']['E0']:.2f} V" in cell and f"{e['Ag']['E0'] - e['Cu']['E0']:.2f} V" in cell

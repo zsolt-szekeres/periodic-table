@@ -352,7 +352,7 @@ def test_level_slider_and_flags(open_page):
 
 
 def test_ions_stop_at_stable_ones_below_advanced(open_page):
-    page = open_page('#sodium&view=spin&level=core&charge=1')
+    page = open_page('#sodium&view=ion&level=core&charge=1')
     assert page.is_disabled('#qim')
     page = open_page('#sodium&view=spin&level=higher&charge=1')
     page.click('#qim')
@@ -432,7 +432,7 @@ def test_starter_legends_are_short(open_page):
 GROUPS = ['Overview', 'The substance', 'The atom', 'Electrons', 'Bonding and structure', 'Reactions', 'Nucleus', 'Nature and people']
 
 
-@pytest.mark.parametrize('level, groups, views', [('starter', 5, 19), ('core', 8, 36), ('higher', 8, 44), ('university', 8, 48)])
+@pytest.mark.parametrize('level, groups, views', [('starter', 5, 19), ('core', 8, 35), ('higher', 8, 44), ('university', 8, 48)])
 def test_eight_groups_in_the_same_order(open_page, level, groups, views):
     page = open_page(f'#view=cat&level={level}')
     seen = page.evaluate("[...document.querySelectorAll('#modes>.mg')].filter(g=>!g.hidden).map(g=>[g.querySelector('span').textContent,[...g.querySelectorAll('button')].filter(b=>!b.hidden).length])")
@@ -454,7 +454,7 @@ def test_a_value_shows_where_its_view_does(open_page, level):
 def test_core_panel_leaves_the_harder_parts_to_advanced(open_page):
     text = open_page('#zinc&view=cat&level=core').text_content('#info')
     assert 'Its place in the activity series' in text
-    for word in ('Anode', 'Van der Waals', 'Clementi', 'MeV', 'Specific heat', 'spin'):
+    for word in ('Anode', 'Unpaired', 'standard reduction potential', 'Van der Waals', 'Clementi', 'MeV', 'Specific heat', 'spin'):
         assert word not in text, word
     high = open_page('#zinc&view=cat&level=higher').text_content('#info')
     assert 'Anode' in high and 'Van der Waals' in high and 'Specific heat' in high
