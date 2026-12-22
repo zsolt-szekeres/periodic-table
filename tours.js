@@ -14,8 +14,8 @@ window.TOURS=[
    },
    {
     "h": "#view=cat",
-    "en": "The rows are called periods and the columns groups. Elements in the same group behave alike. Lithium, sodium and potassium in the first column are all soft, shiny metals that react violently with water; the noble gases in the last column hardly react with anything. The colours here show these families.",
-    "hu": "A sorokat periódusoknak, az oszlopokat csoportoknak hívjuk. Az egy csoportba tartozó elemek hasonlóan viselkednek. Az első oszlop lítiuma, nátriuma és káliuma mind puha, fényes fém, amely hevesen reagál a vízzel; az utolsó oszlop nemesgázai szinte semmivel sem lépnek reakcióba. A színek itt ezeket a családokat mutatják."
+    "en": "The rows are called periods and the columns groups. Elements in the same group behave alike. Lithium, sodium and potassium in the first column are all soft, shiny metals that react with water, more and more violently down the column; the noble gases in the last column hardly react with anything. The colours here show these families.",
+    "hu": "A sorokat periódusoknak, az oszlopokat csoportoknak hívjuk. Az egy csoportba tartozó elemek hasonlóan viselkednek. Az első oszlop lítiuma, nátriuma és káliuma mind puha, fényes fém, amely reagál a vízzel, lefelé haladva egyre hevesebben; az utolsó oszlop nemesgázai szinte semmivel sem lépnek reakcióba. A színek itt ezeket a családokat mutatják."
    },
    {
     "h": "#view=photo",
@@ -88,8 +88,8 @@ window.TOURS=[
    },
    {
     "h": "#view=bp",
-    "en": "The boiling point, where a liquid turns into a gas, follows the melting point closely. Helium boils at −269 °C, just above absolute zero, and at normal pressure it never freezes at all.",
-    "hu": "A forráspont, ahol a folyadék gázzá válik, szorosan követi az olvadáspontot. A hélium már −269 °C-on forr, alig az abszolút nulla fölött, és normál nyomáson egyáltalán nem fagy meg."
+    "en": "The boiling point, where a liquid turns into a gas, is usually high where the melting point is high, but not always: gallium melts at 30 °C and boils only above 2200 °C. Helium boils at −269 °C, just above absolute zero, and at normal pressure it never freezes at all.",
+    "hu": "A forráspont, ahol a folyadék gázzá válik, többnyire ott magas, ahol az olvadáspont is, de nem mindig: a gallium 30 °C-on megolvad, de csak 2200 °C fölött forr. A hélium már −269 °C-on forr, alig az abszolút nulla fölött, és normál nyomáson egyáltalán nem fagy meg."
    }
   ],
   "qs": [
@@ -132,8 +132,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=org",
-    "en": "Coloured by where the elements of our Solar System came from. Nearly all the hydrogen, most of the helium and a little lithium date from the Big Bang, the birth of the universe 13.8 billion years ago. Most other elements were made later in stars, by joining light atomic nuclei into heavier ones. This is called fusion.",
-    "hu": "A színek azt mutatják, honnan származnak a Naprendszer elemei. Szinte az összes hidrogén, a hélium nagy része és egy kevés lítium az ősrobbanásból, a világegyetem 13,8 milliárd évvel ezelőtti születéséből való. A többi elem nagy része később, csillagokban készült, könnyű atommagok egyesítésével nehezebbekké. Ezt magfúziónak hívjuk."
+    "en": "Coloured by where the elements of our Solar System came from. Nearly all the hydrogen, most of the helium and a little lithium date from the Big Bang, the birth of the universe 13.8 billion years ago. Most other elements up to iron were made later in stars, by joining light atomic nuclei into heavier ones. This is called fusion. The elements heavier than iron mostly came about in another way, as you will see.",
+    "hu": "A színek azt mutatják, honnan származnak a Naprendszer elemei. Szinte az összes hidrogén, a hélium nagy része és egy kevés lítium az ősrobbanásból, a világegyetem 13,8 milliárd évvel ezelőtti születéséből való. A vasig terjedő többi elem nagy része később, csillagokban készült, könnyű atommagok egyesítésével nehezebbekké. Ezt magfúziónak hívjuk. A vasnál nehezebb elemek többnyire másképp jöttek létre, erről is lesz szó."
    },
    {
     "h": "#hydrogen&view=story",
@@ -285,8 +285,8 @@ window.TOURS=[
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it; in the USA, Berkeley Lab has started trying titanium on californium for element 120. It is hard. The calcium beam that made the last elements would need targets that cannot be made in usable amounts. With heavier beams, two nuclei very rarely join and stay together, so one atom can take years. Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
-    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa; az Egyesült Államokban a Berkeley Lab titánnal és kaliforniummal próbálkozik a 120-asért. Nehéz feladat. A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak. A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni."
+    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium; in the USA, Berkeley Lab has started trying titanium on californium for element 120. It is hard. The calcium beam that made the last elements would need targets that cannot be made in usable amounts. With heavier beams, two nuclei very rarely join and stay together, so one atom can take years. Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
+    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra; az Egyesült Államokban a Berkeley Lab titánnal és kaliforniummal próbálkozik a 120-asért. Nehéz feladat. A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak. A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni."
    }
   ],
   "qs": [
@@ -677,8 +677,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=aq&level=university",
-    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves from a ligand, such as an oxide ion, onto the metal. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
-    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron egy ligandumról, például egy oxidionról lép át a fémre. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
+    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves between a ligand and the metal: in the ions here from the ligand, such as an oxide ion, onto the metal, in some other complexes the other way. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
+    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron a ligandum és a fém között lép át: az itteni ionokban a ligandumról, például egy oxidionról a fémre, egyes más komplexekben fordítva. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
    },
    {
     "h": "#manganese&view=aq&level=university",
@@ -1423,8 +1423,8 @@ window.TOURS=[
    },
    {
     "h": "#aluminium&view=oxa&level=core",
-    "en": "Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and reacts with hot concentrated sodium hydroxide solution, giving aluminate ions, [Al(OH)₄]⁻. Zinc oxide behaves the same way and forms zincate ions, [Zn(OH)₄]²⁻. The elements with amphoteric oxides form a rough band across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
-    "hu": "Az alumínium-oxid sósavban alumínium-kloriddá oldódik, forró, tömény nátrium-hidroxid-oldattal pedig aluminátionokat, [Al(OH)₄]⁻ képez. A cink-oxid ugyanígy viselkedik, belőle cinkátionok, [Zn(OH)₄]²⁻ keletkeznek. Az amfoter oxidú elemek nagyjából egy sávot rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon."
+    "en": "Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and reacts with hot concentrated sodium hydroxide solution, giving aluminate ions, [Al(OH)₄]⁻. (Strongly heated oxide, like the mineral corundum, hardly dissolves in either.) Zinc oxide behaves the same way and forms zincate ions, [Zn(OH)₄]²⁻. The elements with amphoteric oxides form a rough band across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
+    "hu": "Az alumínium-oxid sósavban alumínium-kloriddá oldódik, forró, tömény nátrium-hidroxid-oldattal pedig aluminátionokat, [Al(OH)₄]⁻ képez. (Az erősen kihevített oxid, akárcsak a korund ásvány, egyikben sem igen oldódik.) A cink-oxid ugyanígy viselkedik, belőle cinkátionok, [Zn(OH)₄]²⁻ keletkeznek. Az amfoter oxidú elemek nagyjából egy sávot rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon."
    },
    {
     "h": "#chromium&view=oxa&level=core",
@@ -1919,8 +1919,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#chromium&view=spin&level=higher",
-    "en": "Half-filled and filled subshells are especially stable. Chromium is 3d⁵ 4s¹, not 3d⁴ 4s², and copper is 3d¹⁰ 4s¹, not 3d⁹ 4s²: one s electron moves over to make the d subshell half full or full. In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy).",
-    "hu": "A félig és a teljesen telt alhéjak különösen stabilak. A króm 3d⁵ 4s¹, nem 3d⁴ 4s², a réz 3d¹⁰ 4s¹, nem 3d⁹ 4s²: egy s-elektron átlép, hogy a d-alhéj félig vagy teljesen megteljen. Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia)."
+    "en": "Half-filled and filled subshells are especially stable. Chromium is 3d⁵ 4s¹, not 3d⁴ 4s², and copper is 3d¹⁰ 4s¹, not 3d⁹ 4s²: one s electron moves over to make the d subshell half full or full. In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy). This is a tendency, not a law: tungsten, two rows below chromium, is 5d⁴ 6s².",
+    "hu": "A félig és a teljesen telt alhéjak különösen stabilak. A króm 3d⁵ 4s¹, nem 3d⁴ 4s², a réz 3d¹⁰ 4s¹, nem 3d⁹ 4s²: egy s-elektron átlép, hogy a d-alhéj félig vagy teljesen megteljen. Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia). Ez hajlam, nem törvény: a volfrám, két sorral a króm alatt, 5d⁴ 6s²."
    },
    {
     "h": "#iron&view=ox&level=higher",
@@ -2141,8 +2141,8 @@ window.TOURS=[
    },
    {
     "h": "#helium&view=nuc&level=university",
-    "en": "Electrons fill shells, and a full shell makes a noble gas. Protons and neutrons fill shells in the nucleus too, separately. The full shells come at the magic numbers 2, 8, 20, 28, 50, 82 and 126, the dashed lines; Maria Goeppert Mayer and J. Hans D. Jensen explained them in 1949 and shared the 1963 Nobel Prize for it. A nucleus magic in both protons and neutrons is doubly magic, the noble gas of nuclei: helium-4, oxygen-16, calcium-40 and -48, lead-208. Not all are stable, though: doubly magic nickel-56 has a half-life of about six days. As it decays to cobalt-56 and then iron-56, the energy released helps keep many supernovae bright for weeks.",
-    "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak, ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket, és ezért kapták meg az 1963-as Nobel-díjat. Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 felezési ideje nagyjából hat nap. Előbb kobalt-56, majd vas-56 keletkezik belőle, és a felszabaduló energia sok szupernóva fényét hetekig fenntartja."
+    "en": "Electrons fill shells, and a full shell makes a noble gas. Protons and neutrons fill shells in the nucleus too, separately. The full shells come at the magic numbers 2, 8, 20, 28, 50, 82 and 126, the dashed lines; Maria Goeppert Mayer and J. Hans D. Jensen explained them in 1949 and shared half of the 1963 Nobel Prize in Physics for it (the other half went to Eugene Wigner). A nucleus magic in both protons and neutrons is doubly magic, the noble gas of nuclei: helium-4, oxygen-16, calcium-40 and -48, lead-208. Not all are stable, though: doubly magic nickel-56 has a half-life of about six days. As it decays to cobalt-56 and then iron-56, the energy released helps keep many supernovae bright for weeks.",
+    "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak, ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket, és ezért megosztva megkapták az 1963-as fizikai Nobel-díj felét (a másik felét Wigner Jenő kapta). Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 felezési ideje nagyjából hat nap. Előbb kobalt-56, majd vas-56 keletkezik belőle, és a felszabaduló energia sok szupernóva fényét hetekig fenntartja."
    },
    {
     "h": "#tin&view=iso&level=university",
