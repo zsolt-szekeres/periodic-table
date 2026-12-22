@@ -85,7 +85,7 @@ function ionPart(e){
   const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=hi||n<=0?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b>${stable?'':`<span class="qwarn">${tr((q>0&&NG.includes(n+1))||(q<0&&NG.includes(n-1))?'not a stable ion':'not a common ion')}</span>`}<span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=lo?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>${why?`<p class="note qwn">⚠ ${why}</p>`:''}${!free&&lo===0&&hi===0?`<p class="note">${tr('This element does not usually form simple ions; from the advanced level you can still try.')}</p>`:''}`;
   return[row,`${q?`<dl>${A.level()>2?`<dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd>`:''}${A.level()>3&&!(q>0&&e.z>=21&&e.z<=30)?`<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${lone}·${lone+2}) = ${A.dec(Math.sqrt(lone*(lone+2)).toFixed(2))} BM</dd>`:''}</dl>
   ${q>0&&e.z>=21&&e.z<=30&&A.level()>3?cfPart(o['3d']||0,lone):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
-  <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=${['starter','core','higher','university'][Math.max(A.level(),2)-1]}">${tr('Compare ion sizes')}</a></p>`:''}`];
+  <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=${['starter','core','higher','expert'][Math.max(A.level(),2)-1]}">${tr('Compare ion sizes')}</a></p>`:''}`];
 }
 // octahedral complex: the five 3d orbitals split into three lower (t₂g) and two higher (e_g)
 function cfFill(d,strong){const t=[0,0,0],g=[0,0];const L=strong?[...[0,1,2].map(i=>[t,i]),...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i]),...[0,1].map(i=>[g,i])]:[...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i]),...[0,1,2].map(i=>[t,i]),...[0,1].map(i=>[g,i])];for(let k=0;k<d;k++){const[a,i]=L[k];a[i]++}return[t,g]}
@@ -105,7 +105,7 @@ function boxesOf(e,o){
     return`<div class="qr"><span>${k}</span><div style="--c:${BC[k[1]]}">${c}</div></div>`}).join('')}</div>`;
 }
 
-// school model of promotion (emelt level): moving paired electrons into empty p or d orbitals shows why S can be 2-, 4- or 6-valent
+// school model of promotion (advanced level): moving paired electrons into empty p or d orbitals shows why S can be 2-, 4- or 6-valent
 const PEX={Be:['','BeCl₂'],B:['','BF₃'],C:['','CH₄'],Mg:['','MgCl₂'],Al:['','AlCl₃'],Si:['','SiCl₄'],P:['PCl₃','PCl₅'],S:['H₂S','SO₂','SF₆'],Cl:['HCl','HClO₂','HClO₃','HClO₄'],Br:['HBr','BrF₃','BrF₅','HBrO₄'],I:['HI','IF₃','IF₅','IF₇']};
 function promoPart(e){
   if(!PEX[e.s]||A.level()<3)return'';const o={...fill(e.z)},n=e.per,s=n+'s',p=n+'p',d=(n-1+(n>=4?1:0))+'d',dd=n>=3?n+'d':null;

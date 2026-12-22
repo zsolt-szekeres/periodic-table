@@ -108,7 +108,7 @@ def test_four_levels_and_old_links(open_page):
     assert 'Electron affinity' in page.inner_text('#info')
     page = open_page('#iron&view=cat&level=university', 'hu')
     assert not page.evaluate("document.querySelector('[data-m=\"rel\"]').hidden")
-    assert 'Egyetem' in page.get_attribute('#level [data-lv="4"]', 'title')
+    assert 'Profi' in page.get_attribute('#level [data-lv="4"]', 'title')
 
 
 def test_orbital_view_shows_valence_shell(open_page):
@@ -359,7 +359,7 @@ def test_core_has_the_activity_series_without_volts(open_page):
 def test_the_kinds_stand_in_one_list_by_level(open_page):
     page = open_page('#view=cat&level=university', 'hu')
     page.click('#pzB')
-    assert page.locator('#pzK optgroup').evaluate_all('g=>g.map(x=>x.label)') == ['Alap', 'Közép', 'Emelt', 'Egyetemi']
+    assert page.locator('#pzK optgroup').evaluate_all('g=>g.map(x=>x.label)') == ['Alap', 'Közép', 'Haladó', 'Profi']
     for kind in page.locator('#pzK option').evaluate_all('o=>o.map(x=>x.value)'):
         pick_kind(page, kind)
         assert page.input_value('#pzK') == kind

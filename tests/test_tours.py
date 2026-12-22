@@ -218,7 +218,7 @@ def test_the_core_tours_stand_in_four_threads(open_page):
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
     page = open_page('')
-    names = ['starter', 'core', 'higher', 'university']
+    names = ['starter', 'core', 'higher', 'expert']
     for t in page.evaluate('window.TOURS'):
         for s in t['steps']:
             level = s['h'].split('level=')[1].split('&')[0] if 'level=' in s['h'] else 'starter'

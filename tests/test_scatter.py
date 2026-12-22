@@ -135,8 +135,8 @@ def test_questions_open_at_two_levels(open_page):
     other.click('#level [data-lv="2"]')
     assert shows(other) == ('1', True)
     page = open_page('#view=scat&level=higher')
-    assert page.locator('#anq option').count() == 17
-    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 7]]
+    assert page.locator('#anq option').count() == 18
+    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 8]]
 
 
 def test_a_link_to_an_advanced_question_opens_that_level(open_page):
@@ -157,3 +157,43 @@ def test_legend_questions_open_at_most_one_level_up(open_page):
         assert (page.locator('.ql').count() == 1) == shown, view
     page = open_page('#view=bp&level=core')
     assert 'opens at the advanced level' in page.inner_text('.ql') and 'level=higher' in page.get_attribute('.ql a', 'href')
+
+
+def test_own_axes_only_at_the_expert_level(open_page):
+    own = '#anx, #any, #ans, #ana [data-a=swap], #ana [data-a=lx], #ana [data-a=ly], #ana [data-a=fit]'
+    page = open_page('#view=scat&level=higher')
+    assert page.locator(own).count() == 0 and page.locator('#anq').count() == 1
+    page.click('#level [data-lv="4"]')
+    assert page.locator(own).count() == 7
+    page.select_option('#anx', 'en')
+    page.select_option('#any', 'ie')
+    page.click('#ana [data-a=fit]')
+    page.click('#level [data-lv="3"]')
+    assert page.locator(own).count() == 0 and page.input_value('#anq') == '1'
+    assert page.locator('#ana svg .fit').count() == 0 and 'Atomic volume' in page.text_content('#ana svg')
+    page = open_page('#view=scat&x=en&y=ie&level=higher')
+    assert page.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '4' and page.input_value('#anx') == 'en'
+
+
+@pytest.mark.parametrize('lang, title', [('en', 'also conduct heat well'), ('hu', 'A hőt is jól vezeti')])
+def test_the_two_conductivities(open_page, lang, title):
+    page = open_page('#view=scat&question=18&level=higher', lang)
+    assert title in page.locator('#anq option:checked').inner_text()
+    text = page.inner_text('#ana')
+    assert 'Wiedemann' in text and '1853' in text and page.locator('#ana svg path.fit').count() == 1
+    e = page.evaluate("TEST.E.filter(e=>e.rho&&e.tc).map(e=>[e.s,e.tc/(1000/e.rho)])")
+    r = sorted(v for s, v in e if s != 'C')
+    assert abs(2.44e-8 * 300 * 1e6 - 7.32) < .01 and 7 < r[len(r) // 2] < 9  # W/(m·K) for each MS/m: theory and the values shown
+    assert dict(e)['C'] > 1000
+    for view in ('tc', 'cond'):
+        assert 'question=18' in open_page(f'#view={view}&level=core', lang).get_attribute('.ql a', 'href')
+
+
+def test_the_levels_have_their_new_names_and_old_links_work(open_page):
+    assert open_page('', 'hu').locator('#level button').all_inner_texts() == ['Alap', 'Közép', 'Haladó', 'Profi']
+    page = open_page('#gold&view=rel&level=university')
+    assert page.locator('#level button').all_inner_texts() == ['Starter', 'Core', 'Advanced', 'Expert']
+    assert page.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '4'
+    page.click('#level [data-lv="3"]')
+    page.click('#level [data-lv="4"]')
+    page.wait_for_url('**level=expert*')

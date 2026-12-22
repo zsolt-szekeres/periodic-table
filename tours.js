@@ -749,7 +749,7 @@ window.TOURS=[
    {
     "h": "#hydrogen&view=cat&level=core",
     "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Shells and subshells: how do we know?” shows how the shells were found to split; the orbitals themselves come in “Orbitals: the quantum atom”, at the advanced level.",
-    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról az emelt szintű „Atompályák: a kvantumos atom” túra szól."
+    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról a haladó szintű „Atompályák: a kvantumos atom” túra szól."
    }
   ],
   "qs": [
@@ -1002,7 +1002,7 @@ window.TOURS=[
    {
     "h": "#oxygen&view=bond&level=core&with=hydrogen",
     "en": "Unequal sharing: a polar covalent bond. Oxygen (3.44) pulls harder than hydrogen (2.20), so the shared electrons spend more time near oxygen. That end of the bond becomes slightly negative, the hydrogen end slightly positive. This is why water molecules attract each other strongly; the advanced tour “Forces between molecules” goes on from here.",
-    "hu": "Egyenlőtlen osztozás: poláris kovalens kötés. Az oxigén (3,44) erősebben húz, mint a hidrogén (2,20), ezért a közös elektronok több időt töltenek az oxigén közelében. A kötésnek ez a vége kissé negatív, a hidrogén felőli kissé pozitív lesz. Ezért vonzzák egymást erősen a vízmolekulák; innen az emelt szintű „Erők a molekulák között” túra folytatja."
+    "hu": "Egyenlőtlen osztozás: poláris kovalens kötés. Az oxigén (3,44) erősebben húz, mint a hidrogén (2,20), ezért a közös elektronok több időt töltenek az oxigén közelében. A kötésnek ez a vége kissé negatív, a hidrogén felőli kissé pozitív lesz. Ezért vonzzák egymást erősen a vízmolekulák; innen a haladó szintű „Erők a molekulák között” túra folytatja."
    },
    {
     "h": "#sodium&view=bond&level=core&with=chlorine",
@@ -1287,7 +1287,7 @@ window.TOURS=[
    {
     "h": "#iron&view=blk&level=core",
     "en": "Subshells explain why the transition metals resemble each other: they differ in their inner d electrons, while their outermost s electrons stay alike. The lanthanides fill the 4f subshell, deeper still, which makes them so similar that separating them took chemists a century. Why a subshell holds exactly 2, 6, 10 or 14 electrons, and what the places look like, is answered by quantum mechanics: the tour “Orbitals: the quantum atom”, at the advanced level, continues from here.",
-    "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak. Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: az emelt szintű „Atompályák: a kvantumos atom” túra innen folytatja."
+    "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak. Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: a haladó szintű „Atompályák: a kvantumos atom” túra innen folytatja."
    }
   ],
   "qs": [
@@ -1853,8 +1853,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=look&t=298&level=core",
-    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow. Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint. Gold's colour is fully explained only at the university level, in the tour on heavy atoms.",
-    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga. A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú. Az arany színét teljesen csak egyetemi szinten, a nehéz atomokról szóló túrában magyarázzuk meg."
+    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow. Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint. Gold's colour is fully explained only at the expert level, in the tour on heavy atoms.",
+    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga. A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú. Az arany színét teljesen csak a profi szinten, a nehéz atomokról szóló túrában magyarázzuk meg."
    },
    {
     "h": "#bromine&view=look&t=298&level=core",
@@ -1864,7 +1864,7 @@ window.TOURS=[
    {
     "h": "#oxygen&view=look&t=77&level=core",
     "en": "Cooled to −196 °C, the temperature of liquid nitrogen, most gases become liquids or solids. Liquid nitrogen is as clear as water, but liquid oxygen is pale blue: pairs of O₂ molecules that collide in the liquid absorb some yellow and red light together, and we see the blue that is left. Fluorine is a bright yellow liquid. Frozen radon glows by its own radiation; the advanced tour “Light from heat and radiation” tells how.",
-    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk. A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról az emelt szintű „Fény hőből és sugárzásból” túra szól."
+    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk. A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról a haladó szintű „Fény hőből és sugárzásból” túra szól."
    },
    {
     "h": "#sulfur&view=look&t=480&level=core",
@@ -1884,7 +1884,7 @@ window.TOURS=[
    {
     "h": "#copper&view=aq&level=core",
     "en": "In water we are back to absorbed light. Copper(II) ions absorb the orange and red part of white light, so copper(II) sulfate solution looks blue. Many ions of the transition metals are coloured, while the ions of the main groups, such as Na⁺, Mg²⁺, Al³⁺ and Cl⁻, are colourless. The reason lies in their inner electrons; the advanced tour “Colours of transition-metal ions” explains it.",
-    "hu": "Vízben ismét az elnyelt fény számít. A réz(II)-ionok a fehér fény narancs és vörös részét nyelik el, ezért a réz(II)-szulfát oldata kéknek látszik. Sok átmenetifém-ion színes, a főcsoportok ionjai, például a Na⁺, a Mg²⁺, az Al³⁺ és a Cl⁻ viszont színtelenek. Az ok a belső elektronjaikban rejlik; az emelt szintű „Az átmenetifémek ionjainak színe” túra magyarázza meg."
+    "hu": "Vízben ismét az elnyelt fény számít. A réz(II)-ionok a fehér fény narancs és vörös részét nyelik el, ezért a réz(II)-szulfát oldata kéknek látszik. Sok átmenetifém-ion színes, a főcsoportok ionjai, például a Na⁺, a Mg²⁺, az Al³⁺ és a Cl⁻ viszont színtelenek. Az ok a belső elektronjaikban rejlik; a haladó szintű „Az átmenetifémek ionjainak színe” túra magyarázza meg."
    },
    {
     "h": "#iron&view=aq&level=core",
@@ -2983,8 +2983,8 @@ window.TOURS=[
    },
    {
     "h": "#uranium&view=nuc&level=higher",
-    "en": "The chart of nuclides is a map of all known nuclei: neutrons run across, protons up, and each square is one nucleus. The black squares (white in dark mode) are stable. A decay is a step on this map: α goes two down and two to the left, β⁻ one up and one to the left. Follow uranium-238 this way, and you zigzag down to lead-206. The university tour “The periodic table of the nucleus” explains why the stable nuclei lie where they do.",
-    "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy atommag. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt az egyetemi szintű „Az atommag periódusos rendszere” túra magyarázza meg."
+    "en": "The chart of nuclides is a map of all known nuclei: neutrons run across, protons up, and each square is one nucleus. The black squares (white in dark mode) are stable. A decay is a step on this map: α goes two down and two to the left, β⁻ one up and one to the left. Follow uranium-238 this way, and you zigzag down to lead-206. The expert tour “The periodic table of the nucleus” explains why the stable nuclei lie where they do.",
+    "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy atommag. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt a profi szintű „Az atommag periódusos rendszere” túra magyarázza meg."
    },
    {
     "h": "#radon&view=iso&level=higher&isotope=222",
@@ -3042,48 +3042,48 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#hydrogen&view=exc&level=university",
+    "h": "#hydrogen&view=exc&level=expert",
     "en": "An atom can hold only certain energies. The ladder in the panel shows them for hydrogen, measured: 0, 10.2, 12.09, 12.75 eV … A jump down gives off light that carries the difference. A handy formula: wavelength in nanometres = 1240 divided by the energy in eV. From n = 3 to n = 2 it is 12.09 − 10.20 = 1.89 eV, so 656 nm: the red line of every hydrogen lamp.",
     "hu": "Egy atomnak csak meghatározott energiái lehetnek. A panel létrája a hidrogénét mutatja, mérések alapján: 0; 10,2; 12,09; 12,75 eV … Lefelé ugorva az atom olyan fényt ad ki, amely a különbséget viszi el. Egy hasznos képlet: a hullámhossz nanométerben = 1240 osztva az eV-ban mért energiával. Az n = 3-ról az n = 2-re 12,09 − 10,20 = 1,89 eV, vagyis 656 nm: ez minden hidrogénlámpa vörös vonala.",
     "sec": "quantum"
    },
    {
-    "h": "#sodium&view=exc&level=university",
+    "h": "#sodium&view=exc&level=expert",
     "en": "In hydrogen 2s and 2p have practically the same energy. In sodium 3s and 3p are 2.10 eV apart. The reason is the inner electrons: a 3s electron spends more time inside their cloud, close to the nucleus, so it is bound more tightly than a 3p electron. The jump 3p → 3s gives the yellow light of 589 nm. The panel has selected this level.",
     "hu": "A hidrogénben a 2s és a 2p energiája gyakorlatilag azonos. A nátriumban a 3s és a 3p között 2,10 eV van. Az ok a belső elektronokban rejlik: a 3s elektron több időt tölt a felhőjükön belül, a mag közelében, ezért erősebben kötődik, mint a 3p. A 3p → 3s ugrás adja az 589 nm-es sárga fényt. A panelen ez a szint van kiválasztva.",
     "sec": "quantum",
     "act": "#ql1"
    },
    {
-    "h": "#carbon&view=exc&level=university",
+    "h": "#carbon&view=exc&level=expert",
     "en": "One configuration can give several levels. Carbon's 2s² 2p² has three: ³P at 0, ¹D at 1.26 and ¹S at 2.68 eV. Read such a term symbol like this: the letter gives the total orbital angular momentum L (S, P, D, F for 0, 1, 2, 3), and the number in front is 2S + 1, one more than twice the total spin. Two parallel spins give S = 1, so 3. The highest spin lies lowest: this is Hund's rule, measured.",
     "hu": "Egyetlen elektronszerkezetnek több szintje is lehet. A szén 2s² 2p² szerkezetének három: ³P 0-nál, ¹D 1,26 és ¹S 2,68 eV-nál. Egy ilyen termszimbólumot így olvass: a betű a teljes pályaimpulzusmomentum, L (S, P, D, F a 0, 1, 2, 3 értékre), az elöl álló szám pedig 2S + 1, a teljes spin kétszeresénél eggyel több. Két párhuzamos spinre S = 1, a szám tehát 3. A legnagyobb spinű szint van legalul: ez a Hund-szabály, mérve.",
     "sec": "quantum",
     "act": "#ql1"
    },
    {
-    "h": "#sodium&view=exc&level=university",
+    "h": "#sodium&view=exc&level=expert",
     "en": "The small number after the letter is J: orbital motion and spin combined. In sodium's 3p level they can add up in two ways, J = 1/2 and J = 3/2, and the two differ slightly in energy. This is spin–orbit coupling. So the yellow light is really two lines, at 589.0 and 589.6 nm. The splitting grows steeply with the nuclear charge; in lead it already influences the chemistry.",
     "hu": "A betű utáni kis szám a J: a pályamozgás és a spin együtt. A nátrium 3p szintjén kétféleképpen adódhatnak össze, J = 1/2 és J = 3/2, és a kettő energiája kissé eltér. Ez a spin–pálya csatolás. A sárga fény tehát valójában két vonal, 589,0 és 589,6 nm-nél. A felhasadás a magtöltéssel meredeken nő; az ólomnál már a kémiát is befolyásolja.",
     "sec": "quantum",
     "act": "#ql1"
    },
    {
-    "h": "#helium&view=exc&level=university",
+    "h": "#helium&view=exc&level=expert",
     "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone. Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds; most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
     "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja. A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott; a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
     "sec": "quantum",
     "act": "#ql1"
    },
    {
-    "h": "#mercury&view=exc&level=university",
+    "h": "#mercury&view=exc&level=expert",
     "en": "In heavy atoms the spin rule weakens, because spin–orbit coupling mixes states of different spin. Mercury's ³P level has a component with J = 1 at 4.89 eV. Its jump to the ground state ¹S should be forbidden, yet it gives the strong ultraviolet line at 254 nm. Fluorescent tubes use it: a coating on the glass turns this ultraviolet into white light. Germicidal lamps use it directly, and it harms eyes and skin.",
     "hu": "A nehéz atomokban a spinszabály gyengül, mert a spin–pálya csatolás összekeveri a különböző spinű állapotokat. A higany ³P szintjének van egy J = 1 összetevője 4,89 eV-nál. Innen az ¹S alapállapotba tiltott volna az ugrás, mégis ez adja az erős, 254 nm-es ultraibolya vonalat. A fénycsövek ezt használják: az üveg bevonata fehér fénnyé alakítja. A csíraölő lámpák közvetlenül ezt a sugárzást adják, amely a szemnek és a bőrnek is árt.",
     "sec": "quantum",
     "act": "#ql1"
    },
    {
-    "h": "#view=exc&level=university",
+    "h": "#view=exc&level=expert",
     "en": "Across the table the first excited state follows the shells. Noble gases need the most, helium 19.8 eV, because the electron has to go to a new shell. In the transition metals many states crowd together, and nickel's first lies at only 0.03 eV. The lines tell us what stars are made of: in 1868 a yellow line in sunlight matched no known element, and it was named helium, after the Sun, long before it was found on the Earth.",
     "hu": "A táblázaton végignézve az első gerjesztett állapot a héjakat követi. A nemesgázoknak kell a legtöbb, a héliumnak 19,8 eV, mert az elektronnak új héjra kell lépnie. Az átmenetifémekben sok állapot zsúfolódik össze, a nikkelé már 0,03 eV-nál van. A vonalak elárulják, miből vannak a csillagok: 1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett, és a Napról héliumnak nevezték el, jóval azelőtt, hogy a Földön megtalálták."
    }
@@ -3141,27 +3141,27 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#copper&view=aq&level=university",
+    "h": "#copper&view=aq&level=expert",
     "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves between a ligand and the metal: in the ions here from the ligand, such as an oxide ion, onto the metal, in some other complexes the other way. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
     "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron a ligandum és a fém között lép át: az itteni ionokban a ligandumról, például egy oxidionról a fémre, egyes más komplexekben fordítva. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
    },
    {
-    "h": "#manganese&view=aq&level=university",
+    "h": "#manganese&view=aq&level=expert",
     "en": "A second rule forbids the total spin to change as an electron jumps, so the electron may not flip its spin. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic), and light moves an electron from the hydroxide onto the iron.",
     "hu": "Egy második szabály tiltja, hogy ugráskor megváltozzon a teljes spin, így az elektron nem fordíthatja meg a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata), és a fény a hidroxidionról visz át egy elektront a vasra."
    },
    {
-    "h": "#neodymium&view=aq&level=university&ions=all",
+    "h": "#neodymium&view=aq&level=expert&ions=all",
     "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound. The colours roughly mirror each other around Gd³⁺, whose seven 4f electrons half-fill the subshell, because n electrons and n missing electrons (holes) in the 4f subshell give the same pattern of energy levels; 4fⁿ and 4f¹⁴⁻ⁿ therefore absorb at similar places, only shifted by the stronger spin–orbit coupling of the heavier ions: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green, Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.",
     "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. A színek nagyjából tükrözik egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat, mert a 4f-alhéjon n elektron és n hiányzó elektron (lyuk) ugyanolyan energiaszint-mintázatot ad; a 4fⁿ és a 4f¹⁴⁻ⁿ ezért hasonló helyeken nyel el, csak a nehezebb ionok erősebb spin–pálya csatolása tolja el kissé a sávokat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
    },
    {
-    "h": "#uranium&view=aq&level=university&ions=all",
+    "h": "#uranium&view=aq&level=expert&ions=all",
     "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranyl salts and uranium glass glow bright green. The ion absorbs the ultraviolet, the excited electron falls back, and the energy comes out as visible light. This is fluorescence, light made from absorbed light, unlike the radioluminescence of radon.",
     "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uranilsók és az uránüveg élénkzölden világítanak. Az ion elnyeli az ultraibolyát, a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fluoreszcencia, elnyelt fényből keletkező fény, szemben a radon radiolumineszcenciájával."
    },
    {
-    "h": "#gold&view=rel&level=university",
+    "h": "#gold&view=rel&level=expert",
     "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band (in a metal the orbitals of all the atoms merge into such bands of energy). In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
     "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat (a fémben az összes atom pályái olvadnak össze ilyen energiasávokká). Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
    }
@@ -3219,51 +3219,51 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#copper&view=aq&level=university",
+    "h": "#copper&view=aq&level=expert",
     "en": "Around a metal ion in solution there are always neighbours. Molecules or ions that bind to it through a lone pair are called ligands, and the whole is a complex: [Cu(H₂O)₆]²⁺. Add ammonia, and it takes the place of water; the blue turns deep violet-blue. Alfred Werner worked out in 1893 that a metal binds a definite number of ligands, often six or four, in fixed directions.",
     "hu": "Az oldott fémion körül mindig vannak szomszédok. Ligandumnak hívjuk azt a molekulát vagy iont, amely nemkötő elektronpárjával kötődik hozzá, az egész pedig komplex: [Cu(H₂O)₆]²⁺. Ha ammóniát adsz hozzá, az a víz helyére lép, és a kék mély ibolyáskékre vált. Alfred Werner 1893-ban jött rá, hogy a fém meghatározott számú, gyakran hat vagy négy ligandumot köt meg, megszabott irányokban."
    },
    {
-    "h": "#iron&view=spin&level=university&charge=2",
+    "h": "#iron&view=spin&level=expert&charge=2",
     "en": "Put six ligands on the x, y and z axes: an octahedron. Two of the five 3d orbitals (e_g) point straight at them, three (t₂g) point in between. Electrons in the first two are repelled more, so the level splits in two, by the energy Δ. The model that explains this with charges alone is crystal field theory. In the panel choose a splitting and watch the six 3d electrons of Fe²⁺.",
     "hu": "Tégy hat ligandumot az x, y és z tengelyre: ez az oktaéder. Az öt 3d pálya közül kettő (e_g) egyenesen feléjük mutat, három (t₂g) közéjük. Az előbbieken lévő elektronokat erősebb taszítás éri, ezért a szint kettéhasad, a különbség Δ. A modell, amely ezt pusztán töltésekkel magyarázza, a kristálytér-elmélet. A panelen válassz felhasadást, és figyeld az Fe²⁺ hat 3d elektronját.",
     "sec": "quantum",
     "act": "#cfweak"
    },
    {
-    "h": "#iron&view=spin&level=university&charge=2",
+    "h": "#iron&view=spin&level=expert&charge=2",
     "en": "With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻. The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
     "hu": "Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻. Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
     "sec": "quantum",
     "act": "#cfstrong"
    },
    {
-    "h": "#cobalt&view=spin&level=university&charge=3",
+    "h": "#cobalt&view=spin&level=expert&charge=3",
     "en": "Which ligand splits how much? Measured from colours, the order is I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO, the spectrochemical series. A higher charge on the metal widens the gap too, and so does going down a group. So Co³⁺ is high spin only with fluoride, [CoF₆]³⁻; with ammonia it is low spin. The choice exists only for four to seven d electrons: with fewer or more, both ways of filling give the same.",
     "hu": "Melyik ligandum mekkora felhasadást okoz? A színekből mérve a sorrend I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO: ez a spektrokémiai sor. A fém nagyobb töltése is tágítja a rést, és a csoportban lefelé haladva is nő. A Co³⁺ ezért fluoridionnal nagy spinű, [CoF₆]³⁻, ammóniával viszont már kis spinű. Választás csak négy-hét d-elektronnál van: ha kevesebb vagy több, a kétféle betöltés ugyanazt adja.",
     "sec": "quantum",
     "act": "#cfstrong"
    },
    {
-    "h": "#iron&view=life&level=university",
+    "h": "#iron&view=life&level=expert",
     "en": "You breathe with such a switch. In haemoglobin an Fe²⁺ ion sits in a flat ring of four nitrogen atoms, with a fifth below. Without oxygen it is high spin and too large for the ring, so it stands a little out of it. When O₂ binds as the sixth ligand, the iron becomes low spin, shrinks and slips into the plane. Carbon monoxide binds to the same place far more strongly: that is why it is so poisonous.",
     "hu": "Egy ilyen kapcsolóval lélegzel. A hemoglobinban egy Fe²⁺-ion ül egy lapos gyűrűben, négy nitrogénatom között, alatta az ötödikkel. Oxigén nélkül nagy spinű, és túl nagy a gyűrűhöz, ezért kissé kiáll belőle. Amikor hatodik ligandumként O₂ kötődik hozzá, a vas kis spinűvé válik, összemegy, és becsúszik a síkba. A szén-monoxid ugyanide sokkal erősebben kötődik: ezért olyan mérgező."
    },
    {
-    "h": "#platinum&view=ox&level=university",
+    "h": "#platinum&view=ox&level=expert",
     "en": "Six is not the only number. Many ions with eight d electrons, above all Pt²⁺, prefer four ligands in a flat square. Then the order counts: in [PtCl₂(NH₃)₂] the two chlorides can be neighbours (cis) or opposite each other (trans). The cis form, cisplatin, blocks the division of cells and has been a cancer drug since 1978; the trans form does not work. [CoCl₄]²⁻ and [Ni(CO)₄] are tetrahedra.",
     "hu": "Nem a hat az egyetlen szám. Sok nyolc d-elektronos ion, mindenekelőtt a Pt²⁺, négy ligandumot szeret, lapos négyzetben. Ilyenkor a sorrend is számít: a [PtCl₂(NH₃)₂]-ben a két klorid lehet szomszédos (cisz) vagy szemben álló (transz). A cisz alak, a ciszplatin, gátolja a sejtek osztódását, és 1978 óta rákgyógyszer; a transz alak nem hatásos. A [CoCl₄]²⁻ és a [Ni(CO)₄] tetraéder.",
     "sec": "oxid"
    },
    {
-    "h": "#chromium&view=ox&level=university",
+    "h": "#chromium&view=ox&level=expert",
     "en": "Carbonyls and their relatives have a counting rule of their own. For main-group atoms chemists count to eight; around a transition metal they often count to 18, since s, p and d together hold 2 + 6 + 10. The panel shows chromium at oxidation state 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. Like the octet rule it has limits: most coloured complexes with water, such as [Cu(H₂O)₆]²⁺, do not follow it.",
     "hu": "A fém-karboniloknak és rokonaiknak saját számolási szabályuk van. A főcsoportbeli atomoknál nyolcig számolunk, egy átmenetifém körül gyakran 18-ig, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. A panel a 0 oxidációs számú krómot mutatja: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabályhoz hasonlóan ennek is vannak határai: a legtöbb színes, vízzel alkotott komplex, például a [Cu(H₂O)₆]²⁺, nem követi.",
     "sec": "oxid",
     "act": "#ox0"
    },
    {
-    "h": "#nickel&view=aq&level=university",
+    "h": "#nickel&view=aq&level=expert",
     "en": "How far does the model go? Crystal field theory treats ligands as points of charge. Then CO, which is neutral, should hardly split the levels, yet it splits them the most. In reality metal and ligand orbitals overlap: the ligand gives electrons, and CO also takes some back from the metal, which lowers t₂g further. Ligand field theory adds this. The simple picture still predicts spins and trends well.",
     "hu": "Meddig jó a modell? A kristálytér-elmélet a ligandumokat töltött pontoknak veszi. Eszerint a semleges CO alig hasítaná fel a szinteket, mégis az hasítja a legjobban. A valóságban a fém és a ligandum pályái átfednek: a ligandum elektront ad, a CO pedig vissza is vesz a fémtől, és ez tovább süllyeszti a t₂g-t. Ezt a ligandumtér-elmélet teszi hozzá. A spint és a tendenciákat az egyszerű kép is jól megjósolja."
    }
@@ -3330,27 +3330,27 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#gold&view=rel&level=university",
+    "h": "#gold&view=rel&level=expert",
     "en": "In a heavy atom the nucleus pulls so hard that the innermost electrons move at a large fraction of the speed of light. By Einstein's relativity they behave as if heavier, and the s orbitals shrink. The tiles show by how much the outermost s orbital contracts, calculated for this page: about 14% for gold.",
     "hu": "Egy nehéz atomban az atommag olyan erősen vonz, hogy a legbelső elektronok a fénysebesség jelentős részével mozognak. Einstein relativitáselmélete szerint úgy viselkednek, mintha nehezebbek lennének, és az s-pályák összehúzódnak. A csempék azt mutatják, mennyivel húzódik össze a legkülső s-pálya, ehhez az oldalhoz számolva: az aranynál nagyjából 14%-kal."
    },
    {
-    "h": "#silver&view=rel&level=university",
+    "h": "#silver&view=rel&level=expert",
     "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In the metal the atomic levels spread into bands. In gold, relativity lifts the 5d band and pulls the 6s level down, so strong absorption starts at about 2.4 eV, near 520 nm, at the green-blue edge. Gold absorbs much of the blue and violet and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5%, and the same absorption needs more energy than violet light carries, so it lies in the ultraviolet; silver reflects visible light evenly and looks white.",
     "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. A fémben az atomi energiaszintek sávokká szélesednek. Az aranyban a relativitás megemeli az 5d-sávot, és lejjebb húzza a 6s-szintet, így az erős elnyelés nagyjából 2,4 eV-nál, 520 nm körül, a zöld és a kék határán kezdődik. Az arany elnyeli a kék és az ibolya fény nagy részét, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az elnyelés az ibolyaszínű fénynél is több energiát igényel, vagyis az ultraibolyába esik; az ezüst egyenletesen veri vissza a látható fényt, ezért fehérnek látszik."
    },
    {
-    "h": "#copper&view=rel&level=university",
+    "h": "#copper&view=rel&level=expert",
     "en": "Copper is reddish too, but not mainly because of relativity: its contraction is small. In copper the filled 3d band already lies close below the empty 4s states, even a little closer than in gold, so absorption starts at a lower energy: copper absorbs blue and much of the green and reflects red and orange. Gold reaches a similar gap only with the help of relativity; without it, gold would look much like silver.",
     "hu": "A réz is vöröses, de főként nem a relativitás miatt: nála az összehúzódás kicsi. A rézben a betöltött 3d-sáv eleve közel van az üres 4s-állapotok alatt, még valamivel közelebb is, mint az aranyban, ezért az elnyelés kisebb energiánál kezdődik: a réz elnyeli a kéket és a zöld nagy részét, a vöröset és a narancsot pedig visszaveri. Az arany csak a relativitás segítségével jut hasonló résig; nélküle nagyjából olyan lenne, mint az ezüst."
    },
    {
-    "h": "#mercury&view=rel&level=university",
+    "h": "#mercury&view=rel&level=expert",
     "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. A computer simulation published in 2013 estimated that relativity lowers mercury's melting point by about 105 degrees. Mercury melts at −39 °C and is liquid at room temperature.",
     "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-ban közölt számítógépes szimuláció szerint a relativitás nagyjából 105 fokkal csökkenti a higany olvadáspontját. A higany −39 °C-on olvad, és szobahőmérsékleten folyékony."
    },
    {
-    "h": "#view=rel&level=university",
+    "h": "#view=rel&level=expert",
     "en": "The effect grows roughly with the square of the atomic number. It is small in the first rows and large in the sixth and seventh: in row 6 it peaks at gold, and in row 7 it reaches 26% at copernicium.",
     "hu": "A hatás nagyjából a rendszám négyzetével nő. Az első sorokban kicsi, a hatodikban és a hetedikben nagy: a 6. sorban az aranynál a legnagyobb, a 7. sorban a koperníciumnál eléri a 26%-ot."
    }
@@ -3408,22 +3408,22 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#view=ea&level=university",
+    "h": "#view=ea&level=expert",
     "en": "You met electron affinity in the advanced tour on ionisation jumps: the energy released when a free atom takes up an electron. Where it is negative here, it costs energy instead. The finer points: helium to radon release nothing, because the electron would have to start a new shell. Only oganesson is predicted to release a little: relativity lowers its empty 8s level so far that an electron can just stay there.",
-    "hu": "Az elektronaffinitással az ionizációs ugrásokról szóló emelt túrában találkoztál: ez az energia szabadul fel, ha egy szabad atom elektront vesz fel. Ahol itt negatív, ott energiába kerül. A részletek: a héliumtól a radonig semmi nem szabadul fel, mert az elektronnak új héjat kellene kezdenie. Egyedül az oganeszonnál várható egy kevés: a relativitás annyira lejjebb viszi az üres 8s szintjét, hogy egy elektron éppen megmaradhat rajta."
+    "hu": "Az elektronaffinitással az ionizációs ugrásokról szóló haladó szintű túrában találkoztál: ez az energia szabadul fel, ha egy szabad atom elektront vesz fel. Ahol itt negatív, ott energiába kerül. A részletek: a héliumtól a radonig semmi nem szabadul fel, mert az elektronnak új héjat kellene kezdenie. Egyedül az oganeszonnál várható egy kevés: a relativitás annyira lejjebb viszi az üres 8s szintjét, hogy egy elektron éppen megmaradhat rajta."
    },
    {
-    "h": "#view=eta&level=university",
+    "h": "#view=eta&level=expert",
     "en": "Chemical hardness measures how strongly an atom resists a change in its number of electrons. A common estimate is half the difference between ionisation energy and electron affinity, (I − A)/2; this page counts a negative electron affinity as zero and gives the result in eV. A hard atom keeps its electron cloud firm; a soft one gives and takes electrons more easily.",
     "hu": "A kémiai keménység azt méri, mennyire áll ellen egy atom az elektronszáma megváltozásának. Gyakori közelítése az ionizációs energia és az elektronaffinitás különbségének fele, (I − A)/2; ez az oldal a negatív elektronaffinitást nullának veszi, és az eredményt eV-ban adja meg. A kemény atom szilárdan tartja az elektronfelhőjét, a puha könnyebben ad le és vesz fel elektront."
    },
    {
-    "h": "#view=pol&level=university",
+    "h": "#view=pol&level=expert",
     "en": "Polarisability measures how easily an electric field distorts the electron cloud. Large, loosely held atoms are the most polarisable: caesium leads, and helium is the stiffest. Polarisability strengthens the weak attraction between molecules.",
     "hu": "A polarizálhatóság azt méri, mennyire könnyen torzítja el egy elektromos tér az elektronfelhőt. A nagy, lazán kötött atomok a legpolarizálhatóbbak: a cézium vezet, a hélium a legmerevebb. A polarizálhatóság erősíti a molekulák közötti gyenge vonzást."
    },
    {
-    "h": "#view=scat&level=university&x=eta&y=pol",
+    "h": "#view=scat&level=expert&x=eta&y=pol",
     "en": "Plotted against each other, hardness and polarisability run in opposite directions, with a rank correlation of −0.90: hard atoms are hard to polarise, soft ones easy. Two definitions, one underlying idea.",
     "hu": "Egymás függvényében ábrázolva a keménység és a polarizálhatóság ellentétes irányba halad, −0,90-es rangkorrelációval: a kemény atomot nehéz polarizálni, a puhát könnyű. Két definíció, egy mögöttes gondolat."
    }
@@ -3471,33 +3471,33 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#lead&view=nuc&level=university",
+    "h": "#lead&view=nuc&level=expert",
     "en": "The periodic table sorts atoms by their protons alone, because the electrons, and so the chemistry, follow from them. The chart of nuclides adds the neutrons: protons up, neutrons across, one square for each of the 3088 nuclei in this table (stable or with a measured half-life; about 250 more are known). 251 of them are marked stable, including a few whose decay has never been observed: the black squares (white in dark mode), which trace the valley of stability. Light stable nuclei have about as many neutrons as protons; heavy ones need more, because neutrons add to the strong force that holds the nucleus together without adding electric repulsion. Lead-208 has 82 protons and 126 neutrons.",
     "hu": "A periódusos rendszer csak a protonok szerint rendezi az atomokat, mert az elektronok, és így a kémia, ezekből következnek. A nuklidtérkép a neutronokat is hozzáveszi: felfelé a protonok, vízszintesen a neutronok, egy négyzet a táblázat mind a 3088 atommagjának (ezek stabilak, vagy megmérték a felezési idejüket; további mintegy 250 ismert). Közülük 251-et jelölünk stabilnak, köztük néhányat, amelynek bomlását még nem figyelték meg: ezek a fekete négyzetek (sötét módban fehérek), és ezek rajzolják ki a stabilitási völgyet. A könnyű stabil atommagokban nagyjából ugyanannyi neutron van, mint proton; a nehezekben több kell, mert a neutronok erősítik az atommagot összetartó erős kölcsönhatást, de elektromos taszítást nem okoznak. Az ólom-208-ban 82 proton és 126 neutron van."
    },
    {
-    "h": "#helium&view=nuc&level=university",
+    "h": "#helium&view=nuc&level=expert",
     "en": "Electrons fill shells, and a full shell makes a noble gas. Protons and neutrons fill shells in the nucleus too, separately. The full shells come at the magic numbers 2, 8, 20, 28, 50, 82 and 126, the dashed lines; Maria Goeppert Mayer and J. Hans D. Jensen explained them in 1949 and shared half of the 1963 Nobel Prize in Physics for it (the other half went to Eugene Wigner). A nucleus magic in both protons and neutrons is doubly magic, the noble gas of nuclei: helium-4, oxygen-16, calcium-40 and -48, lead-208. Not all are stable, though: doubly magic nickel-56 has a half-life of about six days. As it decays to cobalt-56 and then iron-56, the energy released helps keep many supernovae bright for weeks.",
     "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak, ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket, és ezért megosztva megkapták az 1963-as fizikai Nobel-díj felét (a másik felét Wigner Jenő kapta). Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 felezési ideje nagyjából hat nap. Előbb kobalt-56, majd vas-56 keletkezik belőle, és a felszabaduló energia sok szupernóva fényét hetekig fenntartja."
    },
    {
-    "h": "#tin&view=iso&level=university",
+    "h": "#tin&view=iso&level=expert",
     "en": "Magic numbers show in the table too. Tin, with 50 protons, has ten stable isotopes, more than any other element, and nothing beyond lead, with 82, is stable. Pairs matter as well: protons and neutrons are bound more tightly two by two, so elements with an even atomic number tend to have more stable isotopes and are often more abundant than their odd neighbours.",
     "hu": "A mágikus számok a táblázatban is megmutatkoznak. Az ónnak, amelyben 50 proton van, tíz stabil izotópja van, több, mint bármely más elemnek, és az ólmon (82 proton) túl semmi sem stabil. A párok is számítanak: a protonok és a neutronok kettesével erősebben kötődnek, ezért a páros rendszámú elemeknek általában több stabil izotópjuk van, és gyakran nagyobb mennyiségben fordulnak elő, mint páratlan szomszédaik.",
     "sec": "iso"
    },
    {
-    "h": "#view=scat&level=university&question=17",
+    "h": "#view=scat&level=expert&question=17",
     "en": "How tightly a nucleus holds together, per nucleon, peaks near iron and nickel. Fusing light nuclei moves up the curve from the left and releases energy, which is how stars shine; splitting uranium moves up from the right. Fusion can power a star up to about the iron region; building much heavier nuclei by successive fusion no longer supplies net energy. Many heavy nuclei form instead by neutron capture in dying stars, supernovae and neutron-star mergers, as the colours of cosmic origin show.",
     "hu": "Hogy egy atommag nukleononként mennyire erősen tart össze, az a vas és a nikkel táján tetőzik. A könnyű atommagok egyesülése balról lép felfelé a görbén, és energiát szabadít fel: így ragyognak a csillagok; az urán hasadása jobbról lép felfelé. A fúzió nagyjából a vas tájáig szolgáltathat energiát a csillagnak; sokkal nehezebb atommagok felépítése egymást követő fúziókkal már nem jár nettó energianyereséggel. Sok nehéz atommag ehelyett neutronbefogással keletkezik haldokló csillagokban, szupernóvákban és neutroncsillagok ütközésében, ahogy a kozmikus eredet színei mutatják."
    },
    {
-    "h": "#uranium&view=nuc&level=university",
+    "h": "#uranium&view=nuc&level=expert",
     "en": "Unstable nuclei decay towards the valley. On the chart, α decay moves two squares down and two to the left (two protons and two neutrons fewer); β⁻ decay moves one up and one to the left, as a neutron turns into a proton; β⁺ decay and electron capture move one down and one to the right. Nuclei with too many neutrons, in blue, decay mainly by β⁻; those with too few, in red, by β⁺ or electron capture; many heavy ones, in yellow, by α. Each square shows the main mode recorded here. Uranium-238 zigzags this way through fourteen steps to lead-206.",
     "hu": "Az instabil atommagok a völgy felé bomlanak. A térképen az alfa-bomlás két négyzettel lefelé és kettővel balra visz (két protonnal és két neutronnal kevesebb); a béta-mínusz bomlás eggyel felfelé és eggyel balra, mert egy neutron protonná alakul; a béta-plusz bomlás és az elektronbefogás eggyel lefelé és eggyel jobbra. A túl sok neutront tartalmazó atommagok, kékkel, főként béta-mínusz bomlással alakulnak át, a túl kevés neutronúak, pirossal, béta-plusz bomlással vagy elektronbefogással, sok nehéz atommag, sárgával, alfa-bomlással. Minden négyzet az itt megadott fő bomlásmódot mutatja. Az urán-238 így cikcakkozik tizennégy lépésen át az ólom-206-ig."
    },
    {
-    "h": "#oganesson&view=nuc&level=university&colour=halflife",
+    "h": "#oganesson&view=nuc&level=expert&colour=halflife",
     "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms (oganesson-295 may live longer, but its value is very uncertain). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.",
     "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani."
    }
@@ -3555,57 +3555,57 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#gallium&view=mp&level=university",
+    "h": "#gallium&view=mp&level=expert",
     "en": "Every measured number is a best estimate with a margin around it, though a tile has no room to show the margin. This tour asks how wide the margins are and what causes them. Start with one of the best-known values here. Gallium melts at 29.7646 °C. The melt settles at that temperature so reliably that the International Temperature Scale of 1990 uses it as a fixed point: thermometers are checked against gallium, not the other way round.",
     "hu": "Minden mért szám a legjobb becslés, amelyhez hibahatár tartozik, csak a csempén ez nem fér el. Ez a túra azt nézi meg, mekkorák ezek a hibahatárok, és mi okozza őket. Kezdjük az egyik legpontosabban ismert értékkel! A gallium 29,7646 °C-on olvad. Az olvadék olyan megbízhatóan áll be erre a hőmérsékletre, hogy az 1990-es Nemzetközi Hőmérsékleti Skála (ITS-90) rögzített pontként használja: a hőmérőket ellenőrzik a galliummal, nem pedig fordítva."
    },
    {
-    "h": "#gallium&view=bp&level=university",
+    "h": "#gallium&view=bp&level=expert",
     "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, the value on this tile, and Zhang and co-workers (2011) 2673 K: a spread of almost 200 degrees, about 8%. The cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high. We show the CRC value because the measured pressures point to about 2500 K.",
     "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t (ez áll a csempén), Zhang és munkatársai (2011) 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. Az ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott. Azért a CRC értékét mutatjuk, mert a mért nyomásokból kb. 2500 K adódik."
    },
    {
-    "h": "#tungsten&view=bp&level=university",
+    "h": "#tungsten&view=bp&level=expert",
     "en": "Surely tungsten is better known? Its melting point is: 3687 K, with an uncertainty of only about 7 K, or 0.2%, although many tables still print 3695 K. Its boiling point is not: the CRC Handbook has 5828 K, Zhang and co-workers 6203 K, a gap of 375 degrees, wider than for gallium. No vessel stays solid at such temperatures, so this value too is worked out from measurements made far below. A number printed to four digits is not automatically known to four digits.",
     "hu": "A volfrámot biztosan jobban ismerjük? Az olvadáspontját igen: 3687 K, mindössze kb. 7 K, vagyis 0,2% bizonytalansággal, bár sok táblázatban még 3695 K áll. A forráspontját nem: a CRC-kézikönyvben 5828 K, Zhang és munkatársainál 6203 K szerepel, a különbség 375 fok, nagyobb, mint a galliumnál. Ilyen hőmérsékleten semmilyen edény nem marad szilárd, ezért ezt az értéket is jóval hidegebben végzett mérésekből számolják ki. Attól, hogy egy számot négy jegyre írnak ki, még nem ismerjük négy jegyre."
    },
    {
-    "h": "#plutonium&view=tc&level=university",
+    "h": "#plutonium&view=tc&level=expert",
     "en": "Good tables state their margins. In the source of this view, the uncertainty is about 2% for silver, 15% for many lanthanides and 25% for plutonium; the striped tiles are rough estimates, good to about 50%. How well heat flows depends on the sample: impurities, tiny cracks and the direction of the crystal all count, and pure samples of radioactive metals are small and rare. So copper and gold (401 and 317) really differ, but praseodymium and samarium (12.5 and 13.3) may not.",
     "hu": "A jó táblázatok a hibahatárt is megadják. Ennek a nézetnek a forrásában a bizonytalanság az ezüstnél kb. 2%, sok lantanoidánál 15%, a plutóniumnál 25%; a csíkos csempék durva becslések, ezek nagyjából 50%-ra jók. A hővezetés a mintától is függ: számít a szennyezés, az apró repedések és a kristály iránya, a radioaktív fémekből pedig kevés és kicsi a tiszta minta. A réz és az arany értéke (401 és 317) tehát valóban különbözik, a prazeodímiumé és a szamáriumé (12,5 és 13,3) viszont talán nem."
    },
    {
-    "h": "#phosphorus&view=dens&level=university",
+    "h": "#phosphorus&view=dens&level=expert",
     "en": "Sometimes the question is which substance was measured. Even everyday allotropes leave gaps. The density of red phosphorus is quoted from about 2.2 to 2.34 g/cm³, because its structure depends on how it was made. Heat flows about 340 times better along the layers of well-ordered graphite than across them. For rhombic and monoclinic sulfur the melting points lie several degrees apart, and one form turns into the other during the measurement. For the thermal conductivity of grey tin we found no measured value at all. A number is complete only together with the form, the sample and the conditions.",
     "hu": "Van, amikor az a kérdés, hogy melyik anyagot mérték meg. Még a hétköznapi allotrópoknál is maradnak hézagok. A vörösfoszfor sűrűségére kb. 2,2 és 2,34 g/cm³ közötti értékeket közölnek, mert a szerkezete attól függ, hogyan készült. A jól rendezett grafitban a hő a rétegek mentén nagyjából 340-szer jobban terjed, mint rájuk merőlegesen. A rombos és a monoklin kén olvadáspontja több fokkal eltér, és mérés közben az egyik átalakul a másikká. A szürke ón hővezetésére egyáltalán nem találtunk mért értéket. Egy szám csak a módosulattal, a mintával és a körülményekkel együtt teljes."
    },
    {
-    "h": "#lithium&view=mass&level=university",
+    "h": "#lithium&view=mass&level=expert",
     "en": "Here the instruments are excellent, and nature itself varies. The mass of a single lithium isotope is known to about nine digits, yet the relative atomic mass of lithium is officially a range, 6.938 to 6.997, because the proportions of lithium-6 and lithium-7 differ from source to source. Lithium bought from a supplier may even have had part of its lithium-6 removed. A better balance would not narrow this range. Fluorine has only one natural isotope, so its value is known to a few parts in ten billion: 18.998403162.",
     "hu": "Itt a műszerek kiválóak, maga a természet változatos. Egy-egy lítiumizotóp tömegét nagyjából kilenc jegyre ismerjük, a lítium relatív atomtömege mégis hivatalosan egy tartomány, 6,938–6,997, mert a lítium-6 és a lítium-7 aránya forrásonként változik. A kereskedelemben kapható lítiumból akár ki is vonhatták a lítium-6 egy részét. Ezt a tartományt pontosabb mérleg sem szűkítené. A fluornak csak egy természetes izotópja van, ezért az ő értékét néhány tízmilliárdod pontossággal ismerjük: 18,998403162."
    },
    {
-    "h": "#hydrogen&view=en&level=university",
+    "h": "#hydrogen&view=en&level=expert",
     "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here. Allen's scale, from the energies of the outer electrons, gives 2.30. Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or 3.06 when converted to Pauling's scale. None of these is a mistake. Compare values only within one scale.",
     "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt. Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad. Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), Pauling skálájára átszámolva 3,06. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!"
    },
    {
-    "h": "#radon&view=look&t=205&level=university",
+    "h": "#radon&view=look&t=205&level=expert",
     "en": "Some values are old because the substance fights back. What we know of liquid and solid radon goes back mostly to about 1909, when Whytlaw-Gray and Ramsay worked with roughly 0.1 mm³ of the gas, about a microgram. They described a clear liquid that glowed and a solid whose glow turned from yellow to orange-red on cooling. Half of any sample is gone in 3.8 days. One gram with its decay products would give off about 20 kilowatts by our estimate, enough to boil itself away, and their gamma rays would soon ruin a nearby camera. So the density of the liquid is quoted as 4.4 or as 5.7 g/cm³, and the crystal structure is only predicted.",
     "hu": "Van olyan érték, amely azért régi, mert maga az anyag áll ellen. Amit a folyékony és a szilárd radonról tudunk, többnyire 1909 körülről való: Whytlaw-Gray és Ramsay nagyjából 0,1 mm³ gázzal, körülbelül egy mikrogrammal dolgozott. Átlátszó, világító folyadékot írtak le, és szilárd anyagot, amelynek fénye hűtéskor sárgából narancsvörösbe váltott. A radon fele 3,8 nap alatt elbomlik. Egy gramm a bomlástermékeivel együtt becslésünk szerint kb. 20 kilowattot adna le, ettől elforrna, a gamma-sugárzás pedig hamar tönkretenné a közeli kamerát. A folyadék sűrűségére ezért 4,4 és 5,7 g/cm³ is olvasható, a kristályszerkezetét pedig csak számításból ismerjük."
    },
    {
-    "h": "#lawrencium&view=ie&level=university",
+    "h": "#lawrencium&view=ie&level=expert",
     "en": "Rare does not always mean uncertain. A property of a single atom can be measured on single atoms. The ionisation energy of lawrencium was measured in 2015 with atoms that have a half-life of 27 seconds: 4.96 eV, good to about 0.08 eV, or 1.6%. For astatine, which no one has seen as a solid piece, lasers gave 9.31751 eV in 2013, with an uncertainty of only 0.00008 eV, about one part in a hundred thousand.",
     "hu": "Ami ritka, az nem mindig bizonytalan. Egyetlen atom tulajdonságát egyes atomokon is meg lehet mérni. A laurencium ionizációs energiáját 2015-ben 27 másodperc felezési idejű atomokkal mérték meg: 4,96 eV, kb. 0,08 eV, vagyis 1,6% bizonytalansággal. Az asztáciumra, amelyet szilárd darabban még senki sem látott, lézerekkel 9,31751 eV-ot kaptak 2013-ban, mindössze 0,00008 eV, azaz nagyjából százezred rész bizonytalansággal."
    },
    {
-    "h": "#copernicium&view=state&t=298&level=university",
+    "h": "#copernicium&view=state&t=298&level=expert",
     "en": "A boiling point, a density or a colour is different: it belongs to a huge number of atoms together, and nobody has ever had that much copernicium. Its few atoms were led over gold, and from how firmly they stuck, a boiling point was estimated: 357 K, but anywhere from about 250 to 470 K fits. A computer simulation of 2019 gives 340 ± 10 K, so a liquid at room temperature, but that small margin does not count what the method itself may miss. The experiment alone cannot tell, so this page shows the state as unknown. For the heaviest elements, the bulk properties in tables are estimates at best.",
     "hu": "A forráspont, a sűrűség vagy a szín más: ezek rengeteg atom közös tulajdonságai, és ennyi koperníciuma még soha senkinek nem volt. Néhány atomját arany fölött vezették el, és abból, hogy milyen erősen tapadtak meg, megbecsülték a forráspontot: 357 K, de kb. 250 és 470 K között bármi belefér. Egy 2019-es számítógépes szimuláció 340 ± 10 K-t ad, vagyis szobahőmérsékleten folyadékot, de ebben a szűk hibahatárban nincs benne, amit maga a módszer hagy figyelmen kívül. A kísérlet egyedül nem dönti el, ezért az oldal ismeretlennek mutatja a halmazállapotot. A legnehezebb elemek táblázatokban álló anyagi tulajdonságai legfeljebb becslések."
    },
    {
-    "h": "#view=bp&level=university",
+    "h": "#view=bp&level=expert",
     "en": "So before trusting a digit, ask where the doubt comes from: the instrument, an extrapolation, the sample, nature's own variety, the definition, or simply too few atoms. Only the first shrinks with a better instrument alone. Then ask three things of any table: which form and conditions, which source, and what margin. If two values differ by less than their margins, do not build a trend on the difference. This page marks estimates with a question mark, stripes or hollow dots, and lists where its values come from under About this page.",
     "hu": "Mielőtt tehát megbíznál egy számjegyben, kérdezd meg, honnan jön a kétely: a műszerből, az extrapolációból, a mintából, a természet változatosságából, a meghatározásból, vagy egyszerűen abból, hogy túl kevés az atom. Pusztán jobb műszerrel csak az első csökken. Utána három dolgot kérdezz bármelyik táblázattól: melyik módosulatra és milyen körülményekre szól, mi a forrása, és mekkora a hibahatára. Ha két érték kisebb mértékben tér el, mint a hibahatáruk, ne építs trendet a különbségre! Ez az oldal kérdőjellel, csíkozással vagy üres karikával jelöli a becsléseket, az értékek forrásait pedig a lap alján, az oldalról szóló részben sorolja fel."
    }

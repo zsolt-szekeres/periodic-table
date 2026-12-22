@@ -29,7 +29,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Texts are written in English and passed through `tr()`. Every new English string needs its Hungarian in `hu.js` (`window.HU_UI`); the translation test fails on a missing key. Insert new keys right after `'Hide text':'Szöveg elrejtése',`, written with `json.dumps(…, ensure_ascii=False)`. Changing an English string makes a new key: add the Hungarian for the whole new string.
 - Tours are JSON in `tours.js` (`window.TOURS`: `lv`, `en`, `hu`, `steps`, `qs`); each step has `h` (the view it opens), `en`, `hu`.
 - Element data: `data.js`; every number's source: `sources.csv`; the About text with all sources: `about.js` (English and Hungarian). When data or a method changes, update the source note there too.
-- Four levels: Starter, Core, Advanced, University (`level=beginner|core|higher|university` in links). Keep each level's text at its level.
+- Four levels: Starter, Core, Advanced, Expert, in Hungarian Alap, Közép, Haladó, Profi (`level=starter|core|higher|expert` in links; the older `beginner`, `intermediate`, `advanced` and `university` still open 1, 3, 4 and 4). Keep each level's text at its level.
 - Mark estimates as estimates (hatching, "?", hollow dots) and say which source a value comes from.
 
 ## Style of the texts
