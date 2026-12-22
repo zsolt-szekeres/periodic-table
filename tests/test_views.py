@@ -155,14 +155,14 @@ def test_chapter_sources_stand_after_their_sentences(open_page, lang, name, chap
 @pytest.mark.parametrize('t, ferro, anti', [(4, 8, 7), (100, 5, 4), (298, 3, 1), (1100, 1, 0)])
 def test_magnetism_follows_temperature(open_page, t, ferro, anti):
     """Cold rare earths order, iron gives up above 1043 K; the chips count what the tiles show."""
-    page = open_page(f'#gadolinium&view=mag&t={t}')
+    page = open_page(f'#gadolinium&view=mag&level=core&t={t}')
     chips = page.evaluate("[...document.querySelectorAll('#mc [data-g]')].map(b=>+b.querySelector('span').textContent)")
     assert chips[0] == ferro and chips[1] == anti
     assert str(t) in page.inner_text('#key h2')
 
 
 def test_magnetism_slider_moves_the_counts(open_page):
-    page = open_page('#iron&view=mag')
+    page = open_page('#iron&view=mag&level=core')
     page.click('#key [data-t="1043"]')  # iron has just given up; only cobalt is left
     assert page.evaluate("+document.querySelector('#mc [data-g=\"F\"] span').textContent") == 1
     page.click('#key [data-t="4"]')
@@ -174,7 +174,7 @@ def test_magnetism_slider_moves_the_counts(open_page):
 @pytest.mark.parametrize('view, z, expect', [('mp', 15, ['689', '317']), ('bp', 6, ['4098', '4,098']), ('dens', 16, ['1.96', '1,96'])])
 def test_split_tile_hover_explains_the_forms(open_page, lang, view, z, expect):
     """Hovering a split tile lists the forms behind it."""
-    page = open_page(f'#view={view}', lang)
+    page = open_page(f'#view={view}&level=core', lang)
     page.hover(f'.tile[data-z="{z}"]')
     page.wait_for_timeout(200)
     t = page.inner_text('#tip')
@@ -381,3 +381,49 @@ def test_thermal_conductivity_view(open_page, lang, tile, diamond, tin):
 
 def test_thermal_conductivity_starts_at_core_level(open_page):
     assert not open_page('#view=cat&level=starter').is_visible('[data-m="tc"]')
+
+
+def test_starter_groups_and_families(open_page):
+    """The starter level opens with three big groups; the ten families are behind a switch and in links."""
+    page = open_page('')
+    colours = "new Set([...document.querySelectorAll('#pt .tile')].map(t=>t.style.background)).size"
+    assert page.evaluate(colours) == 3 and page.locator('#key [data-c]').count() == 0
+    page.click('#key [data-cf="1"]')
+    assert page.evaluate(colours) == 10
+    page.click('#pt [data-c="h"]')
+    assert 'seven outer electrons' in page.inner_text('#pt')
+    page.wait_for_timeout(400)
+    assert 'only=h' in page.url
+    assert open_page('#view=cat&families=1').evaluate(colours) == 10
+    core = open_page('#view=cat&level=core')
+    assert core.evaluate(colours) == 10 and core.locator('#key [data-cf]').count() == 0
+
+
+def test_starter_units_and_words(open_page):
+    """Celsius, words for conductivity and magnetism, grams per tonne; the core level keeps the numbers."""
+    tile = "z=>document.querySelector(`#pt .tile[data-z='${z}'] .v`).textContent"
+    value = lambda address, z: open_page(address).evaluate(tile, z)
+    assert value('#view=mp', 26) == '1538' and value('#view=mp&level=core', 26) == '1811'
+    assert value('#view=cond', 29) == 'very well' and value('#view=cond&level=core', 29) != 'very well'
+    assert [value('#view=mag', z) for z in (26, 27, 28, 29, 64)] == ['strong', 'strong', 'strong', 'hardly', 'hardly']
+    assert value('#view=mag&t=280', 64) == 'strong'
+    assert value('#view=crust', 6) == '200 g/t' and value('#view=crust&level=core', 6) == '200 ppm'
+    text = open_page('#iron').inner_text('#info')
+    assert 'below 1538 °C' in text and ' K' not in text.split('Structure')[0]
+
+
+def test_lewis_and_lattice_type_start_at_core(open_page):
+    page = open_page('#oxygen')
+    assert page.evaluate("['lewis','ltype'].every(m=>document.querySelector(`#modes [data-m=${m}]`).hidden)")
+    assert 'Lewis symbol' not in page.inner_text('#info .atom') and 'Outer electrons' in page.inner_text('#info')
+    assert 'Lattice type' not in page.inner_text('#info')
+    old = open_page('#view=lewis')
+    assert old.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '2'
+
+
+def test_starter_legends_are_short(open_page):
+    """At most 70 words of explanation in any starter legend."""
+    page = open_page('')
+    long = page.evaluate("""[...document.querySelectorAll('#modes [data-m]')].filter(b=>!b.hidden&&b.dataset.m!=='story').map(b=>{setMode(b.dataset.m);
+      return[b.dataset.m,[...document.querySelectorAll('#key .note:not(.srcl),#key2 .note:not(.srcl)')].map(n=>n.textContent).join(' ').split(/\\s+/).length]}).filter(x=>x[1]>70)""")
+    assert not long

@@ -9,11 +9,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat",
-    "en": "Every square is one element, a substance made of only one kind of atom. The large letters in the middle are its chemical symbol, and the small number at the top is its atomic number: how many protons sit in the nucleus of each of its atoms. The table lists the elements in the order of this number, from hydrogen (1) to oganesson (118).",
-    "hu": "Minden négyzet egy elem, vagyis olyan anyag, amely csak egyféle atomból áll. A középen álló nagy jel a vegyjele, a felső kis szám a rendszáma: azt mutatja, hány proton van az atommagjában. A táblázat e szám szerint sorolja fel az elemeket, a hidrogéntől (1) az oganeszonig (118)."
+    "en": "Every square is one element, a substance made of only one kind of atom. The large letters in the middle are its chemical symbol, and the small number at the top is its atomic number: how many protons there are in the nucleus, the tiny core in the middle of each of its atoms. The table lists the elements in the order of this number, from hydrogen (1) to oganesson (118).",
+    "hu": "Minden négyzet egy elem, vagyis olyan anyag, amely csak egyféle atomból áll. A középen álló nagy jel a vegyjele, a felső kis szám a rendszáma: azt mutatja, hány proton van az atommagjában, vagyis az atom közepén lévő parányi magban. A táblázat e szám szerint sorolja fel az elemeket, a hidrogéntől (1) az oganeszonig (118)."
    },
    {
-    "h": "#view=cat",
+    "h": "#view=cat&families=1",
     "en": "The rows are called periods and the columns groups. Elements in the same group behave alike. Lithium, sodium and potassium in the first column are all soft, shiny metals that react with water, more and more violently down the column; the noble gases in the last column hardly react with anything. The colours here show these families.",
     "hu": "A sorokat periódusoknak, az oszlopokat csoportoknak hívjuk. Az egy csoportba tartozó elemek hasonlóan viselkednek. Az első oszlop lítiuma, nátriuma és káliuma mind puha, fényes fém, amely reagál a vízzel, lefelé haladva egyre hevesebben; az utolsó oszlop nemesgázai szinte semmivel sem lépnek reakcióba. A színek itt ezeket a családokat mutatják."
    },
@@ -73,13 +73,13 @@ window.TOURS=[
    },
    {
     "h": "#view=state&t=1500",
-    "en": "At the temperature of lava, about 1200 °C (1500 on the slider, which counts in kelvin), many metals have melted. Iron, titanium and platinum are still solid. (Kelvin counts from absolute zero, −273 °C, the coldest anything can be.)",
-    "hu": "A láva hőmérsékletén, nagyjából 1200 °C-on (a kelvinben számoló csúszkán 1500) sok fém már megolvadt. A vas, a titán és a platina még szilárd. (A kelvin az abszolút nullától, −273 °C-tól számol, ennél semmi sem lehet hidegebb.)"
+    "en": "At the temperature of lava, about 1200 °C, many metals have melted. Iron, titanium and platinum are still solid. The number in brackets is the same temperature in kelvin, a scale that counts from absolute zero, −273 °C, the coldest anything can be.",
+    "hu": "A láva hőmérsékletén, nagyjából 1200 °C-on sok fém már megolvadt. A vas, a titán és a platina még szilárd. A zárójelben álló szám ugyanez a hőmérséklet kelvinben: ez a skála az abszolút nullától, −273 °C-tól számol, ennél semmi sem lehet hidegebb."
    },
    {
     "h": "#view=state&t=5772",
-    "en": "Now try about 5500 °C (5772 K on the slider), the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, because they boil above 5772 K; every other element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
-    "hu": "Most próbáld ki a nagyjából 5500 °C-ot (a csúszkán 5772 K), a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, mert 5772 K fölött forrnak; minden más elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
+    "en": "Now try about 5500 °C, the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, because they boil at even higher temperatures; every other element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
+    "hu": "Most próbáld ki a nagyjából 5500 °C-ot, a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, mert még ennél is magasabb hőmérsékleten forrnak; minden más elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
    },
    {
     "h": "#view=mp",
@@ -121,6 +121,241 @@ window.TOURS=[
     "a": {
      "en": "About −273 °C: absolute zero.",
      "hu": "Nagyjából −273 °C: ez az abszolút nulla."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
+  "en": "What is an atom like?",
+  "hu": "Milyen az atom?",
+  "steps": [
+   {
+    "h": "#view=cat",
+    "en": "Everything around you is made of atoms. They are tiny: a few hundred thousand of them side by side would span the width of a hair. Every element has its own kind of atom, and one atom is the smallest piece of an element that is still that element.",
+    "hu": "Minden, ami körülvesz, atomokból áll. Parányiak: egy hajszál szélességében néhány százezer fér el egymás mellett. Minden elemnek saját fajta atomja van, és egyetlen atom az elem legkisebb darabja, amely még az az elem."
+   },
+   {
+    "h": "#helium&view=cat",
+    "en": "In the middle of every atom sits a tiny nucleus, and electrons move around it. If the atom were as big as a football stadium, the nucleus would be a speck of a few millimetres at its centre. Yet almost all the weight of the atom is in the nucleus. The panel shows a helium atom: nucleus in the middle, two electrons outside.",
+    "hu": "Minden atom közepén parányi atommag ül, körülötte elektronok mozognak. Ha az atom akkora lenne, mint egy futballstadion, a mag csak néhány milliméteres szem volna a közepén. Mégis szinte az atom teljes tömege a magban van. A panel egy héliumatomot mutat: középen a mag, kívül két elektron.",
+    "sec": "atom"
+   },
+   {
+    "h": "#helium&view=cat",
+    "en": "The nucleus holds two kinds of particles of almost equal weight: protons with a positive electric charge and neutrons with none. Electrons are nearly two thousand times lighter and have a negative charge. Opposite charges attract, and this keeps the electrons near the nucleus. A whole atom has as many electrons as protons, so the charges balance.",
+    "hu": "Az atommagban kétféle, csaknem egyforma tömegű részecske van: a proton, amelynek pozitív elektromos töltése van, és a neutron, amelynek nincs töltése. Az elektron majdnem kétezerszer könnyebb, és negatív töltésű. Az ellentétes töltések vonzzák egymást, ez tartja az elektronokat a mag közelében. Az atomban ugyanannyi elektron van, mint proton, ezért a töltések kiegyenlítik egymást.",
+    "sec": "atom"
+   },
+   {
+    "h": "#carbon&view=mass",
+    "en": "The number of protons decides which element it is: six protons always mean carbon, seven always nitrogen. The number of neutrons can differ. Most carbon atoms have six, a few have seven or eight; these versions are called isotopes. Some isotopes fall apart by themselves and give off radiation: they are radioactive. This view shows how heavy the atoms are.",
+    "hu": "A protonok száma dönti el, melyik elemről van szó: hat proton mindig szén, hét mindig nitrogén. A neutronok száma eltérhet. A legtöbb szénatomban hat van, néhányban hét vagy nyolc: ezeket a változatokat izotópoknak hívjuk. Egyes izotópok maguktól elbomlanak, és sugárzást bocsátanak ki: ezek radioaktívak. Ez a nézet azt mutatja, milyen nehezek az atomok."
+   },
+   {
+    "h": "#sodium&view=cat",
+    "en": "The electrons are arranged in shells around the nucleus. The first shell has room for 2, the second for 8. Sodium has 11 electrons, so 2, 8 and 1 from the inside out. Use the arrows in the panel to step through the elements and watch the shells fill. The rings are only a drawing: electrons do not really circle on them.",
+    "hu": "Az elektronok héjakban helyezkednek el a mag körül. Az első héjon 2, a másodikon 8 fér el. A nátriumnak 11 elektronja van, belülről kifelé 2, 8 és 1. A panel nyilaival lépkedj az elemeken, és figyeld, hogyan telnek meg a héjak. A gyűrűk csak rajzok: az elektronok valójában nem köröznek rajtuk.",
+    "sec": "atom"
+   },
+   {
+    "h": "#potassium&view=cat",
+    "en": "The electrons of the outermost shell matter most, because they meet other atoms first. Lithium, sodium and potassium each have a single outer electron, and they stand in the same column. That is why they behave alike. In the outer columns of the table, elements below each other usually have the same number of outer electrons.",
+    "hu": "A legkülső héj elektronjai a legfontosabbak, mert először ezek találkoznak más atomokkal. A lítiumnak, a nátriumnak és a káliumnak is egyetlen külső elektronja van, és ugyanabban az oszlopban állnak. Ezért viselkednek hasonlóan. A táblázat szélső oszlopaiban az egymás alatti elemeknek többnyire ugyanannyi külső elektronjuk van.",
+    "sec": "atom"
+   },
+   {
+    "h": "#gold&view=look",
+    "en": "One gold atom has 79 protons and 79 electrons, but it has no colour and no melting point. Being yellow and shiny, conducting electricity and melting at 1064 °C are properties of gold as a substance, in which a huge number of atoms sit together. That is why the legend of many views says whether it shows a property of one atom or of the element as a substance.",
+    "hu": "Egy aranyatomban 79 proton és 79 elektron van, de nincs színe és nincs olvadáspontja. A sárga szín, a fémes fény, az elektromos vezetés és az, hogy 1064 °C-on olvad, az aranynak mint anyagnak a tulajdonságai, amelyben rengeteg atom van együtt. Ezért írja ki sok nézet jelmagyarázata, hogy egy atom tulajdonságát mutatja, vagy az elemét mint anyagét."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "An atom has 8 protons. Which element is it, and how many electrons does it have?",
+     "hu": "Egy atomban 8 proton van. Melyik elemé, és hány elektronja van?"
+    },
+    "a": {
+     "en": "Oxygen, number 8 in the table. It has 8 electrons, so its charges balance.",
+     "hu": "Az oxigéné, amely a táblázat 8. eleme. 8 elektronja van, így a töltései kiegyenlítik egymást."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do lithium, sodium and potassium behave alike?",
+     "hu": "Miért viselkedik hasonlóan a lítium, a nátrium és a kálium?"
+    },
+    "a": {
+     "en": "Each has a single electron on its outermost shell.",
+     "hu": "Mindegyiknek egyetlen elektron van a legkülső héján."
+    }
+   },
+   {
+    "q": {
+     "en": "Two carbon atoms have different numbers of neutrons. Are both carbon?",
+     "hu": "Két szénatomban eltér a neutronok száma. Mindkettő szén?"
+    },
+    "a": {
+     "en": "Yes: both have six protons. They are two isotopes of carbon.",
+     "hu": "Igen: mindkettőben hat proton van. A szén két izotópja."
+    }
+   },
+   {
+    "q": {
+     "en": "What colour is a single gold atom?",
+     "hu": "Milyen színű egyetlen aranyatom?"
+    },
+    "a": {
+     "en": "It has no colour. Being yellow is a property of gold as a substance, of very many atoms together.",
+     "hu": "Nincs színe. A sárga szín az arany mint anyag tulajdonsága: rengeteg atomé együtt."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
+  "en": "Why do atoms join together?",
+  "hu": "Miért kapcsolódnak össze az atomok?",
+  "steps": [
+   {
+    "h": "#neon&view=cat",
+    "en": "Neon atoms stay alone. Their outermost shell holds eight electrons, a very stable arrangement, so neon hardly reacts with anything. For helium two are enough, because the first shell has no room for more. Most other atoms do join up with neighbours, and their outer electrons decide how. There are three main ways: giving and taking, sharing, and pooling.",
+    "hu": "A neonatomok magányosak. A legkülső héjukon nyolc elektron van, ez nagyon stabil elrendeződés, ezért a neon szinte semmivel sem reagál. A héliumnak kettő is elég, mert az első héjon több nem fér el. A legtöbb más atom viszont összekapcsolódik a szomszédaival, és hogy hogyan, azt a külső elektronjai döntik el. Három fő módja van: adni és venni, osztozni, vagy közössé tenni az elektronokat.",
+    "sec": "atom"
+   },
+   {
+    "h": "#sodium&view=cat",
+    "en": "Giving and taking. Sodium has one outer electron and gives it away easily. Chlorine has seven and readily takes one more. When they meet, the electron moves from sodium to chlorine. Sodium now has one electron too few, so it is positive; chlorine has one too many, so it is negative. A charged atom like this is called an ion.",
+    "hu": "Adni és venni. A nátriumnak egy külső elektronja van, és könnyen leadja. A klórnak hét van, és szívesen felvesz még egyet. Ha találkoznak, az elektron a nátriumtól a klórhoz kerül. A nátriumnak így eggyel kevesebb elektronja van, ezért pozitív; a klórnak eggyel több, ezért negatív. Az ilyen töltött atom neve ion.",
+    "sec": "atom"
+   },
+   {
+    "h": "#chlorine&view=photo",
+    "en": "Positive and negative attract, so the two kinds line up by turns in every direction and build a crystal: table salt. A metal that reacts violently with water and a poisonous gas have become something you eat. A substance made of the joined atoms of different elements is a compound, and it can be quite unlike the elements it is made of.",
+    "hu": "A pozitív és a negatív vonzza egymást, ezért a kétféle atom minden irányban felváltva sorakozik, és kristályt épít: ez a konyhasó. Egy vízzel hevesen reagáló fémből és egy mérgező gázból olyasmi lett, amit megeszünk. Az olyan anyag, amelyben különböző elemek atomjai kapcsolódnak össze, vegyület, és egészen más lehet, mint az elemek, amelyekből áll."
+   },
+   {
+    "h": "#oxygen&view=cat",
+    "en": "Sharing. Oxygen has six outer electrons and is two short of eight. Hydrogen has one and is one short of two. Neither gives its electrons away easily, so they share: the oxygen shares a pair of electrons with each of two hydrogen atoms. A group of atoms held together like this is a molecule. This one is a water molecule.",
+    "hu": "Osztozni. Az oxigénnek hat külső elektronja van, kettő hiányzik a nyolchoz. A hidrogénnek egy van, és egy hiányzik a kettőhöz. Egyik sem adja oda könnyen a magáét, ezért osztoznak: az oxigén két hidrogénatommal is közösen használ egy-egy elektronpárt. Az így összetartott atomcsoport neve molekula. Ez itt a vízmolekula.",
+    "sec": "atom"
+   },
+   {
+    "h": "#hydrogen&view=cat",
+    "en": "Chemists write water as H₂O. This is its formula: the symbols name the elements, and the small number after a symbol counts the atoms. One is not written. Atoms of the same element can form molecules too: hydrogen gas is H₂, and the oxygen in the air is O₂. In salt, NaCl, there are no separate molecules, so the formula gives the ratio: one sodium for every chlorine.",
+    "hu": "A vegyészek a vizet így írják: H₂O. Ez a képlete: a vegyjelek az elemeket nevezik meg, a vegyjel utáni kis szám az atomok számát adja meg. Az egyet nem írjuk ki. Egyetlen elem atomjai is alkothatnak molekulát: a hidrogéngáz H₂, a levegő oxigénje O₂. A konyhasóban, a NaCl-ban nincsenek külön molekulák, ott a képlet az arányt mutatja: minden klórra egy nátrium jut.",
+    "sec": "props"
+   },
+   {
+    "h": "#copper&view=cond",
+    "en": "Pooling. In a piece of metal every atom lets go of its outer electrons a little. These move freely through the whole piece and belong to all the atoms together, and this holds the metal together. That is why metals conduct electricity, and why many can be bent without breaking: the atoms can slide past each other and still share the same electrons.",
+    "hu": "Közössé tenni. Egy darab fémben minden atom kissé elengedi a külső elektronjait. Ezek az egész darabban szabadon mozognak, minden atomhoz tartoznak, és ez tartja össze a fémet. Ezért vezetik a fémek az áramot, és ezért hajlítható sok közülük törés nélkül: az atomok elcsúszhatnak egymáson, és az elektronjaik közösek maradnak."
+   },
+   {
+    "h": "#view=en",
+    "en": "Which of the three happens? As a rule of thumb: a metal and a nonmetal give and take, two nonmetals share, and metals pool their electrons. This view shows how strongly an atom pulls shared electrons to itself: pale ones let go easily, dark ones pull hard. Nature is not so tidy, and many bonds lie in between. The core level goes on from here.",
+    "hu": "Melyik történik a három közül? Ökölszabály: a fém és a nemfém ad és vesz, két nemfém osztozik, a fémek pedig közössé teszik az elektronjaikat. Ez a nézet azt mutatja, milyen erősen húzza magához az atom a közös elektronokat: a világosak könnyen elengedik, a sötétek erősen húzzák. A természet nem ilyen rendes: sok kötés a kettő között van. Innen a középszint folytatja."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Magnesium has two outer electrons, oxygen has six. What happens when they meet?",
+     "hu": "A magnéziumnak két külső elektronja van, az oxigénnek hat. Mi történik, ha találkoznak?"
+    },
+    "a": {
+     "en": "Magnesium gives both to oxygen, which then has eight. The compound is magnesium oxide, MgO, the white powder left when magnesium burns.",
+     "hu": "A magnézium mindkettőt átadja az oxigénnek, amelynek így nyolc lesz. A vegyület a magnézium-oxid, MgO: ez a fehér por marad, amikor a magnézium elég."
+    }
+   },
+   {
+    "q": {
+     "en": "What does the formula CO₂ tell you?",
+     "hu": "Mit árul el a CO₂ képlet?"
+    },
+    "a": {
+     "en": "That each molecule has one carbon atom and two oxygen atoms.",
+     "hu": "Azt, hogy minden molekulában egy szénatom és két oxigénatom van."
+    }
+   },
+   {
+    "q": {
+     "en": "Hydrogen gas is made of H₂ molecules. Is it a compound?",
+     "hu": "A hidrogéngáz H₂-molekulákból áll. Vegyület?"
+    },
+    "a": {
+     "en": "No. A compound needs at least two different elements; hydrogen gas is an element whose atoms go in pairs.",
+     "hu": "Nem. A vegyülethez legalább két különböző elem kell; a hidrogéngáz elem, amelynek atomjai párosával járnak."
+    }
+   },
+   {
+    "q": {
+     "en": "What holds a grain of table salt together?",
+     "hu": "Mi tart össze egy szem konyhasót?"
+    },
+    "a": {
+     "en": "The attraction between positive sodium and negative chlorine ions.",
+     "hu": "A pozitív nátrium- és a negatív kloridionok vonzása."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
+  "en": "Metals and nonmetals",
+  "hu": "Fémek és nemfémek",
+  "steps": [
+   {
+    "h": "#view=cat",
+    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself. Silicon is a metalloid: shiny like a metal but brittle. It conducts electricity poorly, yet better when it is warmed or lit. Chips are made from it.",
+    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek. A szilícium félfém: fémesen csillog, de rideg. Az áramot rosszul vezeti, melegítve vagy megvilágítva viszont jobban. Ebből készülnek a csipek."
+   },
+   {
+    "h": "#view=look&t=298",
+    "en": "Appearance at room temperature: metals are shiny and mostly grey or silvery; only a few, such as copper and gold, have a colour of their own. Nonmetals vary: many are gases or dull solids, often coloured, like yellow sulfur or yellow-green chlorine; bromine is a red-brown liquid, and solid iodine even has a dark shine.",
+    "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak. A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén vagy a sárgászöld klór; a bróm vörösbarna folyadék, a szilárd jódnak pedig még sötét fénye is van."
+   },
+   {
+    "h": "#copper&view=cond",
+    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires: copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly), and the solid ones are brittle. In reactions metals tend to give away electrons and nonmetals to take them: in table salt, sodium gave one to chlorine, as you saw in the tour “Why do atoms join together?”.",
+    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható: a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt), a szilárdak pedig ridegek. Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat: a konyhasóban a nátrium egy elektront adott át a klórnak, ahogy a „Miért kapcsolódnak össze az atomok?” túrában láttad."
+   },
+   {
+    "h": "#view=dens",
+    "en": "Density is mass per volume. Metals are usually dense: osmium and iridium are the densest elements, at about 22.6 g/cm³, twice as heavy as lead. Yet lithium, the lightest metal, would float on water.",
+    "hu": "A sűrűség a térfogategységre jutó tömeg. A fémek többnyire sűrűk: az ozmium és az irídium a legsűrűbb elem, nagyjából 22,6 g/cm³, kétszer olyan nehéz, mint az ólom. A lítium, a legkönnyebb fém, viszont úszna a vízen."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Silicon sits on the staircase, shines like a metal but is brittle, and conducts electricity poorly, yet better when it is warmed. What is such an element called?",
+     "hu": "A szilícium a lépcsőn ül, fémesen csillog, de rideg, és rosszul vezeti az áramot, melegítve viszont jobban. Hogy hívják az ilyen elemet?"
+    },
+    "a": {
+     "en": "A metalloid; as a material, silicon is a semiconductor: unlike a metal, it conducts better when warmer.",
+     "hu": "Félfém; anyagként a szilícium félvezető: a fémekkel ellentétben melegebben jobban vezet."
+    }
+   },
+   {
+    "q": {
+     "en": "Name two metals that are not grey or silvery.",
+     "hu": "Nevezz meg két fémet, amely nem szürke vagy ezüstös!"
+    },
+    "a": {
+     "en": "Copper, which is reddish, and gold, which is yellow.",
+     "hu": "A réz, amely vöröses, és az arany, amely sárga."
+    }
+   },
+   {
+    "q": {
+     "en": "In table salt, which gives away an electron, sodium or chlorine?",
+     "hu": "A konyhasóban melyik ad le elektront, a nátrium vagy a klór?"
+    },
+    "a": {
+     "en": "Sodium, the metal; chlorine, the nonmetal, takes it.",
+     "hu": "A nátrium, a fém; a klór, a nemfém, felveszi."
     }
    }
   ]
@@ -191,65 +426,6 @@ window.TOURS=[
  },
  {
   "lv": 1,
-  "en": "Metals and nonmetals",
-  "hu": "Fémek és nemfémek",
-  "steps": [
-   {
-    "h": "#view=cat",
-    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself. Silicon is a metalloid: shiny like a metal but brittle, and a semiconductor. Pure silicon conducts electricity poorly, but unlike a metal it conducts better when it is warmed or lit, and a trace of another element, a few atoms in a million or fewer, raises its conductivity enormously. That is why chips are made from it.",
-    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek. A szilícium félfém: fémesen csillog, de rideg, és félvezető. A tiszta szilícium rosszul vezeti az áramot, de a fémekkel ellentétben melegítve vagy megvilágítva jobban vezet, és egy másik elem nyomnyi mennyisége, milliónyi atomra néhány vagy még kevesebb, óriási mértékben megnöveli a vezetését. Ezért készülnek belőle a csipek."
-   },
-   {
-    "h": "#view=look&t=298",
-    "en": "Appearance at room temperature: metals are shiny and mostly grey or silvery; only a few, such as copper and gold, have a colour of their own. Nonmetals vary: many are gases or dull solids, often coloured, like yellow sulfur or yellow-green chlorine; bromine is a red-brown liquid, and solid iodine even has a dark shine.",
-    "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak. A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén vagy a sárgászöld klór; a bróm vörösbarna folyadék, a szilárd jódnak pedig még sötét fénye is van."
-   },
-   {
-    "h": "#copper&view=cat",
-    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires: copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly), and the solid ones are brittle. In reactions metals tend to give away electrons and nonmetals to take them: in table salt, sodium gives one to chlorine.",
-    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható: a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt), a szilárdak pedig ridegek. Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat: a konyhasóban a nátrium egy elektront ad át a klórnak."
-   },
-   {
-    "h": "#view=dens",
-    "en": "Density is mass per volume. Metals are usually dense: osmium and iridium are the densest elements, at about 22.6 g/cm³, twice as heavy as lead. Yet lithium, the lightest metal, would float on water.",
-    "hu": "A sűrűség a térfogategységre jutó tömeg. A fémek többnyire sűrűk: az ozmium és az irídium a legsűrűbb elem, nagyjából 22,6 g/cm³, kétszer olyan nehéz, mint az ólom. A lítium, a legkönnyebb fém, viszont úszna a vízen."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Silicon sits on the staircase, shines like a metal but is brittle, and conducts electricity poorly, yet better when it is warmed. What is such an element called?",
-     "hu": "A szilícium a lépcsőn ül, fémesen csillog, de rideg, és rosszul vezeti az áramot, melegítve viszont jobban. Hogy hívják az ilyen elemet?"
-    },
-    "a": {
-     "en": "A metalloid; as a material, silicon is a semiconductor: unlike a metal, it conducts better when warmer.",
-     "hu": "Félfém; anyagként a szilícium félvezető: a fémekkel ellentétben melegebben jobban vezet."
-    }
-   },
-   {
-    "q": {
-     "en": "Name two metals that are not grey or silvery.",
-     "hu": "Nevezz meg két fémet, amely nem szürke vagy ezüstös!"
-    },
-    "a": {
-     "en": "Copper, which is reddish, and gold, which is yellow.",
-     "hu": "A réz, amely vöröses, és az arany, amely sárga."
-    }
-   },
-   {
-    "q": {
-     "en": "In table salt, which gives away an electron, sodium or chlorine?",
-     "hu": "A konyhasóban melyik ad le elektront, a nátrium vagy a klór?"
-    },
-    "a": {
-     "en": "Sodium, the metal; chlorine, the nonmetal, takes it.",
-     "hu": "A nátrium, a fém; a klór, a nemfém, felveszi."
-    }
-   }
-  ]
- },
- {
-  "lv": 1,
   "en": "Discovering the elements",
   "hu": "Az elemek felfedezése",
   "steps": [
@@ -285,8 +461,13 @@ window.TOURS=[
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium; in the USA, Berkeley Lab has started trying titanium on californium for element 120. It is hard. The calcium beam that made the last elements would need targets that cannot be made in usable amounts. With heavier beams, two nuclei very rarely join and stay together, so one atom can take years. Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
-    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra; az Egyesült Államokban a Berkeley Lab titánnal és kaliforniummal próbálkozik a 120-asért. Nehéz feladat. A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak. A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni."
+    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium; in the USA, Berkeley Lab has started trying titanium on californium for element 120.",
+    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra; az Egyesült Államokban a Berkeley Lab titánnal és kaliforniummal próbálkozik a 120-asért."
+   },
+   {
+    "h": "#oganesson&view=year&year=2026",
+    "en": "Why is it so hard? The calcium beam that made the last elements would need targets that cannot be made in usable amounts. With heavier beams, two nuclei very rarely join and stay together, so one atom can take years. Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
+    "hu": "Miért ilyen nehéz? A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak. A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni."
    }
   ],
   "qs": [
@@ -316,8 +497,8 @@ window.TOURS=[
      "hu": "Miért nem találtak 2010 óta új elemet?"
     },
     "a": {
-     "en": "The calcium-48 beam that made the heaviest elements would need targets heavier than any that can be made in usable amounts. Heavier beams, such as titanium on californium, fuse far less often, so experiments can run for years.",
-     "hu": "A legnehezebb elemeket előállító kalcium-48 nyalábhoz olyan nehéz céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. A nehezebb nyalábok, például a titán a kaliforniumon, sokkal ritkábban olvadnak össze, ezért a kísérletek évekig tarthatnak."
+     "en": "The calcium beam that made the heaviest elements would need targets heavier than any that can be made in usable amounts. Heavier beams, such as titanium on californium, fuse far less often, so experiments can run for years.",
+     "hu": "A legnehezebb elemeket előállító kalciumnyalábhoz olyan nehéz céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. A nehezebb nyalábok, például a titán a kaliforniumon, sokkal ritkábban olvadnak össze, ezért a kísérletek évekig tarthatnak."
     }
    },
    {
@@ -333,51 +514,40 @@ window.TOURS=[
   ]
  },
  {
-  "lv": 1,
-  "en": "What is an atom like?",
-  "hu": "Milyen az atom?",
+  "lv": 2,
+  "en": "How we came to know the atom",
+  "hu": "Hogyan ismertük meg az atomot?",
   "steps": [
    {
-    "h": "#view=cat",
+    "h": "#view=cat&level=core",
     "en": "About 2,400 years ago the Greek thinkers Leucippus and Democritus argued that matter cannot be cut up for ever: in the end you reach tiny pieces that cannot be divided, which they called atoms, from the Greek for uncuttable. It was a philosophical idea: more than two thousand years passed before chemists found ways to test ideas about atoms.",
     "hu": "Nagyjából 2400 éve a görög Leukipposz és Démokritosz úgy érvelt, hogy az anyagot nem lehet a végtelenségig darabolni: végül olyan parányi részekhez jutunk, amelyek tovább nem oszthatók. Ezeket atomnak nevezték, a görög „oszthatatlan” szóból. Ez filozófiai elképzelés volt: több mint kétezer év telt el, mire a vegyészek kísérletekkel is vizsgálni tudták az atomokról alkotott elképzeléseket."
    },
    {
-    "h": "#view=mass",
+    "h": "#view=mass&level=core",
     "en": "In the early 1800s John Dalton turned the idea into chemistry. He thought that every element is made of its own kind of atom, all alike, and that atoms join in simple whole-number ratios to make compounds. He could not weigh a single atom, so he compared the masses in which elements combine and, with guessed formulas, worked out how heavy their atoms are compared with hydrogen. Today we know that atoms of one element can differ in mass (these are isotopes), and the scale is fixed by carbon-12 = 12. This view colours the elements by that relative atomic mass.",
     "hu": "Az 1800-as évek elején John Dalton kémiai mérésekre alapozott atomelméletet alkotott ebből a gondolatból. Úgy vélte, hogy minden elem a saját fajta atomjaiból áll, ezek egyformák, és a vegyületekben egyszerű egész számú arányban kapcsolódnak. Egyetlen atomot nem tudott lemérni, ezért összehasonlította, milyen tömegarányban egyesülnek az elemek, és feltételezett képletek segítségével megbecsülte, hányszor nehezebbek az atomjaik a hidrogénénél. Ma már tudjuk, hogy egy elem atomjai eltérő tömegűek is lehetnek (ezek az izotópok), a skálát pedig a szén-12 = 12 rögzíti. Ez a nézet a relatív atomtömeg szerint színezi az elemeket."
    },
    {
-    "h": "#view=cat",
+    "h": "#view=cat&level=core",
     "en": "In 1897 J. J. Thomson found that atoms are not uncuttable after all: every kind of atom can give off the same tiny, negatively charged particle, the electron. Since atoms are neutral overall, he pictured the electrons sitting in a ball of spread-out positive charge, like raisins in a pudding.",
     "hu": "1897-ben J. J. Thomson rájött, hogy az atom mégsem oszthatatlan: minden atomból ugyanaz a parányi, negatív töltésű részecske, az elektron léphet ki. Mivel az atom kifelé semleges, Thomson úgy képzelte, hogy az elektronok egy szétterülő pozitív töltésű gömbben ülnek, mint mazsolák a pudingban."
    },
    {
-    "h": "#gold&view=photo",
-    "en": "Around 1909, in Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden fired fast alpha particles, the positively charged nuclei of helium atoms, at a very thin gold foil. Almost all went straight through, but a few bounced back, as if they had hit something tiny and heavy. In 1911 Rutherford explained it: nearly all the mass and all the positive charge sit in a tiny nucleus, and the electrons move in the empty space around it. Today we know that a nucleus is about a hundred-thousandth as wide as its atom. Its positive particles are protons; in 1932 James Chadwick found the neutrons beside them.",
-    "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors alfa-részecskéket, vagyis pozitív töltésű héliumatommagokat lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna. Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, az elektronok pedig a körülötte lévő üres térben mozognak. Ma már tudjuk, hogy az atommag átmérője nagyjából százezred része az atoménak. A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel."
+    "h": "#gold&view=photo&level=core",
+    "en": "Around 1909, in Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden fired fast alpha particles, the positively charged nuclei of helium atoms, at a very thin gold foil. Almost all went straight through, but a few bounced back, as if they had hit something tiny and heavy. In 1911 Rutherford explained it: nearly all the mass and all the positive charge sit in a tiny nucleus, and the electrons move in the empty space around it. Today we know that a nucleus is ten thousand to a hundred thousand times narrower than its atom. Its positive particles are protons; in 1932 James Chadwick found the neutrons beside them.",
+    "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors alfa-részecskéket, vagyis pozitív töltésű héliumatommagokat lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna. Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, az elektronok pedig a körülötte lévő üres térben mozognak. Ma már tudjuk, hogy az atommag tízezerszer–százezerszer kisebb átmérőjű az atomnál. A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel."
    },
    {
-    "h": "#hydrogen&view=cat",
+    "h": "#hydrogen&view=cat&level=core",
     "en": "Why do the electrons not simply fall into the nucleus? In 1913 Niels Bohr proposed that an electron can only move on certain allowed paths, each with a fixed energy, and on them it loses no energy. Each path stands for a shell. When the electron jumps down to a lower path, it gives out light of exactly the energy difference; to jump up, it needs that much energy, from light of the right energy or from a collision. That is why glowing hydrogen gives off only certain sharp colours; in visible light we see just four strong lines. The drawing in the panel shows hydrogen's single electron on the first shell.",
     "hu": "Miért nem zuhannak bele egyszerűen az elektronok az atommagba? Niels Bohr 1913-ban azt javasolta, hogy az elektron csak bizonyos megengedett pályákon mozoghat, mindegyiken meghatározott energiával, és ezeken nem veszít energiát. Minden pálya egy-egy héjnak felel meg. Ha az elektron alacsonyabb pályára ugrik, pontosan az energiakülönbségnek megfelelő fényt bocsát ki; magasabbra ugráshoz ennyi energia kell: az atom megfelelő energiájú fényt nyelhet el, vagy ütközéskor juthat hozzá. Ezért ad az izzó hidrogén csak bizonyos éles színeket; a látható tartományban mindössze négy erős vonalat látunk. A panel rajza a hidrogén egyetlen elektronját mutatja az első héjon.",
     "sec": "atom"
    },
    {
-    "h": "#sodium&view=cat",
-    "en": "In bigger atoms the electrons fill shells, and each shell takes only so many. Sodium's three occupied shells hold 2, 8 and 1 electrons, from the inside out. (From potassium on, a new shell can start filling before the previous one is full.) The lone outer electron is easy to lose, which is why sodium reacts so readily, like the other alkali metals of its column. Use the arrows in the panel to step through the elements and watch the shells fill.",
-    "hu": "A nagyobb atomokban az elektronok héjakat töltenek fel, és mindegyikbe csak bizonyos számú fér. A nátrium három elektronhéján belülről kifelé rendre 2, 8 és 1 elektron van. (A káliumtól kezdve új héj már azelőtt elkezdhet feltöltődni, hogy az előző megtelne.) A magányos külső elektront könnyű elveszíteni, ezért reagál a nátrium olyan szívesen, akárcsak az oszlopa többi alkálifémje. A panel nyilaival lépkedj az elemeken, és figyeld, hogyan telnek meg a héjak.",
-    "sec": "atom"
-   },
-   {
-    "h": "#gold&view=look",
-    "en": "One gold atom has 79 protons and 79 electrons, but it has no colour and no melting point. Being yellow and shiny, conducting electricity and melting at 1064 °C are properties of gold as a substance, in which a huge number of atoms sit together. That is why the legend of many views says whether it shows a property of one atom or of the element as a substance.",
-    "hu": "Egy aranyatomban 79 proton és 79 elektron van, de nincs színe és nincs olvadáspontja. A sárga szín, a fémes fény, az elektromos vezetés és az, hogy 1064 °C-on olvad, az aranynak mint anyagnak a tulajdonságai, amelyben rengeteg atom van együtt. Ezért írja ki sok nézet jelmagyarázata, hogy egy atom tulajdonságát mutatja, vagy az elemét mint anyagét."
-   },
-   {
-    "h": "#hydrogen&view=cat",
-    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. At the next level, the tour “Shells and subshells: how do we know?” shows how the shells were found to split; the orbitals themselves come in “Orbitals: the quantum atom”, at the advanced level.",
-    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A következő szinten a „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról az emelt szintű „Atompályák: a kvantumos atom” túra szól."
+    "h": "#hydrogen&view=cat&level=core",
+    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Shells and subshells: how do we know?” shows how the shells were found to split; the orbitals themselves come in “Orbitals: the quantum atom”, at the advanced level.",
+    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról az emelt szintű „Atompályák: a kvantumos atom” túra szól."
    }
   ],
   "qs": [
@@ -403,12 +573,12 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "How are sodium's 11 electrons arranged in shells, and why does that make it reactive?",
-     "hu": "Hogyan oszlik el a nátrium 11 elektronja a héjakon, és miért teszi ez reakcióképessé?"
+     "en": "Why did physicists give up the idea of electrons circling like planets?",
+     "hu": "Miért adták fel a fizikusok a bolygóként keringő elektronok képét?"
     },
     "a": {
-     "en": "2, 8 and 1. The single outer electron is easily lost.",
-     "hu": "2, 8 és 1. Az egyetlen külső elektronját könnyen elveszíti."
+     "en": "Bohr's picture works well only for a single electron. Quantum mechanics describes electrons with orbitals, which show where an electron is likely to be found.",
+     "hu": "Bohr képe csak egyetlen elektronra működik jól. A kvantummechanika atompályákkal írja le az elektronokat, amelyek azt mutatják, hol találhatók meg nagyobb eséllyel."
     }
    }
   ]

@@ -47,7 +47,7 @@ def test_beginner_sees_only_beginner_kinds(open_page):
     page = open_page('')
     page.click('#pzB')
     kinds = page.locator('#pz [data-pt]').evaluate_all("b=>b.map(x=>x.dataset.pt)")
-    assert kinds == ['mix', 'who', 'rank', 'last', 'tf']
+    assert kinds == ['mix', 'who', 'rank', 'last', 'tf', 'give', 'iam']
     assert 'higher levels' in page.inner_text('#pz')
 
 
@@ -271,3 +271,28 @@ def test_four_mystery_elements_accept_every_shown_oxide(open_page):
     page = open_page('#view=cat&level=university')
     why = page.evaluate("()=>{for(let i=0;i<400;i++){const q=PZ_.nuc();if(q.text.includes('20 protons and 28'))return q.why}return ''}")
     assert why == '' or 'double beta decay' in why
+
+
+def test_give_take_or_share(open_page):
+    """The right answer follows from the kinds of the two elements, and every step can be answered."""
+    page = open_page('')
+    bad = page.evaluate("""()=>{const M=e=>'aetplc'.includes(e.cat),bad=[];
+      for(let i=0;i<300;i++){const q=PZ_.give(),[a,b]=q.mark.map(z=>TEST.E[z-1]),s=q.steps[0],k=M(a)&&M(b)?3:!M(a)&&!M(b)?2:s.o.findIndex(o=>o.startsWith(M(a)?a.name.toLowerCase()+' gives':b.name.toLowerCase()+' gives'));
+        if(s.a!==k||q.steps.some(x=>!x.o[x.a]))bad.push(q.text)}return bad}""")
+    assert not bad
+    page.click('#pzB')
+    page.click('#pzt-give')
+    for _ in range(2):
+        if page.locator('#pz [data-ch]').count():
+            page.evaluate("()=>document.querySelectorAll('#pz [data-ch]')[0].click()")
+    assert page.inner_text('#pzN') == 'Next puzzle'
+
+
+def test_what_am_i_has_one_answer(open_page):
+    page = open_page('')
+    bad = page.evaluate("""()=>{const S=z=>{const s=[];let n=z;for(const c of[2,8,8,2]){if(n<=0)break;s.push(Math.min(n,c));n-=c}return s},bad=[];
+      for(let i=0;i<400;i++){const q=PZ_.iam(),t=q.text,n=(t.match(/\\d+/g)||[]).map(Number);let z;
+        if(t.includes('protons in'))z=n[0];else if(t.includes('whole atom'))z=n[0];else if(t.includes('particles'))z=n[0]-n[1];else if(t.includes('inside out'))z=n.reduce((a,b)=>a+b);
+        else{const L=[];for(let k=3;k<=20;k++){const s=S(k);if(s.length===n[0]&&s[s.length-1]===n[1])L.push(k)}z=L.length===1?L[0]:-1}
+        if(z!==q.z)bad.push([t,q.z])}return bad}""")
+    assert not bad
