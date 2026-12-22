@@ -162,3 +162,27 @@ def test_a_moved_card_steps_aside_from_the_chosen_tile(open_page):
     c = page.locator('#tour').bounding_box()
     over = c['x'] < r['x'] + r['width'] and c['x'] + c['width'] > r['x'] and c['y'] < r['y'] + r['height'] and c['y'] + c['height'] > r['y']
     assert not over
+
+
+def test_a_step_opens_at_its_first_line(open_page):
+    """Reading a long step to its end must not leave the next one scrolled down."""
+    page = open_page('#view=cat&level=university')
+    n = page.evaluate("window.TOURS.findIndex(t=>t.en.startsWith('How sure are we'))")
+    page.set_viewport_size({'width': 1300, 'height': 640})
+    page.click('#tourB')
+    page.click(f'#tour [data-t="{n}"]')
+    for _ in page.evaluate('n=>window.TOURS[n].steps.slice(1)', n):
+        page.evaluate("()=>{const c=document.getElementById('tour');c.scrollTop=c.scrollHeight}")
+        page.evaluate("document.getElementById('tourN').click()")
+        page.wait_for_timeout(50)
+        assert page.evaluate("document.getElementById('tour').scrollTop") == 0
+
+
+def test_uncertainty_tour_quotes_the_values_on_the_page(open_page):
+    page = open_page('')
+    text = page.evaluate("(t=>t.steps.map(s=>s.en).join(' '))(window.TOURS.find(t=>t.en.startsWith('How sure are we')))")
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.s,{mp:e.mp,bp:e.bp,ie:e.ie,ea:e.ea,en:e.en,tc:e.tc}]))")
+    assert f"{e['Ga']['bp']:.0f} K" in text and f"{e['W']['bp']:.0f} K" in text and f"{e['W']['mp']:.0f} K" in text
+    assert f"{(e['H']['ie'] + e['H']['ea']) / 2 / 96.485:.2f} eV" in text and f"{e['H']['en']:.2f}, the value shown" in text
+    assert f"{e['Lr']['ie'] / 96.485:.2f} eV" in text
+    assert f"({e['Cu']['tc']} and {e['Au']['tc']})" in text and f"({e['Pr']['tc']} and {e['Sm']['tc']})" in text

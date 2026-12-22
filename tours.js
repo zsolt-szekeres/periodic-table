@@ -2208,5 +2208,119 @@ window.TOURS=[
     }
    }
   ]
+ },
+ {
+  "lv": 4,
+  "en": "How sure are we? Uncertainty in the data",
+  "hu": "Mennyire biztos? Az adatok bizonytalansága",
+  "steps": [
+   {
+    "h": "#gallium&view=mp&level=university",
+    "en": "Every measured number is a best estimate with a margin around it, though a tile has no room to show the margin. This tour asks how wide the margins are and what causes them. Start with one of the best-known values here. Gallium melts at 29.7646 °C. The melt settles at that temperature so reliably that the International Temperature Scale of 1990 uses it as a fixed point: thermometers are checked against gallium, not the other way round.",
+    "hu": "Minden mért szám a legjobb becslés, amelyhez hibahatár tartozik, csak a csempén ez nem fér el. Ez a túra azt nézi meg, mekkorák ezek a hibahatárok, és mi okozza őket. Kezdjük az egyik legpontosabban ismert értékkel! A gallium 29,7646 °C-on olvad. Az olvadék olyan megbízhatóan áll be erre a hőmérsékletre, hogy az 1990-es Nemzetközi Hőmérsékleti Skála (ITS-90) rögzített pontként használja: a hőmérőket ellenőrzik a galliummal, nem pedig fordítva."
+   },
+   {
+    "h": "#gallium&view=bp&level=university",
+    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, and Zhang and co-workers (2011), whose value stands on this tile, 2673 K: a spread of almost 200 degrees, about 8%. The cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high.",
+    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t, Zhang és munkatársai (2011), akiknek az értéke ezen a csempén áll, 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. Az ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott."
+   },
+   {
+    "h": "#tungsten&view=bp&level=university",
+    "en": "Surely tungsten is better known? Its melting point is: 3687 K, with an uncertainty of only about 7 K, or 0.2%, although many tables still print 3695 K. Its boiling point is not: the CRC Handbook has 5828 K, Zhang and co-workers 6203 K, a gap of 375 degrees, wider than for gallium. No vessel stays solid at such temperatures, so this value too is worked out from measurements made far below. A number printed to four digits is not automatically known to four digits.",
+    "hu": "A volfrámot biztosan jobban ismerjük? Az olvadáspontját igen: 3687 K, mindössze kb. 7 K, vagyis 0,2% bizonytalansággal, bár sok táblázatban még 3695 K áll. A forráspontját nem: a CRC-kézikönyvben 5828 K, Zhang és munkatársainál 6203 K szerepel, a különbség 375 fok, nagyobb, mint a galliumnál. Ilyen hőmérsékleten semmilyen edény nem marad szilárd, ezért ezt az értéket is jóval hidegebben végzett mérésekből számolják ki. Attól, hogy egy számot négy jegyre írnak ki, még nem ismerjük négy jegyre."
+   },
+   {
+    "h": "#plutonium&view=tc&level=university",
+    "en": "Good tables state their margins. In the source of this view, the uncertainty is about 2% for silver, 15% for many lanthanides and 25% for plutonium; the striped tiles are rough estimates, good to about 50%. How well heat flows depends on the sample: impurities, tiny cracks and the direction of the crystal all count, and pure samples of radioactive metals are small and rare. So copper and gold (401 and 317) really differ, but praseodymium and samarium (12.5 and 13.3) may not.",
+    "hu": "A jó táblázatok a hibahatárt is megadják. Ennek a nézetnek a forrásában a bizonytalanság az ezüstnél kb. 2%, sok lantanoidánál 15%, a plutóniumnál 25%; a csíkos csempék durva becslések, ezek nagyjából 50%-ra jók. A hővezetés a mintától is függ: számít a szennyezés, az apró repedések és a kristály iránya, a radioaktív fémekből pedig kevés és kicsi a tiszta minta. A réz és az arany értéke (401 és 317) tehát valóban különbözik, a prazeodímiumé és a szamáriumé (12,5 és 13,3) viszont talán nem."
+   },
+   {
+    "h": "#phosphorus&view=dens&level=university",
+    "en": "Sometimes the question is which substance was measured. Even everyday allotropes leave gaps. The density of red phosphorus is quoted from about 2.2 to 2.34 g/cm³, because its structure depends on how it was made. Heat flows about 340 times better along the layers of well-ordered graphite than across them. For rhombic and monoclinic sulfur the melting points lie several degrees apart, and one form turns into the other during the measurement. For the thermal conductivity of grey tin we found no measured value at all. A number is complete only together with the form, the sample and the conditions.",
+    "hu": "Van, amikor az a kérdés, hogy melyik anyagot mérték meg. Még a hétköznapi allotrópoknál is maradnak hézagok. A vörösfoszfor sűrűségére kb. 2,2 és 2,34 g/cm³ közötti értékeket közölnek, mert a szerkezete attól függ, hogyan készült. A jól rendezett grafitban a hő a rétegek mentén nagyjából 340-szer jobban terjed, mint rájuk merőlegesen. A rombos és a monoklin kén olvadáspontja több fokkal eltér, és mérés közben az egyik átalakul a másikká. A szürke ón hővezetésére egyáltalán nem találtunk mért értéket. Egy szám csak a módosulattal, a mintával és a körülményekkel együtt teljes."
+   },
+   {
+    "h": "#lithium&view=mass&level=university",
+    "en": "Here the instruments are excellent, and nature itself varies. The mass of a single lithium isotope is known to about nine digits, yet the relative atomic mass of lithium is officially a range, 6.938 to 6.997, because the proportions of lithium-6 and lithium-7 differ from source to source. Lithium bought from a supplier may even have had part of its lithium-6 removed. A better balance would not narrow this range. Fluorine has only one natural isotope, so its value is known to a few parts in ten billion: 18.998403162.",
+    "hu": "Itt a műszerek kiválóak, maga a természet változatos. Egy-egy lítiumizotóp tömegét nagyjából kilenc jegyre ismerjük, a lítium relatív atomtömege mégis hivatalosan egy tartomány, 6,938–6,997, mert a lítium-6 és a lítium-7 aránya forrásonként változik. A kereskedelemben kapható lítiumból akár ki is vonhatták a lítium-6 egy részét. Ezt a tartományt pontosabb mérleg sem szűkítené. A fluornak csak egy természetes izotópja van, ezért az ő értékét néhány tízmilliárdod pontossággal ismerjük: 18,998403162."
+   },
+   {
+    "h": "#hydrogen&view=en&level=university",
+    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here. Allen's scale, from the energies of the outer electrons, gives 2.30. Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or 3.06 when converted to Pauling's scale. None of these is a mistake. Compare values only within one scale.",
+    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt. Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad. Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), Pauling skálájára átszámolva 3,06. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!"
+   },
+   {
+    "h": "#radon&view=look&t=205&level=university",
+    "en": "Some values are old because the substance fights back. What we know of liquid and solid radon goes back mostly to about 1909, when Whytlaw-Gray and Ramsay worked with roughly 0.1 mm³ of the gas, about a microgram. They described a clear liquid that glowed and a solid whose glow turned from yellow to orange-red on cooling. Half of any sample is gone in 3.8 days. One gram with its decay products would give off about 20 kilowatts by our estimate, enough to boil itself away, and their gamma rays would soon ruin a nearby camera. So the density of the liquid is quoted as 4.4 or as 5.7 g/cm³, and the crystal structure is only predicted.",
+    "hu": "Van olyan érték, amely azért régi, mert maga az anyag áll ellen. Amit a folyékony és a szilárd radonról tudunk, többnyire 1909 körülről való: Whytlaw-Gray és Ramsay nagyjából 0,1 mm³ gázzal, körülbelül egy mikrogrammal dolgozott. Átlátszó, világító folyadékot írtak le, és szilárd anyagot, amelynek fénye hűtéskor sárgából narancsvörösbe váltott. A radon fele 3,8 nap alatt elbomlik. Egy gramm a bomlástermékeivel együtt becslésünk szerint kb. 20 kilowattot adna le, ettől elforrna, a gamma-sugárzás pedig hamar tönkretenné a közeli kamerát. A folyadék sűrűségére ezért 4,4 és 5,7 g/cm³ is olvasható, a kristályszerkezetét pedig csak számításból ismerjük."
+   },
+   {
+    "h": "#lawrencium&view=ie&level=university",
+    "en": "Rare does not always mean uncertain. A property of a single atom can be measured on single atoms. The ionisation energy of lawrencium was measured in 2015 with atoms that have a half-life of 27 seconds: 4.96 eV, good to about 0.08 eV, or 1.6%. For astatine, which no one has seen as a solid piece, lasers gave 9.31751 eV in 2013, with an uncertainty of only 0.00008 eV, about one part in a hundred thousand.",
+    "hu": "Ami ritka, az nem mindig bizonytalan. Egyetlen atom tulajdonságát egyes atomokon is meg lehet mérni. A laurencium ionizációs energiáját 2015-ben 27 másodperc felezési idejű atomokkal mérték meg: 4,96 eV, kb. 0,08 eV, vagyis 1,6% bizonytalansággal. Az asztáciumra, amelyet szilárd darabban még senki sem látott, lézerekkel 9,31751 eV-ot kaptak 2013-ban, mindössze 0,00008 eV, azaz nagyjából százezred rész bizonytalansággal."
+   },
+   {
+    "h": "#copernicium&view=state&t=298&level=university",
+    "en": "A boiling point, a density or a colour is different: it belongs to a huge number of atoms together, and nobody has ever had that much copernicium. Its few atoms were led over gold, and from how firmly they stuck, a boiling point was estimated: 357 K, but anywhere from about 250 to 470 K fits. A computer simulation of 2019 gives 340 ± 10 K, so a liquid at room temperature, but that small margin does not count what the method itself may miss. The experiment alone cannot tell, so this page shows the state as unknown. For the heaviest elements, the bulk properties in tables are estimates at best.",
+    "hu": "A forráspont, a sűrűség vagy a szín más: ezek rengeteg atom közös tulajdonságai, és ennyi koperníciuma még soha senkinek nem volt. Néhány atomját arany fölött vezették el, és abból, hogy milyen erősen tapadtak meg, megbecsülték a forráspontot: 357 K, de kb. 250 és 470 K között bármi belefér. Egy 2019-es számítógépes szimuláció 340 ± 10 K-t ad, vagyis szobahőmérsékleten folyadékot, de ebben a szűk hibahatárban nincs benne, amit maga a módszer hagy figyelmen kívül. A kísérlet egyedül nem dönti el, ezért az oldal ismeretlennek mutatja a halmazállapotot. A legnehezebb elemek táblázatokban álló anyagi tulajdonságai legfeljebb becslések."
+   },
+   {
+    "h": "#view=bp&level=university",
+    "en": "So before trusting a digit, ask where the doubt comes from: the instrument, an extrapolation, the sample, nature's own variety, the definition, or simply too few atoms. Only the first shrinks with a better instrument alone. Then ask three things of any table: which form and conditions, which source, and what margin. If two values differ by less than their margins, do not build a trend on the difference. This page marks estimates with a question mark, stripes or hollow dots, and lists where its values come from under About this page.",
+    "hu": "Mielőtt tehát megbíznál egy számjegyben, kérdezd meg, honnan jön a kétely: a műszerből, az extrapolációból, a mintából, a természet változatosságából, a meghatározásból, vagy egyszerűen abból, hogy túl kevés az atom. Pusztán jobb műszerrel csak az első csökken. Utána három dolgot kérdezz bármelyik táblázattól: melyik módosulatra és milyen körülményekre szól, mi a forrása, és mekkora a hibahatára. Ha két érték kisebb mértékben tér el, mint a hibahatáruk, ne építs trendet a különbségre! Ez az oldal kérdőjellel, csíkozással vagy üres karikával jelöli a becsléseket, az értékek forrásait pedig a lap alján, az oldalról szóló részben sorolja fel."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is tungsten's melting point known far better than its boiling point?",
+     "hu": "Miért ismerjük a volfrám olvadáspontját sokkal jobban, mint a forráspontját?"
+    },
+    "a": {
+     "en": "Melting can be observed directly. The boiling point is calculated from vapour pressures measured at much lower temperatures, and small errors grow over such a long extrapolation.",
+     "hu": "Az olvadás közvetlenül megfigyelhető. A forráspontot jóval alacsonyabb hőmérsékleten mért gőznyomásokból számolják ki, és ilyen hosszú extrapoláció során a kis hibák megnőnek."
+    }
+   },
+   {
+    "q": {
+     "en": "One book gives hydrogen an electronegativity of 2.1, another 2.20. Which one is wrong?",
+     "hu": "Az egyik könyvben a hidrogén elektronegativitása 2,1, a másikban 2,20. Melyik a hibás?"
+    },
+    "a": {
+     "en": "Neither. 2.1 is Pauling's original value; 2.20 is Allred's revision of the same scale from 1961, with better bond energies. Other definitions give other numbers again.",
+     "hu": "Egyik sem. A 2,1 Pauling eredeti értéke; a 2,20 ugyanennek a skálának az 1961-es, Allred-féle felülvizsgálata, jobb kötési energiákkal. Más meghatározások megint más számot adnak."
+    }
+   },
+   {
+    "q": {
+     "en": "Would a more precise instrument give lithium a single, sharper relative atomic mass?",
+     "hu": "Adna-e egy pontosabb műszer egyetlen, élesebb relatív atomtömeget a lítiumnak?"
+    },
+    "a": {
+     "en": "Only for one particular sample. The official range reflects real differences in the isotope mixture from sample to sample.",
+     "hu": "Csak egy adott mintára. A hivatalos tartomány azt tükrözi, hogy az izotópok aránya valóban mintáról mintára változik."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can we measure the ionisation energy of lawrencium but only estimate the boiling point of copernicium?",
+     "hu": "Miért tudjuk megmérni a laurencium ionizációs energiáját, a kopernícium forráspontját viszont csak megbecsülni?"
+    },
+    "a": {
+     "en": "Ionisation energy belongs to a single atom, so a few atoms, one at a time, are enough. A boiling point belongs to a liquid made of very many atoms, and that much copernicium has never been made.",
+     "hu": "Az ionizációs energia egyetlen atom tulajdonsága, ezért elég hozzá néhány atom, egyesével. A forráspont nagyon sok atomból álló folyadéké, és ennyi koperníciumot még sosem állítottak elő."
+    }
+   },
+   {
+    "q": {
+     "en": "How would you write down the boiling point of gallium honestly?",
+     "hu": "Hogyan írnád le őszintén a gallium forráspontját?"
+    },
+    "a": {
+     "en": "With its spread or its source: for example “about 2480 to 2670 K, depending on the source”, or “2502 K (CRC Handbook)”. “2673 K” alone suggests a certainty nobody has.",
+     "hu": "A szórásával vagy a forrásával együtt: például „forrástól függően kb. 2480–2670 K” vagy „2502 K (CRC-kézikönyv)”. A puszta „2673 K” olyan bizonyosságot sugall, amely senkinek sincs meg."
+    }
+   }
+  ]
  }
 ];
