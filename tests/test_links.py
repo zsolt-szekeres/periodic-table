@@ -73,3 +73,33 @@ def test_every_view_works_with_nothing_chosen(open_page, lang):
 
 def test_hungarian_names_work_in_links(open_page):
     assert open_page('#kén', 'hu').inner_text('#info h2') == 'Kén'
+
+
+def test_language_in_the_address(open_page):
+    # the address wins over the browser's language, in both directions and with a view after it
+    page = open_page('?lang=hu#iron&level=core', lang='en')
+    assert page.get_attribute('html', 'lang') == 'hu'
+    assert page.text_content('#level [data-lv="2"]') == 'Közép'
+    assert open_page('?lang=en', lang='hu').get_attribute('html', 'lang') == 'en'
+    assert open_page('?lang=de', lang='hu').get_attribute('html', 'lang') == 'hu'
+    # it stays in the address while the view changes, and is not saved as the visitor's own choice
+    page.click('#level [data-lv="3"]')
+    page.wait_for_url('**/?lang=hu#**level=higher*')
+    assert page.evaluate("localStorage.getItem('pt-lang')") is None
+
+
+def test_flag_wins_over_the_language_in_the_address(open_page):
+    page = open_page('?lang=hu#iron', lang='en')
+    page.click('#lang [data-l="en"]')
+    assert page.get_attribute('html', 'lang') == 'en'
+    assert 'lang=' not in page.url and '#iron' in page.url
+    page.reload()
+    page.wait_for_function('window.TEST')
+    assert page.get_attribute('html', 'lang') == 'en'
+
+
+def test_copied_link_keeps_the_language_of_the_address(open_page):
+    copied = """async () => { let u; Object.defineProperty(navigator, 'clipboard', {value: {writeText: async t => { u = t }}, configurable: true});
+        document.querySelector('#share').click(); await new Promise(r => setTimeout(r, 50)); return u }"""
+    assert '/?lang=hu#iron' in open_page('?lang=hu#iron').evaluate(copied)
+    assert 'lang=' not in open_page('#iron').evaluate(copied)

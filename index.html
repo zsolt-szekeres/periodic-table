@@ -577,6 +577,9 @@ const CATS={a:'Alkali metal',e:'Alkaline earth metal',t:'Transition metal',p:'Po
 const ORG={B:['Big Bang','#7fb2ff'],C:['Cosmic-ray collisions','#ff9ecf'],L:['Dying low-mass stars','#a9e3a0'],M:['Exploding massive stars','#ffbd6b'],W:['Exploding white dwarfs','#7fd6c8'],N:['Neutron star mergers and other rare explosions','#c3a8ff'],R:['Radioactive decay only','#f4c9a2'],H:['Made by people','#c9ccd3']};
 let lang=/^hu/i.test(navigator.language||'')?'hu':'en';
 try{const l=localStorage.getItem('pt-lang');if(l==='en'||l==='hu')lang=l}catch(e){}
+// ?lang=hu or ?lang=en in the address comes before the saved choice and the browser's language, and is not saved
+const askedLang=()=>{const l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();return l==='en'||l==='hu'?l:''};
+lang=askedLang()||lang;
 const UI=window.HU_UI||{},HCAP=window.HU_CAP||{},HEL=(window.HU_EL||'').split('\n').map(l=>l.split('|'));
 // tr: English string in, current language out; {0}, {1} are replaced by the extra arguments
 const tr=(k,...a)=>{const v=lang==='hu'&&Object.hasOwn(UI,k)?UI[k]:k;return a.length?v.replace(/\{(\d)\}/g,(m,i)=>a[i]):v};
@@ -1995,7 +1998,7 @@ $('prSvg').onclick=()=>{
   const H=Math.ceil(ly+20),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Figtree, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="26" font-size="20" font-weight="700">${X(prTitle(o))}</text>${s}</svg>`;
   saveFile(`periodic-table-${o.k==='color'?mode:o.k}.svg`,svg,'image/svg+xml')};
 $('share').addEventListener('click',async()=>{
-  const u=SITE+toHash(),b=$('share');let ok=false;
+  const l=askedLang(),u=SITE+(l&&'?lang='+l)+toHash(),b=$('share');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
     const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){}t.remove()}
   if(!ok)return void prompt(tr('Copy this link:'),u);
@@ -2469,7 +2472,7 @@ function setTheme(th,init){if(th)document.documentElement.dataset.theme=th;else 
   try{latDraw()}catch(x){}dispatchEvent(new Event('resize'));try{if(mode==='nuc'){drawKey();paint()}}catch(x){}}
 $('theme').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{if(b.dataset.th)localStorage.setItem('pt-theme',b.dataset.th);else localStorage.removeItem('pt-theme')}catch(x){}setTheme(b.dataset.th)});
 try{setTheme(localStorage.getItem('pt-theme')||'',1)}catch(x){setTheme('',1)}
-$('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l)}catch(x){}setLang(b.dataset.l)});
+$('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l);if(askedLang()){const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u)}}catch(x){}setLang(b.dataset.l)});
 fromHash();if(need(mode)>level)mode='cat';setLang(lang);
 }
 </script>

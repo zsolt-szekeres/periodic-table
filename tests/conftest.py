@@ -67,7 +67,7 @@ def open_page(browser, site):
         page = context.new_page()
         page.on('pageerror', lambda e: errors.append(f'{address}: {e}'))
         page.route('https://fonts.g*/**', lambda r: r.abort())
-        page.route(lambda url: url.split('#')[0] == site, hook)
+        page.route(lambda url: url.split('#')[0].split('?')[0] == site, hook)
         page.goto(site + address)
         page.wait_for_function('window.TEST')
         return page

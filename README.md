@@ -12,7 +12,9 @@ Live page: https://elementography.pages.dev/
 
 ## Links
 
-The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`, `#carbon&view=scat&x=en&y=ie`, `#sodium&view=bond&with=chlorine`. `level=beginner` or `level=advanced` sets the level of detail, `view=story` opens the story.
+The address keeps the view, so any state can be shared: `#sulfur&view=state&t=1500`, `#carbon&view=iso&isotope=14`, `#zinc&view=redox&pair=silver`, `#iron&view=year&year=1869`, `#gold&view=blk&orbital=6s`, `#carbon&view=scat&x=en&y=ie`, `#sodium&view=bond&with=chlorine`. `level=starter`, `core`, `higher` or `expert` sets the level of detail, `view=story` opens the story.
+
+`?lang=hu` or `?lang=en` before the `#` sets the language: `https://elementography.pages.dev/?lang=hu#iron`. Without it the page uses the language chosen earlier with the flags, otherwise the browser's language.
 
 ## Files
 
