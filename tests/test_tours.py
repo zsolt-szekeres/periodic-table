@@ -186,3 +186,24 @@ def test_uncertainty_tour_quotes_the_values_on_the_page(open_page):
     assert f"{(e['H']['ie'] + e['H']['ea']) / 2 / 96.485:.2f} eV" in text and f"{e['H']['en']:.2f}, the value shown" in text
     assert f"{e['Lr']['ie'] / 96.485:.2f} eV" in text
     assert f"({e['Cu']['tc']} and {e['Au']['tc']})" in text and f"({e['Pr']['tc']} and {e['Sm']['tc']})" in text
+
+
+def test_tours_build_on_earlier_ones(open_page):
+    """Every tour names what it builds on: tours that exist, stand earlier in the list and are not from a higher level."""
+    page = open_page('')
+    tours = page.evaluate('window.TOURS.map(t=>({en:t.en,lv:t.lv,pre:t.pre}))')
+    names = [t['en'] for t in tours]
+    assert [t['lv'] for t in tours] == sorted(t['lv'] for t in tours)
+    for i, t in enumerate(tours):
+        for p in t['pre']:
+            assert p in names[:i], (t['en'], p)
+    page.evaluate("tourGo(TOURS.findIndex(t=>t.en==='Why do atoms join together?'),0)")
+    assert 'Builds on: What is an atom like?' in page.inner_text('#tour .pre')
+    page.click('#tour .pre button')
+    assert 'What is an atom like?' in page.inner_text('#tour .tn')
+
+
+def test_next_tours_never_jump_two_levels(open_page):
+    page = open_page('')
+    jumps = page.evaluate("""TOURS.flatMap((t,i)=>{tourGo(i,t.steps.length);return[...document.querySelectorAll('#tour .tl [data-t]')].map(b=>TOURS[b.dataset.t]).filter(n=>n.lv>t.lv+1).map(n=>[t.en,n.en])})""")
+    assert not jumps

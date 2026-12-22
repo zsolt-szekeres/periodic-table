@@ -79,9 +79,9 @@ def test_chart_of_nuclides(open_page):
 
 
 def test_binding_energy_and_spin(open_page):
-    page = open_page('#carbon&view=iso&level=intermediate&isotope=13')
-    card = page.locator('#iso .ic dl').inner_text()
-    assert '7.47 MeV' in card and '1/2' in card and 'NMR' in card
+    card = lambda level: open_page(f'#carbon&view=iso&level={level}&isotope=13').locator('#iso .ic dl').inner_text()
+    assert '7.47 MeV' in card('university') and '1/2' in card('university') and 'NMR' in card('university')
+    assert '7.47 MeV' in card('higher') and 'NMR' not in card('higher') and 'MeV' not in card('core')
     page = open_page('#lead&view=iso&level=intermediate&isotope=208')
     assert 'doubly magic' in page.locator('#iso .ic dl').inner_text()
     page = open_page('#view=scat&level=intermediate&question=17')
@@ -177,8 +177,10 @@ def test_isobars_and_isotones(open_page):
 
 
 def test_mass_average_and_moment(open_page):
-    page = open_page('#chlorine&view=iso&level=core')
+    page = open_page('#chlorine&view=iso&level=higher')
     assert '≈ 35.48' in page.text_content('#iso') and '35.452, the table value' in page.text_content('#iso')
+    page = open_page('#chlorine&view=iso&level=core')
+    assert '≈ 35.48' in page.text_content('#iso') and 'The table gives 35.45' in page.text_content('#iso')
     page = open_page('#sulfur&view=spin&level=university&charge=2')
     assert '2.83 BM' in page.text_content('#info')
     page = open_page('#sulfur&view=spin&level=higher&charge=2')
@@ -240,14 +242,16 @@ def test_zoomed_chart_keeps_axes(open_page):
 def test_puzzle_fixes_from_review(open_page):
     page = open_page('#view=cat&level=university')
     page.click('#pzB')
-    seen, rel = set(), 0
+    seen, rel = [], 0
     for _ in range(20):
         page.click('#pzt-set')
         q = page.text_content('.pzq')
         assert 'groups 1, 2 and 13–17' in q
-        seen.add(q)
+        seen.append(q)
         rel += 'of the four' in q
-    assert len(seen) == 20 and rel > 0
+    assert rel > 0
+    for i in range(len(seen) - 11):  # the page rules out a repeat within the last 12 questions
+        assert len(set(seen[i:i + 12])) == 12
     for _ in range(6):
         page.click('#pzt-ar')
         q = page.text_content('.pzq')

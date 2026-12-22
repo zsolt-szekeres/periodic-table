@@ -6,6 +6,7 @@ window.TOURS=[
   "lv": 1,
   "en": "How to read the table",
   "hu": "Hogyan olvasd a táblázatot?",
+  "pre": [],
   "steps": [
    {
     "h": "#view=cat",
@@ -60,6 +61,9 @@ window.TOURS=[
   "lv": 1,
   "en": "Solid, liquid or gas",
   "hu": "Szilárd, folyékony vagy gáz?",
+  "pre": [
+   "How to read the table"
+  ],
   "steps": [
    {
     "h": "#view=state&t=298",
@@ -129,6 +133,9 @@ window.TOURS=[
   "lv": 1,
   "en": "What is an atom like?",
   "hu": "Milyen az atom?",
+  "pre": [
+   "How to read the table"
+  ],
   "steps": [
    {
     "h": "#view=cat",
@@ -217,6 +224,9 @@ window.TOURS=[
   "lv": 1,
   "en": "Why do atoms join together?",
   "hu": "Miért kapcsolódnak össze az atomok?",
+  "pre": [
+   "What is an atom like?"
+  ],
   "steps": [
    {
     "h": "#neon&view=cat",
@@ -305,6 +315,9 @@ window.TOURS=[
   "lv": 1,
   "en": "Metals and nonmetals",
   "hu": "Fémek és nemfémek",
+  "pre": [
+   "Why do atoms join together?"
+  ],
   "steps": [
    {
     "h": "#view=cat",
@@ -364,6 +377,9 @@ window.TOURS=[
   "lv": 1,
   "en": "Where the elements come from",
   "hu": "Honnan származnak az elemek?",
+  "pre": [
+   "What is an atom like?"
+  ],
   "steps": [
    {
     "h": "#view=org",
@@ -428,6 +444,9 @@ window.TOURS=[
   "lv": 1,
   "en": "Discovering the elements",
   "hu": "Az elemek felfedezése",
+  "pre": [
+   "How to read the table"
+  ],
   "steps": [
    {
     "h": "#view=year&year=1700",
@@ -517,6 +536,9 @@ window.TOURS=[
   "lv": 2,
   "en": "How we came to know the atom",
   "hu": "Hogyan ismertük meg az atomot?",
+  "pre": [
+   "What is an atom like?"
+  ],
   "steps": [
    {
     "h": "#view=cat&level=core",
@@ -587,6 +609,10 @@ window.TOURS=[
   "lv": 2,
   "en": "One element, many forms",
   "hu": "Egy elem, több arc: a módosulatok",
+  "pre": [
+   "Solid, liquid or gas",
+   "Why do atoms join together?"
+  ],
   "steps": [
    {
     "h": "#carbon&view=ltype",
@@ -666,6 +692,10 @@ window.TOURS=[
   "lv": 2,
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",
+  "pre": [
+   "Why do atoms join together?",
+   "How we came to know the atom"
+  ],
   "steps": [
    {
     "h": "#copper&view=look&t=298&level=core",
@@ -757,167 +787,12 @@ window.TOURS=[
   ]
  },
  {
-  "lv": 3,
-  "en": "Light from heat and radiation",
-  "hu": "Fény hőből és sugárzásból",
-  "steps": [
-   {
-    "h": "#iron&view=look&t=1000&level=higher",
-    "en": "So far colour came from light that a substance absorbs. A hot body makes light itself. Every opaque solid starts to glow dull red at about 525 °C (798 K), the Draper point, whatever it is made of. At 1000 K the metals here glow faintly red, while the dotted gases stay dark: a thin gas does not glow like this.",
-    "hu": "Eddig a szín abból a fényből jött, amelyet az anyag elnyel. A forró test viszont maga termel fényt. Minden átlátszatlan szilárd anyag kb. 525 °C-on (798 K, Draper-pont) kezd tompa vörösen izzani, bármiből áll is. Itt, 1000 K-en a fémek halványan vörösen izzanak, a pöttyözött gázok viszont sötétek maradnak: a ritka gáz nem izzik így."
-   },
-   {
-    "h": "#iron&view=look&t=1500&level=higher",
-    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament, yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material, because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.",
-    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén, sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig, mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban."
-   },
-   {
-    "h": "#tungsten&view=look&t=5772&level=higher",
-    "en": "At 5772 K, the temperature of the Sun's surface, the glow is white. Only tungsten and rhenium are still liquid; every other element whose boiling point is known has boiled away (for some heavy elements it is not known). Sunlight is close to the light of a black body at this temperature, which is why it holds every colour.",
-    "hu": "5772 K-en, a Nap felszínének hőmérsékletén az izzás fehér. Már csak a volfrám és a rénium folyékony; minden más elem, amelynek ismert a forráspontja, elforrt (néhány nehéz elemé nem ismert). A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez, ezért van benne minden szín."
-   },
-   {
-    "h": "#sodium&view=flame&level=higher",
-    "en": "A glowing solid gives a continuous rainbow of colours; a flame coloured by sodium gives only a few sharp lines. Through a prism the difference is plain. Between 1859 and 1861 Robert Bunsen and Gustav Kirchhoff found two new elements from unknown lines: caesium, named after its sky-blue lines, and rubidium, after its deep red ones. Kirchhoff also showed that dark lines in sunlight, where sodium's yellow would be, mean that there is sodium in the Sun.",
-    "hu": "Az izzó szilárd test folytonos szivárványt ad, a nátriummal festett láng csak néhány éles vonalat. Prizmán át a különbség jól látszik. 1859 és 1861 között Robert Bunsen és Gustav Kirchhoff ismeretlen vonalak alapján két új elemet talált: a céziumot, amelyet égszínkék vonalairól, és a rubídiumot, amelyet mélyvörös vonalairól neveztek el. Kirchhoff azt is megmutatta, hogy a napfény sötét vonalai ott, ahol a nátrium sárgája lenne, azt jelentik, hogy a Napban nátrium van."
-   },
-   {
-    "h": "#neon&view=look&t=298&level=higher",
-    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, and each glows in its own colour: neon red-orange, argon violet, krypton whitish, xenon blue. This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.",
-    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, és mindegyik a maga színében világít: a neon vörösesnarancs, az argon ibolya, a kripton fehéres, a xenon kék. Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé."
-   },
-   {
-    "h": "#radon&view=look&t=150&level=higher",
-    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows from its own alpha radiation: steel-blue just below its freezing point, then yellow, and orange-red as it is cooled towards −180 °C. Even the liquid glows faintly. This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
-    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától világít: közvetlenül a fagyáspontja alatt acélkéken, aztán sárgán, −180 °C felé hűtve pedig narancsvörösen. Halványan már a folyadék is világít. Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást."
-   },
-   {
-    "h": "#actinium&view=look&t=298&level=higher",
-    "en": "Actinium, polonium and einsteinium glow pale blue in the dark, and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites. Radiation also changes colours: glass kept near radium turns brown or violet, and the brown of smoky quartz comes from natural radiation in the rock. And decay gives heat: a lump of plutonium feels warm, and einsteinium damages its own crystal.",
-    "hu": "Az aktínium, a polónium és az einsteinium sötétben halványkéken dereng, a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti. A sugárzás színt is változtat: a rádium közelében tartott üveg barnára vagy lilára színeződik, a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza. A bomlás hőt is termel: egy darab plutónium tapintásra meleg, az einsteinium pedig a saját kristályát rongálja."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Why do hot iron and hot copper glow nearly the same colour at the same temperature?",
-     "hu": "Miért izzik a forró vas és a forró réz azonos hőmérsékleten közel azonos színnel?"
-    },
-    "a": {
-     "en": "The glow comes from the heat motion of the particles, and its colour depends on the temperature, hardly on the material: it is close to black-body light.",
-     "hu": "Az izzás a részecskék hőmozgásából ered, és színe a hőmérséklettől függ, az anyagtól alig: közel áll a fekete test fényéhez."
-    }
-   },
-   {
-    "q": {
-     "en": "How does the light of a sodium flame differ from the light of a glowing wire?",
-     "hu": "Miben különbözik a nátriummal festett láng fénye egy izzó drót fényétől?"
-    },
-    "a": {
-     "en": "The flame gives a few sharp lines; the wire gives a continuous band of all colours.",
-     "hu": "A láng néhány éles vonalat ad, a drót minden szín folytonos sávját."
-    }
-   },
-   {
-    "q": {
-     "en": "How were caesium and rubidium discovered?",
-     "hu": "Hogyan fedezték fel a céziumot és a rubídiumot?"
-    },
-    "a": {
-     "en": "Bunsen and Kirchhoff saw unknown lines with a spectroscope and named the elements after the colours of those lines.",
-     "hu": "Bunsen és Kirchhoff színképelemzővel ismeretlen vonalakat láttak, és az elemeket e vonalak színéről nevezték el."
-    }
-   },
-   {
-    "q": {
-     "en": "Why does solid radon glow even when it is cold?",
-     "hu": "Miért világít a szilárd radon akkor is, ha hideg?"
-    },
-    "a": {
-     "en": "Its own alpha decay excites the atoms of the crystal: radioluminescence, not heat.",
-     "hu": "Saját alfa-bomlása gerjeszti a kristály atomjait: ez radiolumineszcencia, nem hő."
-    }
-   }
-  ]
- },
- {
-  "lv": 4,
-  "en": "Why ions are coloured",
-  "hu": "Mitől színes egy ion?",
-  "steps": [
-   {
-    "h": "#copper&view=aq&level=university",
-    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves between a ligand and the metal: in the ions here from the ligand, such as an oxide ion, onto the metal, in some other complexes the other way. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
-    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron a ligandum és a fém között lép át: az itteni ionokban a ligandumról, például egy oxidionról a fémre, egyes más komplexekben fordítva. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
-   },
-   {
-    "h": "#manganese&view=aq&level=university",
-    "en": "A second rule forbids the total spin to change as an electron jumps, so the electron may not flip its spin. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic), and light moves an electron from the hydroxide onto the iron.",
-    "hu": "Egy második szabály tiltja, hogy ugráskor megváltozzon a teljes spin, így az elektron nem fordíthatja meg a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata), és a fény a hidroxidionról visz át egy elektront a vasra."
-   },
-   {
-    "h": "#neodymium&view=aq&level=university&ions=all",
-    "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound. The colours roughly mirror each other around Gd³⁺, whose seven 4f electrons half-fill the subshell, because n electrons and n missing electrons (holes) in the 4f subshell give the same pattern of energy levels; 4fⁿ and 4f¹⁴⁻ⁿ therefore absorb at similar places, only shifted by the stronger spin–orbit coupling of the heavier ions: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green, Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.",
-    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. A színek nagyjából tükrözik egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat, mert a 4f-alhéjon n elektron és n hiányzó elektron (lyuk) ugyanolyan energiaszint-mintázatot ad; a 4fⁿ és a 4f¹⁴⁻ⁿ ezért hasonló helyeken nyel el, csak a nehezebb ionok erősebb spin–pálya csatolása tolja el kissé a sávokat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
-   },
-   {
-    "h": "#uranium&view=aq&level=university&ions=all",
-    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranyl salts and uranium glass glow bright green. The ion absorbs the ultraviolet, the excited electron falls back, and the energy comes out as visible light. This is fluorescence, light made from absorbed light, unlike the radioluminescence of radon.",
-    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uranilsók és az uránüveg élénkzölden világítanak. Az ion elnyeli az ultraibolyát, a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fluoreszcencia, elnyelt fényből keletkező fény, szemben a radon radiolumineszcenciájával."
-   },
-   {
-    "h": "#gold&view=rel&level=university",
-    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band. In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
-    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat. Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Why is a permanganate solution far more intensely coloured than a Cu²⁺ solution?",
-     "hu": "Miért sokkal mélyebb színű a permanganát oldata, mint a Cu²⁺-oldat?"
-    },
-    "a": {
-     "en": "Permanganate absorbs by charge transfer, which is allowed; the d–d absorption of Cu²⁺ is nearly forbidden by the Laporte rule.",
-     "hu": "A permanganát töltésátvitellel nyel el, ami megengedett; a Cu²⁺ d–d elnyelését a Laporte-szabály szinte tiltja."
-    }
-   },
-   {
-    "q": {
-     "en": "Why is Mn²⁺ almost colourless?",
-     "hu": "Miért szinte színtelen a Mn²⁺?"
-    },
-    "a": {
-     "en": "It is high-spin 3d⁵: every d–d jump would have to flip a spin, so all are spin-forbidden as well.",
-     "hu": "Nagy spinű 3d⁵: minden d–d ugráshoz egy spinnek meg kellene fordulnia, így mind spintiltott is."
-    }
-   },
-   {
-    "q": {
-     "en": "Why do the colours of lanthanide ions hardly depend on what surrounds them?",
-     "hu": "Miért alig függ a lantanoidaionok színe a környezetüktől?"
-    },
-    "a": {
-     "en": "The 4f orbitals are shielded by the filled 5s and 5p shells, so the ligands barely affect them.",
-     "hu": "A 4f-pályákat a betöltött 5s- és 5p-alhéj árnyékolja, így a ligandumok alig hatnak rájuk."
-    }
-   },
-   {
-    "q": {
-     "en": "Why is silver white but gold yellow?",
-     "hu": "Miért fehér az ezüst, és miért sárga az arany?"
-    },
-    "a": {
-     "en": "In silver the jump from the 4d band to the 5s band needs ultraviolet light; in gold relativity narrows the 5d-to-6s gap until blue light is absorbed.",
-     "hu": "Az ezüstben a d→s ugráshoz ultraibolya fény kell; az aranyban a relativitás annyira szűkíti a rést, hogy a kék fényt nyeli el."
-    }
-   }
-  ]
- },
- {
   "lv": 2,
   "en": "Shells and subshells: how do we know?",
   "hu": "Héjak és alhéjak: honnan tudjuk?",
+  "pre": [
+   "How we came to know the atom"
+  ],
   "steps": [
    {
     "h": "#sodium&view=flame&level=core",
@@ -1002,6 +877,9 @@ window.TOURS=[
   "lv": 2,
   "en": "Why the table has this shape",
   "hu": "Miért ilyen alakú a táblázat?",
+  "pre": [
+   "Shells and subshells: how do we know?"
+  ],
   "steps": [
    {
     "h": "#view=cat&level=core",
@@ -1096,6 +974,9 @@ window.TOURS=[
   "lv": 2,
   "en": "How the periodic table was found",
   "hu": "Hogyan találták meg a periódusos rendszert?",
+  "pre": [
+   "Discovering the elements"
+  ],
   "steps": [
    {
     "h": "#strontium&view=year&year=1829&level=core",
@@ -1185,6 +1066,9 @@ window.TOURS=[
   "lv": 2,
   "en": "Atoms large and small",
   "hu": "Nagy és kicsi atomok",
+  "pre": [
+   "Shells and subshells: how do we know?"
+  ],
   "steps": [
    {
     "h": "#view=rad&level=core",
@@ -1264,6 +1148,9 @@ window.TOURS=[
   "lv": 2,
   "en": "Isotopes and radioactivity",
   "hu": "Izotópok és radioaktivitás",
+  "pre": [
+   "What is an atom like?"
+  ],
   "steps": [
    {
     "h": "#carbon&view=iso&level=core",
@@ -1344,6 +1231,9 @@ window.TOURS=[
   "lv": 2,
   "en": "Oxidation states",
   "hu": "Oxidációs számok",
+  "pre": [
+   "Why do atoms join together?"
+  ],
   "steps": [
    {
     "h": "#view=ox&level=core",
@@ -1456,6 +1346,9 @@ window.TOURS=[
   "lv": 2,
   "en": "Who gives, who takes: redox potentials",
   "hu": "Ki ad, ki kap: redoxpotenciálok",
+  "pre": [
+   "Oxidation states"
+  ],
   "steps": [
    {
     "h": "#view=en&level=core",
@@ -1493,9 +1386,9 @@ window.TOURS=[
     "hu": "Ugyanez a sorrend durva támpontot ad arról, milyen nehéz egy fémet kinyerni az érceiből, bár a kohókban magas hőmérsékleten, nem vízben folyik a reakció. A nullánál jóval feljebb álló arany fémként található a természetben. A vasat a nagyolvasztóban állítják elő hematitból: ott a kokszból képződő szén-monoxid vonja el az oxigén nagy részét. Az alumínium-oxid olyan stabil, hogy szénnel nem lehet gazdaságosan redukálni, ezért a bauxitból nyert timföldet olvadt kriolitban oldják, és elektromos árammal bontják, ami nagyon sok energiát igényel. (Az alumínium kevésbé tűnik reakcióképesnek, mint ahogy az E°-je alapján várnánk, mert vékony oxidréteg védi.)"
    },
    {
-    "h": "#iron&view=redox&level=core&pair=zinc",
-    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V), so where the coating is scratched and water completes the circuit, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Tinplate, used for food cans, is coated with tin, E° −0.14 V, higher than iron. While the tin layer is whole it shields the iron, but once it is scratched the iron becomes the side that gives up electrons, and in damp air the exposed iron can rust even faster. The cell builder in the panel pairs iron with zinc: zinc is the anode.",
-    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V), ezért ahol a bevonat megsérül, és a karcolásba jutó víz zárja az áramkört, a cink adja le előbb az elektronjait, és a vas ép marad: a cink feláldozza magát. A konzervdobozok ónozott lemezét ón borítja, amelynek E°-je −0,14 V, nagyobb a vasénál. Amíg az ónréteg ép, véd, de ha megkarcolódik, a vas lesz az elektronokat leadó fél, és nedves levegőn a szabaddá vált vas még gyorsabban rozsdásodhat. A panel galvánelem-építője a vasat a cinkkel párosítja: a cink az anód."
+    "h": "#iron&view=redox&level=core",
+    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V), so where the coating is scratched and water completes the circuit, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Tinplate, used for food cans, is coated with tin, E° −0.14 V, higher than iron. While the tin layer is whole it shields the iron, but once it is scratched the iron becomes the side that gives up electrons, and in damp air the exposed iron can rust even faster.",
+    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V), ezért ahol a bevonat megsérül, és a karcolásba jutó víz zárja az áramkört, a cink adja le előbb az elektronjait, és a vas ép marad: a cink feláldozza magát. A konzervdobozok ónozott lemezét ón borítja, amelynek E°-je −0,14 V, nagyobb a vasénál. Amíg az ónréteg ép, véd, de ha megkarcolódik, a vas lesz az elektronokat leadó fél, és nedves levegőn a szabaddá vált vas még gyorsabban rozsdásodhat."
    },
    {
     "h": "#chlorine&view=redox&level=core",
@@ -1580,6 +1473,9 @@ window.TOURS=[
   "lv": 2,
   "en": "Acids, bases and the amphoteric staircase",
   "hu": "Savak, bázisok és az amfoter lépcső",
+  "pre": [
+   "Oxidation states"
+  ],
   "steps": [
    {
     "h": "#view=oxa&level=core",
@@ -1651,9 +1547,277 @@ window.TOURS=[
   ]
  },
  {
+  "lv": 2,
+  "en": "The octet rule and its limits",
+  "hu": "Az oktettszabály és határai",
+  "pre": [
+   "Why do atoms join together?",
+   "Shells and subshells: how do we know?"
+  ],
+  "steps": [
+   {
+    "h": "#neon&view=lewis&level=core",
+    "en": "The familiar noble gases hardly react, and their outer s and p subshells are full: eight electrons (helium has just two, in 1s). In 1916 Walther Kossel explained bonding by electron transfer, which gives ions with such arrangements, and Gilbert N. Lewis described bonds as shared electron pairs. Irving Langmuir called the idea the octet rule in 1919. It is a rule of thumb, not a law, but it explains a great deal. This view draws the outer electrons of main-group atoms as dots around the symbol: the Lewis symbols.",
+    "hu": "A jól ismert nemesgázok alig reagálnak, és a külső s- és p-alhéjuk betelt: nyolc elektron (a héliumnak csak kettő, az 1s alhéjon). 1916-ban Walther Kossel elektronátadással magyarázta a kötést, amelyből ilyen elrendeződésű ionok keletkeznek, Gilbert N. Lewis pedig közös elektronpárokként írta le a kötéseket. Irving Langmuir 1919-ben nevezte ezt oktettszabálynak. Ökölszabály, nem törvény, de sok mindent megmagyaráz. Ez a nézet a főcsoportbeli atomok külső elektronjait pontokként rajzolja a vegyjel köré: ezek a Lewis-jelek."
+   },
+   {
+    "h": "#sodium&view=spin&level=core&charge=1",
+    "en": "Giving and taking: sodium loses its single outer electron, and Na⁺ has the 10 electrons of neon; chlorine gains one, and Cl⁻ has the 18 of argon. Na⁺ is already shown: press + e⁻ to see neutral sodium, then − e⁻ to return to Na⁺; the table marks the species with the same number of electrons. In the same way magnesium, with 12 electrons, loses two and Mg²⁺ keeps 10; oxygen gains two (O²⁻) and fluorine one (F⁻).",
+    "hu": "Leadás és felvétel: a nátrium elveszíti egyetlen külső elektronját, és a Na⁺-nak a neonéval egyező 10 elektronja van; a klór felvesz egyet, és a Cl⁻-nak az argonéval egyező 18. Már a Na⁺ látható: nyomd meg a + e⁻ gombot, hogy a semleges nátriumot lásd, majd a − e⁻ gombot, hogy visszatérj a Na⁺-hoz; a táblázat megjelöli az azonos elektronszámú részecskéket. Ugyanígy a 12 elektronos magnézium kettőt lead, és az Mg²⁺-nak 10 marad; az oxigén kettőt vesz fel (O²⁻), a fluor egyet (F⁻).",
+    "sec": "quantum"
+   },
+   {
+    "h": "#nitrogen&view=lewis&level=core",
+    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. In the simple molecules CH₄, NH₃, H₂O and HF, eight minus the central atom's outer electrons gives its usual number of single bonds: 4, 3, 2 and 1. Hydrogen is content with two electrons, like helium. Lewis drew shared pairs as lines and unshared (lone) pairs as dots: the Lewis structures still used today. The panel draws ammonia this way: three bonds and one lone pair, eight electrons around nitrogen. Open carbon, oxygen or fluorine for CH₄, H₂O and HF.",
+    "hu": "Megosztás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. A CH₄, NH₃, H₂O és HF egyszerű molekuláiban a központi atom külső elektronjainak számát nyolcból kivonva megkapjuk a szokásos egyszeres kötések számát: 4, 3, 2 és 1. A hidrogénnek két elektron elég, mint a héliumnak. Lewis a közös elektronpárokat vonallal, a nemkötő párokat pontokkal rajzolta: ezek a ma is használt Lewis-képletek. A panel így rajzolja le az ammóniát: három kötés és egy nemkötő pár, nyolc elektron a nitrogén körül. A szénnél, az oxigénnél és a fluornál a CH₄, a H₂O és a HF látható.",
+    "sec": "atom"
+   },
+   {
+    "h": "#boron&view=lewis&level=core",
+    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in single BeCl₂ molecules of hot beryllium chloride gas, beryllium has four. Such molecules readily accept an electron pair: when BF₃ meets ammonia, ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight. The panel shows BF₃; the flat drawing counts electrons and does not show the shape (BF₃ is a flat triangle).",
+    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a forró berillium-klorid-gáz különálló BeCl₂-molekuláiban a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés közös elektronpárjának mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a lapos rajz az elektronok számbavételét segíti, az alakot nem mutatja (a BF₃ síkháromszög alakú).",
+    "sec": "atom"
+   },
+   {
+    "h": "#sulfur&view=lewis&level=core",
+    "en": "The second limit: more than eight. In the Lewis drawings of gaseous phosphorus pentachloride, PCl₅, and of sulfur hexafluoride, SF₆, we count ten and twelve electrons around the central atom, and xenon forms XeF₂ and XeF₄. Such molecules occur from period 3 on, where atoms are larger and fit more neighbours. The old explanation, that empty d orbitals take the extra electrons, is no longer accepted; some of these bonds can be modelled with electrons shared over three atoms. Second-period atoms, from carbon to fluorine, do not go beyond eight. The panel draws SF₆ beside H₂S; phosphorus shows PCl₅ and xenon XeF₄.",
+    "hu": "A második határ: nyolcnál több. A gáz halmazállapotú foszfor-pentaklorid (PCl₅), illetve a kén-hexafluorid (SF₆) Lewis-képletében tíz, illetve tizenkét elektront számolunk a központi atom körül, és a xenon is képez XeF₂-t és XeF₄-et. Ilyen molekulák a 3. periódustól fordulnak elő, ahol az atomok nagyobbak, és több szomszéd fér el körülöttük. A régi magyarázatot, hogy a többletelektronokat üres d-pályák fogadják, ma már elvetik; egyes ilyen kötések olyan modellel írhatók le, amelyben az elektronokon három atom osztozik. A 2. periódus atomjai, a széntől a fluorig, nem lépik túl a nyolcat. A panel a H₂S mellett az SF₆-ot is lerajzolja; a foszfornál a PCl₅, a xenonnál a XeF₄ látható.",
+    "sec": "atom"
+   },
+   {
+    "h": "#iron&view=spin&level=core&charge=3",
+    "en": "The third limit: transition metals. Fe³⁺ is shown: [Ar] 3d⁵, which is not the arrangement of a noble gas, and neither is Fe²⁺. For these metals the d subshell counts, not an octet. In complexes, where groups called ligands are attached to a central metal, chemists often count to 18 instead, since s, p and d together hold 2 + 6 + 10. Select chromium, open Oxidation and choose 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. So the octet rule works best for the main groups, especially for the second period.",
+    "hu": "A harmadik határ: az átmenetifémek. Most az Fe³⁺ látható: [Ar] 3d⁵, ez nem nemesgáz-elektronszerkezet, és az Fe²⁺-é sem az. Ezeknél a fémeknél a d-alhéj számít, nem az oktett. A komplexekben, ahol a központi fémhez úgynevezett ligandumok kapcsolódnak, a vegyészek gyakran 18-ig számolnak, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. Válaszd ki a krómot, majd az oxidációs számoknál a 0-t: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabály ezért a főcsoportokra, különösen a 2. periódusra érvényes a legjobban.",
+    "sec": "quantum"
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "How many covalent bonds does nitrogen form in ammonia, and why?",
+     "hu": "Hány kovalens kötést létesít a nitrogén az ammóniában, és miért?"
+    },
+    "a": {
+     "en": "Three: nitrogen has five outer electrons, so three shared pairs bring it to eight.",
+     "hu": "Hármat: a nitrogénnek öt külső elektronja van, így három közös elektronpárral éri el a nyolcat."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does BF₃ break the octet rule, and what does it do about it?",
+     "hu": "Miért szegi meg a BF₃ az oktettszabályt, és mit tesz ez ellen?"
+    },
+    "a": {
+     "en": "Boron has only three outer electrons, so with three bonds it has six. It readily accepts an electron pair, for example from ammonia.",
+     "hu": "A bórnak csak három külső elektronja van, így három kötéssel is csak hat elektron veszi körül. Szívesen befogad egy elektronpárt, például az ammóniától."
+    }
+   },
+   {
+    "q": {
+     "en": "How many electrons do the six single bonds put around sulfur in the Lewis drawing of SF₆?",
+     "hu": "Hány elektron veszi körül a ként az SF₆ Lewis-képletében a hat egyszeres kötés révén?"
+    },
+    "a": {
+     "en": "Twelve. The same drawing for oxygen would go beyond its octet, which second-period atoms do not do.",
+     "hu": "Tizenkettő. Ugyanez a rajz az oxigénnél túllépné az oktettet, a 2. periódus atomjai pedig ezt nem teszik."
+    }
+   },
+   {
+    "q": {
+     "en": "Which noble gas has the same electrons as Mg²⁺?",
+     "hu": "Melyik nemesgáznak van ugyanannyi elektronja, mint az Mg²⁺-nak?"
+    },
+    "a": {
+     "en": "Neon: both have 10 electrons.",
+     "hu": "A neonnak: mindkettőnek 10 elektronja van."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "en": "Electrons, ions and exceptions",
+  "hu": "Elektronok, ionok és kivételek",
+  "pre": [
+   "The octet rule and its limits"
+  ],
+  "steps": [
+   {
+    "h": "#chromium&view=spin&level=core",
+    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals. Half-filled subshells are especially favourable, because electrons with parallel spins avoid each other.",
+    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van. A félig betöltött alhéj különösen kedvező, mert az azonos spinű elektronok kerülik egymást.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#copper&view=spin&level=core",
+    "en": "Copper does the same with a full subshell: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s². Silver and gold follow it. In the metal, such loosely held outer electrons move freely and carry the current. Copper forms both Cu⁺ and Cu²⁺; which one is favoured depends on its surroundings.",
+    "hu": "A réz ugyanezt teszi a teli alhéjjal: [Ar] 3d¹⁰ 4s¹, nem 3d⁹ 4s². Az ezüst és az arany is így tesz. A fémben az ilyen lazán kötött külső elektronok szabadon mozognak, és ezek szállítják az áramot. A réz Cu⁺ és Cu²⁺ iont is képez; a környezettől függ, melyik a kedvezőbb.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#iron&view=spin&level=core&charge=2",
+    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although 4s filled first, its electrons also leave first. Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
+    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a 4s töltődött be előbb, az elektronjai távoznak először is. Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#iron&view=spin&level=core&charge=3",
+    "en": "Fe³⁺ is shown: 3d⁵, a half-filled subshell, with all five 3d electrons unpaired in the free ion. Iron(III) compounds are common, from rust to the iron of the soil: dissolved oxygen oxidises Fe²⁺ to Fe³⁺, at a rate that depends strongly on pH.",
+    "hu": "Az Fe³⁺ látható: 3d⁵, félig betöltött alhéj, a szabad ionban mind az öt 3d-elektron párosítatlan. A vas(III)-vegyületek gyakoriak a rozsdától a talaj vasáig: az oldott oxigén az Fe²⁺-ionokat Fe³⁺-ionokká oxidálja, a folyamat sebessége erősen függ a pH-tól.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#sodium&view=spin&level=core&charge=1",
+    "en": "Many light main-group atoms form ions with the arrangement of a noble gas. Na⁺, O²⁻, F⁻, Mg²⁺ and Al³⁺ each have ten electrons, like neon. Species with the same number of electrons are isoelectronic; the table marks them.",
+    "hu": "Sok könnyű főcsoportbeli elem atomjából nemesgáz-elektronszerkezetű ion képződik. A Na⁺, az O²⁻, az F⁻, az Mg²⁺ és az Al³⁺ egyaránt tíz elektront tartalmaz, akárcsak a neon. Az azonos elektronszámú részecskék izoelektronosak; a táblázat megjelöli őket.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#sodium&view=ion&level=core",
+    "en": "Same electrons, different nuclei. From O²⁻ (8 protons) to Al³⁺ (13 protons) the same 10 electrons are pulled ever harder, and the ion shrinks: about 140, 133, 102, 72 and 54 pm (Shannon, six neighbours). In this ten-electron series, the more protons, the smaller the ion.",
+    "hu": "Ugyanazok az elektronok, különböző atommagok. Az O²⁻-tól (8 proton) az Al³⁺-ig (13 proton) ugyanazt a 10 elektront egyre erősebben vonzza a mag, és az ion zsugorodik: kb. 140, 133, 102, 72 és 54 pm (Shannon, hat szomszéddal). Ebben a tízelektronos sorban minél több proton van az atommagban, annál kisebb az ion."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Which arrangement is lower in energy in copper, 3d¹⁰ 4s¹ or 3d⁹ 4s²?",
+     "hu": "Melyik elrendezés energiája kisebb a rézatomban, a 3d¹⁰ 4s¹-é vagy a 3d⁹ 4s²-é?"
+    },
+    "a": {
+     "en": "[Ar] 3d¹⁰ 4s¹, with a filled 3d subshell.",
+     "hu": "Az [Ar] 3d¹⁰ 4s¹-é, amelyben a 3d-alhéj betelt."
+    }
+   },
+   {
+    "q": {
+     "en": "Which electrons does iron lose first when it forms Fe²⁺?",
+     "hu": "Mely elektronjait veszíti el először a vas, amikor Fe²⁺ lesz belőle?"
+    },
+    "a": {
+     "en": "The two 4s electrons, although 4s filled before 3d.",
+     "hu": "A két 4s-elektront, bár a 4s töltődött be a 3d előtt."
+    }
+   },
+   {
+    "q": {
+     "en": "Which is larger, F⁻ or Na⁺? Both have 10 electrons.",
+     "hu": "Melyik nagyobb, az F⁻ vagy a Na⁺? Mindkettőnek 10 elektronja van."
+    },
+    "a": {
+     "en": "F⁻: its nucleus has only 9 protons, Na⁺ has 11, which pull the same electrons closer.",
+     "hu": "Az F⁻: a magjában csak 9 proton van, a Na⁺-éban 11, amelyek közelebb húzzák ugyanazokat az elektronokat."
+    }
+   },
+   {
+    "q": {
+     "en": "Argon has 18 electrons. Name two ions with that many.",
+     "hu": "Az argonatomnak 18 elektronja van. Nevezz meg két ugyanennyi elektront tartalmazó iont!"
+    },
+    "a": {
+     "en": "For example Cl⁻ (17 + 1) and Ca²⁺ (20 − 2); S²⁻ and K⁺ also work.",
+     "hu": "Például a Cl⁻ (17 + 1) és a Ca²⁺ (20 − 2); az S²⁻ és a K⁺ is jó."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Orbitals: the quantum atom",
+  "hu": "Atompályák: a kvantumos atom",
+  "pre": [
+   "How we came to know the atom",
+   "Shells and subshells: how do we know?"
+  ],
+  "steps": [
+   {
+    "h": "#hydrogen&view=blk&level=higher&orbital=1s",
+    "en": "In quantum mechanics, from 1925 onwards (Heisenberg, Schrödinger), an electron has no exact path. It is described by a wave function ψ, and its squared magnitude, |ψ|², gives the probability density of finding the electron at each place. That wave function is an orbital. The picture shows hydrogen's 1s orbital as a cloud (1 for the first shell, s for a spherical orbital): each dot is one place where the electron could be found, and more dots in the same volume mean a higher probability.",
+    "hu": "A kvantummechanikában, 1925-től (Heisenberg, Schrödinger), az elektronnak nincs pontos pályája. Egy hullámfüggvény írja le, amelynek abszolút értékének négyzete megmondja, mekkora eséllyel találjuk az elektront az egyes helyeken. Ez a hullámfüggvény az atompálya vagy orbitál. A kép a hidrogén 1s pályáját mutatja felhőként (az 1 az első héjat jelöli, az s gömbszimmetrikus pályát): minden pont egy hely, ahol az elektron előfordulhat, és azonos térfogatban több pont nagyobb valószínűséget jelez.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#hydrogen&view=blk&level=higher&orbital=1s",
+    "en": "The graph below the cloud shows the chance of finding the electron at each distance from the nucleus. For hydrogen's 1s orbital it peaks at about 53 pm, exactly the radius of Bohr's first orbit: Bohr's number survives, but now as the most likely distance, not a fixed track. You can also drag the cloud to turn it; a 1s orbital looks the same from every side.",
+    "hu": "A felhő alatti grafikon azt mutatja, mekkora eséllyel van az elektron az atommagtól különböző távolságokban. A hidrogén 1s pályájánál nagyjából 53 pm-nél van a csúcs, pontosan Bohr első pályájának sugaránál: Bohr száma megmarad, de most a legvalószínűbb távolságként, nem rögzített pályaként. A felhőt meg is foghatod és elforgathatod; az 1s pálya minden irányból ugyanolyan.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#hydrogen&view=blk&level=higher&orbital=2s",
+    "en": "The 2s orbital is also a sphere, but with a shell inside it where the wave changes sign: orange on one side, blue on the other. Where the two meet, the wave is zero and the electron is never found. Such a place is called a node. In the distance graph it shows as a dip right down to zero.",
+    "hu": "A 2s pálya is gömb, de belül van egy héj, ahol a hullám előjelet vált: az egyik oldalon narancs, a másikon kék. Ahol a kettő találkozik, a hullám nulla, ott az elektron soha nem található. Az ilyen helyet csomópontnak (csomófelületnek) nevezzük. A távolsággrafikonon ez egy egészen nulláig érő mélyedés.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#hydrogen&view=blk&level=higher&orbital=2p",
+    "en": "A 2p orbital has two lobes in which the wave function has opposite signs (the sign belongs to the wave; the electron is negative everywhere), with a flat node between them through the nucleus. There are three of them, pointing along x, y and z; switch between them with the buttons below the picture, and drag the cloud to see that they are the same shape turned in space.",
+    "hu": "A 2p pályának két lebenye van, ezekben a hullámfüggvény előjele ellentétes (az előjel a hullámé; az elektron töltése mindenütt negatív), köztük az atommagon átmenő sík csomófelülettel. Három ilyen pálya van, az x, y és z irány mentén; a kép alatti gombokkal válthatsz köztük, és a felhő forgatásával láthatod, hogy ugyanaz az alak, csak térben elfordítva.",
+    "sec": "quantum",
+    "act": "#qa1"
+   },
+   {
+    "h": "#iron&view=blk&level=higher&orbital=3d",
+    "en": "The d orbitals, here iron's 3d, have two nodes through the nucleus. Four of the five look like four-leaf clovers in different orientations; the fifth, z², has two lobes along z and a ring around the middle, with cone-shaped nodes between them. Electrons in iron's partly filled 3d orbitals help explain the colours of many iron compounds and, through interactions between neighbouring atoms, the magnetism of iron metal.",
+    "hu": "A d-pályák mindegyikének, itt a vas öt 3d pályájának, két csomófelülete megy át az atommagon. Az öt közül négy különböző állású négylevelű lóherére hasonlít; az ötödik, a z², két lebenyből áll a z tengely mentén és egy gyűrűből középen, köztük kúp alakú csomófelületekkel. A vas részben betöltött 3d pályáin lévő elektronok segítenek megmagyarázni sok vasvegyület színét, a szomszédos atomok közötti kölcsönhatások révén pedig a fémvas mágnesességét is.",
+    "sec": "quantum",
+    "act": "#qa0"
+   },
+   {
+    "h": "#view=blk&level=higher",
+    "en": "Three numbers label every orbital: the shell n (1, 2, 3 …); the type ℓ, which runs from 0 to n − 1 and is written s, p, d, f for 0, 1, 2, 3; and a third number that picks one of the subshell's 2ℓ + 1 orbitals. So shell 2 has only 2s and 2p. A subshell of type s has 1 orbital, p has 3, d has 5 and f has 7, and each orbital holds at most two electrons, which differ in spin: every electron has spin ½, and the two have opposite projections along a chosen axis, +½ and −½. That gives 2, 6, 10 and 14, the widths of the blocks in this view. In hydrogen an orbital has n − 1 nodes in all: ℓ of them pass through the nucleus, the rest are spheres.",
+    "hu": "Minden pályát három szám jellemez: a héj n (1, 2, 3 …); a típus ℓ, amely 0-tól n − 1-ig terjedhet, és a 0, 1, 2, 3 értéket s, p, d, f betűvel írjuk; végül egy harmadik szám, amely kiválasztja az alhéj 2ℓ + 1 pályájának egyikét. A második héjon ezért csak 2s és 2p alhéj van. Egy s-alhéjnak 1 pályája van, a p-nek 3, a d-nek 5, az f-nek 7, és minden pályán legfeljebb két elektron fér el, amelyek spinje eltér: minden elektron spinje ½, de a választott tengelyre vett vetületük ellentétes, +½ és −½. Ez adja a 2, 6, 10 és 14 elektront, vagyis a mezők szélességét ebben a nézetben. A hidrogénatomban egy pályának összesen n − 1 csomófelülete van: ebből ℓ megy át az atommagon, a többi gömb."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What does a dense region of dots in an orbital picture mean?",
+     "hu": "Mit jelent, ha egy pályaképen sűrűek a pontok?"
+    },
+    "a": {
+     "en": "The electron is likely to be found there. The picture shows chances, not a path.",
+     "hu": "Ott valószínű megtalálni az elektront. A kép esélyeket mutat, nem pályát."
+    }
+   },
+   {
+    "q": {
+     "en": "How many nodes does a 3p orbital (n = 3, ℓ = 1) have, and of which kind?",
+     "hu": "Hány csomófelülete van egy 3p pályának (n = 3, ℓ = 1), és milyenek?"
+    },
+    "a": {
+     "en": "Two in all (n − 1): one flat node through the nucleus (ℓ = 1) and one spherical node.",
+     "hu": "Összesen kettő (n − 1): egy sík az atommagon át (ℓ = 1) és egy gömb alakú."
+    }
+   },
+   {
+    "q": {
+     "en": "The second shell has only 2s and 2p subshells. How do they make room for eight electrons?",
+     "hu": "A második héjon csak 2s és 2p alhéj van. Hogyan fér el rajtuk nyolc elektron?"
+    },
+    "a": {
+     "en": "It has one 2s and three 2p orbitals, four in all, and each takes two electrons.",
+     "hu": "Egy 2s és három 2p pályája van, összesen négy, és mindegyikre két elektron fér."
+    }
+   },
+   {
+    "q": {
+     "en": "Which number from Bohr's model survives, and how?",
+     "hu": "Bohr modelljének melyik száma marad meg, és milyen formában?"
+    },
+    "a": {
+     "en": "The radius of his first orbit, about 53 pm: in hydrogen's 1s orbital it is the most likely distance of the electron.",
+     "hu": "Az első pálya sugara, nagyjából 53 pm: a hidrogén 1s pályáján ez az elektron legvalószínűbb távolsága."
+    }
+   }
+  ]
+ },
+ {
   "lv": 3,
   "en": "Chemical bonds",
   "hu": "Kémiai kötések",
+  "pre": [
+   "The octet rule and its limits"
+  ],
   "steps": [
    {
     "h": "#view=en&level=higher",
@@ -1740,85 +1904,88 @@ window.TOURS=[
   ]
  },
  {
-  "lv": 2,
-  "en": "The octet rule and its limits",
-  "hu": "Az oktettszabály és határai",
+  "lv": 3,
+  "en": "Light from heat and radiation",
+  "hu": "Fény hőből és sugárzásból",
+  "pre": [
+   "Colours in the chemistry of the elements"
+  ],
   "steps": [
    {
-    "h": "#neon&view=lewis&level=core",
-    "en": "The familiar noble gases hardly react, and their outer s and p subshells are full: eight electrons (helium has just two, in 1s). In 1916 Walther Kossel explained bonding by electron transfer, which gives ions with such arrangements, and Gilbert N. Lewis described bonds as shared electron pairs. Irving Langmuir called the idea the octet rule in 1919. It is a rule of thumb, not a law, but it explains a great deal. This view draws the outer electrons of main-group atoms as dots around the symbol: the Lewis symbols.",
-    "hu": "A jól ismert nemesgázok alig reagálnak, és a külső s- és p-alhéjuk betelt: nyolc elektron (a héliumnak csak kettő, az 1s alhéjon). 1916-ban Walther Kossel elektronátadással magyarázta a kötést, amelyből ilyen elrendeződésű ionok keletkeznek, Gilbert N. Lewis pedig közös elektronpárokként írta le a kötéseket. Irving Langmuir 1919-ben nevezte ezt oktettszabálynak. Ökölszabály, nem törvény, de sok mindent megmagyaráz. Ez a nézet a főcsoportbeli atomok külső elektronjait pontokként rajzolja a vegyjel köré: ezek a Lewis-jelek."
+    "h": "#iron&view=look&t=1000&level=higher",
+    "en": "So far colour came from light that a substance absorbs. A hot body makes light itself. Every opaque solid starts to glow dull red at about 525 °C (798 K), the Draper point, whatever it is made of. At 1000 K the metals here glow faintly red, while the dotted gases stay dark: a thin gas does not glow like this.",
+    "hu": "Eddig a szín abból a fényből jött, amelyet az anyag elnyel. A forró test viszont maga termel fényt. Minden átlátszatlan szilárd anyag kb. 525 °C-on (798 K, Draper-pont) kezd tompa vörösen izzani, bármiből áll is. Itt, 1000 K-en a fémek halványan vörösen izzanak, a pöttyözött gázok viszont sötétek maradnak: a ritka gáz nem izzik így."
    },
    {
-    "h": "#sodium&view=spin&level=core&charge=1",
-    "en": "Giving and taking: sodium loses its single outer electron, and Na⁺ has the 10 electrons of neon; chlorine gains one, and Cl⁻ has the 18 of argon. Na⁺ is already shown: press + e⁻ to see neutral sodium, then − e⁻ to return to Na⁺; the table marks the species with the same number of electrons. In the same way magnesium, with 12 electrons, loses two and Mg²⁺ keeps 10; oxygen gains two (O²⁻) and fluorine one (F⁻).",
-    "hu": "Leadás és felvétel: a nátrium elveszíti egyetlen külső elektronját, és a Na⁺-nak a neonéval egyező 10 elektronja van; a klór felvesz egyet, és a Cl⁻-nak az argonéval egyező 18. Már a Na⁺ látható: nyomd meg a + e⁻ gombot, hogy a semleges nátriumot lásd, majd a − e⁻ gombot, hogy visszatérj a Na⁺-hoz; a táblázat megjelöli az azonos elektronszámú részecskéket. Ugyanígy a 12 elektronos magnézium kettőt lead, és az Mg²⁺-nak 10 marad; az oxigén kettőt vesz fel (O²⁻), a fluor egyet (F⁻).",
-    "sec": "quantum"
+    "h": "#iron&view=look&t=1500&level=higher",
+    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament, yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material, because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.",
+    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén, sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig, mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban."
    },
    {
-    "h": "#nitrogen&view=lewis&level=core",
-    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. In the simple molecules CH₄, NH₃, H₂O and HF, eight minus the central atom's outer electrons gives its usual number of single bonds: 4, 3, 2 and 1. Hydrogen is content with two electrons, like helium. Lewis drew shared pairs as lines and unshared (lone) pairs as dots: the Lewis structures still used today. The panel draws ammonia this way: three bonds and one lone pair, eight electrons around nitrogen. Open carbon, oxygen or fluorine for CH₄, H₂O and HF.",
-    "hu": "Megosztás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. A CH₄, NH₃, H₂O és HF egyszerű molekuláiban a központi atom külső elektronjainak számát nyolcból kivonva megkapjuk a szokásos egyszeres kötések számát: 4, 3, 2 és 1. A hidrogénnek két elektron elég, mint a héliumnak. Lewis a közös elektronpárokat vonallal, a nemkötő párokat pontokkal rajzolta: ezek a ma is használt Lewis-képletek. A panel így rajzolja le az ammóniát: három kötés és egy nemkötő pár, nyolc elektron a nitrogén körül. A szénnél, az oxigénnél és a fluornál a CH₄, a H₂O és a HF látható.",
-    "sec": "atom"
+    "h": "#tungsten&view=look&t=5772&level=higher",
+    "en": "At 5772 K, the temperature of the Sun's surface, the glow is white. Only tungsten and rhenium are still liquid; every other element whose boiling point is known has boiled away (for some heavy elements it is not known). Sunlight is close to the light of a black body at this temperature, which is why it holds every colour.",
+    "hu": "5772 K-en, a Nap felszínének hőmérsékletén az izzás fehér. Már csak a volfrám és a rénium folyékony; minden más elem, amelynek ismert a forráspontja, elforrt (néhány nehéz elemé nem ismert). A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez, ezért van benne minden szín."
    },
    {
-    "h": "#boron&view=lewis&level=core",
-    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it, and in single BeCl₂ molecules of hot beryllium chloride gas, beryllium has four. Such molecules readily accept an electron pair: when BF₃ meets ammonia, ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO) and nitrogen dioxide (NO₂), cannot give every atom eight. The panel shows BF₃; the flat drawing counts electrons and does not show the shape (BF₃ is a flat triangle).",
-    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban (BF₃) a bór körül csak hat elektron van, a forró berillium-klorid-gáz különálló BeCl₂-molekuláiban a berillium körül négy. Az ilyen molekulák szívesen fogadnak be egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés közös elektronpárjának mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO) és a nitrogén-dioxid (NO₂) nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a lapos rajz az elektronok számbavételét segíti, az alakot nem mutatja (a BF₃ síkháromszög alakú).",
-    "sec": "atom"
+    "h": "#sodium&view=flame&level=higher",
+    "en": "A glowing solid gives a continuous rainbow of colours; a flame coloured by sodium gives only a few sharp lines. Through a prism the difference is plain. Between 1859 and 1861 Robert Bunsen and Gustav Kirchhoff found two new elements from unknown lines: caesium, named after its sky-blue lines, and rubidium, after its deep red ones. Kirchhoff also showed that dark lines in sunlight, where sodium's yellow would be, mean that there is sodium in the Sun.",
+    "hu": "Az izzó szilárd test folytonos szivárványt ad, a nátriummal festett láng csak néhány éles vonalat. Prizmán át a különbség jól látszik. 1859 és 1861 között Robert Bunsen és Gustav Kirchhoff ismeretlen vonalak alapján két új elemet talált: a céziumot, amelyet égszínkék vonalairól, és a rubídiumot, amelyet mélyvörös vonalairól neveztek el. Kirchhoff azt is megmutatta, hogy a napfény sötét vonalai ott, ahol a nátrium sárgája lenne, azt jelentik, hogy a Napban nátrium van."
    },
    {
-    "h": "#sulfur&view=lewis&level=core",
-    "en": "The second limit: more than eight. In the Lewis drawings of gaseous phosphorus pentachloride, PCl₅, and of sulfur hexafluoride, SF₆, we count ten and twelve electrons around the central atom, and xenon forms XeF₂ and XeF₄. Such molecules occur from period 3 on, where atoms are larger and fit more neighbours. The old explanation, that empty d orbitals take the extra electrons, is no longer accepted; some of these bonds can be modelled with electrons shared over three atoms. Second-period atoms, from carbon to fluorine, do not go beyond eight. The panel draws SF₆ beside H₂S; phosphorus shows PCl₅ and xenon XeF₄.",
-    "hu": "A második határ: nyolcnál több. A gáz halmazállapotú foszfor-pentaklorid (PCl₅), illetve a kén-hexafluorid (SF₆) Lewis-képletében tíz, illetve tizenkét elektront számolunk a központi atom körül, és a xenon is képez XeF₂-t és XeF₄-et. Ilyen molekulák a 3. periódustól fordulnak elő, ahol az atomok nagyobbak, és több szomszéd fér el körülöttük. A régi magyarázatot, hogy a többletelektronokat üres d-pályák fogadják, ma már elvetik; egyes ilyen kötések olyan modellel írhatók le, amelyben az elektronokon három atom osztozik. A 2. periódus atomjai, a széntől a fluorig, nem lépik túl a nyolcat. A panel a H₂S mellett az SF₆-ot is lerajzolja; a foszfornál a PCl₅, a xenonnál a XeF₄ látható.",
-    "sec": "atom"
+    "h": "#neon&view=look&t=298&level=higher",
+    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, and each glows in its own colour: neon red-orange, argon violet, krypton whitish, xenon blue. This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.",
+    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, és mindegyik a maga színében világít: a neon vörösesnarancs, az argon ibolya, a kripton fehéres, a xenon kék. Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé."
    },
    {
-    "h": "#iron&view=spin&level=core&charge=3",
-    "en": "The third limit: transition metals. Fe³⁺ is shown: [Ar] 3d⁵, which is not the arrangement of a noble gas, and neither is Fe²⁺. For these metals the d subshell counts, not an octet. In complexes, where groups called ligands are attached to a central metal, chemists often count to 18 instead, since s, p and d together hold 2 + 6 + 10. Select chromium, open Oxidation and choose 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. So the octet rule works best for the main groups, especially for the second period.",
-    "hu": "A harmadik határ: az átmenetifémek. Most az Fe³⁺ látható: [Ar] 3d⁵, ez nem nemesgáz-elektronszerkezet, és az Fe²⁺-é sem az. Ezeknél a fémeknél a d-alhéj számít, nem az oktett. A komplexekben, ahol a központi fémhez úgynevezett ligandumok kapcsolódnak, a vegyészek gyakran 18-ig számolnak, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. Válaszd ki a krómot, majd az oxidációs számoknál a 0-t: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabály ezért a főcsoportokra, különösen a 2. periódusra érvényes a legjobban.",
-    "sec": "quantum"
+    "h": "#radon&view=look&t=150&level=higher",
+    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows from its own alpha radiation: steel-blue just below its freezing point, then yellow, and orange-red as it is cooled towards −180 °C. Even the liquid glows faintly. This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
+    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától világít: közvetlenül a fagyáspontja alatt acélkéken, aztán sárgán, −180 °C felé hűtve pedig narancsvörösen. Halványan már a folyadék is világít. Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást."
+   },
+   {
+    "h": "#actinium&view=look&t=298&level=higher",
+    "en": "Actinium, polonium and einsteinium glow pale blue in the dark, and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites. Radiation also changes colours: glass kept near radium turns brown or violet, and the brown of smoky quartz comes from natural radiation in the rock. And decay gives heat: a lump of plutonium feels warm, and einsteinium damages its own crystal.",
+    "hu": "Az aktínium, a polónium és az einsteinium sötétben halványkéken dereng, a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti. A sugárzás színt is változtat: a rádium közelében tartott üveg barnára vagy lilára színeződik, a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza. A bomlás hőt is termel: egy darab plutónium tapintásra meleg, az einsteinium pedig a saját kristályát rongálja."
    }
   ],
   "qs": [
    {
     "q": {
-     "en": "How many covalent bonds does nitrogen form in ammonia, and why?",
-     "hu": "Hány kovalens kötést létesít a nitrogén az ammóniában, és miért?"
+     "en": "Why do hot iron and hot copper glow nearly the same colour at the same temperature?",
+     "hu": "Miért izzik a forró vas és a forró réz azonos hőmérsékleten közel azonos színnel?"
     },
     "a": {
-     "en": "Three: nitrogen has five outer electrons, so three shared pairs bring it to eight.",
-     "hu": "Hármat: a nitrogénnek öt külső elektronja van, így három közös elektronpárral éri el a nyolcat."
+     "en": "The glow comes from the heat motion of the particles, and its colour depends on the temperature, hardly on the material: it is close to black-body light.",
+     "hu": "Az izzás a részecskék hőmozgásából ered, és színe a hőmérséklettől függ, az anyagtól alig: közel áll a fekete test fényéhez."
     }
    },
    {
     "q": {
-     "en": "Why does BF₃ break the octet rule, and what does it do about it?",
-     "hu": "Miért szegi meg a BF₃ az oktettszabályt, és mit tesz ez ellen?"
+     "en": "How does the light of a sodium flame differ from the light of a glowing wire?",
+     "hu": "Miben különbözik a nátriummal festett láng fénye egy izzó drót fényétől?"
     },
     "a": {
-     "en": "Boron has only three outer electrons, so with three bonds it has six. It readily accepts an electron pair, for example from ammonia.",
-     "hu": "A bórnak csak három külső elektronja van, így három kötéssel is csak hat elektron veszi körül. Szívesen befogad egy elektronpárt, például az ammóniától."
+     "en": "The flame gives a few sharp lines; the wire gives a continuous band of all colours.",
+     "hu": "A láng néhány éles vonalat ad, a drót minden szín folytonos sávját."
     }
    },
    {
     "q": {
-     "en": "How many electrons do the six single bonds put around sulfur in the Lewis drawing of SF₆?",
-     "hu": "Hány elektron veszi körül a ként az SF₆ Lewis-képletében a hat egyszeres kötés révén?"
+     "en": "How were caesium and rubidium discovered?",
+     "hu": "Hogyan fedezték fel a céziumot és a rubídiumot?"
     },
     "a": {
-     "en": "Twelve. The same drawing for oxygen would go beyond its octet, which second-period atoms do not do.",
-     "hu": "Tizenkettő. Ugyanez a rajz az oxigénnél túllépné az oktettet, a 2. periódus atomjai pedig ezt nem teszik."
+     "en": "Bunsen and Kirchhoff saw unknown lines with a spectroscope and named the elements after the colours of those lines.",
+     "hu": "Bunsen és Kirchhoff színképelemzővel ismeretlen vonalakat láttak, és az elemeket e vonalak színéről nevezték el."
     }
    },
    {
     "q": {
-     "en": "Which noble gas has the same electrons as Mg²⁺?",
-     "hu": "Melyik nemesgáznak van ugyanannyi elektronja, mint az Mg²⁺-nak?"
+     "en": "Why does solid radon glow even when it is cold?",
+     "hu": "Miért világít a szilárd radon akkor is, ha hideg?"
     },
     "a": {
-     "en": "Neon: both have 10 electrons.",
-     "hu": "A neonnak: mindkettőnek 10 elektronja van."
+     "en": "Its own alpha decay excites the atoms of the crystal: radioluminescence, not heat.",
+     "hu": "Saját alfa-bomlása gerjeszti a kristály atomjait: ez radiolumineszcencia, nem hő."
     }
    }
   ]
@@ -1827,6 +1994,10 @@ window.TOURS=[
   "lv": 3,
   "en": "Why some elements are magnetic",
   "hu": "Miért mágneses egyik-másik elem?",
+  "pre": [
+   "Electrons, ions and exceptions",
+   "Orbitals: the quantum atom"
+  ],
   "steps": [
    {
     "h": "#view=mag&level=higher&t=298",
@@ -1914,178 +2085,12 @@ window.TOURS=[
  },
  {
   "lv": 3,
-  "en": "Orbitals: the quantum atom",
-  "hu": "Atompályák: a kvantumos atom",
-  "steps": [
-   {
-    "h": "#hydrogen&view=blk&level=higher&orbital=1s",
-    "en": "In quantum mechanics, from 1925 onwards (Heisenberg, Schrödinger), an electron has no exact path. It is described by a wave function ψ, and its squared magnitude, |ψ|², gives the probability density of finding the electron at each place. That wave function is an orbital. The picture shows hydrogen's 1s orbital as a cloud (1 for the first shell, s for a spherical orbital): each dot is one place where the electron could be found, and more dots in the same volume mean a higher probability.",
-    "hu": "A kvantummechanikában, 1925-től (Heisenberg, Schrödinger), az elektronnak nincs pontos pályája. Egy hullámfüggvény írja le, amelynek abszolút értékének négyzete megmondja, mekkora eséllyel találjuk az elektront az egyes helyeken. Ez a hullámfüggvény az atompálya vagy orbitál. A kép a hidrogén 1s pályáját mutatja felhőként (az 1 az első héjat jelöli, az s gömbszimmetrikus pályát): minden pont egy hely, ahol az elektron előfordulhat, és azonos térfogatban több pont nagyobb valószínűséget jelez.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#hydrogen&view=blk&level=higher&orbital=1s",
-    "en": "The graph below the cloud shows the chance of finding the electron at each distance from the nucleus. For hydrogen's 1s orbital it peaks at about 53 pm, exactly the radius of Bohr's first orbit: Bohr's number survives, but now as the most likely distance, not a fixed track. You can also drag the cloud to turn it; a 1s orbital looks the same from every side.",
-    "hu": "A felhő alatti grafikon azt mutatja, mekkora eséllyel van az elektron az atommagtól különböző távolságokban. A hidrogén 1s pályájánál nagyjából 53 pm-nél van a csúcs, pontosan Bohr első pályájának sugaránál: Bohr száma megmarad, de most a legvalószínűbb távolságként, nem rögzített pályaként. A felhőt meg is foghatod és elforgathatod; az 1s pálya minden irányból ugyanolyan.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#hydrogen&view=blk&level=higher&orbital=2s",
-    "en": "The 2s orbital is also a sphere, but with a shell inside it where the wave changes sign: orange on one side, blue on the other. Where the two meet, the wave is zero and the electron is never found. Such a place is called a node. In the distance graph it shows as a dip right down to zero.",
-    "hu": "A 2s pálya is gömb, de belül van egy héj, ahol a hullám előjelet vált: az egyik oldalon narancs, a másikon kék. Ahol a kettő találkozik, a hullám nulla, ott az elektron soha nem található. Az ilyen helyet csomópontnak (csomófelületnek) nevezzük. A távolsággrafikonon ez egy egészen nulláig érő mélyedés.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#hydrogen&view=blk&level=higher&orbital=2p",
-    "en": "A 2p orbital has two lobes in which the wave function has opposite signs (the sign belongs to the wave; the electron is negative everywhere), with a flat node between them through the nucleus. There are three of them, pointing along x, y and z; switch between them with the buttons below the picture, and drag the cloud to see that they are the same shape turned in space.",
-    "hu": "A 2p pályának két lebenye van, ezekben a hullámfüggvény előjele ellentétes (az előjel a hullámé; az elektron töltése mindenütt negatív), köztük az atommagon átmenő sík csomófelülettel. Három ilyen pálya van, az x, y és z irány mentén; a kép alatti gombokkal válthatsz köztük, és a felhő forgatásával láthatod, hogy ugyanaz az alak, csak térben elfordítva.",
-    "sec": "quantum",
-    "act": "#qa1"
-   },
-   {
-    "h": "#iron&view=blk&level=higher&orbital=3d",
-    "en": "The d orbitals, here iron's 3d, have two nodes through the nucleus. Four of the five look like four-leaf clovers in different orientations; the fifth, z², has two lobes along z and a ring around the middle, with cone-shaped nodes between them. Electrons in iron's partly filled 3d orbitals help explain the colours of many iron compounds and, through interactions between neighbouring atoms, the magnetism of iron metal.",
-    "hu": "A d-pályák mindegyikének, itt a vas öt 3d pályájának, két csomófelülete megy át az atommagon. Az öt közül négy különböző állású négylevelű lóherére hasonlít; az ötödik, a z², két lebenyből áll a z tengely mentén és egy gyűrűből középen, köztük kúp alakú csomófelületekkel. A vas részben betöltött 3d pályáin lévő elektronok segítenek megmagyarázni sok vasvegyület színét, a szomszédos atomok közötti kölcsönhatások révén pedig a fémvas mágnesességét is.",
-    "sec": "quantum",
-    "act": "#qa0"
-   },
-   {
-    "h": "#view=blk&level=higher",
-    "en": "Three numbers label every orbital: the shell n (1, 2, 3 …); the type ℓ, which runs from 0 to n − 1 and is written s, p, d, f for 0, 1, 2, 3; and a third number that picks one of the subshell's 2ℓ + 1 orbitals. So shell 2 has only 2s and 2p. A subshell of type s has 1 orbital, p has 3, d has 5 and f has 7, and each orbital holds at most two electrons, which differ in spin: every electron has spin ½, and the two have opposite projections along a chosen axis, +½ and −½. That gives 2, 6, 10 and 14, the widths of the blocks in this view. In hydrogen an orbital has n − 1 nodes in all: ℓ of them pass through the nucleus, the rest are spheres.",
-    "hu": "Minden pályát három szám jellemez: a héj n (1, 2, 3 …); a típus ℓ, amely 0-tól n − 1-ig terjedhet, és a 0, 1, 2, 3 értéket s, p, d, f betűvel írjuk; végül egy harmadik szám, amely kiválasztja az alhéj 2ℓ + 1 pályájának egyikét. A második héjon ezért csak 2s és 2p alhéj van. Egy s-alhéjnak 1 pályája van, a p-nek 3, a d-nek 5, az f-nek 7, és minden pályán legfeljebb két elektron fér el, amelyek spinje eltér: minden elektron spinje ½, de a választott tengelyre vett vetületük ellentétes, +½ és −½. Ez adja a 2, 6, 10 és 14 elektront, vagyis a mezők szélességét ebben a nézetben. A hidrogénatomban egy pályának összesen n − 1 csomófelülete van: ebből ℓ megy át az atommagon, a többi gömb."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "What does a dense region of dots in an orbital picture mean?",
-     "hu": "Mit jelent, ha egy pályaképen sűrűek a pontok?"
-    },
-    "a": {
-     "en": "The electron is likely to be found there. The picture shows chances, not a path.",
-     "hu": "Ott valószínű megtalálni az elektront. A kép esélyeket mutat, nem pályát."
-    }
-   },
-   {
-    "q": {
-     "en": "How many nodes does a 3p orbital (n = 3, ℓ = 1) have, and of which kind?",
-     "hu": "Hány csomófelülete van egy 3p pályának (n = 3, ℓ = 1), és milyenek?"
-    },
-    "a": {
-     "en": "Two in all (n − 1): one flat node through the nucleus (ℓ = 1) and one spherical node.",
-     "hu": "Összesen kettő (n − 1): egy sík az atommagon át (ℓ = 1) és egy gömb alakú."
-    }
-   },
-   {
-    "q": {
-     "en": "The second shell has only 2s and 2p subshells. How do they make room for eight electrons?",
-     "hu": "A második héjon csak 2s és 2p alhéj van. Hogyan fér el rajtuk nyolc elektron?"
-    },
-    "a": {
-     "en": "It has one 2s and three 2p orbitals, four in all, and each takes two electrons.",
-     "hu": "Egy 2s és három 2p pályája van, összesen négy, és mindegyikre két elektron fér."
-    }
-   },
-   {
-    "q": {
-     "en": "Which number from Bohr's model survives, and how?",
-     "hu": "Bohr modelljének melyik száma marad meg, és milyen formában?"
-    },
-    "a": {
-     "en": "The radius of his first orbit, about 53 pm: in hydrogen's 1s orbital it is the most likely distance of the electron.",
-     "hu": "Az első pálya sugara, nagyjából 53 pm: a hidrogén 1s pályáján ez az elektron legvalószínűbb távolsága."
-    }
-   }
-  ]
- },
- {
-  "lv": 2,
-  "en": "Electrons, ions and exceptions",
-  "hu": "Elektronok, ionok és kivételek",
-  "steps": [
-   {
-    "h": "#chromium&view=spin&level=core",
-    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals. Half-filled subshells are especially favourable, because electrons with parallel spins avoid each other.",
-    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van. A félig betöltött alhéj különösen kedvező, mert az azonos spinű elektronok kerülik egymást.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#copper&view=spin&level=core",
-    "en": "Copper does the same with a full subshell: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s². Silver and gold follow it. In the metal, such loosely held outer electrons move freely and carry the current. Copper forms both Cu⁺ and Cu²⁺; which one is favoured depends on its surroundings.",
-    "hu": "A réz ugyanezt teszi a teli alhéjjal: [Ar] 3d¹⁰ 4s¹, nem 3d⁹ 4s². Az ezüst és az arany is így tesz. A fémben az ilyen lazán kötött külső elektronok szabadon mozognak, és ezek szállítják az áramot. A réz Cu⁺ és Cu²⁺ iont is képez; a környezettől függ, melyik a kedvezőbb.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#iron&view=spin&level=core&charge=2",
-    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although 4s filled first, its electrons also leave first. Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
-    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a 4s töltődött be előbb, az elektronjai távoznak először is. Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#iron&view=spin&level=core&charge=3",
-    "en": "Fe³⁺ is shown: 3d⁵, a half-filled subshell, with all five 3d electrons unpaired in the free ion. Iron(III) compounds are common, from rust to the iron of the soil: dissolved oxygen oxidises Fe²⁺ to Fe³⁺, at a rate that depends strongly on pH.",
-    "hu": "Az Fe³⁺ látható: 3d⁵, félig betöltött alhéj, a szabad ionban mind az öt 3d-elektron párosítatlan. A vas(III)-vegyületek gyakoriak a rozsdától a talaj vasáig: az oldott oxigén az Fe²⁺-ionokat Fe³⁺-ionokká oxidálja, a folyamat sebessége erősen függ a pH-tól.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#sodium&view=spin&level=core&charge=1",
-    "en": "Many light main-group atoms form ions with the arrangement of a noble gas. Na⁺, O²⁻, F⁻, Mg²⁺ and Al³⁺ each have ten electrons, like neon. Species with the same number of electrons are isoelectronic; the table marks them.",
-    "hu": "Sok könnyű főcsoportbeli elem atomjából nemesgáz-elektronszerkezetű ion képződik. A Na⁺, az O²⁻, az F⁻, az Mg²⁺ és az Al³⁺ egyaránt tíz elektront tartalmaz, akárcsak a neon. Az azonos elektronszámú részecskék izoelektronosak; a táblázat megjelöli őket.",
-    "sec": "quantum"
-   },
-   {
-    "h": "#sodium&view=ion&level=core",
-    "en": "Same electrons, different nuclei. From O²⁻ (8 protons) to Al³⁺ (13 protons) the same 10 electrons are pulled ever harder, and the ion shrinks: about 140, 133, 102, 72 and 54 pm (Shannon, six neighbours). In this ten-electron series, the more protons, the smaller the ion.",
-    "hu": "Ugyanazok az elektronok, különböző atommagok. Az O²⁻-tól (8 proton) az Al³⁺-ig (13 proton) ugyanazt a 10 elektront egyre erősebben vonzza a mag, és az ion zsugorodik: kb. 140, 133, 102, 72 és 54 pm (Shannon, hat szomszéddal). Ebben a tízelektronos sorban minél több proton van az atommagban, annál kisebb az ion."
-   }
-  ],
-  "qs": [
-   {
-    "q": {
-     "en": "Which arrangement is lower in energy in copper, 3d¹⁰ 4s¹ or 3d⁹ 4s²?",
-     "hu": "Melyik elrendezés energiája kisebb a rézatomban, a 3d¹⁰ 4s¹-é vagy a 3d⁹ 4s²-é?"
-    },
-    "a": {
-     "en": "[Ar] 3d¹⁰ 4s¹, with a filled 3d subshell.",
-     "hu": "Az [Ar] 3d¹⁰ 4s¹-é, amelyben a 3d-alhéj betelt."
-    }
-   },
-   {
-    "q": {
-     "en": "Which electrons does iron lose first when it forms Fe²⁺?",
-     "hu": "Mely elektronjait veszíti el először a vas, amikor Fe²⁺ lesz belőle?"
-    },
-    "a": {
-     "en": "The two 4s electrons, although 4s filled before 3d.",
-     "hu": "A két 4s-elektront, bár a 4s töltődött be a 3d előtt."
-    }
-   },
-   {
-    "q": {
-     "en": "Which is larger, F⁻ or Na⁺? Both have 10 electrons.",
-     "hu": "Melyik nagyobb, az F⁻ vagy a Na⁺? Mindkettőnek 10 elektronja van."
-    },
-    "a": {
-     "en": "F⁻: its nucleus has only 9 protons, Na⁺ has 11, which pull the same electrons closer.",
-     "hu": "Az F⁻: a magjában csak 9 proton van, a Na⁺-éban 11, amelyek közelebb húzzák ugyanazokat az elektronokat."
-    }
-   },
-   {
-    "q": {
-     "en": "Argon has 18 electrons. Name two ions with that many.",
-     "hu": "Az argonatomnak 18 elektronja van. Nevezz meg két ugyanennyi elektront tartalmazó iont!"
-    },
-    "a": {
-     "en": "For example Cl⁻ (17 + 1) and Ca²⁺ (20 − 2); S²⁻ and K⁺ also work.",
-     "hu": "Például a Cl⁻ (17 + 1) és a Ca²⁺ (20 − 2); az S²⁻ és a K⁺ is jó."
-    }
-   }
-  ]
- },
- {
-  "lv": 3,
   "en": "Half-filled and filled subshells",
   "hu": "Félig és teljesen telt alhéjak",
+  "pre": [
+   "Electrons, ions and exceptions",
+   "Orbitals: the quantum atom"
+  ],
   "steps": [
    {
     "h": "#chromium&view=spin&level=higher",
@@ -2168,8 +2173,89 @@ window.TOURS=[
  },
  {
   "lv": 4,
+  "en": "Why ions are coloured",
+  "hu": "Mitől színes egy ion?",
+  "pre": [
+   "Colours in the chemistry of the elements",
+   "Orbitals: the quantum atom"
+  ],
+  "steps": [
+   {
+    "h": "#copper&view=aq&level=university",
+    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves between a ligand and the metal: in the ions here from the ligand, such as an oxide ion, onto the metal, in some other complexes the other way. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
+    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron a ligandum és a fém között lép át: az itteni ionokban a ligandumról, például egy oxidionról a fémre, egyes más komplexekben fordítva. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
+   },
+   {
+    "h": "#manganese&view=aq&level=university",
+    "en": "A second rule forbids the total spin to change as an electron jumps, so the electron may not flip its spin. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic), and light moves an electron from the hydroxide onto the iron.",
+    "hu": "Egy második szabály tiltja, hogy ugráskor megváltozzon a teljes spin, így az elektron nem fordíthatja meg a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata), és a fény a hidroxidionról visz át egy elektront a vasra."
+   },
+   {
+    "h": "#neodymium&view=aq&level=university&ions=all",
+    "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound. The colours roughly mirror each other around Gd³⁺, whose seven 4f electrons half-fill the subshell, because n electrons and n missing electrons (holes) in the 4f subshell give the same pattern of energy levels; 4fⁿ and 4f¹⁴⁻ⁿ therefore absorb at similar places, only shifted by the stronger spin–orbit coupling of the heavier ions: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green, Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.",
+    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. A színek nagyjából tükrözik egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat, mert a 4f-alhéjon n elektron és n hiányzó elektron (lyuk) ugyanolyan energiaszint-mintázatot ad; a 4fⁿ és a 4f¹⁴⁻ⁿ ezért hasonló helyeken nyel el, csak a nehezebb ionok erősebb spin–pálya csatolása tolja el kissé a sávokat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
+   },
+   {
+    "h": "#uranium&view=aq&level=university&ions=all",
+    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranyl salts and uranium glass glow bright green. The ion absorbs the ultraviolet, the excited electron falls back, and the energy comes out as visible light. This is fluorescence, light made from absorbed light, unlike the radioluminescence of radon.",
+    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uranilsók és az uránüveg élénkzölden világítanak. Az ion elnyeli az ultraibolyát, a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fluoreszcencia, elnyelt fényből keletkező fény, szemben a radon radiolumineszcenciájával."
+   },
+   {
+    "h": "#gold&view=rel&level=university",
+    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band. In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
+    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat. Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is a permanganate solution far more intensely coloured than a Cu²⁺ solution?",
+     "hu": "Miért sokkal mélyebb színű a permanganát oldata, mint a Cu²⁺-oldat?"
+    },
+    "a": {
+     "en": "Permanganate absorbs by charge transfer, which is allowed; the d–d absorption of Cu²⁺ is nearly forbidden by the Laporte rule.",
+     "hu": "A permanganát töltésátvitellel nyel el, ami megengedett; a Cu²⁺ d–d elnyelését a Laporte-szabály szinte tiltja."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is Mn²⁺ almost colourless?",
+     "hu": "Miért szinte színtelen a Mn²⁺?"
+    },
+    "a": {
+     "en": "It is high-spin 3d⁵: every d–d jump would have to flip a spin, so all are spin-forbidden as well.",
+     "hu": "Nagy spinű 3d⁵: minden d–d ugráshoz egy spinnek meg kellene fordulnia, így mind spintiltott is."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do the colours of lanthanide ions hardly depend on what surrounds them?",
+     "hu": "Miért alig függ a lantanoidaionok színe a környezetüktől?"
+    },
+    "a": {
+     "en": "The 4f orbitals are shielded by the filled 5s and 5p shells, so the ligands barely affect them.",
+     "hu": "A 4f-pályákat a betöltött 5s- és 5p-alhéj árnyékolja, így a ligandumok alig hatnak rájuk."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is silver white but gold yellow?",
+     "hu": "Miért fehér az ezüst, és miért sárga az arany?"
+    },
+    "a": {
+     "en": "In silver the jump from the 4d band to the 5s band needs ultraviolet light; in gold relativity narrows the 5d-to-6s gap until blue light is absorbed.",
+     "hu": "Az ezüstben a d→s ugráshoz ultraibolya fény kell; az aranyban a relativitás annyira szűkíti a rést, hogy a kék fényt nyeli el."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 4,
   "en": "Relativity in heavy atoms",
   "hu": "Relativitás a nehéz atomokban",
+  "pre": [
+   "Orbitals: the quantum atom"
+  ],
   "steps": [
    {
     "h": "#gold&view=rel&level=university",
@@ -2244,6 +2330,10 @@ window.TOURS=[
   "lv": 4,
   "en": "Electrons in and out",
   "hu": "Elektronok be és ki",
+  "pre": [
+   "Electrons, ions and exceptions",
+   "Atoms large and small"
+  ],
   "steps": [
    {
     "h": "#view=ea&level=university",
@@ -2303,6 +2393,9 @@ window.TOURS=[
   "lv": 4,
   "en": "The periodic table of the nucleus",
   "hu": "Az atommag periódusos rendszere",
+  "pre": [
+   "Isotopes and radioactivity"
+  ],
   "steps": [
    {
     "h": "#lead&view=nuc&level=university",
@@ -2383,6 +2476,10 @@ window.TOURS=[
   "lv": 4,
   "en": "How sure are we? Uncertainty in the data",
   "hu": "Mennyire biztos? Az adatok bizonytalansága",
+  "pre": [
+   "Solid, liquid or gas",
+   "Isotopes and radioactivity"
+  ],
   "steps": [
    {
     "h": "#gallium&view=mp&level=university",

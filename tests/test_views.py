@@ -427,3 +427,50 @@ def test_starter_legends_are_short(open_page):
     long = page.evaluate("""[...document.querySelectorAll('#modes [data-m]')].filter(b=>!b.hidden&&b.dataset.m!=='story').map(b=>{setMode(b.dataset.m);
       return[b.dataset.m,[...document.querySelectorAll('#key .note:not(.srcl),#key2 .note:not(.srcl)')].map(n=>n.textContent).join(' ').split(/\\s+/).length]}).filter(x=>x[1]>70)""")
     assert not long
+
+
+GROUPS = ['Overview', 'The substance', 'The atom', 'Electrons', 'Bonding and structure', 'Reactions', 'Nucleus', 'Nature and people']
+
+
+@pytest.mark.parametrize('level, groups, views', [('starter', 5, 19), ('core', 8, 36), ('higher', 8, 44), ('university', 8, 48)])
+def test_eight_groups_in_the_same_order(open_page, level, groups, views):
+    page = open_page(f'#view=cat&level={level}')
+    seen = page.evaluate("[...document.querySelectorAll('#modes>.mg')].filter(g=>!g.hidden).map(g=>[g.querySelector('span').textContent,[...g.querySelectorAll('button')].filter(b=>!b.hidden).length])")
+    assert len(seen) == groups and [n for n, _ in seen] == [g for g in GROUPS if g in dict(seen)]
+    assert sum(k for _, k in seen) == views
+
+
+@pytest.mark.parametrize('level', ['core', 'higher'])
+def test_a_value_shows_where_its_view_does(open_page, level):
+    """The panel must not list a property whose view opens only at a higher level."""
+    page = open_page(f'#iron&view=cat&level={level}')
+    late = page.evaluate("""()=>{const have=[...document.querySelectorAll('#info .props dt')].map(d=>d.textContent);
+      return[...document.querySelectorAll('#modes [data-m]')].filter(b=>b.hidden&&have.includes(b.textContent)).map(b=>b.textContent)}""")
+    assert not late
+    names = page.locator('#info .pg summary').all_inner_texts()
+    assert names == [g for g in GROUPS if g in names] and len(names) >= 6
+
+
+def test_core_panel_leaves_the_harder_parts_to_advanced(open_page):
+    text = open_page('#zinc&view=cat&level=core').text_content('#info')
+    assert 'Its place in the activity series' in text
+    for word in ('Anode', 'Van der Waals', 'Clementi', 'MeV', 'Specific heat', 'spin'):
+        assert word not in text, word
+    high = open_page('#zinc&view=cat&level=higher').text_content('#info')
+    assert 'Anode' in high and 'Van der Waals' in high and 'Specific heat' in high
+    old = open_page('#zinc&view=redox&pair=silver')
+    assert old.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '3' and 'Anode' in old.text_content('#info')
+
+
+def test_property_groups_stay_closed(open_page):
+    page = open_page('#iron&view=cat&level=core')
+    page.click('#info .pg[data-pg="Nucleus"] summary')
+    page.wait_for_timeout(100)
+    page.click('#next')
+    assert page.evaluate("[...document.querySelectorAll('#info .pg')].filter(d=>!d.open).map(d=>d.dataset.pg)") == ['Nucleus']
+
+
+def test_whole_kelvins(open_page):
+    text = open_page('#iron&view=cat&level=core').inner_text('#info .props')
+    assert '1811 K (1538 °C)' in text and '1811.15' not in text
+    assert '4.2 K (−268.9 °C)' in open_page('#helium&view=cat&level=core').inner_text('#info .props')
