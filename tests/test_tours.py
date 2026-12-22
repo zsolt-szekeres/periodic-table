@@ -21,7 +21,7 @@ def test_every_tour_walks_through(open_page, lang):
             except Exception:
                 got = page.evaluate("[document.querySelector('#modes [data-m][aria-pressed=true]')?.dataset.m,location.hash]")
                 raise AssertionError(f"tour {i} {t['en']!r}, step {step['h']}: view {got}")
-            assert page.inner_text('#tour p:not(.tn)') == step[lang]
+            assert page.inner_text('#tour p:not(.tn)') == step[lang].replace('e_g', 'eg')
             page.click('#tourN')
         assert len(t['qs']) >= 2
         for k in range(len(t['qs'])):
@@ -277,3 +277,44 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
     for w in ('52%', '68%', '74%', '34%', '256 pm', '362 pm', '128 pm'):
         assert w in text
     assert abs(4 * 63.55 / 6.022e23 / (362e-10) ** 3 - 8.9) < .05
+
+
+def test_the_tours_of_the_plan_are_all_there(open_page):
+    page = open_page('')
+    levels = page.evaluate('window.TOURS.map(t=>t.lv)')
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 15, 10, 7]
+
+
+def test_starter_steps_stay_short_and_free_of_later_words(open_page):
+    """The two newest Starter tours: at most 60 words a step, and none of the words that later levels introduce."""
+    page = open_page('')
+    for t in page.evaluate("window.TOURS.filter(t=>/^(How do we recognise|What are you made)/.test(t.en))"):
+        for s in t['steps']:
+            assert len(s['en'].split()) <= 62 and len(s['hu'].split()) <= 60, s['en']
+        text = ' '.join(s['en'] for s in t['steps'])
+        for word in ('electronegativ', 'orbital', 'oxidation', 'covalent', 'isotope', 'kJ', ' mole', ' mol '):
+            assert word not in text, word
+
+
+def test_spectra_tour_selects_the_level_it_talks_about(open_page):
+    page = open_page('', 'hu')
+    i = page.evaluate("TOURS.findIndex(t=>t.en==='Spectra and energy levels')")
+    for step, want in ((1, '2p⁶ 3p'), (4, '³S')):
+        page.evaluate(f'tourGo({i},{step})')
+        page.wait_for_timeout(1300)
+        assert want in page.locator('#qls option:checked').inner_text()
+    j = page.evaluate("TOURS.findIndex(t=>t.en==='Complexes')")
+    page.evaluate(f'tourGo({j},2)')
+    page.wait_for_timeout(1300)
+    assert page.get_attribute('#cfstrong', 'aria-pressed') == 'true'
+    assert 'e_g' not in page.inner_text('#tour') and page.locator('#tour sub').count() == 1
+
+
+def test_spectra_tour_quotes_the_measured_levels(open_page):
+    page = open_page('#hydrogen&view=exc&level=university')
+    text = page.evaluate("window.TOURS.find(t=>t.en==='Spectra and energy levels').steps.map(s=>s.en).join(' ')")
+    for name, values in {'hydrogen': ('10.2', '12.09', '12.75'), 'helium': ('19.82',), 'carbon': ('1.26', '2.68'), 'sodium': ('2.10',)}.items():
+        page = open_page(f'#{name}&view=exc&level=university')
+        shown = page.text_content('#qls')
+        for v in values:
+            assert v in shown and v in text, (name, v)

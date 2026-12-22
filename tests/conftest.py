@@ -76,3 +76,11 @@ def open_page(browser, site):
     for context in contexts:
         context.close()
     assert not errors, errors
+
+
+def pick_kind(page, kind):
+    """Choose a kind of puzzle; asking for the kind already shown draws the next one."""
+    if page.input_value('#pzK') == kind:
+        page.click('#pzN')
+    else:
+        page.select_option('#pzK', kind)

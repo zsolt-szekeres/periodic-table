@@ -1,4 +1,5 @@
 """Oxide character, the ion stepper, the hydride question and the newer puzzles."""
+from conftest import pick_kind
 
 
 def test_oxide_view_counts_and_splits(open_page):
@@ -37,11 +38,11 @@ def test_hydride_question_joins_each_group(open_page):
 def test_true_false_and_last_puzzles(open_page):
     page = open_page('#view=cat')
     page.click('#pzB')
-    page.click('#pzt-tf')
+    pick_kind(page, 'tf')
     page.click('#pzT')
     assert page.locator('#pz .pzf').inner_text().strip()
     assert page.locator('#pzT').count() == 0
-    page.click('#pzt-last')
+    pick_kind(page, 'last')
     page.click('#pzS')
     assert page.locator('.tile.pzok').count() == 1
 
@@ -56,7 +57,7 @@ def test_plate_mass_change_in_the_cell_builder(open_page):
 def test_nucleus_puzzle_accepts_any_right_element(open_page):
     page = open_page('#view=cat&level=advanced')
     page.click('#pzB')
-    page.click('#pzt-nuc')
+    pick_kind(page, 'nuc')
     for _ in range(30):
         if 'fewer neutrons' in page.locator('#pz .pzq').inner_text():
             break
@@ -134,7 +135,7 @@ def test_review5_ion_fixes(open_page):
 def test_last_metal_of_period_two_is_beryllium(open_page):
     page = open_page('#view=cat')
     page.click('#pzB')
-    page.click('#pzt-last')
+    pick_kind(page, 'last')
     for _ in range(60):
         if 'period 2' in page.locator('#pz .pzq').inner_text():
             break
@@ -193,7 +194,7 @@ def test_atomic_mass_puzzle(open_page):
     page.click('#pzB')
     sym = {'6': 3, '10': 5, '35': 17, '63': 29, '69': 31, '79': 35, '85': 37, '107': 47, '121': 51, '151': 63, '185': 75, '191': 77, '203': 81}
     for _ in range(4):
-        page.click('#pzt-ar')
+        pick_kind(page, 'ar')
         a = page.text_content('.pzq').split('mass number ')[1].split(',')[0].split('.')[0].strip()
         page.click(f'#pt .tile[data-z="{sym[a]}"]')
         assert '✓' in page.text_content('.pzf')
@@ -245,7 +246,7 @@ def test_puzzle_fixes_from_review(open_page):
     page.click('#pzB')
     seen, rel = [], 0
     for _ in range(20):
-        page.click('#pzt-set')
+        pick_kind(page, 'set')
         q = page.text_content('.pzq')
         assert 'groups 1, 2 and 13–17' in q
         seen.append(q)
@@ -254,15 +255,15 @@ def test_puzzle_fixes_from_review(open_page):
     for i in range(len(seen) - 11):  # the page rules out a repeat within the last 12 questions
         assert len(set(seen[i:i + 12])) == 12
     for _ in range(6):
-        page.click('#pzt-ar')
+        pick_kind(page, 'ar')
         q = page.text_content('.pzq')
         p = [float(x.split('%')[0].split()[-1]) for x in q.split('%')[:2]] if False else None
         nums = [float(w.rstrip('%')) for w in q.replace(',', '').split() if w.endswith('%')]
         assert abs(sum(nums) - 100) < 1e-9
     for _ in range(4):
-        page.click('#pzt-iej')
+        pick_kind(page, 'iej')
         assert page.text_content('.pzq').count('→') == 7
-    page.click('#pzt-nuc')
+    pick_kind(page, 'nuc')
     assert 'tantalum' not in page.text_content('.pzq').lower()
 
 

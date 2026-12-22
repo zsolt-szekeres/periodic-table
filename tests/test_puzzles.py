@@ -1,5 +1,6 @@
 """Puzzles: answered by clicking tiles, in both languages."""
 import pytest
+from conftest import pick_kind
 
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])
@@ -8,7 +9,7 @@ def test_every_kind_asks_and_answers(open_page, lang):
     page.click('#pzB')
     for kind in ['who', 'part', 'decay', 'rank']:
         for _ in range(8):
-            page.click(f'#pzt-{kind}')
+            pick_kind(page, kind)
             assert page.inner_text('#pz .pzq').strip()
         page.click('#pzS')
         assert page.inner_text('#pz .pzf').strip()
@@ -22,7 +23,7 @@ def test_every_kind_asks_and_answers(open_page, lang):
 def test_ranking_marks_four_and_finishes(open_page):
     page = open_page('')
     page.click('#pzB')
-    page.click('#pzt-rank')
+    pick_kind(page, 'rank')
     marked = page.locator('.tile.pzm')
     assert marked.count() == 4
     for i in range(4):
@@ -35,7 +36,7 @@ def test_ranking_marks_four_and_finishes(open_page):
 def test_a_wrong_guess_gives_a_clue_and_the_panel_stays_closed(open_page):
     page = open_page('')
     page.click('#pzB')
-    page.click('#pzt-who')
+    pick_kind(page, 'who')
     # an element that can never be the mystery one (they are taken from the first 86, without lanthanides)
     page.click('.tile[data-z="100"]')
     assert page.locator('#pz .pzc li').count() == 2
@@ -46,8 +47,8 @@ def test_a_wrong_guess_gives_a_clue_and_the_panel_stays_closed(open_page):
 def test_beginner_sees_only_beginner_kinds(open_page):
     page = open_page('')
     page.click('#pzB')
-    kinds = page.locator('#pz [data-pt]').evaluate_all("b=>b.map(x=>x.dataset.pt)")
-    assert kinds == ['mix', 'who', 'rank', 'last', 'tf', 'give', 'iam']
+    kinds = page.locator('#pzK option').evaluate_all("b=>b.map(x=>x.value)")
+    assert kinds == ['mix', 'who', 'rank', 'last', 'tf', 'give', 'iam', 'phase', 'ab']
     assert 'higher levels' in page.inner_text('#pz')
 
 
@@ -150,10 +151,10 @@ def test_life_view_and_new_puzzle_kinds(open_page):
     assert page.text_content('#pt .tile[data-z="26"] .v') == 'nyomelem'
     page = open_page('#view=cat&level=core')
     page.click('#pzB')
-    assert page.is_visible('#pzt-ab') and not page.is_visible('#pzt-iej')
+    assert page.locator('#pzK [value=form]').count() and not page.locator('#pzK [value=iej]').count()
     seen = set()
     for _ in range(25):
-        page.click('#pzt-ab')
+        pick_kind(page, 'ab')
         page.click('[data-ab="2"]')
         msg = page.text_content('.pzf')
         seen.add('✓' in msg)
@@ -162,7 +163,7 @@ def test_life_view_and_new_puzzle_kinds(open_page):
     page = open_page('#view=cat&level=higher')
     page.click('#pzB')
     for _ in range(4):
-        page.click('#pzt-iej')
+        pick_kind(page, 'iej')
         page.click('#pzS')
         assert 'outer electrons' in page.text_content('.pzf')
 
@@ -186,7 +187,7 @@ def test_study_card(open_page):
 def test_four_mystery_elements(open_page):
     page = open_page('#view=cat&level=higher')
     page.click('#pzB')
-    page.click('#pzt-set')
+    pick_kind(page, 'set')
     q = page.text_content('.pzq')
     assert q.startswith('X, Y, Z and W are four different elements')
     for z in (2, 10, 18, 36):
@@ -215,7 +216,7 @@ def test_galvanic_cell_puzzle(open_page):
     page = open_page('#view=cat&level=university')
     page.click('#pzB')
     for _ in range(5):
-        page.click('#pzt-cell')
+        pick_kind(page, 'cell')
         q = page.text_content('.pzq')
         assert 'half-cells' in q
         # read the two metals and their potentials from the table data via the tooltip-free route: answer by the explanation
@@ -223,7 +224,7 @@ def test_galvanic_cell_puzzle(open_page):
         txt = page.text_content('#pz')
         assert 'The cathode is' in txt and 'E° =' in txt and 'ΔG°' in txt and '-' not in txt.split('E° =')[1][:30].replace('−', '')
     # play one cell right: Zn/Cu style, find the cathode from the explanation of a revealed copy is not possible, so check the engine with a known pair
-    page.click('#pzt-cell')
+    pick_kind(page, 'cell')
     assert page.is_visible('#pz .pzq b')
 
 
@@ -232,12 +233,12 @@ def test_expanded_banks(open_page):
     page.click('#pzB')
     qs = set()
     for _ in range(12):
-        page.click('#pzt-decay')
+        pick_kind(page, 'decay')
         qs.add(page.text_content('.pzq'))
     assert len(qs) >= 6
     periods = set()
     for _ in range(12):
-        page.click('#pzt-iej')
+        pick_kind(page, 'iej')
         q = page.text_content('.pzq')
         assert q.count('→') == 7
         periods.add(q.split('period ')[1][0])
@@ -248,7 +249,7 @@ def test_subshell_puzzle(open_page):
     page = open_page('#view=cat&level=core')
     page.click('#pzB')
     for _ in range(10):
-        page.click('#pzt-sub')
+        pick_kind(page, 'sub')
         assert page.inner_text('#pz .pzq').strip()
     page.click('#pzS')
     assert page.inner_text('#pz .pzf').strip()
@@ -281,7 +282,7 @@ def test_give_take_or_share(open_page):
         if(s.a!==k||q.steps.some(x=>!x.o[x.a]))bad.push(q.text)}return bad}""")
     assert not bad
     page.click('#pzB')
-    page.click('#pzt-give')
+    pick_kind(page, 'give')
     for _ in range(2):
         if page.locator('#pz [data-ch]').count():
             page.evaluate("()=>document.querySelectorAll('#pz [data-ch]')[0].click()")
@@ -353,3 +354,86 @@ def test_core_has_the_activity_series_without_volts(open_page):
     assert page.is_hidden('#trend')
     page = open_page('#zinc&view=redox&level=higher')
     assert page.inner_text('#modes [data-m=redox]') == 'Redox potential' and '−0.76 V' in page.inner_text('#info')
+
+
+def test_the_kinds_stand_in_one_list_by_level(open_page):
+    page = open_page('#view=cat&level=university', 'hu')
+    page.click('#pzB')
+    assert page.locator('#pzK optgroup').evaluate_all('g=>g.map(x=>x.label)') == ['Alap', 'Közép', 'Emelt', 'Egyetemi']
+    for kind in page.locator('#pzK option').evaluate_all('o=>o.map(x=>x.value)'):
+        pick_kind(page, kind)
+        assert page.input_value('#pzK') == kind
+        card = page.locator('#pz').bounding_box()
+        last = page.locator('#pzN').bounding_box()
+        assert kind == 'mix' or last['y'] + last['height'] <= card['y'] + card['height'], kind
+
+
+def test_phase_puzzle_agrees_with_the_melting_and_boiling_points(open_page):
+    import re
+    page = open_page('')
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.z,[e.mp-273.15,e.bp-273.15]]))")
+    seen = set()
+    for p in draws(page, 'phase', 150):
+        t = float(re.search(r'at (−?\d+) °C', p['text']).group(1).replace('−', '-'))
+        mp, bp = e[str(p['mark'][0])]
+        a = p['steps'][0]['a']
+        assert a == (0 if t < mp else 1 if t < bp else 2) and t >= -260
+        seen.add(a)
+    assert seen == {0, 1, 2}
+
+
+def test_spin_puzzle_counts_the_electrons(open_page):
+    """Unpaired electrons worked out here by filling t2g and e_g."""
+    import re
+    page = open_page('#view=cat&level=university')
+    group = {'V': 5, 'Cr': 6, 'Mn': 7, 'Fe': 8, 'Co': 9, 'Ni': 10}
+    seen = set()
+    for p in draws(page, 'hsls', 200):
+        f = p['text'].split(': ')[1].split('. ')[0]
+        metal = re.match(r'\[([A-Z][a-z]?)', f).group(1)
+        ligand = -1 if 'CN' in f or 'F₆' in f else 0
+        sup = f.split(']')[1]
+        charge = int({'²': 2, '³': 3, '⁴': 4}[sup[0]]) * (-1 if sup[1] == '⁻' else 1)
+        d = group[metal] - (charge - 6 * ligand)
+        s1, s2, s3 = p['steps']
+        assert int(s1['o'][s1['a']]) == d, f
+        low = s2['a'] == 1
+        t2g = min(d, 6) if low else min(d, 3) + max(0, min(d - 5, 3))
+        eg = d - t2g
+        free = lambda n, k: n if n <= k else 2 * k - n
+        assert int(s3['o'][s3['a']]) == free(t2g, 3) + free(eg, 2), f
+        assert (s2['a'] == 2) == (d <= 3 or d >= 8), f
+        assert len(set(s3['o'])) == len(s3['o'])
+        seen.add(f)
+    assert len(seen) >= 12
+
+
+def test_colour_and_boiling_puzzles(open_page):
+    page = open_page('#view=cat&level=higher')
+    for p in draws(page, 'hue', 200):
+        a, b = p['steps']
+        assert len(set(a['o'])) == 4 and not {'violet', 'purple'} <= set(a['o'])
+        assert (a['o'][a['a']] == 'colourless') == (b['a'] >= 2), p['text']
+    import re
+    for p in draws(page, 'boil', 200):
+        a, b = p['steps']
+        t = [float(x.replace('−', '-')) for x in re.findall(r'(−?\d+) °C', a['w'])]
+        first = re.sub('<[^>]+>', '', a['w']).split(':')[0].lower()
+        assert t[0] > t[1] and re.sub('<[^>]+>', '', a['o'][a['a']]).lower() == first
+        assert 0 <= b['a'] <= 2
+
+
+def test_every_true_or_false_statement_is_reached_at_its_level(open_page):
+    for level, least in (('starter', 18), ('core', 36), ('higher', 48), ('university', 53)):
+        page = open_page(f'#view=cat&level={level}')
+        n = page.evaluate("()=>{const s=new Set;for(let i=0;i<4000;i++)s.add(PZ_.tf().text);return s.size}")
+        assert n >= least, (level, n)
+
+
+def test_the_answers_give_the_reasoning(open_page):
+    page = open_page('#view=cat&level=higher')
+    for _ in range(30):
+        w = page.evaluate("PZ_.who()")
+        assert 'undefined' not in ' '.join(w['clues']) + w['why'] and 'group' in w['why']
+    s = page.evaluate("PZ_.set()")
+    assert s['why'].count('(') >= 4

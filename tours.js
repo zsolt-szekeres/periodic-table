@@ -375,6 +375,185 @@ window.TOURS=[
  },
  {
   "lv": 1,
+  "en": "How do we recognise an element?",
+  "hu": "Miről ismerünk fel egy elemet?",
+  "pre": [
+   "Metals and nonmetals"
+  ],
+  "steps": [
+   {
+    "h": "#view=look&t=298",
+    "en": "Someone hands you a piece of metal without a label. What is it? Look first. Yellow means gold, reddish means copper. But the table shows the problem: most metals are silvery or grey. One property is rarely enough, so we collect several, like a detective collecting clues.",
+    "hu": "Valaki egy címke nélküli fémdarabot ad a kezedbe. Mi ez? Először nézd meg. Ha sárga, arany lehet, ha vöröses, réz. De a táblázatból látszik a baj: a legtöbb fém ezüstös vagy szürke. Egyetlen tulajdonság ritkán elég, ezért többet gyűjtünk, ahogy a nyomozó a nyomokat."
+   },
+   {
+    "h": "#aluminium&view=dens",
+    "en": "Lift it. Pieces of the same size can have very different weights. A cube of aluminium 1 cm wide weighs 2.7 grams, one of iron almost 8, one of lead 11, one of gold 19. This is the density. Measure the mass, measure the volume, divide, and look for the number in this view.",
+    "hu": "Emeld meg. Az egyforma méretű darabok nagyon különböző súlyúak lehetnek. Egy 1 cm élű alumíniumkocka 2,7 gramm, a vasból készült majdnem 8, az ólom 11, az arany 19. Ez a sűrűség. Mérd meg a tömeget, mérd meg a térfogatot, oszd el, és keresd meg a számot ebben a nézetben."
+   },
+   {
+    "h": "#carbon&view=mohs",
+    "en": "Scratch it. The harder material leaves a mark on the softer one. Your fingernail (about 2.5) scratches tin and lead, but not iron. Diamond scratches everything here. The Mohs scale puts materials in order in this way, from 1, very soft, to 10, diamond.",
+    "hu": "Karcold meg. A keményebb anyag nyomot hagy a puhábbon. A körmöd (kb. 2,5) megkarcolja az ónt és az ólmot, a vasat nem. A gyémánt itt mindent megkarcol. A Mohs-skála így állítja sorba az anyagokat, az 1-estől, a nagyon puhától a 10-esig, a gyémántig."
+   },
+   {
+    "h": "#iron&view=mag",
+    "en": "Try a magnet. At room temperature it strongly attracts only three elements: iron, cobalt and nickel. That is how recycling plants pull steel cans out of the rubbish, while aluminium cans stay behind. A magnet does not tell you which of the three you have, but it rules out all the others.",
+    "hu": "Próbáld ki mágnessel. Szobahőmérsékleten csak három elemet vonz erősen: a vasat, a kobaltot és a nikkelt. Így válogatják ki a hulladékból az acéldobozokat, az alumíniumdobozok pedig ott maradnak. A mágnes nem mondja meg, melyik a három közül, de az összes többit kizárja."
+   },
+   {
+    "h": "#view=flame",
+    "en": "Some elements give themselves away in a flame. A trace of a sodium salt colours it bright yellow, copper green, lithium red, potassium pale violet. Fireworks get their colours in the same way. Chemists look at such light through a prism: every element shows its own set of lines, like a fingerprint.",
+    "hu": "Néhány elemet elárul a láng. Egy kevés nátriumsó élénksárgára festi, a réz zöldre, a lítium pirosra, a kálium halványibolyára. A tűzijáték is ettől színes. A vegyészek prizmán át nézik az ilyen fényt: minden elem a saját vonalait mutatja, mint egy ujjlenyomat."
+   },
+   {
+    "h": "#mercury&view=haz",
+    "en": "One rule for every detective: never taste, sniff or touch an unknown substance. This view shows why. Mercury looks beautiful, but its vapour is poisonous and has no smell. Today instruments do the work: they shine light or X-rays on the sample and read off which elements are in it.",
+    "hu": "Minden nyomozónak szól: ismeretlen anyagot soha ne kóstolj, ne szagolj, ne fogj meg. Ez a nézet mutatja, miért. A higany szép, de a gőze mérgező, és nincs szaga. Ma műszerek végzik a munkát: fénnyel vagy röntgensugárral világítják meg a mintát, és leolvassák, milyen elemek vannak benne."
+   },
+   {
+    "h": "#view=dens",
+    "en": "Now put the clues together. A silvery metal, a magnet does not attract it, and a 10 cm³ piece weighs 27 grams. So 1 cm³ weighs 2.7 grams. Which one is it? Find the number in the table. Then try the puzzle “Mystery element”.",
+    "hu": "Most rakd össze a nyomokat. Ezüstös fém, a mágnes nem vonzza, és egy 10 cm³-es darabja 27 gramm. Tehát 1 cm³ belőle 2,7 gramm. Melyik ez? Keresd meg a számot a táblázatban. Aztán próbáld ki a „Rejtélyes elem” feladványt."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What was the metal in the last step?",
+     "hu": "Melyik fém volt az utolsó lépésben?"
+    },
+    "a": {
+     "en": "Aluminium: silvery, not attracted by a magnet, density 2.7 g/cm³.",
+     "hu": "Az alumínium: ezüstös, a mágnes nem vonzza, a sűrűsége 2,7 g/cm³."
+    }
+   },
+   {
+    "q": {
+     "en": "You find a shiny yellow stone. A cube of it 1 cm wide weighs 5 grams. Is it gold?",
+     "hu": "Találsz egy fényes, sárga követ. Egy 1 cm élű kockája 5 gramm. Arany ez?"
+    },
+    "a": {
+     "en": "No. The same cube of gold would weigh 19 grams. It may be pyrite, a compound of iron and sulfur, also called fool's gold.",
+     "hu": "Nem. Ugyanekkora aranykocka 19 gramm volna. Talán pirit, a vas és a kén vegyülete, amelyet bolondok aranyának is hívnak."
+    }
+   },
+   {
+    "q": {
+     "en": "A magnet strongly attracts a piece of pure metal. Which three elements can it be?",
+     "hu": "Egy tiszta fémdarabot erősen vonz a mágnes. Melyik három elem lehet?"
+    },
+    "a": {
+     "en": "Iron, cobalt or nickel.",
+     "hu": "Vas, kobalt vagy nikkel."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do we usually need more than one property?",
+     "hu": "Miért kell többnyire több tulajdonság?"
+    },
+    "a": {
+     "en": "Because many elements share a property: most metals are silvery, for example. Together the properties leave only one element.",
+     "hu": "Mert sok elemnek közös egy-egy tulajdonsága: a legtöbb fém például ezüstös. Együtt viszont már csak egyetlen elemre illenek."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
+  "en": "What are you made of, and what is the Earth?",
+  "hu": "Miből van a tested, és miből a Föld?",
+  "pre": [
+   "Why do atoms join together?"
+  ],
+  "steps": [
+   {
+    "h": "#oxygen&view=life",
+    "en": "Most of you is four elements: oxygen, carbon, hydrogen and nitrogen make up about 96% of your body mass. Oxygen alone is about 65%, because more than half of you is water, H₂O. Carbon, about 18%, builds everything else: proteins, fats, sugars.",
+    "hu": "A tested nagy része négy elem: az oxigén, a szén, a hidrogén és a nitrogén a tömeged kb. 96%-a. Az oxigén egymaga nagyjából 65%, mert több mint a feled víz, H₂O. A szén, nagyjából 18%, építi fel a többit: a fehérjéket, a zsírokat, a cukrokat."
+   },
+   {
+    "h": "#hydrogen&view=life",
+    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 62 of every 100 atoms in you are hydrogen, although it is only about a tenth of your mass. Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
+    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 62 hidrogén, pedig a tömegednek csak kb. a tizede. A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog."
+   },
+   {
+    "h": "#calcium&view=life",
+    "en": "Next come the minerals. An adult carries about one kilogram of calcium, nearly all of it in the bones and teeth, together with phosphorus. Sodium, potassium and chlorine are in the body as ions, charged atoms. They help to carry the signals of your nerves.",
+    "hu": "Ezután jönnek az ásványi anyagok. Egy felnőttben nagyjából egy kilogramm kalcium van, szinte mind a csontokban és a fogakban, a foszforral együtt. A nátrium, a kálium és a klór ionként, vagyis töltéssel rendelkező atomként van a testben. Segítenek továbbítani az idegek jeleit."
+   },
+   {
+    "h": "#iron&view=life",
+    "en": "Some elements are needed only in traces, but without them you would be ill. An adult has about four grams of iron, as much as a small nail. It sits in the red part of the blood and carries the oxygen you breathe in. Iodine is needed by the thyroid gland; that is why it is often added to salt.",
+    "hu": "Van, amiből csak nyomnyi kell, de nélküle megbetegednél. Egy felnőttben nagyjából négy gramm vas van, annyi, mint egy kis szög. A vér vörös részében ül, és a belélegzett oxigént szállítja. A jód a pajzsmirigynek kell; ezért adják gyakran a konyhasóhoz."
+   },
+   {
+    "h": "#silicon&view=crust",
+    "en": "Now look under your feet. In the Earth's crust oxygen leads again, with 46%, but its partner is silicon, 28%. Joined together they make up quartz, sand and most rocks. Aluminium (8%) and iron (almost 6%) follow. So the oxygen in a stone is not a gas: it is bound in a compound.",
+    "hu": "Most nézz a lábad alá. A földkéregben is az oxigén vezet, 46%-kal, de a társa a szilícium, 28%-kal. Együtt adják a kvarcot, a homokot és a legtöbb kőzetet. Az alumínium (8%) és a vas (majdnem 6%) következik. A kőben tehát az oxigén nem gáz: vegyületben van megkötve."
+   },
+   {
+    "h": "#carbon&view=crust",
+    "en": "Compare the two. Carbon is about 18% of you, but only 200 grams in every tonne of the crust. Living things collect it: plants take carbon dioxide from the air and build it in, and animals eat the plants. All the carbon in you was once in the air.",
+    "hu": "Hasonlítsd össze a kettőt. A szén a tömeged nagyjából 18%-a, a földkéregnek viszont minden tonnájában csak 200 gramm van belőle. Az élőlények összegyűjtik: a növények a levegő szén-dioxidjából veszik fel, és beépítik magukba, az állatok pedig megeszik a növényeket. A benned lévő szén egykor a levegőben volt."
+   },
+   {
+    "h": "#iron&view=crust",
+    "en": "The crust is only the Earth's thin skin. For the whole Earth the leader is iron, about a third of its mass. When the young Earth was molten, much of the heavy iron sank to the middle and formed the core. Nobody has been there: we know it from earthquake waves, from the Earth's mass and from meteorites.",
+    "hu": "A kéreg csak a Föld vékony héja. Az egész Földben a vas vezet, a tömegének nagyjából harmada. Amikor a fiatal Föld olvadt volt, a nehéz vas nagy része középre süllyedt, és létrejött a mag. Oda még senki nem jutott el: a földrengéshullámokból, a Föld tömegéből és a meteoritokból tudjuk."
+   },
+   {
+    "h": "#gold&view=crust",
+    "en": "Rare elements are worth a search. A tonne of average rock holds only about 4 milligrams of gold. Mines work where nature has collected it, and even there a few grams in a tonne are often enough. A tonne of old mobile phones can hold more gold than a tonne of ore, so recycling pays.",
+    "hu": "A ritka elemeket érdemes keresni. Egy tonna átlagos kőzetben csak nagyjából 4 milligramm arany van. Bányát ott nyitnak, ahol a természet összegyűjtötte, és sokszor ott is elég tonnánként néhány gramm. Egy tonna régi mobiltelefonban több arany lehet, mint egy tonna ércben, ezért megéri újrahasznosítani."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Which element makes up the largest part of your body mass, and why?",
+     "hu": "Melyik elem adja a tested tömegének legnagyobb részét, és miért?"
+    },
+    "a": {
+     "en": "Oxygen, about 65%: more than half of the body is water, and most of the mass of water is oxygen.",
+     "hu": "Az oxigén, nagyjából 65%-ot: a test több mint fele víz, a víz tömegének nagy része pedig oxigén."
+    }
+   },
+   {
+    "q": {
+     "en": "Which atoms are the most numerous in you?",
+     "hu": "Melyik atomból van benned a legtöbb?"
+    },
+    "a": {
+     "en": "Hydrogen atoms. They are so light that they still make up only about a tenth of the mass.",
+     "hu": "Hidrogénatomból. Ezek olyan könnyűek, hogy a tömegnek mégis csak kb. a tizedét adják."
+    }
+   },
+   {
+    "q": {
+     "en": "Which two elements make up most of a grain of sand?",
+     "hu": "Melyik két elemből áll főleg egy homokszem?"
+    },
+    "a": {
+     "en": "Silicon and oxygen.",
+     "hu": "Szilíciumból és oxigénből."
+    }
+   },
+   {
+    "q": {
+     "en": "Iron is under 6% of the crust but about a third of the whole Earth. Where is the rest?",
+     "hu": "A vas a kéregnek kevesebb mint 6%-a, az egész Földnek viszont nagyjából harmada. Hol van a többi?"
+    },
+    "a": {
+     "en": "Mostly in the core, in the middle of the Earth.",
+     "hu": "Főleg a magban, a Föld közepén."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
   "en": "Where the elements come from",
   "hu": "Honnan származnak az elemek?",
   "pre": [
@@ -2855,10 +3034,110 @@ window.TOURS=[
  },
  {
   "lv": 4,
+  "en": "Spectra and energy levels",
+  "hu": "Színképek és energiaszintek",
+  "pre": [
+   "Orbitals: the quantum atom",
+   "Light from heat and radiation"
+  ],
+  "steps": [
+   {
+    "h": "#hydrogen&view=exc&level=university",
+    "en": "An atom can hold only certain energies. The ladder in the panel shows them for hydrogen, measured: 0, 10.2, 12.09, 12.75 eV … A jump down gives off light that carries the difference. A handy formula: wavelength in nanometres = 1240 divided by the energy in eV. From n = 3 to n = 2 it is 12.09 − 10.20 = 1.89 eV, so 656 nm: the red line of every hydrogen lamp.",
+    "hu": "Egy atomnak csak meghatározott energiái lehetnek. A panel létrája a hidrogénét mutatja, mérések alapján: 0; 10,2; 12,09; 12,75 eV … Lefelé ugorva az atom olyan fényt ad ki, amely a különbséget viszi el. Egy hasznos képlet: a hullámhossz nanométerben = 1240 osztva az eV-ban mért energiával. Az n = 3-ról az n = 2-re 12,09 − 10,20 = 1,89 eV, vagyis 656 nm: ez minden hidrogénlámpa vörös vonala.",
+    "sec": "quantum"
+   },
+   {
+    "h": "#sodium&view=exc&level=university",
+    "en": "In hydrogen 2s and 2p have practically the same energy. In sodium 3s and 3p are 2.10 eV apart. The reason is the inner electrons: a 3s electron spends more time inside their cloud, close to the nucleus, so it is bound more tightly than a 3p electron. The jump 3p → 3s gives the yellow light of 589 nm. The panel has selected this level.",
+    "hu": "A hidrogénben a 2s és a 2p energiája gyakorlatilag azonos. A nátriumban a 3s és a 3p között 2,10 eV van. Az ok a belső elektronokban rejlik: a 3s elektron több időt tölt a felhőjükön belül, a mag közelében, ezért erősebben kötődik, mint a 3p. A 3p → 3s ugrás adja az 589 nm-es sárga fényt. A panelen ez a szint van kiválasztva.",
+    "sec": "quantum",
+    "act": "#ql1"
+   },
+   {
+    "h": "#carbon&view=exc&level=university",
+    "en": "One configuration can give several levels. Carbon's 2s² 2p² has three: ³P at 0, ¹D at 1.26 and ¹S at 2.68 eV. Read such a term symbol like this: the letter gives the total orbital angular momentum L (S, P, D, F for 0, 1, 2, 3), and the number in front is 2S + 1, one more than twice the total spin. Two parallel spins give S = 1, so 3. The highest spin lies lowest: this is Hund's rule, measured.",
+    "hu": "Egyetlen elektronszerkezetnek több szintje is lehet. A szén 2s² 2p² szerkezetének három: ³P 0-nál, ¹D 1,26 és ¹S 2,68 eV-nál. Egy ilyen termszimbólumot így olvass: a betű a teljes pályaimpulzusmomentum, L (S, P, D, F a 0, 1, 2, 3 értékre), az elöl álló szám pedig 2S + 1, a teljes spin kétszeresénél eggyel több. Két párhuzamos spinre S = 1, a szám tehát 3. A legnagyobb spinű szint van legalul: ez a Hund-szabály, mérve.",
+    "sec": "quantum",
+    "act": "#ql1"
+   },
+   {
+    "h": "#sodium&view=exc&level=university",
+    "en": "The small number after the letter is J: orbital motion and spin combined. In sodium's 3p level they can add up in two ways, J = 1/2 and J = 3/2, and the two differ slightly in energy. This is spin–orbit coupling. So the yellow light is really two lines, at 589.0 and 589.6 nm. The splitting grows steeply with the nuclear charge; in lead it already influences the chemistry.",
+    "hu": "A betű utáni kis szám a J: a pályamozgás és a spin együtt. A nátrium 3p szintjén kétféleképpen adódhatnak össze, J = 1/2 és J = 3/2, és a kettő energiája kissé eltér. Ez a spin–pálya csatolás. A sárga fény tehát valójában két vonal, 589,0 és 589,6 nm-nél. A felhasadás a magtöltéssel meredeken nő; az ólomnál már a kémiát is befolyásolja.",
+    "sec": "quantum",
+    "act": "#ql1"
+   },
+   {
+    "h": "#helium&view=exc&level=university",
+    "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone. Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds; most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
+    "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja. A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott; a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
+    "sec": "quantum",
+    "act": "#ql1"
+   },
+   {
+    "h": "#mercury&view=exc&level=university",
+    "en": "In heavy atoms the spin rule weakens, because spin–orbit coupling mixes states of different spin. Mercury's ³P level has a component with J = 1 at 4.89 eV. Its jump to the ground state ¹S should be forbidden, yet it gives the strong ultraviolet line at 254 nm. Fluorescent tubes use it: a coating on the glass turns this ultraviolet into white light. Germicidal lamps use it directly, and it harms eyes and skin.",
+    "hu": "A nehéz atomokban a spinszabály gyengül, mert a spin–pálya csatolás összekeveri a különböző spinű állapotokat. A higany ³P szintjének van egy J = 1 összetevője 4,89 eV-nál. Innen az ¹S alapállapotba tiltott volna az ugrás, mégis ez adja az erős, 254 nm-es ultraibolya vonalat. A fénycsövek ezt használják: az üveg bevonata fehér fénnyé alakítja. A csíraölő lámpák közvetlenül ezt a sugárzást adják, amely a szemnek és a bőrnek is árt.",
+    "sec": "quantum",
+    "act": "#ql1"
+   },
+   {
+    "h": "#view=exc&level=university",
+    "en": "Across the table the first excited state follows the shells. Noble gases need the most, helium 19.8 eV, because the electron has to go to a new shell. In the transition metals many states crowd together, and nickel's first lies at only 0.03 eV. The lines tell us what stars are made of: in 1868 a yellow line in sunlight matched no known element, and it was named helium, after the Sun, long before it was found on the Earth.",
+    "hu": "A táblázaton végignézve az első gerjesztett állapot a héjakat követi. A nemesgázoknak kell a legtöbb, a héliumnak 19,8 eV, mert az elektronnak új héjra kell lépnie. Az átmenetifémekben sok állapot zsúfolódik össze, a nikkelé már 0,03 eV-nál van. A vonalak elárulják, miből vannak a csillagok: 1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett, és a Napról héliumnak nevezték el, jóval azelőtt, hogy a Földön megtalálták."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What wavelength has the light of a 2.10 eV jump?",
+     "hu": "Mekkora a hullámhossza egy 2,10 eV-os ugrás fényének?"
+    },
+    "a": {
+     "en": "About 1240 ÷ 2.10 ≈ 590 nm: sodium's yellow.",
+     "hu": "Nagyjából 1240 ÷ 2,10 ≈ 590 nm: a nátrium sárgája."
+    }
+   },
+   {
+    "q": {
+     "en": "What does ³P mean?",
+     "hu": "Mit jelent a ³P?"
+    },
+    "a": {
+     "en": "P: L = 1. The 3 is 2S + 1, so the total spin is S = 1, two unpaired electrons with parallel spins.",
+     "hu": "P: L = 1. A 3 a 2S + 1, tehát a teljes spin S = 1: két párosítatlan elektron párhuzamos spinnel."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does helium stay so long in its lowest excited state?",
+     "hu": "Miért marad a hélium olyan sokáig a legalsó gerjesztett állapotában?"
+    },
+    "a": {
+     "en": "The jump to the ground state would lead from s to s and would have to flip a spin; both are forbidden for ordinary light.",
+     "hu": "Az alapállapotba vezető ugrás s-ről s-re menne, és egy spinnek is meg kellene fordulnia; a szokásos fénykibocsátásnál mindkettő tiltott."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is mercury's 254 nm line strong although a spin flips?",
+     "hu": "Miért erős a higany 254 nm-es vonala, pedig egy spin megfordul?"
+    },
+    "a": {
+     "en": "In so heavy an atom spin–orbit coupling mixes singlet and triplet states, so the spin rule no longer holds strictly.",
+     "hu": "Ilyen nehéz atomban a spin–pálya csatolás összekeveri a szingulett és a triplett állapotokat, ezért a spinszabály már nem érvényes szigorúan."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 4,
   "en": "Why ions are coloured",
   "hu": "Mitől színes egy ion?",
   "pre": [
-   "Colours of transition-metal ions"
+   "Colours of transition-metal ions",
+   "Spectra and energy levels"
   ],
   "steps": [
    {
@@ -2883,15 +3162,8 @@ window.TOURS=[
    },
    {
     "h": "#gold&view=rel&level=university",
-    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band. In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
-    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat. Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
-   },
-   {
-    "h": "#chromium&view=ox&level=university",
-    "en": "Complexes have a counting rule of their own. For main-group atoms chemists count to eight; around a transition metal they often count to 18, since s, p and d together hold 2 + 6 + 10. The panel shows chromium at oxidation state 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. Like the octet rule it has limits: the coloured ions of this tour do not follow it.",
-    "hu": "A komplexeknek saját számolási szabályuk van. A főcsoportbeli atomoknál nyolcig számolunk, egy átmenetifém körül gyakran 18-ig, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. A panel a 0 oxidációs számú krómot mutatja: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabályhoz hasonlóan ennek is vannak határai: a túra színes ionjai nem követik.",
-    "sec": "oxid",
-    "act": "#ox0"
+    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band (in a metal the orbitals of all the atoms merge into such bands of energy). In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
+    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat (a fémben az összes atom pályái olvadnak össze ilyen energiasávokká). Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
    }
   ],
   "qs": [
@@ -2933,6 +3205,118 @@ window.TOURS=[
     "a": {
      "en": "In silver the jump from the 4d band to the 5s band needs ultraviolet light; in gold relativity narrows the 5d-to-6s gap until blue light is absorbed.",
      "hu": "Az ezüstben a d→s ugráshoz ultraibolya fény kell; az aranyban a relativitás annyira szűkíti a rést, hogy a kék fényt nyeli el."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 4,
+  "en": "Complexes",
+  "hu": "Komplexek",
+  "pre": [
+   "Half-filled and filled subshells",
+   "Why ions are coloured"
+  ],
+  "steps": [
+   {
+    "h": "#copper&view=aq&level=university",
+    "en": "Around a metal ion in solution there are always neighbours. Molecules or ions that bind to it through a lone pair are called ligands, and the whole is a complex: [Cu(H₂O)₆]²⁺. Add ammonia, and it takes the place of water; the blue turns deep violet-blue. Alfred Werner worked out in 1893 that a metal binds a definite number of ligands, often six or four, in fixed directions.",
+    "hu": "Az oldott fémion körül mindig vannak szomszédok. Ligandumnak hívjuk azt a molekulát vagy iont, amely nemkötő elektronpárjával kötődik hozzá, az egész pedig komplex: [Cu(H₂O)₆]²⁺. Ha ammóniát adsz hozzá, az a víz helyére lép, és a kék mély ibolyáskékre vált. Alfred Werner 1893-ban jött rá, hogy a fém meghatározott számú, gyakran hat vagy négy ligandumot köt meg, megszabott irányokban."
+   },
+   {
+    "h": "#iron&view=spin&level=university&charge=2",
+    "en": "Put six ligands on the x, y and z axes: an octahedron. Two of the five 3d orbitals (e_g) point straight at them, three (t₂g) point in between. Electrons in the first two are repelled more, so the level splits in two, by the energy Δ. The model that explains this with charges alone is crystal field theory. In the panel choose a splitting and watch the six 3d electrons of Fe²⁺.",
+    "hu": "Tégy hat ligandumot az x, y és z tengelyre: ez az oktaéder. Az öt 3d pálya közül kettő (e_g) egyenesen feléjük mutat, három (t₂g) közéjük. Az előbbieken lévő elektronokat erősebb taszítás éri, ezért a szint kettéhasad, a különbség Δ. A modell, amely ezt pusztán töltésekkel magyarázza, a kristálytér-elmélet. A panelen válassz felhasadást, és figyeld az Fe²⁺ hat 3d elektronját.",
+    "sec": "quantum",
+    "act": "#cfweak"
+   },
+   {
+    "h": "#iron&view=spin&level=university&charge=2",
+    "en": "With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻. The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
+    "hu": "Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻. Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
+    "sec": "quantum",
+    "act": "#cfstrong"
+   },
+   {
+    "h": "#cobalt&view=spin&level=university&charge=3",
+    "en": "Which ligand splits how much? Measured from colours, the order is I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO, the spectrochemical series. A higher charge on the metal widens the gap too, and so does going down a group. So Co³⁺ is high spin only with fluoride, [CoF₆]³⁻; with ammonia it is low spin. The choice exists only for four to seven d electrons: with fewer or more, both ways of filling give the same.",
+    "hu": "Melyik ligandum mekkora felhasadást okoz? A színekből mérve a sorrend I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO: ez a spektrokémiai sor. A fém nagyobb töltése is tágítja a rést, és a csoportban lefelé haladva is nő. A Co³⁺ ezért fluoridionnal nagy spinű, [CoF₆]³⁻, ammóniával viszont már kis spinű. Választás csak négy-hét d-elektronnál van: ha kevesebb vagy több, a kétféle betöltés ugyanazt adja.",
+    "sec": "quantum",
+    "act": "#cfstrong"
+   },
+   {
+    "h": "#iron&view=life&level=university",
+    "en": "You breathe with such a switch. In haemoglobin an Fe²⁺ ion sits in a flat ring of four nitrogen atoms, with a fifth below. Without oxygen it is high spin and too large for the ring, so it stands a little out of it. When O₂ binds as the sixth ligand, the iron becomes low spin, shrinks and slips into the plane. Carbon monoxide binds to the same place far more strongly: that is why it is so poisonous.",
+    "hu": "Egy ilyen kapcsolóval lélegzel. A hemoglobinban egy Fe²⁺-ion ül egy lapos gyűrűben, négy nitrogénatom között, alatta az ötödikkel. Oxigén nélkül nagy spinű, és túl nagy a gyűrűhöz, ezért kissé kiáll belőle. Amikor hatodik ligandumként O₂ kötődik hozzá, a vas kis spinűvé válik, összemegy, és becsúszik a síkba. A szén-monoxid ugyanide sokkal erősebben kötődik: ezért olyan mérgező."
+   },
+   {
+    "h": "#platinum&view=ox&level=university",
+    "en": "Six is not the only number. Many ions with eight d electrons, above all Pt²⁺, prefer four ligands in a flat square. Then the order counts: in [PtCl₂(NH₃)₂] the two chlorides can be neighbours (cis) or opposite each other (trans). The cis form, cisplatin, blocks the division of cells and has been a cancer drug since 1978; the trans form does not work. [CoCl₄]²⁻ and [Ni(CO)₄] are tetrahedra.",
+    "hu": "Nem a hat az egyetlen szám. Sok nyolc d-elektronos ion, mindenekelőtt a Pt²⁺, négy ligandumot szeret, lapos négyzetben. Ilyenkor a sorrend is számít: a [PtCl₂(NH₃)₂]-ben a két klorid lehet szomszédos (cisz) vagy szemben álló (transz). A cisz alak, a ciszplatin, gátolja a sejtek osztódását, és 1978 óta rákgyógyszer; a transz alak nem hatásos. A [CoCl₄]²⁻ és a [Ni(CO)₄] tetraéder.",
+    "sec": "oxid"
+   },
+   {
+    "h": "#chromium&view=ox&level=university",
+    "en": "Carbonyls and their relatives have a counting rule of their own. For main-group atoms chemists count to eight; around a transition metal they often count to 18, since s, p and d together hold 2 + 6 + 10. The panel shows chromium at oxidation state 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. Like the octet rule it has limits: most coloured complexes with water, such as [Cu(H₂O)₆]²⁺, do not follow it.",
+    "hu": "A fém-karboniloknak és rokonaiknak saját számolási szabályuk van. A főcsoportbeli atomoknál nyolcig számolunk, egy átmenetifém körül gyakran 18-ig, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. A panel a 0 oxidációs számú krómot mutatja: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabályhoz hasonlóan ennek is vannak határai: a legtöbb színes, vízzel alkotott komplex, például a [Cu(H₂O)₆]²⁺, nem követi.",
+    "sec": "oxid",
+    "act": "#ox0"
+   },
+   {
+    "h": "#nickel&view=aq&level=university",
+    "en": "How far does the model go? Crystal field theory treats ligands as points of charge. Then CO, which is neutral, should hardly split the levels, yet it splits them the most. In reality metal and ligand orbitals overlap: the ligand gives electrons, and CO also takes some back from the metal, which lowers t₂g further. Ligand field theory adds this. The simple picture still predicts spins and trends well.",
+    "hu": "Meddig jó a modell? A kristálytér-elmélet a ligandumokat töltött pontoknak veszi. Eszerint a semleges CO alig hasítaná fel a szinteket, mégis az hasítja a legjobban. A valóságban a fém és a ligandum pályái átfednek: a ligandum elektront ad, a CO pedig vissza is vesz a fémtől, és ez tovább süllyeszti a t₂g-t. Ezt a ligandumtér-elmélet teszi hozzá. A spint és a tendenciákat az egyszerű kép is jól megjósolja."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "How many unpaired electrons has [Fe(CN)₆]³⁻, a low-spin d⁵ complex?",
+     "hu": "Hány párosítatlan elektronja van a [Fe(CN)₆]³⁻-nak, egy kis spinű d⁵-komplexnek?"
+    },
+    "a": {
+     "en": "One: five electrons in the three t₂g orbitals make two pairs and one alone.",
+     "hu": "Egy: öt elektron a három t₂g-pályán két párt és egy magányosat ad."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is there no high-spin and low-spin choice for Cr³⁺ (3d³)?",
+     "hu": "Miért nincs választás nagy és kis spin között a Cr³⁺ (3d³) esetében?"
+    },
+    "a": {
+     "en": "The three electrons fit one by one into the three t₂g orbitals, whatever the splitting.",
+     "hu": "A három elektron egyenként elfér a három t₂g-pályán, bármekkora is a felhasadás."
+    }
+   },
+   {
+    "q": {
+     "en": "How can a magnet tell [Fe(H₂O)₆]²⁺ from [Fe(CN)₆]⁴⁻?",
+     "hu": "Hogyan különbözteti meg a mágnes a [Fe(H₂O)₆]²⁺-t a [Fe(CN)₆]⁴⁻-tól?"
+    },
+    "a": {
+     "en": "The first has four unpaired electrons and is attracted; the second has none and is weakly repelled.",
+     "hu": "Az elsőnek négy párosítatlan elektronja van, ezért vonzza; a másodiknak egy sincs, azt gyengén taszítja."
+    }
+   },
+   {
+    "q": {
+     "en": "What happens to the iron in haemoglobin when oxygen binds?",
+     "hu": "Mi történik a hemoglobin vasával, amikor az oxigén megkötődik?"
+    },
+    "a": {
+     "en": "It changes from high spin to low spin, becomes smaller and moves into the plane of the ring.",
+     "hu": "Nagy spinűből kis spinűvé válik, kisebb lesz, és becsúszik a gyűrű síkjába."
+    }
+   },
+   {
+    "q": {
+     "en": "Does Ni(CO)₄ follow the 18-electron rule?",
+     "hu": "Követi-e a Ni(CO)₄ a 18 elektronos szabályt?"
+    },
+    "a": {
+     "en": "Yes: nickel(0) brings ten electrons and four CO molecules eight.",
+     "hu": "Igen: a nikkel(0) tíz elektront hoz, a négy CO-molekula nyolcat."
     }
    }
   ]
