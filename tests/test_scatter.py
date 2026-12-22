@@ -120,3 +120,40 @@ def test_review_fixes_periods_blocks_and_gaps(open_page):
 def test_free_ion_moment_counts_4s(open_page):
     page = open_page('#zinc&view=spin&charge=1&level=university')
     assert '1.73 BM' in page.text_content('#info')
+
+
+def test_questions_open_at_two_levels(open_page):
+    page = open_page('#view=scat&level=core')
+    core = page.locator('#anq option').all_inner_texts()
+    assert len(core) == 10 and page.locator('#anq optgroup').count() == 0
+    shows = lambda p: (p.input_value('#anq'), 'Atomic volume' in p.text_content('#ana svg'))
+    assert shows(page) == ('1', True) and 'How to read it' in page.inner_text('#ana')
+    other = open_page('#view=cat&level=core')
+    other.evaluate("setMode('scat')")
+    assert shows(other) == ('1', True)
+    other = open_page('#view=scat&question=1')
+    other.click('#level [data-lv="2"]')
+    assert shows(other) == ('1', True)
+    page = open_page('#view=scat&level=higher')
+    assert page.locator('#anq option').count() == 17
+    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 7]]
+
+
+def test_a_link_to_an_advanced_question_opens_that_level(open_page):
+    page = open_page('#view=scat&question=14&level=core')
+    assert page.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '3' and page.input_value('#anq') == '13'
+    page.click('#level [data-lv="2"]')
+    assert page.input_value('#anq') == '1'
+
+
+def test_short_answers_at_the_core_level(open_page):
+    core, high = (open_page(f'#view=scat&question=15&level={l}').inner_text('#ana') for l in ('core', 'higher'))
+    assert 'americium' not in core and 'chlorine' in core and 'americium' in high
+
+
+def test_legend_questions_open_at_most_one_level_up(open_page):
+    for view, shown in {'crust': False, 'bp': False, 'mp': True}.items():
+        page = open_page(f'#view={view}')
+        assert (page.locator('.ql').count() == 1) == shown, view
+    page = open_page('#view=bp&level=core')
+    assert 'opens at the advanced level' in page.inner_text('.ql') and 'level=higher' in page.get_attribute('.ql a', 'href')

@@ -49,7 +49,7 @@ def hook(route):
     text = (ROOT / 'index.html').read_text(encoding='utf-8')
     for old, new in (
         ("const tr=(k,...a)=>{", "const tr=(k,...a)=>{if(lang==='hu'&&!Object.hasOwn(UI,k))(window.MISSING??=new Set()).add(k);"),
-        ("fromHash();if(need(mode)>level)", "window.TEST={E,state,HZ,IONS};fromHash();if(need(mode)>level)"),
+        ("fromHash();if(need(mode)>level)", "window.TEST={E,state,HZ,IONS,ies:e=>QU.ies(e)};fromHash();if(need(mode)>level)"),
     ):
         assert text.count(old) == 1, f'test hook not found in index.html: {old}'
         text = text.replace(old, new)

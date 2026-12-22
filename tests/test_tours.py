@@ -248,3 +248,32 @@ def test_the_new_tours_quote_the_values_on_the_page(open_page):
         assert f"{e[s]['en']:.2f}" in bonds, s
     cell = text['Redox potentials and the galvanic cell']
     assert f"{e['Cu']['E0'] - e['Zn']['E0']:.2f} V" in cell and f"{e['Ag']['E0'] - e['Cu']['E0']:.2f} V" in cell
+
+
+def test_ionisation_tour_quotes_the_series_and_opens_its_chart(open_page):
+    page = open_page('#sodium&view=ie&level=higher')
+    text = dict(page.evaluate("window.TOURS.map(t=>[t.en,t.steps.map(s=>s.en).join(' ')])"))['What do the ionisation jumps tell?']
+    x = page.evaluate("Object.fromEntries(['Na','Mg','Al'].map(s=>[s,TEST.ies(TEST.E.find(e=>e.s===s)).map(Math.round)]))")
+    assert f"{x['Na'][0]} kJ/mol" in text and abs(x['Na'][1] - 4560) < 10
+    assert f"{x['Mg'][0]}, {x['Mg'][1]:,}" in text and abs(x['Mg'][2] - 7733) < 2
+    assert f"{x['Al'][0]}, {x['Al'][1]:,}, {x['Al'][2]:,} and then {x['Al'][3]:,} kJ/mol" in text
+    page.evaluate("tourGo(TOURS.findIndex(t=>t.en==='What do the ionisation jumps tell?'),0)")
+    page.wait_for_timeout(600)
+    text = page.inner_text('#qbody')
+    assert text.index('Taking the electrons off one by one') < text.index('Unpaired electrons')
+    page = open_page('#sodium&view=spin&level=higher')
+    text = page.inner_text('#qbody')
+    assert text.index('Taking the electrons off one by one') > text.index('Unpaired electrons')
+
+
+def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
+    text = ''
+    for name, words in {'polonium': ('6 ×', '52%'), 'iron': ('8 ×', '68%'), 'copper': ('12 × 256 pm', '74%', 'a = 362 pm'), 'magnesium': ('12 ×', '74%'), 'silicon': ('4 ×', '34%')}.items():
+        page = open_page(f'#{name}&view=lat&level=higher')
+        panel = page.inner_text('#info')
+        text = text or page.evaluate("window.TOURS.find(t=>t.en==='How are the atoms of a crystal arranged?').steps.map(s=>s.en).join(' ')")
+        for w in words:
+            assert w in panel, (name, w)
+    for w in ('52%', '68%', '74%', '34%', '256 pm', '362 pm', '128 pm'):
+        assert w in text
+    assert abs(4 * 63.55 / 6.022e23 / (362e-10) ** 3 - 8.9) < .05

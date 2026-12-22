@@ -133,10 +133,12 @@ function groundTab(e){
   const ip=ionPart(e);
   // which ground states of the heaviest elements are measured and which are calculated
   const meas=measNote(e);
-  return`${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}${ionq?'':promoPart(e)}
+  const steps=A.level()>2?ionFig(e,x.i||[]):'',first=curM==='ie'; // in the view of ionisation energy the chart of its steps comes first
+  return`${first?steps:''}${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}${ionq?'':promoPart(e)}
   ${ionq&&e.z<=36?'':neutralPart()}
-  ${A.level()>2?ionFig(e,x.i||[]):''}`;
+  ${first?'':steps}`;
 }
+let curM=''; // the view shown, so that the panel can open with what belongs to it
 function ionFig(e,I){
   if(I.length<2)return'';
   const n=I.length,W=364,H=120,L=44,B=20,hi=Math.log10(Math.max(...I))+.1,lo=Math.log10(Math.min(...I))-.15,w=(W-L-4)/n,y=v=>6+(hi-Math.log10(v))/(hi-lo)*(H-6-B);
@@ -315,13 +317,13 @@ function wire(e){
   bind(e);
 }
 addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
-const TAB={spin:'ground',ion:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
+const TAB={spin:'ground',ion:'ground',ie:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
 return{fig,wire,eta,unp,gap,contr,blockSub,valence,
   // electrons per shell n, and how many subshells hold electrons
   shells:e=>{const o=fill(e.z),s=[];for(const k in o){const n=+k[0];s[n-1]=(s[n-1]||0)+o[k]}return[...s].map(x=>x||0)},subs:e=>Object.keys(fill(e.z)).length,
   ies:e=>((D.X[e.z]||{}).i||[]).map(v=>v*96.485),ground,termT,BC,eV,
   pol:e=>(D.X[e.z]||{}).p??null,
-  mode:m=>{if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
+  mode:m=>{curM=m;if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
   hash:m=>TAB[m]?[...(tab!==TAB[m]&&A.level()>2?['quantum='+tab]:[]),...(tab==='orbitals'&&orb&&A.level()>2?['orbital='+orb]:[]),...(tab==='ground'&&ionq?['charge='+ionq]:[])]:[],
-  from:(m,P,z)=>{if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}if(z<=36){last=z;ionq=/^-?[1-3]$/.test(P.charge||'')?+P.charge:0;{const C=(E[z-1]&&CION[E[z-1].s])||[];if(A.level()<=2)ionq=Math.max(Math.min(0,...C),Math.min(Math.max(0,...C),ionq))}}}};
+  from:(m,P,z)=>{curM=m;if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}if(z<=36){last=z;ionq=/^-?[1-3]$/.test(P.charge||'')?+P.charge:0;{const C=(E[z-1]&&CION[E[z-1].s])||[];if(A.level()<=2)ionq=Math.max(Math.min(0,...C),Math.min(Math.max(0,...C),ionq))}}}};
 };
