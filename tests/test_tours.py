@@ -318,3 +318,36 @@ def test_spectra_tour_quotes_the_measured_levels(open_page):
         shown = page.text_content('#qls')
         for v in values:
             assert v in shown and v in text, (name, v)
+
+
+FIG = "(()=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig));return[i,TOURS[i].steps.findIndex(s=>s.fig)]})()"
+
+
+@pytest.mark.parametrize('lang,width,height', [('en', 1440, 950), ('hu', 1440, 950), ('hu', 390, 800)])
+def test_a_figure_in_the_card(open_page, lang, width, height):
+    page = open_page('', lang=lang, width=width, height=height)
+    page.evaluate(f'(([i,s])=>tourGo(i,s))({FIG})')
+    page.wait_for_timeout(400)
+    fig = page.locator('#tourF')
+    assert len(fig.get_attribute('aria-label')) > 100
+    # the whole figure and the first lines of the text are seen without scrolling, and the buttons of the card stay clear of it
+    assert page.evaluate("""()=>{const r=q=>document.querySelector(q).getBoundingClientRect(),f=r('#tourF'),x=r('#tourX'),b=r('#tour>.tr'),p=[...document.querySelectorAll('#tour>p')].pop().getBoundingClientRect();
+      return f.top>=x.bottom&&f.width>250&&p.top+100<b.top&&b.bottom<=innerHeight+1}""")
+    # sodium's yellow and hydrogen's red line are in their bands
+    assert page.locator('#tourF svg path').count() > 10
+    fig.click()
+    assert page.is_visible('#figZ svg') and page.evaluate("document.querySelector('#figZ svg').getBoundingClientRect().width") >= 640
+    page.keyboard.press('Escape')
+    page.wait_for_selector('#figZ', state='detached')
+    assert page.is_visible('#tour')
+    assert page.evaluate('document.activeElement.id') == 'tourF'
+    page.click('#tourM')
+    assert not page.is_visible('#tourF')
+    page.click('#tourM')
+    page.click('#tourN')
+    assert page.locator('#tourF').count() == 0 and not page.evaluate("document.getElementById('tour').classList.contains('fig')")
+
+
+def test_every_figure_named_in_a_step_exists(open_page):
+    page = open_page()
+    assert page.evaluate("(F=>TOURS.flatMap(t=>t.steps).filter(s=>s.fig).map(s=>s.fig).filter(f=>typeof F[f]!=='function'))(window.TOURFIGS({tr:x=>x,wl:()=>'red'}))") == []

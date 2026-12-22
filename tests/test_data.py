@@ -90,3 +90,19 @@ def test_thermal_conductivity_matches_source_table(open_page, rows):
     # averages over the directions of the crystal: c axis once, across it twice; gallium has three different axes
     for z, k in {6: (165, 119, 119), 31: (40.6, 88.3, 15.9), 34: (4.52, 1.30, 1.30), 52: (3.37, 1.96, 1.96)}.items():
         assert shown[z][0] == pytest.approx(sum(k) / 3, rel=0.003)
+
+
+def test_visible_spectra_hold_the_main_lines(open_page):
+    # NIST Handbook of Basic Atomic Spectroscopic Data: persistent lines of the neutral atoms, in nm, 380 to 780
+    main = {'H': [656.3, 486.1, 434.0], 'He': [587.6, 667.8, 447.1], 'Li': [670.8, 610.4, 460.3], 'Na': [589.0, 589.6, 568.8, 616.1], 'K': [766.5, 769.9, 404.4],
+            'Rb': [780.0, 420.2, 421.6], 'Cs': [455.5, 459.3, 697.3], 'Mg': [518.4, 517.3, 516.7], 'Ca': [422.7, 443.5, 616.2, 643.9], 'Sr': [460.7, 640.8, 707.0],
+            'Ba': [553.5, 649.9, 706.0], 'Cr': [425.4, 427.5, 429.0, 520.8], 'Mn': [403.1, 403.3], 'Fe': [382.0, 386.0, 438.4], 'Zn': [481.1, 472.2, 468.0, 636.2],
+            'In': [451.1, 410.2], 'Tl': [535.0], 'Pb': [405.8], 'Hg': [404.7, 435.8, 546.1], 'O': [777.2, 615.8], 'Ne': [640.2, 585.2], 'Ar': [763.5, 696.5]}
+    S = open_page().evaluate('window.QDATA.S')
+    for s, lines in main.items():
+        for w in lines:
+            assert any(abs(w - x) < 0.25 for x, _ in S[s]), (s, w)
+    for s, L in S.items():
+        assert all(380 <= w <= 780.1 and 0 < a <= 1 for w, a in L), s
+    # the strongest visible line of these is the one people know
+    assert {s: round(max(S[s], key=lambda x: x[1])[0]) for s in ('H', 'Li', 'Na', 'In', 'Tl')} == {'H': 656, 'Li': 671, 'Na': 589, 'In': 451, 'Tl': 535}

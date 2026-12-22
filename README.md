@@ -27,8 +27,9 @@ The address keeps the view, so any state can be shared: `#sulfur&view=state&t=15
 - `health.js`, `history.js`, `birth.js`, `bonds.js`, `today.js`: sources of the Health, Through history, Birth, First bonds and Today chapters, sentence by sentence
 - `biology.js`: each element in the rest of the living world (plants, animals, fungi, microbes), with links for the claims that were checked
 - `economy.js`: the economic role of each element today and prices of December 2026 (form, source and date for each)
-- `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook), and calculated radial functions (loaded when first needed)
+- `quantum.js`, `quantum-data.js`, `orbitals.js`: the Quantum section, its levels and spectra (NIST ASD and Handbook; `tools/lines.py` holds the corrected line lists), and calculated radial functions (loaded when first needed)
 - `tests/`: automated checks, run on GitHub after every change. Locally: `pip install -r tests/requirements.txt && playwright install chromium && pytest tests`
+- `tourfigs.js`: figures inside the tour card; a step names one with `fig`
 - `tools/stamp.py`: run before each commit; stamps the script links so browsers never mix old and new files
 - `tools/`: the atomic LDA solver (Schrödinger and Dirac) that produced the orbitals
 - `hazard.js`: hazard class of each element, after the harmonised EU classification (CLP, Annex VI)

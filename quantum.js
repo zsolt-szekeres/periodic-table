@@ -234,8 +234,8 @@ function paintCloud(){
 // --- tab 3: excited states
 const air=v=>v>200?v/(1+2.735182e-4+131.4182/(v*10)**2+2.76249e8/(v*10)**4):v;
 function wl(nm){ // approximate screen colour of a wavelength
-  let r=0,g=0,b=0;nm=Math.max(380,Math.min(750,nm));if(nm<440){r=(440-nm)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=(510-nm)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=(645-nm)/65}else r=1;
-  const f=nm<420?.35+.65*(nm-380)/40:nm>700?.35+.65*(750-nm)/50:1;return`rgb(${[r,g,b].map(c=>Math.round(255*(c*f)**.8)).join(',')})`}
+  let r=0,g=0,b=0;nm=Math.max(380,Math.min(780,nm));if(nm<440){r=(440-nm)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=(510-nm)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=(645-nm)/65}else r=1;
+  const f=nm<420?.35+.65*(nm-380)/40:nm>700?.35+.65*(780-nm)/80:1;return`rgb(${[r,g,b].map(c=>Math.round(255*(c*f)**.8)).join(',')})`}
 function rule(e,i){ // can ordinary light reach this state directly from the ground state?
   const l=levels(e),a=l[0],b=l[i],p=ls(a[1]),q=ls(b[1]),oa=a[1].endsWith('*'),ob=b[1].endsWith('*');
   const f=s=>/\//.test(s)?s.split('/')[0]/2:+s,J0=f(a[2][0][0]);
@@ -254,7 +254,7 @@ function excTab(e){
   ${l.map((t,i)=>{const c=rule0(e,i);return`<g data-ql="${i}" id="ql${i}" class="${i===lev?'on':''}"><rect x="40" y="${(ly[i]-12).toFixed(1)}" width="${W-44}" height="24" rx="6" class="h"/>${t[2].map(([J,x])=>x<=top?`<path d="M48 ${y(x).toFixed(1)}h62" class="f"/>`:'').join('')}<path d="M48 ${Y[i].toFixed(1)}h62" class="l ${c}"/><path d="M110 ${Y[i].toFixed(1)}L134 ${ly[i].toFixed(1)}" class="c"/><text x="138" y="${(ly[i]+4.5).toFixed(1)}" class="t">${termT(t[1])}</text><text x="${W-8}" y="${(ly[i]+4.5).toFixed(1)}" text-anchor="end">${eV(t[2][0][1])}</text><text x="196" y="${(ly[i]+4.5).toFixed(1)}">${cfgS(t[0])}</text></g>`}).join('')}
   <text x="38" y="${H-10}" text-anchor="end">0</text><text x="38" y="14" text-anchor="end">eV</text></svg>
   <label for="qls">${tr('State of the atom')}</label><select id="qls">${l.map((t,i)=>`<option value="${i}"${i===lev?' selected':''}>${i?'':tr('Ground state')+': '}${termT(t[1])} · ${cfgS(t[0])} · ${eV(t[2][0][1])} eV</option>`).join('')}</select>
-  <div class="qx"><div class="qt"><b>${termH(g[1],g[2][0][0])}</b><p>${lev?tr('{0} eV above the ground state.',eV(v))+' '+(nm<1e4?tr('That is the energy of light at {0} nm ({1}).',dec(nm<1e3?nm.toFixed(0):Math.round(nm)),tr(nm<380?'ultraviolet':nm>750?'infrared':'visible')):tr('That is the energy of far infrared light.')):tr('The ground state: where the atom sits when nothing disturbs it.')}${nm>380&&nm<750?` <i class="sw" style="background:${wl(nm)}"></i>`:''}</p></div>
+  <div class="qx"><div class="qt"><b>${termH(g[1],g[2][0][0])}</b><p>${lev?tr('{0} eV above the ground state.',eV(v))+' '+(nm<1e4?tr('That is the energy of light at {0} nm ({1}).',dec(nm<1e3?nm.toFixed(0):Math.round(nm)),tr(nm<380?'ultraviolet':nm>780?'infrared':'visible')):tr('That is the energy of far infrared light.')):tr('The ground state: where the atom sits when nothing disturbs it.')}${nm>380&&nm<780?` <i class="sw" style="background:${wl(nm)}"></i>`:''}</p></div>
   ${r?`<p><b class="qk ${r[0]}">${tr({yes:'allowed',weak:'weak',no:'forbidden'}[r[0]])}</b> ${r[1]}</p>`:''}
   ${b}${b?`<p class="note">${q||!lev?tr('One possible arrangement of the spins.'):tr('This state has no single total spin, so the arrows are only schematic.')}</p>`:''}
   ${g[2].length>1?`<p class="note">${tr('Fine structure')}: ${g[2].map(([J,x])=>`J = ${J}: ${eV(x)} eV`).join('; ')}</p>`:''}</div>
@@ -264,7 +264,7 @@ function excTab(e){
 const rule0=(e,i)=>i?rule(e,i)[0]:'yes';
 function specFig(e){
   const s=D.S[e.s],r=D.R[e.s];if(!s&&!r)return'';
-  const W=364,X=w=>(w-380)/370*W;
+  const W=364,X=w=>(w-380)/405*W;
   return`${s?`<h4>${tr('The light it gives off')}</h4><svg class="qs spec" viewBox="0 0 ${W} 62" role="img" aria-label="${tr('Visible spectral lines of {0}, strongest: {1} nm',e.name,s.slice(0,3).map(x=>dec(x[0])).join(', '))}"><rect width="${W}" height="44" rx="6" fill="#0b0d12"/>${[...s].reverse().map(([w,a])=>`<path d="M${X(w).toFixed(1)} 2V42" style="stroke:${wl(w)};stroke-width:${(1+a*1.4).toFixed(1)};stroke-opacity:${a}"/>`).join('')}${[400,500,600,700].map(w=>`<text x="${X(w)}" y="58" text-anchor="middle">${w}</text>`).join('')}<text x="${W}" y="58" text-anchor="end">nm</text></svg>
   <p class="note">${tr('Its strongest visible lines as a glowing gas. Each line is a jump from a higher state to a lower one.')}</p>`:''}
   ${r?`<p>${tr('It absorbs light best at {0} nm, jumping to {1}.',dec(r[0]),`<b>${cfgS(r[2])}${r[3]?' '+termH(r[3],r[4]||null):''}</b>`)} ${tr('Oscillator strength: {0}.',dec(r[1]))}</p>`:''}`;
@@ -318,7 +318,7 @@ function wire(e){
 }
 addEventListener('resize',()=>paintCloud());matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintCloud());
 const TAB={spin:'ground',ion:'ground',ie:'ground',blk:'orbitals',exc:'excited',rel:'calc',pol:'calc',eta:'calc'};
-return{fig,wire,eta,unp,gap,contr,blockSub,valence,
+return{wl,fig,wire,eta,unp,gap,contr,blockSub,valence,
   // electrons per shell n, and how many subshells hold electrons
   shells:e=>{const o=fill(e.z),s=[];for(const k in o){const n=+k[0];s[n-1]=(s[n-1]||0)+o[k]}return[...s].map(x=>x||0)},subs:e=>Object.keys(fill(e.z)).length,
   ies:e=>((D.X[e.z]||{}).i||[]).map(v=>v*96.485),ground,termT,BC,eV,
