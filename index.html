@@ -44,7 +44,7 @@ header .made{font-size:14px}
 #bld label{display:flex;flex-direction:column;gap:3px}#bld label.ck{flex-direction:row;align-items:center;gap:6px}#bld input:not([type=checkbox]),#bld select,#bld textarea{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
 #bld fieldset{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:6px}#bld .pv{overflow:auto;padding:16px;background:light-dark(#d9dde3,#2a2f36)}
 #bldS{transform-origin:top left}
-#tour.fig:not(.min){max-height:86vh}body.tdock #tour.fig:not(.min){max-height:max(340px,calc(100vh - var(--ttop,230px) - 12px))}.tfig{display:block;width:100%;margin:16px 0 2px;padding:0;border:0;background:none;color:inherit;cursor:zoom-in;border-radius:8px}.tf{display:block;width:100%;height:auto}.tf text{font:500 12px Figtree,sans-serif}.tf .k{fill:var(--ink)}.tf .d{fill:#dbe2ea}
+#tour.fig:not(.min){max-height:86vh}body.tdock #tour.fig:not(.min){max-height:max(340px,calc(100vh - var(--ttop,230px) - 12px))}.tfig{display:block;width:100%;margin:16px 0 2px;padding:0;border:0;background:none;color:inherit;cursor:zoom-in;border-radius:8px}.tf{display:block;width:100%;height:auto}.tf text{font:500 12px Figtree,sans-serif}.tf .k{fill:var(--ink)}.tf .d{fill:#dbe2ea}.tf .h{paint-order:stroke;stroke:#0b0d12;stroke-width:4px}.tf .g{stroke:var(--line);stroke-width:1.5}.fch.fo button{font-size:13px;background:var(--line);color:var(--ink)}
 #tour.sized:not([hidden]){display:flex;flex-direction:column}#tour.sized>*{flex:none}#tour.sized>.tr{margin-top:auto!important}#tour .tfr{container-type:inline-size}#tour .tfg>p{margin:6px 0}@container(min-width:600px){.tfg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}.tfg>p{margin-top:14px!important}}
 .fch{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fch button{min-width:36px;min-height:32px;padding:0 6px;border-radius:8px;border:2px solid transparent;font:700 14px Figtree,sans-serif;cursor:pointer}.fch button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
 .rz{position:absolute;bottom:0;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);touch-action:none}.rz.l{left:0;cursor:nesw-resize}.rz.r{right:0;cursor:nwse-resize}.rz::after{content:'';position:absolute;bottom:5px;width:11px;height:11px;border:solid currentColor;border-width:0 0 3px 3px;border-radius:0 0 0 4px;left:5px}.rz.r::after{left:auto;right:5px;border-width:0 3px 3px 0;border-radius:0 0 4px 0}.rz:hover{color:#15803d}body.tdock .rz.r{display:none}@media(max-width:700px),(pointer:coarse){.rz{display:none}}
@@ -395,8 +395,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c983f90f"></script>
-<script src="about.js?v=a760999f"></script>
+<script src="hu.js?v=28b95b6a"></script>
+<script src="about.js?v=d5a9b812"></script>
 <script src="isotopes.js?v=e09a173d"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -409,13 +409,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="stories-hu.js?v=3e19bea4"></script>
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
-<script src="quantum-data.js?v=1d03b59e"></script>
+<script src="quantum-data.js?v=91b7e1ba"></script>
 <script src="quantum.js?v=fc5970a2"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
-<script src="tours.js?v=d5aef055"></script>
-<script src="tourfigs.js?v=d565f9f4"></script>
+<script src="tours.js?v=1f1de7b5"></script>
+<script src="tourfigs.js?v=b30fd3fd"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -2048,8 +2048,8 @@ addEventListener('resize',tourPlace);
  c.addEventListener('keydown',ev=>{if(!ev.target.closest('#tourG'))return;const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];
   if(ev.key==='Home'){tourPos=null;tourPlace();ev.preventDefault();return}if(!d)return;ev.preventDefault();const b=c.getBoundingClientRect();tourPos=[(tourPos?tourPos[0]:b.left)+d[0],(tourPos?tourPos[1]:b.top)+d[1]];tourPlace()});}addEventListener('scroll',()=>requestAnimationFrame(tourPlace),{passive:true});
 // a figure in the card (tourfigs.js); a click shows it large
-const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl,sel:()=>sel?{s:E[sel-1].s,name:nm(E[sel-1])}:null,flame:()=>Object.entries(FLAME).filter(([s,f])=>f[2]<3&&flameOK(s)).map(([s,f])=>[s,f[0],nm(E[zOf(s)-1])])}):{},figOf=st=>st&&st.fig&&TF[st.fig]?TF[st.fig]():null;
-const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${esc(f.alt)} ${tr('Enlarge the figure')}">${f.svg}</button>${f.pick?`<div class="fch" role="group" aria-label="${tr('Element in the flame')}">${f.pick.map(([s,c,n])=>`<button type="button" data-fe="${s}" aria-pressed="${s===f.sym}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c};color:${inkOn(c)}">${s}</button>`).join('')}</div>`:''}<p class="tn">${f.note} ${tr('Tap the figure to enlarge it.')}</p>`:'';
+const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl,bc:QU.BC,sel:()=>sel?{s:E[sel-1].s,name:nm(E[sel-1])}:null,flame:()=>Object.entries(FLAME).filter(([s,f])=>f[2]<3&&flameOK(s)).map(([s,f])=>[s,f[0],nm(E[zOf(s)-1])])}):{},figOf=st=>st&&st.fig&&TF[st.fig]?TF[st.fig]():null;
+const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${esc(f.alt)} ${tr('Enlarge the figure')}">${f.svg}</button>${f.pick?`<div class="fch" role="group" aria-label="${tr('Element in the flame')}">${f.pick.map(([s,c,n])=>`<button type="button" data-fe="${s}" aria-pressed="${s===f.sym}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c};color:${inkOn(c)}">${s}</button>`).join('')}</div>`:''}${f.opts?`<div class="fch fo" role="group" aria-label="${tr('Series')}">${f.opts.map(([k,n,c,on])=>`<button type="button" data-fk="${k}" aria-pressed="${on}"${c?` style="background:${c};color:${inkOn(c)}"`:''}>${n}</button>`).join('')}</div>`:''}<p class="tn">${f.note} ${tr('Tap the figure to enlarge it.')}</p>`:'';
 function figZoom(f){
   const d=document.createElement('dialog');d.id='figZ';d.setAttribute('aria-label',f.alt);
   d.innerHTML=`<div tabindex="0">${f.svg}</div><div class="row"><p class="tn">${f.note}</p><button type="button" class="sm" autofocus>${tr('Close')}</button></div>`;
@@ -2075,6 +2075,7 @@ function tourDraw(){
   $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
   const P=$('tourP'),N=$('tourN'),G=$('tourF');c.classList.toggle('fig',!!G);
+  c.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk;figOf(window.TOURS[tour[0]].steps[tour[1]]).set(k);tourDraw();c.querySelector(`[data-fk=${k}]`).focus({preventScroll:true})});
   c.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{const s=b.dataset.fe,y=scrollY;pick(zOf(s));scrollTo(0,y);const n=c.querySelector(`[data-fe=${s}]`);if(n)n.focus({preventScroll:true})});
 if(G)G.onclick=()=>figZoom(figOf(window.TOURS[tour[0]].steps[tour[1]]));
   if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());

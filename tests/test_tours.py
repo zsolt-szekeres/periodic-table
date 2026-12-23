@@ -1,4 +1,6 @@
 """Every guided tour can be walked to the end, each step opens the view it names, and every question has an answer."""
+import re
+
 import pytest
 
 
@@ -343,7 +345,7 @@ def test_a_figure_in_the_card(open_page, lang, width, height):
     page.click('#tourM')
     assert not page.is_visible('#tourF')
     page.click('#tourM')
-    page.click('#tourN')
+    page.evaluate(f'(([i])=>tourGo(i,0))({FIG})')
     assert page.locator('#tourF').count() == 0 and not page.evaluate("document.getElementById('tour').classList.contains('fig')")
 
 
@@ -404,3 +406,39 @@ def test_the_card_can_be_resized(open_page, fig):
     page.evaluate(f'(([i,s])=>tourGo(i,s))({FIG})')
     page.dblclick('#tourG')
     assert page.evaluate("document.body.classList.contains('tdock')&&!document.getElementById('tour').style.width")
+
+
+def test_the_letters_of_the_subshells_come_from_series_of_lines(open_page):
+    page = open_page('', width=1440, height=950)
+    step = "f=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig===f));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.evaluate(step, 'series')
+    page.wait_for_timeout(300)
+    assert '616, 515' in label() and page.locator('[data-fe]').count() == 3
+    page.click('[data-fe=Li]')
+    assert '671' in label() and '610, 460' in label()
+    page.evaluate(step, 'letters')
+    page.wait_for_timeout(300)
+    # every arrow of a series starts from the level whose letter the series gave
+    for k in 'spdf':
+        page.click(f'[data-fk={k}]')
+        jumps = re.findall(r'(\d)([spdf]) → \d[spdf]: (\d+) nm', label())
+        assert jumps and all(j[1] == k for j in jumps), k
+        assert page.get_attribute(f'[data-fk={k}]', 'aria-pressed') == 'true'
+    page.evaluate(step, 'shell3')
+    page.wait_for_timeout(300)
+    assert '3s lies at 496' in label()
+
+
+def test_series_and_levels_fit_each_other(open_page):
+    """The wavelength of a jump follows from the levels in kJ/mol (119627 / difference = nm), and the lines are those of quantum-data.js."""
+    page = open_page('')
+    src = page.evaluate("fetch('tourfigs.js').then(r=>r.text())")
+    lv = {n: int(e) for n, e in re.findall(r"\['(\d[spdf])',(\d+)\]", src)}
+    jumps = re.findall(r"\['(\d[spdf])','(\d[spdf])',(\d+)\]", src)
+    assert len(jumps) == 8
+    for a, b, nm in jumps:
+        assert abs(119627 / (lv[a] - lv[b]) / float(nm) - 1) < 0.012, (a, b, nm)
+    na = page.evaluate('QDATA.S.Na.map(x=>x[0])')
+    for w in (616.1, 515.3, 568.8, 498.3, 466.9, 449.8, 439.3, 589.0):
+        assert any(abs(w - x) < 0.2 for x in na), w

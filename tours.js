@@ -1276,9 +1276,22 @@ window.TOURS=[
     "hu": "A második nyom az izzó atomok fénye. A lángfestésnél a szem egyetlen, kevert színt lát. Sötét helyiségben, kézi spektroszkópon át ugyanaz a láng másképp fest: egy rés és egy prizma színek szerint szétteríti a fényét. A fehér fény folytonos szivárványt adna. A konyhasóval festett láng csak egy vékony sárga vonalat ad 589 nm-nél, a rés képét egyetlen színben: ez egy színképvonal. A vonal helye megadja a fény hullámhosszát nanométerben (nm), a milliméter milliomod részében. Válassz más színes elemet is: mindegyiknek saját mintázata van."
    },
    {
-    "h": "#sodium&view=flame&level=core",
-    "en": "The letters s, p, d and f come from these lines, and the first three are older than the discovery of the electron in 1897. In the 1870s and 1880s George Liveing and James Dewar sorted the spectral lines of the alkali metals into series and called them principal, sharp and diffuse; in 1907 Arno Bergmann found a fourth, which became the fundamental series. When these series were later traced to the electron, their initials became the names of the subshells.",
-    "hu": "Az s, p, d és f betűk ezekből a vonalakból származnak, és az első három régebbi, mint az elektron 1897-es felfedezése. Az 1870-es és 1880-as években George Liveing és James Dewar sorozatokba rendezte az alkálifémek színképvonalait, és ezeket főnek (principal), élesnek (sharp) és elmosódottnak (diffuse) nevezte; 1907-ben Arno Bergmann talált egy negyediket, amelyből az alapsorozat (fundamental) lett. Amikor e sorozatokat később az elektronhoz kötötték, a kezdőbetűik lettek az alhéjak nevei."
+    "h": "#view=blk&level=core",
+    "fig": "series",
+    "en": "In a hotter light source, such as a sodium lamp, weaker lines appear too, and there is an order in them. Between 1872 and 1880 George Liveing and James Dewar described the lines of the alkali metals by their look: the principal ones are the strongest, others are sharp, others diffuse, that is, blurred. Lines of one kind form a series. In 1890 Johannes Rydberg gave a formula for the series: within each, the lines crowd closer and closer towards shorter wavelengths. Lithium, sodium and potassium show the same three series in different places.",
+    "hu": "Forróbb fényforrásban, például nátriumlámpában a gyengébb vonalak is megjelennek, és rend van bennük. 1872 és 1880 között George Liveing és James Dewar a külsejük szerint jellemezte az alkálifémek vonalait: a fő (principal) vonalak a legerősebbek, mások élesek (sharp), megint mások elmosódottak (diffuse). Az egyforma vonalak sorozatot alkotnak. 1890-ben Johannes Rydberg képletet adott a sorozatokra: mindegyikben egyre sűrűbben követik egymást a vonalak a rövidebb hullámhosszak felé. A lítium, a nátrium és a kálium ugyanazt a három sorozatot mutatja, más-más helyen."
+   },
+   {
+    "h": "#view=blk&level=core",
+    "fig": "letters",
+    "en": "What makes a series? Heat or electricity lifts sodium’s single outer electron, and each time it falls back to a lower level, light of one wavelength leaves. The lines of a series start from the same kind of level: the sharp ones from s levels, the principal ones from p, the diffuse ones from d. In 1907 Arno Bergmann found a fourth series, the fundamental, in the infrared; its lines start from f levels. So the initials of four kinds of lines became the names of four kinds of levels, the subshells. Friedrich Hund wrote them as 3s, 3p, 3d in 1927.",
+    "hu": "Mitől lesz egy sorozat? A hő vagy az elektromosság feljebb emeli a nátrium egyetlen külső elektronját, és valahányszor alacsonyabb szintre esik vissza, egyetlen hullámhosszú fény távozik. Egy sorozat vonalai azonos fajta szintről indulnak: az élesek s-, a fők p-, az elmosódottak d-szintről. 1907-ben Arno Bergmann az infravörösben talált egy negyediket, az alapsorozatot (fundamental); ennek vonalai f-szintről indulnak. Így lett négyféle vonal kezdőbetűje négyféle szintnek, az alhéjaknak a neve. A 3s, 3p, 3d írásmódot Friedrich Hund használta 1927-ben."
+   },
+   {
+    "h": "#view=blk&level=core",
+    "fig": "shell3",
+    "en": "The lines also show where the levels lie. In hydrogen, with its single electron, the levels of a shell practically coincide. In sodium the third shell has three separate levels: 3s lies deepest, 3p higher, and 3d almost where hydrogen has it. The reason is the ten inner electrons, which screen the nucleus. An s electron often gets in among them, close to the nucleus, and is held more strongly; a p electron does so less, a d electron hardly at all. So a shell splits into subshells in every atom with more than one electron. Note that 4s lies below 3d.",
+    "hu": "A vonalakból az is kiderül, hol vannak a szintek. Az egyetlen elektront tartalmazó hidrogénben egy héj szintjei gyakorlatilag egybeesnek. A nátrium harmadik héjának három külön szintje van: a 3s a legmélyebb, a 3p magasabb, a 3d pedig majdnem ott van, ahol a hidrogéné. Az ok a tíz belső elektron, amely árnyékolja az atommagot. Az s-elektron gyakran közéjük jut, közel a maghoz, ezért erősebben kötődik; a p-elektron kevésbé, a d-elektron alig. Így minden többelektronos atomban alhéjakra válik szét egy héj. Figyeld meg, hogy a 4s a 3d alatt van."
    },
    {
     "h": "#potassium&view=blk&level=core",
@@ -1333,8 +1346,18 @@ window.TOURS=[
      "hu": "Honnan származnak az s, p, d és f betűk?"
     },
     "a": {
-     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental.",
-     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap)."
+     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental. Each letter marks the kind of level from which the electron falls.",
+     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap). A betű azt a fajta szintet jelöli, ahonnan az elektron visszaesik."
+    }
+   },
+   {
+    "q": {
+     "en": "How does sodium’s light show that the third shell has subshells?",
+     "hu": "Miből látszik a nátrium fényén, hogy a harmadik héjnak alhéjai vannak?"
+    },
+    "a": {
+     "en": "Its lines give three different energies for 3s, 3p and 3d. In hydrogen the three practically coincide.",
+     "hu": "A vonalaiból három különböző energia adódik a 3s-re, a 3p-re és a 3d-re. A hidrogénben a három gyakorlatilag egybeesik."
     }
    }
   ]

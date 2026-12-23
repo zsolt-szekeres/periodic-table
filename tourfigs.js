@@ -1,6 +1,6 @@
 // Figures inside the tour card: a step of tours.js names one with `fig`. Drawn as SVG, in the language of the page.
-// Used by index.html: const TF=window.TOURFIGS({tr,wl,sel,flame}); TF.spectrum() gives {svg, alt, note, pick}
-//   sel(): the chosen element {s, name} or null; flame(): the elements of the flame view, [[symbol, colour, name]]
+// Used by index.html: const TF=window.TOURFIGS({tr,wl,sel,flame,bc}); TF.spectrum() gives {svg, alt, note, pick}
+//   sel(): the chosen element {s, name} or null; flame(): the elements of the flame view, [[symbol, colour, name]]; bc: the colours of s, p, d, f
 window.TOURFIGS=A=>{
 const{tr,wl}=A;
 // Light of coloured flames, in nm : strength within one emitter (100 = its strongest).
@@ -42,5 +42,58 @@ function spectrum(){
   return{svg,sym:c.s,note:what+(ok&&c.s!=='Na'?' '+tr('In a real flame a trace of sodium nearly always adds its yellow line.'):'')+' '+tr('Sketch; strengths are approximate.'),
     alt:tr('A coloured flame above a Bunsen burner is viewed through a hand-held spectroscope, in which a narrow slit and a prism spread the light by colour. Below, what is seen: white light as an unbroken rainbow, and the light of the flame as separate lines or bands.')+' '+c.name+(ok?': '+[...ls].sort((a,b)=>b[1]-a[1]).slice(0,4).map(l=>Math.round(l[0])).join(', ')+' nm.':'.'),pick:A.flame()};
 }
-return{spectrum};
+// ----- the spectral series of the alkali metals. Lines in nm: NIST; the assignment to series agrees with the Rydberg formula. First lines of potassium's sharp and diffuse series (near 1250 and 1170 nm) lie off the scale
+const SER={Li:{p:[670.8,323.3,274.1,256.2],s:[812.6,497.2,427.3,398.5],d:[610.4,460.3,413.3,391.5]},
+  Na:{p:[589,589.6,330.2,285.3,268],s:[616.1,515.3,475.2,454.5,442.3],d:[819.5,568.8,498.3,466.9,449.8,439.3]},
+  K:{p:[766.5,769.9,404.4,344.6,321.7],s:[693.9,580.2,534,509.9],d:[696.5,583.2,536,511.2]}};
+const SN={p:'principal',s:'sharp',d:'diffuse',f:'fundamental'},C=k=>A.bc[k],DK='#0b0d12',GR='#aab4c2',vis=w=>w>=380&&w<=780;
+const out=(svg,x)=>({svg:`<svg class="tf" ${svg}</svg>`,...x});
+function series(){
+  const c=A.sel(),el=c&&SER[c.s]?c:{s:'Na',name:tr('sodium')},S=SER[el.s],W=354,L=78,R=348,X=w=>L+(w-250)/600*(R-L),F=n=>n.toFixed(1);
+  const ln=(w,i,k,y)=>{const o=Math.max(.4,1-.14*i),st=vis(w)?wl(w):GR,d=`M${F(X(w))} ${y+2}v24`;return k==='d'?`<path d="${d}" stroke="${st}" stroke-width="6" stroke-opacity="${F(o*.4)}"/><path d="${d}" stroke="${st}" stroke-width="2.4" stroke-opacity="${(o*.8).toFixed(2)}"/>`:`<path d="${d}" stroke="${st}" stroke-width="${k==='p'?2.4:1.3}" stroke-opacity="${o.toFixed(2)}"/>`};
+  const row=(y,n,ks,col)=>`<text x="${L-6}" y="${y+18}" text-anchor="end" class="k">${n}</text><rect x="${L}" y="${y}" width="${R-L}" height="28" rx="4" fill="${DK}"/>${col?`<rect x="${L}" y="${y}" width="4" height="28" fill="${col}"/>`:''}${ks.map(k=>S[k].map((w,i)=>ln(w,i,k,y)).join('')).join('')}`;
+  const v0=X(380),v1=X(780);
+  return out(`viewBox="0 0 ${W} 196" aria-hidden="true" focusable="false"><text x="${F((L+v0)/2)}" y="14" text-anchor="middle" class="k">${tr('UV')}</text><text x="${F((v0+v1)/2)}" y="14" text-anchor="middle" class="k">${tr('visible light')}</text><text x="${F((v1+R)/2)}" y="14" text-anchor="middle" class="k">${tr('IR')}</text>
+  <path d="M${F(v0)} 4V174M${F(v1)} 4V174" class="g"/>
+  ${row(22,tr('all lines'),['d','s','p'])}${row(66,tr('principal'),['p'],C('p'))}${row(100,tr('sharp'),['s'],C('s'))}${row(134,tr('diffuse'),['d'],C('d'))}
+  ${[300,400,500,600,700,800].map(w=>`<text x="${F(X(w))}" y="182" text-anchor="middle" class="k">${w}</text>`).join('')}<text x="${L-6}" y="182" text-anchor="end" class="k">nm</text>`,
+  {sym:el.s,pick:A.flame().filter(f=>SER[f[0]]),note:tr('Lines of {0}: NIST. Ultraviolet and infrared lines are drawn in grey; strengths are only indicated.',el.name),
+   alt:tr('The spectral lines of {0} together, and below them sorted into three series. In each series the lines crowd closer towards shorter wavelengths.',el.name)+' '+['p','s','d'].map(k=>tr(SN[k])+': '+S[k].map(w=>Math.round(w)).join(', ')+' nm').join('; ')+'.'});
+}
+// energy levels of the outer electron of sodium above its ground state, in kJ/mol of atoms, from the NIST levels
+const LV={s:[['3s',0],['4s',308],['5s',397],['6s',435]],p:[['3p',203],['4p',362],['5p',419]],d:[['3d',349],['4d',413],['5d',443]],f:[['4f',414]]};
+const JMP={p:[['3p','3s',589],['4p','3s',330]],s:[['5s','3p',616],['6s','3p',515]],d:[['3d','3p',819],['4d','3p',569],['5d','3p',498]],f:[['4f','3d',1847]]};
+// where each arrow leaves and lands on its level (0 to 36), and where its label stands: share of the way, then a shift
+const AT={all:{p:[[18,18,.5,0,0]],s:[[18,9,.68,-6,0]],d:[[18,27,.5,0,0]],f:[[18,22,.5,18,20]]},p:[[32,30,.5,30,0],[4,6,.45,-27,0]],s:[[32,28,.32,28,0],[4,6,.8,-28,0]],d:[[33,32,.4,30,8],[18,18,.45,0,0],[3,4,.62,-28,0]],f:[[18,22,.5,18,20]]};
+let ser='all';
+function letters(){
+  const W=354,XC={s:34,p:122,d:212,f:296},y=e=>40+(496-e)/496*196,F=n=>n.toFixed(1),E={};for(const k in LV)for(const[n,e]of LV[k])E[n]=[XC[k],y(e)];
+  const J=ser==='all'?['p','s','d','f'].map(k=>[k,JMP[k][k==='d'?1:0]]):JMP[ser].map(j=>[ser,j]);
+  const ar=([k,[a,b,w]],i)=>{const[x1,y1]=E[a],[x2,y2]=E[b],[o1,o2,t,lx,ly]=ser==='all'?AT.all[k][0]:AT[k][i],X1=x1+o1,X2=x2+o2,dx=X2-X1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,ex=X2-ux*2,ey=y2-uy*2;
+    return`<path d="M${F(X1)} ${F(y1+1)}L${F(ex-ux*6)} ${F(ey-uy*6)}" stroke="${C(k)}" stroke-width="2.4"/><path d="M${F(ex)} ${F(ey)}L${F(ex-ux*9-uy*4.5)} ${F(ey-uy*9+ux*4.5)}L${F(ex-ux*9+uy*4.5)} ${F(ey-uy*9-ux*4.5)}Z" fill="${C(k)}"/><text x="${F(X1+dx*t+lx)}" y="${F(y1+dy*t+4+ly)}" text-anchor="middle" class="d h">${w} nm</text>`};
+  const on=ser==='all'?tr('all four'):tr(SN[ser]);
+  return out(`viewBox="0 0 ${W} 250" aria-hidden="true" focusable="false"><rect width="${W}" height="250" rx="8" fill="${DK}"/>
+  ${Object.keys(XC).map(k=>`<text x="${XC[k]+18}" y="18" text-anchor="middle" style="fill:${C(k)};font-weight:800;font-size:15px">${k}</text>`).join('')}
+  <path d="M12 40H342" stroke="${GR}" stroke-dasharray="4 4"/><text x="342" y="34" text-anchor="end" class="d">${tr('{0} kJ/mol: the electron leaves',496)}</text>
+  ${Object.entries(LV).map(([k,l])=>l.map(([n,e])=>`<path d="M${XC[k]} ${F(y(e))}h36" stroke="${C(k)}" stroke-width="3"/><text x="${XC[k]+40}" y="${F(y(e)+4)}" class="d">${n}</text>`).join('')).join('')}
+  ${J.map(ar).join('')}<text x="100" y="${F(y(0)+4)}" class="d">${tr('ground state')}</text>`,
+  {opts:['all','s','p','d','f'].map(k=>[k,k==='all'?tr('all four'):tr(SN[k]),k==='all'?'':C(k),k===ser]),set:k=>{ser=k},
+   note:tr('The energy levels of sodium’s outer electron (NIST). An arrow is a fall of the electron, with the wavelength of its light.')+(ser==='all'?' '+tr('One line of each series is shown.'):''),
+   alt:tr('Energy levels of sodium’s outer electron in four columns, s, p, d and f. Series shown: {0}.',on)+' '+J.map(([,j])=>`${j[0]} → ${j[1]}: ${j[2]} nm`).join('; ')+'.'});
+}
+// energy needed to free the electron, kJ/mol: hydrogen 1312/n², sodium 496 less the level above
+function shell3(){
+  const W=354,y=b=>38+b*.385,F=n=>n.toFixed(1),lev=(x,b,k,t,on)=>`<path d="M${x} ${F(y(b))}h30" stroke="${on?C(k):GR}" stroke-width="${on?4:2}" stroke-opacity="${on?1:.6}"/>${t?`<text x="${x+34}" y="${F(y(b)+4)}" class="d h"${on?' style="font-weight:800"':''}>${t}</text>`:''}`;
+  const H=[52,86,120],N=[206,254,302];
+  return out(`viewBox="0 0 ${W} 250" aria-hidden="true" focusable="false"><rect width="${W}" height="250" rx="8" fill="${DK}"/>
+  <text x="101" y="16" text-anchor="middle" class="d" style="font-weight:800">${tr('hydrogen')}</text><text x="270" y="16" text-anchor="middle" class="d" style="font-weight:800">${tr('sodium')}</text>
+  ${[0,200,400].map(b=>`<path d="M44 ${F(y(b))}H346" stroke="${GR}" stroke-opacity=".25"/><text x="38" y="${F(y(b)+4)}" text-anchor="end" class="d">${b}</text>`).join('')}
+  <path d="M150 ${F(y(146))}H302" stroke="${C('d')}" stroke-dasharray="3 4" stroke-opacity=".8"/>
+  ${lev(H[0],328,'s','',0)}${lev(H[1],328,'p',tr('shell {0}',2),0)}${['s','p','d'].map((k,i)=>lev(H[i],146,k,i===2?tr('shell {0}',3):'',1)+lev(H[i],82,k,i===2?tr('shell {0}',4):'',0)).join('')}
+  ${lev(N[0],188,'s','4s',0)}${lev(N[1],134,'p','4p',0)}${lev(N[2],83,'d','4d',0)}${lev(N[0],496,'s','3s',1)}${lev(N[1],293,'p','3p',1)}${lev(N[2],147,'d','3d',1)}
+  <text x="8" y="${F(y(480))}" class="d">kJ/mol</text>`,
+  {note:tr('The energy needed to free the electron from each level, from measured levels (NIST). Hydrogen’s first shell lies far below, at 1312 kJ/mol.'),
+   alt:tr('Two sets of energy levels. In hydrogen the s, p and d levels of the third shell lie at the same height, 146 kJ/mol below freedom. In sodium 3s lies at 496, 3p at 293 and 3d at 147 kJ/mol; 4s, at 188, is below 3d.')});
+}
+return{spectrum,series,letters,shell3};
 };
