@@ -2539,6 +2539,145 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The carbon group: from diamond to lead",
+  "hu": "A széncsoport: a gyémánttól az ólomig",
+  "pre": [
+   "Chemical bonds",
+   "The boron group: from +3 to +1"
+  ],
+  "steps": [
+   {
+    "h": "#carbon&view=cat&level=core",
+    "en": "Group 14 has a nonmetal at the top and metals at the bottom. Carbon is followed by silicon and germanium, two metalloids, then by tin and lead, two metals, and by flerovium, of which only a few atoms have been made.[1] All have four outer electrons, exactly half of eight. Giving away four or taking up four would both cost much energy, so sharing suits them best: the lighter members usually form four covalent bonds. The metallic character grows downwards,[2] and lead behaves quite differently from carbon.",
+    "hu": "A 14. csoport tetején nemfém áll, az alján fémek. A szenet a szilícium és a germánium követi, két félfém, aztán az ón és az ólom, két fém, végül a fleróvium, amelyből csak néhány atomot állítottak elő.[1] Mindnek négy külső elektronja van, éppen a nyolc fele. Négyet leadni vagy négyet felvenni is sok energiába kerülne, ezért az osztozás illik hozzájuk a legjobban: a könnyebb tagok rendszerint négy kovalens kötést alakítanak ki. Lefelé nő a fémes jelleg,[2] és az ólom már egészen másképp viselkedik, mint a szén.",
+    "src": [
+     "https://periodic-table.rsc.org/element/114/flerovium",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.2:_The_Elements_of_Group_14"
+    ]
+   },
+   {
+    "h": "#view=mp&level=core",
+    "en": "Compare the five. In diamond, silicon and germanium every atom is bound to four neighbours, and the whole crystal is one network.[1] The larger the atoms, the longer and weaker the bonds, so the temperature needed to break the network falls. White tin and lead are ordinary metals and melt easily. Now choose the energy gap. It tells how much energy frees an electron from a bond. It is large in diamond, small in silicon and germanium, and about zero in grey tin.[2] Diamond therefore insulates, silicon and germanium are semiconductors.",
+    "hu": "Hasonlítsd össze az ötöt. A gyémántban, a szilíciumban és a germániumban minden atom négy szomszédhoz kötődik, és az egész kristály egyetlen háló.[1] Minél nagyobbak az atomok, annál hosszabbak és gyengébbek a kötések, ezért egyre alacsonyabb hőmérséklet is elég a háló felbontásához. A fehér ón és az ólom közönséges fém, könnyen olvad. Most válaszd az energiarést. Ez azt mutatja, mennyi energia szabadít ki egy elektront a kötésből. A gyémántban nagy, a szilíciumban és a germániumban kicsi, a szürke ónban kb. nulla.[2] A gyémánt ezért szigetel, a szilícium és a germánium félvezető.",
+    "fig": "carbontrend",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/group4/properties.html",
+     "https://chem.libretexts.org/Courses/CSU_San_Bernardino/CHEM_4300%3A_Inorganic_Chemistry_(Mink)/11%3A_Electronic_Properties_of_Materials_-_Superconductors_and_Semiconductors/11.05%3A_Semiconductors-_Band_Gaps_Colors_Conductivity_and_Doping"
+    ]
+   },
+   {
+    "h": "#view=lewis&level=core",
+    "en": "Why is life built on carbon and not on silicon? One reason is the strength of the bonds. Carbon atoms bind each other about as strongly as they bind oxygen. So long chains and rings of carbon last, even in air, unless they are ignited. Silicon binds oxygen about twice as strongly as another silicon atom.[1] Chains of silicon atoms are therefore reactive, and in nature silicon is found bound to oxygen, in sand and rocks.[2] In silicones, too, silicon and oxygen take turns in the chain, with groups of carbon and hydrogen at the sides.[2]",
+    "hu": "Miért a szénre épül az élet, és miért nem a szilíciumra? Az egyik ok a kötések erőssége. A szénatomok egymást nagyjából olyan erősen kötik, mint az oxigént. A hosszú szénláncok és -gyűrűk ezért levegőn is megmaradnak, hacsak meg nem gyújtják őket. A szilícium az oxigént kb. kétszer olyan erősen köti, mint egy másik szilíciumatomot.[1] A szilíciumatomokból álló láncok ezért reakcióképesek, a természetben pedig a szilícium oxigénhez kötve fordul elő, homokban és kőzetekben.[2] A szilikonok láncában is szilícium és oxigén váltakozik, oldalt szénből és hidrogénből álló csoportokkal.[2]",
+    "fig": "carbonds",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/07:_Group_14/7.09:_Comparison_Between_Silicon_and_Carbon",
+     "https://periodic-table.rsc.org/element/14/silicon"
+    ]
+   },
+   {
+    "h": "#view=oxa&level=core",
+    "en": "Two oxides with the same kind of formula: CO₂ is a gas that you breathe out, SiO₂ is quartz, the hard grain of sand. The small carbon atom comes close enough to oxygen for double bonds, so three atoms make a finished molecule. The larger silicon atom forms only single bonds with oxygen, four of them, and so a network without an end grows.[1] Choose each of the two. The oxides also show the way from nonmetal to metal: those of carbon and silicon are weakly acidic, those of germanium, tin and lead amphoteric.[1]",
+    "hu": "Két oxid azonos típusú képlettel: a CO₂ gáz, ezt lélegzed ki, a SiO₂ pedig kvarc, a kemény homokszem. A kicsi szénatom elég közel kerül az oxigénhez a kettős kötésekhez, így három atomból kész molekula lesz. A nagyobb szilíciumatom az oxigénnel csak egyszeres kötéseket alakít ki, négyet, és így végtelen háló épül fel.[1] Válaszd ki mindkettőt. Az oxidok is mutatják az utat a nemfémtől a fémig: a széné és a szilíciumé gyengén savas, a germániumé, az óné és az ólomé amfoter.[1]",
+    "fig": "dioxides",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/group4/oxides.html"
+    ]
+   },
+   {
+    "h": "#view=cond&level=core",
+    "en": "Computer chips rest on a small trick, usually with silicon. Pure silicon conducts poorly, because nearly all its outer electrons sit in bonds. Put in a very few atoms of phosphorus, which has one electron more, and there are electrons that can move.[1] Boron, the neighbour with one electron fewer, leaves holes instead.[2] As little as one foreign atom in a million changes the conductivity greatly.[1] Where the two kinds of silicon meet, current flows easily in one direction only; diodes, transistors and solar cells are built on such borders. Choose what is added.",
+    "hu": "A számítógépek chipjei egy apró fogáson alapulnak, amelyhez rendszerint szilíciumot használnak. A tiszta szilícium rosszul vezet, mert szinte minden külső elektronja kötésben van. Ha nagyon kevés foszforatomot tesznek bele, amelynek eggyel több elektronja van, lesznek mozgékony elektronok.[1] A bór, az eggyel kevesebb elektronú szomszéd, ehelyett lyukakat hagy.[2] Már milliónként egy idegen atom is nagyon megváltoztatja a vezetést.[1] Ahol a kétféle szilícium találkozik, az áram csak az egyik irányban folyik könnyen; ilyen határokra épülnek a diódák, a tranzisztorok és a napelemek. Válaszd ki, mit adunk hozzá.",
+    "fig": "doping",
+    "src": [
+     "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_II/22%3A_Introduction_to_Semiconductors/22.4%3A_Intrinsic_and_Extrinsic_Semiconductors",
+     "https://periodic-table.rsc.org/element/14/silicon"
+    ]
+   },
+   {
+    "h": "#tin&view=ltype&level=core",
+    "en": "Germanium was missing when Mendeleev drew his table. He left a gap below silicon and predicted a density of about 5.5 g/cm³; Clemens Winkler found the element in 1886,[1] and its density is 5.3. Tin has been with us far longer. A little tin makes copper harder and easier to melt: this is bronze, which gave a whole age its name.[2] Tin cans are really steel with a thin coat of tin against corrosion.[2] Tin stands on the border between metal and nonmetal. Below about 13 °C its grey form is the stable one, a brittle powder with the structure of diamond, though the change is very slow.[2]",
+    "hu": "A germánium még hiányzott, amikor Mengyelejev megrajzolta a táblázatát. Üres helyet hagyott a szilícium alatt, és kb. 5,5 g/cm³ sűrűséget jósolt; Clemens Winkler 1886-ban találta meg az elemet,[1] a sűrűsége 5,3. Az ón sokkal régebben velünk van. Egy kevés ón keményebbé és könnyebben olvadóvá teszi a rezet: ez a bronz, amely egy egész kornak adott nevet.[2] A konzervdoboz valójában acél, vékony ónréteggel a korrózió ellen.[2] Az ón a fémek és a nemfémek határán áll. Kb. 13 °C alatt a szürke formája a stabil, egy gyémántszerkezetű, rideg por, bár az átalakulás nagyon lassú.[2]",
+    "src": [
+     "https://periodic-table.rsc.org/element/32/germanium",
+     "https://periodic-table.rsc.org/element/50/tin"
+    ]
+   },
+   {
+    "h": "#lead&view=ox&level=core",
+    "en": "As in the boron group, the heavy members like to keep two of their electrons. For carbon and silicon +4 is the most stable positive state; in tin compounds +4 is still more stable but +2 is common; for lead +2 is the rule.[1] So tin(II) and lead(IV) are not at rest. Tin(II) gives electrons, it is a reducing agent. Lead(IV) oxide, PbO₂, takes them, and even sets chlorine free from concentrated hydrochloric acid.[1] The lead battery of a car uses this: lead and PbO₂ both turn into lead(II) sulfate, and charging drives them back.",
+    "hu": "A bórcsoporthoz hasonlóan a nehéz tagok itt is szívesen megtartják két elektronjukat. A szénnél és a szilíciumnál a +4 a legstabilabb pozitív állapot; az ónvegyületekben még mindig a +4 a stabilabb, de a +2 is gyakori; az ólomnál a +2 a szabály.[1] Az ón(II) és az ólom(IV) tehát nincs nyugalomban. Az ón(II) elektront ad, vagyis redukálószer. Az ólom(IV)-oxid, PbO₂, elektront vesz el, és még a tömény sósavból is klórt szabadít fel.[1] Az autók ólomakkumulátora ezt használja ki: az ólom és a PbO₂ is ólom(II)-szulfáttá alakul, a töltés pedig visszahajtja őket.",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/group4/oxstates.html"
+    ]
+   },
+   {
+    "h": "#lead&view=haz&level=core",
+    "en": "Lead is soft, easily worked and lasts long, so the Romans already made water pipes of it.[1] But it is poisonous. It is stored in the bones and harms the brain, above all in children, and no safe amount is known.[2] In the 20th century a lead compound was added to petrol so that engines would run more smoothly, and exhaust gas spread the metal all over the world. The last country stopped selling such petrol in 2021.[3] Lead is still used in car batteries and against radiation.[1] Old paint and old pipes can still contain it.",
+    "hu": "Az ólom puha, könnyen megmunkálható és tartós, ezért már a rómaiak is készítettek belőle vízvezetéket.[1] Csakhogy mérgező. A csontokban raktározódik, és károsítja az agyat, különösen a gyerekekét; biztonságos mennyiséget nem ismerünk.[2] A 20. században ólomvegyületet kevertek a benzinbe, hogy a motorok simábban járjanak, és a kipufogógáz az egész világon szétszórta a fémet. Az utolsó ország 2021-ben hagyta abba az ilyen benzin árusítását.[3] Az ólmot ma is használják autóakkumulátorban és sugárzás ellen.[1] Régi festékben és régi csövekben még ma is előfordulhat.",
+    "src": [
+     "https://periodic-table.rsc.org/element/82/lead",
+     "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health",
+     "https://www.unep.org/news-and-stories/story/inside-20-year-campaign-rid-world-leaded-fuel-0"
+    ]
+   },
+   {
+    "h": "#carbon&view=life&level=core",
+    "en": "One family, two worlds. Carbon is the framework of living things. Plants take it from the carbon dioxide of the air, and through food it reaches your proteins and your DNA.[1] Silicon is the framework of the ground: after oxygen it is the most abundant element in the Earth’s crust, more than a quarter of its mass.[2] We take from both. From sand we make glass and chips; by burning coal, oil and gas we return old carbon to the air. Its carbon dioxide content is now about half as high again as before the Industrial Revolution, and this warms the climate.[3]",
+    "hu": "Egy család, két világ. A szén az élőlények váza. A növények a levegő szén-dioxidjából veszik fel, és a táplálékkal jut el a fehérjéidbe és a DNS-edbe.[1] A szilícium a talaj és a kőzetek váza: az oxigén után a földkéreg leggyakoribb eleme, a tömegének több mint negyede.[2] Mindkettőből merítünk. Homokból üveget és chipet készítünk; a kőszén, a kőolaj és a földgáz elégetésével pedig régi szenet juttatunk vissza a levegőbe. A levegő szén-dioxid-tartalma ma kb. másfélszerese az ipari forradalom előttinek, és ez melegíti az éghajlatot.[3]",
+    "src": [
+     "https://periodic-table.rsc.org/element/6/carbon",
+     "https://periodic-table.rsc.org/element/14/silicon",
+     "https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is carbon dioxide a gas and silicon dioxide a hard solid?",
+     "hu": "Miért gáz a szén-dioxid, és miért kemény szilárd anyag a szilícium-dioxid?"
+    },
+    "a": {
+     "en": "Carbon forms double bonds with oxygen, which gives small separate molecules. Silicon forms four single bonds, and these link all atoms into one network.",
+     "hu": "A szén kettős kötéseket alakít ki az oxigénnel, így kis, különálló molekulák jönnek létre. A szilícium négy egyszeres kötést alakít ki, és ezek az összes atomot egyetlen hálóba kapcsolják."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does a trace of phosphorus make silicon conduct better?",
+     "hu": "Miért vezet jobban a szilícium egy kevés foszfortól?"
+    },
+    "a": {
+     "en": "Phosphorus has five outer electrons. Four go into bonds, and the fifth can move through the crystal.",
+     "hu": "A foszfornak öt külső elektronja van. Négy kötésbe kerül, az ötödik pedig el tud mozdulni a kristályban."
+    }
+   },
+   {
+    "q": {
+     "en": "Which oxidation state is most stable for silicon, and which for lead?",
+     "hu": "Melyik oxidációs szám a legstabilabb a szilíciumnál, és melyik az ólomnál?"
+    },
+    "a": {
+     "en": "+4 for silicon, +2 for lead. That is why PbO₂ is a strong oxidising agent.",
+     "hu": "A szilíciumnál a +4, az ólomnál a +2. Ezért erős oxidálószer a PbO₂."
+    }
+   },
+   {
+    "q": {
+     "en": "What makes long chains of carbon more durable than chains of silicon?",
+     "hu": "Mitől tartósabbak a hosszú szénláncok, mint a szilíciumláncok?"
+    },
+    "a": {
+     "en": "The C–C bond is much stronger than the Si–Si bond and nearly as strong as C–O. Silicon binds oxygen far more strongly than itself.",
+     "hu": "A C–C kötés sokkal erősebb, mint a Si–Si, és majdnem olyan erős, mint a C–O. A szilícium az oxigént jóval erősebben köti, mint önmagát."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",

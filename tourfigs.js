@@ -269,5 +269,51 @@ function amphoter(){
   {opts:Object.entries(AM).map(([k,x])=>[k,tr(x[0]),'',k===amp]),set:k=>{amp=k},note:tr(v[3])+' '+v[1]+'; '+v[2]+'.',
    alt:tr('Three test tubes: a clear solution of aluminium ions, a white solid of aluminium hydroxide, and a clear solution of aluminate ions. Added: {0}.',a?'H⁺':'OH⁻')+' '+v[1]+'; '+v[2]+'.'});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter};
+// ----- the carbon group. Melting point in °C (carbon turns to vapour) and density in g/cm³: the values of the page; band gap in kJ/mol, converted from eV (5.4, 1.1, 0.7 and 0): source in about.js
+const CK=[['C',3825,2.27,520],['Si',1414,2.33,110],['Ge',938.3,5.32,70],['Sn',231.9,7.29,0],['Pb',327.5,11.34,null]];
+const CT={mp:[1,4100,[0,2000,4000],'Melting point','°C','The first three have a network of covalent bonds, tin and lead are metals. Carbon does not melt at normal pressure: at this temperature it turns to vapour.'],
+ d:[2,12.2,[0,5,10],'Density','g/cm³','Carbon is shown as graphite; diamond has 3.5 g/cm³.'],
+ gap:[3,560,[0,250,500],'Energy gap','kJ/mol','The energy that frees an electron from the bonds of the crystal, per mole. Carbon is shown as diamond, tin as grey tin. Lead is a metal: it has no gap.']};
+const CB=[['C–C',346,'#8b93a1'],['C–O',358,'#e2705c'],['Si–Si',222,'#8b93a1'],['Si–O',462,'#e2705c']];
+let cat='mp',cox='C',dop='pure';
+function carbontrend(){
+  const[i,m,ts,,u,note]=CT[cat],Y=v=>150-v/m*122,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>r[i]==null?tr('metal'):A.num(cat==='d'?r[i].toFixed(2):Math.round(r[i])),col=k=>k?k<3?'#7fd6c8':'#8fd98a':'#8fc1ff';
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
+  ${CK.map((r,k)=>`${r[i]==null?'':`<rect x="${x(k)-19}" y="${F(Math.min(148,Y(r[i])))}" width="38" height="${F(Math.max(2,150-Y(r[i])))}" rx="3" fill="${col(k)}"/>`}<text x="${x(k)}" y="${F(Math.min(148,Y(r[i]||0))-6)}" text-anchor="middle" class="k" style="font-weight:800">${v(r)}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}`,
+  {opts:Object.entries(CT).map(([k,a])=>[k,tr(a[3]),'',k===cat]),set:k=>{cat=k},note:tr(note),alt:tr(CT[cat][3])+', '+u+': '+CK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+}
+function carbonds(){
+  const F=n=>n.toFixed(1),at=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${t}</text>`;
+  const chain=(x0,a,b,ca,cb)=>`<path d="M${x0-16} 40H${x0+146}" stroke="var(--ink)" stroke-width="3"/>${[0,1,2,3].map(i=>at(x0+5+i*40,40,i%2?b:a,i%2?cb:ca)).join('')}`;
+  return out(`viewBox="0 0 354 214" aria-hidden="true" focusable="false">${chain(28,'C','C','#c3c8d0','#c3c8d0')}${chain(204,'Si','O','#d9c9a0','#ff9d8f')}
+  <text x="4" y="86" class="k">kJ/mol</text>${CB.map(([n,v,c],i)=>{const x=60+i*78,h=v/462*88;return`<rect x="${x-22}" y="${F(192-h)}" width="44" height="${F(h)}" rx="3" fill="${c}"/><text x="${x}" y="${F(186-h)}" text-anchor="middle" class="k" style="font-weight:800">${v}</text><text x="${x}" y="208" text-anchor="middle" class="k" style="font-weight:800">${n}</text>`}).join('')}`,
+  {note:tr('Above: the chains the two elements prefer; the other bonds of the atoms are not drawn. Below: the average strength of their single bonds.'),alt:tr('A chain of carbon atoms, and a chain in which silicon and oxygen take turns. Strength of the single bonds, kJ/mol:')+' '+CB.map(([n,v])=>n+' '+v).join('; ')+'.'});
+}
+function dioxides(){
+  const c=cox==='C',O=(x,y,r=10)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ff9d8f" stroke="#0004"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-weight:800;font-size:11px;fill:#111">O</text>`,X=(x,y,t,f)=>`<circle cx="${x}" cy="${y}" r="13" fill="${f}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${t}</text>`;
+  let g='';
+  if(c)for(const[x,y,a]of[[70,42,-18],[182,30,12],[290,52,-32],[104,108,34],[203,98,-8],[300,132,22]]){const r=a*Math.PI/180,dx=Math.cos(r)*34,dy=Math.sin(r)*34,nx=-Math.sin(r)*3.4,ny=Math.cos(r)*3.4,F=n=>n.toFixed(1);
+    g+=[1,-1].map(s=>`<path d="M${F(x-dx+s*nx)} ${F(y-dy+s*ny)}L${F(x+dx+s*nx)} ${F(y+dy+s*ny)}" stroke="var(--ink)" stroke-width="2.4"/>`).join('')+O(F(x-dx),+F(y-dy))+O(F(x+dx),+F(y+dy))+X(x,y,'C','#c3c8d0')}
+  else{const xs=[62,139,216,293],ys=[24,82,140];
+    g+=ys.map(y=>`<path d="M24 ${y}H331" stroke="var(--ink)" stroke-width="2.4"/>`).join('')+xs.map(x=>`<path d="M${x} 4V160" stroke="var(--ink)" stroke-width="2.4"/>`).join('');
+    for(const y of ys)for(const x of[...xs.slice(0,3).map(x=>x+38.5)])g+=O(x,y);for(const x of xs)for(const y of[53,111])g+=O(x,y);for(const y of ys)for(const x of xs)g+=X(x,y,'Si','#d9c9a0')}
+  return out(`viewBox="0 0 354 164" aria-hidden="true" focusable="false">${g}`,
+  {opts:[['C','CO₂','',c],['Si','SiO₂','',!c]],set:k=>{cox=k},
+   note:tr(c?'Carbon dioxide: small separate molecules with double bonds. They hardly hold on to each other, so it is a gas.':'Silicon dioxide, quartz: single bonds in every direction, without an end. The sketch is flat; the real network fills space.'),
+   alt:tr(c?'Six separate molecules of carbon dioxide, each a carbon atom between two oxygen atoms with double bonds.':'A network in which each silicon atom is bound to four oxygen atoms and each oxygen atom to two silicon atoms.')});
+}
+const DP={pure:['Si','Pure silicon: each of the four outer electrons of an atom takes part in a bond. Hardly any is free to move.'],
+ P:['+ P','Phosphorus has five outer electrons. Four go into bonds, the fifth is held only loosely and can carry a current.'],
+ B:['+ B','Boron has three outer electrons, so one bond lacks an electron. Neighbouring electrons can step into this hole, and so the hole moves on.']};
+function doping(){
+  const xs=[57,137,217,297],ys=[28,84,140],e=(x,y,f='var(--ink)')=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${f}"/>`,mid=(x,y)=>x===137&&y===84;let g='';
+  for(const y of ys)for(const x of xs.slice(0,3))g+=dop==='B'&&mid(x,y)?e(x+46,y)+`<circle cx="${x+32}" cy="${y}" r="5" fill="none" stroke="#c2410c" stroke-width="2.2"/>`:e(x+34,y)+e(x+46,y);
+  for(const x of xs)for(const y of ys.slice(0,2))g+=e(x,y+23)+e(x,y+33);
+  for(const y of ys)for(const x of xs){const m=mid(x,y)&&dop!=='pure';g+=`<circle cx="${x}" cy="${y}" r="14" fill="${m?dop==='P'?'#ffd36b':'#ffc9a3':'#d9c9a0'}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${m?dop:'Si'}</text>`}
+  if(dop==='P')g+=`<circle cx="161" cy="108" r="5.4" fill="#15803d"/><path d="M168 111q12 6 22 0" fill="none" stroke="#15803d" stroke-width="2.2"/><path d="M196 107l-9 -1 4 9Z" fill="#15803d"/>`;
+  return out(`viewBox="0 0 354 168" aria-hidden="true" focusable="false">${g}`,
+  {opts:Object.entries(DP).map(([k,v])=>[k,v[0],'',k===dop]),set:k=>{dop=k},note:tr(DP[dop][1])+' '+tr('Two dots are the shared pair of a bond. In reality there is only about one foreign atom among thousands or millions.'),
+   alt:tr('A flat sketch of a silicon crystal.')+' '+tr(DP[dop][1])});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping};
 };
