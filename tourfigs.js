@@ -145,6 +145,8 @@ function road(){
    alt:tr('A ladder of the oxidation states of sulfur: H₂S at −2, S at 0, SO₂ at +4, SO₃ and H₂SO₄ at +6. Shown: {0}.',tr(w[1]))+' '+w[2]});
 }
 // ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
+// the view of the table that shows what a button of a trend figure names
+const VIEW={mp:'mp',d:'dens',ie:'ie',gap:'cond'};
 const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
 const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
  d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
@@ -155,7 +157,7 @@ function alktrend(){
   return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${Y(t)}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
   ${AK.map((r,k)=>`<rect x="${x(k)-19}" y="${F(Y(r[i]))}" width="38" height="${F(150-Y(r[i]))}" rx="3" fill="#ff8b73"/><text x="${x(k)}" y="${F(akt==='d'&&r[0]==='K'?Y(r[i])+15:Y(r[i])-6)}" text-anchor="middle" class="k" style="font-weight:800${akt==='d'&&r[0]==='K'?';fill:#111':''}">${A.num(v(r))}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}
   ${akt==='d'?`<path d="M44 ${Y(1)}H348" stroke="#1e6fd0" stroke-width="2" stroke-dasharray="5 4"/><text x="46" y="${F(Y(1)-5)}" class="k">${tr('water')}</text>`:''}`,
-  {opts:Object.entries(AT3).map(([k,a])=>[k,tr(a[3]),'',k===akt]),set:k=>{akt=k},note:tr(note),alt:tr(AT3[akt][3])+', '+u+': '+AK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
+  {grp:AK.map(r=>r[0]),opts:Object.entries(AT3).map(([k,a])=>[k,tr(a[3]),'',k===akt,VIEW[k]]),set:k=>{akt=k},note:tr(note),alt:tr(AT3[akt][3])+', '+u+': '+AK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
 }
 // what is seen when a small piece meets water; phenolphthalein turns pink where hydroxide forms
 const AW={Li:[0,5,0,'Lithium floats and fizzes steadily. It does not melt, because its melting point lies above that of boiling water.'],
@@ -187,7 +189,7 @@ function earthtrend(){
   ${EK.map((r,k)=>{const a=AK[k];return`<rect x="${x(k)-22}" y="${F(Y(a[i]))}" width="17" height="${F(146-Y(a[i]))}" rx="2" fill="#ff8b73"/><rect x="${x(k)-3}" y="${F(Y(r[i]))}" width="25" height="${F(146-Y(r[i]))}" rx="3" fill="#ffb866"/><text x="${x(k)+9}" y="${F(Y(r[i])-5)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(v(r))}</text><text x="${x(k)-14}" y="162" text-anchor="middle" class="k">${a[0]}</text><text x="${x(k)+10}" y="162" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`}).join('')}
   ${ert==='d'?`<path d="M44 ${F(Y(1))}H348" stroke="#1e6fd0" stroke-width="2" stroke-dasharray="5 4"/>`:''}
   <rect x="60" y="180" width="13" height="13" rx="2" fill="#ff8b73"/><text x="79" y="191" class="k">${tr('group {0}',1)}</text><rect x="170" y="180" width="13" height="13" rx="2" fill="#ffb866"/><text x="189" y="191" class="k" style="font-weight:800">${tr('group {0}',2)}</text>`,
-  {opts:Object.entries(ET).map(([k,a])=>[k,tr(a[3]),'',k===ert]),set:k=>{ert=k},note:tr(note),
+  {grp:EK.map(r=>r[0]),opts:Object.entries(ET).map(([k,a])=>[k,tr(a[3]),'',k===ert,VIEW[k]]),set:k=>{ert=k},note:tr(note),
    alt:tr(ET[ert][3])+', '+u+'. '+tr('group {0}',2)+': '+EK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'. '+tr('group {0}',1)+': '+AK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
 }
 // what is seen when a piece lies in cold water: number of bubbles, strength of the pink, strength of the white cloud
@@ -241,7 +243,7 @@ function borontrend(){
   const[i,m,ts,,u,note]=BT[bot],Y=v=>150-v/m*122,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>bot==='d'?r[i].toFixed(2):bot==='mp'&&r[i]%1?r[i].toFixed(1):r[i];
   return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
   ${BK.map((r,k)=>`<rect x="${x(k)-19}" y="${F(Math.min(148,Y(r[i])))}" width="38" height="${F(Math.max(2,150-Y(r[i])))}" rx="3" fill="${k?'#8fd98a':'#7fd6c8'}"/><text x="${x(k)}" y="${F(Y(r[i])-6)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(v(r))}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}`,
-  {opts:Object.entries(BT).map(([k,a])=>[k,tr(a[3]),'',k===bot]),set:k=>{bot=k},note:tr(note),alt:tr(BT[bot][3])+', '+u+': '+BK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
+  {grp:BK.map(r=>r[0]),opts:Object.entries(BT).map(([k,a])=>[k,tr(a[3]),'',k===bot,VIEW[k]]),set:k=>{bot=k},note:tr(note),alt:tr(BT[bot][3])+', '+u+': '+BK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
 }
 // a line is a shared pair, a green arrow a pair that one atom gives alone; the other outer electrons are not drawn
 const SX={BF3:['BF₃','Boron trifluoride: three shared pairs, six electrons around boron. The dashed place is empty.'],
@@ -280,7 +282,7 @@ function carbontrend(){
   const[i,m,ts,,u,note]=CT[cat],Y=v=>150-v/m*122,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>r[i]==null?tr('metal'):A.num(cat==='d'?r[i].toFixed(2):Math.round(r[i])),col=k=>k?k<3?'#7fd6c8':'#8fd98a':'#8fc1ff';
   return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
   ${CK.map((r,k)=>`${r[i]==null?'':`<rect x="${x(k)-19}" y="${F(Math.min(148,Y(r[i])))}" width="38" height="${F(Math.max(2,150-Y(r[i])))}" rx="3" fill="${col(k)}"/>`}<text x="${x(k)}" y="${F(Math.min(148,Y(r[i]||0))-6)}" text-anchor="middle" class="k" style="font-weight:800">${v(r)}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}`,
-  {opts:Object.entries(CT).map(([k,a])=>[k,tr(a[3]),'',k===cat]),set:k=>{cat=k},note:tr(note),alt:tr(CT[cat][3])+', '+u+': '+CK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+  {grp:CK.map(r=>r[0]),opts:Object.entries(CT).map(([k,a])=>[k,tr(a[3]),'',k===cat,VIEW[k]]),set:k=>{cat=k},note:tr(note),alt:tr(CT[cat][3])+', '+u+': '+CK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
 }
 function carbonds(){
   const F=n=>n.toFixed(1),at=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${t}</text>`;
@@ -330,7 +332,7 @@ function pnictrend(){
   const[i,lo,hi,ts,,u,note]=NT[nit],Y=v=>150-(v-lo)/(hi-lo)*132,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>A.num(nit==='d'?r[i].toFixed(r[i]<.01?3:2):Math.round(r[i])),z=Y(0);
   return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" ${t?'class="g"':'stroke="var(--ink)" stroke-width="1.4"'}/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">${u}</text>
   ${NK.map((r,k)=>{const y=Y(r[i]);return`<rect x="${x(k)-19}" y="${F(Math.min(z,y))}" width="38" height="${F(Math.max(2,Math.abs(z-y)))}" rx="3" fill="${k<2?'#8fc1ff':k<4?'#7fd6c8':'#8fd98a'}"/><text x="${x(k)}" y="${F(Math.min(z,y)-6)}" text-anchor="middle" class="k" style="font-weight:800">${v(r)}</text><text x="${x(k)}" y="172" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`}).join('')}`,
-  {opts:Object.entries(NT).map(([k,a])=>[k,tr(a[4]),'',k===nit]),set:k=>{nit=k},note:tr(note),alt:tr(NT[nit][4])+', '+u+': '+NK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+  {grp:NK.map(r=>r[0]),opts:Object.entries(NT).map(([k,a])=>[k,tr(a[4]),'',k===nit,VIEW[k]]),set:k=>{nit=k},note:tr(note),alt:tr(NT[nit][4])+', '+u+': '+NK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
 }
 function triple(){
   const at=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${t}</text>`,L=(a,b,d='')=>`<path d="M${a}L${b}" stroke="var(--ink)" stroke-width="2.6"${d}/>`,F=n=>n.toFixed(1);

@@ -414,8 +414,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
-<script src="tours.js?v=903d4f98"></script>
-<script src="tourfigs.js?v=7937c4c0"></script>
+<script src="tours.js?v=ca93d4b7"></script>
+<script src="tourfigs.js?v=7807e075"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -643,7 +643,7 @@ const E=RAW.split('\n').map((r,i)=>{
 const $=id=>document.getElementById(id);
 const pt=$('pt'),info=$('info');
 let tourMin=false,mode='cat',T=298,YEAR=1869,sel=0, // sel: atomic number of the chosen element, 0 for none
-  catF=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,magF=null,latMode=0,view=[.45,.28];
+  catF=null,figG=null,pair=29,hero=null,al=null,lv=0,latF=null,oxF=null,magF=null,latMode=0,view=[.45,.28];
 const LT=window.LATTICE,lat0=e=>(LT.D[e.s]||[])[0];
 const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1068,7 +1068,7 @@ function paint(){
     const hit=!hits||none||hits[i],say=fact(e);
     t.tabIndex=e.z===(sel||1)?0:-1;
     t.setAttribute('aria-label',`${e.name}, ${e.z}${say?`, ${modeName()}: ${plain(say)}`:''}`);
-    t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))));
+    t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))||(figG&&figG.v.includes(mode)&&!figG.s.includes(e.s))));
     t.classList.toggle('sel',e.z===sel);
   });
   trendDraw();AN.draw(mode);sync();requestAnimationFrame(fitNames);
@@ -2051,6 +2051,12 @@ addEventListener('resize',tourPlace);
 let figZ0=0; // the element a figure starts with (fe of the step) while none is chosen
 const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl,bc:QU.BC,num:v=>dec(v).replace('-','−'),sel:()=>{const z=sel||figZ0;return z?{s:E[z-1].s,name:nm(E[z-1])}:null},flame:()=>Object.entries(FLAME).filter(([s,f])=>f[2]<3&&flameOK(s)).map(([s,f])=>[s,f[0],nm(E[zOf(s)-1])])}):{},figOf=st=>{figZ0=st&&st.fe?zOf(st.fe):0;return st&&st.fig&&TF[st.fig]?TF[st.fig]():null};
 const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${esc(f.alt)} ${tr('Enlarge the figure')}">${f.svg}</button>${f.pick?`<div class="fch" role="group" aria-label="${tr('Element in the flame')}">${f.pick.map(([s,c,n])=>`<button type="button" data-fe="${s}" aria-pressed="${s===f.sym}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c};color:${inkOn(c)}">${s}</button>`).join('')}</div>`:''}${f.opts?`<div class="fch fo" role="group" aria-label="${tr('Series')}">${f.opts.map(([k,n,c,on])=>`<button type="button" data-fk="${k}" aria-pressed="${on}"${c?` style="background:${c};color:${inkOn(c)}"`:''}>${n}</button>`).join('')}</div>`:''}<p class="tn">${f.note} ${tr('Tap the figure to enlarge it.')}</p>`:'';
+// a figure whose buttons name a property that the table can show too: the table follows the pressed button, and the elements of the figure stand out
+const figV=f=>f&&f.opts&&(f.opts.find(o=>o[3]&&o[4])||[])[4];
+function figView(){
+  const v=figV(figOf(window.TOURS[tour[0]].steps[tour[1]]));if(!v||v===mode)return;
+  const y=scrollY;if(need(v)>level){level=need(v);levelUI()}setMode(v);scrollTo(0,y);
+}
 function figZoom(f){
   const d=document.createElement('dialog');d.id='figZ';d.setAttribute('aria-label',f.alt);
   d.innerHTML=`<div tabindex="0">${f.svg}</div><div class="row"><p class="tn">${f.note}</p><button type="button" class="sm" autofocus>${tr('Close')}</button></div>`;
@@ -2064,6 +2070,7 @@ const subS=(x,L)=>x.src?sub(x[L]).replace(/\[(\d+(?:,\d+)*)\]/g,(_,n)=>`<sup cla
 const TNEXT={"The nitrogen group: from air to bismuth": ["The oxygen group: from gas to metal", "Acids, bases and the amphoteric staircase", "What are you made of, and what is the Earth?"], "The carbon group: from diamond to lead": ["The nitrogen group: from air to bismuth", "The oxygen group: from gas to metal", "One element, many forms"], "The boron group: from +3 to +1": ["The carbon group: from diamond to lead", "The oxygen group: from gas to metal", "Redox potentials and the galvanic cell"], "The alkaline earth metals: two electrons to give": ["The boron group: from +3 to +1", "Colours in the chemistry of the elements", "What do the ionisation jumps tell?"], "Shells and subshells: how do we know?": ["Why the table has this shape", "Atoms large and small", "Where do s, p, d and f come from?"], "Where do s, p, d and f come from?": ["Orbitals: the quantum atom", "What do the ionisation jumps tell?", "Light from heat and radiation"], "Half-filled and filled subshells": ["Colours of transition-metal ions", "Why some elements are magnetic", "What do the ionisation jumps tell?"], "Colours in the chemistry of the elements": ["Light from heat and radiation", "Colours of transition-metal ions", "One element, many forms"], "Light from heat and radiation": ["Spectra and energy levels", "Decay chains", "Colours of transition-metal ions"], "Why ions are coloured": ["Complexes", "Relativity in heavy atoms", "Spectra and energy levels"], "How to read the table": ["Solid, liquid or gas", "What is an atom like?", "Metals and nonmetals"], "Solid, liquid or gas": ["What is an atom like?", "Metals and nonmetals", "One element, many forms"], "Where the elements come from": ["Discovering the elements", "Isotopes and radioactivity"], "Metals and nonmetals": ["How do we recognise an element?", "What are you made of, and what is the Earth?", "Ions: atoms with a charge"], "Discovering the elements": ["How the periodic table was found", "Where the elements come from"], "What is an atom like?": ["Why do atoms join together?", "Where the elements come from", "How we came to know the atom"], "One element, many forms": ["Colours in the chemistry of the elements", "How are the atoms of a crystal arranged?", "Solid, liquid or gas"], "Why the table has this shape": ["Atoms large and small", "Orbitals: the quantum atom", "How the periodic table was found"], "How the periodic table was found": ["Why the table has this shape", "Discovering the elements"], "Atoms large and small": ["Chemical bonds", "Half-filled and filled subshells", "Acids, bases and the amphoteric staircase"], "Isotopes and radioactivity": ["Decay chains", "Where the elements come from", "How the periodic table was found"], "Oxidation states": ["Acids, bases and the amphoteric staircase", "Who gives, who takes: the activity series"], "Acids, bases and the amphoteric staircase": ["Who gives, who takes: the activity series", "Oxidation states"], "Chemical bonds": ["One element, many forms", "Oxidation states", "Forces between molecules"], "The octet rule and its limits": ["Chemical bonds", "Oxidation states", "One element, many forms"], "Why some elements are magnetic": ["Colours of transition-metal ions", "How are the atoms of a crystal arranged?", "Orbitals: the quantum atom"], "Orbitals: the quantum atom": ["Half-filled and filled subshells", "What do the ionisation jumps tell?", "Relativity in heavy atoms"], "Relativity in heavy atoms": ["Orbitals: the quantum atom", "Electrons in and out", "The periodic table of the nucleus"], "Electrons in and out": ["How sure are we? Uncertainty in the data", "What do the ionisation jumps tell?", "Orbitals: the quantum atom"], "The periodic table of the nucleus": ["Decay chains", "Where the elements come from", "How sure are we? Uncertainty in the data"], "How sure are we? Uncertainty in the data": ["The periodic table of the nucleus", "One element, many forms", "Electrons in and out"], "Why do atoms join together?": ["Metals and nonmetals", "Ions: atoms with a charge", "What is an atom like?"], "How we came to know the atom": ["How much is a mole?", "Shells and subshells: how do we know?", "Isotopes and radioactivity"], "Ions: atoms with a charge": ["The octet rule and its limits", "Oxidation states", "Chemical bonds"], "How much is a mole?": ["Shells and subshells: how do we know?", "Atoms large and small", "How the periodic table was found"], "Who gives, who takes: the activity series": ["The halogens: a family of elements", "Redox potentials and the galvanic cell", "Oxidation states"], "The alkali metals: one electron too many": ["The alkaline earth metals: two electrons to give", "Colours in the chemistry of the elements", "Redox potentials and the galvanic cell"], "The oxygen group: from gas to metal": ["The alkali metals: one electron too many", "Forces between molecules", "One element, many forms"], "The halogens: a family of elements": ["The alkali metals: one electron too many", "The oxygen group: from gas to metal", "Forces between molecules"], "Forces between molecules": ["How are the atoms of a crystal arranged?", "Light from heat and radiation", "Electrons in and out"], "Redox potentials and the galvanic cell": ["Colours of transition-metal ions", "What do the ionisation jumps tell?", "Electrons in and out"], "Colours of transition-metal ions": ["Why ions are coloured", "Light from heat and radiation", "Half-filled and filled subshells"], "Decay chains": ["The periodic table of the nucleus", "Isotopes and radioactivity", "Light from heat and radiation"], "What do the ionisation jumps tell?": ["Forces between molecules", "Redox potentials and the galvanic cell", "Electrons in and out"], "How are the atoms of a crystal arranged?": ["Why some elements are magnetic", "Half-filled and filled subshells", "Relativity in heavy atoms"], "How do we recognise an element?": ["What are you made of, and what is the Earth?", "Discovering the elements", "Colours in the chemistry of the elements"], "What are you made of, and what is the Earth?": ["Where the elements come from", "How do we recognise an element?", "Ions: atoms with a charge"], "Spectra and energy levels": ["Why ions are coloured", "Relativity in heavy atoms", "Electrons in and out"], "Complexes": ["Relativity in heavy atoms", "Electrons in and out", "Spectra and energy levels"]};
 const tourNext=i=>{const T=window.TOURS||[],at=n=>T.findIndex(t=>t.en===n),o=(TNEXT[T[i].en]||[]).map(at).filter(k=>k>=0&&k!==i);for(let k=i+1;!o.length&&k<T.length;k++)if(T[k].lv===T[i].lv&&!o.includes(k))o.push(k);return o.slice(0,3)};
 function tourDraw(){
+  if(figG&&(!tour||tour[0]<0)){figG=null;paint()}
   const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
   const x=`<span class="tx"><button class="sm grip" id="tourG" aria-label="${tr('Move the card')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button>${tour[0]>=0?`<button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
   if(tour[0]<0){const LV=LVN,grp=v=>{const I=T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v); // tours of one thread stand together under its name
@@ -2078,7 +2085,7 @@ function tourDraw(){
   $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
   const P=$('tourP'),N=$('tourN'),G=$('tourF');c.classList.toggle('fig',!!G);
-  c.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk;figOf(window.TOURS[tour[0]].steps[tour[1]]).set(k);tourDraw();c.querySelector(`[data-fk="${k}"]`).focus({preventScroll:true})});
+  c.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk;figOf(window.TOURS[tour[0]].steps[tour[1]]).set(k);figView();tourDraw();c.querySelector(`[data-fk="${k}"]`).focus({preventScroll:true})});
   c.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{const s=b.dataset.fe,y=scrollY;pick(zOf(s));scrollTo(0,y);const n=c.querySelector(`[data-fe=${s}]`);if(n)n.focus({preventScroll:true})});
 if(G)G.onclick=()=>figZoom(figOf(window.TOURS[tour[0]].steps[tour[1]]));
   if(P)P.onclick=()=>tour[1]?tourGo(tour[0],tour[1]-1):(tour=[-1,0],tourDraw());
@@ -2094,7 +2101,9 @@ function tourGo(i,s){
   if(s===0){q.value='';catF=latF=oxF=magF=hazF=null;pairSet=false;T=298;tourMin=false}
   tour=[i,s];
   clearTimeout(syncT); // a pending address update must not overwrite the step's address
-  if(s<t.steps.length){const h=t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
+  const f=figOf(t.steps[s]),v=figV(f),g=figG;figG=v&&f.grp?{s:f.grp,v:f.opts.map(o=>o[4])}:null;
+  if(s===t.steps.length&&g)paint();
+  if(s<t.steps.length){const h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
   setTimeout(()=>tourFocus(st&&st.sec),st&&st.sec?(st.act?750:520):60);

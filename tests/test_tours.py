@@ -661,3 +661,29 @@ def test_the_figures_of_the_nitrogen_group(open_page):
     for k, w in enumerate(('iron', 'platinum', 'by itself', 'nitric acid. The')):
         page.click(f'[data-fk="{k}"]')
         assert w in label()
+
+
+def test_the_table_follows_the_buttons_of_a_trend_figure(open_page):
+    page = open_page('', width=1440, height=950)
+    view = lambda: page.get_attribute('#modes button[data-m][aria-pressed=true]', 'data-m')
+    lit = lambda: page.evaluate("[...document.querySelectorAll('#pt .tile')].flatMap((t,i)=>t.classList.contains('dim')?[]:[TEST.E[i].s])")
+    figs = {'alktrend': ('Li Na K Rb Cs', 'ie'), 'earthtrend': ('Be Mg Ca Sr Ba', 'ie'), 'borontrend': ('B Al Ga In Tl', 'ie'),
+            'carbontrend': ('C Si Ge Sn Pb', 'gap'), 'pnictrend': ('N P As Sb Bi', 'ie')}
+    for fig, (group, third) in figs.items():
+        page.evaluate("f=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig===f));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", fig)
+        page.wait_for_timeout(300)
+        assert (view(), lit()) == ('mp', group.split()), fig
+        for k, v in (('d', 'dens'), (third, {'ie': 'ie', 'gap': 'cond'}[third]), ('d', 'dens')):
+            page.click(f'[data-fk={k}]')
+            assert (view(), lit()) == (v, group.split()), (fig, k)
+            assert page.evaluate("document.activeElement.dataset.fk") == k
+        # coming back to the step, the table shows the button that is still pressed
+        page.click('#tourN')
+        page.wait_for_timeout(300)
+        assert len(lit()) != 5 or 'only=' in page.evaluate('location.hash'), fig
+        page.click('#tourP')
+        page.wait_for_timeout(300)
+        assert (view(), lit()) == ('dens', group.split()), fig
+    # closing the tour gives the whole table back
+    page.click('#tourX')
+    assert len(lit()) == 118

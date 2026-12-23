@@ -2136,7 +2136,7 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#view=cat&only=a&level=core",
+    "h": "#view=mp&level=core",
     "fig": "alktrend",
     "en": "They are metals, but unusual ones: shiny where freshly cut, and soft enough to be cut with a knife.[1] They are light for metals and melt easily, and both have a common cause. Each atom gives only one electron to the shared cloud that holds a metal together, and the atoms are the largest in their periods. Compare the five. Melting point and ionisation energy fall down the group; density rises, with one step out of line at potassium.",
     "hu": "Fémek, de szokatlanok: frissen vágva fényesek, és elég puhák ahhoz, hogy késsel vágják őket.[1] Fémhez képest könnyűek, könnyen olvadnak, és a kettőnek van közös oka. Minden atom csak egy elektront ad a közös felhőbe, amely a fémet összetartja, az atomok pedig a legnagyobbak a periódusukban. Hasonlítsd össze az ötöt. Az olvadáspont és az ionizációs energia csökken lefelé; a sűrűség nő, a káliumnál egy kilógó lépéssel.",
@@ -2268,7 +2268,7 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#view=cat&only=e&level=core",
+    "h": "#view=mp&level=core",
     "en": "They are silvery metals, like their neighbours in group 1, but compare each pair. Here every atom gives two electrons to the shared cloud, and the atoms are smaller, so the metal usually holds together better: it is harder and denser and melts much higher. Going down, the first ionisation energy falls from beryllium to barium, because the outer electrons lie farther and farther from the nucleus.[1] The melting point falls too, but magnesium breaks the order, and there is no simple explanation for that.[1]",
     "hu": "Ezüstös fémek, mint az 1. csoportbeli szomszédaik, de hasonlítsd össze a párokat. Itt minden atom két elektront ad a közös felhőbe, és az atomok kisebbek, ezért a fém rendszerint jobban összetart: keményebb, sűrűbb, és jóval magasabb hőmérsékleten olvad. Lefelé az első ionizációs energia a berilliumtól a báriumig csökken, mert a külső elektronok egyre messzebb vannak a magtól.[1] Az olvadáspont is csökken, de a magnézium megtöri a sort, és erre nincs egyszerű magyarázat.[1]",
     "fig": "earthtrend",
