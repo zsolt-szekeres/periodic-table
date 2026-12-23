@@ -2042,6 +2042,102 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The alkali metals: one electron too many",
+  "hu": "Az alkálifémek: eggyel több elektron",
+  "pre": [
+   "The halogens: a family of elements"
+  ],
+  "steps": [
+   {
+    "h": "#view=cat&only=a&level=core",
+    "en": "The halogens are one electron short. The first column has the opposite situation: lithium, sodium, potassium, rubidium and caesium each have one electron more than a noble gas. They give it away more easily than almost any other element, and what remains is an ion with a single positive charge: Li⁺, Na⁺, K⁺. Nearly everything they do follows from this. Hydrogen stands above them with one electron too, but it is a nonmetal and does not belong to the family.",
+    "hu": "A halogéneknek eggyel kevesebb elektronjuk van a kelleténél. Az első oszlopban fordított a helyzet: a lítiumnak, a nátriumnak, a káliumnak, a rubídiumnak és a céziumnak eggyel több elektronja van, mint egy nemesgáznak. Ezt szinte minden más elemnél könnyebben leadják, és egyszeres pozitív töltésű ion marad belőlük: Li⁺, Na⁺, K⁺. Majdnem minden, amit tesznek, ebből következik. Fölöttük a hidrogénnek is egy elektronja van, de nemfém, és nem tartozik a családhoz."
+   },
+   {
+    "h": "#view=cat&only=a&level=core",
+    "fig": "alktrend",
+    "en": "They are metals, but unusual ones: shiny where freshly cut, and so soft that a knife goes through them. They are light and melt easily, and both come from the same cause. Each atom gives only one electron to the shared cloud that holds a metal together, and the atoms are the largest in their periods. Compare the five. Melting point and ionisation energy fall evenly down the group; density rises, with one step out of line at potassium.",
+    "hu": "Fémek, de szokatlanok: frissen vágva fényesek, és olyan puhák, hogy a kés átmegy rajtuk. Könnyűek és könnyen olvadnak, és a kettőnek közös az oka. Minden atom csak egy elektront ad a közös felhőbe, amely a fémet összetartja, az atomok pedig a legnagyobbak a periódusukban. Hasonlítsd össze az ötöt. Az olvadáspont és az ionizációs energia egyenletesen csökken lefelé; a sűrűség nő, a káliumnál egy kilógó lépéssel."
+   },
+   {
+    "h": "#sodium&view=oxa&level=core",
+    "en": "Air dulls the fresh surface within moments, so lithium, sodium and potassium are kept under oil, and rubidium and caesium sealed in glass, because they catch fire in air. Burning shows a difference inside the family: lithium gives mainly the oxide, Li₂O, sodium mostly the peroxide, Na₂O₂, potassium the superoxide, KO₂. In nature you never find the metals, only their compounds. In 1807 Humphry Davy was the first to free potassium and sodium, with electricity, from their molten hydroxides.",
+    "hu": "A levegőn a friss felület pillanatok alatt megfakul, ezért a lítiumot, a nátriumot és a káliumot olaj alatt tartják, a rubídiumot és a céziumot pedig üvegbe forrasztva, mert levegőn meggyulladnak. Az égésnél a családon belül is van különbség: a lítiumból főleg oxid lesz, Li₂O, a nátriumból többnyire peroxid, Na₂O₂, a káliumból szuperoxid, KO₂. A természetben magukat a fémeket sosem találod meg, csak a vegyületeiket. A káliumot és a nátriumot Humphry Davy szabadította fel először, 1807-ben, árammal, az olvadt hidroxidjukból."
+   },
+   {
+    "h": "#view=cat&only=a&level=core",
+    "fig": "alkwater",
+    "en": "Their best-known reaction is the one with water. The metal gives its electron, hydrogen gas escapes, and the hydroxide stays in solution: 2 Na + 2 H₂O → 2 NaOH + H₂. The solution is strongly alkaline, which gave the family its name. The equation is the same for all, the vigour is not. Choose a metal. These reactions belong in the hands of trained people behind a safety screen: the metals and their hydroxides burn skin and eyes, and even a small piece can explode.",
+    "hu": "Legismertebb reakciójuk a vízzel megy végbe. A fém leadja az elektronját, hidrogéngáz távozik, és a hidroxid az oldatban marad: 2 Na + 2 H₂O → 2 NaOH + H₂. Az oldat erősen lúgos, vagyis alkáli, innen a család neve. Az egyenlet mindegyiknél ugyanaz, a hevesség nem. Válassz egy fémet. Ezek a reakciók képzett emberek kezébe valók, védőfal mögé: a fémek és a hidroxidjaik marják a bőrt és a szemet, és már egy kis darab is felrobbanhat."
+   },
+   {
+    "h": "#caesium&view=ie&level=core",
+    "en": "Why does it get wilder going down? The outer electron lies farther and farther from the nucleus, and more inner electrons screen it, so it leaves more easily: 520 kJ/mol for lithium, 376 for caesium. This is the halogens’ trend turned round. There an electron has to be caught, here one has to be lost. The explosion itself was understood only in 2015. Electrons rush out of the metal so fast that the positive ions left behind repel each other and burst the drop into spikes, so fresh metal keeps meeting water.",
+    "hu": "Miért egyre vadabb lefelé? A külső elektron egyre messzebb van az atommagtól, és egyre több belső elektron árnyékolja, ezért könnyebben távozik: a lítiumnál 520 kJ/mol kell hozzá, a céziumnál 376. Ez a halogének iránya megfordítva. Ott egy elektront el kell kapni, itt egyet el kell veszíteni. Magát a robbanást csak 2015-ben értették meg. Az elektronok olyan gyorsan özönlenek ki a fémből, hogy a hátramaradó pozitív ionok taszítják egymást, és tüskékre szakítják a cseppet, így mindig friss fém ér a vízhez."
+   },
+   {
+    "h": "#caesium&view=bond&with=fluorine&level=core",
+    "en": "What happens when the givers meet the takers? An alkali metal and a halogen fit perfectly, one electron for one gap, so every formula is one to one: LiF, NaCl, KBr, CsI. All are colourless salts built of ions. The farthest corners of the table, caesium and fluorine, give the most ionic bond on this map. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: the ions behave quite unlike the elements.",
+    "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén tökéletesen illik egymáshoz, egy elektron egy hiányhoz, ezért minden képlet egy az egyhez: LiF, NaCl, KBr, CsI. Mind színtelen, ionokból álló só. A táblázat két legtávolabbi sarka, a cézium és a fluor adja a térkép legionosabb kötését. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: az ionok egészen másképp viselkednek, mint az elemek."
+   },
+   {
+    "h": "#view=flame&level=core",
+    "fig": "spectrum",
+    "en": "How do you recognise them in a compound? Silver nitrate told the halides apart, but the salts of these metals nearly all dissolve in water and have no colour, so hardly any solid falls out. The flame helps: lithium crimson, sodium yellow, potassium lilac. Choose them one by one and look at their lines. In 1860 and 1861 Robert Bunsen and Gustav Kirchhoff saw lines that belonged to no known element, and so discovered caesium and rubidium before anyone had held them.",
+    "hu": "Hogyan ismered fel őket egy vegyületben? A halogenideket az ezüst-nitrát megkülönböztette, de ezeknek a fémeknek a sói szinte mind oldódnak vízben, és nincs színük, ezért alig keletkezik csapadék. A láng segít: a lítium kárminvörös, a nátrium sárga, a kálium fakóibolya. Válaszd ki őket sorban, és nézd meg a vonalaikat. Robert Bunsen és Gustav Kirchhoff 1860-ban és 1861-ben olyan vonalakat látott, amelyek egyetlen ismert elemhez sem tartoztak, és így fedezték fel a céziumot és a rubídiumot, mielőtt bárki a kezében tartotta volna."
+   },
+   {
+    "h": "#potassium&view=life&level=core",
+    "en": "The metals are dangerous, the ions indispensable. Your cells pump sodium ions out and potassium ions in, and nerve signals run on the difference. Lithium ions carry the charge in rechargeable batteries, and lithium salts are a medicine. Sodium hydroxide makes soap and paper, and potassium salts feed plants. The caesium atom keeps time: the second is defined by it. And francium, at the bottom? Its longest-lived isotope halves in about 22 minutes, so nobody has ever seen a piece of it.",
+    "hu": "A fémek veszélyesek, az ionok nélkülözhetetlenek. A sejtjeid nátriumiont pumpálnak ki és káliumiont be, és az idegi jelek ebből a különbségből élnek. A lítiumionok viszik a töltést az újratölthető akkumulátorokban, a lítiumsók pedig gyógyszerek. Nátrium-hidroxiddal készül a szappan és a papír, a káliumsók a növényeket táplálják. A céziumatom méri az időt: ezzel határozzák meg a másodpercet. És legalul a francium? Leghosszabb életű izotópja kb. 22 perc alatt feleződik, ezért egy darabját még senki sem látta."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Compare the outer electrons of the alkali metals and the halogens. What follows?",
+     "hu": "Hasonlítsd össze az alkálifémek és a halogének külső elektronjait. Mi következik belőle?"
+    },
+    "a": {
+     "en": "One against seven. The metal gives its electron and becomes M⁺, the halogen takes one and becomes X⁻, so their salts are all MX.",
+     "hu": "Egy áll szemben héttel. A fém leadja az elektronját, és M⁺ lesz, a halogén felvesz egyet, és X⁻ lesz, ezért a sóik mind MX képletűek."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do alkali metals react more vigorously going down the group, and halogens less?",
+     "hu": "Miért hevesebbek az alkálifémek lefelé haladva, és miért gyengébbek a halogének?"
+    },
+    "a": {
+     "en": "Farther from the nucleus an electron is easier to lose, which helps the metals, but harder to take up, which hinders the halogens.",
+     "hu": "A magtól távolabb egy elektron könnyebben elveszíthető, ez a fémeknek kedvez, de nehezebben vehető fel, ez a halogéneket gátolja."
+    }
+   },
+   {
+    "q": {
+     "en": "What is formed when potassium reacts with water?",
+     "hu": "Mi keletkezik, ha a kálium vízzel reagál?"
+    },
+    "a": {
+     "en": "Potassium hydroxide and hydrogen: 2 K + 2 H₂O → 2 KOH + H₂. The hydrogen burns with a flame that potassium colours lilac.",
+     "hu": "Kálium-hidroxid és hidrogén: 2 K + 2 H₂O → 2 KOH + H₂. A hidrogén lánggal ég, amelyet a kálium fakóibolyára fest."
+    }
+   },
+   {
+    "q": {
+     "en": "Why are these metals kept under oil or in sealed glass?",
+     "hu": "Miért tartják ezeket a fémeket olaj alatt vagy leforrasztott üvegben?"
+    },
+    "a": {
+     "en": "To keep them away from the oxygen and moisture of the air, with which they react at once.",
+     "hu": "Hogy ne érje őket a levegő oxigénje és nedvessége, mert azonnal reagálnak velük."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",

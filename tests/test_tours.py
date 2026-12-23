@@ -215,7 +215,7 @@ def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Elemcsaládok', 2], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Elemcsaládok', 3], ['Fény, atommag, történelem', 3]]
 
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
@@ -284,7 +284,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 17, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 18, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -477,3 +477,23 @@ def test_the_figures_of_the_oxygen_group(open_page):
     for k, eq in (('burn', 'S + O₂ → SO₂'), ('contact', '2 SO₂ + O₂ ⇌ 2 SO₃'), ('water', 'SO₃ + H₂O → H₂SO₄'), ('vol', '2 H₂S + SO₂ → 3 S + 2 H₂O')):
         page.click(f'[data-fk={k}]')
         assert eq in label()
+
+
+def test_the_figures_of_the_alkali_metals(open_page):
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig===f));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.evaluate(go, 'alktrend')
+    page.wait_for_timeout(300)
+    # the drawn values are those of the page
+    want = page.evaluate("[3,11,19,37,55].map(z=>{const e=TEST.E[z-1];return[e.s,Math.round(e.mp-273.15),e.d.toFixed(2),Math.round(e.ie)]})")
+    for k, i in (('mp', 1), ('d', 2), ('ie', 3)):
+        page.click(f'[data-fk={k}]')
+        for w in want:
+            v = float(re.search(rf'\b{w[0]} (\d+(?:\.\d+)?)', label())[1])
+            assert abs(v - float(w[i])) <= (0.011 if k == 'd' else 1), (k, w, v)
+    page.evaluate(go, 'alkwater')
+    page.wait_for_timeout(300)
+    for m, word in (('Li', 'fizzes'), ('Na', 'silvery ball'), ('K', 'lilac'), ('Rb', 'denser'), ('Cs', 'explodes')):
+        page.click(f'[data-fk={m}]')
+        assert word in label() and f'2 {m}OH + H₂' in label()

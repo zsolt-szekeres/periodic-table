@@ -144,5 +144,36 @@ function road(){
   {opts:Object.entries(WAY).map(([k,v])=>[k,tr(v[1]),'',k===way]),set:k=>{way=k},note:tr('On the left: the oxidation state of sulfur.')+' '+tr(w[3]),
    alt:tr('A ladder of the oxidation states of sulfur: H₂S at −2, S at 0, SO₂ at +4, SO₃ and H₂SO₄ at +6. Shown: {0}.',tr(w[1]))+' '+w[2]});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road};
+// ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
+const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
+const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
+ d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
+ ie:[3,600,[0,300,600],'Ionisation energy','kJ/mol','The energy needed to take one electron from an atom. The lower it is, the more easily the metal gives its electron away.']};
+let akt='mp',akw='Li';
+function alktrend(){
+  const[i,m,ts,,u,note]=AT3[akt],Y=v=>150-v/m*118,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>akt==='d'?r[i].toFixed(2):akt==='mp'?r[i].toFixed(1):r[i];
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${Y(t)}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
+  ${AK.map((r,k)=>`<rect x="${x(k)-19}" y="${F(Y(r[i]))}" width="38" height="${F(150-Y(r[i]))}" rx="3" fill="#ff8b73"/><text x="${x(k)}" y="${F(akt==='d'&&r[0]==='K'?Y(r[i])+15:Y(r[i])-6)}" text-anchor="middle" class="k" style="font-weight:800${akt==='d'&&r[0]==='K'?';fill:#111':''}">${A.num(v(r))}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}
+  ${akt==='d'?`<path d="M44 ${Y(1)}H348" stroke="#1e6fd0" stroke-width="2" stroke-dasharray="5 4"/><text x="46" y="${F(Y(1)-5)}" class="k">${tr('water')}</text>`:''}`,
+  {opts:Object.entries(AT3).map(([k,a])=>[k,tr(a[3]),'',k===akt]),set:k=>{akt=k},note:tr(note),alt:tr(AT3[akt][3])+', '+u+': '+AK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
+}
+// what is seen when a small piece meets water; phenolphthalein turns pink where hydroxide forms
+const AW={Li:[0,5,0,'Lithium floats and fizzes steadily. It does not melt, because its melting point lies above that of boiling water.'],
+ Na:[1,9,0,'Sodium melts into a silvery ball that skates about on the surface, fizzing. Now and then the hydrogen catches fire, with a yellow flame.'],
+ K:[1,11,1,'Potassium melts and rushes about, and the hydrogen catches fire at once: a lilac flame. At the end it often spits.'],
+ Rb:[2,12,2,'Rubidium is denser than water. It reacts violently at once, and the hydrogen ignites.'],
+ Cs:[2,14,2,'Caesium explodes the moment it touches water and can shatter the vessel.']};
+function alkwater(){
+  const[st,n,fl,note]=AW[akw],c=AK.find(r=>r[0]===akw)[4],y=st===2?98:71,F=v=>v.toFixed(1);
+  const bub=Array.from({length:n},(_,i)=>{const a=i*2.4,r=12+i*3.1;return`<circle cx="${F(177+Math.cos(a)*r)}" cy="${F(y+6+Math.abs(Math.sin(a))*r*.7)}" r="${F(1.8+i%3)}" fill="none" stroke="#5f7f9f" stroke-width="1.2"/>`}).join('');
+  const flame=(s,o=1)=>`<path transform="translate(177 ${y-6}) scale(${s})" d="M-13 0C-20 -16 -6 -26 0 -46C6 -26 20 -16 13 0Z" fill="${c}" opacity="${o}"/>`;
+  const burst=`<path d="${Array.from({length:22},(_,i)=>{const a=i*Math.PI/11,r=i%2?22:akw==='Cs'?62:44;return(i?'L':'M')+F(177+Math.cos(a)*r)+' '+F(y+Math.sin(a)*r*.8)}).join('')}Z" fill="${c}" opacity=".45"/>`;
+  return out(`viewBox="0 0 354 176" aria-hidden="true" focusable="false"><defs><radialGradient id="akp"><stop offset="0" stop-color="#ef4d9a" stop-opacity=".75"/><stop offset="1" stop-color="#ef4d9a" stop-opacity="0"/></radialGradient></defs>
+  <path d="M52 70H302V150a10 10 0 0 1 -10 10H62a10 10 0 0 1 -10 -10Z" fill="#cfe5f6"/><clipPath id="akc"><path d="M52 71H302V160H52Z"/></clipPath><ellipse cx="177" cy="${y+8}" rx="${50+n*5}" ry="${30+n*3}" fill="url(#akp)" clip-path="url(#akc)"/>
+  <path d="M52 42V150a10 10 0 0 0 10 10H292a10 10 0 0 0 10 -10V42" fill="none" stroke="var(--mute)" stroke-width="2.6"/>${fl===2?burst:''}${fl===1?flame(1):''}${bub}
+  ${st===0?`<rect x="164" y="${y-9}" width="26" height="15" rx="2" fill="#b9bec6" stroke="#69707a"/>`:`<circle cx="177" cy="${y-1}" r="${fl===2?8:10}" fill="#d5d9df" stroke="#69707a"/>`}<text x="177" y="30" text-anchor="middle" class="k" style="font-weight:800;font-size:15px">${fl===1?'':akw}</text>`,
+  {opts:AK.map(r=>[r[0],r[0],r[4],r[0]===akw]),set:k=>{akw=k},note:tr(note)+' '+tr('Pink: an indicator shows the hydroxide.'),
+   alt:tr('A piece of {0} in water.',akw)+' '+tr(note)+` 2 ${akw} + 2 H₂O → 2 ${akw}OH + H₂.`});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater};
 };
