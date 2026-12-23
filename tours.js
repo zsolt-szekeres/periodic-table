@@ -1277,31 +1277,14 @@ window.TOURS=[
    },
    {
     "h": "#view=blk&level=core",
-    "fig": "series",
-    "en": "In a hotter light source, such as a sodium lamp, weaker lines appear too, and there is an order in them. Between 1872 and 1880 George Liveing and James Dewar described the lines of the alkali metals by their look: the principal ones are the strongest, others are sharp, others diffuse, that is, blurred. Lines of one kind form a series. In 1890 Johannes Rydberg gave a formula for the series: within each, the lines crowd closer and closer towards shorter wavelengths. Lithium, sodium and potassium show the same three series in different places.",
-    "hu": "Forróbb fényforrásban, például nátriumlámpában a gyengébb vonalak is megjelennek, és rend van bennük. 1872 és 1880 között George Liveing és James Dewar a külsejük szerint jellemezte az alkálifémek vonalait: a fő (principal) vonalak a legerősebbek, mások élesek (sharp), megint mások elmosódottak (diffuse). Az egyforma vonalak sorozatot alkotnak. 1890-ben Johannes Rydberg képletet adott a sorozatokra: mindegyikben egyre sűrűbben követik egymást a vonalak a rövidebb hullámhosszak felé. A lítium, a nátrium és a kálium ugyanazt a három sorozatot mutatja, más-más helyen."
-   },
-   {
-    "h": "#view=blk&level=core",
-    "fig": "letters",
-    "en": "What makes a series? Heat or electricity lifts sodium’s single outer electron, and each time it falls back to a lower level, light of one wavelength leaves. The lines of a series start from the same kind of level: the sharp ones from s levels, the principal ones from p, the diffuse ones from d. In 1907 Arno Bergmann found a fourth series, the fundamental, in the infrared; its lines start from f levels. So the initials of four kinds of lines became the names of four kinds of levels, the subshells. Friedrich Hund wrote them as 3s, 3p, 3d in 1927.",
-    "hu": "Mitől lesz egy sorozat? A hő vagy az elektromosság feljebb emeli a nátrium egyetlen külső elektronját, és valahányszor alacsonyabb szintre esik vissza, egyetlen hullámhosszú fény távozik. Egy sorozat vonalai azonos fajta szintről indulnak: az élesek s-, a fők p-, az elmosódottak d-szintről. 1907-ben Arno Bergmann az infravörösben talált egy negyediket, az alapsorozatot (fundamental); ennek vonalai f-szintről indulnak. Így lett négyféle vonal kezdőbetűje négyféle szintnek, az alhéjaknak a neve. A 3s, 3p, 3d írásmódot Friedrich Hund használta 1927-ben."
-   },
-   {
-    "h": "#view=blk&level=core",
     "fig": "shell3",
-    "en": "The lines also show where the levels lie. In hydrogen, with its single electron, the levels of a shell practically coincide. In sodium the third shell has three separate levels: 3s lies deepest, 3p higher, and 3d almost where hydrogen has it. The reason is the ten inner electrons, which screen the nucleus. An s electron often gets in among them, close to the nucleus, and is held more strongly; a p electron does so less, a d electron hardly at all. So a shell splits into subshells in every atom with more than one electron. Note that 4s lies below 3d.",
-    "hu": "A vonalakból az is kiderül, hol vannak a szintek. Az egyetlen elektront tartalmazó hidrogénben egy héj szintjei gyakorlatilag egybeesnek. A nátrium harmadik héjának három külön szintje van: a 3s a legmélyebb, a 3p magasabb, a 3d pedig majdnem ott van, ahol a hidrogéné. Az ok a tíz belső elektron, amely árnyékolja az atommagot. Az s-elektron gyakran közéjük jut, közel a maghoz, ezért erősebben kötődik; a p-elektron kevésbé, a d-elektron alig. Így minden többelektronos atomban alhéjakra válik szét egy héj. Figyeld meg, hogy a 4s a 3d alatt van."
+    "en": "Each line comes from an electron falling from one energy level to a lower one; the light carries off the difference. So the levels can be worked out from the lines. In hydrogen, with its single electron, the levels of a shell practically coincide: the third shell looks like one level. In sodium the same shell has three separate levels, 3s, 3p and 3d. These are its subshells, seen in light. The letters s, p, d and f come from the names of groups of spectral lines; the tour “Where do s, p, d and f come from?”, at the advanced level, tells how.",
+    "hu": "Minden vonal úgy keletkezik, hogy egy elektron magasabb energiaszintről alacsonyabbra esik, és a különbséget fény viszi el. A vonalakból ezért ki lehet számítani a szinteket. Az egyetlen elektront tartalmazó hidrogénben egy héj szintjei gyakorlatilag egybeesnek: a harmadik héj egyetlen szintnek látszik. A nátriumban ugyanennek a héjnak három külön szintje van, a 3s, a 3p és a 3d. Ezek az alhéjai, a fényében meglátva. Az s, p, d és f betűk színképvonal-csoportok nevéből származnak; hogy hogyan, azt a haladó szintű „Honnan jön az s, p, d és f?” túra meséli el."
    },
    {
     "h": "#potassium&view=blk&level=core",
     "en": "The blocks of the table are the subshells: two columns of s, six of p, ten of d and fourteen of f. In atoms with many electrons the subshells of neighbouring shells overlap in energy. The 4s subshell lies below 3d, so potassium and calcium start the fourth period before the ten transition metals fill 3d. This is why the periods hold 2, 8, 8, 18, 18 and 32 elements.",
     "hu": "A táblázat mezői az alhéjak: két s-oszlop, hat p, tíz d és tizennégy f. A sok elektront tartalmazó atomokban a szomszédos héjak alhéjai energiában átfednek. A 4s-alhéj a 3d alatt van, ezért a kálium és a kalcium előbb kezdi a negyedik periódust, mint hogy a tíz átmenetifém betöltené a 3d-t. Ezért fér a periódusokba 2, 8, 8, 18, 18 és 32 elem."
-   },
-   {
-    "h": "#view=blk&level=core",
-    "en": "The theory followed the measurements. Bohr's circular orbits could not explain why some spectral lines are split into close pairs, so in 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell: the first form of subshells. Electrons do not really move on such paths, but the bookkeeping worked. In 1924 Edmund Stoner, from X-ray spectra and chemistry, gave the numbers 2; 2 + 6; 2 + 6 + 10 for the shells, and the chemist John David Main Smith reached a similar division independently, two years before Schrödinger's equation.",
-    "hu": "Az elmélet a mérések nyomában járt. Bohr körpályái nem magyarázták meg, miért hasad egyes színképvonal két közeli vonalra, ezért 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipszisen mozogjon: ez volt az alhéjak első formája. Ilyen pályán az elektronok valójában nem mozognak, de a nyilvántartás működött. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból felírta a héjakra a 2; 2 + 6; 2 + 6 + 10 számokat, és John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott, két évvel a Schrödinger-egyenlet előtt."
    },
    {
     "h": "#iron&view=blk&level=core",
@@ -1338,16 +1321,6 @@ window.TOURS=[
     "a": {
      "en": "2, 6, 10 and 14: the widths of the s, p, d and f blocks.",
      "hu": "2, 6, 10 és 14: az s-, p-, d- és f-mező szélessége."
-    }
-   },
-   {
-    "q": {
-     "en": "Where do the letters s, p, d and f come from?",
-     "hu": "Honnan származnak az s, p, d és f betűk?"
-    },
-    "a": {
-     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental. Each letter marks the kind of level from which the electron falls.",
-     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap). A betű azt a fajta szintet jelöli, ahonnan az elektron visszaesik."
     }
    },
    {
@@ -2142,6 +2115,86 @@ window.TOURS=[
     "a": {
      "en": "The frequencies of the characteristic X-rays of the elements. They showed that the atomic number counts the positive elementary charges in the nucleus.",
      "hu": "Az elemek jellegzetes röntgensugárzásának frekvenciáját. Kiderült belőle, hogy a rendszám azt adja meg, hány pozitív elemi töltése van az atommagnak."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 3,
+  "en": "Where do s, p, d and f come from?",
+  "hu": "Honnan jön az s, p, d és f?",
+  "pre": [
+   "Shells and subshells: how do we know?"
+  ],
+  "steps": [
+   {
+    "h": "#view=blk&level=higher",
+    "fig": "series",
+    "en": "In a hotter light source, such as a sodium lamp, weaker lines appear too, and there is an order in them. Between 1872 and 1880 George Liveing and James Dewar described the lines of the alkali metals by their look: the principal ones are the strongest, others are sharp, others diffuse, that is, blurred. Lines of one kind form a series. In 1890 Johannes Rydberg gave a formula for the series: within each, the lines crowd closer and closer towards shorter wavelengths. Lithium, sodium and potassium show the same three series in different places.",
+    "hu": "Forróbb fényforrásban, például nátriumlámpában a gyengébb vonalak is megjelennek, és rend van bennük. 1872 és 1880 között George Liveing és James Dewar a külsejük szerint jellemezte az alkálifémek vonalait: a fő (principal) vonalak a legerősebbek, mások élesek (sharp), megint mások elmosódottak (diffuse). Az egyforma vonalak sorozatot alkotnak. 1890-ben Johannes Rydberg képletet adott a sorozatokra: mindegyikben egyre sűrűbben követik egymást a vonalak a rövidebb hullámhosszak felé. A lítium, a nátrium és a kálium ugyanazt a három sorozatot mutatja, más-más helyen."
+   },
+   {
+    "h": "#view=blk&level=higher",
+    "fig": "letters",
+    "en": "What makes a series? Heat or electricity lifts sodium’s single outer electron, and each time it falls back to a lower level, light of one wavelength leaves. The lines of a series start from the same kind of level: the sharp ones from s levels, the principal ones from p, the diffuse ones from d. In 1907 Arno Bergmann found a fourth series, the fundamental, in the infrared; its lines start from f levels. So the initials of four kinds of lines became the names of four kinds of levels, the subshells. Friedrich Hund wrote them as 3s, 3p, 3d in 1927.",
+    "hu": "Mitől lesz egy sorozat? A hő vagy az elektromosság feljebb emeli a nátrium egyetlen külső elektronját, és valahányszor alacsonyabb szintre esik vissza, egyetlen hullámhosszú fény távozik. Egy sorozat vonalai azonos fajta szintről indulnak: az élesek s-, a fők p-, az elmosódottak d-szintről. 1907-ben Arno Bergmann az infravörösben talált egy negyediket, az alapsorozatot (fundamental); ennek vonalai f-szintről indulnak. Így lett négyféle vonal kezdőbetűje négyféle szintnek, az alhéjaknak a neve. A 3s, 3p, 3d írásmódot Friedrich Hund használta 1927-ben."
+   },
+   {
+    "h": "#view=blk&level=higher",
+    "fig": "shell3",
+    "en": "Why does a shell split at all? In hydrogen the only electron sees nothing but the nucleus, and the levels of a shell practically coincide. In sodium ten inner electrons screen the nucleus. A 3d electron stays almost wholly outside them and feels about one unit of charge, so its level lies almost where hydrogen has it. A 3s electron often gets in among them, close to the nucleus, and is held far more strongly; 3p lies between. The same effect pulls 4s below 3d: here 188 against 147 kJ/mol. That is why the fourth period starts with 4s.",
+    "hu": "Miért válik szét egyáltalán egy héj? A hidrogén egyetlen elektronja csak az atommagot érzi, és egy héj szintjei gyakorlatilag egybeesnek. A nátriumban tíz belső elektron árnyékolja a magot. A 3d-elektron szinte teljesen rajtuk kívül marad, és nagyjából egységnyi töltést érez, ezért a szintje majdnem ott van, ahol a hidrogéné. A 3s-elektron gyakran közéjük jut, közel a maghoz, és sokkal erősebben kötődik; a 3p a kettő között van. Ugyanez a hatás húzza a 4s-t a 3d alá: itt 188 áll szemben 147 kJ/mol-lal. Ezért kezdődik a negyedik periódus a 4s-sel."
+   },
+   {
+    "h": "#sodium&view=blk&level=higher",
+    "en": "Looked at closely, many lines are double. Sodium’s yellow line is a pair, at 589.0 and 589.6 nm; hydrogen’s red line is a pair too, about forty times closer. Bohr’s circular orbits could not explain this. In 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell, the first form of subshells, and with relativity he obtained the splitting of hydrogen. Electrons do not really move on such paths. Sodium’s pair was explained only by the spin of the electron, proposed in 1925 by George Uhlenbeck and Samuel Goudsmit.",
+    "hu": "Közelebbről nézve sok vonal kettős. A nátrium sárga vonala egy pár, 589,0 és 589,6 nm-nél; a hidrogén vörös vonala is pár, de nagyjából negyvenszer szorosabb. Bohr körpályái ezt nem magyarázták meg. 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipsziseken mozogjon: ez volt az alhéjak első formája, és a relativitáselmélettel együtt kiadta a hidrogén felhasadását. Ilyen pályákon az elektronok valójában nem mozognak. A nátrium vonalpárját csak az elektron spinje magyarázta meg, amelyet 1925-ben George Uhlenbeck és Samuel Goudsmit vetett fel."
+   },
+   {
+    "h": "#view=blk&level=higher",
+    "en": "How many electrons fit into each subshell was also found before the theory was complete. In 1924 Edmund Stoner, from X-ray spectra and chemistry, gave the numbers 2; 2 + 6; 2 + 6 + 10 for the shells, and the chemist John David Main Smith reached a similar division independently, two years before Schrödinger’s equation. In 1927 Friedrich Hund’s book wrote the subshells with the letters of the spectral series: 3s, 3p, 3d. Why the numbers are exactly 2, 6, 10 and 14, and what the places look like, is told by the tour “Orbitals: the quantum atom”.",
+    "hu": "Azt is a teljes elmélet előtt találták meg, hány elektron fér egy-egy alhéjra. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból felírta a héjakra a 2; 2 + 6; 2 + 6 + 10 számokat, és John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott, két évvel a Schrödinger-egyenlet előtt. Friedrich Hund 1927-es könyve már a színképsorozatok betűivel írta az alhéjakat: 3s, 3p, 3d. Hogy miért éppen 2, 6, 10 és 14 a létszám, és hogyan néznek ki a helyek, arról az „Atompályák: a kvantumos atom” túra szól."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Where do the letters s, p, d and f come from?",
+     "hu": "Honnan származnak az s, p, d és f betűk?"
+    },
+    "a": {
+     "en": "From the names of series of spectral lines of the alkali metals: sharp, principal, diffuse and fundamental. Each letter marks the kind of level from which the electron falls.",
+     "hu": "Az alkálifémek színképvonal-sorozatainak nevéből: sharp (éles), principal (fő), diffuse (elmosódott) és fundamental (alap). A betű azt a fajta szintet jelöli, ahonnan az elektron visszaesik."
+    }
+   },
+   {
+    "q": {
+     "en": "What do the lines of one series have in common?",
+     "hu": "Mi a közös egy sorozat vonalaiban?"
+    },
+    "a": {
+     "en": "The electron falls from the same kind of level: from s levels in the sharp series, p in the principal, d in the diffuse and f in the fundamental one.",
+     "hu": "Az elektron azonos fajta szintről esik vissza: az éles sorozatban s-, a főben p-, az elmosódottban d-, az alapsorozatban f-szintről."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does sodium’s 3s level lie far below 3d, although both belong to the third shell?",
+     "hu": "Miért van a nátrium 3s szintje jóval a 3d alatt, bár mindkettő a harmadik héjhoz tartozik?"
+    },
+    "a": {
+     "en": "The 3s electron often gets inside the cloud of the ten inner electrons, where the nucleus is less screened; the 3d electron hardly does.",
+     "hu": "A 3s-elektron gyakran a tíz belső elektron felhőjén belülre jut, ahol a mag kevésbé árnyékolt; a 3d-elektron alig."
+    }
+   },
+   {
+    "q": {
+     "en": "What makes sodium’s yellow line double?",
+     "hu": "Mitől kettős a nátrium sárga vonala?"
+    },
+    "a": {
+     "en": "The spin of the electron: it splits the 3p level into two that lie very close together.",
+     "hu": "Az elektron spinjétől: ez a 3p szintet két, egymáshoz nagyon közeli szintre hasítja."
     }
    }
   ]

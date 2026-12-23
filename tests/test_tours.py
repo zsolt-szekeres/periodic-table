@@ -284,7 +284,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 15, 10, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 15, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
