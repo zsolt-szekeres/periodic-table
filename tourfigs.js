@@ -364,7 +364,7 @@ const GT={bp:[1,240,[0,100,200],'Boiling point','K','Kelvin counts from absolute
  ie:[2,2600,[0,1000,2000],'Ionisation energy','kJ/mol','The energy that takes the first electron from an atom. Helium holds its electron more tightly than any other element.'],
  d:[3,11,[0,5,10],'Density','g/dm³','Mass of one litre of the gas at 0 °C. The dashed line is air: helium and neon are lighter, the others heavier.']};
 // known compounds, shown beside the ionisation energy: sources in about.js
-const GC=[['He','none'],['Ne','none'],['Ar','HArF, only in extreme cold'],['Kr','KrF₂'],['Xe','XeF₂, XeF₄, XeF₆, XeO₃ …'],['Rn','RnF₂']];
+const GC=[['He','none that last'],['Ne','none that last'],['Ar','HArF, only in extreme cold'],['Kr','KrF₂'],['Xe','XeF₂, XeF₄, XeF₆, XeO₃ …'],['Rn','RnF₂']];
 const GL={He:'#ffc4a8',Ne:'#ff5a26',Ar:'#b58cff',Kr:'#e3e6f2',Xe:'#86b6ff'}; // colour of the glow, roughly
 let nob='bp',glo='Ne';
 function nobletrend(){
