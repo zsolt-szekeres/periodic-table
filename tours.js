@@ -2252,6 +2252,145 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The alkaline earth metals: two electrons to give",
+  "hu": "Az alkáliföldfémek: két leadható elektron",
+  "pre": [
+   "The alkali metals: one electron too many"
+  ],
+  "steps": [
+   {
+    "h": "#view=cat&only=e&level=core",
+    "en": "Next to the alkali metals stands group 2: beryllium, magnesium, calcium, strontium, barium and radium. Each has two electrons more than a noble gas, and in most of their compounds both have been given away: Mg²⁺, Ca²⁺, Ba²⁺.[1] The name is old. Early chemists called a solid an earth if water did not dissolve it and fire did not change it. Lime and its relatives were earths, but they made water alkaline.[1] Only later did it turn out that these earths are oxides, and that each hides a metal.",
+    "hu": "Az alkálifémek mellett áll a 2. csoport: a berillium, a magnézium, a kalcium, a stroncium, a bárium és a rádium. Mindegyiknek két elektronnal több van, mint egy nemesgáznak, és a legtöbb vegyületükben mindkettőt leadták: Mg²⁺, Ca²⁺, Ba²⁺.[1] A név régi. A korai kémikusok földnek hívták az olyan szilárd anyagot, amelyet a víz nem oldott fel, és a tűz nem változtatott meg. A mész és rokonai ilyen földek voltak, de lúgossá, vagyis alkálivá tették a vizet.[1] Csak később derült ki, hogy ezek a földek oxidok, és mindegyikben egy fém rejtőzik.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Alkaline_earth_metal"
+    ]
+   },
+   {
+    "h": "#view=cat&only=e&level=core",
+    "en": "They are silvery metals, like their neighbours in group 1, but compare each pair. Here every atom gives two electrons to the shared cloud, and the atoms are smaller, so the metal usually holds together better: it is harder and denser and melts much higher. Going down, the first ionisation energy falls from beryllium to barium, because the outer electrons lie farther and farther from the nucleus.[1] The melting point falls too, but magnesium breaks the order, and there is no simple explanation for that.[1]",
+    "hu": "Ezüstös fémek, mint az 1. csoportbeli szomszédaik, de hasonlítsd össze a párokat. Itt minden atom két elektront ad a közös felhőbe, és az atomok kisebbek, ezért a fém rendszerint jobban összetart: keményebb, sűrűbb, és jóval magasabb hőmérsékleten olvad. Lefelé az első ionizációs energia a berilliumtól a báriumig csökken, mert a külső elektronok egyre messzebb vannak a magtól.[1] Az olvadáspont is csökken, de a magnézium megtöri a sort, és erre nincs egyszerű magyarázat.[1]",
+    "fig": "earthtrend",
+    "src": [
+     "https://chemguide.co.uk/inorganic/group2/properties.html"
+    ]
+   },
+   {
+    "h": "#magnesium&view=ie&level=core",
+    "en": "Why two electrons, and not one or three? Look at magnesium. Taking away the first costs 738 kJ/mol, the second 1451, the third 7733. The third would have to come from a full inner shell, and ordinary reactions cannot supply that much energy. But why not stop at one, as sodium does? Because an ion with two charges attracts the negative ions of a crystal, or the water molecules around it, much more strongly than an ion with one. This gives back more than the second electron costs. So the formulas are MgO, CaCl₂ and Ca(OH)₂.",
+    "hu": "Miért két elektron, és miért nem egy vagy három? Nézd meg a magnéziumot. Az első elvétele 738 kJ/mol energiába kerül, a másodiké 1451-be, a harmadiké 7733-ba. A harmadiknak egy teli belső héjról kellene jönnie, és ennyi energiát a szokásos reakciók nem tudnak fedezni. De miért nem áll meg egynél, mint a nátrium? Azért, mert a két töltésű ion sokkal erősebben vonzza a kristály negatív ionjait vagy a körülötte lévő vízmolekulákat, mint az egytöltésű. Ez többet ad vissza, mint amennyibe a második elektron kerül. Ezért a képletek: MgO, CaCl₂ és Ca(OH)₂."
+   },
+   {
+    "h": "#view=cat&only=e&level=core",
+    "en": "With water the family shows its order, as the alkali metals did. In cold water beryllium does nothing and magnesium almost nothing; calcium, strontium and barium react more and more briskly: Ca + 2 H₂O → Ca(OH)₂ + H₂.[1] Two things are behind this. Lower down the electrons are easier to take, so the reaction starts more easily, and beryllium is also protected by a thin layer of oxide.[1] On the whole these metals are calmer than their neighbours in group 1. Choose a metal.",
+    "hu": "A vízzel a család megmutatja a sorrendjét, ahogy az alkálifémek is. Hideg vízben a berillium nem csinál semmit, a magnézium szinte semmit; a kalcium, a stroncium és a bárium egyre élénkebben reagál: Ca + 2 H₂O → Ca(OH)₂ + H₂.[1] Két dolog áll emögött. Lejjebb könnyebb elvenni az elektronokat, ezért könnyebben indul a reakció, a berilliumot pedig vékony oxidréteg is védi.[1] Összességében ezek a fémek nyugodtabbak, mint az 1. csoportbeli szomszédaik. Válassz egy fémet.",
+    "fig": "earthwater",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/group2/reacth2o.html"
+    ]
+   },
+   {
+    "h": "#view=flame&level=core",
+    "en": "Fire brings out their colours. The salts of three of them colour a flame: calcium brick red, strontium crimson, barium pale green. Choose one and look at its light. In fireworks strontium gives the red[1] and barium the green.[2] Magnesium salts give no colour, but the metal itself burns with a bright white light, used in flares.[3] Do not look into it: it contains ultraviolet light that can damage the eyes for good.[4] Water and carbon dioxide do not put out burning magnesium; it takes the oxygen from both.[5]",
+    "hu": "A tűz előhozza a színeiket. Hármuk sói színezik a lángot: a kalcium téglavörösre, a stroncium kárminvörösre, a bárium fakózöldre. Válassz egyet, és nézd meg a fényét. A tűzijátékban a stroncium adja a vöröset[1] és a bárium a zöldet.[2] A magnézium sói nem adnak színt, maga a fém viszont vakító fehér fénnyel ég, ezért jelzőfényekben használják.[3] Ne nézz bele: ultraibolya fény is van benne, amely maradandóan károsíthatja a szemet.[4] Az égő magnéziumot a víz és a szén-dioxid nem oltja el, mert mindkettőből elveszi az oxigént.[5]",
+    "fig": "spectrum",
+    "fe": "Ca",
+    "src": [
+     "https://periodic-table.rsc.org/element/38/strontium",
+     "https://periodic-table.rsc.org/element/56/barium",
+     "https://periodic-table.rsc.org/element/12/magnesium",
+     "https://chem.libretexts.org/Bookshelves/Ancillary_Materials/Demos_Techniques_and_Experiments/Lecture_Demonstrations/Burning_Magnesium",
+     "https://chem.washington.edu/lecture-demos/magnesium-fires"
+    ]
+   },
+   {
+    "h": "#beryllium&view=oxa&level=core",
+    "en": "The first member of a family is often the odd one out, and beryllium is a good example. Its atom is small and holds its electrons tightly, so it tends to share them: beryllium chloride is covalent, while magnesium chloride counts as ionic.[1] Its hydroxide is amphoteric, it reacts with acids and with bases; the other hydroxides are only basic.[1] In this it resembles aluminium, its diagonal neighbour. Beryllium and its compounds are poisonous and can cause cancer, and breathing in the dust can lead to an incurable lung disease.[2] Yet the emerald is a beryllium mineral, and beryllium alloys make springs and tools that do not spark.[2]",
+    "hu": "Egy család első tagja gyakran kilóg a sorból, és a berillium jó példa erre. Atomja kicsi, és szorosan tartja az elektronjait, ezért inkább osztozik rajtuk: a berillium-klorid kovalens, a magnézium-klorid viszont ionosnak számít.[1] Hidroxidja amfoter, savakkal és bázisokkal is reagál; a többi hidroxid csak bázisos.[1] Ebben az alumíniumra, az átlós szomszédjára hasonlít. A berillium és vegyületei mérgezők és rákot okozhatnak, a por belélegzése pedig gyógyíthatatlan tüdőbetegséghez vezethet.[2] A smaragd mégis berilliumásvány, a berillium ötvözeteiből pedig rugók és nem szikrázó szerszámok készülnek.[2]",
+    "src": [
+     "https://chemguide.co.uk/inorganic/group2/beryllium.html",
+     "https://periodic-table.rsc.org/element/4/beryllium"
+    ]
+   },
+   {
+    "h": "#view=cat&only=e&level=core",
+    "en": "The best-known compound of the family is a rock: limestone, calcium carbonate. Follow it round. Strongly heated, it loses carbon dioxide and becomes quicklime; with water this becomes slaked lime; and slaked lime mixed with sand hardens as it takes carbon dioxide back from the air.[1] Clear limewater turns cloudy for the same reason, and so shows carbon dioxide.[2] Outdoors, rainwater with carbon dioxide slowly dissolves limestone and hollows out caves. Where the gas escapes from the dripping water, the stone comes out again.[3] Limescale in a kettle forms in a similar way.",
+    "hu": "A család legismertebb vegyülete egy kőzet: a mészkő, vagyis kalcium-karbonát. Kövesd végig az útját. Erősen hevítve szén-dioxidot veszít, és égetett mész lesz belőle; ebből vízzel oltott mész; a homokkal kevert oltott mész pedig megköt, miközben visszaveszi a levegőből a szén-dioxidot.[1] A tiszta meszes víz ugyanezért zavarosodik meg, és így kimutatja a szén-dioxidot.[2] A szabadban a szén-dioxidos esővíz lassan oldja a mészkövet, és barlangokat váj bele. Ahol a csepegő vízből eltávozik a gáz, ott a kő újra kiválik.[3] A vízkő is hasonlóan keletkezik a vízforralóban.",
+    "fig": "limecycle",
+    "src": [
+     "https://periodic-table.rsc.org/element/20/calcium",
+     "https://edu.rsc.org/experiments/thermal-decomposition-of-calcium-carbonate/704.article",
+     "https://pubs.usgs.gov/gip/7000072/report.pdf"
+    ]
+   },
+   {
+    "h": "#view=cat&only=e&level=core",
+    "en": "In solution two trends run against each other. Going down the group the hydroxides dissolve better, the sulfates worse.[1] Choose what is added to solutions of the four ions, and watch which tubes turn cloudy. The sulfate tells barium from magnesium: magnesium sulfate stays dissolved, barium sulfate falls out as a white solid.[2] For patients this difference is vital. Barium compounds that dissolve are poisonous, but barium sulfate is so insoluble that it can be swallowed before an X-ray, and the stomach then shows up clearly.[3]",
+    "hu": "Oldatban két irány fut egymással szemben. Lefelé haladva a hidroxidok egyre jobban, a szulfátok egyre rosszabbul oldódnak.[1] Válaszd ki, mit adunk a négy ion oldatához, és figyeld, melyik kémcső zavarosodik meg. A szulfát megkülönbözteti a báriumot a magnéziumtól: a magnézium-szulfát oldatban marad, a bárium-szulfát fehér csapadékként kiválik.[2] A betegeknek ez a különbség létfontosságú. Az oldódó báriumvegyületek mérgezők, a bárium-szulfát viszont annyira oldhatatlan, hogy röntgenvizsgálat előtt le lehet nyelni, és a gyomor jól látszik a képen.[3]",
+    "fig": "solubility",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/group2/solubility.html",
+     "https://edu.rsc.org/experiments/sulfate-and-carbonate-solubility-of-groups-1-and-2/512.article",
+     "https://periodic-table.rsc.org/element/56/barium"
+    ]
+   },
+   {
+    "h": "#calcium&view=life&level=core",
+    "en": "Two of the family are vital to us. You carry about a kilogram of calcium, nearly all of it in your bones and teeth.[1] Magnesium helps hundreds of enzymes to work, and a magnesium ion sits in the middle of chlorophyll, which makes leaves green.[2] Being alike can also be dangerous. Radium, found by Marie and Pierre Curie in 1898, is taken up by bone like calcium, and there its radiation harms.[3] Many of the workers who painted watch dials with glowing radium paint fell ill. Today doctors use the same likeness: radium-223 is given against some cancers that have spread to the bones.[3]",
+    "hu": "A család két tagja létfontosságú nekünk. Kb. egy kilogramm kalciumot hordozol, szinte mindet a csontjaidban és a fogaidban.[1] A magnézium több száz enzim működését segíti, és magnéziumion ül a levelek zöldjét adó klorofill közepén is.[2] A hasonlóság veszélyes is lehet. A rádiumot, amelyet Marie és Pierre Curie 1898-ban fedezett fel, a csont a kalciumhoz hasonlóan felveszi, és ott a sugárzása árt.[3] Sokan megbetegedtek azok közül, akik világító rádiumfestékkel festettek óraszámlapokat. Ma az orvosok éppen ezt a hasonlóságot használják ki: a rádium-223-at egyes, csontba terjedt daganatok ellen adják.[3]",
+    "src": [
+     "https://periodic-table.rsc.org/element/20/calcium",
+     "https://periodic-table.rsc.org/element/12/magnesium",
+     "https://periodic-table.rsc.org/element/88/radium"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why do the metals of group 2 form ions with two charges and not three?",
+     "hu": "Miért két töltésű ionokat képeznek a 2. csoport fémei, és miért nem hármat?"
+    },
+    "a": {
+     "en": "Their two outer electrons can be taken with the energy a reaction supplies. A third would have to come from a full inner shell, which costs far more: 7733 kJ/mol for magnesium.",
+     "hu": "Két külső elektronjuk elvételét a reakció energiája fedezi. A harmadiknak egy teli belső héjról kellene jönnie, és ez jóval többe kerül: a magnéziumnál 7733 kJ/mol."
+    }
+   },
+   {
+    "q": {
+     "en": "Which reacts more briskly with cold water, magnesium or barium, and why?",
+     "hu": "Melyik reagál élénkebben hideg vízzel, a magnézium vagy a bárium, és miért?"
+    },
+    "a": {
+     "en": "Barium. Its outer electrons lie farther from the nucleus and are easier to take. Magnesium is also slowed by its own hydroxide, which hardly dissolves and coats the metal.",
+     "hu": "A bárium. Külső elektronjai messzebb vannak a magtól, és könnyebb elvenni őket. A magnéziumot a saját hidroxidja is lassítja, mert alig oldódik, és bevonja a fémet."
+    }
+   },
+   {
+    "q": {
+     "en": "Which three steps bring limestone back to itself?",
+     "hu": "Melyik három lépés vezet a mészkőtől vissza a mészkőhöz?"
+    },
+    "a": {
+     "en": "Heating gives CaO and CO₂, water gives Ca(OH)₂, and carbon dioxide from the air gives CaCO₃ again.",
+     "hu": "Hevítve CaO és CO₂ lesz belőle, vízzel Ca(OH)₂, a levegő szén-dioxidjával pedig újra CaCO₃."
+    }
+   },
+   {
+    "q": {
+     "en": "Barium ions are poisonous. Why can a patient swallow barium sulfate?",
+     "hu": "A báriumion mérgező. Miért nyelhet le egy beteg mégis bárium-szulfátot?"
+    },
+    "a": {
+     "en": "Barium sulfate hardly dissolves, so almost no barium ions get into the body, and it leaves again unchanged.",
+     "hu": "A bárium-szulfát alig oldódik, ezért szinte semennyi báriumion nem jut a szervezetbe, és változatlanul távozik."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",

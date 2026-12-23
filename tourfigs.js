@@ -175,5 +175,61 @@ function alkwater(){
   {opts:AK.map(r=>[r[0],r[0],r[4],r[0]===akw]),set:k=>{akw=k},note:tr(note)+' '+tr('Pink: an indicator shows the hydroxide.'),
    alt:tr('A piece of {0} in water.',akw)+' '+tr(note)+` 2 ${akw} + 2 H₂O → 2 ${akw}OH + H₂.`});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater};
+// ----- the alkaline earth metals. Each beside its neighbour in group 1; melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
+const EK=[['Be',1287,1.85,900,'#9aa7b5'],['Mg',650,1.74,738,'#aab4bf'],['Ca',842,1.55,590,'#e2542a'],['Sr',777,2.64,549,'#e0102f'],['Ba',727,3.51,503,'#8fc43a']];
+const ET={mp:[1,1400,[0,500,1000],'Melting point','°C','Every metal of group 2 melts far higher than its neighbour in group 1. Magnesium breaks the order.'],
+ d:[2,4,[0,1,2,3,4],'Density','g/cm³','Above the dashed line a metal sinks in water: all five of group 2 do.'],
+ ie:[3,1000,[0,500,1000],'Ionisation energy','kJ/mol','The energy needed to take the first electron from an atom. In group 2 it is higher than next door, and a second electron has to follow.']};
+let ert='mp',erw='Ca',lim='heat',sol='OH';
+function earthtrend(){
+  const[i,m,ts,,u,note]=ET[ert],Y=v=>146-v/m*118,F=n=>n.toFixed(1),x=k=>78+k*60,v=r=>ert==='d'?r[i].toFixed(2):Math.round(r[i]);
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
+  ${EK.map((r,k)=>{const a=AK[k];return`<rect x="${x(k)-22}" y="${F(Y(a[i]))}" width="17" height="${F(146-Y(a[i]))}" rx="2" fill="#ff8b73"/><rect x="${x(k)-3}" y="${F(Y(r[i]))}" width="25" height="${F(146-Y(r[i]))}" rx="3" fill="#ffb866"/><text x="${x(k)+9}" y="${F(Y(r[i])-5)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(v(r))}</text><text x="${x(k)-14}" y="162" text-anchor="middle" class="k">${a[0]}</text><text x="${x(k)+10}" y="162" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`}).join('')}
+  ${ert==='d'?`<path d="M44 ${F(Y(1))}H348" stroke="#1e6fd0" stroke-width="2" stroke-dasharray="5 4"/>`:''}
+  <rect x="60" y="180" width="13" height="13" rx="2" fill="#ff8b73"/><text x="79" y="191" class="k">${tr('group {0}',1)}</text><rect x="170" y="180" width="13" height="13" rx="2" fill="#ffb866"/><text x="189" y="191" class="k" style="font-weight:800">${tr('group {0}',2)}</text>`,
+  {opts:Object.entries(ET).map(([k,a])=>[k,tr(a[3]),'',k===ert]),set:k=>{ert=k},note:tr(note),
+   alt:tr(ET[ert][3])+', '+u+'. '+tr('group {0}',2)+': '+EK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'. '+tr('group {0}',1)+': '+AK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
+}
+// what is seen when a piece lies in cold water: number of bubbles, strength of the pink, strength of the white cloud
+const EW={Be:[0,0,0,'Beryllium: nothing is seen. Only steam at a very high temperature attacks it.'],
+ Mg:[4,.25,0,'Magnesium: a few tiny bubbles, very slowly. Its hydroxide coats the metal and nearly stops the reaction. In steam, hot magnesium burns.'],
+ Ca:[14,.8,.75,'Calcium sinks and fizzes steadily. The water turns cloudy, because calcium hydroxide dissolves only a little.'],
+ Sr:[20,.9,.35,'Strontium reacts faster than calcium, and less solid is left, because its hydroxide dissolves better.'],
+ Ba:[26,1,.08,'Barium is the liveliest of the five, about as lively as lithium. Its hydroxide dissolves well. The solution is poisonous.']};
+function earthwater(){
+  const[n,p,w,note]=EW[erw],F=v=>v.toFixed(1);
+  const bub=Array.from({length:n},(_,i)=>`<circle cx="${F(177+Math.sin(i*2.4)*(10+i*1.5))}" cy="${F(134-(i*37%68))}" r="${F((erw==='Mg'?1.4:2)+i%3*.8)}" fill="#fff" fill-opacity=".55" stroke="#5f7f9f" stroke-width="1.2"/>`).join('');
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false"><defs><radialGradient id="erp"><stop offset="0" stop-color="#ef4d9a" stop-opacity="${.75*p}"/><stop offset="1" stop-color="#ef4d9a" stop-opacity="0"/></radialGradient></defs>
+  <path d="M52 56H302V146a10 10 0 0 1 -10 10H62a10 10 0 0 1 -10 -10Z" fill="#cfe5f6"/><clipPath id="erc"><path d="M52 57H302V156H52Z"/></clipPath><g clip-path="url(#erc)"><ellipse cx="177" cy="134" rx="${F(40+n*4.5)}" ry="${F(24+n*2.6)}" fill="url(#erp)"/>${w?Array.from({length:9},(_,i)=>`<ellipse cx="${74+i*26}" cy="${144-i%3*9}" rx="34" ry="13" fill="#fff" fill-opacity="${F(w*.62)}"/>`).join(''):''}</g>
+  <path d="M52 32V146a10 10 0 0 0 10 10H292a10 10 0 0 0 10 -10V32" fill="none" stroke="var(--mute)" stroke-width="2.6"/>${bub}
+  <path d="M160 152l3 -15 12 -4 15 3 5 16Z" fill="#c9ced6" stroke="#69707a"/><text x="177" y="24" text-anchor="middle" class="k" style="font-weight:800;font-size:15px">${erw}</text>`,
+  {opts:EK.map(r=>[r[0],r[0],'',r[0]===erw]),set:k=>{erw=k},note:tr(note)+(n?' '+tr('Pink: an indicator shows the hydroxide.'):''),
+   alt:tr('A piece of {0} in cold water.',erw)+' '+tr(note)+(n?` ${erw} + 2 H₂O → ${erw}(OH)₂ + H₂.`:'')});
+}
+const LP={R:[82,34,'CaCO₃','limestone'],Q:[272,34,'CaO','quicklime'],S:[272,140,'Ca(OH)₂','slaked lime'],W:[82,140,'Ca(HCO₃)₂','dissolved in water']};
+const LW={heat:['R','Q',0,'Lime burning','CaCO₃ → CaO + CO₂','In a lime kiln, at about 900 °C, carbon dioxide is driven out of the stone.'],
+ water:['Q','S',0,'Slaking','CaO + H₂O → Ca(OH)₂','Quicklime takes up water and becomes so hot that some of it turns to steam. Both kinds of lime are corrosive.'],
+ air:['S','R',0,'Setting','Ca(OH)₂ + CO₂ → CaCO₃ + H₂O','Lime mortar takes carbon dioxide from the air and slowly turns back into stone.'],
+ cave:['R','W',1,'In a cave','CaCO₃ + H₂O + CO₂ ⇌ Ca(HCO₃)₂','Forwards the stone dissolves and a cave grows; backwards dripstone and limescale form. This salt exists only in solution.']};
+function limecycle(){
+  const[a,b,two,,eq,note]=LW[lim],F=n=>n.toFixed(1),G='#15803d';
+  const ar=([x1,y1],[x2,y2],both,on)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,k=Math.min(62/Math.abs(ux||1e-9),25/Math.abs(uy||1e-9))+3,X1=x1+ux*k,Y1=y1+uy*k,X2=x2-ux*k,Y2=y2-uy*k,c=on?G:'var(--mute)',h=(x,y,u,v)=>`<path d="M${F(x)} ${F(y)}L${F(x-u*10-v*5.5)} ${F(y-v*10+u*5.5)}L${F(x-u*10+v*5.5)} ${F(y-v*10-u*5.5)}Z" fill="${c}"/>`;
+    return`<path d="M${F(X1+(both?ux*7:0))} ${F(Y1+(both?uy*7:0))}L${F(X2-ux*7)} ${F(Y2-uy*7)}" stroke="${c}" stroke-width="${on?3.6:1.4}"/>${h(X2,Y2,ux,uy)}${both?h(X1,Y1,-ux,-uy):''}`};
+  const W=Object.entries(LW).sort((p,q)=>(p[0]===lim)-(q[0]===lim));
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${W.map(([k,w])=>ar(LP[w[0]],LP[w[1]],w[2],k===lim)).join('')}
+  ${Object.entries(LP).map(([k,[x,y,f,n]])=>{const on=k===a||k===b;return`<rect x="${x-60}" y="${y-23}" width="120" height="46" rx="8" fill="${on?'#f2d930':'var(--panel)'}" stroke="var(--mute)"/><text x="${x}" y="${y-3}" text-anchor="middle" style="font-weight:800;fill:${on?'#111':'var(--ink)'}">${f}</text><text x="${x}" y="${y+14}" text-anchor="middle" class="k"${on?' style="fill:#111"':''}>${tr(n)}</text>`}).join('')}
+  <text x="177" y="194" text-anchor="middle" class="k" style="font-weight:800;font-size:13px;fill:var(--ink)">${eq}</text>`,
+  {opts:Object.entries(LW).map(([k,v])=>[k,tr(v[3]),'',k===lim]),set:k=>{lim=k},note:tr(note),
+   alt:tr('The cycle of lime: limestone is burnt to quicklime, quicklime is slaked with water, slaked lime sets to limestone in air. Limestone also dissolves in water with carbon dioxide and comes out again. Shown: {0}.',tr(LW[lim][3]))+' '+eq+'.'});
+}
+// heights of the solid in the tube; sulfates as seen in the class experiment of the Royal Society of Chemistry (0.5 mol/dm³), hydroxides after their solubilities
+const ES={OH:[['Mg',50,'white'],['Ca',34,'white'],['Sr',10,'slightly cloudy'],['Ba',0,'stays clear']],SO4:[['Mg',0,'stays clear'],['Ca',0,'stays clear'],['Sr',36,'white'],['Ba',50,'white']]};
+const EF={OH:e=>e+'(OH)₂',SO4:e=>e+'SO₄'};
+function solubility(){
+  return out(`viewBox="0 0 354 204" aria-hidden="true" focusable="false">${ES[sol].map(([e,h,t],i)=>tube(22+i*86,`<rect y="52" width="48" height="110" fill="#dcecf7"/>${h?`<rect y="${156-h}" width="48" height="${h+6}" fill="#fff"/><path d="M0 ${156-h}q6 -5 12 0t12 0t12 0t12 0v6H0Z" fill="#fff"/><path d="M0 ${156-h}q6 -5 12 0t12 0t12 0t12 0" fill="none" stroke="#9fb3c4"/>`:''}`,e+'²⁺',tr(t),h?EF[sol](e):'')).join('')}`,
+  {opts:[['OH',tr('+ hydroxide, OH⁻'),'',sol==='OH'],['SO4',tr('+ sulfate, SO₄²⁻'),'',sol==='SO4']],set:k=>{sol=k},
+   note:tr(sol==='OH'?'With sodium hydroxide the solid gets less from left to right: the hydroxides dissolve better and better.':'With sodium sulfate it is the other way round. Calcium sulfate dissolves only a little, but in this quick test usually no solid is seen.')+' '+tr('Sketch.'),
+   alt:tr('Four test tubes with magnesium, calcium, strontium and barium ions. Added: {0}.',sol==='OH'?'OH⁻':'SO₄²⁻')+' '+ES[sol].map(([e,h,t])=>`${e}²⁺: ${tr(t)}`).join('; ')+'.'});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility};
 };
