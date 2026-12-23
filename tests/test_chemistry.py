@@ -5,7 +5,7 @@ from conftest import pick_kind
 def test_oxide_view_counts_and_splits(open_page):
     page = open_page('#chromium&view=oxa&level=intermediate')
     chips = page.locator('#key .chip').all_inner_texts()
-    assert chips[:3] == ['Basic 41', 'Amphoteric 22', 'Acidic 19']
+    assert chips[:3] == ['Basic 42', 'Amphoteric 21', 'Acidic 19']
     info = page.locator('#info').inner_text()
     assert 'Oxide' in info and 'acidic' in info and 'amphoteric' in info
 
@@ -325,3 +325,12 @@ def test_one_natural_isotope_is_not_an_average(open_page):
 
 def test_table_shape_label_is_translated(open_page):
     assert open_page('', lang='hu').text_content('#shapeL') == '18 oszlop'
+
+
+def test_uncertain_and_corrected_values(open_page):
+    """Oganesson-295 is not confirmed and says so; indium oxide counts as basic (OpenStax)."""
+    page = open_page('?lang=en#oganesson&view=hl&level=core')
+    assert page.evaluate("document.querySelectorAll('#pt .tile .v')[117].textContent").endswith('?')
+    assert 'not confirmed' in page.evaluate("document.querySelectorAll('#pt .tile')[117].getAttribute('aria-label')")
+    page = open_page('?lang=en#indium&view=oxa&level=core')
+    assert 'basic' in page.evaluate("document.querySelectorAll('#pt .tile')[48].getAttribute('aria-label')").lower()

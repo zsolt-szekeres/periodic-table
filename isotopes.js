@@ -373,7 +373,11 @@ window.ISO_NOTE={
 "Erős neutronforrás reaktorok indításához és anyagvizsgálathoz."
 ],
 "Og-294": [
-"The form in which element 118 was discovered.",
-"Ebben a formában fedezték fel a 118-as elemet."
+"The form in which element 118 was discovered, and its only confirmed isotope.",
+"Ebben a formában fedezték fel a 118-as elemet. Ez az egyetlen megerősített izotópja."
+],
+"Og-295": [
+"Not confirmed. It rests on one decay chain, recorded in Darmstadt and assigned to it only tentatively in 2016. The confirmed isotope, oganesson-294, lasts about 0.7 ms.",
+"Nem megerősített. Egyetlen, Darmstadtban rögzített bomlási láncra épül, amelyet 2016-ban csak feltételesen azonosítottak. A megerősített izotóp, az oganeszon-294 kb. 0,7 ms-ig létezik."
 ]
 };

@@ -395,9 +395,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=453a11ba"></script>
-<script src="about.js?v=8abac040"></script>
-<script src="isotopes.js?v=e09a173d"></script>
+<script src="hu.js?v=c4b02e3e"></script>
+<script src="about.js?v=74bc12ef"></script>
+<script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
 <script src="stories-en.js?v=6eff4c61"></script>
@@ -414,7 +414,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
-<script src="tours.js?v=a97457f9"></script>
+<script src="tours.js?v=a097b806"></script>
 <script src="tourfigs.js?v=1a6689aa"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
@@ -883,14 +883,16 @@ function lewisMol([f,c,L,P]){
   return`<figure class="lwm" style="--w:${W}px"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${tr('Lewis formula of {0}: {1} electrons around {2}',f,n,c)}"><text x="${cx}" y="${cy+5.5}">${c}</text>${s}</svg><figcaption>${f}<small>${tr('{0} electrons around {1}',n,c)}</small></figcaption></figure>`;
 }
 // character of an element's common oxide: B basic, A amphoteric, C acidic, N neutral, X no common oxide; several oxides where the oxidation state changes it
+// a half-life that rests on a single decay chain, assigned only tentatively
+const HLQ=e=>e.s==='Og',hlT=e=>timeS(e.hl)+(HLQ(e)?' ('+tr('not confirmed')+')':'');
 const OXK={B:['Basic','#8fbaf2'],A:['Amphoteric','#c7a8ea'],C:['Acidic','#f3a08f'],N:['Neutral','#cfd9c2'],X:['No common oxide','#e3e8ef']};
 const OXD=(()=>{const o={},put=(L,k,F)=>{const f=F.split(' ');L.split(' ').forEach((s,i)=>o[s]=[[f[i],k]])};
- put('Li Na K Rb Cs Mg Ca Sr Ba Ra Sc Y La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Fe Co Ni Cu Ag Cd Hg Tl Bi','B','Li2O Na2O K2O Rb2O Cs2O MgO CaO SrO BaO RaO Sc2O3 Y2O3 La2O3 CeO2 Pr6O11 Nd2O3 Pm2O3 Sm2O3 Eu2O3 Gd2O3 Tb4O7 Dy2O3 Ho2O3 Er2O3 Tm2O3 Yb2O3 Lu2O3 Ac2O3 ThO2 FeO CoO NiO CuO Ag2O CdO HgO Tl2O Bi2O3');
- put('Be Al Zn Ga Ge Sn Pb Sb Te Ti Zr Hf Nb Ta Au Po U In','A','BeO Al2O3 ZnO Ga2O3 GeO2 SnO2 PbO Sb2O3 TeO2 TiO2 ZrO2 HfO2 Nb2O5 Ta2O5 Au2O3 PoO2 UO3 In2O3');
+ put('Li Na K Rb Cs Mg Ca Sr Ba Ra Sc Y La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Fe Co Ni Cu Ag Cd Hg Tl Bi In','B','Li2O Na2O K2O Rb2O Cs2O MgO CaO SrO BaO RaO Sc2O3 Y2O3 La2O3 CeO2 Pr6O11 Nd2O3 Pm2O3 Sm2O3 Eu2O3 Gd2O3 Tb4O7 Dy2O3 Ho2O3 Er2O3 Tm2O3 Yb2O3 Lu2O3 Ac2O3 ThO2 FeO CoO NiO CuO Ag2O CdO HgO Tl2O Bi2O3 In2O3');
+ put('Be Al Zn Ga Ge Sn Pb Sb Te Ti Zr Hf Nb Ta Au Po U','A','BeO Al2O3 ZnO Ga2O3 GeO2 SnO2 PbO Sb2O3 TeO2 TiO2 ZrO2 HfO2 Nb2O5 Ta2O5 Au2O3 PoO2 UO3');
  put('B C N Si P S Cl Se I Mo Tc W Re Os','C','B2O3 CO2 N2O5 SiO2 P4O10 SO3 Cl2O7 SeO2 I2O5 MoO3 Tc2O7 WO3 Re2O7 OsO4');
  o.H=[['H2O','N']];'He Ne Ar Kr Xe Rn'.split(' ').forEach(s=>o[s]=[[null,'X']]);
  o.V=[['V2O3','B'],['V2O5','A']];o.Cr=[['CrO','B'],['Cr2O3','A'],['CrO3','C']];o.Mn=[['MnO','B'],['MnO2','A'],['Mn2O7','C']];o.As=[['As2O3','A'],['As2O5','C']];o.Br=[['Br2O','C']];o.Ru=[['RuO4','C']];return o})();
-const OXN={Br:'bromine oxides are unstable and break down below room temperature; Br₂O gives hypobromous acid, HOBr',Ru:'RuO₄, like OsO₄, dissolves in alkali; the common RuO₂ hardly reacts with acids or bases',H:'pure water is neutral, yet it can donate or accept a proton',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'Fe₂O₃ is weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'xenon forms several oxides, among them the explosive XeO₃ and XeO₄; none is common'};
+const OXN={Br:'bromine oxides are unstable and break down below room temperature; Br₂O gives hypobromous acid, HOBr',Ru:'RuO₄, like OsO₄, dissolves in alkali; the common RuO₂ hardly reacts with acids or bases',H:'pure water is neutral, yet it can donate or accept a proton',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'Fe₂O₃ is weakly amphoteric',In:'its hydroxide dissolves only in traces even in concentrated sodium hydroxide, so some books call it weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'xenon forms several oxides, among them the explosive XeO₃ and XeO₄; none is common'};
 const oxaTxt=e=>{const L=OXD[e.s];if(!L)return null;return L.map(([f,k])=>f?`${chem(f)}: ${tr(OXK[k][0]).toLowerCase()}`:tr(OXK[k][0])).join('; ')+(OXN[e.s]?`; ${tr(OXN[e.s])}`:'')};
 const oxaTip=e=>mode==='oxa'&&OXD[e.s]?`<span class="fm"><span>${oxaTxt(e)}</span></span>`:'';
 // hazard class
@@ -998,7 +1000,7 @@ const MODES={
   iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in this dataset':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short, after NUBASE2020; for the longest-lived ones of radioactive elements newer values are used. Other later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}</p>`},
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
   hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div>`,
-    col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))},
+    col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))+(HLQ(e)?'?':'')},
   org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Radioactive decay only: the traces found on Earth today; whatever stars made of these elements decayed long ago. Simplified from J. A. Johnson (2019).')}</p>`,
     col:e=>{const c=e.org.map(o=>ORG[o][1]),n=c.length;return n<2?c[0]:`linear-gradient(135deg,${c.map((x,i)=>`${x} ${i/n*100}% ${(i+1)/n*100}%`).join(',')})`},val:e=>tr(ORG[e.org[0]][0])},
   year:{key:()=>`<h2>${tr('Known by {0}: {1} elements',`<span id="yy">${YEAR}</span>`,`<span id="yc">${E.filter(e=>e.yr<=YEAR).length}</span>`)}</h2><div class="range"><input id="y" type="range" min="1600" max="2026" value="${YEAR}" aria-label="${tr('Year')}"><button class="sm" id="mend">${tr('Mendeleev, 1869')}</button></div><p class="note">${tr('Ancient elements shown from the start; colour runs from early to recent finds.')}</p>`,
@@ -1044,7 +1046,7 @@ const rxW=e=>e.E0==null?null:e.z===1?['in between','stands between the metals th
 function fact(e){
   if(mode==='redox'&&level<3)return tr(rxW(e)?rxW(e)[1]:'no data');
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
-  let v=mode==='tc'?tcT(e):mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?timeS(e.hl):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(level<2?(magS(e)?'a magnet attracts it strongly':'a magnet hardly affects it'):MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
+  let v=mode==='tc'?tcT(e):mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?hlT(e):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(level<2?(magS(e)?'a magnet attracts it strongly':'a magnet hardly affects it'):MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
@@ -1526,7 +1528,7 @@ function isoDraw(e){
   <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')} ${tr(stab(e)?'Source: NUBASE2020.':'Source: NUBASE2020; longest-lived isotopes: NUBASE2026, via CIAAW.')}</p>
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
    <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z).replace(/\b1 (proton|neutron)s/g,'1 $1')}</dd>
-   <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}</dd>
+   <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}${HLQ(e)&&s.a===295?` (${tr('not confirmed')})`:''}</dd>
    ${(u=>u?`<dt>${tr('Uncertainty')}</dt><dd>± ${isoT(u)}<small>${tr('measured on only a few atoms')}</small></dd>`:'')((window.ISO_U||{})[`${e.s}-${s.a}`])}
    ${(([B,sp])=>`${level>2&&B!=null&&s.a>1?`<dt>${tr('Binding energy per nucleon')}</dt><dd>${dec(B.toFixed(2))} MeV${MAGICN.includes(e.z)||MAGICN.includes(s.a-e.z)?`<small>${tr(MAGICN.includes(e.z)&&MAGICN.includes(s.a-e.z)?'doubly magic: both the protons and the neutrons fill a shell':MAGICN.includes(e.z)?'magic number of protons: a closed shell':'magic number of neutrons: a closed shell')}</small>`:''}</dd>`:''}${level>3&&sp?`<dt>${tr('Nuclear spin')}</dt><dd>${sp}${(s.t==null||s.n)&&sp!=='0'?`<small>${tr('not zero, so this nucleus is NMR-active')}</small>`:''}${e.z===73&&s.a===180?`<small>${tr('This is the long-lived excited state ¹⁸⁰ᵐTa found in nature; the ground state has spin 1 and a half-life of about 8 hours.')}</small>`:''}</dd>`:''}`)(nucOf(e.z,s.a))}
    ${s.d.length?`<dt>${tr('Decay')}</dt><dd>${dec1}</dd>`:''}
@@ -1610,7 +1612,7 @@ function plainProps(e){
   if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
   k=1;String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr(ISO[e.z-1].filter(i=>i.n).length===1?'the mass of its only natural isotope; hydrogen weighs 1':'averaged over the natural isotopes; hydrogen weighs 1'));
   if(e.en!=null)add('Pull on shared electrons',tr(e.en>=3?'very strong':e.en>=2.3?'strong':e.en>=1.6?'medium':'only weakly')+` (${dec(e.en)}${estV('en',e)?', '+tr('estimate'):''})`,tr('fluorine pulls hardest (3.98), caesium among the least (0.79)'));
-  add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',timeS(e.hl)));
+  add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',hlT(e)));
   k=2;
   {const D=DAILY[e.s],c=[...new Set((e.oxC.some(v=>v)?e.oxC:e.oxA).filter(v=>v).flatMap((v,i,a)=>oxEx(e.s,v).slice(0,a.length>2?1:2)))].slice(0,3);if(D)add('Some of its compounds',daily(e));else if(c.length)add('Some of its compounds',c.map(chem).join(', '));else if(e.cat==='g'&&e.z<118)add('Some of its compounds',tr('none under normal conditions'))}
   if(e.crust!=null||TRACE.test(e.s))add("Earth's crust",/pp[mb]$/.test(crustS(e.crust,null,1))?rockS(e.crust):crustS(e.crust,e));
@@ -1631,7 +1633,7 @@ function show(){
   const P=PH[E[sel-1].s]||[];
   const e=E[sel-1],tc=(mode==='state'||mode==='look')?T:298;
   const K=v=>v==null?'—':`${v<100?fmt(v,1):Math.round(v)} K <span style="color:var(--mute)">(${v<100?fmt(v-273.15,1).replace('-','−'):degC(v)} °C)</span>`,estT=k=>estV(k,e)?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'';
-  const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',timeS(e.hl));
+  const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',hlT(e));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
   <nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(s==='quantum'&&level<3?'Electrons':l)}</button>`).join('')}</nav>
@@ -1670,7 +1672,7 @@ function show(){
     ${level>1&&(aqIons(e.s).length||aq0(e.s))?`<dt>${tr('Ions in water')}</dt><dd>${aqIons(e.s).length?aqIons(e.s).map(([i,n,c,,m,cf,no])=>`<span class="sw" style="background:${c}"></span>${i} ${tr(n)}${level>2?` · ${cf}, ${tr(AQM[m])}`:''}${no?`<br><small>${tr(no)}</small>`:''}`).join('<br>'):`${aq0(e.s)} ${tr('colourless')}`}</dd>`:''}
     ${flameOK(e.s)?`<dt>${tr('Flame colour')}</dt><dd>${tr(FLAME[e.s][1])}${level>1&&FLAME[e.s][3]?` · ${tr(FLAME[e.s][3])}, ${tr(FLAME[e.s][4])}`:''}${FLAME[e.s][5]?`<br><small>${tr(FLAME[e.s][5])}</small>`:''}</dd>`:''}
     <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>`],
-   ['Nucleus',`<dt>${tr("Half-life")}</dt><dd>${timeS(e.hl)}</dd>`],
+   ['Nucleus',`<dt>${tr("Half-life")}</dt><dd>${hlT(e)}</dd>`],
    ['Nature and people',`<dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
     <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}${e.org.includes('R')?`<small>${tr('the traces on Earth today; whatever stars made of it decayed long ago')}</small>`:''}</dd>
     <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd>

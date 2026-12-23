@@ -181,6 +181,8 @@ window.HU_UI={
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',
 'Hide text':'Szöveg elrejtése',
+"not confirmed":"nem megerősített",
+"its hydroxide dissolves only in traces even in concentrated sodium hydroxide, so some books call it weakly amphoteric":"a hidroxidja tömény nátrium-hidroxidban is csak nyomokban oldódik, ezért egyes könyvek gyengén amfoternek nevezik",
 "Kelvin counts from absolute zero: 273 K is 0 °C. All six boil far below that.":"A kelvin az abszolút nullától számol: 273 K a 0 °C. Mind a hat jóval ez alatt forr.",
 "The energy that takes the first electron from an atom. Helium holds its electron more tightly than any other element.":"Az az energia, amely az első elektront eltávolítja az atomból. A hélium minden más elemnél erősebben tartja az elektronját.",
 "Mass of one litre of the gas at 0 °C. The dashed line is air: helium and neon are lighter, the others heavier.":"Egy liter gáz tömege 0 °C-on. A szaggatott vonal a levegő: a hélium és a neon könnyebb nála, a többi nehezebb.",
