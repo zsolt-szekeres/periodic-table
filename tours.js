@@ -1516,41 +1516,59 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=ox&level=core",
-    "en": "When atoms bond, electrons shift towards the atom that pulls harder. The oxidation state is a bookkeeping number that counts this as if the shift were complete: both electrons of a bond go to the atom that pulls harder (fluorine pulls hardest, oxygen next), and identical atoms share them equally. An atom that gives electrons away counts +, one that takes them −. The tiles show the common states of each element.",
-    "hu": "Amikor az atomok kötést alkotnak, az elektronok az erősebben húzó atom felé tolódnak. Az oxidációs szám olyan könyvelés, amely ezt úgy számolja, mintha az eltolódás teljes lenne: a kötés mindkét elektronja az erősebben húzó atomhoz kerül (a fluor húz a legerősebben, utána az oxigén), azonos atomok pedig egyenlően osztoznak. Az elektront leadó atom +, a felvevő − előjelet kap. A csempék az egyes elemek gyakori oxidációs számait mutatják."
+    "en": "When atoms bond, electrons shift towards the atom that pulls harder. The oxidation state is a bookkeeping number that counts this as if the shift were complete:[1] both electrons of a bond go to the atom that pulls harder (fluorine pulls hardest, oxygen next), and identical atoms share them equally. An atom that gives electrons away counts +, one that takes them −. The tiles show the common states of each element.",
+    "hu": "Amikor az atomok kötést alkotnak, az elektronok az erősebben húzó atom felé tolódnak. Az oxidációs szám olyan könyvelés, amely ezt úgy számolja, mintha az eltolódás teljes lenne:[1] a kötés mindkét elektronja az erősebben húzó atomhoz kerül (a fluor húz a legerősebben, utána az oxigén), azonos atomok pedig egyenlően osztoznak. Az elektront leadó atom +, a felvevő − előjelet kap. A csempék az egyes elemek gyakori oxidációs számait mutatják.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
    },
    {
     "h": "#sulfur&view=ox&level=core",
-    "en": "Four rules are enough for most formulas. 1. In a pure element every atom is 0. 2. In a simple ion it equals the charge: +2 in Fe²⁺. 3. In compounds hydrogen is usually +1, oxygen usually −2, fluorine always −1. 4. The sum equals the charge of the whole: 0 for a molecule. So in SO₂ two oxygens count −4, and sulfur has to be +4. (Exceptions exist: in hydrogen peroxide, H₂O₂, oxygen is −1.)",
-    "hu": "A legtöbb képlethez elég négy szabály. 1. Tiszta elemben minden atomé 0. 2. Egyszerű ionban a töltéssel egyenlő: a Fe²⁺-ban +2. 3. Vegyületben a hidrogéné többnyire +1, az oxigéné többnyire −2, a fluoré mindig −1. 4. Az összeg az egész töltésével egyenlő: molekulánál 0. Az SO₂-ban a két oxigén −4-et ér, a kéné ezért +4. (Vannak kivételek: a hidrogén-peroxidban, a H₂O₂-ban az oxigéné −1.)"
+    "en": "Four rules are enough for most formulas. 1. In a pure element every atom is 0. 2. In a simple ion it equals the charge: +2 in Fe²⁺. 3. In compounds hydrogen is usually +1, oxygen usually −2, fluorine always −1. 4. The sum equals the charge of the whole: 0 for a molecule.[1] So in SO₂ two oxygens count −4, and sulfur has to be +4. (Exceptions exist: in hydrogen peroxide, H₂O₂, oxygen is −1.)[1]",
+    "hu": "A legtöbb képlethez elég négy szabály. 1. Tiszta elemben minden atomé 0. 2. Egyszerű ionban a töltéssel egyenlő: a Fe²⁺-ban +2. 3. Vegyületben a hidrogéné többnyire +1, az oxigéné többnyire −2, a fluoré mindig −1. 4. Az összeg az egész töltésével egyenlő: molekulánál 0.[1] Az SO₂-ban a két oxigén −4-et ér, a kéné ezért +4. (Vannak kivételek: a hidrogén-peroxidban, a H₂O₂-ban az oxigéné −1.)[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
    },
    {
     "h": "#sulfur&view=ox&level=core",
-    "en": "Sulfur climbs the whole ladder from −2 to +6. It is −2 in hydrogen sulfide, H₂S, the gas that smells of rotten eggs; 0 in sulfur itself; +4 in sulfur dioxide, SO₂; and +6 in sulfuric acid, H₂SO₄. Tap a highlighted number in the panel for an example compound.",
-    "hu": "A kén a teljes létrát bejárja −2-től +6-ig. A kén-hidrogénben, a záptojásszagú H₂S-ben −2, magában a kénben 0, a kén-dioxidban, az SO₂-ban +4, a kénsavban, a H₂SO₄-ben +6. Egy példavegyületért koppints a panel valamelyik kiemelt számára.",
+    "en": "Sulfur climbs the whole ladder from −2 to +6. It is −2 in hydrogen sulfide, H₂S, the gas that smells of rotten eggs; 0 in sulfur itself; +4 in sulfur dioxide, SO₂; and +6 in sulfuric acid, H₂SO₄.[1] Tap a highlighted number in the panel for an example compound.",
+    "hu": "A kén a teljes létrát bejárja −2-től +6-ig. A kén-hidrogénben, a záptojásszagú H₂S-ben −2, magában a kénben 0, a kén-dioxidban, az SO₂-ban +4, a kénsavban, a H₂SO₄-ben +6.[1] Egy példavegyületért koppints a panel valamelyik kiemelt számára.",
     "sec": "oxid",
-    "act": "#ox6"
+    "act": "#ox6",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
    },
    {
     "h": "#nitrogen&view=ox&level=core",
-    "en": "Nitrogen spans an equally wide range, from −3 to +5: −3 in ammonia, NH₃; 0 in the nitrogen of the air, N₂; +2 in nitrogen monoxide, NO; +4 in the brown gas nitrogen dioxide, NO₂; and +5 in nitric acid, HNO₃. In laughing gas, N₂O, the two nitrogen atoms together are +2, an average of +1 each.",
-    "hu": "A nitrogén oxidációs számai ugyanilyen széles tartományt fognak át, −3-tól +5-ig: az ammóniában, az NH₃-ban −3, a levegő nitrogénjében, az N₂-ben 0, a nitrogén-monoxidban, az NO-ban +2, a barna nitrogén-dioxidban, az NO₂-ben +4, a salétromsavban, a HNO₃-ban +5. A kéjgázban, az N₂O-ban a két nitrogénatom oxidációs számának összege +2, átlagosan tehát +1.",
+    "en": "Nitrogen spans an equally wide range, from −3 to +5: −3 in ammonia, NH₃; 0 in the nitrogen of the air, N₂; +2 in nitrogen monoxide, NO; +4 in the brown gas nitrogen dioxide, NO₂; and +5 in nitric acid, HNO₃.[1] In laughing gas, N₂O, the two nitrogen atoms together are +2, an average of +1 each.",
+    "hu": "A nitrogén oxidációs számai ugyanilyen széles tartományt fognak át, −3-tól +5-ig: az ammóniában, az NH₃-ban −3, a levegő nitrogénjében, az N₂-ben 0, a nitrogén-monoxidban, az NO-ban +2, a barna nitrogén-dioxidban, az NO₂-ben +4, a salétromsavban, a HNO₃-ban +5.[1] A kéjgázban, az N₂O-ban a két nitrogénatom oxidációs számának összege +2, átlagosan tehát +1.",
     "sec": "oxid",
-    "act": "#ox5"
+    "act": "#ox5",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Amines/Properties_of_Amines/Oxidation_States_of_Nitrogen"
+    ]
    },
    {
     "h": "#manganese&view=ox&level=core",
-    "en": "Manganese has many states, from +2 in its pale pink salts to +7 in purple permanganate. The panel has scrolled to its Oxidation section and opened +7: the card lists compounds in that state and draws their structure, with the manganese atoms marked. Point at or tap the other numbers to compare.",
-    "hu": "A mangánnak sok oxidációs száma van, a halvány rózsaszín sóiban +2-től a lila permanganátban +7-ig. A panel az Oxidáció részhez görgetett, és megnyitotta a +7-et: a kártya felsorolja az ilyen oxidációs számú vegyületeket, és felrajzolja a szerkezetüket, a mangánatomokat kiemelve. Mutass rá vagy koppints a többi számra is, és hasonlítsd össze őket.",
+    "en": "Manganese has many states, from +2 in its pale pink salts to +7 in purple permanganate.[1] The panel has scrolled to its Oxidation section and opened +7: the card lists compounds in that state and draws their structure, with the manganese atoms marked. Point at or tap the other numbers to compare.",
+    "hu": "A mangánnak sok oxidációs száma van, a halvány rózsaszín sóiban +2-től a lila permanganátban +7-ig.[1] A panel az Oxidáció részhez görgetett, és megnyitotta a +7-et: a kártya felsorolja az ilyen oxidációs számú vegyületeket, és felrajzolja a szerkezetüket, a mangánatomokat kiemelve. Mutass rá vagy koppints a többi számra is, és hasonlítsd össze őket.",
     "sec": "oxid",
-    "act": "#ox7"
+    "act": "#ox7",
+    "src": [
+     "https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Oxidation_States_of_Manganese"
+    ]
    },
    {
     "h": "#iron&view=ox&level=core",
-    "en": "An oxidation state belongs to a single atom and is usually a whole number. Sometimes a formula seems to give a fraction: in magnetite, Fe₃O₄, the four oxygens count −8, so iron is +8/3 on average. Formally one iron is +2 and two are +3; the average hides the difference. (In the real crystal some electrons hop between iron atoms, so the formal states are a model.) The example opened here is a compound in which iron is +3.",
-    "hu": "Az oxidációs szám egyetlen atomhoz tartozik, és rendszerint egész szám. Néha egy képlet törtet ad: a magnetitben, a Fe₃O₄-ben a négy oxigén −8-at ér, így a vas átlagosan +8/3. Formálisan egy vas +2-es, kettő pedig +3-as; az átlag eltakarja a különbséget. (A valódi kristályban egyes elektronok vasatomok között ugrálnak, így a formális oxidációs számok modellt írnak le.) Az itt megnyitott példa olyan vegyület, amelyben a vas +3-as.",
+    "en": "An oxidation state belongs to a single atom and is usually a whole number. Sometimes a formula seems to give a fraction: in magnetite, Fe₃O₄, the four oxygens count −8, so iron is +8/3 on average. Formally one iron is +2 and two are +3; the average hides the difference. (In the real crystal some electrons hop between iron atoms, so the formal states are a model.)[1] The example opened here is a compound in which iron is +3.",
+    "hu": "Az oxidációs szám egyetlen atomhoz tartozik, és rendszerint egész szám. Néha egy képlet törtet ad: a magnetitben, a Fe₃O₄-ben a négy oxigén −8-at ér, így a vas átlagosan +8/3. Formálisan egy vas +2-es, kettő pedig +3-as; az átlag eltakarja a különbséget. (A valódi kristályban egyes elektronok vasatomok között ugrálnak, így a formális oxidációs számok modellt írnak le.)[1] Az itt megnyitott példa olyan vegyület, amelyben a vas +3-as.",
     "sec": "oxid",
-    "act": "#ox3"
+    "act": "#ox3",
+    "src": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10405268"
+    ]
    },
    {
     "h": "#view=scat&level=core&question=13",
@@ -1638,38 +1656,63 @@ window.TOURS=[
   "steps": [
    {
     "h": "#chlorine&view=oxa&level=core",
-    "en": "First, what is an acid? A substance that gives hydrogen ions, H⁺, away: single protons, which a water molecule takes up. Hydrogen chloride does this in water: HCl + H₂O → H₃O⁺ + Cl⁻; the solution is hydrochloric acid. A base takes up H⁺. Ammonia does: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Sodium hydroxide brings its OH⁻ ions along ready-made.",
-    "hu": "Először is: mi a sav? Olyan anyag, amely hidrogéniont, H⁺-t ad le: ez egyetlen proton, amelyet egy vízmolekula vesz át. A hidrogén-klorid vízben ezt teszi: HCl + H₂O → H₃O⁺ + Cl⁻; az oldat a sósav. A bázis H⁺-t vesz fel. Ilyen az ammónia: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. A nátrium-hidroxid készen hozza magával az OH⁻-ionjait."
+    "en": "First, what is an acid? A substance that gives hydrogen ions, H⁺, away: single protons, which a water molecule takes up.[1] Hydrogen chloride does this in water: HCl + H₂O → H₃O⁺ + Cl⁻; the solution is hydrochloric acid. A base takes up H⁺. Ammonia does: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻.[1] Sodium hydroxide brings its OH⁻ ions along ready-made.",
+    "hu": "Először is: mi a sav? Olyan anyag, amely hidrogéniont, H⁺-t ad le: ez egyetlen proton, amelyet egy vízmolekula vesz át.[1] A hidrogén-klorid vízben ezt teszi: HCl + H₂O → H₃O⁺ + Cl⁻; az oldat a sósav. A bázis H⁺-t vesz fel. Ilyen az ammónia: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻.[1] A nátrium-hidroxid készen hozza magával az OH⁻-ionjait.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+    ]
    },
    {
     "h": "#hydrogen&view=oxa&level=core",
-    "en": "The pH tells how acidic a solution is. Pure water is neutral at pH 7 (at 25 °C); below that a solution is acidic, above it basic. In dilute solutions each step of 1 means about ten times as many H₃O⁺ ions: lemon juice, near pH 2, has about 100 000 times as many as water. When an acid and a base meet, H₃O⁺ and OH⁻ form water, and a salt is left: this is neutralisation. Strong acids and bases burn skin and eyes.",
-    "hu": "Azt, hogy mennyire savas egy oldat, a pH mutatja. A tiszta víz pH-ja 7, ez semleges (25 °C-on); ez alatt az oldat savas, fölötte lúgos. Híg oldatban minden 1-es lépés nagyjából tízszer annyi H₃O⁺-iont jelent: a 2 körüli pH-jú citromlében nagyjából százezerszer annyi van, mint a vízben. Ha egy sav és egy bázis találkozik, a H₃O⁺ és az OH⁻ vízzé alakul, és só marad: ez a közömbösítés. Az erős savak és lúgok marják a bőrt és a szemet."
+    "en": "The pH tells how acidic a solution is. Pure water is neutral at pH 7 (at 25 °C); below that a solution is acidic, above it basic.[1] In dilute solutions each step of 1 means about ten times as many H₃O⁺ ions: lemon juice, near pH 2, has about 100 000 times as many as water. When an acid and a base meet, H₃O⁺ and OH⁻ form water, and a salt is left: this is neutralisation.[2] Strong acids and bases burn skin and eyes.",
+    "hu": "Azt, hogy mennyire savas egy oldat, a pH mutatja. A tiszta víz pH-ja 7, ez semleges (25 °C-on); ez alatt az oldat savas, fölötte lúgos.[1] Híg oldatban minden 1-es lépés nagyjából tízszer annyi H₃O⁺-iont jelent: a 2 körüli pH-jú citromlében nagyjából százezerszer annyi van, mint a vízben. Ha egy sav és egy bázis találkozik, a H₃O⁺ és az OH⁻ vízzé alakul, és só marad: ez a közömbösítés.[2] Az erős savak és lúgok marják a bőrt és a szemet.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
    },
    {
     "h": "#view=oxa&level=core",
-    "en": "Most elements combine with oxygen, and how the oxide behaves follows the table. Many metal oxides are basic: sodium oxide gives sodium hydroxide with water, a strong base (Na₂O + H₂O → 2 NaOH). Many nonmetal oxides are acidic: sulfur trioxide gives sulfuric acid (SO₃ + H₂O → H₂SO₄). Some oxides, such as silicon dioxide, do not react with water; for them we look at how they react with acids or bases. Blue marks basic, red acidic.",
-    "hu": "A legtöbb elem egyesül az oxigénnel, és hogy az oxid hogyan viselkedik, az a táblázatot követi. Sok fémoxid bázikus: a nátrium-oxid vízzel nátrium-hidroxidot, erős bázist ad (Na₂O + H₂O → 2 NaOH). Sok nemfém-oxid savas: a kén-trioxid vízzel kénsavat ad (SO₃ + H₂O → H₂SO₄). Egyes oxidok, például a szilícium-dioxid, vízzel nem reagálnak; ezeknél azt vizsgáljuk, hogyan reagálnak savakkal vagy bázisokkal. A kék a bázikus, a piros a savas jelleget jelöli."
+    "en": "Most elements combine with oxygen, and how the oxide behaves follows the table. Many metal oxides are basic: sodium oxide gives sodium hydroxide with water, a strong base (Na₂O + H₂O → 2 NaOH).[1] Many nonmetal oxides are acidic: sulfur trioxide gives sulfuric acid (SO₃ + H₂O → H₂SO₄).[1] Some oxides, such as silicon dioxide, do not react with water;[1] for them we look at how they react with acids or bases. Blue marks basic, red acidic.",
+    "hu": "A legtöbb elem egyesül az oxigénnel, és hogy az oxid hogyan viselkedik, az a táblázatot követi. Sok fémoxid bázikus: a nátrium-oxid vízzel nátrium-hidroxidot, erős bázist ad (Na₂O + H₂O → 2 NaOH).[1] Sok nemfém-oxid savas: a kén-trioxid vízzel kénsavat ad (SO₃ + H₂O → H₂SO₄).[1] Egyes oxidok, például a szilícium-dioxid, vízzel nem reagálnak;[1] ezeknél azt vizsgáljuk, hogyan reagálnak savakkal vagy bázisokkal. A kék a bázikus, a piros a savas jelleget jelöli.",
+    "src": [
+     "https://chemguide.co.uk/inorganic/period3/oxidesh2o.html"
+    ]
    },
    {
     "h": "#sodium&view=oxa&level=core",
-    "en": "Walk along period 3 from left to right. Na₂O is basic; MgO is basic too and reacts slowly with water, forming magnesium hydroxide, Mg(OH)₂. Al₂O₃ is amphoteric, meaning that it reacts with both acids and bases. SiO₂, P₄O₁₀, SO₃ and Cl₂O₇ are acidic. As the elements become less metallic, their oxides turn from basic to acidic.",
-    "hu": "Haladj végig a 3. perióduson balról jobbra. A Na₂O bázikus; az MgO is bázikus, vízzel lassan reagál, és magnézium-hidroxid, Mg(OH)₂ keletkezik. Az Al₂O₃ amfoter, vagyis savakkal és bázisokkal is reagál. Az SiO₂, a P₄O₁₀, az SO₃ és a Cl₂O₇ savas. Ahogy az elemek egyre kevésbé fémesek, oxidjaik bázikusból savassá válnak."
+    "en": "Walk along period 3 from left to right. Na₂O is basic; MgO is basic too and reacts slowly with water, forming magnesium hydroxide, Mg(OH)₂.[1] Al₂O₃ is amphoteric, meaning that it reacts with both acids and bases.[1] SiO₂, P₄O₁₀, SO₃ and Cl₂O₇ are acidic. As the elements become less metallic, their oxides turn from basic to acidic.",
+    "hu": "Haladj végig a 3. perióduson balról jobbra. A Na₂O bázikus; az MgO is bázikus, vízzel lassan reagál, és magnézium-hidroxid, Mg(OH)₂ keletkezik.[1] Az Al₂O₃ amfoter, vagyis savakkal és bázisokkal is reagál.[1] Az SiO₂, a P₄O₁₀, az SO₃ és a Cl₂O₇ savas. Ahogy az elemek egyre kevésbé fémesek, oxidjaik bázikusból savassá válnak.",
+    "src": [
+     "https://chemguide.co.uk/inorganic/period3/oxidesh2o.html"
+    ]
    },
    {
     "h": "#aluminium&view=oxa&level=core",
-    "en": "Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and reacts with hot concentrated sodium hydroxide solution, giving aluminate ions, [Al(OH)₄]⁻. (Strongly heated oxide, like the mineral corundum, hardly dissolves in either.) Zinc oxide behaves the same way and forms zincate ions, [Zn(OH)₄]²⁻. The elements with amphoteric oxides form a rough band across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
-    "hu": "Az alumínium-oxid sósavban alumínium-kloriddá oldódik, forró, tömény nátrium-hidroxid-oldattal pedig aluminátionokat, [Al(OH)₄]⁻ képez. (Az erősen kihevített oxid, akárcsak a korund ásvány, egyikben sem igen oldódik.) A cink-oxid ugyanígy viselkedik, belőle cinkátionok, [Zn(OH)₄]²⁻ keletkeznek. Az amfoter oxidú elemek nagyjából egy sávot rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon."
+    "en": "Aluminium oxide dissolves in hydrochloric acid, giving aluminium chloride, and reacts with hot concentrated sodium hydroxide solution, giving aluminate ions, [Al(OH)₄]⁻.[1] (Strongly heated oxide, like the mineral corundum, hardly dissolves in either.) Zinc oxide behaves the same way and forms zincate ions, [Zn(OH)₄]²⁻.[2] The elements with amphoteric oxides form a rough band across the table: beryllium, aluminium, zinc, gallium, germanium, tin, lead, antimony.",
+    "hu": "Az alumínium-oxid sósavban alumínium-kloriddá oldódik, forró, tömény nátrium-hidroxid-oldattal pedig aluminátionokat, [Al(OH)₄]⁻ képez.[1] (Az erősen kihevített oxid, akárcsak a korund ásvány, egyikben sem igen oldódik.) A cink-oxid ugyanígy viselkedik, belőle cinkátionok, [Zn(OH)₄]²⁻ keletkeznek.[2] Az amfoter oxidú elemek nagyjából egy sávot rajzolnak a táblázatba: berillium, alumínium, cink, gallium, germánium, ón, ólom, antimon.",
+    "src": [
+     "https://chemguide.co.uk/inorganic/period3/oxidesh2o.html",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
+    ]
    },
    {
     "h": "#chromium&view=oxa&level=core",
-    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water CrO₃ gives chromic acid. Manganese goes the same way, up to Mn₂O₇ (+7). For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
-    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad. A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7). Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok."
+    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water CrO₃ gives chromic acid.[1] Manganese goes the same way, up to Mn₂O₇ (+7).[2] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
+    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad.[1] A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[2] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
+    "src": [
+     "https://www.products.pcc.eu/en/academy/oxides/",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
+    ]
    },
    {
     "h": "#carbon&view=oxa&level=core",
-    "en": "A few oxides, such as carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O), normally show neither acidic nor basic behaviour in water. Water itself can do both: it gives H⁺ to ammonia and takes it from hydrogen chloride. Of the noble gases, xenon forms several oxides, including the explosive XeO₃ and XeO₄; the lighter noble gases form none under ordinary conditions.",
-    "hu": "Néhány oxid, például a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O) vízben általában sem savas, sem bázikus jelleget nem mutat. Maga a víz mindkettőre képes: az ammóniának H⁺-t ad, a hidrogén-kloridtól átveszi. A nemesgázok közül a xenonnak több oxidja is van, köztük a robbanékony XeO₃ és XeO₄; a könnyebb nemesgázok szokásos körülmények között nem képeznek oxidot."
+    "en": "A few oxides, such as carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O), normally show neither acidic nor basic behaviour in water. Water itself can do both: it gives H⁺ to ammonia and takes it from hydrogen chloride.[1] Of the noble gases, xenon forms several oxides, including the explosive XeO₃ and XeO₄;[2] the lighter noble gases form none under ordinary conditions.",
+    "hu": "Néhány oxid, például a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O) vízben általában sem savas, sem bázikus jelleget nem mutat. Maga a víz mindkettőre képes: az ammóniának H⁺-t ad, a hidrogén-kloridtól átveszi.[1] A nemesgázok közül a xenonnak több oxidja is van, köztük a robbanékony XeO₃ és XeO₄;[2] a könnyebb nemesgázok szokásos körülmények között nem képeznek oxidot.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases",
+     "https://en.wikipedia.org/wiki/Xenon_compounds"
+    ]
    }
   ],
   "qs": [
@@ -1747,9 +1790,13 @@ window.TOURS=[
   "steps": [
    {
     "h": "#zinc&view=redox&level=core",
-    "en": "Put a strip of zinc into blue copper(II) sulfate solution, and red-brown copper settles on it while the blue fades. Electrons have changed hands: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. Copper ions take them up: this is reduction. One never happens without the other; together they are a redox reaction.",
-    "hu": "Tegyél egy cinklemezt kék réz(II)-szulfát-oldatba: vörösbarna réz válik ki rajta, és a kék szín elhalványul. Elektronok cseréltek gazdát: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézionok felveszik őket: ez a redukció. Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció.",
-    "sec": "redox"
+    "en": "Put a strip of zinc into blue copper(II) sulfate solution, and red-brown copper settles on it while the blue fades.[1] Electrons have changed hands: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. Copper ions take them up: this is reduction.[2] One never happens without the other; together they are a redox reaction.",
+    "hu": "Tegyél egy cinklemezt kék réz(II)-szulfát-oldatba: vörösbarna réz válik ki rajta, és a kék szín elhalványul.[1] Elektronok cseréltek gazdát: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézionok felveszik őket: ez a redukció.[2] Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció.",
+    "sec": "redox",
+    "src": [
+     "https://edu.rsc.org/download?ac=513971",
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
    },
    {
     "h": "#copper&view=redox&level=core",
@@ -1759,27 +1806,43 @@ window.TOURS=[
    },
    {
     "h": "#sodium&view=redox&level=core",
-    "en": "Hydrogen has a place in the series too, because the H⁺ ions of water and acids can also take electrons. Potassium, calcium and sodium react even with cold water, sodium and potassium violently. Zinc and iron, before hydrogen, release hydrogen gas from dilute hydrochloric acid; lead hardly does, because a poorly soluble layer soon covers it. Copper, silver and gold stand after hydrogen, and hydrochloric acid does not dissolve them.",
-    "hu": "A hidrogénnek is van helye a sorban, mert a víz és a savak H⁺-ionjai is felvehetnek elektront. A kálium, a kalcium és a nátrium már hideg vízzel is reagál, a nátrium és a kálium hevesen. A hidrogén előtt álló cink és vas híg sósavból hidrogéngázt fejleszt; az ólom alig, mert hamar rosszul oldódó réteg vonja be. A réz, az ezüst és az arany a hidrogén után áll, a sósav nem oldja őket.",
-    "sec": "redox"
+    "en": "Hydrogen has a place in the series too, because the H⁺ ions of water and acids can also take electrons. Potassium, calcium and sodium react even with cold water, sodium and potassium violently.[1] Zinc and iron, before hydrogen, release hydrogen gas from dilute hydrochloric acid; lead hardly does, because a poorly soluble layer soon covers it. Copper, silver and gold stand after hydrogen, and hydrochloric acid does not dissolve them.[2]",
+    "hu": "A hidrogénnek is van helye a sorban, mert a víz és a savak H⁺-ionjai is felvehetnek elektront. A kálium, a kalcium és a nátrium már hideg vízzel is reagál, a nátrium és a kálium hevesen.[1] A hidrogén előtt álló cink és vas híg sósavból hidrogéngázt fejleszt; az ólom alig, mert hamar rosszul oldódó réteg vonja be. A réz, az ezüst és az arany a hidrogén után áll, a sósav nem oldja őket.[2]",
+    "sec": "redox",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group1.html",
+     "https://edu.rsc.org/practical/reactivity-of-metals-practical-videos-14-16-years/4012974.article"
+    ]
    },
    {
     "h": "#aluminium&view=redox&level=core",
-    "en": "The series is a rough guide to how hard it is to win a metal from its ore. Gold, at the end, is found as metal. Iron is made in the blast furnace, where carbon monoxide made from coke takes the oxygen away from the ore. Aluminium holds oxygen so tightly that this does not pay: it is made with electricity from molten material, which takes a great deal of energy. In the air a thin, tough oxide skin protects aluminium.",
-    "hu": "A sor durva támpontot ad arról is, milyen nehéz egy fémet kinyerni az ércéből. A sor végén álló arany fémként is előfordul. A vasat nagyolvasztóban állítják elő, ahol a kokszból képződő szén-monoxid vonja el az érc oxigénjét. Az alumínium olyan erősen köti az oxigént, hogy ez nála nem kifizetődő: olvadékból, elektromos árammal gyártják, ami nagyon sok energiát igényel. Levegőn vékony, ellenálló oxidréteg védi az alumíniumot.",
-    "sec": "redox"
+    "en": "The series is a rough guide to how hard it is to win a metal from its ore. Gold, at the end, is found as metal. Iron is made in the blast furnace, where carbon monoxide made from coke takes the oxygen away from the ore.[1] Aluminium holds oxygen so tightly that this does not pay: it is made with electricity from molten material, which takes a great deal of energy.[2] In the air a thin, tough oxide skin protects aluminium.[3]",
+    "hu": "A sor durva támpontot ad arról is, milyen nehéz egy fémet kinyerni az ércéből. A sor végén álló arany fémként is előfordul. A vasat nagyolvasztóban állítják elő, ahol a kokszból képződő szén-monoxid vonja el az érc oxigénjét.[1] Az alumínium olyan erősen köti az oxigént, hogy ez nála nem kifizetődő: olvadékból, elektromos árammal gyártják, ami nagyon sok energiát igényel.[2] Levegőn vékony, ellenálló oxidréteg védi az alumíniumot.[3]",
+    "sec": "redox",
+    "src": [
+     "https://chemguide.co.uk/inorganic/extraction/iron.html",
+     "https://chemguide.co.uk/inorganic/extraction/aluminium.html",
+     "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/18%3A_Representative_Metals_Metalloids_and_Nonmetals/18.02%3A_Periodicity"
+    ]
    },
    {
     "h": "#iron&view=redox&level=core",
-    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc stands before iron, so where the coating is scratched and wet, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself. Food cans are coated with tin. Tin stands after iron: a whole layer shields the iron, but at a scratch the iron is the one that gives up electrons, and it can rust even faster.",
-    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink a vas előtt áll, ezért ahol a bevonat megsérül és nedves lesz, a cink adja le előbb az elektronjait, a vas ép marad: a cink feláldozza magát. A konzervdobozt ón borítja. Az ón a vas után áll: az ép réteg véd, de egy karcolásnál a vas adja le az elektronokat, és még gyorsabban rozsdásodhat.",
-    "sec": "redox"
+    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc stands before iron, so where the coating is scratched and wet, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself.[1] Food cans are coated with tin. Tin stands after iron: a whole layer shields the iron, but at a scratch the iron is the one that gives up electrons, and it can rust even faster.[2]",
+    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink a vas előtt áll, ezért ahol a bevonat megsérül és nedves lesz, a cink adja le előbb az elektronjait, a vas ép marad: a cink feláldozza magát.[1] A konzervdobozt ón borítja. Az ón a vas után áll: az ép réteg véd, de egy karcolásnál a vas adja le az elektronokat, és még gyorsabban rozsdásodhat.[2]",
+    "sec": "redox",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
+     "https://www.princeton.edu/~maelabs/mae324/12/corro_30.htm"
+    ]
    },
    {
     "h": "#chlorine&view=redox&level=core",
-    "en": "The halogens make a series of their own, for taking electrons: fluorine, chlorine, bromine, iodine. A halogen higher up pushes the lower ones out of their salts. Chlorine water turns potassium bromide solution yellow-brown with bromine: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂. From potassium iodide it frees iodine, which turns starch blue-black. The reverse does not happen. Chlorine and bromine are poisonous.",
-    "hu": "A halogének saját sort alkotnak, az elektronfelvétel szerint: fluor, klór, bróm, jód. A feljebb álló halogén kiszorítja az alatta lévőket a sóikból. A klóros víz sárgásbarnára színezi a kálium-bromid oldatát, mert bróm szabadul fel: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂. Kálium-jodidból jódot tesz szabaddá, amely a keményítőt kékesfeketére festi. Fordítva ez nem történik meg. A klór és a bróm mérgező.",
-    "sec": "redox"
+    "en": "The halogens make a series of their own, for taking electrons: fluorine, chlorine, bromine, iodine. A halogen higher up pushes the lower ones out of their salts. Chlorine water turns potassium bromide solution yellow-brown with bromine: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.[1] From potassium iodide it frees iodine, which turns starch blue-black. The reverse does not happen. Chlorine and bromine are poisonous.",
+    "hu": "A halogének saját sort alkotnak, az elektronfelvétel szerint: fluor, klór, bróm, jód. A feljebb álló halogén kiszorítja az alatta lévőket a sóikból. A klóros víz sárgásbarnára színezi a kálium-bromid oldatát, mert bróm szabadul fel: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.[1] Kálium-jodidból jódot tesz szabaddá, amely a keményítőt kékesfeketére festi. Fordítva ez nem történik meg. A klór és a bróm mérgező.",
+    "sec": "redox",
+    "src": [
+     "https://edu.rsc.org/experiments/halogens-in-aqueous-solution-and-their-displacement-reactions/733.article"
+    ]
    }
   ],
   "qs": [
@@ -4119,7 +4182,7 @@ window.TOURS=[
     "sec": "lattice",
     "src": [
      "https://nobelprize.org/laureate/19",
-     "https://nobelprize.org/prizes/physics/1915/ceremony-speech"
+     "https://blog.oup.com/2013/08/100th-anniversary-first-crystal-structure-determinations-bragg/"
     ]
    }
   ],
@@ -4298,36 +4361,57 @@ window.TOURS=[
   "steps": [
    {
     "h": "#zinc&view=redox&level=higher&pair=copper",
-    "en": "In the zinc and copper reaction the electrons jump straight across. Separate the two halves, and they have to take a wire: this is a galvanic cell. Every battery works on this principle. Zinc dips into a zinc salt solution, copper into a copper salt solution, and a salt bridge, a tube soaked with salt solution, lets ions through so that no charge builds up. At the anode zinc is oxidised, at the cathode copper ions are reduced. The panel builds the cell: 1.10 V.",
-    "hu": "A cink és a réz reakciójában az elektronok közvetlenül ugranak át. Ha szétválasztjuk a két felet, dróton kell menniük: ez a galvánelem. Ezen az elven működik minden elem és akkumulátor. A cink egy cinksó, a réz egy rézsó oldatába merül, és egy sóhíd, sóoldattal átitatott cső engedi át az ionokat, hogy ne halmozódjon fel töltés. Az anódon a cink oxidálódik, a katódon a rézionok redukálódnak. A panel összerakja a cellát: 1,10 V.",
-    "sec": "redox"
+    "en": "In the zinc and copper reaction the electrons jump straight across. Separate the two halves, and they have to take a wire: this is a galvanic cell. Every battery works on this principle. Zinc dips into a zinc salt solution, copper into a copper salt solution, and a salt bridge, a tube soaked with salt solution, lets ions through so that no charge builds up.[1] At the anode zinc is oxidised, at the cathode copper ions are reduced.[1] The panel builds the cell: 1.10 V.",
+    "hu": "A cink és a réz reakciójában az elektronok közvetlenül ugranak át. Ha szétválasztjuk a két felet, dróton kell menniük: ez a galvánelem. Ezen az elven működik minden elem és akkumulátor. A cink egy cinksó, a réz egy rézsó oldatába merül, és egy sóhíd, sóoldattal átitatott cső engedi át az ionokat, hogy ne halmozódjon fel töltés.[1] Az anódon a cink oxidálódik, a katódon a rézionok redukálódnak.[1] A panel összerakja a cellát: 1,10 V.",
+    "sec": "redox",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+    ]
    },
    {
     "h": "#view=redox&level=higher",
-    "en": "The standard redox potential, E°, measures in volts how eagerly an element and its ion trade electrons in water, compared with hydrogen at 0 V. Very negative means the metal gives electrons away easily, a strong reducing agent, like lithium at −3.04 V. Very positive means the substance grabs electrons, a strong oxidising agent, like fluorine at +2.87 V.",
-    "hu": "A standard redoxpotenciál, az E° voltban méri, mennyire szívesen cserél elektront egy elem és az ionja vízben, a 0 V-os hidrogénhez képest. Erősen negatív érték: a fém könnyen leadja az elektronjait, erős redukálószer, mint a −3,04 V-os lítium. Erősen pozitív érték: az anyag elragadja az elektronokat, erős oxidálószer, mint a +2,87 V-os fluor."
+    "en": "The standard redox potential, E°, measures in volts how eagerly an element and its ion trade electrons in water, compared with hydrogen at 0 V.[1] Very negative means the metal gives electrons away easily, a strong reducing agent, like lithium at −3.04 V. Very positive means the substance grabs electrons, a strong oxidising agent, like fluorine at +2.87 V.[1]",
+    "hu": "A standard redoxpotenciál, az E° voltban méri, mennyire szívesen cserél elektront egy elem és az ionja vízben, a 0 V-os hidrogénhez képest.[1] Erősen negatív érték: a fém könnyen leadja az elektronjait, erős redukálószer, mint a −3,04 V-os lítium. Erősen pozitív érték: az anyag elragadja az elektronokat, erős oxidálószer, mint a +2,87 V-os fluor.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    ]
    },
    {
     "h": "#silver&view=redox&level=higher&pair=copper",
-    "en": "The standard voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V. Here silver, with the higher potential, is the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar. In other solutions the potentials shift, and the half that is higher under the actual conditions is the cathode.",
-    "hu": "Egy cella standard feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V. Itt a nagyobb potenciálú ezüst a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent. Más töménységnél a potenciálok eltolódnak, és az a fél a katód, amelyiké a tényleges körülmények között nagyobb.",
-    "sec": "redox"
+    "en": "The standard voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V.[1] Here silver, with the higher potential, is the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar.[1] In other solutions the potentials shift, and the half that is higher under the actual conditions is the cathode.",
+    "hu": "Egy cella standard feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V.[1] Itt a nagyobb potenciálú ezüst a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent.[1] Más töménységnél a potenciálok eltolódnak, és az a fél a katód, amelyiké a tényleges körülmények között nagyobb.",
+    "sec": "redox",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    ]
    },
    {
     "h": "#view=scat&level=higher&question=3",
-    "en": "The two scales rank the elements almost alike, although one is about bonds and the other about reactions in water. Metals on the left pull weakly and give electrons easily; nonmetals on the right pull hard and take them. A dot also depends on the reaction chosen: iron stands here with Fe²⁺/Fe, −0.44 V, while Fe³⁺/Fe²⁺ would put it at +0.77 V.",
-    "hu": "A két skála szinte ugyanúgy rangsorolja az elemeket, pedig az egyik a kötésekről, a másik a vizes reakciókról szól. A bal oldali fémek gyengén húznak, és könnyen adnak elektront; a jobb oldali nemfémek erősen húznak, és elveszik azt. Egy pont helye a választott reakción is múlik: a vas itt a Fe²⁺/Fe párral, −0,44 V-on áll, a Fe³⁺/Fe²⁺ párral +0,77 V-on állna."
+    "en": "The two scales rank the elements almost alike, although one is about bonds and the other about reactions in water. Metals on the left pull weakly and give electrons easily; nonmetals on the right pull hard and take them. A dot also depends on the reaction chosen: iron stands here with Fe²⁺/Fe, −0.44 V, while Fe³⁺/Fe²⁺ would put it at +0.77 V.[1]",
+    "hu": "A két skála szinte ugyanúgy rangsorolja az elemeket, pedig az egyik a kötésekről, a másik a vizes reakciókról szól. A bal oldali fémek gyengén húznak, és könnyen adnak elektront; a jobb oldali nemfémek erősen húznak, és elveszik azt. Egy pont helye a választott reakción is múlik: a vas itt a Fe²⁺/Fe párral, −0,44 V-on áll, a Fe³⁺/Fe²⁺ párral +0,77 V-on állna.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    ]
    },
    {
     "h": "#lithium&view=redox&level=higher",
-    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium: removing it from a gas atom costs 376 against 520 kJ/mol. Yet in water lithium edges ahead as a reducing agent (−3.04 V against −3.03 V). The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 265 for the large Cs⁺. That bonus makes up for the harder start.",
-    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium: gázállapotú atomjáról eltávolítani 376 kJ/mol-ba kerül, a lítiumnál 520-ba. Vízben mégis a lítium a valamivel erősebb redukálószer (−3,04 V a −3,03 V-tal szemben). Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 265. Ez a többlet ellensúlyozza a nehezebb kezdést."
+    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium: removing it from a gas atom costs 376 against 520 kJ/mol. Yet in water lithium edges ahead as a reducing agent (−3.04 V against −3.03 V).[1] The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 265 for the large Cs⁺.[2] That bonus makes up for the harder start.[1]",
+    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium: gázállapotú atomjáról eltávolítani 376 kJ/mol-ba kerül, a lítiumnál 520-ba. Vízben mégis a lítium a valamivel erősebb redukálószer (−3,04 V a −3,03 V-tal szemben).[1] Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 265.[2] Ez a többlet ellensúlyozza a nehezebb kezdést.[1]",
+    "src": [
+     "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s25-03-the-alkali-metals-group-1.html",
+     "https://en.wikipedia.org/wiki/Hydration_energy"
+    ]
    },
    {
     "h": "#iron&view=redox&level=higher&pair=zinc",
-    "en": "Back to rusting iron, now with numbers. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V), so in a scratched zinc coating zinc is the anode and dissolves, while the iron is protected. Tin's (−0.14 V) is higher, so at a scratch in a tin can iron is the anode and rusts. The cell builder in the panel pairs iron with zinc; choose tin instead, and see the roles change.",
-    "hu": "Vissza a rozsdásodó vashoz, most már számokkal. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V), ezért a megkarcolt cinkbevonatban a cink az anód, az oldódik, a vas pedig védve marad. Az óné (−0,14 V) nagyobb, ezért a megkarcolt konzervdobozon a vas az anód, és rozsdásodik. A panel galvánelem-építője a vasat a cinkkel párosítja; válaszd helyette az ónt, és nézd meg, hogyan cserélődnek a szerepek.",
-    "sec": "redox"
+    "en": "Back to rusting iron, now with numbers. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V),[1] so in a scratched zinc coating zinc is the anode and dissolves, while the iron is protected.[2] Tin's (−0.14 V) is higher, so at a scratch in a tin can iron is the anode and rusts.[3] The cell builder in the panel pairs iron with zinc; choose tin instead, and see the roles change.",
+    "hu": "Vissza a rozsdásodó vashoz, most már számokkal. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V),[1] ezért a megkarcolt cinkbevonatban a cink az anód, az oldódik, a vas pedig védve marad.[2] Az óné (−0,14 V) nagyobb, ezért a megkarcolt konzervdobozon a vas az anód, és rozsdásodik.[3] A panel galvánelem-építője a vasat a cinkkel párosítja; válaszd helyette az ónt, és nézd meg, hogyan cserélődnek a szerepek.",
+    "sec": "redox",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials",
+     "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
+     "https://www.princeton.edu/~maelabs/mae324/12/corro_30.htm"
+    ]
    }
   ],
   "qs": [
@@ -5082,18 +5166,28 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=ea&level=expert",
-    "en": "You met electron affinity in the advanced tour on ionisation jumps: the energy released when a free atom takes up an electron. Where it is negative here, it costs energy instead. The finer points: helium to radon release nothing, because the electron would have to start a new shell. Only oganesson is predicted to release a little: relativity lowers its empty 8s level so far that an electron can just stay there.",
-    "hu": "Az elektronaffinitással az ionizációs ugrásokról szóló haladó szintű túrában találkoztál: ez az energia szabadul fel, ha egy szabad atom elektront vesz fel. Ahol itt negatív, ott energiába kerül. A részletek: a héliumtól a radonig semmi nem szabadul fel, mert az elektronnak új héjat kellene kezdenie. Egyedül az oganeszonnál várható egy kevés: a relativitás annyira lejjebb viszi az üres 8s szintjét, hogy egy elektron éppen megmaradhat rajta."
+    "en": "You met electron affinity in the advanced tour on ionisation jumps: the energy released when a free atom takes up an electron. Where it is negative here, it costs energy instead. The finer points: helium to radon release nothing,[1] because the electron would have to start a new shell. Only oganesson is predicted to release a little: relativity lowers its empty 8s level so far that an electron can just stay there.[2]",
+    "hu": "Az elektronaffinitással az ionizációs ugrásokról szóló haladó szintű túrában találkoztál: ez az energia szabadul fel, ha egy szabad atom elektront vesz fel. Ahol itt negatív, ott energiába kerül. A részletek: a héliumtól a radonig semmi nem szabadul fel,[1] mert az elektronnak új héjat kellene kezdenie. Egyedül az oganeszonnál várható egy kevés: a relativitás annyira lejjebb viszi az üres 8s szintjét, hogy egy elektron éppen megmaradhat rajta.[2]",
+    "src": [
+     "https://hyperphysics.gsu.edu/hbase/Chemical/eleaff.html",
+     "https://arxiv.org/pdf/2107.02164"
+    ]
    },
    {
     "h": "#view=eta&level=expert",
-    "en": "Chemical hardness measures how strongly an atom resists a change in its number of electrons. A common estimate is half the difference between ionisation energy and electron affinity, (I − A)/2; this page counts a negative electron affinity as zero and gives the result in eV. A hard atom keeps its electron cloud firm; a soft one gives and takes electrons more easily.",
-    "hu": "A kémiai keménység azt méri, mennyire áll ellen egy atom az elektronszáma megváltozásának. Gyakori közelítése az ionizációs energia és az elektronaffinitás különbségének fele, (I − A)/2; ez az oldal a negatív elektronaffinitást nullának veszi, és az eredményt eV-ban adja meg. A kemény atom szilárdan tartja az elektronfelhőjét, a puha könnyebben ad le és vesz fel elektront."
+    "en": "Chemical hardness measures how strongly an atom resists a change in its number of electrons. A common estimate is half the difference between ionisation energy and electron affinity, (I − A)/2;[1] this page counts a negative electron affinity as zero and gives the result in eV. A hard atom keeps its electron cloud firm; a soft one gives and takes electrons more easily.",
+    "hu": "A kémiai keménység azt méri, mennyire áll ellen egy atom az elektronszáma megváltozásának. Gyakori közelítése az ionizációs energia és az elektronaffinitás különbségének fele, (I − A)/2;[1] ez az oldal a negatív elektronaffinitást nullának veszi, és az eredményt eV-ban adja meg. A kemény atom szilárdan tartja az elektronfelhőjét, a puha könnyebben ad le és vesz fel elektront.",
+    "src": [
+     "https://www.osti.gov/biblio/6972000"
+    ]
    },
    {
     "h": "#view=pol&level=expert",
-    "en": "Polarisability measures how easily an electric field distorts the electron cloud. Large, loosely held atoms are the most polarisable: caesium leads, and helium is the stiffest. Polarisability strengthens the weak attraction between molecules.",
-    "hu": "A polarizálhatóság azt méri, mennyire könnyen torzítja el egy elektromos tér az elektronfelhőt. A nagy, lazán kötött atomok a legpolarizálhatóbbak: a cézium vezet, a hélium a legmerevebb. A polarizálhatóság erősíti a molekulák közötti gyenge vonzást."
+    "en": "Polarisability measures how easily an electric field distorts the electron cloud. Large, loosely held atoms are the most polarisable: caesium leads, and helium is the stiffest.[1] Polarisability strengthens the weak attraction between molecules.",
+    "hu": "A polarizálhatóság azt méri, mennyire könnyen torzítja el egy elektromos tér az elektronfelhőt. A nagy, lazán kötött atomok a legpolarizálhatóbbak: a cézium vezet, a hélium a legmerevebb.[1] A polarizálhatóság erősíti a molekulák közötti gyenge vonzást.",
+    "src": [
+     "https://arxiv.org/html/2408.10513v2"
+    ]
    },
    {
     "h": "#view=scat&level=expert&x=eta&y=pol",
