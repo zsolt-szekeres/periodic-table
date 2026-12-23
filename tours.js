@@ -3312,34 +3312,57 @@ window.TOURS=[
   "steps": [
    {
     "h": "#carbon&view=iso&level=core",
-    "en": "All atoms of one element have the same number of protons, but the number of neutrons can differ. These versions are called isotopes, and they are named by their mass number, protons plus neutrons. Carbon has two stable isotopes, carbon-12 and carbon-13, and many radioactive ones.",
-    "hu": "Egy elem minden atomjában ugyanannyi proton van, a neutronok száma viszont eltérhet. Ezeket a változatokat izotópoknak hívjuk, és a tömegszámukkal, a protonok és neutronok összegével nevezzük meg őket. A szénnek két stabil izotópja van, a szén-12 és a szén-13, és sok radioaktív."
+    "en": "All atoms of one element have the same number of protons, but the number of neutrons can differ. These versions are called isotopes, and they are named by their mass number, protons plus neutrons. Carbon has two stable isotopes, carbon-12 and carbon-13, and many radioactive ones.[1]",
+    "hu": "Egy elem minden atomjában ugyanannyi proton van, a neutronok száma viszont eltérhet. Ezeket a változatokat izotópoknak hívjuk, és a tömegszámukkal, a protonok és neutronok összegével nevezzük meg őket. A szénnek két stabil izotópja van, a szén-12 és a szén-13, és sok radioaktív.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Isotopes_of_carbon"
+    ]
    },
    {
     "h": "#view=iso&level=core",
-    "en": "Coloured by the number of stable isotopes. Tin has the most, ten. Elements with an even atomic number tend to have far more than their odd neighbours, because protons and neutrons are most stable in pairs.",
-    "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz. A páros rendszámú elemeknek általában sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak."
+    "en": "Coloured by the number of stable isotopes. Tin has the most, ten.[1] Elements with an even atomic number tend to have far more than their odd neighbours, because protons and neutrons are most stable in pairs.[2]",
+    "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz.[1] A páros rendszámú elemeknek általában sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Stable_nuclide",
+     "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
+    ]
    },
    {
     "h": "#view=hl&level=core",
-    "en": "A radioactive nucleus changes by itself, often into the nucleus of another element. Its half-life is the time after which half of the nuclei in a large sample have decayed. 80 elements have at least one stable isotope, and lead is the heaviest of them. Technetium and promethium have none: even technetium's longest-lived isotope has a half-life of only about 4 million years.",
-    "hu": "A radioaktív atommag magától átalakul, gyakran egy másik elem atommagjává. A felezési idő az az idő, amely alatt egy nagy minta atommagjainak fele elbomlik. 80 elemnek van legalább egy stabil izotópja, közülük az ólom a legnehezebb. A technéciumnak és a prométiumnak nincs: a technécium leghosszabb életű izotópjának felezési ideje is csak nagyjából 4 millió év."
+    "en": "A radioactive nucleus changes by itself, often into the nucleus of another element. Its half-life is the time after which half of the nuclei in a large sample have decayed.[1] 80 elements have at least one stable isotope, and lead is the heaviest of them.[2] Technetium and promethium have none: even technetium's longest-lived isotope has a half-life of only about 4 million years.[3]",
+    "hu": "A radioaktív atommag magától átalakul, gyakran egy másik elem atommagjává. A felezési idő az az idő, amely alatt egy nagy minta atommagjainak fele elbomlik.[1] 80 elemnek van legalább egy stabil izotópja, közülük az ólom a legnehezebb.[2] A technéciumnak és a prométiumnak nincs: a technécium leghosszabb életű izotópjának felezési ideje is csak nagyjából 4 millió év.[3]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
+     "https://en.wikipedia.org/wiki/Stable_nuclide",
+     "https://en.wikipedia.org/wiki/Technetium"
+    ]
    },
    {
     "h": "#uranium&view=hl&level=core",
-    "en": "Uranium-238 has a half-life of 4.5 billion years, about the age of the Earth, so roughly half of what the Earth started with is still here. Its slow decay helps keep the inside of the Earth hot.",
-    "hu": "Az urán-238 felezési ideje 4,5 milliárd év, nagyjából a Föld kora, ezért a Föld eredeti készletének körülbelül fele még megvan. Lassú bomlása segít melegen tartani a Föld belsejét."
+    "en": "Uranium-238 has a half-life of 4.5 billion years,[1] about the age of the Earth, so roughly half of what the Earth started with is still here. Its slow decay helps keep the inside of the Earth hot.[2]",
+    "hu": "Az urán-238 felezési ideje 4,5 milliárd év,[1] nagyjából a Föld kora, ezért a Föld eredeti készletének körülbelül fele még megvan. Lassú bomlása segít melegen tartani a Föld belsejét.[2]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
+     "https://newscenter.lbl.gov/2011/07/17/kamland-geoneutrinos/"
+    ]
    },
    {
     "h": "#uranium&view=iso&level=core&isotope=238",
-    "en": "Two kinds of decay are the most common. In α decay the nucleus throws out two protons and two neutrons together: the atomic number falls by two, the mass number by four. So uranium-238 becomes thorium-234. In β⁻ decay a neutron turns into a proton and an electron flies out, with a particle that is very hard to detect, an antineutrino: the atomic number rises by one, the mass number stays. So carbon-14 becomes nitrogen-14.",
-    "hu": "Kétféle bomlás a leggyakoribb. Alfa-bomláskor az atommag két protont és két neutront lök ki egyszerre: a rendszám kettővel, a tömegszám néggyel csökken. Így lesz az urán-238-ból tórium-234. Béta-mínusz bomláskor egy neutron protonná alakul, és kirepül egy elektron meg egy nagyon nehezen észlelhető részecske, az antineutrínó: a rendszám eggyel nő, a tömegszám nem változik. Így lesz a szén-14-ből nitrogén-14.",
-    "sec": "iso"
+    "en": "Two kinds of decay are the most common. In α decay the nucleus throws out two protons and two neutrons together: the atomic number falls by two, the mass number by four.[1] So uranium-238 becomes thorium-234. In β⁻ decay a neutron turns into a proton and an electron flies out, with a particle that is very hard to detect, an antineutrino: the atomic number rises by one, the mass number stays. So carbon-14 becomes nitrogen-14.[2]",
+    "hu": "Kétféle bomlás a leggyakoribb. Alfa-bomláskor az atommag két protont és két neutront lök ki egyszerre: a rendszám kettővel, a tömegszám néggyel csökken.[1] Így lesz az urán-238-ból tórium-234. Béta-mínusz bomláskor egy neutron protonná alakul, és kirepül egy elektron meg egy nagyon nehezen észlelhető részecske, az antineutrínó: a rendszám eggyel nő, a tömegszám nem változik. Így lesz a szén-14-ből nitrogén-14.[2]",
+    "sec": "iso",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
+     "https://en.wikipedia.org/wiki/Beta_decay"
+    ]
    },
    {
     "h": "#carbon&view=iso&level=core&isotope=14",
-    "en": "Carbon-14 is made in the air by cosmic rays and taken up by every living thing. After death no new carbon comes in, and the carbon-14 decays with a half-life of about 5,700 years. Measuring what is left dates wood, bone and cloth up to about 50,000 years old.",
-    "hu": "A szén-14 a levegőben keletkezik a kozmikus sugárzás hatására, és minden élőlény felveszi. A halál után nem jön új szén, a szén-14 pedig nagyjából 5700 éves felezési idővel elbomlik. A megmaradt mennyiség méréséből nagyjából 50 000 éves korig megállapítható a fa, a csont és a textil kora."
+    "en": "Carbon-14 is made in the air by cosmic rays and taken up by every living thing. After death no new carbon comes in, and the carbon-14 decays with a half-life of about 5,700 years. Measuring what is left dates wood, bone and cloth up to about 50,000 years old.[1]",
+    "hu": "A szén-14 a levegőben keletkezik a kozmikus sugárzás hatására, és minden élőlény felveszi. A halál után nem jön új szén, a szén-14 pedig nagyjából 5700 éves felezési idővel elbomlik. A megmaradt mennyiség méréséből nagyjából 50 000 éves korig megállapítható a fa, a csont és a textil kora.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    ]
    }
   ],
   "qs": [
@@ -4544,38 +4567,70 @@ window.TOURS=[
   "steps": [
    {
     "h": "#iron&view=look&t=1000&level=higher",
-    "en": "So far colour came from light that a substance absorbs. A hot body makes light itself. In the dark, the eye sees every opaque solid start to glow dull red at about 525 °C (798 K), the Draper point, whatever it is made of. At 1000 K the metals here glow faintly red, while the dotted gases stay dark: a thin gas does not glow like this.",
-    "hu": "Eddig a szín abból a fényből jött, amelyet az anyag elnyel. A forró test viszont maga termel fényt. Sötétben a szem minden átlátszatlan szilárd anyagot kb. 525 °C-tól (798 K, Draper-pont) lát tompa vörösen izzani, bármiből áll is. Itt, 1000 K-en a fémek halványan vörösen izzanak, a pöttyözött gázok viszont sötétek maradnak: a ritka gáz nem izzik így."
+    "en": "So far colour came from light that a substance absorbs. A hot body makes light itself. In the dark, the eye sees every opaque solid start to glow dull red at about 525 °C (798 K), the Draper point,[1] whatever it is made of. At 1000 K the metals here glow faintly red, while the dotted gases stay dark: a thin gas does not glow like this.",
+    "hu": "Eddig a szín abból a fényből jött, amelyet az anyag elnyel. A forró test viszont maga termel fényt. Sötétben a szem minden átlátszatlan szilárd anyagot kb. 525 °C-tól (798 K, Draper-pont)[1] lát tompa vörösen izzani, bármiből áll is. Itt, 1000 K-en a fémek halványan vörösen izzanak, a pöttyözött gázok viszont sötétek maradnak: a ritka gáz nem izzik így.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Draper_point"
+    ]
    },
    {
     "h": "#iron&view=look&t=1500&level=higher",
-    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament, yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material, because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.",
-    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén, sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig, mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban."
+    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament,[1] yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material,[2] because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.[3]",
+    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén,[1] sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig,[2] mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban.[3]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+     "https://en.wikipedia.org/wiki/Black-body_radiation",
+     "https://www.nobelprize.org/prizes/physics/1918/planck/facts/"
+    ]
    },
    {
     "h": "#tungsten&view=look&t=5772&level=higher",
-    "en": "At 5772 K, the temperature of the Sun's surface, the glow is white. Only tungsten and rhenium are still liquid; every other element whose boiling point is known would be a gas (for some heavy elements it is not known). Sunlight is close to the light of a black body at this temperature, which is why it holds every colour.",
-    "hu": "5772 K-en, a Nap felszínének hőmérsékletén az izzás fehér. Már csak a volfrám és a rénium folyékony; minden más elem, amelynek ismert a forráspontja, gáz lenne (néhány nehéz elemé nem ismert). A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez, ezért van benne minden szín."
+    "en": "At 5772 K, the temperature of the Sun's surface,[1] the glow is white. Only tungsten and rhenium are still liquid; every other element whose boiling point is known would be a gas (for some heavy elements it is not known). Sunlight is close to the light of a black body at this temperature,[2] which is why it holds every colour.",
+    "hu": "5772 K-en, a Nap felszínének hőmérsékletén[1] az izzás fehér. Már csak a volfrám és a rénium folyékony; minden más elem, amelynek ismert a forráspontja, gáz lenne (néhány nehéz elemé nem ismert). A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez,[2] ezért van benne minden szín.",
+    "src": [
+     "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+     "https://en.wikipedia.org/wiki/Black-body_radiation"
+    ]
    },
    {
     "h": "#sodium&view=flame&level=higher",
-    "en": "A glowing solid gives a continuous rainbow of colours; a flame coloured by sodium gives only a few sharp lines. Through a prism the difference is plain. Between 1859 and 1861 Robert Bunsen and Gustav Kirchhoff found two new elements from unknown lines: caesium, named after its sky-blue lines, and rubidium, after its deep red ones. Kirchhoff also showed that dark lines in sunlight, where sodium's yellow would be, mean that there is sodium in the Sun.",
-    "hu": "Az izzó szilárd test folytonos szivárványt ad, a nátriummal festett láng csak néhány éles vonalat. Prizmán át a különbség jól látszik. 1859 és 1861 között Robert Bunsen és Gustav Kirchhoff ismeretlen vonalak alapján két új elemet talált: a céziumot, amelyet égszínkék vonalairól, és a rubídiumot, amelyet mélyvörös vonalairól neveztek el. Kirchhoff azt is megmutatta, hogy a napfény sötét vonalai ott, ahol a nátrium sárgája lenne, azt jelentik, hogy a Napban nátrium van."
+    "en": "A glowing solid gives a continuous rainbow of colours; a flame coloured by sodium gives only a few sharp lines. Through a prism the difference is plain. Between 1859 and 1861 Robert Bunsen and Gustav Kirchhoff found two new elements from unknown lines: caesium, named after its sky-blue lines, and rubidium, after its deep red ones.[1] Kirchhoff also showed that dark lines in sunlight, where sodium's yellow would be, mean that there is sodium in the Sun.[2]",
+    "hu": "Az izzó szilárd test folytonos szivárványt ad, a nátriummal festett láng csak néhány éles vonalat. Prizmán át a különbség jól látszik. 1859 és 1861 között Robert Bunsen és Gustav Kirchhoff ismeretlen vonalak alapján két új elemet talált: a céziumot, amelyet égszínkék vonalairól, és a rubídiumot, amelyet mélyvörös vonalairól neveztek el.[1] Kirchhoff azt is megmutatta, hogy a napfény sötét vonalai ott, ahol a nátrium sárgája lenne, azt jelentik, hogy a Napban nátrium van.[2]",
+    "src": [
+     "https://uwaterloo.ca/centre-advanced-science-education/news/spectroscopy",
+     "https://en.wikipedia.org/wiki/Fraunhofer_lines"
+    ]
    },
    {
     "h": "#neon&view=look&t=298&level=higher",
-    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, lifting them to higher energy levels. As they fall back they give off light, each gas in its own colour: neon red-orange, argon violet, krypton whitish, xenon blue. This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.",
-    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, vagyis magasabb energiaszintre emeli őket. Visszatérve fényt adnak ki, mindegyik gáz a maga színében: a neon vörösesnarancs, az argon ibolya, a kripton fehéres, a xenon kék. Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé."
+    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, lifting them to higher energy levels.[1] As they fall back they give off light, each gas in its own colour: neon red-orange, argon violet, krypton whitish, xenon blue.[2] This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.[1]",
+    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, vagyis magasabb energiaszintre emeli őket.[1] Visszatérve fényt adnak ki, mindegyik gáz a maga színében: a neon vörösesnarancs, az argon ibolya, a kripton fehéres, a xenon kék.[2] Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé.[1]",
+    "src": [
+     "https://www.scientificamerican.com/article/how-do-neon-lights-work/",
+     "https://en.wikipedia.org/wiki/Gas-discharge_lamp"
+    ]
    },
    {
     "h": "#radon&view=look&t=150&level=higher",
-    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows from its own alpha radiation: steel-blue just below its freezing point, then yellow, and orange-red as it is cooled towards −180 °C. Even the liquid glows faintly. This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
-    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától világít: közvetlenül a fagyáspontja alatt acélkéken, aztán sárgán, −180 °C felé hűtve pedig narancsvörösen. Halványan már a folyadék is világít. Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást."
+    "en": "Radioactive elements can give light without heat or current. Radon freezes at −71 °C; the solid glows from its own alpha radiation: steel-blue just below its freezing point, then yellow, and orange-red as it is cooled towards −180 °C.[1] Even the liquid glows faintly.[2] This is radioluminescence: the energy of the decay excites the atoms of the crystal, which give it off as light. Move the slider below 202 K to watch it change.",
+    "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától világít: közvetlenül a fagyáspontja alatt acélkéken, aztán sárgán, −180 °C felé hűtve pedig narancsvörösen.[1] Halványan már a folyadék is világít.[2] Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást.",
+    "src": [
+     "https://www.webelements.com/radon/",
+     "https://en.wikipedia.org/wiki/Radon"
+    ]
    },
    {
     "h": "#actinium&view=look&t=298&level=higher",
-    "en": "Actinium, polonium and einsteinium glow pale blue in the dark, and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites. Radiation also changes colours: glass kept near radium turns brown or violet, and the brown of smoky quartz comes from natural radiation in the rock. And decay gives heat: a lump of plutonium feels warm, and einsteinium damages its own crystal.",
-    "hu": "Az aktínium, a polónium és az einsteinium sötétben halványkéken dereng, a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti. A sugárzás színt is változtat: a rádium közelében tartott üveg barnára vagy lilára színeződik, a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza. A bomlás hőt is termel: egy darab plutónium tapintásra meleg, az einsteinium pedig a saját kristályát rongálja."
+    "en": "Actinium,[1] polonium and einsteinium glow pale blue in the dark,[2] and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites.[3] Radiation also changes colours: glass kept near radium can turn violet,[4] and the brown of smoky quartz comes from natural radiation in the rock.[5] And decay gives heat: a lump of plutonium feels warm,[6] and einsteinium damages its own crystal.[2]",
+    "hu": "Az aktínium,[1] a polónium és az einsteinium sötétben halványkéken dereng,[2] a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti.[3] A sugárzás színt is változtat: a rádium közelében tartott üveg lilára színeződhet,[4] a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza.[5] A bomlás hőt is termel: egy darab plutónium tapintásra meleg,[6] az einsteinium pedig a saját kristályát rongálja.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Actinium",
+     "https://en.wikipedia.org/wiki/Einsteinium",
+     "https://en.wikipedia.org/wiki/Ionized-air_glow",
+     "https://chemed.chem.purdue.edu/genchem/demosheets/23.1.html",
+     "https://orau.org/health-physics-museum/collection/lichtenberg/gemstones/quartz.html",
+     "https://en.wikipedia.org/wiki/Plutonium"
+    ]
    }
   ],
   "qs": [
@@ -4631,15 +4686,23 @@ window.TOURS=[
   "steps": [
    {
     "h": "#radium&view=iso&level=higher&isotope=226",
-    "en": "What is left after a decay is often radioactive itself. Radium-226 gives off an α particle, the nucleus of a helium atom: ²²⁶Ra → ²²²Rn + ⁴He. Top and bottom must balance: mass numbers 226 = 222 + 4, protons 88 = 86 + 2. Marie and Pierre Curie discovered radium in 1898 in uranium ore, where it forms again and again.",
-    "hu": "Ami egy bomlás után marad, gyakran maga is radioaktív. A rádium-226 alfa-részecskét, vagyis héliumatommagot bocsát ki: ²²⁶Ra → ²²²Rn + ⁴He. Mindennek egyeznie kell: a tömegszámok 226 = 222 + 4, a protonok 88 = 86 + 2. Marie és Pierre Curie 1898-ban fedezte fel a rádiumot uránércben, ahol folyton újratermelődik.",
-    "sec": "iso"
+    "en": "What is left after a decay is often radioactive itself. Radium-226 gives off an α particle, the nucleus of a helium atom: ²²⁶Ra → ²²²Rn + ⁴He. Top and bottom must balance: mass numbers 226 = 222 + 4, protons 88 = 86 + 2. Marie and Pierre Curie discovered radium in 1898 in uranium ore,[1] where it forms again and again.[2]",
+    "hu": "Ami egy bomlás után marad, gyakran maga is radioaktív. A rádium-226 alfa-részecskét, vagyis héliumatommagot bocsát ki: ²²⁶Ra → ²²²Rn + ⁴He. Mindennek egyeznie kell: a tömegszámok 226 = 222 + 4, a protonok 88 = 86 + 2. Marie és Pierre Curie 1898-ban fedezte fel a rádiumot uránércben,[1] ahol folyton újratermelődik.[2]",
+    "sec": "iso",
+    "src": [
+     "https://periodic-table.rsc.org/element/88/radium",
+     "https://www.epa.gov/radiation/radionuclide-basics-radium"
+    ]
    },
    {
     "h": "#uranium&view=iso&level=higher&isotope=238",
     "sec": "iso",
-    "en": "A whole chain starts from uranium-238. An α decay makes thorium-234, two β⁻ decays lead through protactinium-234 to uranium-234, and so on: eight α and six β⁻ decays, fourteen steps in all, until stable lead-206 is reached. The first step has a half-life of billions of years, others of less than a second. The panel lists the chain: tap any member to jump to it.",
-    "hu": "Az urán-238-ból egész sor indul. Egy alfa-bomlásból tórium-234 lesz, két béta-mínusz bomlás a protaktínium-234-en át az urán-234-hez vezet, és így tovább: nyolc alfa- és hat béta-mínusz bomlás, összesen tizennégy lépés a stabil ólom-206-ig. Az első lépés felezési ideje évmilliárdokban mérhető, másoké egy másodperc sincs. A panel felsorolja a sort: bármelyik tagjára koppintva odaugorhatsz."
+    "en": "A whole chain starts from uranium-238. An α decay makes thorium-234, two β⁻ decays lead through protactinium-234 to uranium-234, and so on: eight α and six β⁻ decays, fourteen steps in all, until stable lead-206 is reached.[1] The first step has a half-life of billions of years, others of less than a second.[2] The panel lists the chain: tap any member to jump to it.",
+    "hu": "Az urán-238-ból egész sor indul. Egy alfa-bomlásból tórium-234 lesz, két béta-mínusz bomlás a protaktínium-234-en át az urán-234-hez vezet, és így tovább: nyolc alfa- és hat béta-mínusz bomlás, összesen tizennégy lépés a stabil ólom-206-ig.[1] Az első lépés felezési ideje évmilliárdokban mérhető, másoké egy másodperc sincs.[2] A panel felsorolja a sort: bármelyik tagjára koppintva odaugorhatsz.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
+     "https://en.wikipedia.org/wiki/Decay_chain"
+    ]
    },
    {
     "h": "#uranium&view=nuc&level=higher",
@@ -4648,15 +4711,23 @@ window.TOURS=[
    },
    {
     "h": "#radon&view=iso&level=higher&isotope=222",
-    "en": "One member of the chain is a gas. Radon-222, with a half-life of 3.8 days, seeps out of rock and soil and can collect in cellars and ground-floor rooms. It is itself breathed out again, but its solid decay products stay in the lungs. According to the World Health Organization it is one of the leading causes of lung cancer after smoking. Airing and sealing the floor help; how much radon a house has, only a measurement tells.",
-    "hu": "A sor egyik tagja gáz. A 3,8 nap felezési idejű radon-222 kiszivárog a kőzetből és a talajból, és pincékben, földszinti helyiségekben összegyűlhet. Maga a radon nagyrészt kilélegezhető, de szilárd bomlástermékei a tüdőben maradnak. Az Egészségügyi Világszervezet szerint a dohányzás után a tüdőrák egyik vezető oka. Szellőztetéssel és a padló tömítésével csökkenthető; hogy egy házban mennyi van, azt csak mérés mutatja meg.",
-    "sec": "iso"
+    "en": "One member of the chain is a gas. Radon-222, with a half-life of 3.8 days,[1] seeps out of rock and soil and can collect in cellars and ground-floor rooms. It is itself breathed out again, but its solid decay products stay in the lungs. According to the World Health Organization it is one of the leading causes of lung cancer after smoking.[2] Airing and sealing the floor help;[2] how much radon a house has, only a measurement tells.",
+    "hu": "A sor egyik tagja gáz. A 3,8 nap felezési idejű radon-222[1] kiszivárog a kőzetből és a talajból, és pincékben, földszinti helyiségekben összegyűlhet. Maga a radon nagyrészt kilélegezhető, de szilárd bomlástermékei a tüdőben maradnak. Az Egészségügyi Világszervezet szerint a dohányzás után a tüdőrák egyik vezető oka.[2] Szellőztetéssel és a padló tömítésével csökkenthető;[2] hogy egy házban mennyi van, azt csak mérés mutatja meg.",
+    "sec": "iso",
+    "src": [
+     "https://en.wikipedia.org/wiki/Decay_chain",
+     "https://www.who.int/news-room/fact-sheets/detail/radon-and-health"
+    ]
    },
    {
     "h": "#lead&view=iso&level=higher&isotope=206",
-    "en": "The chain ends at stable lead-206. Two other natural chains, from uranium-235 and thorium-232, end at lead-207 and lead-208. The older a uranium mineral, the more lead has gathered in it: from the ratio of the two its age follows, as long as neither got in or out since. The oldest known zircon crystals, dated this way, are about 4.4 billion years old.",
-    "hu": "A sor a stabil ólom-206-nál ér véget. Két másik természetes bomlási sor, az urán-235-é és a tórium-232-é, az ólom-207-nél és az ólom-208-nál végződik. Minél idősebb egy urántartalmú ásvány, annál több ólom gyűlt fel benne: a kettő arányából kiszámítható a kora, ha azóta egyik sem jutott ki vagy be. A legidősebb ismert cirkonkristályok, így mérve, nagyjából 4,4 milliárd évesek.",
-    "sec": "iso"
+    "en": "The chain ends at stable lead-206. Two other natural chains, from uranium-235 and thorium-232, end at lead-207 and lead-208.[1] The older a uranium mineral, the more lead has gathered in it: from the ratio of the two its age follows, as long as neither got in or out since. The oldest known zircon crystals, dated this way, are about 4.4 billion years old.[2]",
+    "hu": "A sor a stabil ólom-206-nál ér véget. Két másik természetes bomlási sor, az urán-235-é és a tórium-232-é, az ólom-207-nél és az ólom-208-nál végződik.[1] Minél idősebb egy urántartalmú ásvány, annál több ólom gyűlt fel benne: a kettő arányából kiszámítható a kora, ha azóta egyik sem jutott ki vagy be. A legidősebb ismert cirkonkristályok, így mérve, nagyjából 4,4 milliárd évesek.[2]",
+    "sec": "iso",
+    "src": [
+     "https://en.wikipedia.org/wiki/Decay_chain",
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    ]
    }
   ],
   "qs": [
@@ -5239,34 +5310,61 @@ window.TOURS=[
   "steps": [
    {
     "h": "#lead&view=nuc&level=expert",
-    "en": "The periodic table sorts atoms by their protons alone, because the electrons, and so the chemistry, follow from them. The chart of nuclides adds the neutrons: protons up, neutrons across, one square for each of the 3088 nuclei in this table (stable or with a measured half-life; about 250 more were known in 2020). 251 of them are marked stable, including a few whose decay has never been observed: the black squares (white in dark mode), which trace the valley of stability. Light stable nuclei have about as many neutrons as protons; heavy ones need more, because neutrons add to the strong force that holds the nucleus together without adding electric repulsion. Lead-208 has 82 protons and 126 neutrons.",
-    "hu": "A periódusos rendszer csak a protonok szerint rendezi az atomokat, mert az elektronok, és így a kémia, ezekből következnek. A nuklidtérkép a neutronokat is hozzáveszi: felfelé a protonok, vízszintesen a neutronok, egy négyzet a táblázat mind a 3088 atommagjának (ezek stabilak, vagy megmérték a felezési idejüket; 2020-ban további mintegy 250 volt ismert). Közülük 251-et jelölünk stabilnak, köztük néhányat, amelynek bomlását még nem figyelték meg: ezek a fekete négyzetek (sötét módban fehérek), és ezek rajzolják ki a stabilitási völgyet. A könnyű stabil atommagokban nagyjából ugyanannyi neutron van, mint proton; a nehezekben több kell, mert a neutronok erősítik az atommagot összetartó erős kölcsönhatást, de elektromos taszítást nem okoznak. Az ólom-208-ban 82 proton és 126 neutron van."
+    "en": "The periodic table sorts atoms by their protons alone, because the electrons, and so the chemistry, follow from them. The chart of nuclides adds the neutrons: protons up, neutrons across, one square for each of the 3088 nuclei in this table (stable or with a measured half-life; about 250 more were known in 2020[1]). 251 of them are marked stable, including a few whose decay has never been observed[2]: the black squares (white in dark mode), which trace the valley of stability. Light stable nuclei have about as many neutrons as protons; heavy ones need more, because neutrons add to the strong force that holds the nucleus together without adding electric repulsion.[3] Lead-208 has 82 protons and 126 neutrons.",
+    "hu": "A periódusos rendszer csak a protonok szerint rendezi az atomokat, mert az elektronok, és így a kémia, ezekből következnek. A nuklidtérkép a neutronokat is hozzáveszi: felfelé a protonok, vízszintesen a neutronok, egy négyzet a táblázat mind a 3088 atommagjának (ezek stabilak, vagy megmérték a felezési idejüket; 2020-ban további mintegy 250 volt ismert[1]). Közülük 251-et jelölünk stabilnak, köztük néhányat, amelynek bomlását még nem figyelték meg[2]: ezek a fekete négyzetek (sötét módban fehérek), és ezek rajzolják ki a stabilitási völgyet. A könnyű stabil atommagokban nagyjából ugyanannyi neutron van, mint proton; a nehezekben több kell, mert a neutronok erősítik az atommagot összetartó erős kölcsönhatást, de elektromos taszítást nem okoznak.[3] Az ólom-208-ban 82 proton és 126 neutron van.",
+    "src": [
+     "https://www-nds.iaea.org/amdc/ame2020/NUBASE2020.pdf",
+     "https://en.wikipedia.org/wiki/Stable_nuclide",
+     "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
+    ]
    },
    {
     "h": "#helium&view=nuc&level=expert",
-    "en": "Electrons fill shells, and a full shell makes a noble gas. Protons and neutrons fill shells in the nucleus too, separately. The full shells come at the magic numbers 2, 8, 20, 28, 50, 82 and 126, the dashed lines; Maria Goeppert Mayer and J. Hans D. Jensen explained them in 1949 and shared half of the 1963 Nobel Prize in Physics for it (the other half went to Eugene Wigner). A nucleus magic in both protons and neutrons is doubly magic, the noble gas of nuclei: helium-4, oxygen-16, calcium-40 and -48, lead-208. Not all are stable, though: doubly magic nickel-56 has a half-life of about six days. As it decays to cobalt-56 and then iron-56, the energy released helps keep many supernovae bright for weeks.",
-    "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak, ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket, és ezért megosztva megkapták az 1963-as fizikai Nobel-díj felét (a másik felét Wigner Jenő kapta). Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 felezési ideje nagyjából hat nap. Előbb kobalt-56, majd vas-56 keletkezik belőle, és a felszabaduló energia sok szupernóva fényét hetekig fenntartja."
+    "en": "Electrons fill shells, and a full shell makes a noble gas. Protons and neutrons fill shells in the nucleus too, separately. The full shells come at the magic numbers 2, 8, 20, 28, 50, 82 and 126,[1] the dashed lines; Maria Goeppert Mayer and J. Hans D. Jensen explained them in 1949[2] and shared half of the 1963 Nobel Prize in Physics for it (the other half went to Eugene Wigner).[3] A nucleus magic in both protons and neutrons is doubly magic, the noble gas of nuclei: helium-4, oxygen-16, calcium-40 and -48, lead-208. Not all are stable, though: doubly magic nickel-56 has a half-life of about six days. As it decays to cobalt-56 and then iron-56, the energy released helps keep many supernovae bright for weeks.[4]",
+    "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak,[1] ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket,[2] és ezért megosztva megkapták az 1963-as fizikai Nobel-díj felét (a másik felét Wigner Jenő kapta).[3] Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 felezési ideje nagyjából hat nap. Előbb kobalt-56, majd vas-56 keletkezik belőle, és a felszabaduló energia sok szupernóva fényét hetekig fenntartja.[4]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability",
+     "https://en.wikipedia.org/wiki/Magic_number_(physics)",
+     "https://www.nobelprize.org/prizes/physics/1963/summary/",
+     "https://en.wikipedia.org/wiki/Nickel-56"
+    ]
    },
    {
     "h": "#tin&view=iso&level=expert",
-    "en": "Magic numbers show in the table too. Tin, with 50 protons, has ten stable isotopes, more than any other element, and nothing beyond lead, with 82, is stable. Pairs matter as well: protons and neutrons are bound more tightly two by two, so elements with an even atomic number tend to have more stable isotopes and are often more abundant than their odd neighbours.",
-    "hu": "A mágikus számok a táblázatban is megmutatkoznak. Az ónnak, amelyben 50 proton van, tíz stabil izotópja van, több, mint bármely más elemnek, és az ólmon (82 proton) túl semmi sem stabil. A párok is számítanak: a protonok és a neutronok kettesével erősebben kötődnek, ezért a páros rendszámú elemeknek általában több stabil izotópjuk van, és gyakran nagyobb mennyiségben fordulnak elő, mint páratlan szomszédaik.",
-    "sec": "iso"
+    "en": "Magic numbers show in the table too. Tin, with 50 protons, has ten stable isotopes, more than any other element, and nothing beyond lead, with 82, is stable.[1] Pairs matter as well: protons and neutrons are bound more tightly two by two, so elements with an even atomic number tend to have more stable isotopes and are often more abundant than their odd neighbours.[2]",
+    "hu": "A mágikus számok a táblázatban is megmutatkoznak. Az ónnak, amelyben 50 proton van, tíz stabil izotópja van, több, mint bármely más elemnek, és az ólmon (82 proton) túl semmi sem stabil.[1] A párok is számítanak: a protonok és a neutronok kettesével erősebben kötődnek, ezért a páros rendszámú elemeknek általában több stabil izotópjuk van, és gyakran nagyobb mennyiségben fordulnak elő, mint páratlan szomszédaik.[2]",
+    "sec": "iso",
+    "src": [
+     "https://en.wikipedia.org/wiki/Stable_nuclide",
+     "https://en.wikipedia.org/wiki/Oddo%E2%80%93Harkins_rule"
+    ]
    },
    {
     "h": "#view=scat&level=expert&question=17",
-    "en": "How tightly a nucleus holds together, per nucleon, peaks near iron and nickel. Fusing light nuclei moves up the curve from the left and releases energy, which is how stars shine; splitting uranium moves up from the right. Fusion can power a star up to about the iron region; building much heavier nuclei by successive fusion no longer supplies net energy. Many heavy nuclei form instead by neutron capture in dying stars, supernovae and neutron-star mergers, as the colours of cosmic origin show.",
-    "hu": "Hogy egy atommag nukleononként mennyire erősen tart össze, az a vas és a nikkel táján tetőzik. A könnyű atommagok egyesülése balról lép felfelé a görbén, és energiát szabadít fel: így ragyognak a csillagok; az urán hasadása jobbról lép felfelé. A fúzió nagyjából a vas tájáig szolgáltathat energiát a csillagnak; sokkal nehezebb atommagok felépítése egymást követő fúziókkal már nem jár nettó energianyereséggel. Sok nehéz atommag ehelyett neutronbefogással keletkezik haldokló csillagokban, szupernóvákban és neutroncsillagok ütközésében, ahogy a kozmikus eredet színei mutatják."
+    "en": "How tightly a nucleus holds together, per nucleon, peaks near iron and nickel.[1] Fusing light nuclei moves up the curve from the left and releases energy, which is how stars shine; splitting uranium moves up from the right.[2] Fusion can power a star up to about the iron region; building much heavier nuclei by successive fusion no longer supplies net energy. Many heavy nuclei form instead by neutron capture in dying stars, supernovae and neutron-star mergers,[3] as the colours of cosmic origin show.",
+    "hu": "Hogy egy atommag nukleononként mennyire erősen tart össze, az a vas és a nikkel táján tetőzik.[1] A könnyű atommagok egyesülése balról lép felfelé a görbén, és energiát szabadít fel: így ragyognak a csillagok; az urán hasadása jobbról lép felfelé.[2] A fúzió nagyjából a vas tájáig szolgáltathat energiát a csillagnak; sokkal nehezebb atommagok felépítése egymást követő fúziókkal már nem jár nettó energianyereséggel. Sok nehéz atommag ehelyett neutronbefogással keletkezik haldokló csillagokban, szupernóvákban és neutroncsillagok ütközésében,[3] ahogy a kozmikus eredet színei mutatják.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability",
+     "https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy",
+     "https://en.wikipedia.org/wiki/Nucleosynthesis"
+    ]
    },
    {
     "h": "#uranium&view=nuc&level=expert",
-    "en": "Unstable nuclei decay towards the valley. On the chart, α decay moves two squares down and two to the left (two protons and two neutrons fewer); β⁻ decay moves one up and one to the left, as a neutron turns into a proton; β⁺ decay and electron capture move one down and one to the right. Nuclei with too many neutrons, in blue, decay mainly by β⁻; those with too few, in red, by β⁺ or electron capture; many heavy ones, in yellow, by α. Each square shows the main mode recorded here. Uranium-238 zigzags this way through fourteen steps to lead-206.",
-    "hu": "Az instabil atommagok a völgy felé bomlanak. A térképen az alfa-bomlás két négyzettel lefelé és kettővel balra visz (két protonnal és két neutronnal kevesebb); a béta-mínusz bomlás eggyel felfelé és eggyel balra, mert egy neutron protonná alakul; a béta-plusz bomlás és az elektronbefogás eggyel lefelé és eggyel jobbra. A túl sok neutront tartalmazó atommagok, kékkel, főként béta-mínusz bomlással alakulnak át, a túl kevés neutronúak, pirossal, béta-plusz bomlással vagy elektronbefogással, sok nehéz atommag, sárgával, alfa-bomlással. Minden négyzet az itt megadott fő bomlásmódot mutatja. Az urán-238 így cikcakkozik tizennégy lépésen át az ólom-206-ig."
+    "en": "Unstable nuclei decay towards the valley. On the chart, α decay moves two squares down and two to the left (two protons and two neutrons fewer); β⁻ decay moves one up and one to the left, as a neutron turns into a proton; β⁺ decay and electron capture move one down and one to the right.[1] Nuclei with too many neutrons, in blue, decay mainly by β⁻; those with too few, in red, by β⁺ or electron capture;[2] many heavy ones, in yellow, by α. Each square shows the main mode recorded here. Uranium-238 zigzags this way through fourteen steps to lead-206.[1]",
+    "hu": "Az instabil atommagok a völgy felé bomlanak. A térképen az alfa-bomlás két négyzettel lefelé és kettővel balra visz (két protonnal és két neutronnal kevesebb); a béta-mínusz bomlás eggyel felfelé és eggyel balra, mert egy neutron protonná alakul; a béta-plusz bomlás és az elektronbefogás eggyel lefelé és eggyel jobbra.[1] A túl sok neutront tartalmazó atommagok, kékkel, főként béta-mínusz bomlással alakulnak át, a túl kevés neutronúak, pirossal, béta-plusz bomlással vagy elektronbefogással,[2] sok nehéz atommag, sárgával, alfa-bomlással. Minden négyzet az itt megadott fő bomlásmódot mutatja. Az urán-238 így cikcakkozik tizennégy lépésen át az ólom-206-ig.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
+     "https://en.wikipedia.org/wiki/Beta_decay"
+    ]
    },
    {
     "h": "#oganesson&view=nuc&level=expert&colour=halflife",
-    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms (oganesson-295 may live longer, but its value is very uncertain). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.",
-    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani."
+    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms[1] (oganesson-295 may live longer, but its value is very uncertain). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.[1]",
+    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms[1] (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Island_of_stability"
+    ]
    }
   ],
   "qs": [
