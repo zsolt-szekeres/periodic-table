@@ -2391,6 +2391,154 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The boron group: from +3 to +1",
+  "hu": "A bórcsoport: a +3-tól a +1-ig",
+  "pre": [
+   "The octet rule and its limits",
+   "Oxidation states"
+  ],
+  "steps": [
+   {
+    "h": "#boron&view=cat&level=core",
+    "en": "Group 13, the third main group, starts with boron. Below it stand aluminium, gallium, indium and thallium, and last nihonium, made only in laboratories. All have three outer electrons. Boron is a metalloid, the next four are metals.[1] In this family you will not find smooth trends like those of the alkali metals; almost every member has a surprise. One line does run through it: at the top the oxidation state is usually +3, and towards the bottom +1 becomes more and more common.[2] Aluminium is the most abundant metal in the Earth’s crust;[3] the others are rare there.",
+    "hu": "A 13. csoport, a harmadik főcsoport a bórral kezdődik. Alatta az alumínium, a gallium, az indium és a tallium áll, legalul pedig a csak laboratóriumban előállított nihónium. Mindnek három külső elektronja van. A bór félfém, a következő négy fém.[1] Ebben a családban nem találsz olyan sima tendenciákat, mint az alkálifémeknél; szinte minden tagja tartogat meglepetést. Egy irány azért végigvonul rajta: felül az oxidációs szám rendszerint +3, lefelé pedig egyre gyakoribb a +1.[2] Az alumínium a földkéreg leggyakoribb féme;[3] a többi ott ritka.",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_13:_The_Boron_Family",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13",
+     "https://periodic-table.rsc.org/element/13/aluminium"
+    ]
+   },
+   {
+    "h": "#view=mp&level=core",
+    "en": "Compare the five. Boron melts above 2000 °C, because covalent bonds run through its whole crystal. Gallium melts at 30 °C, in a warm hand.[1] In solid gallium the atoms stand in pairs, and this is thought to be one reason why it melts so easily.[2] The ionisation energy is odd too: after aluminium it hardly falls. Before gallium come ten elements that fill d electrons, and before thallium also those that fill f electrons. These inner electrons screen the growing charge of the nucleus poorly, so the outer ones are held more firmly than you would expect.[3]",
+    "hu": "Hasonlítsd össze az ötöt. A bór 2000 °C fölött olvad, mert egész kristályát kovalens kötések járják át. A gallium 30 °C-on olvad, akár egy meleg kézben is.[1] A szilárd galliumban az atomok párokban állnak, és valószínűleg ez az egyik oka, hogy ilyen könnyen olvad.[2] Az ionizációs energia is furcsa: az alumínium után alig csökken. A gallium előtt tíz olyan elem áll, amelyben d-elektronok töltődnek be, a tallium előtt f-elektronok is. Ezek a belső elektronok rosszul árnyékolják az atommag növekvő töltését, ezért a mag a külsőket a vártnál erősebben tartja.[3]",
+    "fig": "borontrend",
+    "src": [
+     "https://periodic-table.rsc.org/element/31/gallium",
+     "https://en.wikipedia.org/wiki/Gallium",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13"
+    ]
+   },
+   {
+    "h": "#view=lewis&level=core",
+    "en": "With three outer electrons an atom can form three shared pairs. That puts only six electrons around it, not eight. In boron trifluoride, BF₃, there is still room for a pair, and a molecule with a lone pair can fill it: in ammonia both electrons of the new bond come from nitrogen.[1] Aluminium chloride helps itself. In its vapour two AlCl₃ molecules join, and each gives the other a pair.[1] So the octet rule is only a rule of thumb here: BF₃ exists without an octet, but readily takes up what is missing. Choose one of the three.",
+    "hu": "Három külső elektronnal egy atom három közös párt alakíthat ki. Így csak hat elektron veszi körül, nem nyolc. A bór-trifluoridban, BF₃, még van hely egy párnak, és egy nemkötő párral rendelkező molekula betöltheti: az ammóniánál az új kötés mindkét elektronja a nitrogéntől jön.[1] Az alumínium-klorid önmagán segít. Gőzében két AlCl₃-molekula összekapcsolódik, és mindkettő ad egy párt a másiknak.[1] Az oktettszabály itt tehát csak ökölszabály: a BF₃ oktett nélkül is létezik, de könnyen felveszi, ami hiányzik. Válassz a három közül.",
+    "fig": "sextet",
+    "src": [
+     "https://www.chemguide.co.uk/atoms/bonding/dative.html"
+    ]
+   },
+   {
+    "h": "#aluminium&view=redox&level=core",
+    "en": "Aluminium seems to contradict itself. By its place in the activity series it gives electrons easily and should react with water and acids. Yet foil and window frames last for decades. The reason is its skin: in air a thin, hard layer of oxide forms at once and shuts the metal off.[1] When the layer fails, the true nature shows. In copper sulfate solution the foil lies unchanged; once table salt is dissolved in it as well, a vigorous reaction starts and red copper appears.[2] Aluminium even takes the oxygen from iron oxide. This thermite reaction gives molten iron and is used for welding,[3] for example of rails.",
+    "hu": "Az alumínium mintha ellentmondana önmagának. Az aktivitási sorban elfoglalt helye szerint könnyen ad le elektront, tehát reagálnia kellene vízzel és savakkal. A fólia és az ablakkeret mégis évtizedekig megmarad. Az ok a bőre: levegőn azonnal vékony, kemény oxidréteg képződik rajta, amely elzárja a fémet.[1] Ha ez a réteg nem véd, kiderül az igazi természete. Réz-szulfát-oldatban a fólia változatlan marad; ha konyhasót is feloldanak benne, heves reakció indul, és vörös réz jelenik meg.[2] Az alumínium még a vas-oxidtól is elveszi az oxigént. Ez a termitreakció olvadt vasat ad, és hegesztésre használják,[3] például síneknél.",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/18%3A_Representative_Metals_Metalloids_and_Nonmetals/18.02%3A_Periodicity",
+     "https://edu.rsc.org/experiments/the-reaction-of-aluminium-and-copperii-sulfate/439.article",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13"
+    ]
+   },
+   {
+    "h": "#view=oxa&level=core",
+    "en": "Aluminium hydroxide stands on the border between acid and base. Sodium hydroxide added to a solution of Al³⁺ first gives a white solid; more of it makes the solid disappear again.[1] Acid dissolves it too. A substance that reacts with acids and with bases is called amphoteric. Magnesium and calcium ions also give a white solid, but theirs does not dissolve in more alkali, so this test tells aluminium from them.[1] In the family the metallic character grows downwards: the oxides of aluminium and gallium are amphoteric, that of thallium is basic,[2] while that of boron, at the top, is acidic.",
+    "hu": "Az alumínium-hidroxid a sav és a bázis határán áll. Ha Al³⁺-oldathoz nátrium-hidroxidot adnak, először fehér csapadék keletkezik; még több hatására a csapadék újra eltűnik.[1] A sav is feloldja. Az olyan anyagot, amely savval és bázissal is reagál, amfoternek nevezzük. A magnézium- és a kalciumion is fehér csapadékot ad, de az övék több lúgban sem oldódik fel, így ez a próba megkülönbözteti tőlük az alumíniumot.[1] A családban lefelé nő a fémes jelleg: az alumínium és a gallium oxidja amfoter, a talliumé bázisos,[2] a legfelül álló bóré viszont savas.",
+    "fig": "amphoter",
+    "src": [
+     "https://edu.rsc.org/experiments/microscale-reactions-of-positive-ions-with-sodium-hydroxide/757.article",
+     "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/18%3A_Representative_Metals_Metalloids_and_Nonmetals/18.02%3A_Periodicity"
+    ]
+   },
+   {
+    "h": "#aluminium&view=year&year=1886&level=core",
+    "en": "Its compounds lie everywhere, yet the metal was once a luxury: in the middle of the 19th century aluminium was worth more than gold.[1] Carbon, which frees iron from its ore, does not work well here. In 1886 two young men, Charles Hall in the United States and Paul Héroult in France, found the same way out independently.[2] Aluminium oxide, won from bauxite, is dissolved in molten cryolite, and an electric current takes it apart. It is still made like this, and it needs a great deal of electricity.[3] Melting down old aluminium takes about 95% less energy,[3] so every can counts.",
+    "hu": "Vegyületei mindenütt ott vannak, a fém mégis luxus volt: a 19. század közepén az alumínium többet ért az aranynál.[1] A szén, amely a vasat kiszabadítja az ércéből, itt nem válik be. 1886-ban két fiatalember, Charles Hall az Egyesült Államokban és Paul Héroult Franciaországban, egymástól függetlenül ugyanazt a megoldást találta meg.[2] A bauxitból nyert alumínium-oxidot olvadt kriolitban oldják fel, és elektromos árammal bontják szét. Ma is így készül, és nagyon sok áram kell hozzá.[3] A régi alumínium beolvasztása kb. 95%-kal kevesebb energiát igényel,[3] ezért minden doboz számít.",
+    "src": [
+     "https://www.sciencehistory.org/stories/magazine/aluminum-common-metal-uncommon-past/",
+     "https://www.sciencehistory.org/education/scientific-biographies/paul-heroult/",
+     "https://periodic-table.rsc.org/element/13/aluminium"
+    ]
+   },
+   {
+    "h": "#thallium&view=ox&level=core",
+    "en": "Look at the oxidation numbers. Boron and aluminium are usually +3. Further down +1 becomes more common, and for thallium it is the usual one: TlCl, Tl₂SO₄.[1] The atom then gives only its single p electron and keeps the two s electrons. This is called the inert pair effect, but the name does not explain it. You may read that heavy atoms simply hold this pair more tightly; the measured energies do not bear that out on their own. It also matters that large atoms form weaker bonds, which do not repay the use of two more electrons.[2] Next door lead (+2) and bismuth (+3) behave in the same way.",
+    "hu": "Nézd meg az oxidációs számokat. A bór és az alumínium rendszerint +3-as. Lejjebb egyre gyakoribb a +1, a talliumnál pedig ez a szokásos: TlCl, Tl₂SO₄.[1] Az atom ilyenkor csak az egyetlen p-elektronját adja le, a két s-elektront megtartja. Ezt inert pár effektusnak hívják, de a név még nem magyarázat. Olvashatod, hogy a nehéz atomok egyszerűen erősebben tartják ezt a párt; a mért energiák önmagukban ezt nem támasztják alá. Az is számít, hogy a nagy atomok gyengébb kötéseket alakítanak ki, és ezek nem térítik meg két további elektron felhasználását.[2] A szomszédban az ólom (+2) és a bizmut (+3) ugyanígy viselkedik.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/06:_Group_13/6.02:_Trends_for_the_Group_13_Compounds"
+    ]
+   },
+   {
+    "h": "#view=flame&level=core",
+    "en": "Three members of the family gave themselves away by their light. In 1861 William Crookes saw a bright green line that belonged to no known element, and called the new one thallium, after the Greek word for a green shoot.[1] In 1863 Ferdinand Reich, who was colour-blind, asked Hieronymus Richter to look into the spectroscope for him. Richter saw a violet line, and so indium got its name.[2] For gallium there was a gap waiting: Mendeleev had predicted an element below aluminium with a density of 5.9 g/cm³. In 1875 Paul-Émile Lecoq de Boisbaudran found it, again by a new line.[3] Choose one and look at its light.",
+    "hu": "A család három tagját a fénye árulta el. 1861-ben William Crookes egy élénkzöld vonalat látott, amely egyetlen ismert elemhez sem tartozott, és az új elemet a zöld hajtás görög nevéről talliumnak nevezte el.[1] 1863-ban a színvak Ferdinand Reich megkérte Hieronymus Richtert, hogy nézzen bele helyette a spektroszkópba. Richter ibolyaszínű vonalat látott, erről kapta a nevét az indium.[2] A galliumra egy üres hely várt: Mengyelejev megjósolt egy elemet az alumínium alá, 5,9 g/cm³ sűrűséggel. 1875-ben Paul-Émile Lecoq de Boisbaudran találta meg, szintén egy új vonal alapján.[3] Válassz egyet, és nézd meg a fényét.",
+    "fig": "spectrum",
+    "fe": "In",
+    "src": [
+     "https://periodic-table.rsc.org/element/81/thallium",
+     "https://periodic-table.rsc.org/element/49/indium",
+     "https://periodic-table.rsc.org/element/31/gallium"
+    ]
+   },
+   {
+    "h": "#indium&view=cat&level=core",
+    "en": "You meet them every day. Boric oxide makes glass that withstands heat, for oven dishes and laboratories, and plants need boron for their cell walls.[1] Gallium nitride gives the light of blue LEDs.[2] Your touch screen probably works through a layer of indium tin oxide, which conducts electricity and is transparent.[3] Aluminium has no known task in the body.[4] Thallium is dangerous: its ion is so similar to the potassium ion that it gets into the cells in its place. It was once used as rat poison, which many countries have banned.[5] Of nihonium only a few atoms have ever been made.[6]",
+    "hu": "Nap mint nap találkozol velük. A bór-oxiddal hőálló üveg készül, sütőedényekhez és laboratóriumokba, a növényeknek pedig a sejtfalukhoz kell a bór.[1] A gallium-nitrid adja a kék LED-ek fényét.[2] Az érintőképernyőd valószínűleg indium-ón-oxid réteggel működik, amely vezeti az áramot, és átlátszó.[3] Az alumíniumnak nem ismerjük szerepét a testben.[4] A tallium veszélyes: ionja annyira hasonlít a káliumionra, hogy helyette bejut a sejtekbe. Régen patkányméregnek használták, ezt sok országban betiltották.[5] Nihóniumból eddig csak néhány atomot állítottak elő.[6]",
+    "src": [
+     "https://periodic-table.rsc.org/element/5/boron",
+     "https://periodic-table.rsc.org/element/31/gallium",
+     "https://periodic-table.rsc.org/element/49/indium",
+     "https://periodic-table.rsc.org/element/13/aluminium",
+     "https://periodic-table.rsc.org/element/81/thallium",
+     "https://periodic-table.rsc.org/element/113/nihonium"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why does boron trifluoride react with ammonia?",
+     "hu": "Miért reagál a bór-trifluorid az ammóniával?"
+    },
+    "a": {
+     "en": "Boron has only six electrons around it, room for one more pair. The nitrogen atom of ammonia has a lone pair and gives it.",
+     "hu": "A bór körül csak hat elektron van, elfér még egy pár. Az ammónia nitrogénatomjának van nemkötő párja, és azt adja oda."
+    }
+   },
+   {
+    "q": {
+     "en": "Aluminium is a reactive metal. Why does a window frame made of it last?",
+     "hu": "Az alumínium reakcióképes fém. Miért tartós mégis az alumínium ablakkeret?"
+    },
+    "a": {
+     "en": "A thin, hard layer of oxide forms on it in air at once and keeps air and water away from the metal.",
+     "hu": "Levegőn azonnal vékony, kemény oxidréteg képződik rajta, amely távol tartja a fémtől a levegőt és a vizet."
+    }
+   },
+   {
+    "q": {
+     "en": "A white solid forms with sodium hydroxide. How do you find out whether it is aluminium or magnesium hydroxide?",
+     "hu": "Nátrium-hidroxiddal fehér csapadék keletkezik. Hogyan derül ki, hogy alumínium- vagy magnézium-hidroxid?"
+    },
+    "a": {
+     "en": "With more sodium hydroxide. Aluminium hydroxide dissolves as [Al(OH)₄]⁻, magnesium hydroxide stays.",
+     "hu": "Még több nátrium-hidroxiddal. Az alumínium-hidroxid [Al(OH)₄]⁻-ként feloldódik, a magnézium-hidroxid megmarad."
+    }
+   },
+   {
+    "q": {
+     "en": "Which oxidation state is usual for aluminium, and which for thallium?",
+     "hu": "Melyik oxidációs szám szokásos az alumíniumnál, és melyik a talliumnál?"
+    },
+    "a": {
+     "en": "+3 for aluminium, +1 for thallium. Thallium usually keeps its two outer s electrons.",
+     "hu": "Az alumíniumnál a +3, a talliumnál a +1. A tallium rendszerint megtartja a két külső s-elektronját."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",

@@ -231,5 +231,43 @@ function solubility(){
    note:tr(sol==='OH'?'With sodium hydroxide the solid gets less from left to right: the hydroxides dissolve better and better.':'With sodium sulfate it is the other way round. Calcium sulfate dissolves only a little, but in this quick test usually no solid is seen.')+' '+tr('Sketch.'),
    alt:tr('Four test tubes with magnesium, calcium, strontium and barium ions. Added: {0}.',sol==='OH'?'OH⁻':'SO₄²⁻')+' '+ES[sol].map(([e,h,t])=>`${e}²⁺: ${tr(t)}`).join('; ')+'.'});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility};
+// ----- the boron group. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
+const BK=[['B',2077,2.34,801],['Al',660.3,2.70,578],['Ga',29.8,5.91,579],['In',156.6,7.31,558],['Tl',304,11.85,589]];
+const BT={mp:[1,2200,[0,1000,2000],'Melting point','°C','No smooth trend: from boron’s 2077 °C the values fall to 29.8 °C for gallium and then rise again.'],
+ d:[2,12.5,[0,5,10],'Density','g/cm³','The density rises steadily, with the largest steps after aluminium and after indium.'],
+ ie:[3,850,[0,400,800],'Ionisation energy','kJ/mol','After aluminium the energy hardly changes, and thallium holds its electron more firmly than indium.']};
+let bot='mp',sxt='BF3',amp='base';
+function borontrend(){
+  const[i,m,ts,,u,note]=BT[bot],Y=v=>150-v/m*122,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>bot==='d'?r[i].toFixed(2):bot==='mp'&&r[i]%1?r[i].toFixed(1):r[i];
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" class="g"/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="14" class="k">${u}</text>
+  ${BK.map((r,k)=>`<rect x="${x(k)-19}" y="${F(Math.min(148,Y(r[i])))}" width="38" height="${F(Math.max(2,150-Y(r[i])))}" rx="3" fill="${k?'#8fd98a':'#7fd6c8'}"/><text x="${x(k)}" y="${F(Y(r[i])-6)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(v(r))}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}`,
+  {opts:Object.entries(BT).map(([k,a])=>[k,tr(a[3]),'',k===bot]),set:k=>{bot=k},note:tr(note),alt:tr(BT[bot][3])+', '+u+': '+BK.map(r=>r[0]+' '+A.num(v(r))).join('; ')+'.'});
+}
+// a line is a shared pair, a green arrow a pair that one atom gives alone; the other outer electrons are not drawn
+const SX={BF3:['BF₃','Boron trifluoride: three shared pairs, six electrons around boron. The dashed place is empty.'],
+ NH3:['+ NH₃','Ammonia fills the empty place with its lone pair. Now eight electrons surround boron.'],
+ Al2Cl6:['Al₂Cl₆','In the vapour of aluminium chloride two molecules help each other: a chlorine atom of each gives a pair to the aluminium of the other.']};
+function sextet(){
+  const F=n=>n.toFixed(1),G='#15803d',at=(x,y,t,c,r=15)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;fill:#111">${t}</text>`;
+  const ln=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--ink)" stroke-width="3"/>`;
+  const ar=(x1,y1,x2,y2,r=19)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,a=x1+ux*16,b=y1+uy*16,c=x2-ux*r,d=y2-uy*r;return`<path d="M${F(a)} ${F(b)}L${F(c-ux*7)} ${F(d-uy*7)}" stroke="${G}" stroke-width="3.6"/><path d="M${F(c)} ${F(d)}L${F(c-ux*11-uy*6)} ${F(d-uy*11+ux*6)}L${F(c-ux*11+uy*6)} ${F(d-uy*11-ux*6)}Z" fill="${G}"/>`};
+  const cnt=(x,y,n)=>`<rect x="${x-30}" y="${y-13}" width="60" height="20" rx="10" fill="${n===8?G:'#b45309'}"/><text x="${x}" y="${y+2}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#fff">${n} e⁻</text>`;
+  const Bc='#ffc9a3',Fc='#b9ea9a',Nc='#a9c6ff',Hc='#f4f6f8',Ac='#cfd4da',Cc='#c9ef6f';let g;
+  if(sxt==='BF3')g=ln(177,86,177,30)+ln(177,86,128,114)+ln(177,86,226,114)+at(177,30,'F',Fc)+at(128,114,'F',Fc)+at(226,114,'F',Fc)+at(177,86,'B',Bc,17)+`<circle cx="232" cy="58" r="13" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 4"/>`+cnt(177,146,6);
+  else if(sxt==='NH3')g=ln(130,84,130,30)+ln(130,84,82,62)+ln(130,84,98,126)+ln(226,84,226,30)+ln(226,84,274,62)+ln(226,84,258,126)+ar(226,84,130,84)+at(130,30,'F',Fc)+at(82,62,'F',Fc)+at(98,126,'F',Fc)+at(226,30,'H',Hc,12)+at(274,62,'H',Hc,12)+at(258,126,'H',Hc,12)+at(130,84,'B',Bc,17)+at(226,84,'N',Nc,17)+cnt(150,146,8);
+  else g=ln(121,78,72,42)+ln(121,78,72,114)+ln(233,78,282,42)+ln(233,78,282,114)+ln(121,78,177,36)+ln(233,78,177,120)+ar(177,36,233,78)+ar(177,120,121,78)+at(72,42,'Cl',Cc)+at(72,114,'Cl',Cc)+at(282,42,'Cl',Cc)+at(282,114,'Cl',Cc)+at(177,36,'Cl',Cc)+at(177,120,'Cl',Cc)+at(121,78,'Al',Ac,17)+at(233,78,'Al',Ac,17)+cnt(121,152,8)+cnt(233,152,8);
+  return out(`viewBox="0 0 354 166" aria-hidden="true" focusable="false">${g}`,
+  {opts:Object.entries(SX).map(([k,v])=>[k,v[0],'',k===sxt]),set:k=>{sxt=k},note:tr(SX[sxt][1])+' '+tr('A line is a shared pair, a green arrow a pair given by one atom. The other outer electrons are not drawn.'),
+   alt:(sxt==='NH3'?'F₃B–NH₃':SX[sxt][0])+'. '+tr(SX[sxt][1])});
+}
+const AM={base:['+ hydroxide, OH⁻','Al³⁺ + 3 OH⁻ → Al(OH)₃','Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻','A little sodium hydroxide gives a white solid, more of it dissolves the solid again.'],
+ acid:['+ acid, H⁺','[Al(OH)₄]⁻ + H⁺ → Al(OH)₃ + H₂O','Al(OH)₃ + 3 H⁺ → Al³⁺ + 3 H₂O','Acid leads the same way back: first the white solid returns, then it dissolves.']};
+function amphoter(){
+  const a=amp==='acid',v=AM[amp],G='#15803d',w=c=>`<rect y="52" width="48" height="110" fill="#dcecf7"/>${c?`<rect y="100" width="48" height="60" fill="#fff"/><path d="M0 100q6 -6 12 0t12 0t12 0t12 0" fill="#fff" stroke="#9fb3c4"/>`:''}`;
+  const ar=(x,y)=>a?`<path d="M${x+42} ${y}H${x+9}" stroke="${G}" stroke-width="3.6"/><path d="M${x} ${y}l12 -6v12Z" fill="${G}"/>`:`<path d="M${x} ${y}H${x+33}" stroke="${G}" stroke-width="3.6"/><path d="M${x+42} ${y}l-12 -6v12Z" fill="${G}"/>`;
+  return out(`viewBox="0 0 354 204" aria-hidden="true" focusable="false">${tube(28,w(0),'Al³⁺',tr('clear solution'),'')}${tube(153,w(1),'Al(OH)₃',tr('white solid'),'')}${tube(278,w(0),'[Al(OH)₄]⁻',tr('clear solution'),'')}${ar(93,96)}${ar(218,96)}<text x="114" y="84" text-anchor="middle" class="k" style="font-weight:800">${a?'H⁺':'OH⁻'}</text><text x="239" y="84" text-anchor="middle" class="k" style="font-weight:800">${a?'H⁺':'OH⁻'}</text>`,
+  {opts:Object.entries(AM).map(([k,x])=>[k,tr(x[0]),'',k===amp]),set:k=>{amp=k},note:tr(v[3])+' '+v[1]+'; '+v[2]+'.',
+   alt:tr('Three test tubes: a clear solution of aluminium ions, a white solid of aluminium hydroxide, and a clear solution of aluminate ions. Added: {0}.',a?'H⁺':'OH⁻')+' '+v[1]+'; '+v[2]+'.'});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter};
 };
