@@ -315,5 +315,46 @@ function doping(){
   {opts:Object.entries(DP).map(([k,v])=>[k,v[0],'',k===dop]),set:k=>{dop=k},note:tr(DP[dop][1])+' '+tr('Two dots are the shared pair of a bond. In reality there is only about one foreign atom among thousands or millions.'),
    alt:tr('A flat sketch of a silicon crystal.')+' '+tr(DP[dop][1])});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping};
+// ----- the nitrogen group. Melting point in °C (arsenic turns to vapour), first ionisation energy in kJ/mol, density in g/cm³: the values of the page
+const NK=[['N',-210,1402.3,.00125],['P',44.15,1011.8,1.823],['As',616,944.45,5.727],['Sb',630.63,830.6,6.697],['Bi',271.4,702.9,9.78]];
+const NT={mp:[1,-250,760,[-200,0,200,400,600],'Melting point','°C','Phosphorus is shown in its white form. Arsenic does not melt at normal pressure: at this temperature it turns to vapour.'],
+ ie:[2,0,1600,[0,500,1000,1500],'Ionisation energy','kJ/mol','The energy that takes the first electron from an atom. The less it is, the more metallic the element.'],
+ d:[3,0,11,[0,5,10],'Density','g/cm³','Nitrogen is a gas, so its density is close to zero on this scale. Phosphorus is shown in its white form.']};
+// bond energies in kJ/mol and the hydrides (boiling point in °C, angle in °): sources in about.js
+const NB=[['N',942,167,'#8fc1ff'],['P',490,209,'#ffb87a']];
+const NH=[['N',-33,107,'#8fc1ff'],['P',-88,93.5,'#ffb87a'],['As',-62,92,'#b9bdc6'],['Sb',-17,91.5,'#c9b9a0']];
+const NW=[['N₂',0],['NH₃',-3],['NO',2],['NO₂',4],['HNO₃',5]];
+const NS=[['Haber process: nitrogen and hydrogen at 400–450 °C and about 200 atmospheres, over iron. Nitrogen takes electrons.'],['Ammonia burns in air on a hot gauze of platinum and rhodium, at about 900 °C. Nitrogen gives electrons.'],['Nitrogen monoxide cools down and reacts with the oxygen of the air by itself.'],['Nitrogen dioxide and water give nitric acid. The nitrogen monoxide that forms as well goes round again.']];
+let nit='mp',nhy='bp',nst=0;
+function pnictrend(){
+  const[i,lo,hi,ts,,u,note]=NT[nit],Y=v=>150-(v-lo)/(hi-lo)*132,F=n=>n.toFixed(1),x=k=>76+k*60,v=r=>A.num(nit==='d'?r[i].toFixed(r[i]<.01?3:2):Math.round(r[i])),z=Y(0);
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M44 ${F(Y(t))}H348" ${t?'class="g"':'stroke="var(--ink)" stroke-width="1.4"'}/><text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">${u}</text>
+  ${NK.map((r,k)=>{const y=Y(r[i]);return`<rect x="${x(k)-19}" y="${F(Math.min(z,y))}" width="38" height="${F(Math.max(2,Math.abs(z-y)))}" rx="3" fill="${k<2?'#8fc1ff':k<4?'#7fd6c8':'#8fd98a'}"/><text x="${x(k)}" y="${F(Math.min(z,y)-6)}" text-anchor="middle" class="k" style="font-weight:800">${v(r)}</text><text x="${x(k)}" y="172" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`}).join('')}`,
+  {opts:Object.entries(NT).map(([k,a])=>[k,tr(a[4]),'',k===nit]),set:k=>{nit=k},note:tr(note),alt:tr(NT[nit][4])+', '+u+': '+NK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+}
+function triple(){
+  const at=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#0004"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${t}</text>`,L=(a,b,d='')=>`<path d="M${a}L${b}" stroke="var(--ink)" stroke-width="2.6"${d}/>`,F=n=>n.toFixed(1);
+  const p=[[258,14],[216,74],[300,74],[262,56]];
+  return out(`viewBox="0 0 354 226" aria-hidden="true" focusable="false">${[-6,0,6].map(d=>L(`62 ${46+d}`,`122 ${46+d}`)).join('')}${at(62,46,'N','#8fc1ff')}${at(122,46,'N','#8fc1ff')}
+  ${[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3]].map(([a,b])=>L(p[a].join(' '),p[b].join(' '))).join('')}${p.map(([x,y])=>at(x,y,'P','#ffb87a')).join('')}
+  <text x="4" y="104" class="k">kJ/mol</text>${NB.flatMap(([e,t,o,c],i)=>[[`${e}≡${e}`,t],[`3 × ${e}–${e}`,3*o]].map(([n,v],j)=>{const x=54+i*166+j*76,h=v/942*78;return`<rect x="${x-24}" y="${F(204-h)}" width="48" height="${F(h)}" rx="3" fill="${c}"/><text x="${x}" y="${F(198-h)}" text-anchor="middle" class="k" style="font-weight:800">${v}</text><text x="${x}" y="220" text-anchor="middle" class="k" style="font-weight:800">${n}</text>`})).join('')}`,
+  {note:tr('Two atoms can share one triple bond, or have three single bonds each to other atoms, which makes three for every two atoms. The taller bar of each pair wins.'),alt:tr('A molecule of two nitrogen atoms with a triple bond, and one of four phosphorus atoms with single bonds. Bond energies, kJ/mol:')+' '+NB.map(([e,t,o])=>`${e}≡${e} ${t}; 3 × ${e}–${e} ${3*o}`).join('; ')+'.'});
+}
+function pnhydrides(){
+  const bp=nhy==='bp',F=n=>n.toFixed(1),Y=t=>30-t*1.3,x=i=>bp?82+i*74:48+i*86,nm=e=>e+'H₃',H=(X,y)=>`<circle cx="${F(X)}" cy="${F(y)}" r="9" fill="#f4f6f8" stroke="#0006"/><text x="${F(X)}" y="${F(y+4.5)}" text-anchor="middle" style="fill:#111">H</text>`;
+  const bars=()=>[0,-50,-100].map(t=>`<path d="M44 ${Y(t)}H348" ${t?'class="g"':'stroke="var(--ink)" stroke-width="1.4"'}/><text x="38" y="${Y(t)+4}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')+NH.map(([,t,,c],i)=>`<rect x="${x(i)-19}" y="${Y(0)}" width="38" height="${F(-t*1.3)}" rx="3" fill="${c}"/><text x="${x(i)}" y="${F(Y(t)+14)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(t)}</text>`).join('')+'<text x="4" y="14" class="k">°C</text>';
+  const mol=([e,,a,c],i)=>{const r=a*Math.PI/360,b=34+i*3,X=x(i),dx=Math.sin(r)*b,dy=Math.cos(r)*b;return`<path d="M${F(X-dx)} ${F(66+dy)}L${X} 66L${F(X+dx)} ${F(66+dy)}M${X} 66V${106+i*2}" stroke="var(--ink)" stroke-width="3" fill="none"/><circle cx="${X-5}" cy="${43-i*2}" r="3" fill="var(--ink)"/><circle cx="${X+5}" cy="${43-i*2}" r="3" fill="var(--ink)"/><circle cx="${X}" cy="66" r="${14+i*2}" fill="${c}" stroke="#0004"/><text x="${X}" y="70.5" text-anchor="middle" style="font-weight:800;fill:#111">${e}</text>${H(X-dx,66+dy)}${H(X+dx,66+dy)}${H(X,112+i*2)}<text x="${X}" y="152" text-anchor="middle" class="k">${A.num(a)}°</text>`};
+  return out(`viewBox="0 0 354 ${bp?190:180}" aria-hidden="true" focusable="false">${bp?bars():NH.map(mol).join('')}${NH.map(([e],i)=>`<text x="${x(i)}" y="${bp?184:174}" text-anchor="middle" class="k" style="font-weight:800">${nm(e)}</text>`).join('')}`,
+  {opts:[['bp',tr('Boiling point'),'',bp],['ang',tr('Shape'),'',!bp]],set:k=>{nhy=k},
+   note:tr(bp?'Boiling points. From PH₃ on they rise with the size of the molecule. Ammonia stands out because of its hydrogen bonds.':'All are low pyramids: three hydrogen atoms below, a lone pair (two dots) above. The angle between two bonds is written below each.'),
+   alt:tr(bp?'Boiling points of the hydrides in °C.':'The hydrides as pyramid-shaped molecules, with their angles.')+' '+NH.map(([e,t,a])=>`${nm(e)}: ${bp?A.num(t)+' °C':A.num(a)+'°'}`).join('; ')+'.'});
+}
+function nitroroad(){
+  const Y=v=>108-v*16,x=i=>70+i*64,sg=v=>v>0?'+'+v:v<0?'−'+-v:'0';
+  return out(`viewBox="0 0 354 184" aria-hidden="true" focusable="false">${[-3,0,2,4,5].map(v=>`<path d="M36 ${Y(v)}H348" class="g"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="k">${sg(v)}</text>`).join('')}
+  ${NW.slice(0,4).map(([,v],i)=>`<path d="M${x(i)} ${Y(v)}L${x(i+1)} ${Y(NW[i+1][1])}" stroke="${i===nst?'#d97706':'var(--mute)'}" stroke-width="${i===nst?4:2}"/>`).join('')}
+  ${NW.map(([n,v],i)=>`<rect x="${x(i)-25}" y="${Y(v)-12}" width="50" height="24" rx="12" fill="${v<0?'#8fc1ff':v?'#ffb87a':'#d5d9e0'}" stroke="${i===nst||i===nst+1?'#d97706':'#0004'}" stroke-width="${i===nst||i===nst+1?2.4:1}"/><text x="${x(i)}" y="${Y(v)+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${n}</text>`).join('')}`,
+  {opts:NS.map((_,i)=>[String(i),`${i+1}. ${NW[i+1][0]}`,'',i===nst]),set:k=>{nst=+k},note:tr(NS[nst][0]),alt:tr('Oxidation number of nitrogen on the way from the air to nitric acid:')+' '+NW.map(([n,v])=>n+' '+sg(v)).join('; ')+'. '+tr(NS[nst][0])});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad};
 };

@@ -215,7 +215,7 @@ def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Elemcsaládok', 6], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Elemcsaládok', 7], ['Fény, atommag, történelem', 3]]
 
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
@@ -284,7 +284,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 21, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 22, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -515,7 +515,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 51
+    assert seen == 61
     # the family tours have them, but for one step that argues from the values of the page
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 1
 
@@ -630,3 +630,34 @@ def test_the_figures_of_the_carbon_group(open_page):
     for k, n in (('pure', 12), ('P', 11), ('B', 11)):
         page.click(f'[data-fk={k}]')
         assert page.evaluate(count, 'Si') == n
+
+
+def test_the_figures_of_the_nitrogen_group(open_page):
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.en.startsWith('The nitrogen group'));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label').replace(',', '').replace('−', '-')
+    page.evaluate(go, 'pnictrend')
+    page.wait_for_timeout(300)
+    # the drawn values are those of the page
+    want = page.evaluate("[7,15,33,51,83].map(z=>{const e=TEST.E[z-1];return[e.s,e.mp-273.15,e.ie,e.d]})")
+    for k, i, tol in (('mp', 1, .6), ('ie', 2, .6), ('d', 3, .011)):
+        page.click(f'[data-fk={k}]')
+        for w in want:
+            v = float(re.search(rf'\b{w[0]} (-?\d+(?:\.\d+)?)', label())[1])
+            assert abs(v - w[i]) <= tol, (k, w, v)
+    page.evaluate(go, 'triple')
+    page.wait_for_timeout(300)
+    # one triple bond wins for nitrogen, three single bonds for phosphorus
+    assert 'N≡N 942; 3 × N–N 501; P≡P 490; 3 × P–P 627' in label()
+    page.evaluate(go, 'pnhydrides')
+    page.wait_for_timeout(300)
+    page.click('[data-fk=bp]')
+    assert 'NH₃: -33 °C; PH₃: -88 °C; AsH₃: -62 °C; SbH₃: -17 °C' in label()
+    page.click('[data-fk=ang]')
+    assert page.evaluate("[...document.querySelectorAll('#tourF text')].filter(x=>x.textContent==='H').length") == 12
+    page.evaluate(go, 'nitroroad')
+    page.wait_for_timeout(300)
+    assert 'N₂ 0; NH₃ -3; NO +2; NO₂ +4; HNO₃ +5' in label()
+    for k, w in enumerate(('iron', 'platinum', 'by itself', 'nitric acid. The')):
+        page.click(f'[data-fk="{k}"]')
+        assert w in label()

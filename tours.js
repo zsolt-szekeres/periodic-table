@@ -2678,6 +2678,156 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The nitrogen group: from air to bismuth",
+  "hu": "A nitrogéncsoport: a levegőtől a bizmutig",
+  "pre": [
+   "Oxidation states",
+   "The carbon group: from diamond to lead"
+  ],
+  "steps": [
+   {
+    "h": "#nitrogen&view=cat&level=core",
+    "en": "Group 15 runs from a gas to a metal. Nitrogen and phosphorus are nonmetals, arsenic and antimony metalloids, bismuth a metal.[1] At the bottom stands moscovium, of which only a few atoms have ever been made.[2] All have five outer electrons, three short of eight. The light members usually fill the gap by sharing, with three covalent bonds, and one pair of electrons remains as a lone pair. Two of the family, nitrogen and phosphorus, are indispensable to every living thing; arsenic is a notorious poison.",
+    "hu": "A 15. csoport egy gáztól egy fémig vezet. A nitrogén és a foszfor nemfém, az arzén és az antimon félfém, a bizmut fém.[1] Legalul a moszkóvium áll, amelyből eddig csak néhány atomot állítottak elő.[2] Mindnek öt külső elektronja van, hárommal kevesebb nyolcnál. A könnyű tagok ezt a hiányt rendszerint osztozással pótolják, három kovalens kötéssel, és egy elektronpár magányos párként megmarad. A család két tagja, a nitrogén és a foszfor minden élőlénynek nélkülözhetetlen; az arzén hírhedt méreg.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.3:_The_Elements_of_Group_15_(The_Pnicogens)",
+     "https://periodic-table.rsc.org/element/115/moscovium"
+    ]
+   },
+   {
+    "h": "#view=mp&level=core",
+    "en": "Compare the five. The melting point does not simply rise or fall. Nitrogen and white phosphorus consist of small separate molecules, which hold on to each other only weakly. In grey arsenic and in antimony the atoms are linked into puckered layers, so much more heat is needed. In bismuth, with its larger atoms, the bonds are weaker, and it melts at 271 °C.[1] The other two quantities change steadily: downwards the outer electrons are easier to remove, and the elements become denser and more metallic.[2]",
+    "hu": "Hasonlítsd össze az ötöt. Az olvadáspont nem egyszerűen nő vagy csökken. A nitrogén és a fehérfoszfor kis, különálló molekulákból áll, amelyek csak gyengén vonzzák egymást. A szürke arzénben és az antimonban az atomok hullámos rétegekké kapcsolódnak össze, ezért sokkal több hő kell. A nagyobb atomokból álló bizmutban gyengébbek a kötések, és már 271 °C-on megolvad.[1] A másik két mennyiség egyenletesen változik: lefelé könnyebb eltávolítani a külső elektronokat, az elemek pedig egyre sűrűbbek és fémesebbek.[2]",
+    "fig": "pnictrend",
+    "src": [
+     "https://periodic-table.rsc.org/element/83/bismuth",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.3:_The_Elements_of_Group_15_(The_Pnicogens)"
+    ]
+   },
+   {
+    "h": "#view=lewis&level=core",
+    "en": "Nitrogen atoms go in pairs, N₂; the atoms of white phosphorus in fours, P₄. The reason lies in the bonds. The small nitrogen atoms come close to each other, and their triple bond is very strong: 942 kJ/mol, against 167 for a single bond.[1] One triple bond is worth more than three single ones. With the larger phosphorus atoms it is the other way round.[2] So nitrogen is a sluggish gas, while P₄ is reactive, partly because its bonds are forced into angles of only 60°.[1]",
+    "hu": "A nitrogénatomok párban járnak: N₂; a fehérfoszfor atomjai négyesben: P₄. Az ok a kötésekben rejlik. A kis nitrogénatomok közel kerülnek egymáshoz, és hármas kötésük nagyon erős: 942 kJ/mol, míg az egyszeres kötésé csak 167.[1] Egy hármas kötés többet ér, mint három egyszeres. A nagyobb foszforatomoknál ez fordítva van.[2] Ezért a nitrogén nehezen reagáló gáz, a P₄ viszont reakcióképes, részben azért, mert a kötései mindössze 60°-os szögbe kényszerülnek.[1]",
+    "fig": "triple",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.3:_The_Elements_of_Group_15_(The_Pnicogens)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571143/table/molecules-25-04236-t001"
+    ]
+   },
+   {
+    "h": "#view=en&level=core",
+    "en": "With hydrogen each forms a gas of the same type: NH₃, PH₃, AsH₃, SbH₃. All four are low pyramids with a lone pair on top. Ammonia boils higher than expected from its small size, because its molecules are held together by hydrogen bonds.[1] Its lone pair can also bind a hydrogen ion, so ammonia is a base in water; PH₃ is practically neutral.[1] Going down, the bonds to hydrogen generally weaken, and the compounds fall apart more easily.[1] All four gases are harmful, but arsine, AsH₃, is poisonous even in tiny amounts.[2]",
+    "hu": "Hidrogénnel mindegyik azonos típusú gázt alkot: NH₃, PH₃, AsH₃, SbH₃. Mind a négy lapos piramis, a tetején magányos elektronpárral. Az ammónia magasabb hőmérsékleten forr, mint a kis méretéből várnánk, mert a molekuláit hidrogénkötések tartják össze.[1] A magányos párja hidrogéniont is meg tud kötni, ezért az ammónia vízben bázis; a PH₃ gyakorlatilag semleges.[1] Lefelé a hidrogénnel alkotott kötések általában gyengülnek, és a vegyületek egyre könnyebben bomlanak.[1] Mind a négy gáz ártalmas, de az arzin, AsH₃, már nagyon kis mennyiségben is mérgező.[2]",
+    "fig": "pnhydrides",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/08:_Group_15_-_The_Pnictogens/8.03:_Hydrides",
+     "https://www.cdc.gov/niosh/npg/npgd0040.html"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=bond&with=hydrogen&level=core",
+    "en": "Air is 78% nitrogen,[1] yet plants cannot use N₂: the triple bond is in the way. Fritz Haber and Carl Bosch opened it on an industrial scale. In the Haber–Bosch process nitrogen reacts with hydrogen over iron, at 400–450 °C and about 200 atmospheres. A lower temperature would favour ammonia but would be too slow, so the temperature is a compromise.[2] Fertilisers are made from the ammonia. They are estimated to feed about half of humanity.[3] The price: the hydrogen comes mainly from natural gas,[2] and making it releases carbon dioxide.",
+    "hu": "A levegő 78%-a nitrogén,[1] a növények mégsem tudják felhasználni az N₂-t: útban van a hármas kötés. Ipari méretben Fritz Haber és Carl Bosch nyitotta fel. A Haber–Bosch-eljárásban a nitrogén vas katalizátoron reagál a hidrogénnel, 400–450 °C-on és kb. 200 atmoszférán. Az alacsonyabb hőmérséklet kedvezne az ammóniának, de túl lassú volna, ezért a hőmérséklet kompromisszum.[2] Az ammóniából műtrágya készül. Becslések szerint ez az emberiség kb. felét táplálja.[3] Az ára: a hidrogén főleg földgázból származik,[2] és az előállítása szén-dioxiddal jár.",
+    "src": [
+     "https://periodic-table.rsc.org/element/7/nitrogen",
+     "https://www.chemguide.co.uk/physical/equilibria/haber.html",
+     "https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed"
+    ]
+   },
+   {
+    "h": "#view=ox&level=core",
+    "en": "Nitrogen can take up to three electrons or give up to five, so its oxidation number runs from −3 to +5. The road from air to nitric acid uses the whole range. First nitrogen goes down to −3 in ammonia. Then oxygen lifts it step by step, with platinum and rhodium as the catalyst, and at the end it reaches +5 in nitric acid.[1] Follow the four steps. Nitric acid goes into fertilisers, dyes and explosives.[2] Many explosives owe part of their power to N₂: when its strong triple bond forms again, much energy is released.",
+    "hu": "A nitrogén legfeljebb három elektront vesz fel, és legfeljebb ötöt ad le, ezért az oxidációs száma −3-tól +5-ig terjed. A levegőtől a salétromsavig vezető út a teljes tartományt bejárja. A nitrogén először −3-ig süllyed az ammóniában. Aztán az oxigén lépésről lépésre emeli, platina-ródium katalizátorral, és a végén a salétromsavban eléri a +5-öt.[1] Kövesd végig a négy lépést. A salétromsavból műtrágya, festék és robbanóanyag készül.[2] Sok robbanóanyag az erejének egy részét az N₂-nek köszönheti: amikor az erős hármas kötés újra létrejön, sok energia szabadul fel.",
+    "fig": "nitroroad",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Catalysis/Examples/Examples_of_Catalysis/2._Examples_of_Catalysis_in_the_Inorganic_Chemical_Industry",
+     "https://periodic-table.rsc.org/element/7/nitrogen"
+    ]
+   },
+   {
+    "h": "#phosphorus&view=look&t=298&level=core",
+    "en": "Hennig Brand of Hamburg was looking for the philosopher’s stone in 1669. He boiled down urine, heated the residue, and found a substance that glowed in the dark: phosphorus.[1] The white form is very poisonous, catches fire by itself in air and burns the skin badly. Matches made with it destroyed the jaws of factory workers, and in the early 1900s they were banned.[1] Red phosphorus is far safer; today it is on the side of the matchbox.[1] In the body phosphorus occurs only as phosphate: in bones and teeth, in the backbone of DNA, and in ATP, which passes on energy in the cells.[1]",
+    "hu": "A hamburgi Hennig Brand 1669-ben a bölcsek kövét kereste. Vizeletet párolt be, hevítette a maradékot, és egy sötétben világító anyagot talált: a foszfort.[1] A fehér változat nagyon mérgező, levegőn magától meggyullad, és súlyos égési sebet okoz. A belőle készült gyufa a gyári munkások állkapcsát pusztította, ezért az 1900-as évek elején betiltották.[1] A vörösfoszfor sokkal biztonságosabb; ma ez van a gyufásdoboz oldalán.[1] A szervezetben a foszfor foszfátként fordul elő: a csontokban és a fogakban, a DNS vázában és az ATP-ben, amely a sejtekben az energiát adja tovább.[1]",
+    "src": [
+     "https://periodic-table.rsc.org/element/15/Phosphorus"
+    ]
+   },
+   {
+    "h": "#arsenic&view=haz&level=core",
+    "en": "Arsenic was long a poisoner’s tool. Today the greater danger comes from the ground: in many places arsenic dissolves from the rocks into well water. According to the WHO, about 140 million people in at least 70 countries have been drinking water with more arsenic than its guideline value. Over the years it can cause cancer and skin damage.[1] Yet it is useful too: gallium arsenide is a semiconductor.[2] The ancient Egyptians painted their eyes with the black sulfide of antimony. Antimony now goes into flame retardants and hardens the lead of batteries. Many of its compounds are toxic as well.[3]",
+    "hu": "Az arzén sokáig a mérgezők eszköze volt. Ma a nagyobb veszély a föld alól jön: sok helyen a kőzetekből arzén oldódik a kutak vizébe. A WHO szerint legalább 70 országban kb. 140 millió ember ivott olyan vizet, amelyben az irányértéknél több arzén volt. Ez az évek során rákot és bőrelváltozásokat okozhat.[1] Pedig hasznos is: a gallium-arzenid félvezető.[2] Az ókori egyiptomiak az antimon fekete szulfidjával festették a szemüket. Az antimont ma égésgátlókban használják, és az akkumulátorok ólmát keményítik vele. Sok vegyülete szintén mérgező.[3]",
+    "src": [
+     "https://www.who.int/news-room/fact-sheets/detail/arsenic",
+     "https://periodic-table.rsc.org/element/33/arsenic",
+     "https://periodic-table.rsc.org/element/51/antimony"
+    ]
+   },
+   {
+    "h": "#bismuth&view=oxa&level=core",
+    "en": "The oxides show the way to the metal: those of phosphorus are acidic, those of arsenic mainly acidic, antimony’s is amphoteric, bismuth’s is basic.[1] The most stable state changes too. Phosphorus is happiest at +5; bismuth keeps two of its electrons and is usually +3,[1] so its +5 compounds are strong oxidising agents. Bismuth is a surprisingly gentle neighbour of lead: it is considered non-toxic, and some of its compounds are remedies for the stomach. Like water, it expands as it freezes.[2] It was long thought to be stable. In 2003 it turned out to decay, but with a half-life more than a billion times the age of the universe.[3]",
+    "hu": "Az oxidok is mutatják az utat a fémig: a foszforé savas, az arzéné főleg savas, az antimoné amfoter, a bizmuté bázisos.[1] A legstabilabb állapot is változik. A foszfor a +5-öt kedveli; a bizmut megtartja két elektronját, és többnyire +3-as,[1] ezért a +5-ös vegyületei erős oxidálószerek. A bizmut az ólom meglepően szelíd szomszédja: nem tartják mérgezőnek, és egyes vegyületei gyomorgyógyszerek. A vízhez hasonlóan fagyáskor kitágul.[2] Sokáig stabilnak hitték. 2003-ban kiderült, hogy bomlik, de a felezési ideje több mint egymilliárdszorosa a világegyetem korának.[3]",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.3:_The_Elements_of_Group_15_(The_Pnicogens)",
+     "https://periodic-table.rsc.org/element/83/bismuth",
+     "https://www.sciencenews.org/article/not-even-bismuth-209-lasts-forever"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=life&level=core",
+    "en": "Two elements that often limit how much can grow. Nitrogen is all around us but locked up. Lightning and certain bacteria, some of them in the roots of peas, beans and clover, turn it into compounds that plants can use; other bacteria send it back into the air.[1] Phosphorus has no such way through the air. Fertiliser makers take it from phosphate rock,[2] which forms far more slowly than we mine it. Too much is harmful as well: fertiliser washed into lakes makes algae multiply, and the water runs short of oxygen.[2] What feeds a field can choke a lake.",
+    "hu": "Két elem, amely gyakran megszabja, mennyi élőlény nőhet. A nitrogén mindenütt ott van körülöttünk, de elzárva. A villámlás és egyes baktériumok – részben a borsó, a bab és a lóhere gyökerében – a növényeknek is használható vegyületekké alakítják; más baktériumok visszajuttatják a levegőbe.[1] A foszfornak nincs ilyen útja a levegőn át. A műtrágyagyártók foszfátkőzetből nyerik,[2] amely sokkal lassabban képződik, mint ahogy bányásszuk. A túl sok is árt: a tavakba mosódó műtrágyától elszaporodnak az algák, és a vízből elfogy az oxigén.[2] Ami a földet táplálja, a tavat megfojthatja.",
+    "src": [
+     "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17:_Ecology/17.02:_Cycles_of_Matter_in_the_Biosphere/17.2B:_Nitrogen_Cycle",
+     "https://periodic-table.rsc.org/element/15/Phosphorus"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is nitrogen N₂ but white phosphorus P₄?",
+     "hu": "Miért N₂ a nitrogén, de P₄ a fehérfoszfor?"
+    },
+    "a": {
+     "en": "Between small nitrogen atoms one triple bond is stronger than three single bonds. Between larger phosphorus atoms three single bonds are worth more.",
+     "hu": "A kis nitrogénatomok között egy hármas kötés erősebb, mint három egyszeres. A nagyobb foszforatomok között három egyszeres kötés ér többet."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does ammonia boil at a higher temperature than phosphine, PH₃?",
+     "hu": "Miért forr magasabb hőmérsékleten az ammónia, mint a foszfin, PH₃?"
+    },
+    "a": {
+     "en": "There are hydrogen bonds between ammonia molecules. In phosphine they play hardly any part.",
+     "hu": "Az ammónia molekulái között hidrogénkötések vannak. A foszfinban ezek alig játszanak szerepet."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the oxidation number of nitrogen in ammonia, and what is it in nitric acid?",
+     "hu": "Mennyi a nitrogén oxidációs száma az ammóniában, és mennyi a salétromsavban?"
+    },
+    "a": {
+     "en": "−3 in ammonia, NH₃, and +5 in nitric acid, HNO₃: the two ends of its range.",
+     "hu": "Az ammóniában, NH₃, −3, a salétromsavban, HNO₃, +5: ez a tartomány két vége."
+    }
+   },
+   {
+    "q": {
+     "en": "Which has a basic oxide: phosphorus, antimony or bismuth?",
+     "hu": "Melyiknek bázisos az oxidja: a foszfornak, az antimonnak vagy a bizmutnak?"
+    },
+    "a": {
+     "en": "Bismuth, the metal of the three. The oxide of phosphorus is acidic, that of antimony amphoteric.",
+     "hu": "A bizmutnak, hármuk közül ez a fém. A foszfor oxidja savas, az antimoné amfoter."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",
