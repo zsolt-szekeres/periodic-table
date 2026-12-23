@@ -1946,6 +1946,102 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The oxygen group: from gas to metal",
+  "hu": "Az oxigéncsoport: a gáztól a fémig",
+  "pre": [
+   "Oxidation states",
+   "The halogens: a family of elements"
+  ],
+  "steps": [
+   {
+    "h": "#oxygen&view=cat&level=core",
+    "en": "Group 16 starts with oxygen; below it stand sulfur, selenium, tellurium and polonium. All have six outer electrons, two short of eight, so the number two runs through their chemistry: they take up two electrons or form two bonds. But look at the colours of the column. The halogens were nonmetals almost to the bottom; here the family crosses the staircase, from nonmetals through a metalloid to a metal. The group’s name, chalcogens, means “ore formers” in Greek.",
+    "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám végigvonul a kémiájukon: két elektront vesznek fel, vagy két kötést alakítanak ki. De nézd meg az oszlop színeit. A halogének szinte a csoport aljáig nemfémek voltak; ez a család viszont átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig. A csoport neve, a kalkogének, görögül „ércképzőt” jelent."
+   },
+   {
+    "h": "#sulfur&view=look&t=298&level=core",
+    "en": "Oxygen is a colourless gas, sulfur a yellow solid, selenium usually grey, tellurium silvery and brittle, polonium a metal. Why is only oxygen a gas? Its small atoms come close enough for a double bond, so two of them are satisfied with each other: O₂. Sulfur prefers single bonds to two neighbours, and eight atoms close into a ring, S₈. In grey selenium and in tellurium the atoms form long chains. In polonium the electrons are shared by the whole crystal, as in other metals.",
+    "hu": "Az oxigén színtelen gáz, a kén sárga szilárd anyag, a szelén általában szürke, a tellúr ezüstös és rideg, a polónium fém. Miért csak az oxigén gáz? Kicsi atomjai elég közel kerülnek egymáshoz a kettős kötéshez, így kettő már elég egymásnak: O₂. A kén inkább egyszeres kötést alakít ki két szomszéddal, és nyolc atom gyűrűvé záródik, S₈. A szürke szelénben és a tellúrban hosszú láncok vannak. A polóniumban az egész kristály osztozik az elektronokon, mint a többi fémben."
+   },
+   {
+    "h": "#zinc&view=bond&with=sulfur&level=core",
+    "en": "With metals they form oxides and sulfides, with the ions O²⁻ and S²⁻ or bonds close to that. Two electrons are needed, so the formulas are Na₂O, MgO and Al₂O₃, and in the same way Na₂S, MgS and Al₂S₃. A heated mixture of iron and sulfur glows and turns into black iron sulfide, FeS. Here is the origin of the name: most metals are mined as oxides or sulfides. Iron comes from haematite, Fe₂O₃, zinc from sphalerite, ZnS, and lead from galena, PbS.",
+    "hu": "A fémekkel oxidokat és szulfidokat képeznek, O²⁻- és S²⁻-ionokkal vagy ehhez közeli kötésekkel. Két elektron kell hozzájuk, ezért a képletek: Na₂O, MgO és Al₂O₃, és ugyanígy Na₂S, MgS és Al₂S₃. A vas és a kén hevített keveréke felizzik, és fekete vas-szulfid, FeS lesz belőle. Innen ered a név: a legtöbb fémet oxidként vagy szulfidként bányásszák. A vas a hematitból, Fe₂O₃, a cink a szfaleritből, ZnS, az ólom a galenitből, PbS, származik."
+   },
+   {
+    "h": "#view=cat&level=core",
+    "fig": "hydrides",
+    "en": "With hydrogen the pattern is the same four times: H₂O, H₂S, H₂Se, H₂Te. The substances could hardly differ more. Water is a liquid we drink; the other three are foul-smelling, very poisonous gases. Hydrogen sulfide smells of rotten eggs, and in high concentration it numbs the sense of smell, so it can kill unnoticed. Water stays liquid because of hydrogen bonds between its molecules, which the others hardly form. Dissolved in water, the other three are weak acids, stronger going down.",
+    "hu": "Hidrogénnel négyszer ugyanaz a minta: H₂O, H₂S, H₂Se, H₂Te. Az anyagok viszont alig különbözhetnének jobban. A víz folyadék, megisszuk; a másik három bűzös, nagyon mérgező gáz. A kén-hidrogén záptojásszagú, nagy töménységben pedig elbénítja a szaglást, ezért észrevétlenül ölhet. A víz a molekulái közti hidrogénkötések miatt folyékony, ilyet a többi alig képez. Vízben oldva a másik három gyenge sav, lefelé egyre erősebb."
+   },
+   {
+    "h": "#oxygen&view=en&level=core",
+    "en": "Oxygen is the odd one in its own family. Its electronegativity is 3.44, second only to fluorine; sulfur has 2.58, selenium 2.55, tellurium 2.10. So oxygen nearly always takes electrons, and its oxidation state is −2 in most compounds. It is the oxidising agent of burning, rusting and breathing. The others can also give electrons, above all to oxygen: sulfur, selenium and tellurium form SO₂, SeO₂ and TeO₂ (+4), and reach +6 as well.",
+    "hu": "Az oxigén kilóg a saját családjából. Elektronegativitása 3,44, csak a fluoré nagyobb; a kéné 2,58, a szeléné 2,55, a tellúré 2,10. Az oxigén ezért szinte mindig elveszi az elektront, és oxidációs száma a legtöbb vegyületben −2. Ő az égés, a rozsdásodás és a légzés oxidálószere. A többiek le is adhatnak elektront, leginkább az oxigénnek: a kén, a szelén és a tellúr SO₂-t, SeO₂-t és TeO₂-t képez (+4), és a +6-ot is elérik."
+   },
+   {
+    "h": "#view=ox&level=core",
+    "fig": "road",
+    "en": "Sulfur shows the whole range, from −2 to +6. Choose a step and follow it on the ladder. The way up is one of the most important in the chemical industry: sulfur is burnt to sulfur dioxide, a catalyst helps it to take up more oxygen, and from sulfur trioxide comes sulfuric acid. At volcanoes the way can lead back to the middle, to pure sulfur.",
+    "hu": "A kén az egész skálát bejárja −2-től +6-ig. Válassz egy lépést, és kövesd a létrán. A felfelé vezető út a vegyipar egyik legfontosabbja: a ként kén-dioxiddá égetik, egy katalizátor segítségével további oxigént vesz fel, és a kén-trioxidból kénsav lesz. A vulkánoknál az út visszafelé is vezethet, középre, a tiszta kénhez."
+   },
+   {
+    "h": "#sulfur&view=oxa&level=core",
+    "en": "The oxides of sulfur are acidic. Coal and oil contain sulfur, and when they burn unfiltered, the sulfur dioxide becomes acid in the clouds: acid rain, which damaged forests, lakes and limestone buildings until power stations began to clean their smoke. The acid itself is made in huge amounts, mostly for fertilisers. Concentrated sulfuric acid draws water even out of sugar and leaves black carbon. It burns the skin, and it heats up so strongly with water that chemists always pour the acid into the water, never the other way round.",
+    "hu": "A kén oxidjai savasak. A szénben és az olajban kén van, és ha szűrés nélkül égetik el őket, a kén-dioxidból a felhőkben sav lesz: savas eső, amely erdőket, tavakat és mészkő épületeket károsított, amíg az erőművek el nem kezdték tisztítani a füstjüket. Magát a savat óriási mennyiségben gyártják, főleg műtrágyához. A tömény kénsav még a cukorból is elvonja a vizet, és fekete szén marad utána. Marja a bőrt, és vízzel olyan erősen felmelegszik, hogy a vegyészek mindig a savat öntik a vízbe, sosem fordítva."
+   },
+   {
+    "h": "#selenium&view=life&level=core",
+    "en": "What are they to us? Oxygen makes up nearly two thirds of the body, mostly in water. Sulfur is in proteins: it cross-links the keratin of hair, and its compounds give garlic and onions their smell. Selenium is needed only in traces, and a little more is already poisonous. Tellurium has no known task in us; with cadmium it makes solar cells. Polonium, found by Marie and Pierre Curie in 1898, is a strong alpha emitter and extremely poisonous. Of livermorium only single atoms have been made.",
+    "hu": "Mit jelentenek nekünk? A test közel kétharmada oxigén, főleg a vízben. A kén a fehérjékben van: ez köti össze a haj keratinjának szálait, vegyületei adják a fokhagyma és a hagyma szagát. Szelénből csak nyomnyi kell, és valamivel több már mérgező. A tellúrnak nem ismerjük szerepét bennünk; kadmiummal napelem készül belőle. A polónium, amelyet Marie és Pierre Curie fedezett fel 1898-ban, erős alfa-sugárzó és rendkívül mérgező. A livermóriumból csak egyes atomokat állítottak elő."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why does the number two keep returning in the chemistry of group 16?",
+     "hu": "Miért tér vissza mindig a kettes szám a 16. csoport kémiájában?"
+    },
+    "a": {
+     "en": "Each atom has six outer electrons, two short of eight. It takes up two electrons (O²⁻, S²⁻) or forms two bonds (H₂O, H₂S).",
+     "hu": "Minden atomnak hat külső elektronja van, kettővel kevesebb nyolcnál. Két elektront vesz fel (O²⁻, S²⁻), vagy két kötést alakít ki (H₂O, H₂S)."
+    }
+   },
+   {
+    "q": {
+     "en": "Water boils at 100 °C, hydrogen sulfide at −60 °C, although its molecule is heavier. Why?",
+     "hu": "A víz 100 °C-on forr, a kén-hidrogén −60 °C-on, pedig a molekulája nehezebb. Miért?"
+    },
+    "a": {
+     "en": "Water molecules hold each other by hydrogen bonds; H₂S molecules hardly do.",
+     "hu": "A vízmolekulákat hidrogénkötések tartják össze; a H₂S-molekulák ilyet alig képeznek."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does sulfur reach +6, while oxygen is −2 in most compounds?",
+     "hu": "Miért éri el a kén a +6-ot, miközben az oxigén a legtöbb vegyületben −2?"
+    },
+    "a": {
+     "en": "Oxygen pulls electrons harder than almost every partner, so it takes them. Sulfur can lose its share of all six outer electrons to oxygen.",
+     "hu": "Az oxigén szinte minden partnerénél erősebben vonzza az elektronokat, ezért elveszi őket. A kén mind a hat külső elektronját átengedheti az oxigénnek."
+    }
+   },
+   {
+    "q": {
+     "en": "Which three steps lead from sulfur to sulfuric acid?",
+     "hu": "Melyik három lépés vezet a kéntől a kénsavig?"
+    },
+    "a": {
+     "en": "Burning to SO₂, oxidation to SO₃ with a catalyst, and reaction with water to H₂SO₄.",
+     "hu": "Égetés SO₂-vé, oxidáció SO₃-má katalizátorral, majd reakció vízzel H₂SO₄-gyé."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",

@@ -1,6 +1,6 @@
 // Figures inside the tour card: a step of tours.js names one with `fig`. Drawn as SVG, in the language of the page.
-// Used by index.html: const TF=window.TOURFIGS({tr,wl,sel,flame,bc}); TF.spectrum() gives {svg, alt, note, pick}
-//   sel(): the chosen element {s, name} or null; flame(): the elements of the flame view, [[symbol, colour, name]]; bc: the colours of s, p, d, f
+// Used by index.html: const TF=window.TOURFIGS({tr,wl,sel,flame,bc,num}); TF.spectrum() gives {svg, alt, note, pick}
+//   sel(): the chosen element {s, name} or null; flame(): the elements of the flame view, [[symbol, colour, name]]; bc: the colours of s, p, d, f; num: a number in the style of the language
 window.TOURFIGS=A=>{
 const{tr,wl}=A;
 // Light of coloured flames, in nm : strength within one emitter (100 = its strongest).
@@ -115,5 +115,34 @@ function silver(){
    note:tr(agn?'Ammonia binds the silver ions. The dilute solution dissolves only silver chloride, the concentrated one silver bromide too; silver iodide stays.':'Ag⁺ + X⁻ → AgX: the silver halide falls out as a solid. Silver fluoride stays dissolved.'),
    alt:tr('Four test tubes with fluoride, chloride, bromide and iodide solution. Added: {0}.',AGN.slice(0,1).concat(agn?AGN[agn]:[]).map(n=>tr(n)).join(' '))+' '+AG.map(([y],i)=>`${y}⁻: ${st[i][1]}`).join('; ')+'.'});
 }
-return{spectrum,series,letters,shell3,displace,silver};
+// ----- the oxygen group. Boiling points in °C and bond angles of the hydrides: sources in about.js
+const HY=[['O',100,104.5,'#4f8fd6'],['S',-60,92,'#e2c52c'],['Se',-41,91,'#8b8f97'],['Te',-2,90,'#b9a27a']];
+let hyd='bp',way='burn';
+function hydrides(){
+  const Y=t=>112-t*.82,F=n=>n.toFixed(1),nm=e=>`H₂${e}`,x=i=>74+i*72;
+  const bars=()=>`<path d="M44 ${Y(0)}H348" stroke="var(--ink)" stroke-width="1.5"/>${[100,50,-50].map(t=>`<path d="M44 ${Y(t)}H348" class="g"/>`).join('')}${[100,50,0,-50].map(t=>`<text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}
+   ${HY.map(([e,t,,c],i)=>`<rect x="${x(i)-18}" y="${F(Math.min(Y(0),Y(t)))}" width="36" height="${F(Math.max(2,Math.abs(t)*.82))}" rx="3" fill="${c}"/><text x="${x(i)}" y="${F(t>0?Y(t)-6:Y(t)+15)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(t)}</text>`).join('')}
+   <path d="M${x(3)} ${F(Y(-2))}L${x(1)} ${F(Y(-60))}L${x(0)+22} ${F(Y(-74))}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+  const mol=([e,,a,c],i)=>{const r=a*Math.PI/360,b=30+i*4,X=48+i*86,dx=Math.sin(r)*b,dy=Math.cos(r)*b;return`<path d="M${X} 80L${F(X-dx)} ${F(80+dy)}M${X} 80L${F(X+dx)} ${F(80+dy)}" stroke="var(--ink)" stroke-width="3"/><circle cx="${X}" cy="80" r="${14+i*2}" fill="${c}" stroke="#0003"/><text x="${X}" y="84.5" text-anchor="middle" style="font-weight:800;fill:#111">${e}</text>${[-1,1].map(s=>`<circle cx="${F(X+s*dx)}" cy="${F(80+dy)}" r="9" fill="#f4f6f8" stroke="#0006"/><text x="${F(X+s*dx)}" y="${F(84.5+dy)}" text-anchor="middle" style="fill:#111">H</text>`).join('')}<text x="${X}" y="152" text-anchor="middle" class="k">${A.num(a)}°</text>`};
+  const bp=hyd==='bp';
+  return out(`viewBox="0 0 354 200" aria-hidden="true" focusable="false">${bp?bars():HY.map(mol).join('')}${HY.map(([e],i)=>`<text x="${bp?x(i):48+i*86}" y="${bp?194:176}" text-anchor="middle" class="k" style="font-weight:800">${nm(e)}</text>`).join('')}${bp?'<text x="4" y="14" class="k">°C</text>':''}`,
+   {opts:[['bp',tr('Boiling point'),'',bp],['ang',tr('Shape'),'',!bp]],set:k=>{hyd=k},
+    note:tr(bp?'Boiling points. The dashed line follows the trend of the other three: without hydrogen bonds water would boil far below 0 °C.':'All four molecules are bent, because the central atom keeps two lone pairs. The angle falls from 104.5° in water to about 90°.'),
+    alt:tr(bp?'Boiling points of the four hydrides in °C.':'The four hydrides as bent molecules, with their angles.')+' '+HY.map(([e,t,a])=>`${nm(e)}: ${bp?A.num(t)+' °C':A.num(a)+'°'}`).join('; ')+'.'});
+}
+const RP={H2S:[104,186,'H₂S'],S:[104,132,'S'],SO2:[104,62,'SO₂'],SO3:[196,24,'SO₃'],AC:[304,24,'H₂SO₄']};
+const WAY={burn:[[['S','SO2']],'Burning','S + O₂ → SO₂','Sulfur burns with a blue flame. Sulfur dioxide is a poisonous gas with a sharp smell.'],
+ contact:[[['SO2','SO3']],'Contact process','2 SO₂ + O₂ ⇌ 2 SO₃','About 450 °C, with vanadium(V) oxide as the catalyst. The reaction can also run backwards.'],
+ water:[[['SO3','AC']],'With water','SO₃ + H₂O → H₂SO₄','In a factory the SO₃ is led into concentrated sulfuric acid first, because with water alone it gives a mist of acid.'],
+ vol:[[['H2S','S'],['SO2','S']],'At a volcano','2 H₂S + SO₂ → 3 S + 2 H₂O','Sulfur from below and sulfur from above meet at 0: this is how yellow sulfur can settle around vents.']};
+function road(){
+  const w=WAY[way],Y={'−2':186,'0':132,'+4':62,'+6':24},on=new Set(w[0].flat()),F=n=>n.toFixed(1);
+  const ar=([a,b])=>{const[x1,y1]=RP[a],[x2,y2]=RP[b],dx=x2-x1,dy=y2-y1,h=(ux,uy)=>Math.min(30/Math.abs(ux||1e-9),15/Math.abs(uy||1e-9)),l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,k=h(ux,uy)+2,sx=x1+ux*k,sy=y1+uy*k,ex=x2-ux*k,ey=y2-uy*k;return`<path d="M${F(sx)} ${F(sy)}L${F(ex-ux*7)} ${F(ey-uy*7)}" stroke="#15803d" stroke-width="3.4"/><path d="M${F(ex)} ${F(ey)}L${F(ex-ux*10-uy*5.5)} ${F(ey-uy*10+ux*5.5)}L${F(ex-ux*10+uy*5.5)} ${F(ey-uy*10-ux*5.5)}Z" fill="#15803d"/>`};
+  return out(`viewBox="0 0 354 208" aria-hidden="true" focusable="false">${Object.entries(Y).map(([t,y])=>`<path d="M44 ${y}H350" class="g"/><text x="36" y="${y+4}" text-anchor="end" class="k" style="font-weight:800">${t}</text>`).join('')}
+  ${Object.entries(RP).map(([k,[x,y,t]])=>`<rect x="${x-30}" y="${y-14}" width="60" height="28" rx="8" fill="${on.has(k)?'#f2d930':'var(--panel)'}" stroke="var(--mute)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;fill:${on.has(k)?'#111':'var(--mute)'}">${t}</text>`).join('')}${w[0].map(ar).join('')}
+  <text x="248" y="112" text-anchor="middle" class="k" style="font-weight:800;font-size:13px">${w[2]}</text>`,
+  {opts:Object.entries(WAY).map(([k,v])=>[k,tr(v[1]),'',k===way]),set:k=>{way=k},note:tr('On the left: the oxidation state of sulfur.')+' '+tr(w[3]),
+   alt:tr('A ladder of the oxidation states of sulfur: H₂S at −2, S at 0, SO₂ at +4, SO₃ and H₂SO₄ at +6. Shown: {0}.',tr(w[1]))+' '+w[2]});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road};
 };
