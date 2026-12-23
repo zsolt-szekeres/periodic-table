@@ -12,18 +12,29 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat",
-    "en": "Every square is one element, a substance made of only one kind of atom. The large letters in the middle are its chemical symbol, and the small number at the top is its atomic number: how many protons there are in the nucleus, the tiny core in the middle of each of its atoms. The table lists the elements in the order of this number, from hydrogen (1) to oganesson (118).",
-    "hu": "Minden négyzet egy elem, vagyis olyan anyag, amely csak egyféle atomból áll. A középen álló nagy jel a vegyjele, a felső kis szám a rendszáma: azt mutatja, hány proton van az atommagjában, vagyis az atom közepén lévő parányi magban. A táblázat e szám szerint sorolja fel az elemeket, a hidrogéntől (1) az oganeszonig (118)."
+    "en": "Every square is one element, a substance made of only one kind of atom. The large letters in the middle are its chemical symbol, and the small number at the top is its atomic number: how many protons there are in the nucleus, the tiny core in the middle of each of its atoms.[1] The table lists the elements in the order of this number, from hydrogen (1) to oganesson (118).[2]",
+    "hu": "Minden négyzet egy elem, vagyis olyan anyag, amely csak egyféle atomból áll. A középen álló nagy jel a vegyjele, a felső kis szám a rendszáma: azt mutatja, hány proton van az atommagjában, vagyis az atom közepén lévő parányi magban.[1] A táblázat e szám szerint sorolja fel az elemeket, a hidrogéntől (1) az oganeszonig (118).[2]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    ]
    },
    {
     "h": "#view=cat&families=1",
-    "en": "The rows are called periods and the columns groups. Elements in the same group behave alike. Lithium, sodium and potassium in the first column are all soft, shiny metals that react with water, more and more violently down the column; the noble gases in the last column hardly react with anything. The colours here show these families.",
-    "hu": "A sorokat periódusoknak, az oszlopokat csoportoknak hívjuk. Az egy csoportba tartozó elemek hasonlóan viselkednek. Az első oszlop lítiuma, nátriuma és káliuma mind puha, fényes fém, amely reagál a vízzel, lefelé haladva egyre hevesebben; az utolsó oszlop nemesgázai szinte semmivel sem lépnek reakcióba. A színek itt ezeket a családokat mutatják."
+    "en": "The rows are called periods and the columns groups. Elements in the same group behave alike.[1] Lithium, sodium and potassium in the first column are all soft, shiny metals that react with water, more and more violently down the column;[2] the noble gases in the last column hardly react with anything. The colours here show these families.",
+    "hu": "A sorokat periódusoknak, az oszlopokat csoportoknak hívjuk. Az egy csoportba tartozó elemek hasonlóan viselkednek.[1] Az első oszlop lítiuma, nátriuma és káliuma mind puha, fényes fém, amely reagál a vízzel, lefelé haladva egyre hevesebben;[2] az utolsó oszlop nemesgázai szinte semmivel sem lépnek reakcióba. A színek itt ezeket a családokat mutatják.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+     "https://chemguide.co.uk/14to16/pt/group1.html"
+    ]
    },
    {
     "h": "#view=photo",
-    "en": "The Photos view shows real samples of 96 elements. A hatched tile means there is no suitable free photo. The heaviest elements have only ever been made a few atoms at a time, far too few to see.",
-    "hu": "A Fotók nézet 96 elem valódi mintáját mutatja. A sraffozott mező azt jelzi, hogy nincs hozzá megfelelő, szabadon felhasználható fotó. A legnehezebb elemekből egyszerre csak néhány atomot állítottak elő, ennyit nem lehet látni."
+    "en": "The Photos view shows real samples of 96 elements. A hatched tile means there is no suitable free photo. The heaviest elements have only ever been made a few atoms at a time, far too few to see.[1]",
+    "hu": "A Fotók nézet 96 elem valódi mintáját mutatja. A sraffozott mező azt jelzi, hogy nincs hozzá megfelelő, szabadon felhasználható fotó. A legnehezebb elemekből egyszerre csak néhány atomot állítottak elő, ennyit nem lehet látni.[1]",
+    "src": [
+     "https://chemistryworld.com/3010921.article"
+    ]
    },
    {
     "h": "#iron&view=photo",
@@ -69,33 +80,57 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=state&t=298",
-    "en": "In a solid the atoms hold their places and only vibrate about them, in a liquid they slide past one another, and in a gas they fly apart. At room temperature, 25 °C, and ordinary pressure most elements are solid and eleven are gases. Only two are known to be liquid: mercury and bromine.",
-    "hu": "Szilárd anyagban az atomok a helyükön maradnak, és csak rezegnek körülötte, folyadékban elcsúsznak egymás mellett, gázban pedig szétrepülnek. Szobahőmérsékleten, 25 °C-on és normál nyomáson az elemek többsége szilárd, tizenegy gáz. Csak kettőről tudjuk biztosan, hogy folyékony: a higanyról és a brómról."
+    "en": "In a solid the atoms hold their places and only vibrate about them, in a liquid they slide past one another, and in a gas they fly apart.[1] At room temperature, 25 °C, and ordinary pressure most elements are solid and eleven are gases. Only two are known to be liquid: mercury and bromine.[2]",
+    "hu": "Szilárd anyagban az atomok a helyükön maradnak, és csak rezegnek körülötte, folyadékban elcsúsznak egymás mellett, gázban pedig szétrepülnek.[1] Szobahőmérsékleten, 25 °C-on és normál nyomáson az elemek többsége szilárd, tizenegy gáz. Csak kettőről tudjuk biztosan, hogy folyékony: a higanyról és a brómról.[2]",
+    "src": [
+     "https://edu.rsc.org/download?ac=542882",
+     "https://web.chemteam.info/Matter/StandardStates-Elements.html"
+    ]
    },
    {
     "h": "#view=state&t=303",
-    "en": "Warm the table by just five degrees, to 30 °C, and caesium and gallium melt too, and francium perhaps does: nobody has ever had enough of it to measure. On a hot summer day these metals would be liquid.",
-    "hu": "Melegítsd a táblázatot mindössze öt fokkal, 30 °C-ra, és a cézium meg a gallium is megolvad, talán a francium is: ebből még soha senkinek nem volt annyi, hogy megmérhette volna. Egy forró nyári napon ezek a fémek folyékonyak lennének."
+    "en": "Warm the table by just five degrees, to 30 °C, and caesium and gallium melt too,[1,2] and francium perhaps does: nobody has ever had enough of it to measure.[3] On a hot summer day these metals would be liquid.",
+    "hu": "Melegítsd a táblázatot mindössze öt fokkal, 30 °C-ra, és a cézium meg a gallium is megolvad,[1,2] talán a francium is: ebből még soha senkinek nem volt annyi, hogy megmérhette volna.[3] Egy forró nyári napon ezek a fémek folyékonyak lennének.",
+    "src": [
+     "https://periodic-table.rsc.org/element/55/caesium",
+     "https://periodic-table.rsc.org/element/31/gallium",
+     "https://en.wikipedia.org/wiki/Francium"
+    ]
    },
    {
     "h": "#view=state&t=1500",
-    "en": "At the temperature of lava, about 1200 °C, many metals have melted. Iron, titanium and platinum are still solid. The number in brackets is the same temperature in kelvin, a scale that counts from absolute zero, −273 °C, the coldest anything can be.",
-    "hu": "A láva hőmérsékletén, nagyjából 1200 °C-on sok fém már megolvadt. A vas, a titán és a platina még szilárd. A zárójelben álló szám ugyanez a hőmérséklet kelvinben: ez a skála az abszolút nullától, −273 °C-tól számol, ennél semmi sem lehet hidegebb."
+    "en": "At the temperature of lava, about 1200 °C,[1] many metals have melted. Iron, titanium and platinum are still solid. The number in brackets is the same temperature in kelvin, a scale that counts from absolute zero, −273 °C, the coldest anything can be.[2]",
+    "hu": "A láva hőmérsékletén, nagyjából 1200 °C-on[1] sok fém már megolvadt. A vas, a titán és a platina még szilárd. A zárójelben álló szám ugyanez a hőmérséklet kelvinben: ez a skála az abszolút nullától, −273 °C-tól számol, ennél semmi sem lehet hidegebb.[2]",
+    "src": [
+     "https://www.usgs.gov/media/images/hot-basalt-lava-flowing-over-surface-a-cooled-basalt-lava-flow",
+     "https://www.nist.gov/pml/weights-and-measures/si-units-temperature"
+    ]
    },
    {
     "h": "#view=state&t=5772",
-    "en": "Now try about 5500 °C, the temperature of the Sun's visible surface. At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, because they boil at even higher temperatures; every other element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
-    "hu": "Most próbáld ki a nagyjából 5500 °C-ot, a Nap látható felszínének hőmérsékletét. Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, mert még ennél is magasabb hőmérsékleten forrnak; minden más elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet."
+    "en": "Now try about 5500 °C, the temperature of the Sun's visible surface.[1] At ordinary pressure nothing would be solid: only tungsten and rhenium would still be liquid, because they boil at even higher temperatures; every other element whose boiling point we know would have boiled. On the Sun itself the conditions are different, so this is a thought experiment.",
+    "hu": "Most próbáld ki a nagyjából 5500 °C-ot, a Nap látható felszínének hőmérsékletét.[1] Normál nyomáson semmi sem maradna szilárd: csak a volfrám és a rénium lenne még folyékony, mert még ennél is magasabb hőmérsékleten forrnak; minden más elem, amelynek ismerjük a forráspontját, elforrt volna. Magán a Napon mások a körülmények, ez tehát gondolatkísérlet.",
+    "src": [
+     "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    ]
    },
    {
     "h": "#view=mp",
-    "en": "The melting point is the temperature at which a solid turns into a liquid. Tungsten, in the middle of the table, has the highest of all metals: its atoms hold together most strongly. Carbon does not melt at all at ordinary pressure; it turns straight from solid into gas, which is called sublimation. The lowest melting point belongs to hydrogen at the top left, just −259 °C; the gases on the right follow.",
-    "hu": "Az olvadáspont az a hőmérséklet, amelyen a szilárd anyag folyadékká válik. A fémek közül a táblázat közepén álló volfrámé a legmagasabb: az atomjai tartják egymást a legerősebben. A szén normál nyomáson nem is olvad meg: szilárdból egyenesen gázzá válik, ezt szublimációnak hívjuk. A legalacsonyabb olvadáspont a bal felső sarokban álló hidrogéné, mindössze −259 °C; utána a jobb oldali gázok következnek."
+    "en": "The melting point is the temperature at which a solid turns into a liquid. Tungsten, in the middle of the table, has the highest of all metals: its atoms hold together most strongly. Carbon does not melt at all at ordinary pressure; it turns straight from solid into gas, which is called sublimation.[1] The lowest melting point belongs to hydrogen at the top left, just −259 °C; the gases on the right follow.",
+    "hu": "Az olvadáspont az a hőmérséklet, amelyen a szilárd anyag folyadékká válik. A fémek közül a táblázat közepén álló volfrámé a legmagasabb: az atomjai tartják egymást a legerősebben. A szén normál nyomáson nem is olvad meg: szilárdból egyenesen gázzá válik, ezt szublimációnak hívjuk.[1] A legalacsonyabb olvadáspont a bal felső sarokban álló hidrogéné, mindössze −259 °C; utána a jobb oldali gázok következnek.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Melting_point"
+    ]
    },
    {
     "h": "#view=bp",
-    "en": "The boiling point, where a liquid turns into a gas, is usually high where the melting point is high, but not always: gallium melts at 30 °C and boils only above 2200 °C. Helium boils at −269 °C, just above absolute zero, and at normal pressure it never freezes at all.",
-    "hu": "A forráspont, ahol a folyadék gázzá válik, többnyire ott magas, ahol az olvadáspont is, de nem mindig: a gallium 30 °C-on megolvad, de csak 2200 °C fölött forr. A hélium már −269 °C-on forr, alig az abszolút nulla fölött, és normál nyomáson egyáltalán nem fagy meg."
+    "en": "The boiling point, where a liquid turns into a gas, is usually high where the melting point is high, but not always: gallium melts at 30 °C and boils only above 2200 °C.[1] Helium boils at −269 °C,[2] just above absolute zero, and at normal pressure it never freezes at all.[3]",
+    "hu": "A forráspont, ahol a folyadék gázzá válik, többnyire ott magas, ahol az olvadáspont is, de nem mindig: a gallium 30 °C-on megolvad, de csak 2200 °C fölött forr.[1] A hélium már −269 °C-on forr,[2] alig az abszolút nulla fölött, és normál nyomáson egyáltalán nem fagy meg.[3]",
+    "src": [
+     "https://periodic-table.rsc.org/element/31/gallium",
+     "https://periodic-table.rsc.org/element/2/helium",
+     "https://en.wikipedia.org/wiki/Melting_point"
+    ]
    }
   ],
   "qs": [
@@ -141,42 +176,64 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat",
-    "en": "Everything around you is made of atoms. They are tiny: a few hundred thousand of them side by side would span the width of a hair. Every element has its own kind of atom, and one atom is the smallest piece of an element that is still that element.",
-    "hu": "Minden, ami körülvesz, atomokból áll. Parányiak: egy hajszál szélességében néhány százezer fér el egymás mellett. Minden elemnek saját fajta atomja van, és egyetlen atom az elem legkisebb darabja, amely még az az elem."
+    "en": "Everything around you is made of atoms. They are tiny: a few hundred thousand of them side by side would span the width of a hair.[1] Every element has its own kind of atom, and one atom is the smallest piece of an element that is still that element.[2]",
+    "hu": "Minden, ami körülvesz, atomokból áll. Parányiak: egy hajszál szélességében néhány százezer fér el egymás mellett.[1] Minden elemnek saját fajta atomja van, és egyetlen atom az elem legkisebb darabja, amely még az az elem.[2]",
+    "src": [
+     "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20665&section=9",
+     "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"
+    ]
    },
    {
     "h": "#helium&view=cat",
-    "en": "In the middle of every atom sits a tiny nucleus, and electrons move around it. If the atom were as big as a football stadium, the nucleus would be a speck of a few millimetres at its centre. Yet almost all the weight of the atom is in the nucleus. The panel shows a helium atom: nucleus in the middle, two electrons outside.",
-    "hu": "Minden atom közepén parányi atommag ül, körülötte elektronok mozognak. Ha az atom akkora lenne, mint egy futballstadion, a mag csak néhány milliméteres szem volna a közepén. Mégis szinte az atom teljes tömege a magban van. A panel egy héliumatomot mutat: középen a mag, kívül két elektron.",
-    "sec": "atom"
+    "en": "In the middle of every atom sits a tiny nucleus, and electrons move around it. If the atom were as big as a football stadium, the nucleus would be a speck of a few millimetres at its centre. Yet almost all the weight of the atom is in the nucleus.[1] The panel shows a helium atom: nucleus in the middle, two electrons outside.",
+    "hu": "Minden atom közepén parányi atommag ül, körülötte elektronok mozognak. Ha az atom akkora lenne, mint egy futballstadion, a mag csak néhány milliméteres szem volna a közepén. Mégis szinte az atom teljes tömege a magban van.[1] A panel egy héliumatomot mutat: középen a mag, kívül két elektron.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
    },
    {
     "h": "#helium&view=cat",
-    "en": "Most nuclei hold two kinds of particles of almost equal weight: protons with a positive electric charge and neutrons with none. The nucleus of ordinary hydrogen is a single proton. Electrons are nearly two thousand times lighter and have a negative charge. Opposite charges attract; this keeps the electrons near. A whole atom has as many electrons as protons, so the charges balance.",
-    "hu": "A legtöbb atommagban kétféle, csaknem egyforma tömegű részecske van: a proton, amelynek pozitív elektromos töltése van, és a neutron, amelynek nincs töltése. A közönséges hidrogén magja egyetlen proton. Az elektron majdnem kétezerszer könnyebb, és negatív töltésű. Az ellentétes töltések vonzzák egymást, ez tartja a közelben az elektronokat. Az atomban ugyanannyi elektron van, mint proton, ezért a töltések kiegyenlítik egymást.",
-    "sec": "atom"
+    "en": "Most nuclei hold two kinds of particles of almost equal weight: protons with a positive electric charge and neutrons with none. The nucleus of ordinary hydrogen is a single proton. Electrons are nearly two thousand times lighter and have a negative charge.[1] Opposite charges attract; this keeps the electrons near. A whole atom has as many electrons as protons, so the charges balance.",
+    "hu": "A legtöbb atommagban kétféle, csaknem egyforma tömegű részecske van: a proton, amelynek pozitív elektromos töltése van, és a neutron, amelynek nincs töltése. A közönséges hidrogén magja egyetlen proton. Az elektron majdnem kétezerszer könnyebb, és negatív töltésű.[1] Az ellentétes töltések vonzzák egymást, ez tartja a közelben az elektronokat. Az atomban ugyanannyi elektron van, mint proton, ezért a töltések kiegyenlítik egymást.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
    },
    {
     "h": "#carbon&view=mass",
-    "en": "The number of protons decides which element it is: six protons always mean carbon, seven always nitrogen. The number of neutrons can differ. Most carbon atoms have six, a few have seven or eight; these versions are called isotopes. Some isotopes fall apart by themselves and give off radiation: they are radioactive. This view shows how heavy the atoms are.",
-    "hu": "A protonok száma dönti el, melyik elemről van szó: hat proton mindig szén, hét mindig nitrogén. A neutronok száma eltérhet. A legtöbb szénatomban hat van, néhányban hét vagy nyolc: ezeket a változatokat izotópoknak hívjuk. Egyes izotópok maguktól elbomlanak, és sugárzást bocsátanak ki: ezek radioaktívak. Ez a nézet azt mutatja, milyen nehezek az atomok."
+    "en": "The number of protons decides which element it is: six protons always mean carbon, seven always nitrogen. The number of neutrons can differ. Most carbon atoms have six, a few have seven or eight; these versions are called isotopes.[1] Some isotopes fall apart by themselves and give off radiation: they are radioactive. This view shows how heavy the atoms are.",
+    "hu": "A protonok száma dönti el, melyik elemről van szó: hat proton mindig szén, hét mindig nitrogén. A neutronok száma eltérhet. A legtöbb szénatomban hat van, néhányban hét vagy nyolc: ezeket a változatokat izotópoknak hívjuk.[1] Egyes izotópok maguktól elbomlanak, és sugárzást bocsátanak ki: ezek radioaktívak. Ez a nézet azt mutatja, milyen nehezek az atomok.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
    },
    {
     "h": "#sodium&view=cat",
-    "en": "The electrons are arranged in shells around the nucleus. The first shell has room for 2, the second for 8. Sodium has 11 electrons, so 2, 8 and 1 from the inside out. Use the arrows in the panel to step through the elements and watch the shells fill. The rings are only a drawing: electrons do not really circle on them.",
-    "hu": "Az elektronok héjakban helyezkednek el a mag körül. Az első héjon 2, a másodikon 8 fér el. A nátriumnak 11 elektronja van, belülről kifelé 2, 8 és 1. A panel nyilaival lépkedj az elemeken, és figyeld, hogyan telnek meg a héjak. A gyűrűk csak rajzok: az elektronok valójában nem köröznek rajtuk.",
-    "sec": "atom"
+    "en": "The electrons are arranged in shells around the nucleus. The first shell has room for 2, the second for 8.[1] Sodium has 11 electrons, so 2, 8 and 1 from the inside out. Use the arrows in the panel to step through the elements and watch the shells fill. The rings are only a drawing: electrons do not really circle on them.",
+    "hu": "Az elektronok héjakban helyezkednek el a mag körül. Az első héjon 2, a másodikon 8 fér el.[1] A nátriumnak 11 elektronja van, belülről kifelé 2, 8 és 1. A panel nyilaival lépkedj az elemeken, és figyeld, hogyan telnek meg a héjak. A gyűrűk csak rajzok: az elektronok valójában nem köröznek rajtuk.",
+    "sec": "atom",
+    "src": [
+     "https://en.wikipedia.org/wiki/Electron_shell"
+    ]
    },
    {
     "h": "#potassium&view=cat",
-    "en": "The electrons of the outermost shell matter most, because they meet other atoms first. Lithium, sodium and potassium each have a single outer electron, and they stand in the same column. That is why they behave alike. In the outer columns of the table, elements below each other usually have the same number of outer electrons.",
-    "hu": "A legkülső héj elektronjai a legfontosabbak, mert először ezek találkoznak más atomokkal. A lítiumnak, a nátriumnak és a káliumnak is egyetlen külső elektronja van, és ugyanabban az oszlopban állnak. Ezért viselkednek hasonlóan. A táblázat szélső oszlopaiban az egymás alatti elemeknek többnyire ugyanannyi külső elektronjuk van.",
-    "sec": "atom"
+    "en": "The electrons of the outermost shell matter most, because they meet other atoms first. Lithium, sodium and potassium each have a single outer electron, and they stand in the same column. That is why they behave alike.[1] In the outer columns of the table, elements below each other usually have the same number of outer electrons.",
+    "hu": "A legkülső héj elektronjai a legfontosabbak, mert először ezek találkoznak más atomokkal. A lítiumnak, a nátriumnak és a káliumnak is egyetlen külső elektronja van, és ugyanabban az oszlopban állnak. Ezért viselkednek hasonlóan.[1] A táblázat szélső oszlopaiban az egymás alatti elemeknek többnyire ugyanannyi külső elektronjuk van.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#gold&view=look",
-    "en": "One gold atom has 79 protons and 79 electrons, but it is neither yellow nor shiny, and it has no melting point. Being yellow and shiny, conducting electricity and melting at 1064 °C are properties of gold as a substance, in which a huge number of atoms sit together. That is why the legend of many views says whether it shows a property of one atom or of the element as a substance.",
-    "hu": "Egy aranyatomban 79 proton és 79 elektron van, de se nem sárga, se nem fényes, és nincs olvadáspontja. A sárga szín, a fémes fény, az elektromos vezetés és az, hogy 1064 °C-on olvad, az aranynak mint anyagnak a tulajdonságai, amelyben rengeteg atom van együtt. Ezért írja ki sok nézet jelmagyarázata, hogy egy atom tulajdonságát mutatja, vagy az elemét mint anyagét."
+    "en": "One gold atom has 79 protons and 79 electrons, but it is neither yellow nor shiny, and it has no melting point. Being yellow and shiny, conducting electricity and melting at 1064 °C are properties of gold as a substance, in which a huge number of atoms sit together.[1] That is why the legend of many views says whether it shows a property of one atom or of the element as a substance.",
+    "hu": "Egy aranyatomban 79 proton és 79 elektron van, de se nem sárga, se nem fényes, és nincs olvadáspontja. A sárga szín, a fémes fény, az elektromos vezetés és az, hogy 1064 °C-on olvad, az aranynak mint anyagnak a tulajdonságai, amelyben rengeteg atom van együtt.[1] Ezért írja ki sok nézet jelmagyarázata, hogy egy atom tulajdonságát mutatja, vagy az elemét mint anyagét.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Gold"
+    ]
    }
   ],
   "qs": [
@@ -232,42 +289,64 @@ window.TOURS=[
   "steps": [
    {
     "h": "#neon&view=cat",
-    "en": "Neon atoms stay alone. Their outermost shell holds eight electrons, a very stable arrangement, so neon hardly reacts with anything. For helium two are enough, because the first shell has no room for more. Most other atoms do join up with neighbours, and their outer electrons decide how. There are three main ways: giving and taking, sharing, and pooling.",
-    "hu": "A neonatomok magányosak. A legkülső héjukon nyolc elektron van, ez nagyon stabil elrendeződés, ezért a neon szinte semmivel sem reagál. A héliumnak kettő is elég, mert az első héjon több nem fér el. A legtöbb más atom viszont összekapcsolódik a szomszédaival, és hogy hogyan, azt a külső elektronjai döntik el. Három fő módja van: adni és venni, osztozni, vagy közössé tenni az elektronokat.",
-    "sec": "atom"
+    "en": "Neon atoms stay alone. Their outermost shell holds eight electrons, a very stable arrangement, so neon hardly reacts with anything. For helium two are enough, because the first shell has no room for more.[1] Most other atoms do join up with neighbours, and their outer electrons decide how. There are three main ways: giving and taking, sharing, and pooling.",
+    "hu": "A neonatomok magányosak. A legkülső héjukon nyolc elektron van, ez nagyon stabil elrendeződés, ezért a neon szinte semmivel sem reagál. A héliumnak kettő is elég, mert az első héjon több nem fér el.[1] A legtöbb más atom viszont összekapcsolódik a szomszédaival, és hogy hogyan, azt a külső elektronjai döntik el. Három fő módja van: adni és venni, osztozni, vagy közössé tenni az elektronokat.",
+    "sec": "atom",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.6:_The_Elements_of_Group_18_(The_Noble_Gases)"
+    ]
    },
    {
     "h": "#sodium&view=cat",
-    "en": "Giving and taking. Sodium has one outer electron and gives it away easily. Chlorine has seven and readily takes one more. When they meet, the electron moves from sodium to chlorine. Sodium now has one electron too few, so it is positive; chlorine has one too many, so it is negative. A charged atom like this is called an ion.",
-    "hu": "Adni és venni. A nátriumnak egy külső elektronja van, és könnyen leadja. A klórnak hét van, és szívesen felvesz még egyet. Ha találkoznak, az elektron a nátriumtól a klórhoz kerül. A nátriumnak így eggyel kevesebb elektronja van, ezért pozitív; a klórnak eggyel több, ezért negatív. Az ilyen töltött atom neve ion.",
-    "sec": "atom"
+    "en": "Giving and taking. Sodium has one outer electron and gives it away easily. Chlorine has seven and readily takes one more. When they meet, the electron moves from sodium to chlorine. Sodium now has one electron too few, so it is positive; chlorine has one too many, so it is negative.[1] A charged atom like this is called an ion.",
+    "hu": "Adni és venni. A nátriumnak egy külső elektronja van, és könnyen leadja. A klórnak hét van, és szívesen felvesz még egyet. Ha találkoznak, az elektron a nátriumtól a klórhoz kerül. A nátriumnak így eggyel kevesebb elektronja van, ezért pozitív; a klórnak eggyel több, ezért negatív.[1] Az ilyen töltött atom neve ion.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+    ]
    },
    {
     "h": "#chlorine&view=photo",
-    "en": "Positive and negative attract, so the two kinds line up by turns in every direction and build a crystal: table salt. This attraction is what makes the exchange pay off. A metal that reacts violently with water and a poisonous gas have become something you eat. A substance made of the joined atoms of different elements is a compound, and it can be quite unlike the elements it is made of.",
-    "hu": "A pozitív és a negatív vonzza egymást, ezért a kétféle atom minden irányban felváltva sorakozik, és kristályt épít: ez a konyhasó. Ettől a vonzástól éri meg a csere. Egy vízzel hevesen reagáló fémből és egy mérgező gázból olyasmi lett, amit megeszünk. Az olyan anyag, amelyben különböző elemek atomjai kapcsolódnak össze, vegyület, és egészen más lehet, mint az elemek, amelyekből áll."
+    "en": "Positive and negative attract, so the two kinds line up by turns in every direction and build a crystal: table salt. This attraction is what makes the exchange pay off. A metal that reacts violently with water and a poisonous gas have become something you eat.[1] A substance made of the joined atoms of different elements is a compound, and it can be quite unlike the elements it is made of.",
+    "hu": "A pozitív és a negatív vonzza egymást, ezért a kétféle atom minden irányban felváltva sorakozik, és kristályt épít: ez a konyhasó. Ettől a vonzástól éri meg a csere. Egy vízzel hevesen reagáló fémből és egy mérgező gázból olyasmi lett, amit megeszünk.[1] Az olyan anyag, amelyben különböző elemek atomjai kapcsolódnak össze, vegyület, és egészen más lehet, mint az elemek, amelyekből áll.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+    ]
    },
    {
     "h": "#oxygen&view=cat",
-    "en": "Sharing. Oxygen has six outer electrons and is two short of eight. Hydrogen has one and is one short of two. Neither gives its electrons away easily, so they share: the oxygen shares a pair of electrons with each of two hydrogen atoms. A group of atoms held together like this is a molecule. This one is a water molecule.",
-    "hu": "Osztozni. Az oxigénnek hat külső elektronja van, kettő hiányzik a nyolchoz. A hidrogénnek egy van, és egy hiányzik a kettőhöz. Egyik sem adja oda könnyen a magáét, ezért osztoznak: az oxigén két hidrogénatommal is közösen használ egy-egy elektronpárt. Az így összetartott atomcsoport neve molekula. Ez itt a vízmolekula.",
-    "sec": "atom"
+    "en": "Sharing. Oxygen has six outer electrons and is two short of eight. Hydrogen has one and is one short of two. Neither gives its electrons away easily, so they share: the oxygen shares a pair of electrons with each of two hydrogen atoms.[1] A group of atoms held together like this is a molecule. This one is a water molecule.",
+    "hu": "Osztozni. Az oxigénnek hat külső elektronja van, kettő hiányzik a nyolchoz. A hidrogénnek egy van, és egy hiányzik a kettőhöz. Egyik sem adja oda könnyen a magáét, ezért osztoznak: az oxigén két hidrogénatommal is közösen használ egy-egy elektronpárt.[1] Az így összetartott atomcsoport neve molekula. Ez itt a vízmolekula.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    },
    {
     "h": "#hydrogen&view=cat",
-    "en": "Chemists write water as H₂O. This is its formula: the symbols name the elements, and the small number after a symbol counts the atoms. One is not written. Atoms of the same element can form molecules too: hydrogen gas is H₂, and the oxygen in the air is O₂. In salt, NaCl, there are no separate molecules, so the formula gives the ratio: one sodium for every chlorine.",
-    "hu": "A vegyészek a vizet így írják: H₂O. Ez a képlete: a vegyjelek az elemeket nevezik meg, a vegyjel utáni kis szám az atomok számát adja meg. Az egyet nem írjuk ki. Egyetlen elem atomjai is alkothatnak molekulát: a hidrogéngáz H₂, a levegő oxigénje O₂. A konyhasóban, a NaCl-ban nincsenek külön molekulák, ott a képlet az arányt mutatja: minden klórra egy nátrium jut.",
-    "sec": "props"
+    "en": "Chemists write water as H₂O. This is its formula: the symbols name the elements, and the small number after a symbol counts the atoms. One is not written. Atoms of the same element can form molecules too: hydrogen gas is H₂, and the oxygen in the air is O₂.[1] In salt, NaCl, there are no separate molecules, so the formula gives the ratio: one sodium for every chlorine.[2]",
+    "hu": "A vegyészek a vizet így írják: H₂O. Ez a képlete: a vegyjelek az elemeket nevezik meg, a vegyjel utáni kis szám az atomok számát adja meg. Az egyet nem írjuk ki. Egyetlen elem atomjai is alkothatnak molekulát: a hidrogéngáz H₂, a levegő oxigénje O₂.[1] A konyhasóban, a NaCl-ban nincsenek külön molekulák, ott a képlet az arányt mutatja: minden klórra egy nátrium jut.[2]",
+    "sec": "props",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+     "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+    ]
    },
    {
     "h": "#copper&view=cond",
-    "en": "Pooling. In a piece of metal every atom lets go of its outer electrons a little. These move freely through the whole piece and belong to all the atoms together, and this holds the metal together. That is why metals conduct electricity, and why many can be bent without breaking: the atoms can slide past each other and still share the same electrons.",
-    "hu": "Közössé tenni. Egy darab fémben minden atom kissé elengedi a külső elektronjait. Ezek az egész darabban szabadon mozognak, minden atomhoz tartoznak, és ez tartja össze a fémet. Ezért vezetik a fémek az áramot, és ezért hajlítható sok közülük törés nélkül: az atomok elcsúszhatnak egymáson, és az elektronjaik közösek maradnak."
+    "en": "Pooling. In a piece of metal every atom lets go of its outer electrons a little. These move freely through the whole piece and belong to all the atoms together, and this holds the metal together.[1] That is why metals conduct electricity, and why many can be bent without breaking: the atoms can slide past each other and still share the same electrons.",
+    "hu": "Közössé tenni. Egy darab fémben minden atom kissé elengedi a külső elektronjait. Ezek az egész darabban szabadon mozognak, minden atomhoz tartoznak, és ez tartja össze a fémet.[1] Ezért vezetik a fémek az áramot, és ezért hajlítható sok közülük törés nélkül: az atomok elcsúszhatnak egymáson, és az elektronjaik közösek maradnak.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+    ]
    },
    {
     "h": "#view=en",
-    "en": "Which of the three happens? As a rule of thumb: a metal and a nonmetal give and take, two nonmetals share, and metals pool their electrons. This view shows how strongly an atom pulls shared electrons to itself: pale ones let go easily, dark ones pull hard. Nature is not so tidy, and many bonds lie in between. The core level goes on from here.",
-    "hu": "Melyik történik a három közül? Ökölszabály: a fém és a nemfém ad és vesz, két nemfém osztozik, a fémek pedig közössé teszik az elektronjaikat. Ez a nézet azt mutatja, milyen erősen húzza magához az atom a közös elektronokat: a világosak könnyen elengedik, a sötétek erősen húzzák. A természet nem ilyen rendes: sok kötés a kettő között van. Innen a középszint folytatja."
+    "en": "Which of the three happens? As a rule of thumb: a metal and a nonmetal give and take, two nonmetals share, and metals pool their electrons. This view shows how strongly an atom pulls shared electrons to itself: pale ones let go easily, dark ones pull hard. Nature is not so tidy, and many bonds lie in between.[1] The core level goes on from here.",
+    "hu": "Melyik történik a három közül? Ökölszabály: a fém és a nemfém ad és vesz, két nemfém osztozik, a fémek pedig közössé teszik az elektronjaikat. Ez a nézet azt mutatja, milyen erősen húzza magához az atom a közös elektronokat: a világosak könnyen elengedik, a sötétek erősen húzzák. A természet nem ilyen rendes: sok kötés a kettő között van.[1] Innen a középszint folytatja.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    ]
    }
   ],
   "qs": [
@@ -323,23 +402,43 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat",
-    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself. Silicon is a metalloid: shiny like a metal but brittle. It conducts electricity poorly, yet better when it is warmed or lit. Chips are made from it.",
-    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek. A szilícium félfém: fémesen csillog, de rideg. Az áramot rosszul vezeti, melegítve vagy megvilágítva viszont jobban. Ebből készülnek a csipek."
+    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself.[1] Silicon is a metalloid: shiny like a metal but brittle. It conducts electricity poorly, yet better when it is warmed or lit.[2,3] Chips are made from it.[4]",
+    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek.[1] A szilícium félfém: fémesen csillog, de rideg. Az áramot rosszul vezeti, melegítve vagy megvilágítva viszont jobban.[2,3] Ebből készülnek a csipek.[4]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+     "https://en.wikipedia.org/wiki/Semiconductor",
+     "https://en.wikipedia.org/wiki/Photoconductivity",
+     "https://periodic-table.rsc.org/element/14/silicon"
+    ]
    },
    {
     "h": "#view=look&t=298",
-    "en": "Appearance at room temperature: metals are shiny and mostly grey or silvery; only a few, such as copper and gold, have a colour of their own. Nonmetals vary: many are gases or dull solids, often coloured, like yellow sulfur or yellow-green chlorine; bromine is a red-brown liquid, and solid iodine even has a dark shine.",
-    "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak. A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén vagy a sárgászöld klór; a bróm vörösbarna folyadék, a szilárd jódnak pedig még sötét fénye is van."
+    "en": "Appearance at room temperature: metals are shiny and mostly grey or silvery; only a few, such as copper and gold, have a colour of their own.[1] Nonmetals vary: many are gases or dull solids, often coloured, like yellow sulfur or yellow-green chlorine; bromine is a red-brown liquid, and solid iodine even has a dark shine.[2]",
+    "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak.[1] A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén vagy a sárgászöld klór; a bróm vörösbarna folyadék, a szilárd jódnak pedig még sötét fénye is van.[2]",
+    "src": [
+     "https://www.webexhibits.org/causesofcolor/9.html",
+     "https://en.wikipedia.org/wiki/Nonmetal"
+    ]
    },
    {
     "h": "#copper&view=cond",
-    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires: copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly), and the solid ones are brittle. In reactions metals tend to give away electrons and nonmetals to take them: in table salt, sodium gave one to chlorine, as you saw in the tour “Why do atoms join together?”.",
-    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható: a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt), a szilárdak pedig ridegek. Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat: a konyhasóban a nátrium egy elektront adott át a klórnak, ahogy a „Miért kapcsolódnak össze az atomok?” túrában láttad."
+    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires:[1] copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly)[2], and the solid ones are brittle.[3] In reactions metals tend to give away electrons and nonmetals to take them:[4] in table salt, sodium gave one to chlorine, as you saw in the tour “Why do atoms join together?”.",
+    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható:[1] a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt)[2], a szilárdak pedig ridegek.[3] Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat:[4] a konyhasóban a nátrium egy elektront adott át a klórnak, ahogy a „Miért kapcsolódnak össze az atomok?” túrában láttad.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+     "https://en.wikipedia.org/wiki/List_of_thermal_conductivities",
+     "https://en.wikipedia.org/wiki/Nonmetal",
+     "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
+    ]
    },
    {
     "h": "#view=dens",
-    "en": "Density is mass per volume. Metals are usually dense: osmium and iridium are the densest elements, at about 22.6 g/cm³, twice as heavy as a piece of lead of the same size. Yet lithium, the lightest metal, would float on water, while reacting with it.",
-    "hu": "A sűrűség a térfogategységre jutó tömeg. A fémek többnyire sűrűk: az ozmium és az irídium a legsűrűbb elem, nagyjából 22,6 g/cm³, kétszer olyan nehéz, mint egy ugyanakkora ólomdarab. A lítium, a legkönnyebb fém, viszont úszna a vízen, és közben reagálna vele."
+    "en": "Density is mass per volume. Metals are usually dense: osmium and iridium are the densest elements, at about 22.6 g/cm³, twice as heavy as a piece of lead of the same size.[1] Yet lithium, the lightest metal, would float on water, while reacting with it.[2]",
+    "hu": "A sűrűség a térfogategységre jutó tömeg. A fémek többnyire sűrűk: az ozmium és az irídium a legsűrűbb elem, nagyjából 22,6 g/cm³, kétszer olyan nehéz, mint egy ugyanakkora ólomdarab.[1] A lítium, a legkönnyebb fém, viszont úszna a vízen, és közben reagálna vele.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Osmium",
+     "https://en.wikipedia.org/wiki/Lithium"
+    ]
    }
   ],
   "qs": [
@@ -385,8 +484,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=look&t=298",
-    "en": "A teacher has hidden the labels of a few pure metals. Which is which? The tests are done; you read the results. Never touch, smell or test an unknown substance yourself. First, the look: yellow suggests gold, reddish suggests copper. But most metals are silvery or grey. One property is rarely enough, so we collect several, like a detective.",
-    "hu": "Egy tanár letakarta néhány tiszta fém címkéjét. Melyik melyik? A vizsgálatok készen vannak, te az eredményeket olvasod. Ismeretlen anyagot soha ne fogj meg, ne szagolj, és ne vizsgálj egyedül! Az első nyom a kinézet: ha sárga, arany lehet, ha vöröses, réz. De a legtöbb fém ezüstös vagy szürke. Egyetlen tulajdonság ritkán elég, ezért többet gyűjtünk, ahogy a nyomozó a nyomokat."
+    "en": "A teacher has hidden the labels of a few pure metals. Which is which? The tests are done; you read the results. Never touch, smell or test an unknown substance yourself. First, the look: yellow suggests gold, reddish suggests copper.[1] But most metals are silvery or grey. One property is rarely enough, so we collect several, like a detective.",
+    "hu": "Egy tanár letakarta néhány tiszta fém címkéjét. Melyik melyik? A vizsgálatok készen vannak, te az eredményeket olvasod. Ismeretlen anyagot soha ne fogj meg, ne szagolj, és ne vizsgálj egyedül! Az első nyom a kinézet: ha sárga, arany lehet, ha vöröses, réz.[1] De a legtöbb fém ezüstös vagy szürke. Egyetlen tulajdonság ritkán elég, ezért többet gyűjtünk, ahogy a nyomozó a nyomokat.",
+    "src": [
+     "https://www.webexhibits.org/causesofcolor/9.html"
+    ]
    },
    {
     "h": "#aluminium&view=dens",
@@ -395,23 +497,38 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=mohs",
-    "en": "The third clue is the hardness. The harder material leaves a mark on the softer one. The Mohs scale puts materials in order in this way, from 1, very soft, to 10, diamond, which scratches everything here. A steel knife, at about 5.5, scratches copper and iron, but not chromium. You need not try it: the number is in the table.",
-    "hu": "A harmadik nyom a keménység. A keményebb anyag nyomot hagy a puhábbon. A Mohs-skála így állítja sorba az anyagokat, az 1-estől, a nagyon puhától a 10-esig, a gyémántig, amely itt mindent megkarcol. Az acélkés, kb. 5,5-del, megkarcolja a rezet és a vasat, a krómot viszont nem. Nem kell kipróbálnod: a szám ott van a táblázatban."
+    "en": "The third clue is the hardness. The harder material leaves a mark on the softer one. The Mohs scale puts materials in order in this way, from 1, very soft, to 10, diamond, which scratches everything here.[1] A steel knife, at about 5.5,[2] scratches copper and iron, but not chromium. You need not try it: the number is in the table.",
+    "hu": "A harmadik nyom a keménység. A keményebb anyag nyomot hagy a puhábbon. A Mohs-skála így állítja sorba az anyagokat, az 1-estől, a nagyon puhától a 10-esig, a gyémántig, amely itt mindent megkarcol.[1] Az acélkés, kb. 5,5-del,[2] megkarcolja a rezet és a vasat, a krómot viszont nem. Nem kell kipróbálnod: a szám ott van a táblázatban.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Mohs_scale",
+     "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20276&section=3.6"
+    ]
    },
    {
     "h": "#iron&view=mag",
-    "en": "The fourth clue comes from a magnet. At room temperature it strongly attracts only three pure elements: iron, cobalt and nickel. That is how recycling plants pull steel cans out of the rubbish, while aluminium cans stay behind. A magnet does not tell you which of the three you have, but it rules out all the others.",
-    "hu": "A negyedik nyomot a mágnes adja. Szobahőmérsékleten csak három tiszta elemet vonz erősen: a vasat, a kobaltot és a nikkelt. Így válogatják ki a hulladékból az acéldobozokat, az alumíniumdobozok pedig ott maradnak. A mágnes nem mondja meg, melyik a három közül, de az összes többit kizárja."
+    "en": "The fourth clue comes from a magnet. At room temperature it strongly attracts only three pure elements: iron, cobalt and nickel.[1] That is how recycling plants pull steel cans out of the rubbish, while aluminium cans stay behind.[2] A magnet does not tell you which of the three you have, but it rules out all the others.",
+    "hu": "A negyedik nyomot a mágnes adja. Szobahőmérsékleten csak három tiszta elemet vonz erősen: a vasat, a kobaltot és a nikkelt.[1] Így válogatják ki a hulladékból az acéldobozokat, az alumíniumdobozok pedig ott maradnak.[2] A mágnes nem mondja meg, melyik a három közül, de az összes többit kizárja.",
+    "src": [
+     "https://www.mdpi.com/2073-4352/11/2/82",
+     "https://doitpoms.ac.uk/tlplib/recycling-metals/eddy_current.php"
+    ]
    },
    {
     "h": "#view=flame",
-    "en": "Some elements give themselves away in a flame. A trace of a sodium salt colours it bright yellow, copper green, lithium red, potassium pale violet. Fireworks get their colours in the same way. Chemists look at such light through a prism: every element shows its own set of lines, like a fingerprint.",
-    "hu": "Néhány elemet elárul a láng. Egy kevés nátriumsó élénksárgára festi, a réz zöldre, a lítium pirosra, a kálium halványibolyára. A tűzijáték is ettől színes. A vegyészek prizmán át nézik az ilyen fényt: minden elem a saját vonalait mutatja, mint egy ujjlenyomat."
+    "en": "Some elements give themselves away in a flame. A trace of a sodium salt colours it bright yellow, copper green, lithium red, potassium pale violet. Fireworks get their colours in the same way.[1] Chemists look at such light through a prism: every element shows its own set of lines, like a fingerprint.",
+    "hu": "Néhány elemet elárul a láng. Egy kevés nátriumsó élénksárgára festi, a réz zöldre, a lítium pirosra, a kálium halványibolyára. A tűzijáték is ettől színes.[1] A vegyészek prizmán át nézik az ilyen fényt: minden elem a saját vonalait mutatja, mint egy ujjlenyomat.",
+    "src": [
+     "https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article"
+    ]
    },
    {
     "h": "#mercury&view=haz",
-    "en": "Remember the rule for every detective: never taste, sniff or touch an unknown substance. This view shows why. Mercury looks beautiful, but its vapour is poisonous and has no smell. Today instruments do the work: they shine light or X-rays on the sample and read off which elements are in it.",
-    "hu": "Ne feledd a nyomozók szabályát: ismeretlen anyagot soha ne kóstolj, ne szagolj, ne fogj meg. Ez a nézet mutatja, miért. A higany szép, de a gőze mérgező, és nincs szaga. Ma műszerek végzik a munkát: fénnyel vagy röntgensugárral világítják meg a mintát, és leolvassák, milyen elemek vannak benne."
+    "en": "Remember the rule for every detective: never taste, sniff or touch an unknown substance. This view shows why. Mercury looks beautiful, but its vapour is poisonous and has no smell.[1] Today instruments do the work: they shine light or X-rays on the sample and read off which elements are in it.[2]",
+    "hu": "Ne feledd a nyomozók szabályát: ismeretlen anyagot soha ne kóstolj, ne szagolj, ne fogj meg. Ez a nézet mutatja, miért. A higany szép, de a gőze mérgező, és nincs szaga.[1] Ma műszerek végzik a munkát: fénnyel vagy röntgensugárral világítják meg a mintát, és leolvassák, milyen elemek vannak benne.[2]",
+    "src": [
+     "https://www.cdc.gov/niosh/ershdb/EmergencyResponseCard_29750021.html",
+     "https://ims.evidentscientific.com/en/insights/understanding-x-ray-fluorescence-how-does-xrf-work"
+    ]
    },
    {
     "h": "#view=dens",
@@ -472,43 +589,74 @@ window.TOURS=[
   "steps": [
    {
     "h": "#oxygen&view=life",
-    "en": "Most of you is four elements: oxygen, carbon, hydrogen and nitrogen make up about 96% of your body mass. Oxygen alone is about 65%, because more than half of you is water, H₂O. Carbon, about 18%, is the backbone of the rest: proteins, fats, sugars.",
-    "hu": "A tested nagy része négy elem: az oxigén, a szén, a hidrogén és a nitrogén a tömeged kb. 96%-a. Az oxigén egymaga nagyjából 65%, mert több mint a feled víz, H₂O. A szén, nagyjából 18%, a többi anyag váza: a fehérjéké, a zsíroké, a cukroké."
+    "en": "Most of you is four elements: oxygen, carbon, hydrogen and nitrogen make up about 96% of your body mass. Oxygen alone is about 65%, because more than half of you is water, H₂O.[1] Carbon, about 18%, is the backbone of the rest: proteins, fats, sugars.",
+    "hu": "A tested nagy része négy elem: az oxigén, a szén, a hidrogén és a nitrogén a tömeged kb. 96%-a. Az oxigén egymaga nagyjából 65%, mert több mint a feled víz, H₂O.[1] A szén, nagyjából 18%, a többi anyag váza: a fehérjéké, a zsíroké, a cukroké.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Composition_of_the_human_body"
+    ]
    },
    {
     "h": "#hydrogen&view=life",
-    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 62 of every 100 atoms in you are hydrogen, although it is only about a tenth of your mass. Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
-    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 62 hidrogén, pedig a tömegednek csak kb. a tizede. A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog."
+    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 62 of every 100 atoms in you are hydrogen, although it is only about a tenth of your mass.[1] Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
+    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 62 hidrogén, pedig a tömegednek csak kb. a tizede.[1] A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Composition_of_the_human_body"
+    ]
    },
    {
     "h": "#calcium&view=life",
-    "en": "Next come the minerals. An adult carries about one kilogram of calcium, nearly all of it in the bones and teeth, together with phosphorus. Sodium, potassium and chlorine are in the body as ions, charged atoms. They help to carry the signals of your nerves.",
-    "hu": "Ezután jönnek az ásványi anyagok. Egy felnőttben nagyjából egy kilogramm kalcium van, szinte mind a csontokban és a fogakban, a foszforral együtt. A nátrium, a kálium és a klór ionként, vagyis töltéssel rendelkező atomként van a testben. Segítenek továbbítani az idegek jeleit."
+    "en": "Next come the minerals. An adult carries about one kilogram of calcium, nearly all of it in the bones and teeth,[1,2] together with phosphorus. Sodium, potassium and chlorine are in the body as ions, charged atoms. They help to carry the signals of your nerves.[3]",
+    "hu": "Ezután jönnek az ásványi anyagok. Egy felnőttben nagyjából egy kilogramm kalcium van, szinte mind a csontokban és a fogakban,[1,2] a foszforral együtt. A nátrium, a kálium és a klór ionként, vagyis töltéssel rendelkező atomként van a testben. Segítenek továbbítani az idegek jeleit.[3]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
+     "https://lpi.oregonstate.edu/mic/minerals/calcium",
+     "https://www.ncbi.nlm.nih.gov/books/NBK10857/"
+    ]
    },
    {
     "h": "#iron&view=life",
-    "en": "Some elements are needed only in traces, but without them you would be ill. An adult has about four grams of iron, as much as a small nail. It sits in the red part of the blood and carries the oxygen you breathe in. Iodine is needed by the thyroid gland; that is why it is often added to salt.",
-    "hu": "Van, amiből csak nyomnyi kell, de nélküle megbetegednél. Egy felnőttben nagyjából négy gramm vas van, annyi, mint egy kis szög. A vér vörös részében ül, és a belélegzett oxigént szállítja. A jód a pajzsmirigynek kell; ezért adják gyakran a konyhasóhoz."
+    "en": "Some elements are needed only in traces, but without them you would be ill. An adult has three to four grams of iron, as much as a small nail. Most of it sits in the red part of the blood and carries the oxygen you breathe in.[1] The thyroid gland needs iodine; that is why it is often added to salt.[2]",
+    "hu": "Van, amiből csak nyomnyi kell, de nélküle megbetegednél. Egy felnőttben három-négy gramm vas van, annyi, mint egy kis szög. Nagy része a vér vörös részében ül, és a belélegzett oxigént szállítja.[1] A jód a pajzsmirigynek kell; ezért adják gyakran a konyhasóhoz.[2]",
+    "src": [
+     "https://www.ncbi.nlm.nih.gov/books/NBK540969/",
+     "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+    ]
    },
    {
     "h": "#silicon&view=crust",
-    "en": "Now look under your feet. In the Earth's crust oxygen leads again, with 46%, but its partner is silicon, 28%. Joined together they make up quartz, sand and most rocks. Aluminium (8%) and iron (almost 6%) follow. So the oxygen in a stone is not a gas: it is bound in a compound.",
-    "hu": "Most nézz a lábad alá. A földkéregben is az oxigén vezet, 46%-kal, de a társa a szilícium, 28%-kal. Együtt adják a kvarcot, a homokot és a legtöbb kőzetet. Az alumínium (8%) és a vas (majdnem 6%) következik. A kőben tehát az oxigén nem gáz: vegyületben van megkötve."
+    "en": "Now look under your feet. In the Earth's crust oxygen leads again, with 46%, but its partner is silicon, 28%. Joined together they make up quartz, sand and most rocks. Aluminium (8%) and iron (almost 6%) follow.[1] So the oxygen in a stone is not a gas: it is bound in a compound.",
+    "hu": "Most nézz a lábad alá. A földkéregben is az oxigén vezet, 46%-kal, de a társa a szilícium, 28%-kal. Együtt adják a kvarcot, a homokot és a legtöbb kőzetet. Az alumínium (8%) és a vas (majdnem 6%) következik.[1] A kőben tehát az oxigén nem gáz: vegyületben van megkötve.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust"
+    ]
    },
    {
     "h": "#carbon&view=crust",
-    "en": "Compare the two. Carbon is about 18% of you, but only 200 grams in every tonne of the crust. Living things collect it: plants take carbon dioxide from the air and build it in, and animals eat the plants. Nearly all the carbon in you was once carbon dioxide in the air or in water.",
-    "hu": "Hasonlítsd össze a kettőt. A szén a tömeged nagyjából 18%-a, a földkéregnek viszont minden tonnájában csak 200 gramm van belőle. Az élőlények összegyűjtik: a növények a levegő szén-dioxidjából veszik fel, és beépítik magukba, az állatok pedig megeszik a növényeket. A benned lévő szén szinte mind szén-dioxid volt egykor, a levegőben vagy a vízben."
+    "en": "Compare the two. Carbon is about 18% of you, but only 200 grams in every tonne of the crust.[1] Living things collect it: plants take carbon dioxide from the air and build it in, and animals eat the plants.[2] Nearly all the carbon in you was once carbon dioxide in the air or in water.",
+    "hu": "Hasonlítsd össze a kettőt. A szén a tömeged nagyjából 18%-a, a földkéregnek viszont minden tonnájában csak 200 gramm van belőle.[1] Az élőlények összegyűjtik: a növények a levegő szén-dioxidjából veszik fel, és beépítik magukba, az állatok pedig megeszik a növényeket.[2] A benned lévő szén szinte mind szén-dioxid volt egykor, a levegőben vagy a vízben.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust",
+     "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/"
+    ]
    },
    {
     "h": "#iron&view=crust",
-    "en": "The crust is only the Earth's thin skin. For the whole Earth the leader is iron, about a third of its mass. When the young Earth was molten, much of the heavy iron sank to the middle and formed the core. Nobody has been there: we know it from earthquake waves, from the Earth's mass and from meteorites.",
-    "hu": "A kéreg csak a Föld vékony héja. Az egész Földben a vas vezet, a tömegének nagyjából harmada. Amikor a fiatal Föld olvadt volt, a nehéz vas nagy része középre süllyedt, és létrejött a mag. Oda még senki nem jutott el: a földrengéshullámokból, a Föld tömegéből és a meteoritokból tudjuk."
+    "en": "The crust is only the Earth's thin skin. For the whole Earth the leader is iron, about a third of its mass.[1] When the young Earth was molten, much of the heavy iron sank to the middle and formed the core.[2] Nobody has been there: we know it from earthquake waves, from the Earth's mass and from meteorites.[3]",
+    "hu": "A kéreg csak a Föld vékony héja. Az egész Földben a vas vezet, a tömegének nagyjából harmada.[1] Amikor a fiatal Föld olvadt volt, a nehéz vas nagy része középre süllyedt, és létrejött a mag.[2] Oda még senki nem jutott el: a földrengéshullámokból, a Föld tömegéből és a meteoritokból tudjuk.[3]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Earth",
+     "https://www.usgs.gov/media/audio/what-do-we-know-about-interior-earth",
+     "https://www.astronomy.com/science/how-do-we-know-whats-deep-inside-earth/"
+    ]
    },
    {
     "h": "#gold&view=crust",
-    "en": "Rare elements are worth a search. A tonne of average rock holds only about 4 milligrams of gold. Mines work where nature has collected it, and even there a few grams in a tonne are often enough. A tonne of old mobile phones can hold more gold than a tonne of ore, so recycling pays.",
-    "hu": "A ritka elemeket érdemes keresni. Egy tonna átlagos kőzetben csak nagyjából 4 milligramm arany van. Bányát ott nyitnak, ahol a természet összegyűjtötte, és sokszor ott is elég tonnánként néhány gramm. Egy tonna régi mobiltelefonban több arany lehet, mint egy tonna ércben, ezért megéri újrahasznosítani."
+    "en": "Rare elements are worth a search. A tonne of average rock holds only about 4 milligrams of gold.[1] Mines work where nature has collected it, and even there a few grams in a tonne are often enough. A tonne of old mobile phones can hold more gold than a tonne of ore,[2] so recycling pays.",
+    "hu": "A ritka elemeket érdemes keresni. Egy tonna átlagos kőzetben csak nagyjából 4 milligramm arany van.[1] Bányát ott nyitnak, ahol a természet összegyűjtötte, és sokszor ott is elég tonnánként néhány gramm. Egy tonna régi mobiltelefonban több arany lehet, mint egy tonna ércben,[2] ezért megéri újrahasznosítani.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust",
+     "https://www.eurekalert.org/multimedia/803382"
+    ]
    }
   ],
   "qs": [
@@ -564,8 +712,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=org",
-    "en": "Coloured by where the elements of our Solar System came from. Nearly all the hydrogen, most of the helium and a little lithium date from the Big Bang, the birth of the universe 13.8 billion years ago. Most other elements up to iron were made later in stars, by joining light atomic nuclei into heavier ones. This is called fusion. The elements heavier than iron mostly came about in another way, as you will see.",
-    "hu": "A színek azt mutatják, honnan származnak a Naprendszer elemei. Szinte az összes hidrogén, a hélium nagy része és egy kevés lítium az ősrobbanásból, a világegyetem 13,8 milliárd évvel ezelőtti születéséből való. A vasig terjedő többi elem nagy része később, csillagokban készült, könnyű atommagok egyesítésével nehezebbekké. Ezt magfúziónak hívjuk. A vasnál nehezebb elemek többnyire másképp jöttek létre, erről is lesz szó."
+    "en": "Coloured by where the elements of our Solar System came from. Nearly all the hydrogen, most of the helium and a little lithium date from the Big Bang, the birth of the universe 13.8 billion years ago. Most other elements up to iron were made later in stars, by joining light atomic nuclei into heavier ones.[1] This is called fusion. The elements heavier than iron mostly came about in another way, as you will see.",
+    "hu": "A színek azt mutatják, honnan származnak a Naprendszer elemei. Szinte az összes hidrogén, a hélium nagy része és egy kevés lítium az ősrobbanásból, a világegyetem 13,8 milliárd évvel ezelőtti születéséből való. A vasig terjedő többi elem nagy része később, csillagokban készült, könnyű atommagok egyesítésével nehezebbekké.[1] Ezt magfúziónak hívjuk. A vasnál nehezebb elemek többnyire másképp jöttek létre, erről is lesz szó.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Nucleosynthesis"
+    ]
    },
    {
     "h": "#hydrogen&view=story",
@@ -574,18 +725,28 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=story",
-    "en": "Iron is the end of the line: fusing it gives a star no more energy. Most elements up to iron are made inside stars and spread through space when the stars shed their outer layers or explode. Our Solar System formed from such scattered gas and dust, so the iron in your blood is older than the Sun.",
-    "hu": "A vas a végállomás: egyesítése már nem ad energiát a csillagnak. A vasig terjedő elemek többsége csillagok belsejében készül, és akkor szóródik szét az űrben, amikor a csillagok ledobják külső rétegeiket vagy felrobbannak. A Naprendszer ilyen szétszórt gázból és porból jött létre, ezért a véredben lévő vas idősebb a Napnál."
+    "en": "Iron is the end of the line: fusing it gives a star no more energy. Most elements up to iron are made inside stars and spread through space when the stars shed their outer layers or explode. Our Solar System formed from such scattered gas and dust, so the iron in your blood is older than the Sun.[1]",
+    "hu": "A vas a végállomás: egyesítése már nem ad energiát a csillagnak. A vasig terjedő elemek többsége csillagok belsejében készül, és akkor szóródik szét az űrben, amikor a csillagok ledobják külső rétegeiket vagy felrobbannak. A Naprendszer ilyen szétszórt gázból és porból jött létre, ezért a véredben lévő vas idősebb a Napnál.[1]",
+    "src": [
+     "https://www.pbs.org/wgbh/nova/article/star-in-you"
+    ]
    },
    {
     "h": "#gold&view=story",
-    "en": "Heavier elements are built by capturing neutrons, the particles without electric charge in atomic nuclei: slowly in ageing stars, or quickly in rare events such as neutron star mergers. Most of our gold, by one estimate about 94%, comes from the quick kind.",
-    "hu": "A nehezebb elemek neutronok, az atommag elektromos töltés nélküli részecskéi befogásával épülnek fel: lassan öregedő csillagokban, vagy gyorsan ritka eseményekben, például neutroncsillagok összeolvadásakor. Aranyunk nagy része, egy becslés szerint mintegy 94%-a a gyors fajtából származik."
+    "en": "Heavier elements are built by capturing neutrons, the particles without electric charge in atomic nuclei: slowly in ageing stars, or quickly in rare events such as neutron star mergers.[1] Most of our gold, by one estimate about 94%, comes from the quick kind.[2]",
+    "hu": "A nehezebb elemek neutronok, az atommag elektromos töltés nélküli részecskéi befogásával épülnek fel: lassan öregedő csillagokban, vagy gyorsan ritka eseményekben, például neutroncsillagok összeolvadásakor.[1] Aranyunk nagy része, egy becslés szerint mintegy 94%-a a gyors fajtából származik.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Nucleosynthesis",
+     "https://arxiv.org/pdf/1911.02545"
+    ]
    },
    {
     "h": "#view=org",
-    "en": "Look at the right end of the bottom row and the end of row 7: there the colour for elements made by people takes over. They come from reactors and particle accelerators.",
-    "hu": "Nézd meg az alsó sor jobb végét és a 7. sor végét: ott az ember által előállított elemek színe veszi át a helyet. Ezek reaktorokból és részecskegyorsítókból származnak."
+    "en": "Look at the right end of the bottom row and the end of row 7: there the colour for elements made by people takes over. They come from reactors and particle accelerators.[1]",
+    "hu": "Nézd meg az alsó sor jobb végét és a 7. sor végét: ott az ember által előállított elemek színe veszi át a helyet. Ezek reaktorokból és részecskegyorsítókból származnak.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Synthetic_element"
+    ]
    }
   ],
   "qs": [
