@@ -3426,30 +3426,51 @@ window.TOURS=[
    {
     "h": "#view=blk&level=higher",
     "fig": "series",
-    "en": "In a hotter light source, such as a sodium lamp, weaker lines appear too, and there is an order in them. Between 1872 and 1880 George Liveing and James Dewar described the lines of the alkali metals by their look: the principal ones are the strongest, others are sharp, others diffuse, that is, blurred. Lines of one kind form a series. In 1890 Johannes Rydberg gave a formula for the series: within each, the lines crowd closer and closer towards shorter wavelengths. Lithium, sodium and potassium show the same three series in different places.",
-    "hu": "Forróbb fényforrásban, például nátriumlámpában a gyengébb vonalak is megjelennek, és rend van bennük. 1872 és 1880 között George Liveing és James Dewar a külsejük szerint jellemezte az alkálifémek vonalait: a fő (principal) vonalak a legerősebbek, mások élesek (sharp), megint mások elmosódottak (diffuse). Az egyforma vonalak sorozatot alkotnak. 1890-ben Johannes Rydberg képletet adott a sorozatokra: mindegyikben egyre sűrűbben követik egymást a vonalak a rövidebb hullámhosszak felé. A lítium, a nátrium és a kálium ugyanazt a három sorozatot mutatja, más-más helyen."
+    "en": "In a hotter light source, such as a sodium lamp, weaker lines appear too, and there is an order in them. Between 1872 and 1880 George Liveing and James Dewar described the lines of the alkali metals by their look: the principal ones are the strongest, others are sharp, others diffuse, that is, blurred.[1] Lines of one kind form a series. In 1890 Johannes Rydberg gave a formula for the series: within each, the lines crowd closer and closer towards shorter wavelengths. Lithium, sodium and potassium show the same three series in different places.",
+    "hu": "Forróbb fényforrásban, például nátriumlámpában a gyengébb vonalak is megjelennek, és rend van bennük. 1872 és 1880 között George Liveing és James Dewar a külsejük szerint jellemezte az alkálifémek vonalait: a fő (principal) vonalak a legerősebbek, mások élesek (sharp), megint mások elmosódottak (diffuse).[1] Az egyforma vonalak sorozatot alkotnak. 1890-ben Johannes Rydberg képletet adott a sorozatokra: mindegyikben egyre sűrűbben követik egymást a vonalak a rövidebb hullámhosszak felé. A lítium, a nátrium és a kálium ugyanazt a három sorozatot mutatja, más-más helyen.",
+    "src": [
+     "https://homepages.uc.edu/~jensenwb/reprints/137.%20s,%20p,%20d,%20f.pdf"
+    ]
    },
    {
     "h": "#view=blk&level=higher",
     "fig": "letters",
-    "en": "What makes a series? Heat or electricity lifts sodium’s single outer electron, and each time it falls back to a lower level, light of one wavelength leaves. The lines of a series start from the same kind of level: the sharp ones from s levels, the principal ones from p, the diffuse ones from d. In 1907 Arno Bergmann found a fourth series, the fundamental, in the infrared; its lines start from f levels. So the initials of four kinds of lines became the names of four kinds of levels, the subshells. Friedrich Hund wrote them as 3s, 3p, 3d in 1927.",
-    "hu": "Mitől lesz egy sorozat? A hő vagy az elektromosság feljebb emeli a nátrium egyetlen külső elektronját, és valahányszor alacsonyabb szintre esik vissza, egyetlen hullámhosszú fény távozik. Egy sorozat vonalai azonos fajta szintről indulnak: az élesek s-, a fők p-, az elmosódottak d-szintről. 1907-ben Arno Bergmann az infravörösben talált egy negyediket, az alapsorozatot (fundamental); ennek vonalai f-szintről indulnak. Így lett négyféle vonal kezdőbetűje négyféle szintnek, az alhéjaknak a neve. A 3s, 3p, 3d írásmódot Friedrich Hund használta 1927-ben."
+    "en": "What makes a series? Heat or electricity lifts sodium’s single outer electron, and each time it falls back to a lower level, light of one wavelength leaves. The lines of a series start from the same kind of level: the sharp ones from s levels, the principal ones from p, the diffuse ones from d. In 1907 Arno Bergmann found a fourth series, the fundamental,[1] in the infrared; its lines start from f levels. So the initials of four kinds of lines became the names of four kinds of levels, the subshells. Friedrich Hund wrote them as 3s, 3p, 3d in 1927.[1]",
+    "hu": "Mitől lesz egy sorozat? A hő vagy az elektromosság feljebb emeli a nátrium egyetlen külső elektronját, és valahányszor alacsonyabb szintre esik vissza, egyetlen hullámhosszú fény távozik. Egy sorozat vonalai azonos fajta szintről indulnak: az élesek s-, a fők p-, az elmosódottak d-szintről. 1907-ben Arno Bergmann az infravörösben talált egy negyediket, az alapsorozatot (fundamental);[1] ennek vonalai f-szintről indulnak. Így lett négyféle vonal kezdőbetűje négyféle szintnek, az alhéjaknak a neve. A 3s, 3p, 3d írásmódot Friedrich Hund használta 1927-ben.[1]",
+    "src": [
+     "https://homepages.uc.edu/~jensenwb/reprints/137.%20s,%20p,%20d,%20f.pdf"
+    ]
    },
    {
     "h": "#view=blk&level=higher",
     "fig": "shell3",
-    "en": "Why does a shell split at all? In hydrogen the only electron sees nothing but the nucleus, and the levels of a shell practically coincide. In sodium ten inner electrons screen the nucleus. A 3d electron stays almost wholly outside them and feels about one unit of charge, so its level lies almost where hydrogen has it. A 3s electron often gets in among them, close to the nucleus, and is held far more strongly; 3p lies between. The same effect pulls 4s below 3d: here 188 against 147 kJ/mol. That is why the fourth period starts with 4s.",
-    "hu": "Miért válik szét egyáltalán egy héj? A hidrogén egyetlen elektronja csak az atommagot érzi, és egy héj szintjei gyakorlatilag egybeesnek. A nátriumban tíz belső elektron árnyékolja a magot. A 3d-elektron szinte teljesen rajtuk kívül marad, és nagyjából egységnyi töltést érez, ezért a szintje majdnem ott van, ahol a hidrogéné. A 3s-elektron gyakran közéjük jut, közel a maghoz, és sokkal erősebben kötődik; a 3p a kettő között van. Ugyanez a hatás húzza a 4s-t a 3d alá: itt 188 áll szemben 147 kJ/mol-lal. Ezért kezdődik a negyedik periódus a 4s-sel."
+    "en": "Why does a shell split at all? In hydrogen the only electron sees nothing but the nucleus, and the levels of a shell practically coincide.[1] In sodium ten inner electrons screen the nucleus. A 3d electron stays almost wholly outside them and feels about one unit of charge, so its level lies almost where hydrogen has it. A 3s electron often gets in among them, close to the nucleus, and is held far more strongly;[2] 3p lies between. The same effect pulls 4s below 3d: here 188 against 147 kJ/mol. That is why the fourth period starts with 4s.",
+    "hu": "Miért válik szét egyáltalán egy héj? A hidrogén egyetlen elektronja csak az atommagot érzi, és egy héj szintjei gyakorlatilag egybeesnek.[1] A nátriumban tíz belső elektron árnyékolja a magot. A 3d-elektron szinte teljesen rajtuk kívül marad, és nagyjából egységnyi töltést érez, ezért a szintje majdnem ott van, ahol a hidrogéné. A 3s-elektron gyakran közéjük jut, közel a maghoz, és sokkal erősebben kötődik;[2] a 3p a kettő között van. Ugyanez a hatás húzza a 4s-t a 3d alá: itt 188 áll szemben 147 kJ/mol-lal. Ezért kezdődik a negyedik periódus a 4s-sel.",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable5.htm",
+     "https://chem.libretexts.org/Courses/Saint_Marys_College_Notre_Dame_IN/CHEM_342%3A_Bio-inorganic_Chemistry/Readings/Week_1%3A_Analysis_of_Periodic_Trends/1.1%3A_Concepts_and_principles_that_explain_periodic_trends/1.1.3%3A_Shielding_and_Penetration"
+    ]
    },
    {
     "h": "#sodium&view=blk&level=higher",
-    "en": "Looked at closely, many lines are double. Sodium’s yellow line is a pair, at 589.0 and 589.6 nm; hydrogen’s red line is split as well: two groups stand out in it, about forty times closer together. Bohr’s circular orbits could not explain this. In 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell, the first form of subshells, and with relativity he obtained the splitting of hydrogen. Electrons do not really move on such paths. Sodium’s pair was explained only by the spin of the electron, proposed in 1925 by George Uhlenbeck and Samuel Goudsmit.",
-    "hu": "Közelebbről nézve sok vonal kettős. A nátrium sárga vonala egy pár, 589,0 és 589,6 nm-nél; a hidrogén vörös vonala is felhasad: két csoport válik el benne, nagyjából negyvenszer közelebb egymáshoz. Bohr körpályái ezt nem magyarázták meg. 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipsziseken mozogjon: ez volt az alhéjak első formája, és a relativitáselmélettel együtt kiadta a hidrogén felhasadását. Ilyen pályákon az elektronok valójában nem mozognak. A nátrium vonalpárját csak az elektron spinje magyarázta meg, amelyet 1925-ben George Uhlenbeck és Samuel Goudsmit vetett fel."
+    "en": "Looked at closely, many lines are double. Sodium’s yellow line is a pair, at 589.0 and 589.6 nm;[1] hydrogen’s red line is split as well: two groups stand out in it, about forty times closer together.[2] Bohr’s circular orbits could not explain this. In 1916 Arnold Sommerfeld let the electron move on ellipses of different shapes within one shell, the first form of subshells, and with relativity he obtained the splitting of hydrogen.[3] Electrons do not really move on such paths. Sodium’s pair was explained only by the spin of the electron, proposed in 1925 by George Uhlenbeck and Samuel Goudsmit.[4]",
+    "hu": "Közelebbről nézve sok vonal kettős. A nátrium sárga vonala egy pár, 589,0 és 589,6 nm-nél;[1] a hidrogén vörös vonala is felhasad: két csoport válik el benne, nagyjából negyvenszer közelebb egymáshoz.[2] Bohr körpályái ezt nem magyarázták meg. 1916-ban Arnold Sommerfeld megengedte, hogy egy héjon belül az elektron különböző alakú ellipsziseken mozogjon: ez volt az alhéjak első formája, és a relativitáselmélettel együtt kiadta a hidrogén felhasadását.[3] Ilyen pályákon az elektronok valójában nem mozognak. A nátrium vonalpárját csak az elektron spinje magyarázta meg, amelyet 1925-ben George Uhlenbeck és Samuel Goudsmit vetett fel.[4]",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3.htm",
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+     "https://arxiv.org/pdf/2203.07833",
+     "https://nature.com/articles/117265a0.pdf"
+    ]
    },
    {
     "h": "#view=blk&level=higher",
-    "en": "How many electrons fit into each subshell was also found before the theory was complete. In 1924 Edmund Stoner, from X-ray spectra and chemistry, gave the numbers 2; 2 + 6; 2 + 6 + 10 for the shells, and the chemist John David Main Smith reached a similar division independently, two years before Schrödinger’s equation. In 1927 Friedrich Hund’s book wrote the subshells with the letters of the spectral series: 3s, 3p, 3d. Why the numbers are exactly 2, 6, 10 and 14, and what the places look like, is told by the tour “Orbitals: the quantum atom”.",
-    "hu": "Azt is a teljes elmélet előtt találták meg, hány elektron fér egy-egy alhéjra. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból felírta a héjakra a 2; 2 + 6; 2 + 6 + 10 számokat, és John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott, két évvel a Schrödinger-egyenlet előtt. Friedrich Hund 1927-es könyve már a színképsorozatok betűivel írta az alhéjakat: 3s, 3p, 3d. Hogy miért éppen 2, 6, 10 és 14 a létszám, és hogyan néznek ki a helyek, arról az „Atompályák: a kvantumos atom” túra szól."
+    "en": "How many electrons fit into each subshell was also found before the theory was complete. In 1924 Edmund Stoner, from X-ray spectra and chemistry, divided the first three full shells into 2; 2 + 2 + 4; 2 + 2 + 4 + 4 + 6.[1] Taken together in pairs these are today’s 2, 6 and 10. The chemist John David Main Smith reached a similar division independently,[2] two years before Schrödinger’s equation. In 1927 Friedrich Hund’s book wrote the subshells with the letters of the spectral series: 3s, 3p, 3d.[3] Why the numbers are exactly 2, 6, 10 and 14, and what the places look like, is told by the tour “Orbitals: the quantum atom”.",
+    "hu": "Azt is a teljes elmélet előtt találták meg, hány elektron fér egy-egy alhéjra. 1924-ben Edmund Stoner röntgenszínképekből és a kémiai tulajdonságokból az első három teli héjat így osztotta fel: 2; 2 + 2 + 4; 2 + 2 + 4 + 4 + 6.[1] Ha a szomszédos párokat összevonjuk, ez a mai 2, 6 és 10. John David Main Smith vegyész tőle függetlenül hasonló felosztásra jutott,[2] két évvel a Schrödinger-egyenlet előtt. Friedrich Hund 1927-es könyve már a színképsorozatok betűivel írta az alhéjakat: 3s, 3p, 3d.[3] Hogy miért éppen 2, 6, 10 és 14 a létszám, és hogyan néznek ki a helyek, arról az „Atompályák: a kvantumos atom” túra szól.",
+    "src": [
+     "https://web.chemteam.info/Chem-History/Stoner-1924/Stoner-ElectronDist-1924.html",
+     "https://blog.oup.com/?p=118192",
+     "https://homepages.uc.edu/~jensenwb/reprints/137.%20s,%20p,%20d,%20f.pdf"
+    ]
    }
   ],
   "qs": [
@@ -4200,23 +4221,37 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=aq&level=higher",
-    "en": "At the core level you saw that copper(II) solutions are blue and sodium solutions colourless. Here is the reason. Many transition-metal ions are coloured because their d subshell is only partly filled. The water molecules around the ion split the d orbitals into two energy levels, and a d electron can jump the gap by absorbing visible light. Cu²⁺ absorbs orange and red light, so its solutions, such as copper(II) sulfate, look blue. Ions with no d electrons or a full d subshell, such as Na⁺, Mg²⁺, Al³⁺ and Zn²⁺, have no such jump, and in water they are colourless.",
-    "hu": "Középszinten láttad, hogy a réz(II)-oldat kék, a nátriumé színtelen. Most jön az ok. Sok átmenetifém-ion azért színes, mert a d-alhéja csak részben van betöltve. Az iont körülvevő vízmolekulák a d-pályákat két energiaszintre hasítják, és egy d-elektron látható fény elnyelésével átugorhatja a kettő közötti rést. A Cu²⁺ a narancs és a vörös fényt nyeli el, ezért oldatai, például a réz(II)-szulfát oldata, kéknek látszanak. Azoknak az ionoknak, amelyeknek nincs d-elektronjuk, vagy telített a d-alhéjuk, mint a Na⁺, a Mg²⁺, az Al³⁺ és a Zn²⁺, nincs ilyen ugrásuk, és vízben színtelenek."
+    "en": "At the core level you saw that copper(II) solutions are blue and sodium solutions colourless. Here is the reason. Many transition-metal ions are coloured because their d subshell is only partly filled. The water molecules around the ion split the d orbitals into two energy levels, and a d electron can jump the gap by absorbing visible light.[1] Cu²⁺ absorbs orange and red light, so its solutions, such as copper(II) sulfate, look blue. Ions with no d electrons or a full d subshell, such as Na⁺, Mg²⁺, Al³⁺ and Zn²⁺, have no such jump, and in water they are colourless.",
+    "hu": "Középszinten láttad, hogy a réz(II)-oldat kék, a nátriumé színtelen. Most jön az ok. Sok átmenetifém-ion azért színes, mert a d-alhéja csak részben van betöltve. Az iont körülvevő vízmolekulák a d-pályákat két energiaszintre hasítják, és egy d-elektron látható fény elnyelésével átugorhatja a kettő közötti rést.[1] A Cu²⁺ a narancs és a vörös fényt nyeli el, ezért oldatai, például a réz(II)-szulfát oldata, kéknek látszanak. Azoknak az ionoknak, amelyeknek nincs d-elektronjuk, vagy telített a d-alhéjuk, mint a Na⁺, a Mg²⁺, az Al³⁺ és a Zn²⁺, nincs ilyen ugrásuk, és vízben színtelenek.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+    ]
    },
    {
     "h": "#cobalt&view=aq&level=higher",
-    "en": "How wide the gap is depends on what surrounds the ion. Co²⁺ is pink in water; in concentrated hydrochloric acid chloride ions take the place of water, [CoCl₄]²⁻ forms with four neighbours instead of six, the gap becomes smaller, and the solution turns blue. The charge counts as well. Solutions of Fe²⁺ are pale green, those of Fe³⁺ usually yellow-brown, though the latter colour has another origin: the expert tour “Why ions are coloured” tells it.",
-    "hu": "Hogy mekkora a rés, az az ion környezetétől függ. A Co²⁺ vízben rózsaszín; tömény sósavban kloridionok lépnek a víz helyére, hat szomszéd helyett néggyel [CoCl₄]²⁻ keletkezik, a rés kisebb lesz, és az oldat megkékül. A töltés is számít. A Fe²⁺ oldata fakózöld, a Fe³⁺-é többnyire sárgásbarna, bár ez utóbbi szín máshonnan ered: a profi szintű „Mitől színes egy ion?” túra elmondja."
+    "en": "How wide the gap is depends on what surrounds the ion. Co²⁺ is pink in water; in concentrated hydrochloric acid chloride ions take the place of water, [CoCl₄]²⁻ forms with four neighbours instead of six,[1] the gap becomes smaller,[2] and the solution turns blue. The charge counts as well. Solutions of Fe²⁺ are pale green, those of Fe³⁺ usually yellow-brown, though the latter colour has another origin: the expert tour “Why ions are coloured” tells it.",
+    "hu": "Hogy mekkora a rés, az az ion környezetétől függ. A Co²⁺ vízben rózsaszín; tömény sósavban kloridionok lépnek a víz helyére, hat szomszéd helyett néggyel [CoCl₄]²⁻ keletkezik,[1] a rés kisebb lesz,[2] és az oldat megkékül. A töltés is számít. A Fe²⁺ oldata fakózöld, a Fe³⁺-é többnyire sárgásbarna, bár ez utóbbi szín máshonnan ered: a profi szintű „Mitől színes egy ion?” túra elmondja.",
+    "src": [
+     "https://edu.rsc.org/experiments/the-equilibrium-between-two-coloured-cobalt-species/1.article",
+     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+    ]
    },
    {
     "h": "#manganese&view=aq&level=higher",
-    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly: a trace of permanganate colours a whole beaker.",
-    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés: nyomnyi permanganát egy egész főzőpoharat megfest."
+    "en": "Permanganate, MnO₄⁻, is deep purple and dichromate, Cr₂O₇²⁻, orange, although the manganese and chromium in them have no d electrons left at all. Here the light moves an electron from an oxygen onto the metal, and this absorbs far more strongly:[1] a trace of permanganate colours a whole beaker.",
+    "hu": "A permanganát (MnO₄⁻) mélylila, a dikromát (Cr₂O₇²⁻) narancssárga, pedig a bennük lévő mangánnak, illetve krómnak egyáltalán nem maradt d-elektronja. Itt a fény egy elektront visz át egy oxigénatomról a fémre, és ez sokkal erősebb elnyelés:[1] nyomnyi permanganát egy egész főzőpoharat megfest.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Centre_College/CHE_332:_Inorganic_Chemistry/08:_Coordination_Chemistry_-_Electronic_Spectra/8.03:_Electronic_Spectra_of_Coordination_Compounds/8.3.07:_Charge-Transfer_Spectra"
+    ]
    },
    {
     "h": "#manganese&view=aq&level=higher",
-    "en": "When permanganate oxidises something in acid solution it turns into almost colourless Mn²⁺, so in a titration it shows its own end point (in neutral solution brown MnO₂ forms instead, in strongly alkaline solution green MnO₄²⁻ can); orange dichromate turns green as it becomes Cr³⁺.",
-    "hu": "Amikor a permanganát savas oldatban oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot (semleges oldatban barna MnO₂ keletkezik helyette, erősen lúgosban pedig zöld MnO₄²⁻ is lehet); a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul."
+    "en": "When permanganate oxidises something in acid solution it turns into almost colourless Mn²⁺, so in a titration it shows its own end point[1] (in neutral solution brown MnO₂ forms instead, in strongly alkaline solution green MnO₄²⁻ can); orange dichromate turns green as it becomes Cr³⁺.[2]",
+    "hu": "Amikor a permanganát savas oldatban oxidál valamit, szinte színtelen Mn²⁺ lesz belőle, ezért titráláskor maga jelzi a végpontot[1] (semleges oldatban barna MnO₂ keletkezik helyette, erősen lúgosban pedig zöld MnO₄²⁻ is lehet); a narancssárga dikromát pedig zöld lesz, amikor Cr³⁺-má alakul.[2]",
+    "src": [
+     "https://chemguide.co.uk/inorganic/transition/manganese.html",
+     "https://chemguide.co.uk/inorganic/transition/chromium.html"
+    ]
    }
   ],
   "qs": [
@@ -4421,49 +4456,77 @@ window.TOURS=[
   "steps": [
    {
     "h": "#hydrogen&view=exc&level=expert",
-    "en": "An atom can hold only certain energies. The ladder in the panel shows them for hydrogen, measured: 0, 10.2, 12.09, 12.75 eV … A jump down gives off light that carries the difference. A handy formula: wavelength in nanometres = 1240 divided by the energy in eV. From n = 3 to n = 2 it is 12.09 − 10.20 = 1.89 eV, so 656 nm: the red line of every hydrogen lamp.",
-    "hu": "Egy atomnak csak meghatározott energiái lehetnek. A panel létrája a hidrogénét mutatja, mérések alapján: 0; 10,2; 12,09; 12,75 eV … Lefelé ugorva az atom olyan fényt ad ki, amely a különbséget viszi el. Egy hasznos képlet: a hullámhossz nanométerben = 1240 osztva az eV-ban mért energiával. Az n = 3-ról az n = 2-re 12,09 − 10,20 = 1,89 eV, vagyis 656 nm: ez minden hidrogénlámpa vörös vonala.",
-    "sec": "quantum"
+    "en": "An atom can hold only certain energies. The ladder in the panel shows them for hydrogen, measured: 0, 10.2, 12.09, 12.75 eV …[1] A jump down gives off light that carries the difference. A handy formula: wavelength in nanometres = 1240 divided by the energy in eV. From n = 3 to n = 2 it is 12.09 − 10.20 = 1.89 eV, so 656 nm: the red line of every hydrogen lamp.[2]",
+    "hu": "Egy atomnak csak meghatározott energiái lehetnek. A panel létrája a hidrogénét mutatja, mérések alapján: 0; 10,2; 12,09; 12,75 eV …[1] Lefelé ugorva az atom olyan fényt ad ki, amely a különbséget viszi el. Egy hasznos képlet: a hullámhossz nanométerben = 1240 osztva az eV-ban mért energiával. Az n = 3-ról az n = 2-re 12,09 − 10,20 = 1,89 eV, vagyis 656 nm: ez minden hidrogénlámpa vörös vonala.[2]",
+    "sec": "quantum",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable5.htm",
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm"
+    ]
    },
    {
     "h": "#sodium&view=exc&level=expert",
-    "en": "In hydrogen 2s and 2p have practically the same energy. In sodium 3s and 3p are 2.10 eV apart. The reason is the inner electrons: a 3s electron spends more time inside their cloud, close to the nucleus, so it is bound more tightly than a 3p electron. The jump 3p → 3s gives the yellow light of 589 nm. The panel has selected this level.",
-    "hu": "A hidrogénben a 2s és a 2p energiája gyakorlatilag azonos. A nátriumban a 3s és a 3p között 2,10 eV van. Az ok a belső elektronokban rejlik: a 3s elektron több időt tölt a felhőjükön belül, a mag közelében, ezért erősebben kötődik, mint a 3p. A 3p → 3s ugrás adja az 589 nm-es sárga fényt. A panelen ez a szint van kiválasztva.",
+    "en": "In hydrogen 2s and 2p have practically the same energy.[1] In sodium 3s and 3p are 2.10 eV apart.[2] The reason is the inner electrons: a 3s electron spends more time inside their cloud, close to the nucleus, so it is bound more tightly than a 3p electron.[3] The jump 3p → 3s gives the yellow light of 589 nm. The panel has selected this level.",
+    "hu": "A hidrogénben a 2s és a 2p energiája gyakorlatilag azonos.[1] A nátriumban a 3s és a 3p között 2,10 eV van.[2] Az ok a belső elektronokban rejlik: a 3s elektron több időt tölt a felhőjükön belül, a mag közelében, ezért erősebben kötődik, mint a 3p.[3] A 3p → 3s ugrás adja az 589 nm-es sárga fényt. A panelen ez a szint van kiválasztva.",
     "sec": "quantum",
-    "act": "#ql1"
+    "act": "#ql1",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable5.htm",
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3.htm",
+     "https://chem.libretexts.org/Courses/Saint_Marys_College_Notre_Dame_IN/CHEM_342%3A_Bio-inorganic_Chemistry/Readings/Week_1%3A_Analysis_of_Periodic_Trends/1.1%3A_Concepts_and_principles_that_explain_periodic_trends/1.1.3%3A_Shielding_and_Penetration"
+    ]
    },
    {
     "h": "#carbon&view=exc&level=expert",
-    "en": "One configuration can give several states. Carbon's 2s² 2p² has three groups of them, called terms: ³P at 0, ¹D at 1.26 and ¹S at 2.68 eV. Read such a term symbol like this: the letter gives the total orbital angular momentum L (S, P, D, F for 0, 1, 2, 3), and the number in front is 2S + 1, one more than twice the total spin. Two parallel spins give S = 1, so 3. The highest spin lies lowest: this is Hund's rule, measured.",
-    "hu": "Egyetlen elektronszerkezethez több állapot is tartozhat. A szén 2s² 2p² szerkezetéhez három csoport, úgynevezett term tartozik: ³P 0-nál, ¹D 1,26 és ¹S 2,68 eV-nál. Egy ilyen termszimbólumot így olvass: a betű a teljes pályaimpulzusmomentum, L (S, P, D, F a 0, 1, 2, 3 értékre), az elöl álló szám pedig 2S + 1, a teljes spin kétszeresénél eggyel több. Két párhuzamos spinre S = 1, a szám tehát 3. A legnagyobb spinű term van legalul: ez a Hund-szabály, mérve.",
+    "en": "One configuration can give several states. Carbon's 2s² 2p² has three groups of them, called terms: ³P at 0, ¹D at 1.26 and ¹S at 2.68 eV.[1] Read such a term symbol like this: the letter gives the total orbital angular momentum L (S, P, D, F for 0, 1, 2, 3), and the number in front is 2S + 1, one more than twice the total spin.[2] Two parallel spins give S = 1, so 3. The highest spin lies lowest: this is Hund's rule, measured.",
+    "hu": "Egyetlen elektronszerkezethez több állapot is tartozhat. A szén 2s² 2p² szerkezetéhez három csoport, úgynevezett term tartozik: ³P 0-nál, ¹D 1,26 és ¹S 2,68 eV-nál.[1] Egy ilyen termszimbólumot így olvass: a betű a teljes pályaimpulzusmomentum, L (S, P, D, F a 0, 1, 2, 3 értékre), az elöl álló szám pedig 2S + 1, a teljes spin kétszeresénél eggyel több.[2] Két párhuzamos spinre S = 1, a szám tehát 3. A legnagyobb spinű term van legalul: ez a Hund-szabály, mérve.",
     "sec": "quantum",
-    "act": "#ql1"
+    "act": "#ql1",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable5.htm",
+     "https://www.nist.gov/node/1110456"
+    ]
    },
    {
     "h": "#sodium&view=exc&level=expert",
-    "en": "The small number after the letter is J: orbital motion and spin combined. In sodium's 3p level they can add up in two ways, J = 1/2 and J = 3/2, and the two differ slightly in energy. This is spin–orbit coupling. So the yellow light is really two lines, at 589.0 and 589.6 nm. Carbon's ³P splits as well, into J = 0, 1 and 2, spread over only 0.005 eV: its three terms make five levels. The splitting grows steeply with the nuclear charge; in lead it already influences the chemistry.",
-    "hu": "A betű utáni kis szám a J: a pályamozgás és a spin együtt. A nátrium 3p szintjén kétféleképpen adódhatnak össze, J = 1/2 és J = 3/2, és a kettő energiája kissé eltér. Ez a spin–pálya csatolás. A sárga fény tehát valójában két vonal, 589,0 és 589,6 nm-nél. A szén ³P termje is felhasad, J = 0, 1 és 2 szerint, mindössze 0,005 eV-on belül: a három termből így öt szint lesz. A felhasadás a magtöltéssel meredeken nő; az ólomnál már a kémiát is befolyásolja.",
+    "en": "The small number after the letter is J: orbital motion and spin combined. In sodium's 3p level they can add up in two ways, J = 1/2 and J = 3/2, and the two differ slightly in energy. This is spin–orbit coupling. So the yellow light is really two lines, at 589.0 and 589.6 nm.[1] Carbon's ³P splits as well, into J = 0, 1 and 2, spread over only 0.005 eV: its three terms make five levels.[2] The splitting grows steeply with the nuclear charge; in lead it already influences the chemistry.",
+    "hu": "A betű utáni kis szám a J: a pályamozgás és a spin együtt. A nátrium 3p szintjén kétféleképpen adódhatnak össze, J = 1/2 és J = 3/2, és a kettő energiája kissé eltér. Ez a spin–pálya csatolás. A sárga fény tehát valójában két vonal, 589,0 és 589,6 nm-nél.[1] A szén ³P termje is felhasad, J = 0, 1 és 2 szerint, mindössze 0,005 eV-on belül: a három termből így öt szint lesz.[2] A felhasadás a magtöltéssel meredeken nő; az ólomnál már a kémiát is befolyásolja.",
     "sec": "quantum",
-    "act": "#ql1"
+    "act": "#ql1",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3.htm",
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable5.htm"
+    ]
    },
    {
     "h": "#helium&view=exc&level=expert",
-    "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone. Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds; most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
-    "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja. A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott; a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
+    "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone.[1] Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds;[2] most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
+    "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja.[1] A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott;[2] a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
     "sec": "quantum",
-    "act": "#ql1"
+    "act": "#ql1",
+    "src": [
+     "https://physics.nist.gov/Pubs/AtSpec/node17.html",
+     "https://doi.org/10.1103/PhysRevLett.103.053002"
+    ]
    },
    {
     "h": "#mercury&view=exc&level=expert",
-    "en": "In heavy atoms the spin rule weakens, because spin–orbit coupling mixes states of different spin. Mercury's ³P level has a component with J = 1 at 4.89 eV. Its jump to the ground state ¹S should be forbidden, yet it gives the strong ultraviolet line at 254 nm. Fluorescent tubes use it: a coating on the glass turns this ultraviolet into white light. Germicidal lamps use it directly, and it harms eyes and skin.",
-    "hu": "A nehéz atomokban a spinszabály gyengül, mert a spin–pálya csatolás összekeveri a különböző spinű állapotokat. A higany ³P szintjének van egy J = 1 összetevője 4,89 eV-nál. Innen az ¹S alapállapotba tiltott volna az ugrás, mégis ez adja az erős, 254 nm-es ultraibolya vonalat. A fénycsövek ezt használják: az üveg bevonata fehér fénnyé alakítja. A csíraölő lámpák közvetlenül ezt a sugárzást adják, amely a szemnek és a bőrnek is árt.",
+    "en": "In heavy atoms the spin rule weakens, because spin–orbit coupling mixes states of different spin. Mercury's ³P level has a component with J = 1 at 4.89 eV. Its jump to the ground state ¹S should be forbidden, yet it gives the strong ultraviolet line at 254 nm.[1] Fluorescent tubes use it: a coating on the glass turns this ultraviolet into white light. Germicidal lamps use it directly, and it harms eyes and skin.[2]",
+    "hu": "A nehéz atomokban a spinszabály gyengül, mert a spin–pálya csatolás összekeveri a különböző spinű állapotokat. A higany ³P szintjének van egy J = 1 összetevője 4,89 eV-nál. Innen az ¹S alapállapotba tiltott volna az ugrás, mégis ez adja az erős, 254 nm-es ultraibolya vonalat.[1] A fénycsövek ezt használják: az üveg bevonata fehér fénnyé alakítja. A csíraölő lámpák közvetlenül ezt a sugárzást adják, amely a szemnek és a bőrnek is árt.[2]",
     "sec": "quantum",
-    "act": "#ql1"
+    "act": "#ql1",
+    "src": [
+     "https://www.physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable3.htm",
+     "https://stacks.cdc.gov/view/cdc/205820/cdc_205820_DS1.pdf"
+    ]
    },
    {
     "h": "#view=exc&level=expert",
-    "en": "Across the table the first excited state follows the shells. Noble gases need the most, helium 19.8 eV, because the electron has to go to a new shell. In the transition metals many states crowd together, and nickel's first lies at only 0.03 eV. The lines tell us what stars are made of: in 1868 a yellow line in sunlight matched no known element, and it was named helium, after the Sun, long before it was found on the Earth.",
-    "hu": "A táblázaton végignézve az első gerjesztett állapot a héjakat követi. A nemesgázoknak kell a legtöbb, a héliumnak 19,8 eV, mert az elektronnak új héjra kell lépnie. Az átmenetifémekben sok állapot zsúfolódik össze, a nikkelé már 0,03 eV-nál van. A vonalak elárulják, miből vannak a csillagok: 1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett, és a Napról héliumnak nevezték el, jóval azelőtt, hogy a Földön megtalálták."
+    "en": "Across the table the first excited state follows the shells. Noble gases need the most, helium 19.8 eV, because the electron has to go to a new shell. In the transition metals many states crowd together, and nickel's first lies at only 0.03 eV. The lines tell us what stars are made of: in 1868 a yellow line in sunlight matched no known element, and it was named helium, after the Sun, long before it was found on the Earth.[1]",
+    "hu": "A táblázaton végignézve az első gerjesztett állapot a héjakat követi. A nemesgázoknak kell a legtöbb, a héliumnak 19,8 eV, mert az elektronnak új héjra kell lépnie. Az átmenetifémekben sok állapot zsúfolódik össze, a nikkelé már 0,03 eV-nál van. A vonalak elárulják, miből vannak a csillagok: 1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett, és a Napról héliumnak nevezték el, jóval azelőtt, hogy a Földön megtalálták.[1]",
+    "src": [
+     "https://www.aps.org/apsnews/2014/08/discovery-of-helium-1868"
+    ]
    }
   ],
   "qs": [
@@ -4520,28 +4583,49 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=aq&level=expert",
-    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak, and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves between a ligand and the metal: in the ions here from the ligand, such as an oxide ion, onto the metal, in some other complexes the other way. This is allowed and absorbs hundreds of times more strongly: a trace of MnO₄⁻ colours a whole beaker.",
-    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge, és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron a ligandum és a fém között lép át: az itteni ionokban a ligandumról, például egy oxidionról a fémre, egyes más komplexekben fordítva. Ez megengedett, és több százszor erősebb elnyelés: nyomnyi MnO₄⁻ egy egész főzőpoharat megfest."
+    "en": "Light can move an electron in an ion in two main ways. In a d–d transition it jumps between two d orbitals of the metal. In an ion with a centre of symmetry, such as [Cu(H₂O)₆]²⁺, the rules of quantum mechanics nearly forbid this (the Laporte rule), so the absorption is weak,[1] and a Cu²⁺ solution is a strong blue only when fairly concentrated. In a charge transfer the electron moves between a ligand and the metal: in the ions here from the ligand, such as an oxide ion, onto the metal, in some other complexes the other way. This is allowed and absorbs hundreds of times more strongly:[1] a trace of MnO₄⁻ colours a whole beaker.",
+    "hu": "A fény két fő módon mozdíthat el egy elektront egy ionban. A d–d átmenetben a fém két d-pályája között ugrik. Szimmetriaközépponttal rendelkező ionban, például a [Cu(H₂O)₆]²⁺-ban, ezt a kvantummechanika szabályai szinte tiltják (Laporte-szabály), ezért az elnyelés gyenge,[1] és a Cu²⁺-oldat csak elég töményen élénkkék. A töltésátvitelben az elektron a ligandum és a fém között lép át: az itteni ionokban a ligandumról, például egy oxidionról a fémre, egyes más komplexekben fordítva. Ez megengedett, és több százszor erősebb elnyelés:[1] nyomnyi MnO₄⁻ egy egész főzőpoharat megfest.",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Spectroscopy/Electronic_Spectroscopy/Selection_Rules_for_Electronic_Spectra_of_Transition_Metal_Complexes"
+    ]
    },
    {
     "h": "#manganese&view=aq&level=expert",
-    "en": "A second rule forbids the total spin to change as an electron jumps, so the electron may not flip its spin. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink. Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic), and light moves an electron from the hydroxide onto the iron.",
-    "hu": "Egy második szabály tiltja, hogy ugráskor megváltozzon a teljes spin, így az elektron nem fordíthatja meg a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín. A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata), és a fény a hidroxidionról visz át egy elektront a vasra."
+    "en": "A second rule forbids the total spin to change as an electron jumps, so the electron may not flip its spin. In Mn²⁺ each of the five d orbitals holds one electron, all with parallel spins (3d⁵, high spin). Any d–d jump would have to pair two electrons and so flip a spin, so every such absorption is forbidden twice over: Mn²⁺ is only a very pale pink.[1] Fe³⁺ is 3d⁵ too. Its yellow-brown comes from charge transfer: Fe³⁺ pulls so hard on its water molecules that some of them give up a proton, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (which is why iron(III) solutions are acidic),[2] and light moves an electron from the hydroxide onto the iron.",
+    "hu": "Egy második szabály tiltja, hogy ugráskor megváltozzon a teljes spin, így az elektron nem fordíthatja meg a spinjét. A Mn²⁺ öt d-pályáján egy-egy elektron ül, mind párhuzamos spinnel (3d⁵, nagy spinű). Bármely d–d ugráshoz két elektronnak párba kellene állnia, vagyis egy spinnek meg kellene fordulnia, így minden ilyen elnyelés kétszeresen tiltott: a Mn²⁺ csak nagyon halvány rózsaszín.[1] A Fe³⁺ is 3d⁵. Sárgásbarna színe töltésátvitelből ered: a Fe³⁺ olyan erősen vonzza a vízmolekuláit, hogy némelyikük protont ad le, [Fe(H₂O)₆]³⁺ ⇌ [Fe(H₂O)₅(OH)]²⁺ + H⁺ (ezért savas a vas(III)-sók oldata),[2] és a fény a hidroxidionról visz át egy elektront a vasra.",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Spectroscopy/Electronic_Spectroscopy/Selection_Rules_for_Electronic_Spectra_of_Transition_Metal_Complexes",
+     "https://chemguide.co.uk/inorganic/complexions/acidity.html"
+    ]
    },
    {
     "h": "#neodymium&view=aq&level=expert&ions=all",
-    "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound. Some colours look like mirror images around Gd³⁺, whose seven 4f electrons half-fill the subshell: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green, Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. There is something behind it, because n electrons and n missing electrons (holes) give the same set of terms. But their levels lie in a different order and at other distances, ³H₄ lowest in Pr³⁺ and ³H₆ in Tm³⁺, so the bands do not match, and part of the likeness is chance. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.",
-    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok. Néhány szín mintha tükrözné egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld, a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Van is mögötte valami, mert n elektron és n hiányzó elektron (lyuk) ugyanazokat a termeket adja. A szintjeik viszont más sorrendben és más távolságra vannak, a Pr³⁺-ban a ³H₄, a Tm³⁺-ban a ³H₆ a legalsó, ezért a sávok nem egyeznek, és a hasonlóság részben véletlen. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját."
+    "en": "In lanthanide ions the light moves an electron between 4f orbitals. These lie deep inside the atom, shielded by the filled 5s and 5p shells, so the ligands hardly touch them: the bands are narrow, weak and almost the same in every compound.[1] Some colours look like mirror images around Gd³⁺, whose seven 4f electrons half-fill the subshell: Pr³⁺ (4f²) and Tm³⁺ (4f¹²) are green,[2] Nd³⁺ (4f³) and Er³⁺ (4f¹¹) lilac and pink. There is something behind it, because n electrons and n missing electrons (holes) give the same set of terms. But their levels lie in a different order and at other distances, ³H₄ lowest in Pr³⁺ and ³H₆ in Tm³⁺,[3] so the bands do not match, and part of the likeness is chance. Glassblowers wear neodymium–praseodymium (didymium) glasses because a narrow band absorbs the glare of sodium's yellow.[4]",
+    "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok.[1] Néhány szín mintha tükrözné egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld,[2] a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Van is mögötte valami, mert n elektron és n hiányzó elektron (lyuk) ugyanazokat a termeket adja. A szintjeik viszont más sorrendben és más távolságra vannak, a Pr³⁺-ban a ³H₄, a Tm³⁺-ban a ³H₆ a legalsó,[3] ezért a sávok nem egyeznek, és a hasonlóság részben véletlen. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját.[4]",
+    "src": [
+     "https://chem.libretexts.org/Courses/Providence_College/CHM_331_Advanced_Analytical_Chemistry_1/09%3A_Applications_of_Ultraviolet-Visable_Molecular_Absorption_Spectrometry/9.02%3A_Absorbing_Species/9.2.04%3A_Electronic_Spectra_-_Ultraviolet_and_Visible_Spectroscopy_-_Lanthanides_and_Actinides",
+     "https://en.wikipedia.org/wiki/Lanthanide",
+     "https://srd.nist.gov/jpcrdreprint/1.3253147.pdf",
+     "https://www.chemistryworld.com/opinion/weiderts-and-tillyers-glasses-the-didymium-lens-story-part-2/4024037.article"
+    ]
    },
    {
     "h": "#uranium&view=aq&level=expert&ions=all",
-    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranyl salts and uranium glass glow bright green. The ion absorbs the ultraviolet, the excited electron falls back, and the energy comes out as visible light. This is photoluminescence, light made from absorbed light, often simply called fluorescence, unlike the radioluminescence of radon.",
-    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uranilsók és az uránüveg élénkzölden világítanak. Az ion elnyeli az ultraibolyát, a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fotolumineszcencia, elnyelt fényből keletkező fény, amelyet gyakran egyszerűen fluoreszcenciának hívnak, szemben a radon radiolumineszcenciájával."
+    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranium glass glows bright green,[1] and so do many uranyl salts. The ion absorbs the ultraviolet,[2] the excited electron falls back, and the energy comes out as visible light. This is photoluminescence, light made from absorbed light, often simply called fluorescence, unlike the radioluminescence of radon.",
+    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uránüveg élénkzölden világít,[1] és sok uranilsó is. Az ion elnyeli az ultraibolyát,[2] a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fotolumineszcencia, elnyelt fényből keletkező fény, amelyet gyakran egyszerűen fluoreszcenciának hívnak, szemben a radon radiolumineszcenciájával.",
+    "src": [
+     "https://www.epa.gov/node/214529",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811152"
+    ]
    },
    {
     "h": "#gold&view=rel&level=expert",
-    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band (in a metal the orbitals of all the atoms merge into such bands of energy). In silver this takes about 4 eV, ultraviolet light, so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up, so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish. This map shows how much the outermost s orbital shrinks across the table.",
-    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat (a fémben az összes atom pályái olvadnak össze ilyen energiasávokká). Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény, így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja, így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes. Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban."
+    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band (in a metal the orbitals of all the atoms merge into such bands of energy). In silver this takes about 4 eV, ultraviolet light,[1] so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up,[2] so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish.[1] This map shows how much the outermost s orbital shrinks across the table.",
+    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat (a fémben az összes atom pályái olvadnak össze ilyen energiasávokká). Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény,[1] így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja,[2] így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes.[1] Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban.",
+    "src": [
+     "https://arxiv.org/pdf/1906.06942",
+     "https://math.ucr.edu/home/baez/physics/Relativity/SR/gold_color.html"
+    ]
    }
   ],
   "qs": [
@@ -4598,52 +4682,82 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=aq&level=expert",
-    "en": "Around a metal ion in solution there are always neighbours. Molecules or ions that bind to it through a lone pair are called ligands, and the whole is a complex: [Cu(H₂O)₆]²⁺. Add ammonia, and it takes the place of water; the blue turns deep violet-blue. Alfred Werner worked out in 1893 that a metal binds a definite number of neighbouring atoms, often six or four, in fixed directions.",
-    "hu": "Az oldott fémion körül mindig vannak szomszédok. Ligandumnak hívjuk azt a molekulát vagy iont, amely nemkötő elektronpárjával kötődik hozzá, az egész pedig komplex: [Cu(H₂O)₆]²⁺. Ha ammóniát adsz hozzá, az a víz helyére lép, és a kék mély ibolyáskékre vált. Alfred Werner 1893-ban jött rá, hogy a fém meghatározott számú, gyakran hat vagy négy szomszédos atomot köt meg, megszabott irányokban."
+    "en": "Around a metal ion in solution there are always neighbours. Molecules or ions that bind to it through a lone pair are called ligands, and the whole is a complex: [Cu(H₂O)₆]²⁺. Add ammonia, and it takes the place of water; the blue turns deep violet-blue.[1] Alfred Werner worked out in 1893 that a metal binds a definite number of neighbouring atoms, often six or four, in fixed directions.[2]",
+    "hu": "Az oldott fémion körül mindig vannak szomszédok. Ligandumnak hívjuk azt a molekulát vagy iont, amely nemkötő elektronpárjával kötődik hozzá, az egész pedig komplex: [Cu(H₂O)₆]²⁺. Ha ammóniát adsz hozzá, az a víz helyére lép, és a kék mély ibolyáskékre vált.[1] Alfred Werner 1893-ban jött rá, hogy a fém meghatározott számú, gyakran hat vagy négy szomszédos atomot köt meg, megszabott irányokban.[2]",
+    "src": [
+     "https://chemguide.co.uk/inorganic/complexions/ligandexch.html",
+     "https://nobelprize.org/prizes/chemistry/1913/werner/biographical"
+    ]
    },
    {
     "h": "#iron&view=spin&level=expert&charge=2",
-    "en": "Put six ligands on the x, y and z axes: an octahedron. Two of the five 3d orbitals (e_g) point straight at them, three (t₂g) point in between. Electrons in the first two are repelled more, so the level splits in two, by the energy Δ. The model that explains this with charges alone is crystal field theory. In the panel choose a splitting and watch the six 3d electrons of Fe²⁺.",
-    "hu": "Tégy hat ligandumot az x, y és z tengelyre: ez az oktaéder. Az öt 3d pálya közül kettő (e_g) egyenesen feléjük mutat, három (t₂g) közéjük. Az előbbieken lévő elektronokat erősebb taszítás éri, ezért a szint kettéhasad, a különbség Δ. A modell, amely ezt pusztán töltésekkel magyarázza, a kristálytér-elmélet. A panelen válassz felhasadást, és figyeld az Fe²⁺ hat 3d elektronját.",
+    "en": "Put six ligands on the x, y and z axes: an octahedron. Two of the five 3d orbitals (e_g) point straight at them, three (t₂g) point in between. Electrons in the first two are repelled more, so the level splits in two, by the energy Δ.[1] The model that explains this with charges alone is crystal field theory. In the panel choose a splitting and watch the six 3d electrons of Fe²⁺.",
+    "hu": "Tégy hat ligandumot az x, y és z tengelyre: ez az oktaéder. Az öt 3d pálya közül kettő (e_g) egyenesen feléjük mutat, három (t₂g) közéjük. Az előbbieken lévő elektronokat erősebb taszítás éri, ezért a szint kettéhasad, a különbség Δ.[1] A modell, amely ezt pusztán töltésekkel magyarázza, a kristálytér-elmélet. A panelen válassz felhasadást, és figyeld az Fe²⁺ hat 3d elektronját.",
     "sec": "quantum",
-    "act": "#cfweak"
+    "act": "#cfweak",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+    ]
    },
    {
     "h": "#iron&view=spin&level=expert&charge=2",
-    "en": "With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻. The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
-    "hu": "Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻. Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
+    "en": "With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻.[1] The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
+    "hu": "Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻.[1] Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
     "sec": "quantum",
-    "act": "#cfstrong"
+    "act": "#cfstrong",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+    ]
    },
    {
     "h": "#cobalt&view=spin&level=expert&charge=3",
-    "en": "Which ligand splits how much? Measured from colours, the order is I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO, the spectrochemical series. A higher charge on the metal widens the gap too, and so does going down a group. So Co³⁺ is high spin with fluoride, [CoF₆]³⁻, but already low spin with ammonia. In an octahedron the choice exists only for four to seven d electrons: with fewer or more, both ways of filling give the same.",
-    "hu": "Melyik ligandum mekkora felhasadást okoz? A színekből mérve a sorrend I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO: ez a spektrokémiai sor. A fém nagyobb töltése is tágítja a rést, és a csoportban lefelé haladva is nő. A Co³⁺ ezért fluoridionnal nagy spinű, [CoF₆]³⁻, ammóniával viszont már kis spinű. Oktaéderben választás csak négy-hét d-elektronnál van: ha kevesebb vagy több, a kétféle betöltés ugyanazt adja.",
+    "en": "Which ligand splits how much? Measured from colours, the order is I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO, the spectrochemical series.[1] A higher charge on the metal widens the gap too, and so does going down a group.[2] So Co³⁺ is high spin with fluoride, [CoF₆]³⁻,[3] but already low spin with ammonia. In an octahedron the choice exists only for four to seven d electrons:[4] with fewer or more, both ways of filling give the same.",
+    "hu": "Melyik ligandum mekkora felhasadást okoz? A színekből mérve a sorrend I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO: ez a spektrokémiai sor.[1] A fém nagyobb töltése is tágítja a rést, és a csoportban lefelé haladva is nő.[2] A Co³⁺ ezért fluoridionnal nagy spinű, [CoF₆]³⁻,[3] ammóniával viszont már kis spinű. Oktaéderben választás csak négy-hét d-elektronnál van:[4] ha kevesebb vagy több, a kétféle betöltés ugyanazt adja.",
     "sec": "quantum",
-    "act": "#cfstrong"
+    "act": "#cfstrong",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Inorganic_Chemistry_(Wikibook)/05:_Coordination_Chemistry_and_Crystal_Field_Theory/5.04:_Spectrochemical_Series",
+     "https://chem.libretexts.org/Courses/Centre_College/CHE_332%3A_Inorganic_Chemistry/06%3A_Coordination_Chemistry-_Bonding/6.03%3A_Factors_That_Affect_Crystal_Field_Splitting",
+     "https://pubs.rsc.org/en/content/articlepdf/2020/dt/d0dt00993h",
+     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+    ]
    },
    {
     "h": "#iron&view=life&level=expert",
-    "en": "You breathe with such a switch. In haemoglobin an Fe²⁺ ion sits in a flat ring of four nitrogen atoms, with a fifth below. Without oxygen it is high spin and too large for the ring, so it stands a little out of it. When O₂ binds as the sixth ligand, the iron becomes low spin, shrinks and slips into the plane. This is the simple picture: measurements show that part of an electron passes to the O₂. Carbon monoxide binds to the same place far more strongly: that is why it is so poisonous.",
-    "hu": "Egy ilyen kapcsolóval lélegzel. A hemoglobinban egy Fe²⁺-ion ül egy lapos gyűrűben, négy nitrogénatom között, alatta az ötödikkel. Oxigén nélkül nagy spinű, és túl nagy a gyűrűhöz, ezért kissé kiáll belőle. Amikor hatodik ligandumként O₂ kötődik hozzá, a vas kis spinűvé válik, összemegy, és becsúszik a síkba. Ez az egyszerű kép: a mérések szerint az elektronfelhő egy része átkerül az O₂-re. A szén-monoxid ugyanide sokkal erősebben kötődik: ezért olyan mérgező."
+    "en": "You breathe with such a switch. In haemoglobin an Fe²⁺ ion sits in a flat ring of four nitrogen atoms, with a fifth below. Without oxygen it is high spin and stands a little out of the ring.[1] When O₂ binds as the sixth ligand, in the simple picture the iron becomes low spin, shrinks and slips into the plane.[1] How iron and O₂ really share the electrons has been debated for decades.[2] Carbon monoxide binds to the same place far more strongly:[3] that is why it is so poisonous.",
+    "hu": "Egy ilyen kapcsolóval lélegzel. A hemoglobinban egy Fe²⁺-ion ül egy lapos gyűrűben, négy nitrogénatom között, alatta az ötödikkel. Oxigén nélkül nagy spinű, és kissé kiáll a gyűrűből.[1] Amikor hatodik ligandumként O₂ kötődik hozzá, az egyszerű kép szerint a vas kis spinűvé válik, összemegy, és becsúszik a síkba.[1] Hogy a vas és az O₂ valójában hogyan osztozik az elektronokon, arról évtizedek óta vitatkoznak.[2] A szén-monoxid ugyanide sokkal erősebben kötődik:[3] ezért olyan mérgező.",
+    "src": [
+     "https://ubcoapps.elearning.ubc.ca/~wsmcneil/bio/O2transJS.htm",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6386657",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014120"
+    ]
    },
    {
     "h": "#platinum&view=ox&level=expert",
-    "en": "Six is not the only number. Many ions with eight d electrons, above all Pt²⁺, prefer four ligands in a flat square. Then the order counts: in [PtCl₂(NH₃)₂] the two chlorides can be neighbours (cis) or opposite each other (trans). The cis form, cisplatin, blocks the division of cells and has been a cancer drug since 1978; the trans form does not work. [CoCl₄]²⁻ and [Ni(CO)₄] are tetrahedra.",
-    "hu": "Nem a hat az egyetlen szám. Sok nyolc d-elektronos ion, mindenekelőtt a Pt²⁺, négy ligandumot szeret, lapos négyzetben. Ilyenkor a sorrend is számít: a [PtCl₂(NH₃)₂]-ben a két klorid lehet szomszédos (cisz) vagy szemben álló (transz). A cisz alak, a ciszplatin, gátolja a sejtek osztódását, és 1978 óta rákgyógyszer; a transz alak nem hatásos. A [CoCl₄]²⁻ és a [Ni(CO)₄] tetraéder.",
-    "sec": "oxid"
+    "en": "Six is not the only number. Many ions with eight d electrons, above all Pt²⁺, prefer four ligands in a flat square.[1] Then the order counts: in [PtCl₂(NH₃)₂] the two chlorides can be neighbours (cis) or opposite each other (trans). The cis form, cisplatin, blocks the division of cells and has been a cancer drug since 1978; the trans form does not work.[1] [CoCl₄]²⁻ and [Ni(CO)₄] are tetrahedra.",
+    "hu": "Nem a hat az egyetlen szám. Sok nyolc d-elektronos ion, mindenekelőtt a Pt²⁺, négy ligandumot szeret, lapos négyzetben.[1] Ilyenkor a sorrend is számít: a [PtCl₂(NH₃)₂]-ben a két klorid lehet szomszédos (cisz) vagy szemben álló (transz). A cisz alak, a ciszplatin, gátolja a sejtek osztódását, és 1978 óta rákgyógyszer; a transz alak nem hatásos.[1] A [CoCl₄]²⁻ és a [Ni(CO)₄] tetraéder.",
+    "sec": "oxid",
+    "src": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3999256"
+    ]
    },
    {
     "h": "#chromium&view=ox&level=expert",
-    "en": "Carbonyls and their relatives have a counting rule of their own. For main-group atoms chemists count to eight; around a transition metal they often count to 18, since s, p and d together hold 2 + 6 + 10. The panel shows chromium at oxidation state 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18. Like the octet rule it has limits: most coloured complexes with water, such as [Cu(H₂O)₆]²⁺, do not follow it.",
-    "hu": "A fém-karboniloknak és rokonaiknak saját számolási szabályuk van. A főcsoportbeli atomoknál nyolcig számolunk, egy átmenetifém körül gyakran 18-ig, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. A panel a 0 oxidációs számú krómot mutatja: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18. Az oktettszabályhoz hasonlóan ennek is vannak határai: a legtöbb színes, vízzel alkotott komplex, például a [Cu(H₂O)₆]²⁺, nem követi.",
+    "en": "Carbonyls and their relatives have a counting rule of their own. For main-group atoms chemists count to eight; around a transition metal they often count to 18, since s, p and d together hold 2 + 6 + 10. The panel shows chromium at oxidation state 0: in Cr(CO)₆, chromium's six valence electrons (3d⁵ 4s¹) and two from each of the six CO molecules make 18.[1] Like the octet rule it has limits:[1] most coloured complexes with water, such as [Cu(H₂O)₆]²⁺, do not follow it.",
+    "hu": "A fém-karboniloknak és rokonaiknak saját számolási szabályuk van. A főcsoportbeli atomoknál nyolcig számolunk, egy átmenetifém körül gyakran 18-ig, mert az s, a p és a d együtt 2 + 6 + 10 elektront fogad. A panel a 0 oxidációs számú krómot mutatja: a Cr(CO)₆-ban a króm hat vegyértékelektronjához (3d⁵ 4s¹) a hat CO-molekula 2-2 elektront ad, így összesen 18.[1] Az oktettszabályhoz hasonlóan ennek is vannak határai:[1] a legtöbb színes, vízzel alkotott komplex, például a [Cu(H₂O)₆]²⁺, nem követi.",
     "sec": "oxid",
-    "act": "#ox0"
+    "act": "#ox0",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Advanced_Inorganic_Chemistry_(Wikibook)/01%3A_Chapters/1.19%3A_Electron_Counting_and_the_18_Electron_Rule"
+    ]
    },
    {
     "h": "#nickel&view=aq&level=expert",
-    "en": "How far does the model go? Crystal field theory treats ligands as points of charge. Then CO, which is neutral, should hardly split the levels, yet it splits them the most. In reality metal and ligand orbitals overlap: the ligand gives electrons, and CO also takes some back from the metal, which lowers t₂g further. Ligand field theory adds this. The simple picture still predicts spins and trends well.",
-    "hu": "Meddig jó a modell? A kristálytér-elmélet a ligandumokat töltött pontoknak veszi. Eszerint a semleges CO alig hasítaná fel a szinteket, mégis az hasítja a legjobban. A valóságban a fém és a ligandum pályái átfednek: a ligandum elektront ad, a CO pedig vissza is vesz a fémtől, és ez tovább süllyeszti a t₂g-t. Ezt a ligandumtér-elmélet teszi hozzá. A spint és a tendenciákat az egyszerű kép is jól megjósolja."
+    "en": "How far does the model go? Crystal field theory treats ligands as points of charge. Then CO, which is neutral, should hardly split the levels, yet it splits them more than almost any other ligand. In reality metal and ligand orbitals overlap: the ligand gives electrons, and CO also takes some back from the metal, which lowers t₂g further.[1] Ligand field theory adds this. The simple picture still predicts spins and trends well.",
+    "hu": "Meddig jó a modell? A kristálytér-elmélet a ligandumokat töltött pontoknak veszi. Eszerint a semleges CO alig hasítaná fel a szinteket, mégis erősebben hasítja szinte minden más ligandumnál. A valóságban a fém és a ligandum pályái átfednek: a ligandum elektront ad, a CO pedig vissza is vesz a fémtől, és ez tovább süllyeszti a t₂g-t.[1] Ezt a ligandumtér-elmélet teszi hozzá. A spint és a tendenciákat az egyszerű kép is jól megjósolja.",
+    "src": [
+     "https://faculty.csbsju.edu/cschaller/Reactivity/coordchem/coordchem%20spectrochem.htm"
+    ]
    }
   ],
   "qs": [
@@ -4683,8 +4797,8 @@ window.TOURS=[
      "hu": "Mi történik a hemoglobin vasával, amikor az oxigén megkötődik?"
     },
     "a": {
-     "en": "It changes from high spin to low spin, becomes smaller and moves into the plane of the ring.",
-     "hu": "Nagy spinűből kis spinűvé válik, kisebb lesz, és becsúszik a gyűrű síkjába."
+     "en": "In the simple picture it changes from high spin to low spin, becomes smaller and moves into the plane of the ring.",
+     "hu": "Az egyszerű kép szerint nagy spinűből kis spinűvé válik, kisebb lesz, és becsúszik a gyűrű síkjába."
     }
    },
    {
@@ -4709,28 +4823,46 @@ window.TOURS=[
   "steps": [
    {
     "h": "#gold&view=rel&level=expert",
-    "en": "In a heavy atom the nucleus pulls so hard that the innermost electrons move at a large fraction of the speed of light. By Einstein's relativity they behave as if heavier, and the s orbitals shrink. The tiles show by how much the mean radius of the outermost s orbital shrinks compared with a calculation without relativity, both done for this page: about 14% for gold.",
-    "hu": "Egy nehéz atomban az atommag olyan erősen vonz, hogy a legbelső elektronok a fénysebesség jelentős részével mozognak. Einstein relativitáselmélete szerint úgy viselkednek, mintha nehezebbek lennének, és az s-pályák összehúzódnak. A csempék azt mutatják, mennyivel kisebb a legkülső s-pálya átlagos sugara, mint relativitás nélkül számolva, az oldal saját számítása szerint: az aranynál nagyjából 14%-kal."
+    "en": "In a heavy atom the nucleus pulls so hard that the innermost electrons move at a large fraction of the speed of light. By Einstein's relativity they behave as if heavier, and the s orbitals shrink.[1] The tiles show by how much the mean radius of the outermost s orbital shrinks compared with a calculation without relativity, both done for this page: about 14% for gold.",
+    "hu": "Egy nehéz atomban az atommag olyan erősen vonz, hogy a legbelső elektronok a fénysebesség jelentős részével mozognak. Einstein relativitáselmélete szerint úgy viselkednek, mintha nehezebbek lennének, és az s-pályák összehúzódnak.[1] A csempék azt mutatják, mennyivel kisebb a legkülső s-pálya átlagos sugara, mint relativitás nélkül számolva, az oldal saját számítása szerint: az aranynál nagyjából 14%-kal.",
+    "src": [
+     "https://link.springer.com/10.1007/BF03215471"
+    ]
    },
    {
     "h": "#silver&view=rel&level=expert",
-    "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In the metal the atomic levels spread into bands. In gold, relativity lifts the 5d band and pulls the 6s level down, so strong absorption starts at about 2.4 eV, near 520 nm, at the green-blue edge. Gold absorbs much of the blue and violet and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5%, and the same absorption needs more energy than violet light carries, so it lies in the ultraviolet; silver reflects visible light evenly and looks white.",
-    "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. A fémben az atomi energiaszintek sávokká szélesednek. Az aranyban a relativitás megemeli az 5d-sávot, és lejjebb húzza a 6s-szintet, így az erős elnyelés nagyjából 2,4 eV-nál, 520 nm körül, a zöld és a kék határán kezdődik. Az arany elnyeli a kék és az ibolya fény nagy részét, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az elnyelés az ibolyaszínű fénynél is több energiát igényel, vagyis az ultraibolyába esik; az ezüst egyenletesen veri vissza a látható fényt, ezért fehérnek látszik."
+    "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In the metal the atomic levels spread into bands. In gold, relativity lifts the 5d band and pulls the 6s level down,[1] so strong absorption starts at about 2.4 eV, near 520 nm, at the green-blue edge. Gold absorbs much of the blue and violet and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5%, and the same absorption needs more energy than violet light carries, so it lies in the ultraviolet;[2] silver reflects visible light evenly and looks white.",
+    "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. A fémben az atomi energiaszintek sávokká szélesednek. Az aranyban a relativitás megemeli az 5d-sávot, és lejjebb húzza a 6s-szintet,[1] így az erős elnyelés nagyjából 2,4 eV-nál, 520 nm körül, a zöld és a kék határán kezdődik. Az arany elnyeli a kék és az ibolya fény nagy részét, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az elnyelés az ibolyaszínű fénynél is több energiát igényel, vagyis az ultraibolyába esik;[2] az ezüst egyenletesen veri vissza a látható fényt, ezért fehérnek látszik.",
+    "src": [
+     "https://math.ucr.edu/home/baez/physics/Relativity/SR/gold_color.html",
+     "https://arxiv.org/pdf/1906.06942"
+    ]
    },
    {
     "h": "#copper&view=rel&level=expert",
-    "en": "Copper is reddish too, but not mainly because of relativity: its contraction is small. In copper the filled 3d band already lies close below the empty 4s states, even a little closer than in gold, so absorption starts at a lower energy: copper absorbs blue and much of the green and reflects red and orange. Gold reaches a similar gap only with the help of relativity; without it, gold would look much like silver.",
-    "hu": "A réz is vöröses, de főként nem a relativitás miatt: nála az összehúzódás kicsi. A rézben a betöltött 3d-sáv eleve közel van az üres 4s-állapotok alatt, még valamivel közelebb is, mint az aranyban, ezért az elnyelés kisebb energiánál kezdődik: a réz elnyeli a kéket és a zöld nagy részét, a vöröset és a narancsot pedig visszaveri. Az arany csak a relativitás segítségével jut hasonló résig; nélküle nagyjából olyan lenne, mint az ezüst."
+    "en": "Copper is reddish too, but not mainly because of relativity: its contraction is small. In copper the filled 3d band already lies close below the empty 4s states, even a little closer than in gold, so absorption starts at a lower energy:[1] copper absorbs blue and much of the green and reflects red and orange. Gold reaches a similar gap only with the help of relativity; without it, gold would look much like silver.[2]",
+    "hu": "A réz is vöröses, de főként nem a relativitás miatt: nála az összehúzódás kicsi. A rézben a betöltött 3d-sáv eleve közel van az üres 4s-állapotok alatt, még valamivel közelebb is, mint az aranyban, ezért az elnyelés kisebb energiánál kezdődik:[1] a réz elnyeli a kéket és a zöld nagy részét, a vöröset és a narancsot pedig visszaveri. Az arany csak a relativitás segítségével jut hasonló résig; nélküle nagyjából olyan lenne, mint az ezüst.[2]",
+    "src": [
+     "https://arxiv.org/pdf/1906.06942",
+     "https://math.ucr.edu/home/baez/physics/Relativity/SR/gold_color.html"
+    ]
    },
    {
     "h": "#mercury&view=rel&level=expert",
-    "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. Computer simulations published in 2013 and 2017 found that relativity lowers mercury's melting point by about 105 and 160 degrees: the size of the effect depends on the model, its direction does not. Mercury melts at −39 °C and is liquid at room temperature.",
-    "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-as és egy 2017-es számítógépes szimuláció szerint a relativitás nagyjából 105, illetve 160 fokkal csökkenti a higany olvadáspontját: a hatás nagysága a modelltől függ, az iránya nem. A higany −39 °C-on olvad, és szobahőmérsékleten folyékony."
+    "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. Computer simulations published in 2013 and 2017 found that relativity lowers mercury's melting point by about 105 and 160 degrees:[1,2] the size of the effect depends on the model, its direction does not. Mercury melts at −39 °C and is liquid at room temperature.",
+    "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-as és egy 2017-es számítógépes szimuláció szerint a relativitás nagyjából 105, illetve 160 fokkal csökkenti a higany olvadáspontját:[1,2] a hatás nagysága a modelltől függ, az iránya nem. A higany −39 °C-on olvad, és szobahőmérsékleten folyékony.",
+    "src": [
+     "https://doi.org/10.1002/anie.201302742",
+     "https://doi.org/10.1021/acs.jpclett.7b00354"
+    ]
    },
    {
     "h": "#view=rel&level=expert",
-    "en": "The effect grows roughly with the square of the atomic number. It is small in the first rows and large in the sixth and seventh: in row 6 it peaks at gold, and in row 7 it reaches 26% at copernicium.",
-    "hu": "A hatás nagyjából a rendszám négyzetével nő. Az első sorokban kicsi, a hatodikban és a hetedikben nagy: a 6. sorban az aranynál a legnagyobb, a 7. sorban a koperníciumnál eléri a 26%-ot."
+    "en": "The effect grows roughly with the square of the atomic number.[1] It is small in the first rows and large in the sixth and seventh: in row 6 it peaks at gold, and in row 7 it reaches 26% at copernicium.",
+    "hu": "A hatás nagyjából a rendszám négyzetével nő.[1] Az első sorokban kicsi, a hatodikban és a hetedikben nagy: a 6. sorban az aranynál a legnagyobb, a 7. sorban a koperníciumnál eléri a 26%-ot.",
+    "src": [
+     "https://link.springer.com/10.1007/BF03215471"
+    ]
    }
   ],
   "qs": [
