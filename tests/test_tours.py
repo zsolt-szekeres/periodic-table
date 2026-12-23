@@ -4,6 +4,19 @@ import re
 import pytest
 
 
+def running(page):
+    """The script a page that does not answer is busy with: the names and places of its innermost functions, or [] if it is idle."""
+    stack = []
+    c = page.context.new_cdp_session(page)
+    c.on('Debugger.paused', lambda ev: stack.extend(
+        f"{f['functionName'] or '?'} {f['url'].split('/')[-1][:30]}:{f['location']['lineNumber'] + 1}" for f in ev['callFrames'][:8]))
+    c.send('Debugger.enable')
+    c.send('Debugger.pause')
+    page.wait_for_timeout(2000)
+    c.detach()
+    return stack
+
+
 @pytest.mark.parametrize('lang', ['en', 'hu'])
 def test_every_tour_walks_through(open_page, lang):
     page = open_page('', lang)
@@ -24,7 +37,10 @@ def test_every_tour_walks_through(open_page, lang):
                 got = page.evaluate("[document.querySelector('#modes [data-m][aria-pressed=true]')?.dataset.m,location.hash]")
                 raise AssertionError(f"tour {i} {t['en']!r}, step {step['h']}: view {got}")
             assert page.inner_text('#tour p:not(.tn)') == re.sub(r'\[(\d+(?:,\d+)*)\]', lambda m: m[1].replace(',', ', '), step[lang]).replace('e_g', 'eg')
-            page.click('#tourN')
+            try:
+                page.click('#tourN')
+            except Exception as e:
+                raise AssertionError(f"tour {i} {t['en']!r}, step {step['h']}: no click in time; the page runs {running(page)}") from e
         assert len(t['qs']) >= 2
         for k in range(len(t['qs'])):
             page.click('#tour [data-a]')
