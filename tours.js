@@ -636,38 +636,62 @@ window.TOURS=[
    },
    {
     "h": "#view=year&year=1800",
-    "en": "By 1800 there were 33. Chemistry had become an experimental science: oxygen, hydrogen and nitrogen were found in the 1700s, and many metals were separated from their ores.",
-    "hu": "1800-ra már 33 volt. A kémia kísérleti tudománnyá vált: az oxigént, a hidrogént és a nitrogént az 1700-as években fedezték fel, és sok fémet választottak le az ércéből."
+    "en": "By 1800 there were 33. Chemistry had become an experimental science: oxygen, hydrogen and nitrogen were found in the 1700s,[1] and many metals were separated from their ores.",
+    "hu": "1800-ra már 33 volt. A kémia kísérleti tudománnyá vált: az oxigént, a hidrogént és a nitrogént az 1700-as években fedezték fel,[1] és sok fémet választottak le az ércéből.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Discovery_of_chemical_elements"
+    ]
    },
    {
     "h": "#view=year&year=1869",
-    "en": "In 1869, when Dmitri Mendeleev arranged the known elements into a table, there were 63. He left gaps where the pattern said an element should be, and predicted its properties. Gallium (1875) and germanium (1886) filled two of them.",
-    "hu": "1869-ben, amikor Dmitrij Mengyelejev táblázatba rendezte az ismert elemeket, 63 volt belőlük. Ahol a minta szerint egy elemnek kellett volna lennie, ott hézagot hagyott, és megjósolta a tulajdonságait. Ezek közül kettőt a gallium (1875) és a germánium (1886) töltött ki."
+    "en": "In 1869, when Dmitri Mendeleev arranged the known elements into a table, there were 63.[1] He left gaps where the pattern said an element should be, and predicted its properties. Gallium (1875) and germanium (1886) filled two of them.[1]",
+    "hu": "1869-ben, amikor Dmitrij Mengyelejev táblázatba rendezte az ismert elemeket, 63 volt belőlük.[1] Ahol a minta szerint egy elemnek kellett volna lennie, ott hézagot hagyott, és megjósolta a tulajdonságait. Ezek közül kettőt a gallium (1875) és a germánium (1886) töltött ki.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/History_of_the_periodic_table"
+    ]
    },
    {
     "h": "#view=year&year=1950",
-    "en": "By 1950 there were 98. Nuclear physics made it possible to create elements that hardly occur in nature, from technetium to californium.",
-    "hu": "1950-re 98 lett. A magfizika lehetővé tette olyan elemek előállítását, amelyek a természetben alig fordulnak elő, a technéciumtól a kaliforniumig."
+    "en": "By 1950 there were 98. Nuclear physics made it possible to create elements that hardly occur in nature, from technetium to californium.[1]",
+    "hu": "1950-re 98 lett. A magfizika lehetővé tette olyan elemek előállítását, amelyek a természetben alig fordulnak elő, a technéciumtól a kaliforniumig.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Discovery_of_chemical_elements"
+    ]
    },
    {
     "h": "#tellurium&view=story",
-    "en": "Two elements have Hungarian links. Tellurium was found in 1782 by Franz-Joseph Müller von Reichenstein (Müller Ferenc) in an ore from Transylvania, and independently by Pál Kitaibel in 1789. Hafnium was announced in 1923 by Dirk Coster and George de Hevesy (Hevesy György). In the story, scroll to the chapter Through history.",
-    "hu": "Két elemnek magyar vonatkozása van. A tellúrt 1782-ben Müller Ferenc (Franz-Joseph Müller von Reichenstein) találta meg egy erdélyi ércben, tőle függetlenül pedig Kitaibel Pál 1789-ben. A hafnium felfedezését 1923-ban Dirk Coster és Hevesy György jelentette be. A sztoriban görgess „A történelemben” fejezethez."
+    "en": "Two elements have Hungarian links. Tellurium was found in 1782 by Franz-Joseph Müller von Reichenstein (Müller Ferenc) in an ore from Transylvania, and independently by Pál Kitaibel in 1789.[1] Hafnium was announced in 1923 by Dirk Coster and George de Hevesy (Hevesy György).[2] In the story, scroll to the chapter Through history.",
+    "hu": "Két elemnek magyar vonatkozása van. A tellúrt 1782-ben Müller Ferenc (Franz-Joseph Müller von Reichenstein) találta meg egy erdélyi ércben, tőle függetlenül pedig Kitaibel Pál 1789-ben.[1] A hafnium felfedezését 1923-ban Dirk Coster és Hevesy György jelentette be.[2] A sztoriban görgess „A történelemben” fejezethez.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Tellurium",
+     "https://periodic-table.rsc.org/element/72/hafnium"
+    ]
    },
    {
     "h": "#view=year&year=2026",
-    "en": "Today all 118 places of the first seven rows are filled. The newest elements were made a few atoms at a time and named in 2016.",
-    "hu": "Ma az első hét sor mind a 118 helye betelt. A legújabb elemeket néhány atomonként állították elő, és 2016-ban kaptak nevet."
+    "en": "Today all 118 places of the first seven rows are filled. The newest elements were made a few atoms at a time and named in 2016.[1]",
+    "hu": "Ma az első hét sor mind a 118 helye betelt. A legújabb elemeket néhány atomonként állították elő, és 2016-ban kaptak nevet.[1]",
+    "src": [
+     "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+    ]
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium; in the USA, Berkeley Lab wants to make element 120 from titanium and californium.",
-    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra; az Egyesült Államokban a Berkeley Lab titánból és kaliforniumból szeretné előállítani a 120-ast."
+    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium;[1] in the USA, Berkeley Lab wants to make element 120 from titanium and californium.[2]",
+    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra;[1] az Egyesült Államokban a Berkeley Lab titánból és kaliforniumból szeretné előállítani a 120-ast.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Ununennium",
+     "https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/"
+    ]
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Why is it so hard? The calcium beam that made the last elements would need targets that cannot be made in usable amounts. With heavier beams, two nuclei very rarely join and stay together, so one atom can take years. Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
-    "hu": "Miért ilyen nehéz? A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani. Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak. A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni."
+    "en": "Why is it so hard? The calcium beam that made the last elements would need targets that cannot be made in usable amounts.[1] With heavier beams, two nuclei very rarely join and stay together, so one atom can take years.[2] Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
+    "hu": "Miért ilyen nehéz? A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani.[1] Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak.[2] A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Ununennium",
+     "https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/"
+    ]
    }
   ],
   "qs": [
@@ -724,34 +748,56 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&level=core",
-    "en": "About 2,400 years ago the Greek thinkers Leucippus and Democritus argued that matter cannot be cut up for ever: in the end you reach tiny pieces that cannot be divided, which they called atoms, from the Greek for uncuttable. It was a philosophical idea: more than two thousand years passed before chemists found ways to test ideas about atoms.",
-    "hu": "Nagyjából 2400 éve a görög Leukipposz és Démokritosz úgy érvelt, hogy az anyagot nem lehet a végtelenségig darabolni: végül olyan parányi részekhez jutunk, amelyek tovább nem oszthatók. Ezeket atomnak nevezték, a görög „oszthatatlan” szóból. Ez filozófiai elképzelés volt: több mint kétezer év telt el, mire a vegyészek kísérletekkel is vizsgálni tudták az atomokról alkotott elképzeléseket."
+    "en": "About 2,400 years ago the Greek thinkers Leucippus and Democritus argued that matter cannot be cut up for ever: in the end you reach tiny pieces that cannot be divided, which they called atoms, from the Greek for uncuttable.[1] It was a philosophical idea: more than two thousand years passed before chemists found ways to test ideas about atoms.",
+    "hu": "Nagyjából 2400 éve a görög Leukipposz és Démokritosz úgy érvelt, hogy az anyagot nem lehet a végtelenségig darabolni: végül olyan parányi részekhez jutunk, amelyek tovább nem oszthatók. Ezeket atomnak nevezték, a görög „oszthatatlan” szóból.[1] Ez filozófiai elképzelés volt: több mint kétezer év telt el, mire a vegyészek kísérletekkel is vizsgálni tudták az atomokról alkotott elképzeléseket.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory"
+    ]
    },
    {
     "h": "#view=mass&level=core",
-    "en": "In the early 1800s John Dalton turned the idea into chemistry. He thought that every element is made of its own kind of atom, all alike, and that atoms join in simple whole-number ratios to make compounds. He could not weigh a single atom, so he compared the masses in which elements combine and, with guessed formulas, worked out how heavy their atoms are compared with hydrogen. Today we know that atoms of one element can differ in mass (these are isotopes), and the scale is fixed by carbon-12 = 12. This view colours the elements by that relative atomic mass.",
-    "hu": "Az 1800-as évek elején John Dalton kémiai mérésekre alapozott atomelméletet alkotott ebből a gondolatból. Úgy vélte, hogy minden elem a saját fajta atomjaiból áll, ezek egyformák, és a vegyületekben egyszerű egész számú arányban kapcsolódnak. Egyetlen atomot nem tudott lemérni, ezért összehasonlította, milyen tömegarányban egyesülnek az elemek, és feltételezett képletek segítségével megbecsülte, hányszor nehezebbek az atomjaik a hidrogénénél. Ma már tudjuk, hogy egy elem atomjai eltérő tömegűek is lehetnek (ezek az izotópok), a skálát pedig a szén-12 = 12 rögzíti. Ez a nézet a relatív atomtömeg szerint színezi az elemeket."
+    "en": "In the early 1800s John Dalton turned the idea into chemistry. He thought that every element is made of its own kind of atom, all alike, and that atoms join in simple whole-number ratios to make compounds.[1] He could not weigh a single atom, so he compared the masses in which elements combine and, with guessed formulas, worked out how heavy their atoms are compared with hydrogen.[2] Today we know that atoms of one element can differ in mass (these are isotopes),[3] and the scale is fixed by carbon-12 = 12. This view colours the elements by that relative atomic mass.",
+    "hu": "Az 1800-as évek elején John Dalton kémiai mérésekre alapozott atomelméletet alkotott ebből a gondolatból. Úgy vélte, hogy minden elem a saját fajta atomjaiból áll, ezek egyformák, és a vegyületekben egyszerű egész számú arányban kapcsolódnak.[1] Egyetlen atomot nem tudott lemérni, ezért összehasonlította, milyen tömegarányban egyesülnek az elemek, és feltételezett képletek segítségével megbecsülte, hányszor nehezebbek az atomjaik a hidrogénénél.[2] Ma már tudjuk, hogy egy elem atomjai eltérő tömegűek is lehetnek (ezek az izotópok),[3] a skálát pedig a szén-12 = 12 rögzíti. Ez a nézet a relatív atomtömeg szerint színezi az elemeket.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory",
+     "https://web.lemoyne.edu/Giunta/classicalcs/daltonnote.html",
+     "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory"
+    ]
    },
    {
     "h": "#view=cat&level=core",
-    "en": "In 1897 J. J. Thomson found that atoms are not uncuttable after all: every kind of atom can give off the same tiny, negatively charged particle, the electron. Since atoms are neutral overall, he pictured the electrons sitting in a ball of spread-out positive charge, like raisins in a pudding.",
-    "hu": "1897-ben J. J. Thomson rájött, hogy az atom mégsem oszthatatlan: minden atomból ugyanaz a parányi, negatív töltésű részecske, az elektron léphet ki. Mivel az atom kifelé semleges, Thomson úgy képzelte, hogy az elektronok egy szétterülő pozitív töltésű gömbben ülnek, mint mazsolák a pudingban."
+    "en": "In 1897 J. J. Thomson found that atoms are not uncuttable after all: every kind of atom can give off the same tiny, negatively charged particle, the electron. Since atoms are neutral overall, he pictured the electrons sitting in a ball of spread-out positive charge, like raisins in a pudding.[1]",
+    "hu": "1897-ben J. J. Thomson rájött, hogy az atom mégsem oszthatatlan: minden atomból ugyanaz a parányi, negatív töltésű részecske, az elektron léphet ki. Mivel az atom kifelé semleges, Thomson úgy képzelte, hogy az elektronok egy szétterülő pozitív töltésű gömbben ülnek, mint mazsolák a pudingban.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory"
+    ]
    },
    {
     "h": "#gold&view=photo&level=core",
-    "en": "Around 1909, in Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden fired fast alpha particles, the positively charged nuclei of helium atoms, at a very thin gold foil. Almost all went straight through, but a few bounced back, as if they had hit something tiny and heavy. In 1911 Rutherford explained it: nearly all the mass and all the positive charge sit in a tiny nucleus, and the electrons move in the empty space around it. Today we know that a nucleus is ten thousand to a hundred thousand times narrower than its atom. Its positive particles are protons; in 1932 James Chadwick found the neutrons beside them.",
-    "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors alfa-részecskéket, vagyis pozitív töltésű héliumatommagokat lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna. Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, az elektronok pedig a körülötte lévő üres térben mozognak. Ma már tudjuk, hogy az atommag tízezerszer–százezerszer kisebb átmérőjű az atomnál. A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel."
+    "en": "Around 1909, in Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden fired fast alpha particles, the positively charged nuclei of helium atoms, at a very thin gold foil. Almost all went straight through, but a few bounced back, as if they had hit something tiny and heavy.[1] In 1911 Rutherford explained it: nearly all the mass and all the positive charge sit in a tiny nucleus, and the electrons move in the empty space around it. Today we know that a nucleus is ten thousand to a hundred thousand times narrower than its atom.[2] Its positive particles are protons; in 1932 James Chadwick found the neutrons beside them.[1]",
+    "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors alfa-részecskéket, vagyis pozitív töltésű héliumatommagokat lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna.[1] Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, az elektronok pedig a körülötte lévő üres térben mozognak. Ma már tudjuk, hogy az atommag tízezerszer–százezerszer kisebb átmérőjű az atomnál.[2] A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory",
+     "https://en.wikipedia.org/wiki/Atomic_nucleus"
+    ]
    },
    {
     "h": "#hydrogen&view=cat&level=core",
-    "en": "Why do the electrons not simply fall into the nucleus? In 1913 Niels Bohr proposed that an electron can only move on certain allowed paths, each with a fixed energy, and on them it loses no energy. Each path stands for a shell. When the electron jumps down to a lower path, it gives out light of exactly the energy difference; to jump up, it needs that much energy, from light of the right energy or from a collision. That is why glowing hydrogen gives off only certain sharp colours; in visible light we see just four strong lines. The drawing in the panel shows hydrogen's single electron on the first shell.",
-    "hu": "Miért nem zuhannak bele egyszerűen az elektronok az atommagba? Niels Bohr 1913-ban azt javasolta, hogy az elektron csak bizonyos megengedett pályákon mozoghat, mindegyiken meghatározott energiával, és ezeken nem veszít energiát. Minden pálya egy-egy héjnak felel meg. Ha az elektron alacsonyabb pályára ugrik, pontosan az energiakülönbségnek megfelelő fényt bocsát ki; magasabbra ugráshoz ennyi energia kell: az atom megfelelő energiájú fényt nyelhet el, vagy ütközéskor juthat hozzá. Ezért ad az izzó hidrogén csak bizonyos éles színeket; a látható tartományban mindössze négy erős vonalat látunk. A panel rajza a hidrogén egyetlen elektronját mutatja az első héjon.",
-    "sec": "atom"
+    "en": "Why do the electrons not simply fall into the nucleus? In 1913 Niels Bohr proposed that an electron can only move on certain allowed paths, each with a fixed energy, and on them it loses no energy. Each path stands for a shell. When the electron jumps down to a lower path, it gives out light of exactly the energy difference;[1] to jump up, it needs that much energy, from light of the right energy or from a collision. That is why glowing hydrogen gives off only certain sharp colours; in visible light we see just four strong lines.[2] The drawing in the panel shows hydrogen's single electron on the first shell.",
+    "hu": "Miért nem zuhannak bele egyszerűen az elektronok az atommagba? Niels Bohr 1913-ban azt javasolta, hogy az elektron csak bizonyos megengedett pályákon mozoghat, mindegyiken meghatározott energiával, és ezeken nem veszít energiát. Minden pálya egy-egy héjnak felel meg. Ha az elektron alacsonyabb pályára ugrik, pontosan az energiakülönbségnek megfelelő fényt bocsát ki;[1] magasabbra ugráshoz ennyi energia kell: az atom megfelelő energiájú fényt nyelhet el, vagy ütközéskor juthat hozzá. Ezért ad az izzó hidrogén csak bizonyos éles színeket; a látható tartományban mindössze négy erős vonalat látunk.[2] A panel rajza a hidrogén egyetlen elektronját mutatja az első héjon.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+     "https://en.wikipedia.org/wiki/Balmer_series"
+    ]
    },
    {
     "h": "#hydrogen&view=cat&level=core",
-    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron, and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Shells and subshells: how do we know?” shows how the shells were found to split; the orbitals themselves come in “Orbitals: the quantum atom”, at the advanced level.",
-    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól, és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról a haladó szintű „Atompályák: a kvantumos atom” túra szól."
+    "en": "Bohr's picture explains a lot, but not everything: it works well only for atoms and ions with a single electron,[1] and electrons are not little planets on fixed tracks. From 1925 quantum mechanics replaced the paths with orbitals. An orbital describes the electron's state; the cloud drawn from it shows where the electron is likely to be found. The tour “Shells and subshells: how do we know?” shows how the shells were found to split; the orbitals themselves come in “Orbitals: the quantum atom”, at the advanced level.",
+    "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól,[1] és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról a haladó szintű „Atompályák: a kvantumos atom” túra szól.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    ]
    }
   ],
   "qs": [
@@ -3214,48 +3260,81 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=look&t=298&level=core",
-    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow. Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint. Gold's colour is fully explained only at the expert level, in the tour on heavy atoms.",
-    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga. A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú. Az arany színét teljesen csak a profi szinten, a nehéz atomokról szóló túrában magyarázzuk meg."
+    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow.[1] Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint.[2] Gold's colour is fully explained only at the expert level, in the tour on heavy atoms.",
+    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga.[1] A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú.[2] Az arany színét teljesen csak a profi szinten, a nehéz atomokról szóló túrában magyarázzuk meg.",
+    "src": [
+     "https://www.webexhibits.org/causesofcolor/9.html",
+     "https://en.wikipedia.org/wiki/Osmium"
+    ]
    },
    {
     "h": "#bromine&view=look&t=298&level=core",
-    "en": "In nonmetals the electrons are held in bonds, and absorbing light lifts one of them to a higher energy level. Down the halogen group the molecules get larger and this step needs less energy, so the absorbed light moves from the violet end towards green, and the colour we see deepens: fluorine is pale yellow, chlorine yellow-green, bromine a red-brown liquid, and iodine violet-black crystals that give off violet vapour. Sulfur, another nonmetal, is bright yellow.",
-    "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell, ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga."
+    "en": "In nonmetals the electrons are held in bonds, and absorbing light lifts one of them to a higher energy level. Down the halogen group the molecules get larger and this step needs less energy,[1] so the absorbed light moves from the violet end towards green, and the colour we see deepens: fluorine is pale yellow, chlorine yellow-green, bromine a red-brown liquid, and iodine violet-black crystals that give off violet vapour. Sulfur, another nonmetal, is bright yellow.[2]",
+    "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell,[1] ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga.[2]",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens",
+     "https://en.wikipedia.org/wiki/Sulfur"
+    ]
    },
    {
     "h": "#oxygen&view=look&t=77&level=core",
-    "en": "Cooled to −196 °C, the temperature of liquid nitrogen, most gases become liquids or solids. Liquid nitrogen is as clear as water, but liquid oxygen is pale blue: pairs of O₂ molecules that collide in the liquid absorb some yellow and red light together, and we see the blue that is left. Fluorine is a bright yellow liquid. Frozen radon glows by its own radiation; the advanced tour “Light from heat and radiation” tells how.",
-    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk. A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról a haladó szintű „Fény hőből és sugárzásból” túra szól."
+    "en": "Cooled to −196 °C, the temperature of liquid nitrogen, most gases become liquids or solids. Liquid nitrogen is as clear as water, but liquid oxygen is pale blue: pairs of O₂ molecules that collide in the liquid absorb some yellow and red light together, and we see the blue that is left.[1] Fluorine is a bright yellow liquid. Frozen radon glows by its own radiation; the advanced tour “Light from heat and radiation” tells how.",
+    "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk.[1] A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról a haladó szintű „Fény hőből és sugárzásból” túra szól.",
+    "src": [
+     "https://thesis.caltech.edu/9567/"
+    ]
    },
    {
     "h": "#sulfur&view=look&t=480&level=core",
-    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows thousands of times thicker and turns dark red. Drag the temperature slider between 390 and 540 K to watch it.",
-    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék sok ezerszer sűrűbben folyó lesz, és sötétvörösre színeződik. Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld."
+    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows thousands of times thicker and turns dark red.[1] Drag the temperature slider between 390 and 540 K to watch it.",
+    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék sok ezerszer sűrűbben folyó lesz, és sötétvörösre színeződik.[1] Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Sulfur"
+    ]
    },
    {
     "h": "#sodium&view=flame&level=core",
-    "en": "In a flame it works the other way round: atoms give light out instead of absorbing it. The heat lifts an electron to a higher energy level; when it falls back, the atom sends out light of one exact energy, and so of one exact colour. Each element has its own set of these lines, so the colour of a flame can show which metal is in a sample. Sodium's yellow, at 589 nm, is so strong that a trace of sodium hides the other colours.",
-    "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában. A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt."
+    "en": "In a flame it works the other way round: atoms give light out instead of absorbing it. The heat lifts an electron to a higher energy level; when it falls back, the atom sends out light of one exact energy, and so of one exact colour. Each element has its own set of these lines, so the colour of a flame can show which metal is in a sample.[1] Sodium's yellow, at 589 nm, is so strong that a trace of sodium hides the other colours.[2]",
+    "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában.[1] A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt.[2]",
+    "src": [
+     "https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article",
+     "https://en.wikipedia.org/wiki/Flame_test"
+    ]
    },
    {
     "h": "#potassium&view=flame&level=core",
-    "en": "Potassium colours the flame lilac; through cobalt-blue glass, which holds back sodium's yellow, it can be seen even beside sodium. Lithium and strontium give crimson, calcium brick red, barium pale green, and copper green, or blue with chloride. Some of these colours come from small molecules formed in the flame, such as CaOH or CuCl, not from free atoms. Fireworks use the same chemistry: strontium for red, barium for green, sodium for yellow and copper for blue.",
-    "hu": "A kálium fakóibolyára festi a lángot; kobaltkék üvegen át, amely visszatartja a nátrium sárgáját, nátrium mellett is látható. A lítium és a stroncium kárminvörös, a kalcium téglavörös, a bárium fakózöld, a réz zöld, kloriddal kék lángot ad. E színek egy részét nem szabad atomok, hanem a lángban képződő kis molekulák, például a CaOH vagy a CuCl adják. A tűzijáték ugyanezt használja: vöröshöz stronciumot, zöldhöz báriumot, sárgához nátriumot, kékhez rezet."
+    "en": "Potassium colours the flame lilac; through cobalt-blue glass, which holds back sodium's yellow, it can be seen even beside sodium.[1] Lithium and strontium give crimson, calcium brick red, barium pale green, and copper green, or blue with chloride.[2] Some of these colours come from small molecules formed in the flame, such as CaOH or CuCl, not from free atoms. Fireworks use the same chemistry: strontium for red, barium for green, sodium for yellow and copper for blue.",
+    "hu": "A kálium fakóibolyára festi a lángot; kobaltkék üvegen át, amely visszatartja a nátrium sárgáját, nátrium mellett is látható.[1] A lítium és a stroncium kárminvörös, a kalcium téglavörös, a bárium fakózöld, a réz zöld, kloriddal kék lángot ad.[2] E színek egy részét nem szabad atomok, hanem a lángban képződő kis molekulák, például a CaOH vagy a CuCl adják. A tűzijáték ugyanezt használja: vöröshöz stronciumot, zöldhöz báriumot, sárgához nátriumot, kékhez rezet.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Flame_test",
+     "https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article"
+    ]
    },
    {
     "h": "#copper&view=aq&level=core",
-    "en": "In water we are back to absorbed light. Copper(II) ions absorb the orange and red part of white light, so copper(II) sulfate solution looks blue. Many ions of the transition metals are coloured, while the ions of the main groups, such as Na⁺, Mg²⁺, Al³⁺ and Cl⁻, are colourless. The reason lies in their inner electrons; the advanced tour “Colours of transition-metal ions” explains it.",
-    "hu": "Vízben ismét az elnyelt fény számít. A réz(II)-ionok a fehér fény narancs és vörös részét nyelik el, ezért a réz(II)-szulfát oldata kéknek látszik. Sok átmenetifém-ion színes, a főcsoportok ionjai, például a Na⁺, a Mg²⁺, az Al³⁺ és a Cl⁻ viszont színtelenek. Az ok a belső elektronjaikban rejlik; a haladó szintű „Az átmenetifémek ionjainak színe” túra magyarázza meg."
+    "en": "In water we are back to absorbed light. Copper(II) ions absorb the orange and red part of white light, so copper(II) sulfate solution looks blue.[1] Many ions of the transition metals are coloured, while the ions of the main groups, such as Na⁺, Mg²⁺, Al³⁺ and Cl⁻, are colourless.[1] The reason lies in their inner electrons; the advanced tour “Colours of transition-metal ions” explains it.",
+    "hu": "Vízben ismét az elnyelt fény számít. A réz(II)-ionok a fehér fény narancs és vörös részét nyelik el, ezért a réz(II)-szulfát oldata kéknek látszik.[1] Sok átmenetifém-ion színes, a főcsoportok ionjai, például a Na⁺, a Mg²⁺, az Al³⁺ és a Cl⁻ viszont színtelenek.[1] Az ok a belső elektronjaikban rejlik; a haladó szintű „Az átmenetifémek ionjainak színe” túra magyarázza meg.",
+    "src": [
+     "https://chemguide.co.uk/inorganic/complexions/colour.html"
+    ]
    },
    {
     "h": "#iron&view=aq&level=core",
-    "en": "The colour depends on the charge of the ion and on what surrounds it. Solutions of Fe²⁺ are pale green and those of Fe³⁺ usually yellow-brown, so a fresh iron(II) solution slowly turns yellow-brown in air, as oxygen takes an electron from each Fe²⁺. Co²⁺ is pink in water but turns blue in concentrated hydrochloric acid, where chloride ions take the place of water. Silica gel drying agent with a cobalt indicator shows a similar change: blue when dry, pink when it has taken up water.",
-    "hu": "A szín függ az ion töltésétől és attól is, mi veszi körül. A Fe²⁺ oldata fakózöld, a Fe³⁺-é többnyire sárgásbarna, ezért egy frissen készült vas(II)-oldat levegőn lassan sárgásbarnává válik, ahogy az oxigén egy-egy elektront vesz el a Fe²⁺-ionoktól. A Co²⁺ vízben rózsaszín, tömény sósavban viszont kék lesz, mert ott kloridionok lépnek a vízmolekulák helyére. A kobaltos jelzőanyagot tartalmazó szilikagél szárítószer hasonlóan változik: szárazon kék, vizet felvéve rózsaszín."
+    "en": "The colour depends on the charge of the ion and on what surrounds it. Solutions of Fe²⁺ are pale green and those of Fe³⁺ usually yellow-brown,[1] so a fresh iron(II) solution slowly turns yellow-brown in air, as oxygen takes an electron from each Fe²⁺. Co²⁺ is pink in water but turns blue in concentrated hydrochloric acid, where chloride ions take the place of water.[2] Silica gel drying agent with a cobalt indicator shows a similar change: blue when dry, pink when it has taken up water.[2]",
+    "hu": "A szín függ az ion töltésétől és attól is, mi veszi körül. A Fe²⁺ oldata fakózöld, a Fe³⁺-é többnyire sárgásbarna,[1] ezért egy frissen készült vas(II)-oldat levegőn lassan sárgásbarnává válik, ahogy az oxigén egy-egy elektront vesz el a Fe²⁺-ionoktól. A Co²⁺ vízben rózsaszín, tömény sósavban viszont kék lesz, mert ott kloridionok lépnek a vízmolekulák helyére.[2] A kobaltos jelzőanyagot tartalmazó szilikagél szárítószer hasonlóan változik: szárazon kék, vizet felvéve rózsaszín.[2]",
+    "src": [
+     "https://filestore.aqa.org.uk/resources/chemistry/AQA-7405-REACTIONS-OF-METAL-IONS.PDF",
+     "https://edu.rsc.org/experiments/the-equilibrium-between-two-coloured-cobalt-species/1.article"
+    ]
    },
    {
     "h": "#manganese&view=aq&level=core",
-    "en": "Ions made of several atoms can have strong colours too. Permanganate, MnO₄⁻, is deep purple: a few grains colour a whole beaker. Dichromate, Cr₂O₇²⁻, is orange and chromate, CrO₄²⁻, yellow; compounds of chromium(VI) are poisonous and cause cancer, so they are avoided in schools today.",
-    "hu": "Több atomból álló ionoknak is lehet erős színük. A permanganát, MnO₄⁻, mélylila: néhány szemcséje egy egész főzőpoharat megfest. A dikromát, Cr₂O₇²⁻, narancssárga, a kromát, CrO₄²⁻, sárga; a króm(VI) vegyületei mérgezők és rákkeltők, ezért az iskolákban ma már kerülik őket."
+    "en": "Ions made of several atoms can have strong colours too. Permanganate, MnO₄⁻, is deep purple: a few grains colour a whole beaker. Dichromate, Cr₂O₇²⁻, is orange and chromate, CrO₄²⁻, yellow;[1] compounds of chromium(VI) are poisonous and cause cancer,[2] so they are avoided in schools today.",
+    "hu": "Több atomból álló ionoknak is lehet erős színük. A permanganát, MnO₄⁻, mélylila: néhány szemcséje egy egész főzőpoharat megfest. A dikromát, Cr₂O₇²⁻, narancssárga, a kromát, CrO₄²⁻, sárga;[1] a króm(VI) vegyületei mérgezők és rákkeltők,[2] ezért az iskolákban ma már kerülik őket.",
+    "src": [
+     "https://chemguide.co.uk/inorganic/transition/chromium.html",
+     "https://www.niehs.nih.gov/health/topics/agents/hex-chromium"
+    ]
    }
   ],
   "qs": [
@@ -3419,43 +3498,75 @@ window.TOURS=[
   "steps": [
    {
     "h": "#strontium&view=year&year=1829&level=core",
-    "en": "Long before Mendeleev, chemists noticed patterns. In 1817 Johann Döbereiner compared calcium, strontium and barium (as their oxides) and found that the middle one has about the average weight of the other two. By 1829 he had described several such groups of three similar elements, triads: one was chlorine, bromine and iodine, where bromine's atomic weight is close to the mean of the other two. The slider shows how few elements were known then.",
-    "hu": "Jóval Mengyelejev előtt is észrevettek mintázatokat a vegyészek. Johann Döbereiner 1817-ben a kalcium, a stroncium és a bárium oxidjait összehasonlítva figyelt fel arra, hogy a középső tömege nagyjából a másik kettő átlaga. 1829-re több ilyen, három hasonló elemből álló csoportot, triádot írt le: az egyiket a klór, a bróm és a jód alkotta, ahol a bróm relatív atomtömege közel van a másik kettő átlagához. A csúszka mutatja, milyen kevés elemet ismertek akkor."
+    "en": "Long before Mendeleev, chemists noticed patterns. In 1817 Johann Döbereiner compared calcium, strontium and barium (as their oxides) and found that the middle one has about the average weight of the other two. By 1829 he had described several such groups of three similar elements, triads: one was chlorine, bromine and iodine, where bromine's atomic weight is close to the mean of the other two.[1] The slider shows how few elements were known then.",
+    "hu": "Jóval Mengyelejev előtt is észrevettek mintázatokat a vegyészek. Johann Döbereiner 1817-ben a kalcium, a stroncium és a bárium oxidjait összehasonlítva figyelt fel arra, hogy a középső tömege nagyjából a másik kettő átlaga. 1829-re több ilyen, három hasonló elemből álló csoportot, triádot írt le: az egyiket a klór, a bróm és a jód alkotta, ahol a bróm relatív atomtömege közel van a másik kettő átlagához.[1] A csúszka mutatja, milyen kevés elemet ismertek akkor.",
+    "src": [
+     "https://en.wikipedia.org/wiki/D%C3%B6bereiner%27s_triads"
+    ]
    },
    {
     "h": "#view=mass&level=core",
-    "en": "But what were the atomic weights? Chemists then could not weigh individual atoms, so they compared the masses that combine. That only works if you know the formula: is water HO or H₂O? In 1811 Amedeo Avogadro proposed that equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. Two volumes of hydrogen react with one of oxygen to give two of steam; with H₂ and O₂ molecules this means H₂O. Avogadro was mostly ignored, until Stanislao Cannizzaro's pamphlet, handed out at the first international chemistry congress in Karlsruhe in 1860, showed how his idea gives a consistent set of atomic weights; for metals, the heat needed to warm them (the rule of Dulong and Petit) helped. Both Lothar Meyer and Mendeleev were there.",
-    "hu": "De mekkorák voltak az atomtömegek? Akkoriban a vegyészek egyes atomokat még nem tudtak lemérni, ezért a kapcsolódó tömegeket hasonlították össze. Ez csak akkor működik, ha ismerjük a képletet: HO vagy H₂O a víz? Amedeo Avogadro 1811-ben azt javasolta, hogy azonos hőmérsékleten és nyomáson azonos térfogatú gázokban ugyanannyi molekula van. Két térfogatnyi hidrogén és egy térfogatnyi oxigén reakciójából két térfogatnyi vízgőz keletkezik; H₂- és O₂-molekulákkal ebből a víz képlete H₂O. Avogadróra alig figyeltek, amíg Stanislao Cannizzaro írása, amelyet az első nemzetközi kémiai kongresszuson, Karlsruhéban osztottak szét 1860-ban, meg nem mutatta, hogyan ad ez az ötlet egységes atomtömegeket; a fémeknél a melegítésükhöz szükséges hő (Dulong és Petit szabálya) segített. Lothar Meyer és Mengyelejev is ott volt."
+    "en": "But what were the atomic weights? Chemists then could not weigh individual atoms, so they compared the masses that combine. That only works if you know the formula: is water HO or H₂O? In 1811 Amedeo Avogadro proposed that equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. Two volumes of hydrogen react with one of oxygen to give two of steam; with H₂ and O₂ molecules this means H₂O. Avogadro was mostly ignored, until Stanislao Cannizzaro's pamphlet, handed out at the first international chemistry congress in Karlsruhe in 1860, showed how his idea gives a consistent set of atomic weights;[1] for metals, the heat needed to warm them (the rule of Dulong and Petit) helped. Both Lothar Meyer and Mendeleev were there.[2]",
+    "hu": "De mekkorák voltak az atomtömegek? Akkoriban a vegyészek egyes atomokat még nem tudtak lemérni, ezért a kapcsolódó tömegeket hasonlították össze. Ez csak akkor működik, ha ismerjük a képletet: HO vagy H₂O a víz? Amedeo Avogadro 1811-ben azt javasolta, hogy azonos hőmérsékleten és nyomáson azonos térfogatú gázokban ugyanannyi molekula van. Két térfogatnyi hidrogén és egy térfogatnyi oxigén reakciójából két térfogatnyi vízgőz keletkezik; H₂- és O₂-molekulákkal ebből a víz képlete H₂O. Avogadróra alig figyeltek, amíg Stanislao Cannizzaro írása, amelyet az első nemzetközi kémiai kongresszuson, Karlsruhéban osztottak szét 1860-ban, meg nem mutatta, hogyan ad ez az ötlet egységes atomtömegeket;[1] a fémeknél a melegítésükhöz szükséges hő (Dulong és Petit szabálya) segített. Lothar Meyer és Mengyelejev is ott volt.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Karlsruhe_Congress",
+     "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
+    ]
    },
    {
     "h": "#view=year&year=1865&level=core",
-    "en": "With reliable atomic weights the repetition became visible. In 1862 Alexandre-Émile Béguyer de Chancourtois wrote the elements in order on a spiral round a cylinder, his telluric screw, and similar elements lined up one above the other. In 1865 John Newlands noted that every eighth element often resembles the first, like the octaves in music. When he presented the idea in London in 1866, one listener asked whether he had tried alphabetical order, and the Chemical Society declined to publish his paper.",
-    "hu": "Megbízható atomtömegekkel láthatóvá vált az ismétlődés. 1862-ben Alexandre-Émile Béguyer de Chancourtois sorban egy henger köré tekeredő spirálra írta az elemeket, ez volt a „tellurikus csavar”, és a hasonló elemek egymás fölé kerültek. 1865-ben John Newlands észrevette, hogy a sorban minden nyolcadik elem gyakran hasonlít az elsőre, mint a zenei oktávok. Amikor 1866-ban Londonban előadta az ötletét, valaki megkérdezte, próbálkozott-e már az ábécérenddel, és a Kémiai Társaság nem közölte a dolgozatát."
+    "en": "With reliable atomic weights the repetition became visible. In 1862 Alexandre-Émile Béguyer de Chancourtois wrote the elements in order on a spiral round a cylinder, his telluric screw, and similar elements lined up one above the other.[1] In 1865 John Newlands noted that every eighth element often resembles the first, like the octaves in music. When he presented the idea in London in 1866, one listener asked whether he had tried alphabetical order, and the Chemical Society declined to publish his paper.[2]",
+    "hu": "Megbízható atomtömegekkel láthatóvá vált az ismétlődés. 1862-ben Alexandre-Émile Béguyer de Chancourtois sorban egy henger köré tekeredő spirálra írta az elemeket, ez volt a „tellurikus csavar”, és a hasonló elemek egymás fölé kerültek.[1] 1865-ben John Newlands észrevette, hogy a sorban minden nyolcadik elem gyakran hasonlít az elsőre, mint a zenei oktávok. Amikor 1866-ban Londonban előadta az ötletét, valaki megkérdezte, próbálkozott-e már az ábécérenddel, és a Kémiai Társaság nem közölte a dolgozatát.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/History_of_the_periodic_table",
+     "https://periodic-table.rsc.org/about"
+    ]
    },
    {
     "h": "#tellurium&view=year&year=1869&level=core",
-    "en": "In 1869 Dmitri Mendeleev put the elements in order of atomic weight and cut the list into pieces so that similar elements lined up (in his first table they ran across the page, with iodine next to bromine). He trusted the chemistry more than the numbers: he put tellurium before iodine although it seemed heavier, because iodine clearly belongs with chlorine and bromine. And where nothing fitted, he left a gap.",
-    "hu": "1869-ben Dmitrij Mengyelejev atomtömeg szerint sorba rendezte az elemeket, és úgy tördelte a listát, hogy a hasonló elemek egy vonalba kerüljenek (első táblázatában egy sorba, egymás mellé: a jód például a bróm mellé). Jobban bízott a kémiában, mint a számokban: a tellúrt a jód elé tette, pedig nehezebbnek látszott, mert a jód egyértelműen a klórhoz és a brómhoz tartozik. Ahol pedig semmi sem illett a helyre, ott üresen hagyta."
+    "en": "In 1869 Dmitri Mendeleev put the elements in order of atomic weight and cut the list into pieces so that similar elements lined up (in his first table they ran across the page, with iodine next to bromine). He trusted the chemistry more than the numbers: he put tellurium before iodine although it seemed heavier,[1] because iodine clearly belongs with chlorine and bromine. And where nothing fitted, he left a gap.",
+    "hu": "1869-ben Dmitrij Mengyelejev atomtömeg szerint sorba rendezte az elemeket, és úgy tördelte a listát, hogy a hasonló elemek egy vonalba kerüljenek (első táblázatában egy sorba, egymás mellé: a jód például a bróm mellé). Jobban bízott a kémiában, mint a számokban: a tellúrt a jód elé tette, pedig nehezebbnek látszott,[1] mert a jód egyértelműen a klórhoz és a brómhoz tartozik. Ahol pedig semmi sem illett a helyre, ott üresen hagyta.",
+    "src": [
+     "https://en.wikipedia.org/wiki/History_of_the_periodic_table"
+    ]
    },
    {
     "h": "#germanium&view=year&year=1886&level=core",
-    "en": "The gaps were predictions. Mendeleev described the missing elements eka-aluminium, eka-boron and eka-silicon, with their weights, densities and compounds. Gallium was found in 1875, scandium in 1879 and germanium in 1886, and they matched his descriptions closely. That convinced the chemists. Lothar Meyer had found the same order independently; his curve of atomic volumes, from 1870, is in the tour Atoms large and small.",
-    "hu": "Az üres helyek jóslatok voltak. Mengyelejev leírta a hiányzó eka-alumíniumot, eka-bórt és eka-szilíciumot, a tömegükkel, sűrűségükkel és vegyületeikkel együtt. A galliumot 1875-ben, a szkandiumot 1879-ben, a germániumot 1886-ban fedezték fel, és szorosan egyeztek a leírásaival. Ez győzte meg a vegyészeket. Lothar Meyer tőle függetlenül ugyanerre a sorrendre jutott; 1870-es atomtérfogat-görbéje a „Nagy és kicsi atomok” túrában szerepel."
+    "en": "The gaps were predictions. Mendeleev described the missing elements eka-aluminium, eka-boron and eka-silicon, with their weights, densities and compounds. Gallium was found in 1875, scandium in 1879 and germanium in 1886,[1] and they matched his descriptions closely.[2] That convinced the chemists. Lothar Meyer had found the same order independently; his curve of atomic volumes, from 1870,[3] is in the tour Atoms large and small.",
+    "hu": "Az üres helyek jóslatok voltak. Mengyelejev leírta a hiányzó eka-alumíniumot, eka-bórt és eka-szilíciumot, a tömegükkel, sűrűségükkel és vegyületeikkel együtt. A galliumot 1875-ben, a szkandiumot 1879-ben, a germániumot 1886-ban fedezték fel,[1] és szorosan egyeztek a leírásaival.[2] Ez győzte meg a vegyészeket. Lothar Meyer tőle függetlenül ugyanerre a sorrendre jutott; 1870-es atomtérfogat-görbéje[3] a „Nagy és kicsi atomok” túrában szerepel.",
+    "src": [
+     "https://en.wikipedia.org/wiki/History_of_the_periodic_table",
+     "https://chemed.chem.purdue.edu/genchem/history/mendeleeff.html",
+     "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
+    ]
    },
    {
     "h": "#argon&view=year&year=1898&level=core",
-    "en": "Some surprises did not fit any gap at all. In 1894 Lord Rayleigh and William Ramsay found argon in air. Helium had already been seen in sunlight in 1868; in 1895 Ramsay isolated it on Earth, and neon, krypton and xenon followed in 1898. They formed a whole new column, the noble gases, which slotted in neatly at the end of each row.",
-    "hu": "Néhány meglepetés egyik üres helyre sem illett. 1894-ben Lord Rayleigh és William Ramsay argont talált a levegőben. A héliumot már 1868-ban kimutatták a Nap színképében; Ramsay 1895-ben földi mintából is elkülönítette, a neont, a kriptont és a xenont pedig 1898-ban fedezték fel. Egy egész új oszlopot alkottak, a nemesgázokét, amely szépen beillett minden sor végére."
+    "en": "Some surprises did not fit any gap at all. In 1894 Lord Rayleigh and William Ramsay found argon in air.[1] Helium had already been seen in sunlight in 1868; in 1895 Ramsay isolated it on Earth, and neon, krypton and xenon followed in 1898.[2] They formed a whole new column, the noble gases, which slotted in neatly at the end of each row.",
+    "hu": "Néhány meglepetés egyik üres helyre sem illett. 1894-ben Lord Rayleigh és William Ramsay argont talált a levegőben.[1] A héliumot már 1868-ban kimutatták a Nap színképében; Ramsay 1895-ben földi mintából is elkülönítette, a neont, a kriptont és a xenont pedig 1898-ban fedezték fel.[2] Egy egész új oszlopot alkottak, a nemesgázokét, amely szépen beillett minden sor végére.",
+    "src": [
+     "https://www.nobelprize.org/prizes/chemistry/1904/ramsay/facts/",
+     "https://en.wikipedia.org/wiki/Noble_gas"
+    ]
    },
    {
     "h": "#cobalt&view=cat&level=core",
-    "en": "What does the order really count? In 1913–14 Henry Moseley compared the characteristic X-rays that different elements give off when hit by electrons. For the same kind of line, the square root of the frequency rose in nearly equal steps from element to element: the place in the table, the atomic number Z, is a real physical quantity. Today we know that Z counts the protons; the nucleus carries Z times the charge of one proton. It settled the swapped pairs (cobalt before nickel, argon before potassium, tellurium before iodine) and showed exactly which elements were still missing.",
-    "hu": "Mit számol valójában a sorrend? Henry Moseley 1913–14-ben különböző elemek jellegzetes röntgensugárzását hasonlította össze, amelyet elektronokkal bombázva bocsátanak ki. Az azonos típusú vonalak frekvenciájának négyzetgyöke elemről elemre közel egyenletes lépésekben nőtt: a táblázatbeli hely, a Z rendszám valódi fizikai mennyiség. Ma már tudjuk, hogy Z a protonok száma; az atommag töltése egy proton töltésének Z-szerese. Ez rendezte a felcserélt párokat (kobalt a nikkel előtt, argon a kálium előtt, tellúr a jód előtt), és pontosan megmutatta, mely elemek hiányoznak még."
+    "en": "What does the order really count? In 1913–14 Henry Moseley compared the characteristic X-rays that different elements give off when hit by electrons. For the same kind of line, the square root of the frequency rose in nearly equal steps from element to element: the place in the table, the atomic number Z, is a real physical quantity.[1] Today we know that Z counts the protons; the nucleus carries Z times the charge of one proton. It settled the swapped pairs (cobalt before nickel, argon before potassium, tellurium before iodine)[2] and showed exactly which elements were still missing.[3]",
+    "hu": "Mit számol valójában a sorrend? Henry Moseley 1913–14-ben különböző elemek jellegzetes röntgensugárzását hasonlította össze, amelyet elektronokkal bombázva bocsátanak ki. Az azonos típusú vonalak frekvenciájának négyzetgyöke elemről elemre közel egyenletes lépésekben nőtt: a táblázatbeli hely, a Z rendszám valódi fizikai mennyiség.[1] Ma már tudjuk, hogy Z a protonok száma; az atommag töltése egy proton töltésének Z-szerese. Ez rendezte a felcserélt párokat (kobalt a nikkel előtt, argon a kálium előtt, tellúr a jód előtt),[2] és pontosan megmutatta, mely elemek hiányoznak még.[3]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Moseley%27s_law",
+     "https://www.nist.gov/news-events/news/2024/02/henry-moseley-and-periodic-table-elements",
+     "https://en.wikipedia.org/wiki/Henry_Moseley"
+    ]
    },
    {
     "h": "#uranium&view=cat&level=core",
-    "en": "The last big change came in 1944–45. Glenn Seaborg proposed that actinium and the elements after it, from thorium and uranium to (as we now know) lawrencium, form a second series like the lanthanides, instead of sitting under hafnium and tungsten. That is why two rows stand below the table today. Since then new elements have filled the seventh row; its last four unnamed elements, numbers 113, 115, 117 and 118, got their names in 2016.",
-    "hu": "Az utolsó nagy változás 1944–45-ben jött. Glenn Seaborg azt javasolta, hogy az aktínium és az utána következő elemek, a tóriumtól és az urántól (mai tudásunk szerint) a laurenciumig, a lantanoidákhoz hasonló második sorozatot alkotnak, és nem a hafnium és a volfrám alatt a helyük. Ezért áll ma két sor a táblázat alatt. Azóta az új elemek feltöltötték a hetedik sort; utolsó négy, addig névtelen eleme, a 113-as, a 115-ös, a 117-es és a 118-as 2016-ban kapott nevet."
+    "en": "The last big change came in 1944–45. Glenn Seaborg proposed that actinium and the elements after it, from thorium and uranium to (as we now know) lawrencium, form a second series like the lanthanides, instead of sitting under hafnium and tungsten.[1] That is why two rows stand below the table today. Since then new elements have filled the seventh row; its last four unnamed elements, numbers 113, 115, 117 and 118, got their names in 2016.[2]",
+    "hu": "Az utolsó nagy változás 1944–45-ben jött. Glenn Seaborg azt javasolta, hogy az aktínium és az utána következő elemek, a tóriumtól és az urántól (mai tudásunk szerint) a laurenciumig, a lantanoidákhoz hasonló második sorozatot alkotnak, és nem a hafnium és a volfrám alatt a helyük.[1] Ezért áll ma két sor a táblázat alatt. Azóta az új elemek feltöltötték a hetedik sort; utolsó négy, addig névtelen eleme, a 113-as, a 115-ös, a 117-es és a 118-as 2016-ban kapott nevet.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Actinide_concept",
+     "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+    ]
    }
   ],
   "qs": [
@@ -5360,10 +5471,11 @@ window.TOURS=[
    },
    {
     "h": "#oganesson&view=nuc&level=expert&colour=halflife",
-    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms[1] (oganesson-295 may live longer, but its value is very uncertain). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.[1]",
-    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms[1] (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani.[1]",
+    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms[1] (oganesson-295 may live longer, but its value is very uncertain[2]). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.[1]",
+    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms[1] (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan[2]). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani.[1]",
     "src": [
-     "https://en.wikipedia.org/wiki/Island_of_stability"
+     "https://en.wikipedia.org/wiki/Island_of_stability",
+     "https://doi.org/10.1140/epja/i2016-16180-4"
     ]
    }
   ],
@@ -5421,53 +5533,89 @@ window.TOURS=[
   "steps": [
    {
     "h": "#gallium&view=mp&level=expert",
-    "en": "Every measured number is a best estimate with a margin around it, though a tile has no room to show the margin. This tour asks how wide the margins are and what causes them. Start with one of the best-known values here. Gallium melts at 29.7646 °C. The melt settles at that temperature so reliably that the International Temperature Scale of 1990 uses it as a fixed point: thermometers are checked against gallium, not the other way round.",
-    "hu": "Minden mért szám a legjobb becslés, amelyhez hibahatár tartozik, csak a csempén ez nem fér el. Ez a túra azt nézi meg, mekkorák ezek a hibahatárok, és mi okozza őket. Kezdjük az egyik legpontosabban ismert értékkel! A gallium 29,7646 °C-on olvad. Az olvadék olyan megbízhatóan áll be erre a hőmérsékletre, hogy az 1990-es Nemzetközi Hőmérsékleti Skála (ITS-90) rögzített pontként használja: a hőmérőket ellenőrzik a galliummal, nem pedig fordítva."
+    "en": "Every measured number is a best estimate with a margin around it, though a tile has no room to show the margin. This tour asks how wide the margins are and what causes them. Start with one of the best-known values here. Gallium melts at 29.7646 °C. The melt settles at that temperature so reliably that the International Temperature Scale of 1990 uses it as a fixed point:[1] thermometers are checked against gallium, not the other way round.",
+    "hu": "Minden mért szám a legjobb becslés, amelyhez hibahatár tartozik, csak a csempén ez nem fér el. Ez a túra azt nézi meg, mekkorák ezek a hibahatárok, és mi okozza őket. Kezdjük az egyik legpontosabban ismert értékkel! A gallium 29,7646 °C-on olvad. Az olvadék olyan megbízhatóan áll be erre a hőmérsékletre, hogy az 1990-es Nemzetközi Hőmérsékleti Skála (ITS-90) rögzített pontként használja:[1] a hőmérőket ellenőrzik a galliummal, nem pedig fordítva.",
+    "src": [
+     "https://tsapps.nist.gov/srmext/certificates/8174.pdf"
+    ]
    },
    {
     "h": "#gallium&view=bp&level=expert",
-    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, the value on this tile, and Zhang and co-workers (2011) 2673 K: a spread of almost 200 degrees, about 8%. JANAF's value is for 1 bar and not 1 atm, but that explains only about 3 degrees. The main cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high. We show the CRC value because the measured pressures point to about 2500 K.",
-    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t (ez áll a csempén), Zhang és munkatársai (2011) 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. A JANAF értéke 1 bar nyomásra szól, nem 1 atm-ra, de ez csak kb. 3 fokot magyaráz. A fő ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott. Azért a CRC értékét mutatjuk, mert a mért nyomásokból kb. 2500 K adódik."
+    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K,[1] the CRC Handbook 2502 K, the value on this tile, and Zhang and co-workers (2011) 2673 K:[2] a spread of almost 200 degrees, about 8%. JANAF's value is for 1 bar and not 1 atm, but that explains only about 3 degrees. The main cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high.[3] We show the CRC value because the measured pressures point to about 2500 K.",
+    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg,[1] a CRC-kézikönyv 2502 K-t (ez áll a csempén), Zhang és munkatársai (2011) 2673 K-t:[2] az eltérés majdnem 200 fok, nagyjából 8%. A JANAF értéke 1 bar nyomásra szól, nem 1 atm-ra, de ez csak kb. 3 fokot magyaráz. A fő ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott.[3] Azért a CRC értékét mutatjuk, mert a mért nyomásokból kb. 2500 K adódik.",
+    "src": [
+     "https://janaf.nist.gov/tables/Ga-001.html",
+     "https://doi.org/10.1021/je1011086",
+     "https://escholarship.org/content/qt5wb8r1r3/qt5wb8r1r3_noSplash_d11701ccc6a6865b5c2bc1e88c812b6f.pdf"
+    ]
    },
    {
     "h": "#tungsten&view=bp&level=expert",
-    "en": "Surely tungsten is better known? Its melting point is: 3687 K, with an uncertainty of only about 7 K, or 0.2%, although many tables still print 3695 K. Its boiling point is not: the CRC Handbook has 5828 K, Zhang and co-workers 6203 K, a gap of 375 degrees, wider than for gallium. No vessel stays solid at such temperatures, so this value too is worked out from measurements made far below. A number printed to four digits is not automatically known to four digits.",
-    "hu": "A volfrámot biztosan jobban ismerjük? Az olvadáspontját igen: 3687 K, mindössze kb. 7 K, vagyis 0,2% bizonytalansággal, bár sok táblázatban még 3695 K áll. A forráspontját nem: a CRC-kézikönyvben 5828 K, Zhang és munkatársainál 6203 K szerepel, a különbség 375 fok, nagyobb, mint a galliumnál. Ilyen hőmérsékleten semmilyen edény nem marad szilárd, ezért ezt az értéket is jóval hidegebben végzett mérésekből számolják ki. Attól, hogy egy számot négy jegyre írnak ki, még nem ismerjük négy jegyre."
+    "en": "Surely tungsten is better known? Its melting point is: 3687 K, with an uncertainty of only about 7 K, or 0.2%,[1] although many tables still print 3695 K. Its boiling point is not: the CRC Handbook has 5828 K, Zhang and co-workers 6203 K,[2] a gap of 375 degrees, wider than for gallium. No vessel stays solid at such temperatures, so this value too is worked out from measurements made far below. A number printed to four digits is not automatically known to four digits.",
+    "hu": "A volfrámot biztosan jobban ismerjük? Az olvadáspontját igen: 3687 K, mindössze kb. 7 K, vagyis 0,2% bizonytalansággal,[1] bár sok táblázatban még 3695 K áll. A forráspontját nem: a CRC-kézikönyvben 5828 K, Zhang és munkatársainál 6203 K szerepel,[2] a különbség 375 fok, nagyobb, mint a galliumnál. Ilyen hőmérsékleten semmilyen edény nem marad szilárd, ezért ezt az értéket is jóval hidegebben végzett mérésekből számolják ki. Attól, hogy egy számot négy jegyre írnak ki, még nem ismerjük négy jegyre.",
+    "src": [
+     "https://www.researchgate.net/publication/44062540_Recommended_Values_of_Temperature_on_the_International_Temperature_Scale_of_1990_for_a_Selected_Set_of_Secondary_Reference_Points",
+     "https://doi.org/10.1021/je1011086"
+    ]
    },
    {
     "h": "#plutonium&view=tc&level=expert",
-    "en": "Good tables state their margins. In the source of this view, the uncertainty is about 2% for silver, 15% for many lanthanides and 25% for plutonium; the striped tiles are rough estimates, good to about 50%. How well heat flows depends on the sample: impurities, tiny cracks and the direction of the crystal all count, and pure samples of radioactive metals are small and rare. So copper and gold (401 and 317) really differ, but praseodymium and samarium (12.5 and 13.3) may not.",
-    "hu": "A jó táblázatok a hibahatárt is megadják. Ennek a nézetnek a forrásában a bizonytalanság az ezüstnél kb. 2%, sok lantanoidánál 15%, a plutóniumnál 25%; a csíkos csempék durva becslések, ezek nagyjából 50%-ra jók. A hővezetés a mintától is függ: számít a szennyezés, az apró repedések és a kristály iránya, a radioaktív fémekből pedig kevés és kicsi a tiszta minta. A réz és az arany értéke (401 és 317) tehát valóban különbözik, a prazeodímiumé és a szamáriumé (12,5 és 13,3) viszont talán nem."
+    "en": "Good tables state their margins. In the source of this view, the uncertainty is about 2% for silver, 15% for many lanthanides and 25% for plutonium;[1] the striped tiles are rough estimates, good to about 50%. How well heat flows depends on the sample: impurities, tiny cracks and the direction of the crystal all count, and pure samples of radioactive metals are small and rare. So copper and gold (401 and 317) really differ, but praseodymium and samarium (12.5 and 13.3) may not.",
+    "hu": "A jó táblázatok a hibahatárt is megadják. Ennek a nézetnek a forrásában a bizonytalanság az ezüstnél kb. 2%, sok lantanoidánál 15%, a plutóniumnál 25%;[1] a csíkos csempék durva becslések, ezek nagyjából 50%-ra jók. A hővezetés a mintától is függ: számít a szennyezés, az apró repedések és a kristály iránya, a radioaktív fémekből pedig kevés és kicsi a tiszta minta. A réz és az arany értéke (401 és 317) tehát valóban különbözik, a prazeodímiumé és a szamáriumé (12,5 és 13,3) viszont talán nem.",
+    "src": [
+     "https://srd.nist.gov/jpcrdreprint/1.3253100.pdf"
+    ]
    },
    {
     "h": "#phosphorus&view=dens&level=expert",
-    "en": "Sometimes the question is which substance was measured. Even everyday allotropes leave gaps. The density of red phosphorus is quoted from about 2.2 to 2.34 g/cm³, because its structure depends on how it was made. Heat flows about 340 times better along the layers of well-ordered graphite than across them. For rhombic and monoclinic sulfur the melting points lie several degrees apart, and one form turns into the other during the measurement. For the thermal conductivity of grey tin we found no measured value at all. A number is complete only together with the form, the sample and the conditions.",
-    "hu": "Van, amikor az a kérdés, hogy melyik anyagot mérték meg. Még a hétköznapi allotrópoknál is maradnak hézagok. A vörösfoszfor sűrűségére kb. 2,2 és 2,34 g/cm³ közötti értékeket közölnek, mert a szerkezete attól függ, hogyan készült. A jól rendezett grafitban a hő a rétegek mentén nagyjából 340-szer jobban terjed, mint rájuk merőlegesen. A rombos és a monoklin kén olvadáspontja több fokkal eltér, és mérés közben az egyik átalakul a másikká. A szürke ón hővezetésére egyáltalán nem találtunk mért értéket. Egy szám csak a módosulattal, a mintával és a körülményekkel együtt teljes."
+    "en": "Sometimes the question is which substance was measured. Even everyday allotropes leave gaps. The density of red phosphorus is quoted from about 2.2 to 2.34 g/cm³, because its structure depends on how it was made. Heat flows about 340 times better along the layers of well-ordered graphite than across them.[1] For rhombic and monoclinic sulfur the melting points lie several degrees apart, and one form turns into the other during the measurement. For the thermal conductivity of grey tin we found no measured value at all. A number is complete only together with the form, the sample and the conditions.",
+    "hu": "Van, amikor az a kérdés, hogy melyik anyagot mérték meg. Még a hétköznapi allotrópoknál is maradnak hézagok. A vörösfoszfor sűrűségére kb. 2,2 és 2,34 g/cm³ közötti értékeket közölnek, mert a szerkezete attól függ, hogyan készült. A jól rendezett grafitban a hő a rétegek mentén nagyjából 340-szer jobban terjed, mint rájuk merőlegesen.[1] A rombos és a monoklin kén olvadáspontja több fokkal eltér, és mérés közben az egyik átalakul a másikká. A szürke ón hővezetésére egyáltalán nem találtunk mért értéket. Egy szám csak a módosulattal, a mintával és a körülményekkel együtt teljes.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Thermal_conductivities_of_the_elements"
+    ]
    },
    {
     "h": "#lithium&view=mass&level=expert",
-    "en": "Here the instruments are excellent, and nature itself varies. The mass of a single lithium isotope is known to about nine digits, yet the relative atomic mass of lithium is officially a range, 6.938 to 6.997, because the proportions of lithium-6 and lithium-7 differ from source to source. Lithium bought from a supplier may even have had part of its lithium-6 removed. A better balance would not narrow this range. Fluorine has only one natural isotope, so its value is known to a few parts in ten billion: 18.998403162.",
-    "hu": "Itt a műszerek kiválóak, maga a természet változatos. Egy-egy lítiumizotóp tömegét nagyjából kilenc jegyre ismerjük, a lítium relatív atomtömege mégis hivatalosan egy tartomány, 6,938–6,997, mert a lítium-6 és a lítium-7 aránya forrásonként változik. A kereskedelemben kapható lítiumból akár ki is vonhatták a lítium-6 egy részét. Ezt a tartományt pontosabb mérleg sem szűkítené. A fluornak csak egy természetes izotópja van, ezért az ő értékét néhány tízmilliárdod pontossággal ismerjük: 18,998403162."
+    "en": "Here the instruments are excellent, and the material itself varies. The mass of a single lithium isotope is known to about nine digits, yet the relative atomic mass of lithium is officially a range, 6.938 to 6.997. In natural samples the proportions of lithium-6 and lithium-7 differ little, and the value stays between about 6.939 and 6.944. The range is so wide because lithium on sale may have had part of its lithium-6 removed: that isotope is used in nuclear technology.[1] A better balance would not narrow this range. Fluorine has only one natural isotope, so its value is known to a few parts in ten billion: 18.998403162.[2]",
+    "hu": "Itt a műszerek kiválóak, maga az anyag változatos. Egy-egy lítiumizotóp tömegét nagyjából kilenc jegyre ismerjük, a lítium relatív atomtömege mégis hivatalosan egy tartomány, 6,938–6,997. A természetes mintákban a lítium-6 és a lítium-7 aránya csak kissé tér el, az érték nagyjából 6,939 és 6,944 között marad. A tartomány azért ilyen széles, mert a kereskedelemben kapható lítiumból kivonhatták a lítium-6 egy részét: ezt az izotópot a nukleáris technikában használják.[1] Ezt a tartományt pontosabb mérleg sem szűkítené. A fluornak csak egy természetes izotópja van, ezért az ő értékét néhány tízmilliárdod pontossággal ismerjük: 18,998403162.[2]",
+    "src": [
+     "https://ciaaw.org/lithium.htm",
+     "https://ciaaw.org/fluorine.htm"
+    ]
    },
    {
     "h": "#hydrogen&view=en&level=expert",
-    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here. Allen's scale, from the energies of the outer electrons, gives 2.30. Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or 3.06 when converted to Pauling's scale. None of these is a mistake. Compare values only within one scale.",
-    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt. Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad. Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), Pauling skálájára átszámolva 3,06. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!"
+    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here.[1] Allen's scale, from the energies of the outer electrons, gives 2.30.[1] Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or 3.06 when converted to Pauling's scale. None of these is a mistake. Compare values only within one scale.",
+    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt.[1] Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad.[1] Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), Pauling skálájára átszámolva 3,06. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!",
+    "src": [
+     "https://en.wikipedia.org/wiki/Electronegativity"
+    ]
    },
    {
     "h": "#radon&view=look&t=205&level=expert",
-    "en": "Some values are old because the substance fights back. What we know of liquid and solid radon goes back mostly to about 1909, when Whytlaw-Gray and Ramsay worked with roughly 0.1 mm³ of the gas, about a microgram. They described a clear liquid that glowed and a solid whose glow turned from yellow to orange-red on cooling. Half of any sample is gone in 3.8 days. One gram with its decay products would give off about 20 kilowatts by our estimate, enough to boil itself away, and their gamma rays would soon ruin a nearby camera. So the density of the liquid is quoted as 4.4 or as 5.7 g/cm³, and the crystal structure is only predicted.",
-    "hu": "Van olyan érték, amely azért régi, mert maga az anyag áll ellen. Amit a folyékony és a szilárd radonról tudunk, többnyire 1909 körülről való: Whytlaw-Gray és Ramsay nagyjából 0,1 mm³ gázzal, körülbelül egy mikrogrammal dolgozott. Átlátszó, világító folyadékot írtak le, és szilárd anyagot, amelynek fénye hűtéskor sárgából narancsvörösbe váltott. A radon fele 3,8 nap alatt elbomlik. Egy gramm a bomlástermékeivel együtt becslésünk szerint kb. 20 kilowattot adna le, ettől elforrna, a gamma-sugárzás pedig hamar tönkretenné a közeli kamerát. A folyadék sűrűségére ezért 4,4 és 5,7 g/cm³ is olvasható, a kristályszerkezetét pedig csak számításból ismerjük."
+    "en": "Some values are old because the substance fights back. What we know of liquid and solid radon goes back mostly to about 1909, when Whytlaw-Gray and Ramsay worked with roughly 0.1 mm³ of the gas, about a microgram.[1] They described a clear liquid that glowed and a solid whose glow turned from yellow to orange-red on cooling. Half of any sample is gone in 3.8 days. One gram with its decay products would give off about 20 kilowatts by our estimate, enough to boil itself away, and their gamma rays would soon ruin a nearby camera. So the density of the liquid is quoted as 4.4[2] or as 5.7 g/cm³, and the crystal structure is only predicted.",
+    "hu": "Van olyan érték, amely azért régi, mert maga az anyag áll ellen. Amit a folyékony és a szilárd radonról tudunk, többnyire 1909 körülről való: Whytlaw-Gray és Ramsay nagyjából 0,1 mm³ gázzal, körülbelül egy mikrogrammal dolgozott.[1] Átlátszó, világító folyadékot írtak le, és szilárd anyagot, amelynek fénye hűtéskor sárgából narancsvörösbe váltott. A radon fele 3,8 nap alatt elbomlik. Egy gramm a bomlástermékeivel együtt becslésünk szerint kb. 20 kilowattot adna le, ettől elforrna, a gamma-sugárzás pedig hamar tönkretenné a közeli kamerát. A folyadék sűrűségére ezért 4,4[2] és 5,7 g/cm³ is olvasható, a kristályszerkezetét pedig csak számításból ismerjük.",
+    "src": [
+     "https://zenodo.org/records/1529110",
+     "https://en.wikipedia.org/wiki/Radon"
+    ]
    },
    {
     "h": "#lawrencium&view=ie&level=expert",
-    "en": "Rare does not always mean uncertain. A property of a single atom can be measured on single atoms. The ionisation energy of lawrencium was measured in 2015 with atoms that have a half-life of 27 seconds: 4.96 eV, good to about 0.08 eV, or 1.6%. For astatine, which no one has seen as a solid piece, lasers gave 9.31751 eV in 2013, with an uncertainty of only 0.00008 eV, about one part in a hundred thousand.",
-    "hu": "Ami ritka, az nem mindig bizonytalan. Egyetlen atom tulajdonságát egyes atomokon is meg lehet mérni. A laurencium ionizációs energiáját 2015-ben 27 másodperc felezési idejű atomokkal mérték meg: 4,96 eV, kb. 0,08 eV, vagyis 1,6% bizonytalansággal. Az asztáciumra, amelyet szilárd darabban még senki sem látott, lézerekkel 9,31751 eV-ot kaptak 2013-ban, mindössze 0,00008 eV, azaz nagyjából százezred rész bizonytalansággal."
+    "en": "Rare does not always mean uncertain. A property of a single atom can be measured on single atoms. The ionisation energy of lawrencium was measured in 2015 with atoms that have a half-life of 27 seconds: 4.96 eV, good to about 0.08 eV, or 1.6%.[1] For astatine, which no one has seen as a solid piece, lasers gave 9.31751 eV in 2013, with an uncertainty of only 0.00008 eV, about one part in a hundred thousand.[2]",
+    "hu": "Ami ritka, az nem mindig bizonytalan. Egyetlen atom tulajdonságát egyes atomokon is meg lehet mérni. A laurencium ionizációs energiáját 2015-ben 27 másodperc felezési idejű atomokkal mérték meg: 4,96 eV, kb. 0,08 eV, vagyis 1,6% bizonytalansággal.[1] Az asztáciumra, amelyet szilárd darabban még senki sem látott, lézerekkel 9,31751 eV-ot kaptak 2013-ban, mindössze 0,00008 eV, azaz nagyjából százezred rész bizonytalansággal.[2]",
+    "src": [
+     "https://doi.org/10.1038/nature14342",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3674244"
+    ]
    },
    {
     "h": "#copernicium&view=state&t=298&level=expert",
-    "en": "A boiling point, a density or a colour is different: it belongs to a huge number of atoms together, and nobody has ever had that much copernicium. Its few atoms were led over gold, and from how firmly they stuck, a boiling point was estimated: 357 K, but anywhere from about 250 to 470 K fits. A computer simulation of 2019 gives a melting point of 283 ± 11 K and a boiling point of 340 ± 10 K, so a liquid at room temperature, but those small margins do not count what the method itself may miss. The experiment alone cannot tell, so this page shows the state as unknown. For the heaviest elements, the bulk properties in tables are estimates at best.",
-    "hu": "A forráspont, a sűrűség vagy a szín más: ezek rengeteg atom közös tulajdonságai, és ennyi koperníciuma még soha senkinek nem volt. Néhány atomját arany fölött vezették el, és abból, hogy milyen erősen tapadtak meg, megbecsülték a forráspontot: 357 K, de kb. 250 és 470 K között bármi belefér. Egy 2019-es számítógépes szimuláció 283 ± 11 K olvadáspontot és 340 ± 10 K forráspontot ad, vagyis szobahőmérsékleten folyadékot, de ezekben a szűk hibahatárokban nincs benne, amit maga a módszer hagy figyelmen kívül. A kísérlet egyedül nem dönti el, ezért az oldal ismeretlennek mutatja a halmazállapotot. A legnehezebb elemek táblázatokban álló anyagi tulajdonságai legfeljebb becslések."
+    "en": "A boiling point, a density or a colour is different: it belongs to a huge number of atoms together, and nobody has ever had that much copernicium. Its few atoms were led over gold, and from how firmly they stuck, a boiling point was estimated: 357 K, but anywhere from about 250 to 470 K fits.[1] A computer simulation of 2019 gives a melting point of 283 ± 11 K and a boiling point of 340 ± 10 K,[1] so a liquid at room temperature, but those small margins do not count what the method itself may miss. The experiment alone cannot tell, so this page shows the state as unknown. For the heaviest elements, the bulk properties in tables are estimates at best.",
+    "hu": "A forráspont, a sűrűség vagy a szín más: ezek rengeteg atom közös tulajdonságai, és ennyi koperníciuma még soha senkinek nem volt. Néhány atomját arany fölött vezették el, és abból, hogy milyen erősen tapadtak meg, megbecsülték a forráspontot: 357 K, de kb. 250 és 470 K között bármi belefér.[1] Egy 2019-es számítógépes szimuláció 283 ± 11 K olvadáspontot és 340 ± 10 K forráspontot ad,[1] vagyis szobahőmérsékleten folyadékot, de ezekben a szűk hibahatárokban nincs benne, amit maga a módszer hagy figyelmen kívül. A kísérlet egyedül nem dönti el, ezért az oldal ismeretlennek mutatja a halmazállapotot. A legnehezebb elemek táblázatokban álló anyagi tulajdonságai legfeljebb becslések.",
+    "src": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6916354/"
+    ]
    },
    {
     "h": "#view=bp&level=expert",
