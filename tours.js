@@ -385,23 +385,23 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=look&t=298",
-    "en": "Someone hands you a piece of metal without a label. What is it? Look first. Yellow means gold, reddish means copper. But the table shows the problem: most metals are silvery or grey. One property is rarely enough, so we collect several, like a detective collecting clues.",
-    "hu": "Valaki egy címke nélküli fémdarabot ad a kezedbe. Mi ez? Először nézd meg. Ha sárga, arany lehet, ha vöröses, réz. De a táblázatból látszik a baj: a legtöbb fém ezüstös vagy szürke. Egyetlen tulajdonság ritkán elég, ezért többet gyűjtünk, ahogy a nyomozó a nyomokat."
+    "en": "A teacher has hidden the labels of a few pure metals. Which is which? The tests are done; you read the results. Never touch, smell or test an unknown substance yourself. First, the look: yellow suggests gold, reddish suggests copper. But most metals are silvery or grey. One property is rarely enough, so we collect several, like a detective.",
+    "hu": "Egy tanár letakarta néhány tiszta fém címkéjét. Melyik melyik? A vizsgálatok készen vannak, te az eredményeket olvasod. Ismeretlen anyagot soha ne fogj meg, ne szagolj, és ne vizsgálj egyedül! Az első nyom a kinézet: ha sárga, arany lehet, ha vöröses, réz. De a legtöbb fém ezüstös vagy szürke. Egyetlen tulajdonság ritkán elég, ezért többet gyűjtünk, ahogy a nyomozó a nyomokat."
    },
    {
     "h": "#aluminium&view=dens",
-    "en": "Lift it. Pieces of the same size can have very different weights. A cube of aluminium 1 cm wide weighs 2.7 grams, one of iron almost 8, one of lead 11, one of gold 19. This is the density. Measure the mass, measure the volume, divide, and look for the number in this view.",
-    "hu": "Emeld meg. Az egyforma méretű darabok nagyon különböző súlyúak lehetnek. Egy 1 cm élű alumíniumkocka 2,7 gramm, a vasból készült majdnem 8, az ólom 11, az arany 19. Ez a sűrűség. Mérd meg a tömeget, mérd meg a térfogatot, oszd el, és keresd meg a számot ebben a nézetben."
+    "en": "The second clue is the weight. Pieces of the same size can have very different weights. A cube of aluminium 1 cm wide weighs 2.7 grams, one of iron almost 8, one of lead 11, one of gold 19. This is the density. Divide the measured mass by the volume, and look for the number in this view.",
+    "hu": "A második nyom a súly. Az egyforma méretű darabok nagyon különböző súlyúak lehetnek. Egy 1 cm élű alumíniumkocka 2,7 gramm, a vasból készült majdnem 8, az ólom 11, az arany 19. Ez a sűrűség. Oszd el a megmért tömeget a térfogattal, és keresd meg a számot ebben a nézetben."
    },
    {
     "h": "#carbon&view=mohs",
-    "en": "Scratch it. The harder material leaves a mark on the softer one. Your fingernail (about 2.5) scratches tin and lead, but not iron. Diamond scratches everything here. The Mohs scale puts materials in order in this way, from 1, very soft, to 10, diamond.",
-    "hu": "Karcold meg. A keményebb anyag nyomot hagy a puhábbon. A körmöd (kb. 2,5) megkarcolja az ónt és az ólmot, a vasat nem. A gyémánt itt mindent megkarcol. A Mohs-skála így állítja sorba az anyagokat, az 1-estől, a nagyon puhától a 10-esig, a gyémántig."
+    "en": "The third clue is the hardness. The harder material leaves a mark on the softer one. The Mohs scale puts materials in order in this way, from 1, very soft, to 10, diamond, which scratches everything here. A steel knife, at about 5.5, scratches copper and iron, but not chromium. You need not try it: the number is in the table.",
+    "hu": "A harmadik nyom a keménység. A keményebb anyag nyomot hagy a puhábbon. A Mohs-skála így állítja sorba az anyagokat, az 1-estől, a nagyon puhától a 10-esig, a gyémántig, amely itt mindent megkarcol. Az acélkés, kb. 5,5-del, megkarcolja a rezet és a vasat, a krómot viszont nem. Nem kell kipróbálnod: a szám ott van a táblázatban."
    },
    {
     "h": "#iron&view=mag",
-    "en": "Try a magnet. At room temperature it strongly attracts only three elements: iron, cobalt and nickel. That is how recycling plants pull steel cans out of the rubbish, while aluminium cans stay behind. A magnet does not tell you which of the three you have, but it rules out all the others.",
-    "hu": "Próbáld ki mágnessel. Szobahőmérsékleten csak három elemet vonz erősen: a vasat, a kobaltot és a nikkelt. Így válogatják ki a hulladékból az acéldobozokat, az alumíniumdobozok pedig ott maradnak. A mágnes nem mondja meg, melyik a három közül, de az összes többit kizárja."
+    "en": "The fourth clue comes from a magnet. At room temperature it strongly attracts only three pure elements: iron, cobalt and nickel. That is how recycling plants pull steel cans out of the rubbish, while aluminium cans stay behind. A magnet does not tell you which of the three you have, but it rules out all the others.",
+    "hu": "A negyedik nyomot a mágnes adja. Szobahőmérsékleten csak három tiszta elemet vonz erősen: a vasat, a kobaltot és a nikkelt. Így válogatják ki a hulladékból az acéldobozokat, az alumíniumdobozok pedig ott maradnak. A mágnes nem mondja meg, melyik a három közül, de az összes többit kizárja."
    },
    {
     "h": "#view=flame",
@@ -410,13 +410,13 @@ window.TOURS=[
    },
    {
     "h": "#mercury&view=haz",
-    "en": "One rule for every detective: never taste, sniff or touch an unknown substance. This view shows why. Mercury looks beautiful, but its vapour is poisonous and has no smell. Today instruments do the work: they shine light or X-rays on the sample and read off which elements are in it.",
-    "hu": "Minden nyomozónak szól: ismeretlen anyagot soha ne kóstolj, ne szagolj, ne fogj meg. Ez a nézet mutatja, miért. A higany szép, de a gőze mérgező, és nincs szaga. Ma műszerek végzik a munkát: fénnyel vagy röntgensugárral világítják meg a mintát, és leolvassák, milyen elemek vannak benne."
+    "en": "Remember the rule for every detective: never taste, sniff or touch an unknown substance. This view shows why. Mercury looks beautiful, but its vapour is poisonous and has no smell. Today instruments do the work: they shine light or X-rays on the sample and read off which elements are in it.",
+    "hu": "Ne feledd a nyomozók szabályát: ismeretlen anyagot soha ne kóstolj, ne szagolj, ne fogj meg. Ez a nézet mutatja, miért. A higany szép, de a gőze mérgező, és nincs szaga. Ma műszerek végzik a munkát: fénnyel vagy röntgensugárral világítják meg a mintát, és leolvassák, milyen elemek vannak benne."
    },
    {
     "h": "#view=dens",
-    "en": "Now put the clues together. A silvery metal, a magnet does not attract it, and a 10 cm³ piece weighs 27 grams. So 1 cm³ weighs 2.7 grams. Which one is it? Find the number in the table. Then try the puzzle “Mystery element”.",
-    "hu": "Most rakd össze a nyomokat. Ezüstös fém, a mágnes nem vonzza, és egy 10 cm³-es darabja 27 gramm. Tehát 1 cm³ belőle 2,7 gramm. Melyik ez? Keresd meg a számot a táblázatban. Aztán próbáld ki a „Rejtélyes elem” feladványt."
+    "en": "Now put the clues together. A pure, silvery metal, a magnet does not attract it, and a 10 cm³ piece weighs 27 grams. So 1 cm³ weighs 2.7 grams. Which one is it? Find the number in the table. Then try the puzzle “Mystery element”.",
+    "hu": "Most rakd össze a nyomokat. Tiszta, ezüstös fém, a mágnes nem vonzza, és egy 10 cm³-es darabja 27 gramm. Tehát 1 cm³ belőle 2,7 gramm. Melyik ez? Keresd meg a számot a táblázatban. Aztán próbáld ki a „Rejtélyes elem” feladványt."
    }
   ],
   "qs": [
@@ -442,8 +442,8 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "A magnet strongly attracts a piece of pure metal. Which three elements can it be?",
-     "hu": "Egy tiszta fémdarabot erősen vonz a mágnes. Melyik három elem lehet?"
+     "en": "At room temperature a magnet strongly attracts a piece of a pure element. Which three elements can it be?",
+     "hu": "Szobahőmérsékleten a mágnes erősen vonz egy tiszta elemből álló darabot. Melyik három elem lehet?"
     },
     "a": {
      "en": "Iron, cobalt or nickel.",
@@ -456,8 +456,8 @@ window.TOURS=[
      "hu": "Miért kell többnyire több tulajdonság?"
     },
     "a": {
-     "en": "Because many elements share a property: most metals are silvery, for example. Together the properties leave only one element.",
-     "hu": "Mert sok elemnek közös egy-egy tulajdonsága: a legtöbb fém például ezüstös. Együtt viszont már csak egyetlen elemre illenek."
+     "en": "Because many elements share a property: most metals are silvery, for example. Each further property rules out more of them, until often only one is left. An alloy or a coating can still mislead you.",
+     "hu": "Mert sok elemnek közös egy-egy tulajdonsága: a legtöbb fém például ezüstös. Minden további tulajdonság kizár közülük néhányat, míg gyakran csak egy marad. Egy ötvözet vagy egy bevonat azért így is megtéveszthet."
     }
    }
   ]
@@ -661,8 +661,8 @@ window.TOURS=[
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium; in the USA, Berkeley Lab has started trying titanium on californium for element 120.",
-    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra; az Egyesült Államokban a Berkeley Lab titánnal és kaliforniummal próbálkozik a 120-asért."
+    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium; in the USA, Berkeley Lab wants to make element 120 from titanium and californium.",
+    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra; az Egyesült Államokban a Berkeley Lab titánból és kaliforniumból szeretné előállítani a 120-ast."
    },
    {
     "h": "#oganesson&view=year&year=2026",
@@ -828,8 +828,8 @@ window.TOURS=[
    },
    {
     "h": "#view=scat&level=core&question=9",
-    "en": "How does the size change when an atom becomes an ion? Metals give up their outer electrons, often the whole outer shell, and shrink a lot: they lie below the dashed line. In many nonmetals the extra electron pushes the others away, and the electron cloud swells: they lie above it.",
-    "hu": "Hogyan változik a méret, ha az atomból ion lesz? A fémek leadják a külső elektronjaikat, gyakran az egész külső héjat, és jócskán összemennek: ezek a szaggatott vonal alatt vannak. Sok nemfémben a többletelektron taszítja a többit, és az elektronfelhő kitágul: ezek a vonal fölött vannak."
+    "en": "How does the size change when an atom becomes an ion? Metals give up their outer electrons, often the whole outer shell, and shrink a lot: they lie below the dashed line. In many nonmetals the extra electron pushes the others away, and the electron cloud swells: they lie above it. The two radii are measured in different ways, so look at the direction, not at the exact difference.",
+    "hu": "Hogyan változik a méret, ha az atomból ion lesz? A fémek leadják a külső elektronjaikat, gyakran az egész külső héjat, és jócskán összemennek: ezek a szaggatott vonal alatt vannak. Sok nemfémben a többletelektron taszítja a többit, és az elektronfelhő kitágul: ezek a vonal fölött vannak. A kétféle sugarat másképp mérik, ezért az irányt figyeld, ne a pontos különbséget."
    },
    {
     "h": "#iron&view=aq&level=core",
@@ -864,8 +864,8 @@ window.TOURS=[
      "hu": "Melyik nagyobb, a klóratom vagy a kloridion?"
     },
     "a": {
-     "en": "The chloride ion: 181 pm against 102 pm. The extra electron makes the electrons push each other apart.",
-     "hu": "A kloridion: 181 pm, szemben a 102 pm-rel. A plusz elektron miatt az elektronok jobban taszítják egymást."
+     "en": "The chloride ion: the extra electron makes the electrons push each other apart. The table gives 181 pm for the ion and 102 pm for the atom, but the two are measured in different ways, so the real growth is smaller than these numbers suggest.",
+     "hu": "A kloridion: a plusz elektron miatt az elektronok jobban taszítják egymást. A táblázatban az ion 181 pm, az atom 102 pm, de a kettőt másképp mérik, ezért a valódi növekedés kisebb, mint amennyit ezek a számok sugallnak."
     }
    },
    {
@@ -1018,8 +1018,8 @@ window.TOURS=[
    },
    {
     "h": "#view=ltype&level=core",
-    "en": "These bonds decide what a solid is like. In a metallic lattice shared electrons hold the atoms together. In diamond or silicon covalent bonds run through the whole crystal, so these are hard and melt at high temperatures. In iodine (I₂) or sulfur (S₈) the bonds are strong inside each molecule but weak between molecules, so they melt easily. The fourth type, the ionic lattice, needs two kinds of ions, so no pure element has one.",
-    "hu": "Ezek a kötések döntik el, milyen a szilárd anyag. A fémrácsban közös elektronok tartják össze az atomokat. A gyémántban vagy a szilíciumban kovalens kötések futnak végig az egész kristályon, ezért kemények, és magas hőmérsékleten olvadnak. A jódban (I₂) vagy a kénben (S₈) a molekulán belül erős a kötés, a molekulák között viszont gyenge az összetartás, ezért könnyen olvadnak. A negyedik típushoz, az ionrácshoz kétféle ion kell, ezért egyetlen tiszta elem sem alkot ilyet."
+    "en": "These bonds decide what a solid is like. In a metallic lattice shared electrons hold the atoms together. In diamond or silicon covalent bonds run through the whole crystal, so these are hard and withstand great heat: silicon melts only at 1414 °C, and carbon at ordinary pressure does not melt at all but turns into gas at an even higher temperature. In iodine (I₂) or sulfur (S₈) the bonds are strong inside each molecule but weak between molecules, so they melt easily. The fourth type, the ionic lattice, needs two kinds of ions, so no pure element has one.",
+    "hu": "Ezek a kötések döntik el, milyen a szilárd anyag. A fémrácsban közös elektronok tartják össze az atomokat. A gyémántban vagy a szilíciumban kovalens kötések futnak végig az egész kristályon, ezért kemények, és nagy hőt kibírnak: a szilícium csak 1414 °C-on olvad meg, a szén pedig normál nyomáson meg sem olvad, hanem még magasabb hőmérsékleten gázzá alakul. A jódban (I₂) vagy a kénben (S₈) a molekulán belül erős a kötés, a molekulák között viszont gyenge az összetartás, ezért könnyen olvadnak. A negyedik típushoz, az ionrácshoz kétféle ion kell, ezért egyetlen tiszta elem sem alkot ilyet."
    },
    {
     "h": "#fluorine&view=bond&level=core&with=hydrogen",
@@ -1447,13 +1447,13 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=rad&level=core",
-    "en": "An atom has no sharp edge, so its size is measured from its neighbours. The covalent radius is half the distance between two atoms joined by a single bond. Atoms shrink from left to right, because the nucleus gains protons and pulls the same shell closer, and they grow down a column, because each row adds a shell.",
-    "hu": "Az atomnak nincs éles széle, ezért a méretét a szomszédaihoz mérik. A kovalens sugár két, egyszeres kötéssel összekapcsolt atom távolságának a fele. Az atomok balról jobbra zsugorodnak, mert az atommagban nő a protonok száma, és közelebb húzza ugyanazt a héjat, lefelé egy oszlopban pedig nőnek, mert minden sor egy héjjal többet ad."
+    "en": "An atom has no sharp edge, so its size is measured from its neighbours. The covalent radius is half the distance between two atoms of the same element joined by a single bond. For different atoms, the two radii add up roughly to the length of the bond. Atoms shrink from left to right, because the nucleus gains protons and pulls the same shell closer, and they grow down a column, because each row adds a shell.",
+    "hu": "Az atomnak nincs éles széle, ezért a méretét a szomszédaihoz mérik. A kovalens sugár ugyanazon elem két, egyszeres kötéssel összekapcsolt atomja közötti távolság fele. Különböző atomoknál a két sugár összege nagyjából a kötés hossza. Az atomok balról jobbra zsugorodnak, mert az atommagban nő a protonok száma, és közelebb húzza ugyanazt a héjat, lefelé egy oszlopban pedig nőnek, mert minden sor egy héjjal többet ad."
    },
    {
     "h": "#caesium&view=rad&level=core",
-    "en": "So the largest atoms are at the bottom left: caesium (244 pm) and francium. The smallest is helium, at the top right, followed by hydrogen. One picometre (pm) is a billionth of a millimetre.",
-    "hu": "Ezért a legnagyobb atomok a bal alsó sarokban vannak: a cézium (244 pm) és a francium. A legkisebb a jobb felső sarokban álló hélium, utána a hidrogén. Egy pikométer (pm) a milliméter milliárdod része."
+    "en": "So on this scale the largest atoms are at the bottom left: caesium (244 pm) and francium. The smallest is helium, at the top right, followed by hydrogen. One picometre (pm) is a billionth of a millimetre.",
+    "hu": "Ezen a skálán ezért a legnagyobb atomok a bal alsó sarokban vannak: a cézium (244 pm) és a francium. A legkisebb a jobb felső sarokban álló hélium, utána a hidrogén. Egy pikométer (pm) a milliméter milliárdod része."
    },
    {
     "h": "#view=scat&level=core&question=2",
@@ -1753,8 +1753,8 @@ window.TOURS=[
    },
    {
     "h": "#copper&view=redox&level=core",
-    "en": "The reverse does not happen: copper stays unchanged in zinc sulfate. Compare the metals in pairs like this, and you can line them up. This is the activity series, shown in the panel: potassium, calcium, sodium, magnesium, aluminium, zinc, iron … copper, silver, gold. A metal gives electrons to the ions of those standing after it and so pushes them out of their dissolved salts.",
-    "hu": "Fordítva nem megy: a réz a cink-szulfát oldatában változatlan marad. Hasonlítsd össze így páronként a fémeket, és sorba állíthatod őket. Ez az aktivitási sor, a panel is mutatja: kálium, kalcium, nátrium, magnézium, alumínium, cink, vas … réz, ezüst, arany. A fém elektront ad az utána állók ionjainak, és így kiszorítja őket az oldott sóikból.",
+    "en": "The reverse does not happen: copper stays unchanged in zinc sulfate. Compare the metals in pairs like this, and you can line them up. This is the activity series, shown in the panel: potassium, calcium, sodium, magnesium, aluminium, zinc, iron … copper, silver, gold. A metal gives electrons to the ions of those standing after it and so pushes them out of their dissolved salts, as long as it does not react with the water first. Potassium, calcium and sodium do.",
+    "hu": "Fordítva nem megy: a réz a cink-szulfát oldatában változatlan marad. Hasonlítsd össze így páronként a fémeket, és sorba állíthatod őket. Ez az aktivitási sor, a panel is mutatja: kálium, kalcium, nátrium, magnézium, alumínium, cink, vas … réz, ezüst, arany. A fém elektront ad az utána állók ionjainak, és így kiszorítja őket az oldott sóikból, hacsak nem reagál előbb a vízzel. A kálium, a kalcium és a nátrium ilyen.",
     "sec": "redox"
    },
    {
@@ -2236,8 +2236,8 @@ window.TOURS=[
    },
    {
     "h": "#caesium&view=bond&with=fluorine&level=core",
-    "en": "What happens when the givers meet the takers? An alkali metal and a halogen fit well, one electron for one gap, so the simple salts are one to one: LiF, NaCl, KBr, CsI. They are built of ions and are usually colourless or white. Caesium and fluorine differ most in electronegativity among the elements of this map, so their bond is the most ionic on it. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: a compound can be quite unlike its elements.[1]",
-    "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén jól illik egymáshoz, egy elektron egy hiányhoz, ezért az egyszerű sók képlete egy az egyhez: LiF, NaCl, KBr, CsI. Ionokból állnak, és általában színtelenek vagy fehérek. A térkép elemei közül a cézium és a fluor elektronegativitása tér el legjobban, ezért itt az ő kötésük a legionosabb. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: egy vegyület nagyon más lehet, mint az elemei.[1]",
+    "en": "What happens when the givers meet the takers? An alkali metal and a halogen fit well, one electron for one gap, so the simple salts are one to one: LiF, NaCl, KBr, CsI. They are built of ions and are usually colourless or white. Caesium and fluorine stand at the two ends of the electronegativity scale, so their bond is among the most ionic on this map; only francium, whose value is an estimate, matches caesium. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: a compound can be quite unlike its elements.[1]",
+    "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén jól illik egymáshoz, egy elektron egy hiányhoz, ezért az egyszerű sók képlete egy az egyhez: LiF, NaCl, KBr, CsI. Ionokból állnak, és általában színtelenek vagy fehérek. A cézium és a fluor az elektronegativitási skála két végén áll, ezért a kötésük a térkép legionosabbjai közé tartozik; a céziummal csak a francium van egy szinten, amelynek az értéke becslés. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: egy vegyület nagyon más lehet, mint az elemei.[1]",
     "src": [
      "https://edu.rsc.org/exhibition-chemistry/the-reaction-between-sodium-and-chlorine/4015463.article"
     ],
@@ -2295,8 +2295,8 @@ window.TOURS=[
      "hu": "Miért hevesebbek az alkálifémek lefelé haladva, és miért gyengébbek a halogének?"
     },
     "a": {
-     "en": "Farther from the nucleus an electron is easier to lose, which helps the metals, but harder to take up, which hinders the halogens.",
-     "hu": "A magtól távolabb egy elektron könnyebben elveszíthető, ez a fémeknek kedvez, de nehezebben vehető fel, ez a halogéneket gátolja."
+     "en": "Farther from the nucleus an electron is easier to lose, which helps the metals, but harder to take up, which hinders the halogens. This is one important reason, not the only one: melting, for example, brings fresh metal to the water faster.",
+     "hu": "A magtól távolabb egy elektron könnyebben elveszíthető, ez a fémeknek kedvez, de nehezebben vehető fel, ez a halogéneket gátolja. Ez fontos ok, de nem az egyetlen: ha például a fém megolvad, gyorsabban ér friss felülete a vízhez."
     }
    },
    {
@@ -3863,8 +3863,8 @@ window.TOURS=[
    },
    {
     "h": "#iodine&view=vdw&level=higher",
-    "en": "How close do atoms come that are not bonded to each other? As far as their electron clouds allow: this distance gives the van der Waals radius. For iodine it is 204 pm, against a covalent radius of 139 pm. In solid iodine the two atoms of a molecule are close together and the molecules lie farther apart, held only by the weak forces, so iodine turns into violet vapour when gently warmed.",
-    "hu": "Milyen közel kerülnek egymáshoz a nem kötődő atomok? Addig, ameddig az elektronfelhőik engedik: ebből a távolságból adódik a Van der Waals-sugár. A jódé 204 pm, a kovalens sugara 139 pm. A szilárd jódban a molekula két atomja közel van egymáshoz, a molekulák viszont távolabb, és csak gyenge erők tartják össze őket, ezért a jód enyhe melegítésre ibolyaszínű gőzzé alakul."
+    "en": "How close do atoms come that are not bonded to each other? As far as their electron clouds allow: for two atoms of the same element, half of this distance is the van der Waals radius. For iodine it is 204 pm, against a covalent radius of 139 pm. In solid iodine the two atoms of a molecule are close together and the molecules lie farther apart, held only by the weak forces, so iodine turns into violet vapour when gently warmed.",
+    "hu": "Milyen közel kerülnek egymáshoz a nem kötődő atomok? Addig, ameddig az elektronfelhőik engedik: ugyanazon elem két atomjánál ennek a távolságnak a fele a Van der Waals-sugár. A jódé 204 pm, a kovalens sugara 139 pm. A szilárd jódban a molekula két atomja közel van egymáshoz, a molekulák viszont távolabb, és csak gyenge erők tartják össze őket, ezért a jód enyhe melegítésre ibolyaszínű gőzzé alakul."
    }
   ],
   "qs": [
@@ -3922,14 +3922,14 @@ window.TOURS=[
   "steps": [
    {
     "h": "#polonium&view=lat&level=higher",
-    "en": "In a crystal the atoms repeat one pattern in every direction. The smallest box that builds the whole crystal when stacked is the unit cell. The simplest has an atom at each corner of a cube. Every atom then touches six others, and touching spheres fill only 52% of the space. Such loose stacking is rare: polonium is the only element that has it at normal pressure. You can turn the lattice in the panel.",
-    "hu": "A kristályban az atomok minden irányban ugyanazt a mintát ismétlik. A legkisebb doboz, amelyből egymásra rakva az egész kristály felépül, az elemi cella. A legegyszerűbben egy kocka minden csúcsán ül egy atom. Ekkor minden atom hat másikat érint, és az egymást érintő gömbök a térnek csak 52%-át töltik ki. Az ilyen laza rendeződés ritka: normál nyomáson egyedül a polóniumé ilyen. A panelen elforgathatod a rácsot.",
+    "en": "In a crystal the atoms repeat one pattern in every direction. The unit cell is a box whose copies, stacked side by side, build the whole crystal. The simplest has an atom at each corner of a cube. Every atom then touches six others, and touching spheres fill only 52% of the space. Such loose stacking is rare: polonium is the only element that has it at normal pressure. You can turn the lattice in the panel.",
+    "hu": "A kristályban az atomok minden irányban ugyanazt a mintát ismétlik. Az elemi cella olyan doboz, amelynek egymás mellé rakott másolataiból az egész kristály felépül. A legegyszerűbben egy kocka minden csúcsán ül egy atom. Ekkor minden atom hat másikat érint, és az egymást érintő gömbök a térnek csak 52%-át töltik ki. Az ilyen laza rendeződés ritka: normál nyomáson egyedül a polóniumé ilyen. A panelen elforgathatod a rácsot.",
     "sec": "lattice"
    },
    {
     "h": "#iron&view=lat&level=higher",
-    "en": "Put one more atom in the middle of the cube, and you have the body-centred cubic lattice: eight neighbours, 68% of the space filled. Iron has it at room temperature, and so do the alkali metals, chromium and tungsten. How many atoms belong to one cell? A corner atom is shared by eight cells, so the eight corners make one atom, and the one in the middle makes two.",
-    "hu": "Tegyél még egy atomot a kocka közepére, és megvan a tércentrált köbös rács: nyolc szomszéd, 68%-os térkitöltés. Szobahőmérsékleten ilyen a vas, az alkálifémek, a króm és a volfrám is. Hány atom tartozik egy cellához? A csúcson ülő atomon nyolc cella osztozik, ezért a nyolc csúcs együtt egy atomot ad, a középsővel pedig kettő.",
+    "en": "Put one more atom in the middle of the cube, and you have the body-centred cubic lattice: eight neighbours, 68% of the space filled. Iron has it at room temperature, and so do the alkali metals, chromium and tungsten. How many atoms belong to one cell? A corner atom is shared by eight cells, so the eight corners make one atom, and the one in the middle makes two. A smaller, slanted box could also build this crystal, but the cube shows its symmetry best.",
+    "hu": "Tegyél még egy atomot a kocka közepére, és megvan a tércentrált köbös rács: nyolc szomszéd, 68%-os térkitöltés. Szobahőmérsékleten ilyen a vas, az alkálifémek, a króm és a volfrám is. Hány atom tartozik egy cellához? A csúcson ülő atomon nyolc cella osztozik, ezért a nyolc csúcs együtt egy atomot ad, a középsővel pedig kettő. Egy kisebb, ferde dobozból is fel lehetne építeni ezt a kristályt, de a kocka mutatja meg legjobban a szimmetriáját.",
     "sec": "lattice"
    },
    {
@@ -4125,8 +4125,8 @@ window.TOURS=[
    },
    {
     "h": "#silver&view=redox&level=higher&pair=copper",
-    "en": "The voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V. The half with the higher potential is always the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar.",
-    "hu": "Egy cella feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V. Mindig a nagyobb potenciálú fél a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent.",
+    "en": "The standard voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V. Here silver, with the higher potential, is the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar. In other solutions the potentials shift, and the half that is higher under the actual conditions is the cathode.",
+    "hu": "Egy cella standard feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V. Itt a nagyobb potenciálú ezüst a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent. Más töménységnél a potenciálok eltolódnak, és az a fél a katód, amelyiké a tényleges körülmények között nagyobb.",
     "sec": "redox"
    },
    {
@@ -4149,8 +4149,8 @@ window.TOURS=[
   "qs": [
    {
     "q": {
-     "en": "Which is the strongest reducing agent in water, and why is it not caesium?",
-     "hu": "Melyik a legerősebb redukálószer vízben, és miért nem a cézium?"
+     "en": "Which metal in this table is the strongest reducing agent in water, and why is it not caesium?",
+     "hu": "A táblázat fémei közül melyik a legerősebb redukálószer vízben, és miért nem a cézium?"
     },
     "a": {
      "en": "Lithium. Its tiny ion attracts water molecules so strongly that the hydration energy outweighs its higher ionisation energy.",
@@ -4361,8 +4361,8 @@ window.TOURS=[
    },
    {
     "h": "#uranium&view=nuc&level=higher",
-    "en": "The chart of nuclides is a map of all known nuclei: neutrons run across, protons up, and each square is one nucleus. The black squares (white in dark mode) are stable. A decay is a step on this map: α goes two down and two to the left, β⁻ one up and one to the left. Follow uranium-238 this way, and you zigzag down to lead-206. The expert tour “The periodic table of the nucleus” explains why the stable nuclei lie where they do.",
-    "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy atommag. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt a profi szintű „Az atommag periódusos rendszere” túra magyarázza meg."
+    "en": "The chart of nuclides is a map of the nuclei: neutrons run across, protons up, and each square is one kind of nucleus from the data set used here. The black squares (white in dark mode) are stable. A decay is a step on this map: α goes two down and two to the left, β⁻ one up and one to the left. Follow uranium-238 this way, and you zigzag down to lead-206. The expert tour “The periodic table of the nucleus” explains why the stable nuclei lie where they do.",
+    "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy fajta atommag az itt használt adatsorból. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt a profi szintű „Az atommag periódusos rendszere” túra magyarázza meg."
    },
    {
     "h": "#radon&view=iso&level=higher&isotope=222",
@@ -4434,15 +4434,15 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=exc&level=expert",
-    "en": "One configuration can give several levels. Carbon's 2s² 2p² has three: ³P at 0, ¹D at 1.26 and ¹S at 2.68 eV. Read such a term symbol like this: the letter gives the total orbital angular momentum L (S, P, D, F for 0, 1, 2, 3), and the number in front is 2S + 1, one more than twice the total spin. Two parallel spins give S = 1, so 3. The highest spin lies lowest: this is Hund's rule, measured.",
-    "hu": "Egyetlen elektronszerkezetnek több szintje is lehet. A szén 2s² 2p² szerkezetének három: ³P 0-nál, ¹D 1,26 és ¹S 2,68 eV-nál. Egy ilyen termszimbólumot így olvass: a betű a teljes pályaimpulzusmomentum, L (S, P, D, F a 0, 1, 2, 3 értékre), az elöl álló szám pedig 2S + 1, a teljes spin kétszeresénél eggyel több. Két párhuzamos spinre S = 1, a szám tehát 3. A legnagyobb spinű szint van legalul: ez a Hund-szabály, mérve.",
+    "en": "One configuration can give several states. Carbon's 2s² 2p² has three groups of them, called terms: ³P at 0, ¹D at 1.26 and ¹S at 2.68 eV. Read such a term symbol like this: the letter gives the total orbital angular momentum L (S, P, D, F for 0, 1, 2, 3), and the number in front is 2S + 1, one more than twice the total spin. Two parallel spins give S = 1, so 3. The highest spin lies lowest: this is Hund's rule, measured.",
+    "hu": "Egyetlen elektronszerkezethez több állapot is tartozhat. A szén 2s² 2p² szerkezetéhez három csoport, úgynevezett term tartozik: ³P 0-nál, ¹D 1,26 és ¹S 2,68 eV-nál. Egy ilyen termszimbólumot így olvass: a betű a teljes pályaimpulzusmomentum, L (S, P, D, F a 0, 1, 2, 3 értékre), az elöl álló szám pedig 2S + 1, a teljes spin kétszeresénél eggyel több. Két párhuzamos spinre S = 1, a szám tehát 3. A legnagyobb spinű term van legalul: ez a Hund-szabály, mérve.",
     "sec": "quantum",
     "act": "#ql1"
    },
    {
     "h": "#sodium&view=exc&level=expert",
-    "en": "The small number after the letter is J: orbital motion and spin combined. In sodium's 3p level they can add up in two ways, J = 1/2 and J = 3/2, and the two differ slightly in energy. This is spin–orbit coupling. So the yellow light is really two lines, at 589.0 and 589.6 nm. The splitting grows steeply with the nuclear charge; in lead it already influences the chemistry.",
-    "hu": "A betű utáni kis szám a J: a pályamozgás és a spin együtt. A nátrium 3p szintjén kétféleképpen adódhatnak össze, J = 1/2 és J = 3/2, és a kettő energiája kissé eltér. Ez a spin–pálya csatolás. A sárga fény tehát valójában két vonal, 589,0 és 589,6 nm-nél. A felhasadás a magtöltéssel meredeken nő; az ólomnál már a kémiát is befolyásolja.",
+    "en": "The small number after the letter is J: orbital motion and spin combined. In sodium's 3p level they can add up in two ways, J = 1/2 and J = 3/2, and the two differ slightly in energy. This is spin–orbit coupling. So the yellow light is really two lines, at 589.0 and 589.6 nm. Carbon's ³P splits as well, into J = 0, 1 and 2, spread over only 0.005 eV: its three terms make five levels. The splitting grows steeply with the nuclear charge; in lead it already influences the chemistry.",
+    "hu": "A betű utáni kis szám a J: a pályamozgás és a spin együtt. A nátrium 3p szintjén kétféleképpen adódhatnak össze, J = 1/2 és J = 3/2, és a kettő energiája kissé eltér. Ez a spin–pálya csatolás. A sárga fény tehát valójában két vonal, 589,0 és 589,6 nm-nél. A szén ³P termje is felhasad, J = 0, 1 és 2 szerint, mindössze 0,005 eV-on belül: a három termből így öt szint lesz. A felhasadás a magtöltéssel meredeken nő; az ólomnál már a kémiát is befolyásolja.",
     "sec": "quantum",
     "act": "#ql1"
    },
@@ -4483,8 +4483,8 @@ window.TOURS=[
      "hu": "Mit jelent a ³P?"
     },
     "a": {
-     "en": "P: L = 1. The 3 is 2S + 1, so the total spin is S = 1, two unpaired electrons with parallel spins.",
-     "hu": "P: L = 1. A 3 a 2S + 1, tehát a teljes spin S = 1: két párosítatlan elektron párhuzamos spinnel."
+     "en": "P: L = 1. The 3 is 2S + 1, so the total spin is S = 1. In carbon two unpaired electrons with parallel spins give it.",
+     "hu": "P: L = 1. A 3 a 2S + 1, tehát a teljes spin S = 1. A szénben ezt két párosítatlan elektron adja, párhuzamos spinnel."
     }
    },
    {
@@ -4617,7 +4617,7 @@ window.TOURS=[
    },
    {
     "h": "#cobalt&view=spin&level=expert&charge=3",
-    "en": "Which ligand splits how much? Measured from colours, the order is I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO, the spectrochemical series. A higher charge on the metal widens the gap too, and so does going down a group. So Co³⁺ is high spin only with fluoride, [CoF₆]³⁻; with ammonia it is low spin. The choice exists only for four to seven d electrons: with fewer or more, both ways of filling give the same.",
+    "en": "Which ligand splits how much? Measured from colours, the order is I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO, the spectrochemical series. A higher charge on the metal widens the gap too, and so does going down a group. So Co³⁺ is high spin with fluoride, [CoF₆]³⁻, but already low spin with ammonia. The choice exists only for four to seven d electrons: with fewer or more, both ways of filling give the same.",
     "hu": "Melyik ligandum mekkora felhasadást okoz? A színekből mérve a sorrend I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻ < CO: ez a spektrokémiai sor. A fém nagyobb töltése is tágítja a rést, és a csoportban lefelé haladva is nő. A Co³⁺ ezért fluoridionnal nagy spinű, [CoF₆]³⁻, ammóniával viszont már kis spinű. Választás csak négy-hét d-elektronnál van: ha kevesebb vagy több, a kétféle betöltés ugyanazt adja.",
     "sec": "quantum",
     "act": "#cfstrong"
@@ -4724,8 +4724,8 @@ window.TOURS=[
    },
    {
     "h": "#mercury&view=rel&level=expert",
-    "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. A computer simulation published in 2013 estimated that relativity lowers mercury's melting point by about 105 degrees. Mercury melts at −39 °C and is liquid at room temperature.",
-    "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-ban közölt számítógépes szimuláció szerint a relativitás nagyjából 105 fokkal csökkenti a higany olvadáspontját. A higany −39 °C-on olvad, és szobahőmérsékleten folyékony."
+    "en": "Mercury, gold's neighbour, has a full 6s pair that relativity has pulled in and holds very tightly. Its atoms hardly share these electrons, so the metallic bond between them is weak, almost as if mercury were a noble gas. Computer simulations published in 2013 and 2017 found that relativity lowers mercury's melting point by about 105 and 160 degrees: the size of the effect depends on the model, its direction does not. Mercury melts at −39 °C and is liquid at room temperature.",
+    "hu": "A higanynak, az arany szomszédjának telített 6s-elektronpárja van, amelyet a relativitás behúzott, és nagyon erősen tart. Atomjai alig osztoznak ezeken az elektronokon, ezért a köztük lévő fémes kötés gyenge, mintha a higany majdnem nemesgáz volna. Egy 2013-as és egy 2017-es számítógépes szimuláció szerint a relativitás nagyjából 105, illetve 160 fokkal csökkenti a higany olvadáspontját: a hatás nagysága a modelltől függ, az iránya nem. A higany −39 °C-on olvad, és szobahőmérsékleten folyékony."
    },
    {
     "h": "#view=rel&level=expert",
@@ -4760,8 +4760,8 @@ window.TOURS=[
      "hu": "A réz is vöröses. Az is a relativitás miatt van?"
     },
     "a": {
-     "en": "No. In copper the 3d and 4s levels are close anyway, so it absorbs green and blue light without any help from relativity.",
-     "hu": "Nem. A rézben a 3d- és a 4s-szint eleve közel van egymáshoz, ezért a relativitás segítsége nélkül is elnyeli a zöld és a kék fényt."
+     "en": "Not mainly. In copper the 3d and 4s levels are close anyway, so it absorbs green and blue light almost without help from relativity.",
+     "hu": "Főként nem. A rézben a 3d- és a 4s-szint eleve közel van egymáshoz, ezért szinte a relativitás segítsége nélkül is elnyeli a zöld és a kék fényt."
     }
    },
    {
@@ -4939,8 +4939,8 @@ window.TOURS=[
    },
    {
     "h": "#gallium&view=bp&level=expert",
-    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, the value on this tile, and Zhang and co-workers (2011) 2673 K: a spread of almost 200 degrees, about 8%. The cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high. We show the CRC value because the measured pressures point to about 2500 K.",
-    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t (ez áll a csempén), Zhang és munkatársai (2011) 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. Az ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott. Azért a CRC értékét mutatjuk, mert a mért nyomásokból kb. 2500 K adódik."
+    "en": "Now the boiling point of the same element. NIST's JANAF tables give 2477 K, the CRC Handbook 2502 K, the value on this tile, and Zhang and co-workers (2011) 2673 K: a spread of almost 200 degrees, about 8%. JANAF's value is for 1 bar and not 1 atm, but that explains only about 3 degrees. The main cause is extrapolation. One careful study, for example, measured the vapour pressure of gallium between about 1170 and 1600 K; the temperature at which it reaches 1 atm is then calculated, some 900 degrees further up. Chemistry interferes too: hot gallium reacts with quartz vessels and gives off Ga₂O vapour, so some early pressures came out too high. We show the CRC value because the measured pressures point to about 2500 K.",
+    "hu": "Most nézzük ugyanennek az elemnek a forráspontját! A NIST JANAF-táblázata 2477 K-t ad meg, a CRC-kézikönyv 2502 K-t (ez áll a csempén), Zhang és munkatársai (2011) 2673 K-t: az eltérés majdnem 200 fok, nagyjából 8%. A JANAF értéke 1 bar nyomásra szól, nem 1 atm-ra, de ez csak kb. 3 fokot magyaráz. A fő ok az extrapoláció. Egy gondos vizsgálat például körülbelül 1170 és 1600 K között mérte meg a gallium gőznyomását; azt, hogy hol éri el az 1 atm-t, ebből számolják ki, mintegy 900 fokkal feljebb. A kémia is közbeszól: a forró gallium reagál a kvarcedénnyel, és Ga₂O-gőz keletkezik, ezért néhány korai mérés túl nagy nyomást adott. Azért a CRC értékét mutatjuk, mert a mért nyomásokból kb. 2500 K adódik."
    },
    {
     "h": "#tungsten&view=bp&level=expert",
@@ -4979,8 +4979,8 @@ window.TOURS=[
    },
    {
     "h": "#copernicium&view=state&t=298&level=expert",
-    "en": "A boiling point, a density or a colour is different: it belongs to a huge number of atoms together, and nobody has ever had that much copernicium. Its few atoms were led over gold, and from how firmly they stuck, a boiling point was estimated: 357 K, but anywhere from about 250 to 470 K fits. A computer simulation of 2019 gives 340 ± 10 K, so a liquid at room temperature, but that small margin does not count what the method itself may miss. The experiment alone cannot tell, so this page shows the state as unknown. For the heaviest elements, the bulk properties in tables are estimates at best.",
-    "hu": "A forráspont, a sűrűség vagy a szín más: ezek rengeteg atom közös tulajdonságai, és ennyi koperníciuma még soha senkinek nem volt. Néhány atomját arany fölött vezették el, és abból, hogy milyen erősen tapadtak meg, megbecsülték a forráspontot: 357 K, de kb. 250 és 470 K között bármi belefér. Egy 2019-es számítógépes szimuláció 340 ± 10 K-t ad, vagyis szobahőmérsékleten folyadékot, de ebben a szűk hibahatárban nincs benne, amit maga a módszer hagy figyelmen kívül. A kísérlet egyedül nem dönti el, ezért az oldal ismeretlennek mutatja a halmazállapotot. A legnehezebb elemek táblázatokban álló anyagi tulajdonságai legfeljebb becslések."
+    "en": "A boiling point, a density or a colour is different: it belongs to a huge number of atoms together, and nobody has ever had that much copernicium. Its few atoms were led over gold, and from how firmly they stuck, a boiling point was estimated: 357 K, but anywhere from about 250 to 470 K fits. A computer simulation of 2019 gives a melting point of 283 ± 11 K and a boiling point of 340 ± 10 K, so a liquid at room temperature, but those small margins do not count what the method itself may miss. The experiment alone cannot tell, so this page shows the state as unknown. For the heaviest elements, the bulk properties in tables are estimates at best.",
+    "hu": "A forráspont, a sűrűség vagy a szín más: ezek rengeteg atom közös tulajdonságai, és ennyi koperníciuma még soha senkinek nem volt. Néhány atomját arany fölött vezették el, és abból, hogy milyen erősen tapadtak meg, megbecsülték a forráspontot: 357 K, de kb. 250 és 470 K között bármi belefér. Egy 2019-es számítógépes szimuláció 283 ± 11 K olvadáspontot és 340 ± 10 K forráspontot ad, vagyis szobahőmérsékleten folyadékot, de ezekben a szűk hibahatárokban nincs benne, amit maga a módszer hagy figyelmen kívül. A kísérlet egyedül nem dönti el, ezért az oldal ismeretlennek mutatja a halmazállapotot. A legnehezebb elemek táblázatokban álló anyagi tulajdonságai legfeljebb becslések."
    },
    {
     "h": "#view=bp&level=expert",

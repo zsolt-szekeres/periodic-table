@@ -736,3 +736,25 @@ def test_films_of_experiments_stand_under_their_step(open_page):
         assert len(ids) == len(set(ids)) == 18
         page.evaluate('tourGo(0,0)')
         assert page.locator('#tour .vd0').count() == 0
+
+
+def test_statements_corrected_after_the_review_of_december_2026(open_page):
+    T = {t['en']: t for t in open_page('', 'en').evaluate('window.TOURS')}
+    text = lambda name, k: T[name]['steps'][k - 1]['en']
+    # the warning comes before the first test of an unknown metal, and nobody is told to scratch it
+    metal = T['How do we recognise an element?']['steps']
+    assert 'Never touch' in metal[0]['en'] and 'soha ne fogj' in metal[0]['hu']
+    assert not any('Scratch it' in s['en'] or 'Karcold' in s['hu'] for s in metal)
+    assert 'smallest box' not in text('How are the atoms of a crystal arranged?', 1)
+    assert 'react with the water first' in text('Who gives, who takes: the activity series', 2)
+    assert 'always the cathode' not in text('Redox potentials and the galvanic cell', 3)
+    assert 'all known nuclei' not in text('Decay chains', 3)
+    assert 'only with fluoride' not in text('Complexes', 4)
+    assert '283 ± 11 K' in text('How sure are we? Uncertainty in the data', 10)
+    # three terms, five levels, as in the data of the page
+    page = open_page('#carbon&view=exc&level=expert', 'en')
+    C = page.evaluate('window.QDATA.L.C')
+    ground = [x for x in C if x[0].endswith('2p2') and x[1] in ('3P', '1D', '1S')]
+    assert len(ground) == 3 and sum(len(x[2]) for x in ground) == 5
+    assert abs(max(e for _, e in next(x for x in ground if x[1] == '3P')[2]) - 0.0054) < 0.0002
+    assert 'make five levels' in text('Spectra and energy levels', 4)
