@@ -844,43 +844,67 @@ window.TOURS=[
   "steps": [
    {
     "h": "#sodium&view=ion&level=core&charge=1",
-    "en": "A sodium atom has 11 protons and 11 electrons. It gives up its single outer electron easily; 10 electrons then face 11 protons, so one positive charge is left over. This is the sodium ion, written Na⁺. In the panel, press + e⁻ to give the electron back and − e⁻ to take it away again.",
-    "hu": "A nátriumatomban 11 proton és 11 elektron van. Egyetlen külső elektronját könnyen leadja; ekkor 10 elektron áll szemben 11 protonnal, és marad egy pozitív töltés. Ez a nátriumion, a jele Na⁺. A panelen a + e⁻ gombbal visszaadhatod az elektront, a − e⁻ gombbal újra elveheted.",
-    "sec": "quantum"
+    "en": "A sodium atom has 11 protons and 11 electrons. It gives up its single outer electron easily; 10 electrons then face 11 protons, so one positive charge is left over.[1] This is the sodium ion, written Na⁺. In the panel, press + e⁻ to give the electron back and − e⁻ to take it away again.",
+    "hu": "A nátriumatomban 11 proton és 11 elektron van. Egyetlen külső elektronját könnyen leadja; ekkor 10 elektron áll szemben 11 protonnal, és marad egy pozitív töltés.[1] Ez a nátriumion, a jele Na⁺. A panelen a + e⁻ gombbal visszaadhatod az elektront, a − e⁻ gombbal újra elveheted.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
+    ]
    },
    {
     "h": "#chlorine&view=ion&level=core&charge=-1",
-    "en": "Chlorine goes the other way. It has seven outer electrons and takes up one more: 18 electrons against 17 protons make the chloride ion, Cl⁻. Metals usually form positive ions and nonmetals negative ones. The names of simple negative ions change their ending: chlorine gives chloride, oxygen oxide, sulfur sulfide.",
-    "hu": "A klór fordítva viselkedik. Hét külső elektronja van, és felvesz még egyet: 17 protonra 18 elektron jut, ez a kloridion, Cl⁻. A fémekből többnyire pozitív, a nemfémekből negatív ion lesz. Az egyszerű negatív ionok nevének más a végződése: a klórból klorid, az oxigénből oxid, a kénből szulfid lesz.",
-    "sec": "quantum"
+    "en": "Chlorine goes the other way. It has seven outer electrons and takes up one more: 18 electrons against 17 protons make the chloride ion, Cl⁻. Metals usually form positive ions and nonmetals negative ones.[1] The names of simple negative ions change their ending: chlorine gives chloride, oxygen oxide, sulfur sulfide.[2]",
+    "hu": "A klór fordítva viselkedik. Hét külső elektronja van, és felvesz még egyet: 17 protonra 18 elektron jut, ez a kloridion, Cl⁻. A fémekből többnyire pozitív, a nemfémekből negatív ion lesz.[1] Az egyszerű negatív ionok nevének más a végződése: a klórból klorid, az oxigénből oxid, a kénből szulfid lesz.[2]",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds",
+     "https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature"
+    ]
    },
    {
     "h": "#magnesium&view=ion&level=core&charge=2",
-    "en": "How large is the charge? In the main groups the outer electrons usually tell. Magnesium gives up two and becomes Mg²⁺, aluminium three, Al³⁺. Oxygen is two short of eight and becomes O²⁻. The next electron would have to come out of a full inner shell, and that takes several times more energy, so Mg³⁺ does not form in chemistry.",
-    "hu": "Mekkora a töltés? A főcsoportokban ezt többnyire a külső elektronok megmondják. A magnézium kettőt ad le, Mg²⁺ lesz belőle, az alumínium hármat, ebből lesz az Al³⁺. Az oxigénnek kettő hiányzik a nyolchoz, ezért O²⁻. A következő elektront már egy betelt belső héjról kellene elvenni, ehhez többszörös energia kell, ezért Mg³⁺ a kémiában nem képződik.",
-    "sec": "quantum"
+    "en": "How large is the charge? In the main groups the outer electrons usually tell. Magnesium gives up two and becomes Mg²⁺, aluminium three, Al³⁺. Oxygen is two short of eight and becomes O²⁻.[1] The next electron would have to come out of a full inner shell, and that takes several times more energy,[2] so Mg³⁺ does not form in chemistry.",
+    "hu": "Mekkora a töltés? A főcsoportokban ezt többnyire a külső elektronok megmondják. A magnézium kettőt ad le, Mg²⁺ lesz belőle, az alumínium hármat, ebből lesz az Al³⁺. Az oxigénnek kettő hiányzik a nyolchoz, ezért O²⁻.[1] A következő elektront már egy betelt belső héjról kellene elvenni, ehhez többszörös energia kell,[2] ezért Mg³⁺ a kémiában nem képződik.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds",
+     "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.12%3A_Ionization_Energy"
+    ]
    },
    {
     "h": "#calcium&view=ion&level=core&charge=2",
-    "en": "The charges give the formula. A compound of ions is neutral as a whole, so the charges have to balance. One Na⁺ goes with one Cl⁻: NaCl. One Ca²⁺ needs two Cl⁻: CaCl₂. One O²⁻ needs two Na⁺: Na₂O. For Al³⁺ and O²⁻ the smallest match is two and three, because 2 × 3 = 3 × 2: Al₂O₃.",
-    "hu": "A töltésekből adódik a képlet. Az ionokból álló vegyület kifelé semleges, ezért a töltéseknek ki kell egyenlíteniük egymást. Egy Na⁺-hoz egy Cl⁻ tartozik: NaCl. Egy Ca²⁺-hoz két Cl⁻ kell: CaCl₂. Egy O²⁻-hoz két Na⁺: Na₂O. Az Al³⁺ és az O²⁻ esetében kettő és három a legkisebb egyezés, mert 2 × 3 = 3 × 2: Al₂O₃.",
-    "sec": "quantum"
+    "en": "The charges give the formula. A compound of ions is neutral as a whole, so the charges have to balance. One Na⁺ goes with one Cl⁻: NaCl. One Ca²⁺ needs two Cl⁻: CaCl₂. One O²⁻ needs two Na⁺: Na₂O. For Al³⁺ and O²⁻ the smallest match is two and three, because 2 × 3 = 3 × 2: Al₂O₃.[1]",
+    "hu": "A töltésekből adódik a képlet. Az ionokból álló vegyület kifelé semleges, ezért a töltéseknek ki kell egyenlíteniük egymást. Egy Na⁺-hoz egy Cl⁻ tartozik: NaCl. Egy Ca²⁺-hoz két Cl⁻ kell: CaCl₂. Egy O²⁻-hoz két Na⁺: Na₂O. Az Al³⁺ és az O²⁻ esetében kettő és három a legkisebb egyezés, mert 2 × 3 = 3 × 2: Al₂O₃.[1]",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
+    ]
    },
    {
     "h": "#sodium&view=ion&level=core&charge=1",
-    "en": "Na⁺ has ten electrons, exactly as many as neon. So do O²⁻, F⁻, Mg²⁺ and Al³⁺; the table marks such partners with a green frame. With the same electrons, the nucleus with more protons pulls harder, and the ion is smaller: from O²⁻ (8 protons, 140 pm) through Na⁺ (11 protons, 102 pm) to Al³⁺ (13 protons, 54 pm). (1 pm, a picometre, is a billionth of a millimetre.)",
-    "hu": "A Na⁺-nak tíz elektronja van, pontosan annyi, mint a neonnak. Ugyanennyi van az O²⁻-nak, az F⁻-nak, az Mg²⁺-nak és az Al³⁺-nak; a táblázat zöld kerettel jelöli az ilyen társakat. Azonos elektronszámnál a több protont tartalmazó mag erősebben húz, és az ion kisebb: az O²⁻-tól (8 proton, 140 pm) a Na⁺-on át (11 proton, 102 pm) az Al³⁺-ig (13 proton, 54 pm). (1 pm, pikométer, a milliméter milliárdod része.)",
-    "sec": "quantum"
+    "en": "Na⁺ has ten electrons, exactly as many as neon. So do O²⁻, F⁻, Mg²⁺ and Al³⁺; the table marks such partners with a green frame. With the same electrons, the nucleus with more protons pulls harder, and the ion is smaller:[1] from O²⁻ (8 protons, 140 pm) through Na⁺ (11 protons, 102 pm) to Al³⁺ (13 protons, 54 pm). (1 pm, a picometre, is a billionth of a millimetre.)",
+    "hu": "A Na⁺-nak tíz elektronja van, pontosan annyi, mint a neonnak. Ugyanennyi van az O²⁻-nak, az F⁻-nak, az Mg²⁺-nak és az Al³⁺-nak; a táblázat zöld kerettel jelöli az ilyen társakat. Azonos elektronszámnál a több protont tartalmazó mag erősebben húz, és az ion kisebb:[1] az O²⁻-tól (8 proton, 140 pm) a Na⁺-on át (11 proton, 102 pm) az Al³⁺-ig (13 proton, 54 pm). (1 pm, pikométer, a milliméter milliárdod része.)",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#view=scat&level=core&question=9",
-    "en": "How does the size change when an atom becomes an ion? Metals give up their outer electrons, often the whole outer shell, and shrink a lot: they lie below the dashed line. In many nonmetals the extra electron pushes the others away, and the electron cloud swells: they lie above it. The two radii are measured in different ways, so look at the direction, not at the exact difference.",
-    "hu": "Hogyan változik a méret, ha az atomból ion lesz? A fémek leadják a külső elektronjaikat, gyakran az egész külső héjat, és jócskán összemennek: ezek a szaggatott vonal alatt vannak. Sok nemfémben a többletelektron taszítja a többit, és az elektronfelhő kitágul: ezek a vonal fölött vannak. A kétféle sugarat másképp mérik, ezért az irányt figyeld, ne a pontos különbséget."
+    "en": "How does the size change when an atom becomes an ion? Metals give up their outer electrons, often the whole outer shell, and shrink a lot: they lie below the dashed line. In many nonmetals the extra electron pushes the others away, and the electron cloud swells:[1] they lie above it. The two radii are measured in different ways, so look at the direction, not at the exact difference.",
+    "hu": "Hogyan változik a méret, ha az atomból ion lesz? A fémek leadják a külső elektronjaikat, gyakran az egész külső héjat, és jócskán összemennek: ezek a szaggatott vonal alatt vannak. Sok nemfémben a többletelektron taszítja a többit, és az elektronfelhő kitágul:[1] ezek a vonal fölött vannak. A kétféle sugarat másképp mérik, ezért az irányt figyeld, ne a pontos különbséget.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#iron&view=aq&level=core",
-    "en": "Many transition metals form more than one ion. Iron forms Fe²⁺ and Fe³⁺, so their compounds are called iron(II) and iron(III). Groups of atoms can carry a charge too: OH⁻ is hydroxide, NO₃⁻ nitrate, SO₄²⁻ sulfate, NH₄⁺ ammonium. This view shows the colours of ions in water.",
-    "hu": "Sok átmenetifém többféle iont is képez. A vasnak Fe²⁺ és Fe³⁺ ionja van, a vegyületeiket ezért hívjuk vas(II)- és vas(III)-vegyületnek. Atomcsoportoknak is lehet töltésük: az OH⁻ a hidroxidion, a NO₃⁻ a nitrát-, az SO₄²⁻ a szulfát-, az NH₄⁺ az ammóniumion. Ez a nézet az ionok színét mutatja vízben."
+    "en": "Many transition metals form more than one ion. Iron forms Fe²⁺ and Fe³⁺, so their compounds are called iron(II) and iron(III).[1] Groups of atoms can carry a charge too: OH⁻ is hydroxide, NO₃⁻ nitrate, SO₄²⁻ sulfate, NH₄⁺ ammonium.[2] This view shows the colours of ions in water.",
+    "hu": "Sok átmenetifém többféle iont is képez. A vasnak Fe²⁺ és Fe³⁺ ionja van, a vegyületeiket ezért hívjuk vas(II)- és vas(III)-vegyületnek.[1] Atomcsoportoknak is lehet töltésük: az OH⁻ a hidroxidion, a NO₃⁻ a nitrát-, az SO₄²⁻ a szulfát-, az NH₄⁺ az ammóniumion.[2] Ez a nézet az ionok színét mutatja vízben.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature",
+     "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
+    ]
    }
   ],
   "qs": [
@@ -948,41 +972,63 @@ window.TOURS=[
   "steps": [
    {
     "h": "#neon&view=lewis&level=core",
-    "en": "The familiar noble gases hardly react, and all of them have eight electrons in their outer shell (helium has two, because its only shell holds no more). In 1916 Walther Kossel explained bonding by electron transfer and Gilbert N. Lewis by shared electron pairs: both ways, atoms reach such an arrangement. Irving Langmuir called this the octet rule in 1919. It is a rule of thumb, not a law. This view draws the outer electrons as dots around the symbol: these are Lewis symbols.",
-    "hu": "A jól ismert nemesgázok alig reagálnak, és mindegyiknek nyolc elektron van a külső héján (a héliumnak kettő, mert az egyetlen héján több nem fér el). 1916-ban Walther Kossel elektronátadással, Gilbert N. Lewis közös elektronpárokkal magyarázta a kötést: az atomok mindkét úton ilyen elrendeződést érnek el. Irving Langmuir 1919-ben ezt oktettszabálynak nevezte. Ökölszabály, nem törvény. Ez a nézet a külső elektronokat pontokkal rajzolja a vegyjel köré: ezek a Lewis-jelek."
+    "en": "The familiar noble gases hardly react, and all of them have eight electrons in their outer shell (helium has two, because its only shell holds no more). In 1916 Walther Kossel explained bonding by electron transfer and Gilbert N. Lewis by shared electron pairs: both ways, atoms reach such an arrangement. Irving Langmuir called this the octet rule in 1919.[1] It is a rule of thumb, not a law. This view draws the outer electrons as dots around the symbol: these are Lewis symbols.",
+    "hu": "A jól ismert nemesgázok alig reagálnak, és mindegyiknek nyolc elektron van a külső héján (a héliumnak kettő, mert az egyetlen héján több nem fér el). 1916-ban Walther Kossel elektronátadással, Gilbert N. Lewis közös elektronpárokkal magyarázta a kötést: az atomok mindkét úton ilyen elrendeződést érnek el. Irving Langmuir 1919-ben ezt oktettszabálynak nevezte.[1] Ökölszabály, nem törvény. Ez a nézet a külső elektronokat pontokkal rajzolja a vegyjel köré: ezek a Lewis-jelek.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Octet_rule"
+    ]
    },
    {
     "h": "#sodium&view=lewis&level=core",
-    "en": "Giving and taking you already know from the tour on ions. Sodium's single dot moves over to chlorine's seven. Na⁺ is left with a full shell of eight, like neon, and Cl⁻ now has eight too, like argon. In the same way calcium gives its two dots away, and oxygen takes two.",
-    "hu": "Az adást és a vételt már ismered az ionokról szóló túrából. A nátrium egyetlen pontja átkerül a klór hét pontja mellé. A Na⁺-nak így nyolcas, betelt héja marad, mint a neonnak, és a Cl⁻-nak is nyolc külső elektronja lesz, mint az argonnak. Ugyanígy a kalcium két pontot ad le, az oxigén kettőt vesz fel."
+    "en": "Giving and taking you already know from the tour on ions. Sodium's single dot moves over to chlorine's seven. Na⁺ is left with a full shell of eight, like neon, and Cl⁻ now has eight too, like argon. In the same way calcium gives its two dots away, and oxygen takes two.[1]",
+    "hu": "Az adást és a vételt már ismered az ionokról szóló túrából. A nátrium egyetlen pontja átkerül a klór hét pontja mellé. A Na⁺-nak így nyolcas, betelt héja marad, mint a neonnak, és a Cl⁻-nak is nyolc külső elektronja lesz, mint az argonnak. Ugyanígy a kalcium két pontot ad le, az oxigén kettőt vesz fel.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    },
    {
     "h": "#nitrogen&view=lewis&level=core",
-    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. Nitrogen has five outer electrons and is three short of eight, so it forms three bonds; oxygen forms two, fluorine one, carbon four. For hydrogen two electrons are enough. The panel draws ammonia, NH₃, in Lewis's way: lines are shared pairs, two dots an unshared (lone) pair.",
-    "hu": "Osztozás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. A nitrogénnek öt külső elektronja van, három hiányzik a nyolchoz, ezért három kötést létesít; az oxigén kettőt, a fluor egyet, a szén négyet. A hidrogénnek két elektron is elég. A panel Lewis módján rajzolja le az ammóniát, NH₃: a vonal közös elektronpár, a két pont nemkötő elektronpár.",
-    "sec": "atom"
+    "en": "Sharing: in a covalent bond two atoms share a pair of electrons, and each counts both. Nitrogen has five outer electrons and is three short of eight, so it forms three bonds; oxygen forms two, fluorine one, carbon four. For hydrogen two electrons are enough.[1] The panel draws ammonia, NH₃, in Lewis's way: lines are shared pairs, two dots an unshared (lone) pair.",
+    "hu": "Osztozás: a kovalens kötésben két atom egy elektronpáron osztozik, és mindkettő beszámítja mindkét elektront. A nitrogénnek öt külső elektronja van, három hiányzik a nyolchoz, ezért három kötést létesít; az oxigén kettőt, a fluor egyet, a szén négyet. A hidrogénnek két elektron is elég.[1] A panel Lewis módján rajzolja le az ammóniát, NH₃: a vonal közös elektronpár, a két pont nemkötő elektronpár.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    },
    {
     "h": "#oxygen&view=lewis&level=core",
-    "en": "Two atoms can share more than one pair. In O₂ two oxygen atoms share two pairs: a double bond, O=O. In N₂ two nitrogen atoms share three: a triple bond, N≡N, one of the strongest there is, which is why the nitrogen in the air reacts so little. In carbon dioxide the carbon has a double bond to each oxygen, O=C=O.",
-    "hu": "Két atom több elektronpáron is osztozhat. Az O₂-ben két oxigénatom két páron osztozik: ez kettős kötés, O=O. A N₂-ben két nitrogénatom hármon: ez hármas kötés, N≡N, az egyik legerősebb kötés, ezért reagál olyan nehezen a levegő nitrogénje. A szén-dioxidban a szén mindkét oxigénhez kettős kötéssel kapcsolódik: O=C=O."
+    "en": "Two atoms can share more than one pair. In O₂ two oxygen atoms share two pairs: a double bond, O=O. In N₂ two nitrogen atoms share three: a triple bond, N≡N, one of the strongest there is, which is why the nitrogen in the air reacts so little. In carbon dioxide the carbon has a double bond to each oxygen, O=C=O.[1]",
+    "hu": "Két atom több elektronpáron is osztozhat. Az O₂-ben két oxigénatom két páron osztozik: ez kettős kötés, O=O. A N₂-ben két nitrogénatom hármon: ez hármas kötés, N≡N, az egyik legerősebb kötés, ezért reagál olyan nehezen a levegő nitrogénje. A szén-dioxidban a szén mindkét oxigénhez kettős kötéssel kapcsolódik: O=C=O.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    },
    {
     "h": "#boron&view=lewis&level=core",
-    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it. Such a molecule readily accepts an electron pair: when BF₃ meets ammonia, the ammonia supplies both electrons of a new B–N bond. Molecules with an odd number of electrons, such as nitrogen monoxide (NO), cannot give every atom eight. The panel shows BF₃; the drawing counts electrons and is not meant to show the shape.",
-    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban, a BF₃-ban a bór körül csak hat elektron van. Az ilyen molekula szívesen befogad egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés mindkét elektronját az ammónia adja. A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO), nem adhatnak minden atomnak nyolcat. A panel a BF₃-at mutatja; a rajz az elektronok számolását segíti, nem a molekula alakját mutatja.",
-    "sec": "atom"
+    "en": "The first limit: too few electrons. In boron trifluoride, BF₃, boron has only six electrons around it. Such a molecule readily accepts an electron pair: when BF₃ meets ammonia, the ammonia supplies both electrons of a new B–N bond.[1] Molecules with an odd number of electrons, such as nitrogen monoxide (NO), cannot give every atom eight.[1] The panel shows BF₃; the drawing counts electrons and is not meant to show the shape.",
+    "hu": "Az első határ: túl kevés elektron. A bór-trifluoridban, a BF₃-ban a bór körül csak hat elektron van. Az ilyen molekula szívesen befogad egy elektronpárt: ha a BF₃ ammóniával találkozik, az új B–N kötés mindkét elektronját az ammónia adja.[1] A páratlan elektronszámú molekulák, például a nitrogén-monoxid (NO), nem adhatnak minden atomnak nyolcat.[1] A panel a BF₃-at mutatja; a rajz az elektronok számolását segíti, nem a molekula alakját mutatja.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    },
    {
     "h": "#sulfur&view=lewis&level=core",
-    "en": "The second limit: more than eight. In the Lewis drawing of sulfur hexafluoride, SF₆, we count twelve electrons around sulfur, in phosphorus pentachloride, PCl₅, ten around phosphorus. Such molecules occur from period 3 on, where the atoms are larger and more neighbours fit around them. The atoms of the second period, from carbon to fluorine, do not go beyond eight. The panel draws SF₆ beside H₂S.",
-    "hu": "A második határ: nyolcnál több. A kén-hexafluorid, az SF₆ Lewis-képletében tizenkét elektront számolunk a kén körül, a foszfor-pentakloridéban, a PCl₅-ében tízet a foszfor körül. Ilyen molekulák a 3. periódustól fordulnak elő, ahol az atomok nagyobbak, és több szomszéd fér el körülöttük. A 2. periódus atomjai, a széntől a fluorig, nem lépik túl a nyolcat. A panel a H₂S mellett az SF₆-ot is lerajzolja.",
-    "sec": "atom"
+    "en": "The second limit: more than eight. In the Lewis drawing of sulfur hexafluoride, SF₆, we count twelve electrons around sulfur, in phosphorus pentachloride, PCl₅, ten around phosphorus. Such molecules occur from period 3 on, where the atoms are larger and more neighbours fit around them. The atoms of the second period, from carbon to fluorine, do not go beyond eight.[1] The panel draws SF₆ beside H₂S.",
+    "hu": "A második határ: nyolcnál több. A kén-hexafluorid, az SF₆ Lewis-képletében tizenkét elektront számolunk a kén körül, a foszfor-pentakloridéban, a PCl₅-ében tízet a foszfor körül. Ilyen molekulák a 3. periódustól fordulnak elő, ahol az atomok nagyobbak, és több szomszéd fér el körülöttük. A 2. periódus atomjai, a széntől a fluorig, nem lépik túl a nyolcat.[1] A panel a H₂S mellett az SF₆-ot is lerajzolja.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    },
    {
     "h": "#iron&view=ox&level=core",
-    "en": "The third limit: transition metals. Iron forms Fe²⁺ and Fe³⁺, and neither has the arrangement of a noble gas. In these metals inner electrons take part in bonding as well, so counting to eight does not help. The octet rule works best for the main groups, above all for carbon, nitrogen, oxygen and fluorine.",
-    "hu": "A harmadik határ: az átmenetifémek. A vasnak Fe²⁺ és Fe³⁺ ionja van, és egyiknek sincs nemesgáz-elektronszerkezete. Ezekben a fémekben belső elektronok is részt vesznek a kötésben, ezért a nyolcig számolás nem segít. Az oktettszabály a főcsoportokra működik a legjobban, mindenekelőtt a szénre, a nitrogénre, az oxigénre és a fluorra."
+    "en": "The third limit: transition metals. Iron forms Fe²⁺ and Fe³⁺, and neither has the arrangement of a noble gas.[1] In these metals inner electrons take part in bonding as well, so counting to eight does not help. The octet rule works best for the main groups, above all for carbon, nitrogen, oxygen and fluorine.[2]",
+    "hu": "A harmadik határ: az átmenetifémek. A vasnak Fe²⁺ és Fe³⁺ ionja van, és egyiknek sincs nemesgáz-elektronszerkezete.[1] Ezekben a fémekben belső elektronok is részt vesznek a kötésben, ezért a nyolcig számolás nem segít. Az oktettszabály a főcsoportokra működik a legjobban, mindenekelőtt a szénre, a nitrogénre, az oxigénre és a fluorra.[2]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding",
+     "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ]
    }
   ],
   "qs": [
@@ -1039,38 +1085,61 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=en&level=core",
-    "en": "Two atoms rarely pull equally on the electrons they share. Electronegativity measures how hard an atom pulls: fluorine pulls hardest (3.98), caesium among the least (0.79). What matters for a bond is the difference between the two atoms. As it grows, the bond passes gradually from equal sharing to giving and taking.",
-    "hu": "Két atom ritkán húzza egyformán a közös elektronokat. Azt, hogy milyen erősen húz egy atom, az elektronegativitás méri: a fluor húz a legerősebben (3,98), a cézium a leggyengébbek között (0,79). A kötés szempontjából a két atom közti különbség számít. Ahogy ez nő, a kötés fokozatosan megy át az egyenlő osztozásból az adásba és vételbe."
+    "en": "Two atoms rarely pull equally on the electrons they share. Electronegativity measures how hard an atom pulls: fluorine pulls hardest (3.98), caesium among the least (0.79). What matters for a bond is the difference between the two atoms. As it grows, the bond passes gradually from equal sharing to giving and taking.[1]",
+    "hu": "Két atom ritkán húzza egyformán a közös elektronokat. Azt, hogy milyen erősen húz egy atom, az elektronegativitás méri: a fluor húz a legerősebben (3,98), a cézium a leggyengébbek között (0,79). A kötés szempontjából a két atom közti különbség számít. Ahogy ez nő, a kötés fokozatosan megy át az egyenlő osztozásból az adásba és vételbe.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    ]
    },
    {
     "h": "#carbon&view=bond&level=core&with=hydrogen",
-    "en": "Equal or nearly equal pull: a nonpolar covalent bond. In Cl₂ both atoms are the same, so the shared pair belongs equally to both. Carbon (2.55) and hydrogen (2.20) differ little too, so the bonds in methane, CH₄, are practically nonpolar. The bond map colours every element by the bond it would form with the chosen one, here with carbon.",
-    "hu": "Egyforma vagy majdnem egyforma húzás: apoláris kovalens kötés. A Cl₂-ban a két atom azonos, ezért a közös elektronpár egyformán mindkettőé. A szén (2,55) és a hidrogén (2,20) is alig különbözik, így a metán, a CH₄ kötései gyakorlatilag apolárisak. A kötéstérkép minden elemet aszerint színez, milyen kötést alkotna a kiválasztottal, itt a szénnel."
+    "en": "Equal or nearly equal pull: a nonpolar covalent bond. In Cl₂ both atoms are the same, so the shared pair belongs equally to both.[1] Carbon (2.55) and hydrogen (2.20) differ little too, so the bonds in methane, CH₄, are practically nonpolar. The bond map colours every element by the bond it would form with the chosen one, here with carbon.",
+    "hu": "Egyforma vagy majdnem egyforma húzás: apoláris kovalens kötés. A Cl₂-ban a két atom azonos, ezért a közös elektronpár egyformán mindkettőé.[1] A szén (2,55) és a hidrogén (2,20) is alig különbözik, így a metán, a CH₄ kötései gyakorlatilag apolárisak. A kötéstérkép minden elemet aszerint színez, milyen kötést alkotna a kiválasztottal, itt a szénnel.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    ]
    },
    {
     "h": "#oxygen&view=bond&level=core&with=hydrogen",
-    "en": "Unequal sharing: a polar covalent bond. Oxygen (3.44) pulls harder than hydrogen (2.20), so the shared electrons spend more time near oxygen. That end of the bond becomes slightly negative, the hydrogen end slightly positive. This is why water molecules attract each other strongly; the advanced tour “Forces between molecules” goes on from here.",
-    "hu": "Egyenlőtlen osztozás: poláris kovalens kötés. Az oxigén (3,44) erősebben húz, mint a hidrogén (2,20), ezért a közös elektronok több időt töltenek az oxigén közelében. A kötésnek ez a vége kissé negatív, a hidrogén felőli kissé pozitív lesz. Ezért vonzzák egymást erősen a vízmolekulák; innen a haladó szintű „Erők a molekulák között” túra folytatja."
+    "en": "Unequal sharing: a polar covalent bond. Oxygen (3.44) pulls harder than hydrogen (2.20), so the shared electrons spend more time near oxygen. That end of the bond becomes slightly negative, the hydrogen end slightly positive.[1] This is why water molecules attract each other strongly; the advanced tour “Forces between molecules” goes on from here.",
+    "hu": "Egyenlőtlen osztozás: poláris kovalens kötés. Az oxigén (3,44) erősebben húz, mint a hidrogén (2,20), ezért a közös elektronok több időt töltenek az oxigén közelében. A kötésnek ez a vége kissé negatív, a hidrogén felőli kissé pozitív lesz.[1] Ezért vonzzák egymást erősen a vízmolekulák; innen a haladó szintű „Erők a molekulák között” túra folytatja.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    ]
    },
    {
     "h": "#sodium&view=bond&level=core&with=chlorine",
-    "en": "A large difference: an ionic bond. Chlorine (3.16) practically takes over sodium's (0.93) electron, and the solid is a lattice of Na⁺ and Cl⁻ ions. Each ion is surrounded by opposite charges and held firmly, so salt melts only at about 800 °C, and it breaks rather than bends. The solid does not conduct electricity; molten or dissolved in water it does, because then the ions can move.",
-    "hu": "Nagy különbség: ionos kötés. A klór (3,16) gyakorlatilag átveszi a nátrium (0,93) elektronját, és a szilárd anyag Na⁺- és Cl⁻-ionok rácsa. Minden iont ellentétes töltések vesznek körül és tartanak erősen, ezért a só csak nagyjából 800 °C-on olvad meg, és inkább törik, mint hajlik. Szilárdan nem vezeti az áramot, megolvadva vagy vízben oldva viszont igen, mert akkor az ionok mozoghatnak."
+    "en": "A large difference: an ionic bond. Chlorine (3.16) practically takes over sodium's (0.93) electron, and the solid is a lattice of Na⁺ and Cl⁻ ions. Each ion is surrounded by opposite charges and held firmly, so salt melts only at about 800 °C, and it breaks rather than bends. The solid does not conduct electricity; molten or dissolved in water it does, because then the ions can move.[1]",
+    "hu": "Nagy különbség: ionos kötés. A klór (3,16) gyakorlatilag átveszi a nátrium (0,93) elektronját, és a szilárd anyag Na⁺- és Cl⁻-ionok rácsa. Minden iont ellentétes töltések vesznek körül és tartanak erősen, ezért a só csak nagyjából 800 °C-on olvad meg, és inkább törik, mint hajlik. Szilárdan nem vezeti az áramot, megolvadva vagy vízben oldva viszont igen, mert akkor az ionok mozoghatnak.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+    ]
    },
    {
     "h": "#copper&view=cond&level=core",
-    "en": "Between metals there is a third way: the metallic bond. The outer electrons belong to no single atom but move through the whole piece. That is why metals conduct electricity, and why many can be bent and hammered: when the atoms slide past each other, the shared electrons still hold them together. Silver, copper and gold conduct best.",
-    "hu": "A fémek között harmadik út van: a fémes kötés. A külső elektronok nem tartoznak egyetlen atomhoz sem, hanem az egész darabban mozognak. Ezért vezetik a fémek az áramot, és ezért hajlítható és kalapálható sok közülük: ha az atomok elcsúsznak egymáson, a közös elektronok továbbra is összetartják őket. A legjobban az ezüst, a réz és az arany vezet."
+    "en": "Between metals there is a third way: the metallic bond. The outer electrons belong to no single atom but move through the whole piece. That is why metals conduct electricity, and why many can be bent and hammered:[1] when the atoms slide past each other, the shared electrons still hold them together. Silver, copper and gold conduct best.[2]",
+    "hu": "A fémek között harmadik út van: a fémes kötés. A külső elektronok nem tartoznak egyetlen atomhoz sem, hanem az egész darabban mozognak. Ezért vezetik a fémek az áramot, és ezért hajlítható és kalapálható sok közülük:[1] ha az atomok elcsúsznak egymáson, a közös elektronok továbbra is összetartják őket. A legjobban az ezüst, a réz és az arany vezet.[2]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
+     "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity"
+    ]
    },
    {
     "h": "#view=ltype&level=core",
-    "en": "These bonds decide what a solid is like. In a metallic lattice shared electrons hold the atoms together. In diamond or silicon covalent bonds run through the whole crystal, so these are hard and withstand great heat: silicon melts only at 1414 °C, and carbon at ordinary pressure does not melt at all but turns into gas at an even higher temperature. In iodine (I₂) or sulfur (S₈) the bonds are strong inside each molecule but weak between molecules, so they melt easily. The fourth type, the ionic lattice, needs two kinds of ions, so no pure element has one.",
-    "hu": "Ezek a kötések döntik el, milyen a szilárd anyag. A fémrácsban közös elektronok tartják össze az atomokat. A gyémántban vagy a szilíciumban kovalens kötések futnak végig az egész kristályon, ezért kemények, és nagy hőt kibírnak: a szilícium csak 1414 °C-on olvad meg, a szén pedig normál nyomáson meg sem olvad, hanem még magasabb hőmérsékleten gázzá alakul. A jódban (I₂) vagy a kénben (S₈) a molekulán belül erős a kötés, a molekulák között viszont gyenge az összetartás, ezért könnyen olvadnak. A negyedik típushoz, az ionrácshoz kétféle ion kell, ezért egyetlen tiszta elem sem alkot ilyet."
+    "en": "These bonds decide what a solid is like. In a metallic lattice shared electrons hold the atoms together. In diamond or silicon covalent bonds run through the whole crystal, so these are hard and withstand great heat:[1] silicon melts only at 1414 °C, and carbon at ordinary pressure does not melt at all but turns into gas at an even higher temperature. In iodine (I₂) or sulfur (S₈) the bonds are strong inside each molecule but weak between molecules, so they melt easily.[1] The fourth type, the ionic lattice, needs two kinds of ions, so no pure element has one.",
+    "hu": "Ezek a kötések döntik el, milyen a szilárd anyag. A fémrácsban közös elektronok tartják össze az atomokat. A gyémántban vagy a szilíciumban kovalens kötések futnak végig az egész kristályon, ezért kemények, és nagy hőt kibírnak:[1] a szilícium csak 1414 °C-on olvad meg, a szén pedig normál nyomáson meg sem olvad, hanem még magasabb hőmérsékleten gázzá alakul. A jódban (I₂) vagy a kénben (S₈) a molekulán belül erős a kötés, a molekulák között viszont gyenge az összetartás, ezért könnyen olvadnak.[1] A negyedik típushoz, az ionrácshoz kétféle ion kell, ezért egyetlen tiszta elem sem alkot ilyet.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+    ]
    },
    {
     "h": "#fluorine&view=bond&level=core&with=hydrogen",
-    "en": "How far can you trust the map? It is a rule of thumb. Hydrogen and fluorine differ by 1.78, more than sodium and iodine (1.73), which form a salt, and yet hydrogen fluoride is made of separate HF molecules. There is no sharp border between polar covalent and ionic: most bonds have a share of both. The dots are real substances, coloured by how they really behave.",
-    "hu": "Mennyire bízhatsz a térképben? Ez ökölszabály. A hidrogén és a fluor különbsége 1,78, nagyobb, mint a sót alkotó nátriumé és jódé (1,73), a hidrogén-fluorid mégis különálló HF-molekulákból áll. A poláris kovalens és az ionos kötés között nincs éles határ: a legtöbb kötésben mindkettőből van valamennyi. A pontok valódi anyagok, aszerint színezve, ahogyan valójában viselkednek."
+    "en": "How far can you trust the map? It is a rule of thumb.[1] Hydrogen and fluorine differ by 1.78, more than sodium and iodine (1.73), which form a salt, and yet hydrogen fluoride is made of separate HF molecules.[2] There is no sharp border between polar covalent and ionic: most bonds have a share of both. The dots are real substances, coloured by how they really behave.",
+    "hu": "Mennyire bízhatsz a térképben? Ez ökölszabály.[1] A hidrogén és a fluor különbsége 1,78, nagyobb, mint a sót alkotó nátriumé és jódé (1,73), a hidrogén-fluorid mégis különálló HF-molekulákból áll.[2] A poláris kovalens és az ionos kötés között nincs éles határ: a legtöbb kötésben mindkettőből van valamennyi. A pontok valódi anyagok, aszerint színezve, ahogyan valójában viselkednek.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
+     "https://en.wikipedia.org/wiki/Hydrogen_fluoride"
+    ]
    }
   ],
   "qs": [
@@ -1137,33 +1206,53 @@ window.TOURS=[
   "steps": [
    {
     "h": "#carbon&view=ltype&level=core",
-    "en": "Some elements come in several forms, called allotropes: the same atoms, arranged differently, with very different properties. Each carbon atom has four outer electrons. In diamond every carbon atom uses all four for covalent bonds to four neighbours in all directions, which makes it the hardest natural material. In graphite the atoms form flat layers of hexagons; each atom bonds to three neighbours, and its fourth outer electron can move along the layer. So graphite conducts electricity, and its layers slide over each other: when you write, tiny flakes rub off onto the paper.",
-    "hu": "Egyes elemek több formában, úgynevezett módosulatban léteznek: ugyanazok az atomok másképp rendeződnek, és egészen más tulajdonságokat mutatnak. Minden szénatomnak négy külső elektronja van. A gyémántban mind a néggyel kovalens kötést létesít négy szomszédjához, minden irányban, ezért ez a legkeményebb természetes anyag. A grafitban az atomok hatszögekből álló sík rétegeket alkotnak; minden atom három szomszédjához kötődik, negyedik külső elektronja pedig a réteg mentén mozoghat. Ezért vezeti a grafit az áramot, és rétegei elcsúsznak egymáson: íráskor apró grafitpikkelyek tapadnak a papírra."
+    "en": "Some elements come in several forms, called allotropes: the same atoms, arranged differently, with very different properties. Each carbon atom has four outer electrons. In diamond every carbon atom uses all four for covalent bonds to four neighbours in all directions, which makes it the hardest natural material. In graphite the atoms form flat layers of hexagons; each atom bonds to three neighbours, and its fourth outer electron can move along the layer. So graphite conducts electricity, and its layers slide over each other: when you write, tiny flakes rub off onto the paper.[1]",
+    "hu": "Egyes elemek több formában, úgynevezett módosulatban léteznek: ugyanazok az atomok másképp rendeződnek, és egészen más tulajdonságokat mutatnak. Minden szénatomnak négy külső elektronja van. A gyémántban mind a néggyel kovalens kötést létesít négy szomszédjához, minden irányban, ezért ez a legkeményebb természetes anyag. A grafitban az atomok hatszögekből álló sík rétegeket alkotnak; minden atom három szomszédjához kötődik, negyedik külső elektronja pedig a réteg mentén mozoghat. Ezért vezeti a grafit az áramot, és rétegei elcsúsznak egymáson: íráskor apró grafitpikkelyek tapadnak a papírra.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+    ]
    },
    {
     "h": "#carbon&view=dens&level=core",
-    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³, because its atoms are packed more tightly. Point at a split tile to see what each part shows. Carbon has still more forms: fullerenes, hollow cages of carbon atoms, such as C₆₀ and C₇₀ (solid C₆₀: 1.65 g/cm³); graphene, a single layer of graphite; nanotubes, graphene rolled into tubes; and glassy carbon, about 1.4–1.5 g/cm³, used for electrodes and crucibles.",
-    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³, mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent. A szénnek ennél is több formája van: a fullerének szénatomokból álló üreges kalitkák, például a C₆₀ és a C₇₀ (a szilárd C₆₀ sűrűsége 1,65 g/cm³); a grafén egyetlen grafitréteg; a nanocsövek csővé tekert grafénből állnak; az üvegszén sűrűsége kb. 1,4–1,5 g/cm³, elektródokat és tégelyeket készítenek belőle."
+    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³,[1] because its atoms are packed more tightly. Point at a split tile to see what each part shows. Carbon has still more forms: fullerenes, hollow cages of carbon atoms, such as C₆₀ and C₇₀ (solid C₆₀: 1.65 g/cm³); graphene, a single layer of graphite; nanotubes, graphene rolled into tubes; and glassy carbon, about 1.4–1.5 g/cm³, used for electrodes and crucibles.[2]",
+    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³,[1] mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent. A szénnek ennél is több formája van: a fullerének szénatomokból álló üreges kalitkák, például a C₆₀ és a C₇₀ (a szilárd C₆₀ sűrűsége 1,65 g/cm³); a grafén egyetlen grafitréteg; a nanocsövek csővé tekert grafénből állnak; az üvegszén sűrűsége kb. 1,4–1,5 g/cm³, elektródokat és tégelyeket készítenek belőle.[2]",
+    "src": [
+     "https://hyperphysics.gsu.edu/hbase/pertab/C.html",
+     "https://en.wikipedia.org/wiki/Allotropes_of_carbon"
+    ]
    },
    {
     "h": "#oxygen&view=ltype&level=core",
-    "en": "Oxygen has two forms too. The oxygen we breathe is O₂. Ozone, O₃, is a pale blue gas with a sharp smell that forms in lightning and around high-voltage equipment. Near the ground it irritates the lungs, but high in the atmosphere the ozone layer absorbs much of the Sun's harmful ultraviolet light.",
-    "hu": "Az oxigénnek is két formája van. Amit belélegzünk, az az O₂. Az ózon, O₃, szúrós szagú, halványkék gáz, amely villámláskor és nagyfeszültségű berendezések körül keletkezik. A talaj közelében izgatja a tüdőt, magasan a légkörben viszont az ózonréteg elnyeli a Nap káros ultraibolya sugárzásának nagy részét."
+    "en": "Oxygen has two forms too. The oxygen we breathe is O₂. Ozone, O₃, is a pale blue gas with a sharp smell that forms in lightning and around high-voltage equipment.[1] Near the ground it irritates the lungs, but high in the atmosphere the ozone layer absorbs much of the Sun's harmful ultraviolet light.[1]",
+    "hu": "Az oxigénnek is két formája van. Amit belélegzünk, az az O₂. Az ózon, O₃, szúrós szagú, halványkék gáz, amely villámláskor és nagyfeszültségű berendezések körül keletkezik.[1] A talaj közelében izgatja a tüdőt, magasan a légkörben viszont az ózonréteg elnyeli a Nap káros ultraibolya sugárzásának nagy részét.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Ozone"
+    ]
    },
    {
     "h": "#phosphorus&view=ltype&level=core",
-    "en": "Phosphorus shows how much the arrangement matters. White phosphorus is made of separate P₄ molecules: it is soft and waxy, glows in the dark and can catch fire in air at little above room temperature, so it is kept under water. Red phosphorus is a network of linked atoms, far more stable. In 1836 the Hungarian student János Irinyi made quiet matches with white phosphorus and lead dioxide; safety matches today keep red phosphorus on the striking strip of the box.",
-    "hu": "A foszfor jól mutatja, mennyit számít az elrendeződés. A fehérfoszfor különálló P₄-molekulákból áll: puha, viaszszerű, sötétben világít, és levegőn már alig szobahőmérséklet fölött meggyulladhat, ezért víz alatt tárolják. A vörösfoszfor egymáshoz kapcsolódó atomok hálózata, sokkal stabilabb. 1836-ban a magyar Irinyi János, még diákként, fehérfoszforból és ólom-dioxidból zajtalan gyufát készített; a mai biztonsági gyufáknál a vörösfoszfor a doboz oldalán, a dörzsfelületen van."
+    "en": "Phosphorus shows how much the arrangement matters. White phosphorus is made of separate P₄ molecules: it is soft and waxy, glows in the dark and can catch fire in air at little above room temperature, so it is kept under water. Red phosphorus is a network of linked atoms, far more stable.[1] In 1836 the Hungarian student János Irinyi made quiet matches with white phosphorus and lead dioxide; safety matches today keep red phosphorus on the striking strip of the box.[2]",
+    "hu": "A foszfor jól mutatja, mennyit számít az elrendeződés. A fehérfoszfor különálló P₄-molekulákból áll: puha, viaszszerű, sötétben világít, és levegőn már alig szobahőmérséklet fölött meggyulladhat, ezért víz alatt tárolják. A vörösfoszfor egymáshoz kapcsolódó atomok hálózata, sokkal stabilabb.[1] 1836-ban a magyar Irinyi János, még diákként, fehérfoszforból és ólom-dioxidból zajtalan gyufát készített; a mai biztonsági gyufáknál a vörösfoszfor a doboz oldalán, a dörzsfelületen van.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Allotropes_of_phosphorus",
+     "https://en.wikipedia.org/wiki/Match"
+    ]
    },
    {
     "h": "#sulfur&view=mp&level=core",
-    "en": "Sulfur is made of crown-shaped S₈ rings. At room temperature they pack into rhombic crystals; above about 95 °C they rearrange into monoclinic crystals, which melt near 120 °C. Tables usually give about 115 °C for sulfur, the value on the tile. The hatched corner marks the rhombic form, which usually changes before it melts: point at it to read the details.",
-    "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin kristályokká alakulnak, és ezek kb. 120 °C-on olvadnak meg. A táblázatok a kénre általában kb. 115 °C-ot adnak meg, ez áll a csempén. A sraffozott sarok a rombos ként jelöli, amely olvadás előtt általában átalakul: vidd rá az egeret a részletekért."
+    "en": "Sulfur is made of crown-shaped S₈ rings. At room temperature they pack into rhombic crystals; above about 95 °C they rearrange into monoclinic crystals, which melt near 120 °C.[1] Tables usually give about 115 °C for sulfur, the value on the tile. The hatched corner marks the rhombic form, which usually changes before it melts: point at it to read the details.",
+    "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin kristályokká alakulnak, és ezek kb. 120 °C-on olvadnak meg.[1] A táblázatok a kénre általában kb. 115 °C-ot adnak meg, ez áll a csempén. A sraffozott sarok a rombos ként jelöli, amely olvadás előtt általában átalakul: vidd rá az egeret a részletekért.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Sulfur"
+    ]
    },
    {
     "h": "#tin&view=ltype&level=core",
-    "en": "Tin is a metal, but below about 13 °C a second form, grey tin, is the stable one. Grey tin has the same crystal structure as diamond and is a brittle semiconductor, not a metal. As white tin turns grey it expands by about a quarter and can crumble to powder. The change is very slow, but in long, hard cold tin objects can fall apart; this is called tin pest.",
-    "hu": "Az ón fém, de kb. 13 °C alatt egy másik formája, a szürke ón a stabil. A szürke ón kristályszerkezete ugyanolyan, mint a gyémánté, és rideg félvezető, nem fém. Amikor a fehér ón szürke ónná alakul, térfogata nagyjából negyedével megnő, és porrá morzsolódhat. Az átalakulás nagyon lassú, de tartós, kemény hidegben az óntárgyak szétmállhatnak; ezt nevezik ónpestisnek."
+    "en": "Tin is a metal, but below about 13 °C a second form, grey tin, is the stable one. Grey tin has the same crystal structure as diamond and is a brittle semiconductor, not a metal. As white tin turns grey it expands by about a quarter and can crumble to powder.[1] The change is very slow, but in long, hard cold tin objects can fall apart; this is called tin pest.",
+    "hu": "Az ón fém, de kb. 13 °C alatt egy másik formája, a szürke ón a stabil. A szürke ón kristályszerkezete ugyanolyan, mint a gyémánté, és rideg félvezető, nem fém. Amikor a fehér ón szürke ónná alakul, térfogata nagyjából negyedével megnő, és porrá morzsolódhat.[1] Az átalakulás nagyon lassú, de tartós, kemény hidegben az óntárgyak szétmállhatnak; ezt nevezik ónpestisnek.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Tin_pest"
+    ]
    }
   ],
   "qs": [
@@ -1220,33 +1309,52 @@ window.TOURS=[
   "steps": [
    {
     "h": "#carbon&view=mass&level=core",
-    "en": "A single atom is far too light for any kitchen scale: a carbon atom weighs about 0.000 000 000 000 000 000 000 02 grams. So chemists compare. The relative atomic mass on the tiles tells how heavy an atom is on a scale where carbon-12 is exactly 12. Hydrogen is about 1, oxygen about 16, iron about 56.",
-    "hu": "Egyetlen atom túl könnyű bármilyen mérleghez: egy szénatom nagyjából 0,000 000 000 000 000 000 000 02 gramm. A vegyészek ezért összehasonlítanak. A csempéken álló relatív atomtömeg azt mutatja, milyen nehéz az atom egy olyan skálán, ahol a szén-12 pontosan 12. A hidrogén nagyjából 1, az oxigén 16, a vas 56."
+    "en": "A single atom is far too light for any kitchen scale: a carbon atom weighs about 0.000 000 000 000 000 000 000 02 grams. So chemists compare. The relative atomic mass on the tiles tells how heavy an atom is on a scale where carbon-12 is exactly 12.[1] Hydrogen is about 1, oxygen about 16, iron about 56.",
+    "hu": "Egyetlen atom túl könnyű bármilyen mérleghez: egy szénatom nagyjából 0,000 000 000 000 000 000 000 02 gramm. A vegyészek ezért összehasonlítanak. A csempéken álló relatív atomtömeg azt mutatja, milyen nehéz az atom egy olyan skálán, ahol a szén-12 pontosan 12.[1] A hidrogén nagyjából 1, az oxigén 16, a vas 56.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
    },
    {
     "h": "#oxygen&view=mass&level=core",
-    "en": "Now a trick: count by weighing, as a bank does with coins. An oxygen atom is 16 times as heavy as a hydrogen atom. So 16 grams of oxygen contain as many atoms as 1 gram of hydrogen, and as 12 grams of carbon. Take as many grams of any element as its relative atomic mass, and you always have the same number of atoms.",
-    "hu": "Most jön egy ügyes fogás: számolás méréssel, ahogy a bankban az érméket számolják. Egy oxigénatom 16-szor olyan nehéz, mint egy hidrogénatom. Ezért 16 gramm oxigénben ugyanannyi atom van, mint 1 gramm hidrogénben, vagy mint 12 gramm szénben. Vegyél bármelyik elemből annyi grammot, amennyi a relatív atomtömege, és mindig ugyanannyi atomod lesz."
+    "en": "Now a trick: count by weighing, as a bank does with coins. An oxygen atom is 16 times as heavy as a hydrogen atom. So 16 grams of oxygen contain as many atoms as 1 gram of hydrogen, and as 12 grams of carbon. Take as many grams of any element as its relative atomic mass, and you always have the same number of atoms.[1]",
+    "hu": "Most jön egy ügyes fogás: számolás méréssel, ahogy a bankban az érméket számolják. Egy oxigénatom 16-szor olyan nehéz, mint egy hidrogénatom. Ezért 16 gramm oxigénben ugyanannyi atom van, mint 1 gramm hidrogénben, vagy mint 12 gramm szénben. Vegyél bármelyik elemből annyi grammot, amennyi a relatív atomtömege, és mindig ugyanannyi atomod lesz.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+    ]
    },
    {
     "h": "#view=mass&level=core",
-    "en": "This number is about 602 000 000 000 000 000 000 000, or 6.02 × 10²³, and that many particles are one mole (mol). It is a counting word, like a dozen, only enormous: counting one per second, you would need over a million times the age of the Universe. Since 2019 the mole has been defined by a fixed number, 6.022 140 76 × 10²³.",
-    "hu": "Ez a szám nagyjából 602 000 000 000 000 000 000 000, vagyis 6,02 × 10²³, és ennyi részecske egy mól (jele: mol). Számnév, mint a tucat, csak óriási: ha másodpercenként egyet számolnál, a Világegyetem koránál több mint egymilliószor hosszabb időre volna szükséged. 2019 óta a mólt egy rögzített szám határozza meg: 6,022 140 76 × 10²³."
+    "en": "This number is about 602 000 000 000 000 000 000 000, or 6.02 × 10²³, and that many particles are one mole (mol). It is a counting word, like a dozen, only enormous: counting one per second, you would need over a million times the age of the Universe. Since 2019 the mole has been defined by a fixed number, 6.022 140 76 × 10²³.[1,2]",
+    "hu": "Ez a szám nagyjából 602 000 000 000 000 000 000 000, vagyis 6,02 × 10²³, és ennyi részecske egy mól (jele: mol). Számnév, mint a tucat, csak óriási: ha másodpercenként egyet számolnál, a Világegyetem koránál több mint egymilliószor hosszabb időre volna szükséged. 2019 óta a mólt egy rögzített szám határozza meg: 6,022 140 76 × 10²³.[1,2]",
+    "src": [
+     "https://www.bipm.org/en/si-base-units/mole",
+     "https://www.bipm.org/documents/20126/52505189/SI-statement.pdf/a42e1340-2a8f-7cf4-e5c6-ee090d908200"
+    ]
    },
    {
     "h": "#iron&view=mass&level=core",
-    "en": "The mass of one mole is the molar mass, in grams per mole. For an element, read the number on the tile: iron, 55.85 g/mol. For a compound, add up the atoms of the formula: water, H₂O, 2 × 1.0 + 16.0 = 18 g/mol, one good gulp. The amount is the mass divided by the molar mass: 36 g of water is 36 ÷ 18 = 2 mol.",
-    "hu": "Egy mól anyag tömege a moláris tömeg, gramm per mólban. Elemnél olvasd le a csempéről: a vasé 55,85 g/mol. Vegyületnél add össze a képletben szereplő atomokat: a vízé, a H₂O-é 2 × 1,0 + 16,0 = 18 g/mol, egy jó korty. Az anyagmennyiség a tömeg osztva a moláris tömeggel: 36 g víz 36 ÷ 18 = 2 mol."
+    "en": "The mass of one mole is the molar mass, in grams per mole.[1] For an element, read the number on the tile: iron, 55.85 g/mol. For a compound, add up the atoms of the formula: water, H₂O, 2 × 1.0 + 16.0 = 18 g/mol, one good gulp. The amount is the mass divided by the molar mass: 36 g of water is 36 ÷ 18 = 2 mol.",
+    "hu": "Egy mól anyag tömege a moláris tömeg, gramm per mólban.[1] Elemnél olvasd le a csempéről: a vasé 55,85 g/mol. Vegyületnél add össze a képletben szereplő atomokat: a vízé, a H₂O-é 2 × 1,0 + 16,0 = 18 g/mol, egy jó korty. Az anyagmennyiség a tömeg osztva a moláris tömeggel: 36 g víz 36 ÷ 18 = 2 mol.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+    ]
    },
    {
     "h": "#sodium&view=vol&level=core",
-    "en": "How much room does one mole take up? Divide the molar mass by the density. For sodium 22.99 g/mol ÷ 0.968 g/cm³ ≈ 23.8 cm³/mol: a cube with edges of almost 3 cm. This is the atomic volume shown on the tiles. Gases need far more room: one mole of the particles of a gas fills about 24 litres at room temperature and normal pressure, whichever gas it is. The particles are molecules, such as O₂, or in a noble gas single atoms.",
-    "hu": "Mennyi helyet foglal el egy mól? Oszd el a moláris tömeget a sűrűséggel. A nátriumnál 22,99 g/mol ÷ 0,968 g/cm³ ≈ 23,8 cm³/mol: ez egy majdnem 3 cm élű kocka. Ez a csempéken látható atomtérfogat. A gázok sokkal több helyet kérnek: egy mól gázrészecske szobahőmérsékleten, normál nyomáson nagyjából 24 litert tölt ki, bármelyik gáz legyen is. A részecske itt molekula, például O₂, a nemesgázoknál pedig egyetlen atom."
+    "en": "How much room does one mole take up? Divide the molar mass by the density. For sodium 22.99 g/mol ÷ 0.968 g/cm³ ≈ 23.8 cm³/mol: a cube with edges of almost 3 cm. This is the atomic volume shown on the tiles. Gases need far more room: one mole of the particles of a gas fills about 24 litres at room temperature and normal pressure, whichever gas it is.[1] The particles are molecules, such as O₂, or in a noble gas single atoms.",
+    "hu": "Mennyi helyet foglal el egy mól? Oszd el a moláris tömeget a sűrűséggel. A nátriumnál 22,99 g/mol ÷ 0,968 g/cm³ ≈ 23,8 cm³/mol: ez egy majdnem 3 cm élű kocka. Ez a csempéken látható atomtérfogat. A gázok sokkal több helyet kérnek: egy mól gázrészecske szobahőmérsékleten, normál nyomáson nagyjából 24 litert tölt ki, bármelyik gáz legyen is.[1] A részecske itt molekula, például O₂, a nemesgázoknál pedig egyetlen atom.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Molar_volume"
+    ]
    },
    {
     "h": "#sodium&view=ie&level=core",
-    "en": "Energies are given per mole too. Pulling the outermost electron off a sodium atom takes a tiny energy; for one mole of atoms, 23 grams of sodium vapour, it adds up to 496 kilojoules, written 496 kJ/mol. That would heat about one and a half litres of water from 20 °C to boiling. In this view every value is of this kind.",
-    "hu": "Az energiát is egy mólra adjuk meg. Egyetlen nátriumatom legkülső elektronjának leszakításához parányi energia kell; egy mól atomnál, vagyis 23 gramm nátriumgőznél ez összesen 496 kilojoule, így írjuk: 496 kJ/mol. Ennyi energia nagyjából másfél liter vizet melegítene fel 20 °C-ról forrásig. Ebben a nézetben minden érték ilyen."
+    "en": "Energies are given per mole too. Pulling the outermost electron off a sodium atom takes a tiny energy; for one mole of atoms, 23 grams of sodium vapour, it adds up to 496 kilojoules, written 496 kJ/mol.[1] That would heat about one and a half litres of water from 20 °C to boiling. In this view every value is of this kind.",
+    "hu": "Az energiát is egy mólra adjuk meg. Egyetlen nátriumatom legkülső elektronjának leszakításához parányi energia kell; egy mól atomnál, vagyis 23 gramm nátriumgőznél ez összesen 496 kilojoule, így írjuk: 496 kJ/mol.[1] Ennyi energia nagyjából másfél liter vizet melegítene fel 20 °C-ról forrásig. Ebben a nézetben minden érték ilyen.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.12%3A_Ionization_Energy"
+    ]
    }
   ],
   "qs": [
@@ -1304,40 +1412,64 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=ie&level=core",
-    "en": "The best clue comes from the energy needed to pull the outermost electron off an atom, the first ionisation energy, given for one mole of atoms. If each shell were a single energy level, it would rise smoothly along a period as the nuclear charge grows. It mostly does, but not everywhere: look at the steps from beryllium to boron and from nitrogen to oxygen.",
-    "hu": "A legjobb nyom abból jön, mennyi energia kell az atom legkülső elektronjának leszakításához: ez az első ionizációs energia, egy mól atomra megadva. Ha minden héj egyetlen energiaszint volna, a periódus mentén a magtöltés növekedésével egyenletesen nőne. Többnyire nő is, de nem mindenütt: nézd meg a lépést a berilliumtól a bórig és a nitrogéntől az oxigénig."
+    "en": "The best clue comes from the energy needed to pull the outermost electron off an atom, the first ionisation energy, given for one mole of atoms. If each shell were a single energy level, it would rise smoothly along a period as the nuclear charge grows. It mostly does, but not everywhere: look at the steps from beryllium to boron and from nitrogen to oxygen.[1]",
+    "hu": "A legjobb nyom abból jön, mennyi energia kell az atom legkülső elektronjának leszakításához: ez az első ionizációs energia, egy mól atomra megadva. Ha minden héj egyetlen energiaszint volna, a periódus mentén a magtöltés növekedésével egyenletesen nőne. Többnyire nő is, de nem mindenütt: nézd meg a lépést a berilliumtól a bórig és a nitrogéntől az oxigénig.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#boron&view=ie&level=core",
-    "en": "Boron's outermost electron (801 kJ/mol) comes off more easily than beryllium's (900), although boron has one more proton. The same happens from magnesium to aluminium (738 to 578) and from zinc to gallium (906 to 579). After two electrons the next one has to go to a new, higher energy level within the same shell: a new subshell. The first two of a shell are its s electrons, the next ones its p electrons.",
-    "hu": "A bór legkülső elektronja (801 kJ/mol) könnyebben leszakad, mint a berilliumé (900), pedig a bórnak eggyel több protonja van. Ugyanez történik a magnéziumtól az alumíniumig (738 → 578) és a cinktől a galliumig (906 → 579). Két elektron után a következőnek ugyanazon a héjon belül egy új, magasabb energiaszintre kell kerülnie: ez egy új alhéj. Egy héj első két elektronja az s-elektronja, a következők a p-elektronjai."
+    "en": "Boron's outermost electron (801 kJ/mol) comes off more easily than beryllium's (900), although boron has one more proton. The same happens from magnesium to aluminium (738 to 578) and from zinc to gallium (906 to 579). After two electrons the next one has to go to a new, higher energy level within the same shell: a new subshell.[1] The first two of a shell are its s electrons, the next ones its p electrons.",
+    "hu": "A bór legkülső elektronja (801 kJ/mol) könnyebben leszakad, mint a berilliumé (900), pedig a bórnak eggyel több protonja van. Ugyanez történik a magnéziumtól az alumíniumig (738 → 578) és a cinktől a galliumig (906 → 579). Két elektron után a következőnek ugyanazon a héjon belül egy új, magasabb energiaszintre kell kerülnie: ez egy új alhéj.[1] Egy héj első két elektronja az s-elektronja, a következők a p-elektronjai.",
+    "src": [
+     "https://chemguide.co.uk/atoms/properties/ies.html"
+    ]
    },
    {
     "h": "#oxygen&view=ie&level=core",
-    "en": "From nitrogen (1402) to oxygen (1314), and from phosphorus to sulfur, the energy dips again. A p subshell has three places, and each place holds two electrons. The first three p electrons each take a place of their own; the fourth has to share one, and the repulsion of its partner makes it easier to remove. So the subshells hold 2 (s), 6 (p), 10 (d) and 14 (f) electrons: one, three, five and seven places of two.",
-    "hu": "A nitrogéntől (1402) az oxigénig (1314), és a foszfortól a kénig ismét visszaesik az energia. Egy p-alhéjon három hely van, és mindegyik két elektront fogad be. Az első három p-elektron külön-külön helyet foglal; a negyediknek már osztoznia kell egyen, és párja taszítása miatt könnyebb leszakítani. Az alhéjak tehát 2 (s), 6 (p), 10 (d) és 14 (f) elektront fogadnak be: egy, három, öt és hét kétszemélyes helyet."
+    "en": "From nitrogen (1402) to oxygen (1314), and from phosphorus to sulfur, the energy dips again. A p subshell has three places, and each place holds two electrons. The first three p electrons each take a place of their own; the fourth has to share one, and the repulsion of its partner makes it easier to remove.[1] So the subshells hold 2 (s), 6 (p), 10 (d) and 14 (f) electrons:[2] one, three, five and seven places of two.",
+    "hu": "A nitrogéntől (1402) az oxigénig (1314), és a foszfortól a kénig ismét visszaesik az energia. Egy p-alhéjon három hely van, és mindegyik két elektront fogad be. Az első három p-elektron külön-külön helyet foglal; a negyediknek már osztoznia kell egyen, és párja taszítása miatt könnyebb leszakítani.[1] Az alhéjak tehát 2 (s), 6 (p), 10 (d) és 14 (f) elektront fogadnak be:[2] egy, három, öt és hét kétszemélyes helyet.",
+    "src": [
+     "https://chemguide.co.uk/atoms/properties/ies.html",
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#view=flame&level=core",
     "fig": "spectrum",
-    "en": "A second clue comes from the light of glowing atoms. In a flame test the eye sees a single mixed colour. Through a hand-held spectroscope in a dark room the same flame looks different: a slit and a prism spread its light by colour. White light would give an unbroken rainbow. A flame coloured by table salt gives only a thin yellow line at 589 nm, an image of the slit in one colour: this is a spectral line (a sharper instrument shows two, very close together). The place of a line tells the wavelength of the light, in nanometres (nm), millionths of a millimetre. Choose other coloured elements: each has a pattern of its own.",
-    "hu": "A második nyom az izzó atomok fénye. A lángfestésnél a szem egyetlen, kevert színt lát. Sötét helyiségben, kézi spektroszkópon át ugyanaz a láng másképp fest: egy rés és egy prizma színek szerint szétteríti a fényét. A fehér fény folytonos szivárványt adna. A konyhasóval festett láng csak egy vékony sárga vonalat ad 589 nm-nél, a rés képét egyetlen színben: ez egy színképvonal (élesebb műszerrel kettő látszik, egészen közel egymáshoz). A vonal helye megadja a fény hullámhosszát nanométerben (nm), a milliméter milliomod részében. Válassz más színes elemet is: mindegyiknek saját mintázata van."
+    "en": "A second clue comes from the light of glowing atoms. In a flame test the eye sees a single mixed colour. Through a hand-held spectroscope in a dark room the same flame looks different: a slit and a prism spread its light by colour. White light would give an unbroken rainbow. A flame coloured by table salt gives only a thin yellow line at 589 nm, an image of the slit in one colour: this is a spectral line (a sharper instrument shows two, very close together).[1] The place of a line tells the wavelength of the light, in nanometres (nm), millionths of a millimetre. Choose other coloured elements: each has a pattern of its own.[2]",
+    "hu": "A második nyom az izzó atomok fénye. A lángfestésnél a szem egyetlen, kevert színt lát. Sötét helyiségben, kézi spektroszkópon át ugyanaz a láng másképp fest: egy rés és egy prizma színek szerint szétteríti a fényét. A fehér fény folytonos szivárványt adna. A konyhasóval festett láng csak egy vékony sárga vonalat ad 589 nm-nél, a rés képét egyetlen színben: ez egy színképvonal (élesebb műszerrel kettő látszik, egészen közel egymáshoz).[1] A vonal helye megadja a fény hullámhosszát nanométerben (nm), a milliméter milliomod részében. Válassz más színes elemet is: mindegyiknek saját mintázata van.[2]",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3.htm",
+     "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy"
+    ]
    },
    {
     "h": "#view=blk&level=core",
     "fig": "shell3",
-    "en": "Each line comes from an electron falling from one energy level to a lower one; the light carries off the difference. So the levels can be worked out from the lines. In hydrogen, with its single electron, the levels of a shell practically coincide: the third shell looks like one level. In sodium the same shell has three separate levels, 3s, 3p and 3d. These are its subshells, seen in light. The letters s, p, d and f come from the names of groups of spectral lines; the tour “Where do s, p, d and f come from?”, at the advanced level, tells how.",
-    "hu": "Minden vonal úgy keletkezik, hogy egy elektron magasabb energiaszintről alacsonyabbra esik, és a különbséget fény viszi el. A vonalakból ezért ki lehet számítani a szinteket. Az egyetlen elektront tartalmazó hidrogénben egy héj szintjei gyakorlatilag egybeesnek: a harmadik héj egyetlen szintnek látszik. A nátriumban ugyanennek a héjnak három külön szintje van, a 3s, a 3p és a 3d. Ezek az alhéjai, a fényében meglátva. Az s, p, d és f betűk színképvonal-csoportok nevéből származnak; hogy hogyan, azt a haladó szintű „Honnan jön az s, p, d és f?” túra meséli el."
+    "en": "Each line comes from an electron falling from one energy level to a lower one; the light carries off the difference. So the levels can be worked out from the lines. In hydrogen, with its single electron, the levels of a shell practically coincide: the third shell looks like one level.[1] In sodium the same shell has three separate levels, 3s, 3p and 3d. These are its subshells, seen in light. The letters s, p, d and f come from the names of groups of spectral lines;[2] the tour “Where do s, p, d and f come from?”, at the advanced level, tells how.",
+    "hu": "Minden vonal úgy keletkezik, hogy egy elektron magasabb energiaszintről alacsonyabbra esik, és a különbséget fény viszi el. A vonalakból ezért ki lehet számítani a szinteket. Az egyetlen elektront tartalmazó hidrogénben egy héj szintjei gyakorlatilag egybeesnek: a harmadik héj egyetlen szintnek látszik.[1] A nátriumban ugyanennek a héjnak három külön szintje van, a 3s, a 3p és a 3d. Ezek az alhéjai, a fényében meglátva. Az s, p, d és f betűk színképvonal-csoportok nevéből származnak;[2] hogy hogyan, azt a haladó szintű „Honnan jön az s, p, d és f?” túra meséli el.",
+    "src": [
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable5.htm",
+     "https://homepages.uc.edu/~jensenwb/reprints/137.%20s,%20p,%20d,%20f.pdf"
+    ]
    },
    {
     "h": "#potassium&view=blk&level=core",
-    "en": "The blocks of the table are the subshells: two columns of s, six of p, ten of d and fourteen of f. In atoms with many electrons the subshells of neighbouring shells overlap in energy. At the start of the fourth period 4s lies below 3d, so potassium and calcium come before the ten transition metals fill 3d. This is why the seven periods hold 2, 8, 8, 18, 18, 32 and 32 elements.",
-    "hu": "A táblázat mezői az alhéjak: két s-oszlop, hat p, tíz d és tizennégy f. A sok elektront tartalmazó atomokban a szomszédos héjak alhéjai energiában átfednek. A negyedik periódus elején a 4s-alhéj a 3d alatt van, ezért a kálium és a kalcium megelőzi a 3d-t betöltő tíz átmenetifémet. Ezért fér a hét periódusba 2, 8, 8, 18, 18, 32 és 32 elem."
+    "en": "The blocks of the table are the subshells: two columns of s, six of p, ten of d and fourteen of f. In atoms with many electrons the subshells of neighbouring shells overlap in energy. At the start of the fourth period 4s lies below 3d, so potassium and calcium come before the ten transition metals fill 3d.[1] This is why the seven periods hold 2, 8, 8, 18, 18, 32 and 32 elements.",
+    "hu": "A táblázat mezői az alhéjak: két s-oszlop, hat p, tíz d és tizennégy f. A sok elektront tartalmazó atomokban a szomszédos héjak alhéjai energiában átfednek. A negyedik periódus elején a 4s-alhéj a 3d alatt van, ezért a kálium és a kalcium megelőzi a 3d-t betöltő tíz átmenetifémet.[1] Ezért fér a hét periódusba 2, 8, 8, 18, 18, 32 és 32 elem.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#iron&view=blk&level=core",
-    "en": "Subshells explain why the transition metals resemble each other: they differ in their inner d electrons, while their outermost s electrons stay alike. The lanthanides fill the 4f subshell, deeper still, which makes them so similar that separating them took chemists a century. Why a subshell holds exactly 2, 6, 10 or 14 electrons, and what the places look like, is answered by quantum mechanics: the tour “Orbitals: the quantum atom”, at the advanced level, continues from here.",
-    "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak. Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: a haladó szintű „Atompályák: a kvantumos atom” túra innen folytatja."
+    "en": "Subshells explain why the transition metals resemble each other: they differ in their inner d electrons, while their outermost s electrons stay alike. The lanthanides fill the 4f subshell, deeper still, which makes them so similar that separating them took chemists a century.[1] Why a subshell holds exactly 2, 6, 10 or 14 electrons, and what the places look like, is answered by quantum mechanics: the tour “Orbitals: the quantum atom”, at the advanced level, continues from here.",
+    "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak.[1] Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: a haladó szintű „Atompályák: a kvantumos atom” túra innen folytatja.",
+    "src": [
+     "https://arxiv.org/pdf/2402.17288"
+    ]
    }
   ],
   "qs": [
@@ -1394,28 +1526,43 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&level=core",
-    "en": "Electrons sit around the nucleus in shells, one inside the other. Each row, or period, starts a new outer shell. In the main groups, the elements of a column have the same number of outer electrons (helium is the exception: its only shell is full with two), and those outer electrons decide how an element reacts.",
-    "hu": "Az elektronok héjakban helyezkednek el az atommag körül, egymásba ágyazva. Minden sor, vagyis periódus új külső héjat kezd. A főcsoportokban egy oszlop elemeinek ugyanannyi külső elektronjuk van (kivétel a hélium: egyetlen héja két elektronnal megtelik), és ezek a külső elektronok döntik el, hogyan reagál egy elem."
+    "en": "Electrons sit around the nucleus in shells, one inside the other. Each row, or period, starts a new outer shell. In the main groups, the elements of a column have the same number of outer electrons (helium is the exception: its only shell is full with two), and those outer electrons decide how an element reacts.[1]",
+    "hu": "Az elektronok héjakban helyezkednek el az atommag körül, egymásba ágyazva. Minden sor, vagyis periódus új külső héjat kezd. A főcsoportokban egy oszlop elemeinek ugyanannyi külső elektronjuk van (kivétel a hélium: egyetlen héja két elektronnal megtelik), és ezek a külső elektronok döntik el, hogyan reagál egy elem.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#view=blk&level=core",
-    "en": "Each shell is made of subshells, called s, p, d and f, which hold 2, 6, 10 and 14 electrons; the first shell has only s, the second s and p. Coloured by block, the table shows these widths: two columns of s, six of p, ten of d and fourteen of f. That is why it is wide in the middle. The two rows below are moved out to save space; in this layout each shows the 14 elements of the f block, lanthanum to ytterbium and actinium to nobelium, plus lutetium or lawrencium, which belong to group 3, where the d block starts. How these subshells were found, from spectra and ionisation energies, is told in the tour “Shells and subshells: how do we know?”.",
-    "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük; az első héjon csak s, a másodikon s és p alhéj van. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben az f-mező 14 eleme áll, a lantántól az itterbiumig, illetve az aktíniumtól a nobéliumig, és mellettük a lutécium, illetve a laurencium, amelyek a 3. csoportba, a d-mező elejére tartoznak. Hogy ezeket az alhéjakat színképekből és ionizációs energiákból hogyan fedezték fel, arról a „Héjak és alhéjak: honnan tudjuk?” túra szól."
+    "en": "Each shell is made of subshells, called s, p, d and f, which hold 2, 6, 10 and 14 electrons;[1] the first shell has only s, the second s and p. Coloured by block, the table shows these widths: two columns of s, six of p, ten of d and fourteen of f. That is why it is wide in the middle. The two rows below are moved out to save space; in this layout each shows the 14 elements of the f block, lanthanum to ytterbium and actinium to nobelium, plus lutetium or lawrencium, which belong to group 3, where the d block starts. How these subshells were found, from spectra and ionisation energies, is told in the tour “Shells and subshells: how do we know?”.",
+    "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük;[1] az első héjon csak s, a másodikon s és p alhéj van. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben az f-mező 14 eleme áll, a lantántól az itterbiumig, illetve az aktíniumtól a nobéliumig, és mellettük a lutécium, illetve a laurencium, amelyek a 3. csoportba, a d-mező elejére tartoznak. Hogy ezeket az alhéjakat színképekből és ionizációs energiákból hogyan fedezték fel, arról a „Héjak és alhéjak: honnan tudjuk?” túra szól.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#view=ie&level=core",
-    "en": "How do we know that each row really is a new shell? From the first ionisation energy, which you met in the tour “Shells and subshells: how do we know?”. The more tightly an atom holds its outermost electron, the higher it is: low at the left, at the alkali metals, and high at the top right, at the noble gases. Helium holds on hardest of all.",
-    "hu": "Honnan tudjuk, hogy minden sor valóban új héj? Az első ionizációs energiából, amelyet a „Héjak és alhéjak: honnan tudjuk?” túrában ismertél meg. Minél erősebben tartja az atom a legkülső elektronját, annál nagyobb: bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy. A hélium ragaszkodik a legjobban."
+    "en": "How do we know that each row really is a new shell? From the first ionisation energy, which you met in the tour “Shells and subshells: how do we know?”. The more tightly an atom holds its outermost electron, the higher it is: low at the left, at the alkali metals, and high at the top right, at the noble gases.[1] Helium holds on hardest of all.",
+    "hu": "Honnan tudjuk, hogy minden sor valóban új héj? Az első ionizációs energiából, amelyet a „Héjak és alhéjak: honnan tudjuk?” túrában ismertél meg. Minél erősebben tartja az atom a legkülső elektronját, annál nagyobb: bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy.[1] A hélium ragaszkodik a legjobban.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#view=scat&level=core&question=11",
-    "en": "The same values in a chart, against atomic number. Each dot is an element. Every complete period climbs, with small dips along the way, to a noble gas and drops sharply at the next alkali metal, for example from neon to sodium. These drops are the row boundaries: the next electron has to start a new shell, farther from the nucleus, where it is held loosely. So the big drops show where the rows of the table end.",
-    "hu": "Ugyanezek az értékek grafikonon, a rendszám függvényében. Minden pont egy elem. Minden teljes periódus kisebb visszaesésekkel egy nemesgázig emelkedik, és a következő alkálifémnél hirtelen leesik, például a neontól a nátriumig. Ezek az esések a sorok határai: a következő elektronnak új, az atommagtól távolabbi héjat kell kezdenie, ahol lazán kötődik. A nagy esések így megmutatják, hol érnek véget a táblázat sorai."
+    "en": "The same values in a chart, against atomic number. Each dot is an element. Every complete period climbs, with small dips along the way, to a noble gas and drops sharply at the next alkali metal, for example from neon to sodium.[1] These drops are the row boundaries: the next electron has to start a new shell, farther from the nucleus, where it is held loosely. So the big drops show where the rows of the table end.",
+    "hu": "Ugyanezek az értékek grafikonon, a rendszám függvényében. Minden pont egy elem. Minden teljes periódus kisebb visszaesésekkel egy nemesgázig emelkedik, és a következő alkálifémnél hirtelen leesik, például a neontól a nátriumig.[1] Ezek az esések a sorok határai: a következő elektronnak új, az atommagtól távolabbi héjat kell kezdenie, ahol lazán kötődik. A nagy esések így megmutatják, hol érnek véget a táblázat sorai.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#view=scat&level=core&question=12",
-    "en": "Within a row, the nucleus gains protons while the outer shell stays the same, so the outer electrons are usually held more tightly. Now compare lithium, sodium and potassium at 1 outer electron: further down a column the outer electron lies farther out and the inner electrons screen the nucleus, so the same group usually lets go more easily.",
-    "hu": "Egy soron belül az atommagban nő a protonok száma, a külső héj viszont ugyanaz marad, ezért a külső elektronok általában erősebben kötődnek. Most hasonlítsd össze a lítium, a nátrium és a kálium pontját az 1 külső elektronnál: egy oszlopban lefelé a külső elektron messzebb van, és a belső elektronok árnyékolják a mag vonzását, ezért ugyanaz a csoport általában könnyebben enged el elektront."
+    "en": "Within a row, the nucleus gains protons while the outer shell stays the same, so the outer electrons are usually held more tightly. Now compare lithium, sodium and potassium at 1 outer electron: further down a column the outer electron lies farther out and the inner electrons screen the nucleus, so the same group usually lets go more easily.[1]",
+    "hu": "Egy soron belül az atommagban nő a protonok száma, a külső héj viszont ugyanaz marad, ezért a külső elektronok általában erősebben kötődnek. Most hasonlítsd össze a lítium, a nátrium és a kálium pontját az 1 külső elektronnál: egy oszlopban lefelé a külső elektron messzebb van, és a belső elektronok árnyékolják a mag vonzását, ezért ugyanaz a csoport általában könnyebben enged el elektront.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#view=blk&level=core&shape=32",
@@ -1424,8 +1571,12 @@ window.TOURS=[
    },
    {
     "h": "#view=blk&level=core&shape=janet",
-    "en": "Charles Janet, a French engineer, drew another shape around 1928. His rows follow an idealised order in which the subshells fill, and the blocks go f, d, p, s from left to right, so every complete row ends with its two s elements. Helium's two electrons fill 1s just as beryllium's two outer electrons fill 2s, so helium, a noble gas, sits above beryllium among reactive metals: that is the price. The last row ends early because the table stops at element 118. There are spiral tables too, such as Theodor Benfey's from 1964, in which the elements wind outwards from hydrogen with no break at the end of a row. To go back to the usual layout, choose 18 columns above the table.",
-    "hu": "Charles Janet francia mérnök 1928 körül másik alakot rajzolt. Nála a sorok az alhéjak idealizált feltöltődési sorrendjét követik, a mezők balról jobbra f, d, p, s sorrendben állnak, így minden teljes sor a két s-elemével zárul. A hélium két elektronja az 1s alhéjat tölti be, ahogy a berillium két külső elektronja a 2s-t, ezért a hélium, egy nemesgáz, a berillium fölé, reakcióképes fémek közé kerül: ez az ára. Az utolsó sor csonka, mert a táblázat a 118. elemig tart. Spirál alakú táblázatok is vannak, például Theodor Benfey 1964-es spirálja, amelyben az elemek a hidrogéntől kifelé tekerednek, sorvégi törés nélkül. A megszokott elrendezéshez válaszd a táblázat fölött a 18 oszlopos nézetet."
+    "en": "Charles Janet, a French engineer, drew another shape around 1928. His rows follow an idealised order in which the subshells fill, and the blocks go f, d, p, s from left to right, so every complete row ends with its two s elements. Helium's two electrons fill 1s just as beryllium's two outer electrons fill 2s, so helium, a noble gas, sits above beryllium among reactive metals:[1] that is the price. The last row ends early because the table stops at element 118. There are spiral tables too, such as Theodor Benfey's from 1964,[2] in which the elements wind outwards from hydrogen with no break at the end of a row. To go back to the usual layout, choose 18 columns above the table.",
+    "hu": "Charles Janet francia mérnök 1928 körül másik alakot rajzolt. Nála a sorok az alhéjak idealizált feltöltődési sorrendjét követik, a mezők balról jobbra f, d, p, s sorrendben állnak, így minden teljes sor a két s-elemével zárul. A hélium két elektronja az 1s alhéjat tölti be, ahogy a berillium két külső elektronja a 2s-t, ezért a hélium, egy nemesgáz, a berillium fölé, reakcióképes fémek közé kerül:[1] ez az ára. Az utolsó sor csonka, mert a táblázat a 118. elemig tart. Spirál alakú táblázatok is vannak, például Theodor Benfey 1964-es spirálja,[2] amelyben az elemek a hidrogéntől kifelé tekerednek, sorvégi törés nélkül. A megszokott elrendezéshez válaszd a táblázat fölött a 18 oszlopos nézetet.",
+    "src": [
+     "https://link.springer.com/article/10.1007/s10698-017-9299-y",
+     "https://www.ideals.illinois.edu/items/134826"
+    ]
    }
   ],
   "qs": [
@@ -1493,8 +1644,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=rad&level=core",
-    "en": "An atom has no sharp edge, so its size is measured from its neighbours. The covalent radius is half the distance between two atoms of the same element joined by a single bond. For different atoms, the two radii add up roughly to the length of the bond. Atoms shrink from left to right, because the nucleus gains protons and pulls the same shell closer, and they grow down a column, because each row adds a shell.",
-    "hu": "Az atomnak nincs éles széle, ezért a méretét a szomszédaihoz mérik. A kovalens sugár ugyanazon elem két, egyszeres kötéssel összekapcsolt atomja közötti távolság fele. Különböző atomoknál a két sugár összege nagyjából a kötés hossza. Az atomok balról jobbra zsugorodnak, mert az atommagban nő a protonok száma, és közelebb húzza ugyanazt a héjat, lefelé egy oszlopban pedig nőnek, mert minden sor egy héjjal többet ad."
+    "en": "An atom has no sharp edge, so its size is measured from its neighbours. The covalent radius is half the distance between two atoms of the same element joined by a single bond. For different atoms, the two radii add up roughly to the length of the bond. Atoms shrink from left to right, because the nucleus gains protons and pulls the same shell closer, and they grow down a column, because each row adds a shell.[1]",
+    "hu": "Az atomnak nincs éles széle, ezért a méretét a szomszédaihoz mérik. A kovalens sugár ugyanazon elem két, egyszeres kötéssel összekapcsolt atomja közötti távolság fele. Különböző atomoknál a két sugár összege nagyjából a kötés hossza. Az atomok balról jobbra zsugorodnak, mert az atommagban nő a protonok száma, és közelebb húzza ugyanazt a héjat, lefelé egy oszlopban pedig nőnek, mert minden sor egy héjjal többet ad.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#caesium&view=rad&level=core",
@@ -1503,18 +1657,28 @@ window.TOURS=[
    },
    {
     "h": "#view=scat&level=core&question=2",
-    "en": "The space one mole of atoms takes up in the solid, the atomic volume, tells about size too. Lothar Meyer worked it out in 1870 by dividing each atomic weight by the density, as in the tour on the mole, and plotted it against atomic weight; here the axis is the atomic number. It rises and falls in waves, with an alkali metal on each peak: the repetition is visible at a glance.",
-    "hu": "A méretről az is árulkodik, mekkora helyet foglal el egy mól atom a szilárd anyagban: ez az atomtérfogat. Lothar Meyer 1870-ben úgy számolta ki, hogy az atomtömeget elosztotta a sűrűséggel, ahogy a mólról szóló túrában láttad, és az atomtömeg függvényében ábrázolta; itt a vízszintes tengelyen a rendszám van. Hullámzik, minden csúcson egy alkálifémmel: az ismétlődés egy pillantással látszik."
+    "en": "The space one mole of atoms takes up in the solid, the atomic volume, tells about size too. Lothar Meyer worked it out in 1870 by dividing each atomic weight by the density,[1] as in the tour on the mole, and plotted it against atomic weight; here the axis is the atomic number. It rises and falls in waves, with an alkali metal on each peak: the repetition is visible at a glance.",
+    "hu": "A méretről az is árulkodik, mekkora helyet foglal el egy mól atom a szilárd anyagban: ez az atomtérfogat. Lothar Meyer 1870-ben úgy számolta ki, hogy az atomtömeget elosztotta a sűrűséggel,[1] ahogy a mólról szóló túrában láttad, és az atomtömeg függvényében ábrázolta; itt a vízszintes tengelyen a rendszám van. Hullámzik, minden csúcson egy alkálifémmel: az ismétlődés egy pillantással látszik.",
+    "src": [
+     "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
+    ]
    },
    {
     "h": "#view=scat&level=core&question=4",
-    "en": "Size matters for chemistry: in a large atom the outer electron is far from the nucleus and shielded by inner shells, so it leaves easily. Large atoms have a low ionisation energy.",
-    "hu": "A méret számít a kémiában: egy nagy atomban a külső elektron messze van az atommagtól, és a belső héjak árnyékolják, ezért könnyen távozik. A nagy atomok ionizációs energiája kicsi."
+    "en": "Size matters for chemistry: in a large atom the outer electron is far from the nucleus and shielded by inner shells, so it leaves easily. Large atoms have a low ionisation energy.[1]",
+    "hu": "A méret számít a kémiában: egy nagy atomban a külső elektron messze van az atommagtól, és a belső héjak árnyékolják, ezért könnyen távozik. A nagy atomok ionizációs energiája kicsi.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#beryllium&view=en&level=core",
-    "en": "One step to the right makes atoms smaller and more electronegative, one step down larger and less so. Going diagonally, the two roughly cancel, so some diagonal neighbours resemble each other in some respects: lithium and magnesium, beryllium and aluminium, boron and silicon. Their electronegativities are close (0.98 and 1.31, 1.57 and 1.61, 2.04 and 1.90). Lithium and magnesium both form nitrides when they burn in air; the oxides of beryllium and aluminium both react with acids and with strong bases, which is called amphoteric behaviour; boron and silicon both form acidic oxides and glassy networks, as in borosilicate glass.",
-    "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok bizonyos tekintetben hasonlítanak egymásra: a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja savakkal és erős bázisokkal is reagál, ezt nevezzük amfoter viselkedésnek; a bór és a szilícium savas oxidot és üvegszerű hálózatot alkot, például a boroszilikát üvegben."
+    "en": "One step to the right makes atoms smaller and more electronegative, one step down larger and less so. Going diagonally, the two roughly cancel, so some diagonal neighbours resemble each other in some respects:[1] lithium and magnesium, beryllium and aluminium, boron and silicon. Their electronegativities are close (0.98 and 1.31, 1.57 and 1.61, 2.04 and 1.90). Lithium and magnesium both form nitrides when they burn in air; the oxides of beryllium and aluminium both react with acids and with strong bases, which is called amphoteric behaviour;[2] boron and silicon both form acidic oxides[1] and glassy networks, as in borosilicate glass.",
+    "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok bizonyos tekintetben hasonlítanak egymásra:[1] a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja savakkal és erős bázisokkal is reagál, ezt nevezzük amfoter viselkedésnek;[2] a bór és a szilícium savas oxidot[1] és üvegszerű hálózatot alkot, például a boroszilikát üvegben.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Diagonal_relationship",
+     "https://www.products.pcc.eu/en/academy/oxides/"
+    ]
    }
   ],
   "qs": [
