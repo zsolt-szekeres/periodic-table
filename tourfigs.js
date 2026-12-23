@@ -95,5 +95,25 @@ function shell3(){
   {note:tr('The energy needed to free the electron from each level, from measured levels (NIST). Hydrogen’s first shell lies far below, at 1312 kJ/mol.'),
    alt:tr('Two sets of energy levels. In hydrogen the s, p and d levels of the third shell lie at the same height, 146 kJ/mol below freedom. In sodium 3s lies at 496, 3p at 293 and 3d at 147 kJ/mol; 4s, at 188, is below 3d.')});
 }
-return{spectrum,series,letters,shell3};
+// ----- the halogens. Colours of the layers and of the silver halides as in the class experiments of the Royal Society of Chemistry
+const HA={Cl:['chlorine','#e4ecb4','#f1f5e6'],Br:['bromine','#f0a030','#fbeccb'],I:['iodine','#8d4bb0','#e3b673']},HO=['Cl','Br','I'],sb=t=>t.replace(/([a-z])2/gi,'$1₂');
+const tube=(x,inner,top,l1,l2)=>`<g transform="translate(${x} 0)"><clipPath id="tc${x}"><path d="M0 30V132a24 24 0 0 0 48 0V30Z"/></clipPath><g clip-path="url(#tc${x})">${inner}</g><path d="M-4 28H52M0 28V132a24 24 0 0 0 48 0V28" fill="none" stroke="var(--mute)" stroke-width="2.4"/><text x="24" y="18" text-anchor="middle" class="k" style="font-weight:800">${top}</text><text x="24" y="177" text-anchor="middle" class="k">${l1}</text><text x="24" y="194" text-anchor="middle" class="k">${l2}</text></g>`;
+let hal='Cl',agn=0;
+function displace(){
+  const X=HO.indexOf(hal),R=HO.map((y,i)=>{const goes=i>X,f=goes?y:hal;return{y,goes,f}});
+  return out(`viewBox="0 0 354 204" aria-hidden="true" focusable="false">${R.map((r,i)=>tube(66+i*100,`<rect y="52" width="48" height="36" fill="${HA[r.f][1]}"/><rect y="88" width="48" height="70" fill="${HA[r.f][2]}"/><path d="M0 88H48M0 52H48" stroke="#0004"/>`,'K'+r.y,r.goes?sb(r.y+'2'):tr('no change'),r.goes?tr('set free'):'')).join('')}
+  <text x="4" y="66" class="k">${tr('solvent')}</text><text x="4" y="116" class="k">${tr('water')}</text>`,
+  {opts:HO.map(k=>[k,sb(k+'2'),HA[k][1],k===hal]),set:k=>{hal=k},
+   note:tr('Into each solution goes the halogen chosen here. Shaken with a colourless solvent that floats on water, the free halogen gathers in it and shows its colour.')+' '+R.filter(r=>r.goes).map(r=>sb(`${hal}2 + 2 ${r.y}⁻ → 2 ${hal}⁻ + ${r.y}2`)).join('; ')+(X<2?'.':tr('Iodine pushes out neither.')),
+   alt:tr('Three test tubes with potassium chloride, bromide and iodide solution, to which a halogen is added: {0}.',tr(HA[hal][0]))+' '+R.map(r=>`K${r.y}: ${r.goes?tr(HA[r.y][0])+' '+tr('set free'):tr('no change')}`).join('; ')+'.'});
+}
+const AG=[['F','',9],['Cl','#ffffff',1],['Br','#f4e7b4',2],['I','#ecd84e',9]],AGN=['silver nitrate','+ dilute ammonia','+ concentrated ammonia'],AGC=['','white','cream','yellow'];
+function silver(){
+  const st=AG.map(([y,c,n],i)=>!c?['none',tr('stays clear')]:agn>=n?['gone',tr('dissolves')]:['solid',tr(AGC[i])]);
+  return out(`viewBox="0 0 354 204" aria-hidden="true" focusable="false">${AG.map(([y,c],i)=>tube(22+i*86,`<rect y="52" width="48" height="110" fill="#dcecf7"/>${st[i][0]==='solid'?`<rect y="112" width="48" height="50" fill="${c}"/><path d="M0 112q6 -5 12 0t12 0t12 0t12 0V118H0Z" fill="${c}"/>`:''}`,y+'⁻',st[i][1],c&&st[i][0]==='solid'?'Ag'+y:'')).join('')}`,
+  {opts:AGN.map((n,i)=>[i,tr(n),'',i===agn]),set:k=>{agn=+k},
+   note:tr(agn?'Ammonia binds the silver ions. The dilute solution dissolves only silver chloride, the concentrated one silver bromide too; silver iodide stays.':'Ag⁺ + X⁻ → AgX: the silver halide falls out as a solid. Silver fluoride stays dissolved.'),
+   alt:tr('Four test tubes with fluoride, chloride, bromide and iodide solution. Added: {0}.',AGN.slice(0,1).concat(agn?AGN[agn]:[]).map(n=>tr(n)).join(' '))+' '+AG.map(([y],i)=>`${y}⁻: ${st[i][1]}`).join('; ')+'.'});
+}
+return{spectrum,series,letters,shell3,displace,silver};
 };

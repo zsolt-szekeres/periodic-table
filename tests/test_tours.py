@@ -211,11 +211,11 @@ def test_next_tours_never_jump_two_levels(open_page):
     assert not jumps
 
 
-def test_the_core_tours_stand_in_four_threads(open_page):
+def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 4], ['Reakciók', 3], ['Elemcsaládok', 1], ['Fény, atommag, történelem', 3]]
 
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
@@ -284,7 +284,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 15, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 16, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -442,3 +442,22 @@ def test_series_and_levels_fit_each_other(open_page):
     na = page.evaluate('QDATA.S.Na.map(x=>x[0])')
     for w in (616.1, 515.3, 568.8, 498.3, 466.9, 449.8, 439.3, 589.0):
         assert any(abs(w - x) < 0.2 for x in na), w
+
+
+def test_the_halogen_figures(open_page):
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig===f));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.evaluate(go, 'displace')
+    page.wait_for_timeout(300)
+    # a halogen frees only those below it
+    for x, n in (('Cl', 2), ('Br', 1), ('I', 0)):
+        page.click(f'[data-fk={x}]')
+        assert label().count('set free') == n, x
+    page.evaluate(go, 'silver')
+    page.wait_for_timeout(300)
+    assert 'Cl⁻: white; Br⁻: cream; I⁻: yellow' in label()
+    page.click('[data-fk="1"]')
+    assert 'Cl⁻: dissolves; Br⁻: cream; I⁻: yellow' in label()
+    page.click('[data-fk="2"]')
+    assert 'Cl⁻: dissolves; Br⁻: dissolves; I⁻: yellow' in label()

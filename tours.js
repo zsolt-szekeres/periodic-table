@@ -1845,6 +1845,107 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The halogens: a family of elements",
+  "hu": "A halogének: egy elemcsalád",
+  "pre": [
+   "Ions: atoms with a charge",
+   "Who gives, who takes: the activity series"
+  ],
+  "steps": [
+   {
+    "h": "#view=cat&only=h&level=core",
+    "en": "The elements of one column resemble each other. Let us look at one family closely: group 17, the halogens. Fluorine, chlorine, bromine and iodine each have seven outer electrons, one short of a noble gas’s eight. Nearly all their chemistry follows from this single gap. Halogen means “salt former” in Greek, and that is just what they do with metals.",
+    "hu": "Egy oszlop elemei hasonlítanak egymásra. Nézzünk meg közelről egy családot: a 17. csoportot, a halogéneket. A fluornak, a klórnak, a brómnak és a jódnak is hét külső elektronja van, eggyel kevesebb a nemesgázok nyolcánál. Szinte egész kémiájuk ebből az egy hiányból következik. A halogén görögül „sóképzőt” jelent, és a fémekkel pontosan ezt teszik."
+   },
+   {
+    "h": "#chlorine&view=lewis&level=core",
+    "en": "When halogen atoms have only each other, they share. Two atoms join with one shared pair of electrons, so each counts eight: F₂, Cl₂, Br₂, I₂. The other six outer electrons of each atom stay as three lone pairs. In nature you hardly ever find these molecules, because they react with almost everything. What you find is their ions: chloride in the sea and in rock salt, fluoride in the mineral fluorite, CaF₂.",
+    "hu": "Ha a halogénatomok csak egymásra számíthatnak, osztoznak. Két atomot egy közös elektronpár kapcsol össze, így mindkettő nyolcat számol: F₂, Cl₂, Br₂, I₂. Atomonként a többi hat külső elektron három nemkötő párban marad. A természetben ezeket a molekulákat szinte sosem találod meg, mert majdnem mindennel reagálnak. Az ionjaikat igen: kloridot a tengerben és a kősóban, fluoridot a fluorit nevű ásványban, CaF₂."
+   },
+   {
+    "h": "#bromine&view=look&t=298&level=core",
+    "en": "A family is alike, not identical, and the differences run in one direction. At 25 °C fluorine and chlorine are gases, bromine is a liquid, iodine a solid. The colour deepens from pale yellow through yellow-green and red-brown to nearly black. The reason is size: the larger molecules have more electrons and cling to each other more strongly. Heated, iodine gives a violet vapour. All four elements are poisonous; their ions behave quite differently.",
+    "hu": "Egy család tagjai hasonlók, de nem egyformák, és a különbségek egy irányba mutatnak. 25 °C-on a fluor és a klór gáz, a bróm folyadék, a jód szilárd. A szín a halványsárgától a sárgászöldön és a vörösbarnán át majdnem feketéig mélyül. Az ok a méret: a nagyobb molekulákban több az elektron, és erősebben tapadnak egymáshoz. Melegítve a jód ibolyaszínű gőzt ad. Mind a négy elem mérgező; az ionjaik egészen másképp viselkednek."
+   },
+   {
+    "h": "#sodium&view=bond&with=chlorine&level=core",
+    "en": "With metals they form salts. The metal gives electrons, each halogen atom takes one and becomes a halide ion: F⁻, Cl⁻, Br⁻, I⁻. The formula follows from the charges: NaCl, but MgCl₂ and AlF₃. Hot iron wool glows in all three when chlorine, bromine or iodine vapour passes over it, most brightly in chlorine and least in iodine. Chlorine and bromine take three electrons from each iron atom, giving FeCl₃ and FeBr₃; iodine gives mainly FeI₂.",
+    "hu": "A fémekkel sót képeznek. A fém elektront ad le, minden halogénatom egyet vesz fel, és halogenidion lesz belőle: F⁻, Cl⁻, Br⁻, I⁻. A képlet a töltésekből következik: NaCl, de MgCl₂ és AlF₃. A forró vasgyapot klórban, brómgőzben és jódgőzben is felizzik, klórban a leghevesebben, jódban a legkevésbé. A klór és a bróm vasatomonként három elektront vesz el, így FeCl₃ és FeBr₃ keletkezik; a jóddal főleg FeI₂."
+   },
+   {
+    "h": "#hydrogen&view=bond&with=chlorine&level=core",
+    "en": "With hydrogen each gives a gas of the same pattern: HF, HCl, HBr, HI. How they get there shows the order again. Fluorine and hydrogen explode even in the cold and dark; chlorine and hydrogen when light falls on them; bromine needs heating; with iodine the reaction is slow and never complete. Dissolved in water all four are acids. HCl(aq) is hydrochloric acid, a strong acid like HBr and HI. HF is a weak acid, yet the most dangerous: it etches glass and passes through the skin.",
+    "hu": "Hidrogénnel mindegyik azonos felépítésű gázt ad: HF, HCl, HBr, HI. Az út megint a sorrendet mutatja. A fluor és a hidrogén hidegben, sötétben is robban; a klór és a hidrogén akkor, ha fény éri; a brómhoz melegítés kell; a jóddal lassú a reakció, és sosem teljes. Vízben oldva mind a négy sav. A HCl vizes oldata a sósav, erős sav, ahogy a HBr és a HI is. A HF gyenge sav, mégis a legveszélyesebb: megmarja az üveget, és áthatol a bőrön."
+   },
+   {
+    "h": "#view=cat&only=h&level=core",
+    "fig": "displace",
+    "en": "Who is the strongest? Let them compete for the electron. Chlorine takes it from bromide and from iodide, and bromine and iodine are set free. Bromine takes it only from iodide. Iodine can take it from neither. So the order is Cl₂ > Br₂ > I₂. Fluorine would come first, but it cannot be tried in this way: it attacks the water itself. Choose which halogen is added.",
+    "hu": "Ki a legerősebb? Versenyezzenek az elektronért. A klór elveszi a bromidtól és a jodidtól is, és bróm, illetve jód szabadul fel. A bróm csak a jodidtól veszi el. A jód egyiktől sem tudja. A sorrend tehát Cl₂ > Br₂ > I₂. A fluor lenne az első, de így nem próbálható ki: magát a vizet támadja meg. Válaszd ki, melyik halogént adjuk az oldatokhoz."
+   },
+   {
+    "h": "#fluorine&view=en&level=core",
+    "en": "Why does the strength fall going down? The electron taken up goes into the outermost shell. In fluorine that is the second shell, close to the nucleus; in iodine it is the fifth. The covalent radius grows from 57 pm through 102 and 120 to 139 pm, and more inner electrons screen the nucleus. So the pull on a further electron weakens. Electronegativity shows the same: 3.98, 3.16, 2.96, 2.66. In group 1 the trend is the opposite: there an electron has to leave, and that gets easier downwards.",
+    "hu": "Miért csökken az erő lefelé? A felvett elektron a legkülső héjra kerül. A fluorban ez a második héj, közel a maghoz; a jódban az ötödik. A kovalens sugár 57 pm-ről 102-n és 120-on át 139 pm-re nő, és több belső elektron árnyékolja a magot. Egy újabb elektronra ható vonzás ezért gyengül. Az elektronegativitás ugyanezt mutatja: 3,98; 3,16; 2,96; 2,66. Az 1. csoportban fordított az irány: ott egy elektronnak távoznia kell, és ez lefelé egyre könnyebb."
+   },
+   {
+    "h": "#view=cat&only=h&level=core",
+    "fig": "silver",
+    "en": "The ions share a chemistry too, and one reagent tells them apart. Silver nitrate solution gives a solid with three of them: silver chloride is white, silver bromide cream, silver iodide yellow. The colours are close, so ammonia is added to decide: it dissolves the chloride easily, the bromide only when concentrated, the iodide not at all. Fluoride is the odd one out: silver fluoride dissolves in water. Silver halides darken in light, and photographic film is based on this.",
+    "hu": "Az ionoknak is közös a kémiájuk, és egyetlen reagens megkülönbözteti őket. Az ezüst-nitrát-oldat hárommal csapadékot ad: az ezüst-klorid fehér, az ezüst-bromid halványsárga, krémszínű, az ezüst-jodid sárga. A színek közel állnak egymáshoz, ezért ammónia dönt: a kloridot könnyen feloldja, a bromidot csak tömény oldatban, a jodidot egyáltalán nem. A fluorid kilóg a sorból: az ezüst-fluorid vízben oldódik. Az ezüst-halogenidek fényben megsötétednek, a fényképezőfilm erre épül."
+   },
+   {
+    "h": "#iodine&view=life&level=core",
+    "en": "Because they grab electrons, chlorine and iodine kill germs: chlorine keeps water safe, iodine disinfects wounds. Household bleach contains hypochlorite; mixed with acid it gives off poisonous chlorine, so the two must never meet. As ions they are part of life: chloride in blood and stomach acid, iodide for the thyroid gland, fluoride against tooth decay. How far does the family go? Astatine is so rare and radioactive that little is known of it, and tennessine, made atom by atom, may not behave like a halogen at all.",
+    "hu": "Mivel elveszik az elektront, a klór és a jód elpusztítja a kórokozókat: a klór az ivóvizet védi, a jód a sebeket fertőtleníti. A háztartási hipó hipokloritot tartalmaz; savval keverve mérgező klór szabadul fel belőle, ezért a kettő sosem kerülhet össze. Ionként az élethez tartoznak: klorid van a vérben és a gyomorsavban, a jodid a pajzsmirigynek kell, a fluorid a fogszuvasodás ellen véd. Meddig tart a család? Az asztácium olyan ritka és radioaktív, hogy keveset tudunk róla, az atomonként előállított tenesszium pedig talán nem is halogénként viselkedik."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What do all halogen atoms have in common, and what follows from it?",
+     "hu": "Mi a közös minden halogénatomban, és mi következik belőle?"
+    },
+    "a": {
+     "en": "Seven outer electrons, one short of eight. So they take up one electron (F⁻, Cl⁻, Br⁻, I⁻) or share one pair (Cl₂, HCl).",
+     "hu": "Hét külső elektron, eggyel kevesebb nyolcnál. Ezért egy elektront vesznek fel (F⁻, Cl⁻, Br⁻, I⁻), vagy egy közös párral kötnek (Cl₂, HCl)."
+    }
+   },
+   {
+    "q": {
+     "en": "Bromine water is added to potassium chloride and to potassium iodide solution. What happens?",
+     "hu": "Brómos vizet adunk kálium-klorid- és kálium-jodid-oldathoz. Mi történik?"
+    },
+    "a": {
+     "en": "Nothing with the chloride. From the iodide iodine is set free: Br₂ + 2 I⁻ → 2 Br⁻ + I₂.",
+     "hu": "A kloriddal semmi. A jodidból jód szabadul fel: Br₂ + 2 I⁻ → 2 Br⁻ + I₂."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is chlorine a stronger oxidising agent than iodine?",
+     "hu": "Miért erősebb oxidálószer a klór, mint a jód?"
+    },
+    "a": {
+     "en": "The electron it takes up comes closer to the nucleus, into the third shell and not the fifth, and is screened by fewer inner electrons.",
+     "hu": "A felvett elektron közelebb kerül a maghoz, a harmadik és nem az ötödik héjra, és kevesebb belső elektron árnyékolja."
+    }
+   },
+   {
+    "q": {
+     "en": "How do you tell chloride, bromide and iodide apart in solution?",
+     "hu": "Hogyan különböztethető meg oldatban a klorid, a bromid és a jodid?"
+    },
+    "a": {
+     "en": "With silver nitrate: white, cream and yellow solids. Dilute ammonia dissolves only the first, concentrated ammonia the second too.",
+     "hu": "Ezüst-nitráttal: fehér, krémszínű és sárga csapadék keletkezik. Híg ammónia csak az elsőt oldja fel, a tömény a másodikat is."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",
