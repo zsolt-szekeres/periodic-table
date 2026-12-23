@@ -3527,57 +3527,85 @@ window.TOURS=[
   "steps": [
    {
     "h": "#hydrogen&view=blk&level=higher&orbital=1s",
-    "en": "In quantum mechanics, from 1925 onwards (Heisenberg, Schrödinger), an electron has no exact path. It is described by a wave function ψ, and its squared magnitude, |ψ|², gives the probability density of finding the electron at each place. The wave function of a single electron is an orbital. The picture shows hydrogen's 1s orbital as a cloud (1 for the first shell, s for a spherical orbital): each dot is one place where the electron could be found, and more dots in the same volume mean a higher probability.",
-    "hu": "A kvantummechanikában, 1925-től (Heisenberg, Schrödinger), az elektronnak nincs pontos pályája. Egy hullámfüggvény írja le, amelynek abszolút értékének négyzete megmondja, mekkora eséllyel találjuk az elektront az egyes helyeken. Egyetlen elektron hullámfüggvénye az atompálya vagy orbitál. A kép a hidrogén 1s pályáját mutatja felhőként (az 1 az első héjat jelöli, az s gömbszimmetrikus pályát): minden pont egy hely, ahol az elektron előfordulhat, és azonos térfogatban több pont nagyobb valószínűséget jelez.",
-    "sec": "quantum"
+    "en": "In quantum mechanics, from 1925 onwards (Heisenberg, Schrödinger), an electron has no exact path. It is described by a wave function ψ, and its squared magnitude, |ψ|², gives the probability density of finding the electron at each place.[1] The wave function of a single electron is an orbital. The picture shows hydrogen's 1s orbital as a cloud (1 for the first shell, s for a spherical orbital): each dot is one place where the electron could be found, and more dots in the same volume mean a higher probability.",
+    "hu": "A kvantummechanikában, 1925-től (Heisenberg, Schrödinger), az elektronnak nincs pontos pályája. Egy hullámfüggvény írja le, amelynek abszolút értékének négyzete megmondja, mekkora eséllyel találjuk az elektront az egyes helyeken.[1] Egyetlen elektron hullámfüggvénye az atompálya vagy orbitál. A kép a hidrogén 1s pályáját mutatja felhőként (az 1 az első héjat jelöli, az s gömbszimmetrikus pályát): minden pont egy hely, ahol az elektron előfordulhat, és azonos térfogatban több pont nagyobb valószínűséget jelez.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+    ]
    },
    {
     "h": "#hydrogen&view=blk&level=higher&orbital=1s",
-    "en": "The graph below the cloud shows the chance of finding the electron at each distance from the nucleus. For hydrogen's 1s orbital it peaks at about 53 pm, exactly the radius of Bohr's first orbit: Bohr's number survives, but now as the most likely distance, not a fixed track. You can also drag the cloud to turn it; a 1s orbital looks the same from every side.",
-    "hu": "A felhő alatti grafikon azt mutatja, mekkora eséllyel van az elektron az atommagtól különböző távolságokban. A hidrogén 1s pályájánál nagyjából 53 pm-nél van a csúcs, pontosan Bohr első pályájának sugaránál: Bohr száma megmarad, de most a legvalószínűbb távolságként, nem rögzített pályaként. A felhőt meg is foghatod és elforgathatod; az 1s pálya minden irányból ugyanolyan.",
-    "sec": "quantum"
+    "en": "The graph below the cloud shows the chance of finding the electron at each distance from the nucleus. For hydrogen's 1s orbital it peaks at about 53 pm, exactly the radius of Bohr's first orbit:[1] Bohr's number survives, but now as the most likely distance, not a fixed track. You can also drag the cloud to turn it; a 1s orbital looks the same from every side.",
+    "hu": "A felhő alatti grafikon azt mutatja, mekkora eséllyel van az elektron az atommagtól különböző távolságokban. A hidrogén 1s pályájánál nagyjából 53 pm-nél van a csúcs, pontosan Bohr első pályájának sugaránál:[1] Bohr száma megmarad, de most a legvalószínűbb távolságként, nem rögzített pályaként. A felhőt meg is foghatod és elforgathatod; az 1s pálya minden irányból ugyanolyan.",
+    "sec": "quantum",
+    "src": [
+     "https://chem.libretexts.org/Courses/Bellarmine_University/BU%3A_Chem_103_(Christianson)/Phase_3%3A_Atoms_and_Molecules_-_the_Underlying_Reality/7%3A_Quantum_Atomic_Theory/7.7%3A_Atomic_Orbitals"
+    ]
    },
    {
     "h": "#hydrogen&view=blk&level=higher&orbital=2s",
-    "en": "The 2s orbital is also a sphere, but with a shell inside it where the wave changes sign: orange on one side, blue on the other. Where the two meet, the wave is zero and the electron is never found. Such a place is called a node. In the distance graph it shows as a dip right down to zero.",
-    "hu": "A 2s pálya is gömb, de belül van egy héj, ahol a hullám előjelet vált: az egyik oldalon narancs, a másikon kék. Ahol a kettő találkozik, a hullám nulla, ott az elektron soha nem található. Az ilyen helyet csomópontnak (csomófelületnek) nevezzük. A távolsággrafikonon ez egy egészen nulláig érő mélyedés.",
-    "sec": "quantum"
+    "en": "The 2s orbital is also a sphere, but with a shell inside it where the wave changes sign: orange on one side, blue on the other. Where the two meet, the wave is zero and the electron is never found. Such a place is called a node.[1] In the distance graph it shows as a dip right down to zero.",
+    "hu": "A 2s pálya is gömb, de belül van egy héj, ahol a hullám előjelet vált: az egyik oldalon narancs, a másikon kék. Ahol a kettő találkozik, a hullám nulla, ott az elektron soha nem található. Az ilyen helyet csomópontnak (csomófelületnek) nevezzük.[1] A távolsággrafikonon ez egy egészen nulláig érő mélyedés.",
+    "sec": "quantum",
+    "src": [
+     "https://chem.libretexts.org/Courses/Bellarmine_University/BU%3A_Chem_103_(Christianson)/Phase_3%3A_Atoms_and_Molecules_-_the_Underlying_Reality/7%3A_Quantum_Atomic_Theory/7.7%3A_Atomic_Orbitals"
+    ]
    },
    {
     "h": "#hydrogen&view=blk&level=higher&orbital=2p",
-    "en": "A 2p orbital has two lobes in which the wave function has opposite signs (the sign belongs to the wave; the electron is negative everywhere), with a flat node between them through the nucleus. There are three of them, pointing along x, y and z; switch between them with the buttons below the picture, and drag the cloud to see that they are the same shape turned in space.",
-    "hu": "A 2p pályának két lebenye van, ezekben a hullámfüggvény előjele ellentétes (az előjel a hullámé; az elektron töltése mindenütt negatív), köztük az atommagon átmenő sík csomófelülettel. Három ilyen pálya van, az x, y és z irány mentén; a kép alatti gombokkal válthatsz köztük, és a felhő forgatásával láthatod, hogy ugyanaz az alak, csak térben elfordítva.",
+    "en": "A 2p orbital has two lobes in which the wave function has opposite signs (the sign belongs to the wave; the electron is negative everywhere), with a flat node between them through the nucleus.[1] There are three of them, pointing along x, y and z; switch between them with the buttons below the picture, and drag the cloud to see that they are the same shape turned in space.",
+    "hu": "A 2p pályának két lebenye van, ezekben a hullámfüggvény előjele ellentétes (az előjel a hullámé; az elektron töltése mindenütt negatív), köztük az atommagon átmenő sík csomófelülettel.[1] Három ilyen pálya van, az x, y és z irány mentén; a kép alatti gombokkal válthatsz köztük, és a felhő forgatásával láthatod, hogy ugyanaz az alak, csak térben elfordítva.",
     "sec": "quantum",
-    "act": "#qa1"
+    "act": "#qa1",
+    "src": [
+     "https://chem.libretexts.org/Courses/Bellarmine_University/BU%3A_Chem_103_(Christianson)/Phase_3%3A_Atoms_and_Molecules_-_the_Underlying_Reality/7%3A_Quantum_Atomic_Theory/7.7%3A_Atomic_Orbitals"
+    ]
    },
    {
     "h": "#iron&view=blk&level=higher&orbital=3d",
-    "en": "The d orbitals, here iron's 3d, have two nodes through the nucleus. Four of the five look like four-leaf clovers in different orientations; the fifth, z², has two lobes along z and a ring around the middle, with cone-shaped nodes between them. Electrons in iron's partly filled 3d orbitals help explain the colours of many iron compounds and, through interactions between neighbouring atoms, the magnetism of iron metal.",
-    "hu": "A d-pályák mindegyikének, itt a vas öt 3d pályájának, két csomófelülete megy át az atommagon. Az öt közül négy különböző állású négylevelű lóherére hasonlít; az ötödik, a z², két lebenyből áll a z tengely mentén és egy gyűrűből középen, köztük kúp alakú csomófelületekkel. A vas részben betöltött 3d pályáin lévő elektronok segítenek megmagyarázni sok vasvegyület színét, a szomszédos atomok közötti kölcsönhatások révén pedig a fémvas mágnesességét is.",
+    "en": "The d orbitals, here iron's 3d, have two nodes through the nucleus. Four of the five look like four-leaf clovers in different orientations; the fifth, z², has two lobes along z and a ring around the middle,[1] with cone-shaped nodes between them. Electrons in iron's partly filled 3d orbitals help explain the colours of many iron compounds and, through interactions between neighbouring atoms, the magnetism of iron metal.",
+    "hu": "A d-pályák mindegyikének, itt a vas öt 3d pályájának, két csomófelülete megy át az atommagon. Az öt közül négy különböző állású négylevelű lóherére hasonlít; az ötödik, a z², két lebenyből áll a z tengely mentén és egy gyűrűből középen,[1] köztük kúp alakú csomófelületekkel. A vas részben betöltött 3d pályáin lévő elektronok segítenek megmagyarázni sok vasvegyület színét, a szomszédos atomok közötti kölcsönhatások révén pedig a fémvas mágnesességét is.",
     "sec": "quantum",
-    "act": "#qa0"
+    "act": "#qa0",
+    "src": [
+     "https://chem.libretexts.org/Courses/Bellarmine_University/BU%3A_Chem_103_(Christianson)/Phase_3%3A_Atoms_and_Molecules_-_the_Underlying_Reality/7%3A_Quantum_Atomic_Theory/7.7%3A_Atomic_Orbitals"
+    ]
    },
    {
     "h": "#view=blk&level=higher",
-    "en": "Three numbers label every orbital. The shell n is 1, 2, 3 … The type ℓ runs from 0 to n − 1 and is written s, p, d, f, so shell 2 has only 2s and 2p. The third number picks one orbital of the subshell: s has one, p three, d five, f seven. (The pictured pₓ and pᵧ are combinations of two such orbitals.) They give the nodes too: in hydrogen an orbital has n − 1 in all, of which ℓ pass through the nucleus and the rest are spheres.",
-    "hu": "Minden pályát három szám jellemez. A héj, n: 1, 2, 3 … A típus, ℓ: 0-tól n − 1-ig terjed, és s, p, d, f betűvel írjuk, ezért a második héjon csak 2s és 2p van. A harmadik szám az alhéj egyik pályáját választja ki: az s-nek egy van, a p-nek három, a d-nek öt, az f-nek hét. (A képen látható pₓ és pᵧ két ilyen pálya kombinációja.) A csomófelületek is ezekből adódnak: a hidrogénben egy pályának összesen n − 1 van, ebből ℓ megy át az atommagon, a többi gömb."
+    "en": "Three numbers label every orbital. The shell n is 1, 2, 3 … The type ℓ runs from 0 to n − 1 and is written s, p, d, f, so shell 2 has only 2s and 2p. The third number picks one orbital of the subshell: s has one, p three, d five, f seven.[1] (The pictured pₓ and pᵧ are combinations of two such orbitals.) They give the nodes too: in hydrogen an orbital has n − 1 in all, of which ℓ pass through the nucleus and the rest are spheres.[1]",
+    "hu": "Minden pályát három szám jellemez. A héj, n: 1, 2, 3 … A típus, ℓ: 0-tól n − 1-ig terjed, és s, p, d, f betűvel írjuk, ezért a második héjon csak 2s és 2p van. A harmadik szám az alhéj egyik pályáját választja ki: az s-nek egy van, a p-nek három, a d-nek öt, az f-nek hét.[1] (A képen látható pₓ és pᵧ két ilyen pálya kombinációja.) A csomófelületek is ezekből adódnak: a hidrogénben egy pályának összesen n − 1 van, ebből ℓ megy át az atommagon, a többi gömb.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+    ]
    },
    {
     "h": "#helium&view=spin&level=higher",
-    "en": "The electron has one more property, spin. It behaves like a tiny magnet that, along any direction we measure, shows only two values: “up” (+½) or “down” (−½). Nothing really turns inside it. In 1925 Wolfgang Pauli stated that no two electrons in an atom can agree in all four numbers. So an orbital holds at most two electrons, with opposite spins: helium's two fill 1s. The arrows in the boxes are the spins.",
-    "hu": "Az elektronnak van még egy tulajdonsága, a spin. Úgy viselkedik, mint egy parányi mágnes, amely bármelyik irányban mérjük, csak kétféle értéket mutat: „fel” (+½) vagy „le” (−½). Valójában semmi sem forog benne. 1925-ben Wolfgang Pauli kimondta, hogy egy atomban nincs két elektron, amely mind a négy számban megegyezik. Ezért egy pályán legfeljebb két elektron fér el, ellentétes spinnel: a hélium két elektronja betölti az 1s-t. A dobozokban a nyilak a spineket jelölik.",
-    "sec": "quantum"
+    "en": "The electron has one more property, spin. It behaves like a tiny magnet that, along any direction we measure, shows only two values: “up” (+½) or “down” (−½).[1] Nothing really turns inside it. In 1925 Wolfgang Pauli stated that no two electrons in an atom can agree in all four numbers. So an orbital holds at most two electrons, with opposite spins:[1] helium's two fill 1s. The arrows in the boxes are the spins.",
+    "hu": "Az elektronnak van még egy tulajdonsága, a spin. Úgy viselkedik, mint egy parányi mágnes, amely bármelyik irányban mérjük, csak kétféle értéket mutat: „fel” (+½) vagy „le” (−½).[1] Valójában semmi sem forog benne. 1925-ben Wolfgang Pauli kimondta, hogy egy atomban nincs két elektron, amely mind a négy számban megegyezik. Ezért egy pályán legfeljebb két elektron fér el, ellentétes spinnel:[1] a hélium két elektronja betölti az 1s-t. A dobozokban a nyilak a spineket jelölik.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+    ]
    },
    {
     "h": "#nitrogen&view=spin&level=higher",
-    "en": "How do electrons fill the three 2p orbitals? They spread out first. Nitrogen's three 2p electrons each have an orbital of their own, with parallel spins: this is Hund's rule. Apart, they repel each other less, and with parallel spins they avoid each other even more. Oxygen's fourth 2p electron has to pair up; step to oxygen and look. This is the dip in ionisation energy that you met at the core level.",
-    "hu": "Hogyan töltik be az elektronok a három 2p pályát? Előbb szétszóródnak. A nitrogén három 2p elektronjának mind külön pályája van, párhuzamos spinnel: ez a Hund-szabály. Külön-külön kevésbé taszítják egymást, párhuzamos spinnel pedig még jobban elkerülik egymást. Az oxigén negyedik 2p elektronjának már párba kell állnia; lépj át az oxigénre, és nézd meg. Ez az ionizációs energia visszaesése, amellyel középszinten találkoztál.",
-    "sec": "quantum"
+    "en": "How do electrons fill the three 2p orbitals? They spread out first. Nitrogen's three 2p electrons each have an orbital of their own, with parallel spins: this is Hund's rule.[1] Apart, they repel each other less, and with parallel spins they avoid each other even more. Oxygen's fourth 2p electron has to pair up; step to oxygen and look. This is the dip in ionisation energy[2] that you met at the core level.",
+    "hu": "Hogyan töltik be az elektronok a három 2p pályát? Előbb szétszóródnak. A nitrogén három 2p elektronjának mind külön pályája van, párhuzamos spinnel: ez a Hund-szabály.[1] Külön-külön kevésbé taszítják egymást, párhuzamos spinnel pedig még jobban elkerülik egymást. Az oxigén negyedik 2p elektronjának már párba kell állnia; lépj át az oxigénre, és nézd meg. Ez az ionizációs energia visszaesése,[2] amellyel középszinten találkoztál.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#view=blk&level=higher",
-    "en": "Now the shape of the table follows. One s orbital holds 2 electrons, three p orbitals 6, five d orbitals 10, seven f orbitals 14, and these are the widths of the coloured blocks. The table was found from chemistry in 1869; quantum mechanics explained its pattern more than half a century later.",
-    "hu": "Ebből már következik a táblázat alakja. Az egyetlen s-pályán 2 elektron fér el, a három p-pályán 6, az öt d-pályán 10, a hét f-pályán 14, és éppen ilyen szélesek a színes mezők. A táblázatot 1869-ben a kémia alapján találták meg; a mintázatát a kvantummechanika több mint fél évszázaddal később magyarázta meg."
+    "en": "Now the shape of the table follows. One s orbital holds 2 electrons, three p orbitals 6, five d orbitals 10, seven f orbitals 14,[1] and these are the widths of the coloured blocks. The table was found from chemistry in 1869; quantum mechanics explained its pattern more than half a century later.",
+    "hu": "Ebből már következik a táblázat alakja. Az egyetlen s-pályán 2 elektron fér el, a három p-pályán 6, az öt d-pályán 10, a hét f-pályán 14,[1] és éppen ilyen szélesek a színes mezők. A táblázatot 1869-ben a kémia alapján találták meg; a mintázatát a kvantummechanika több mint fél évszázaddal később magyarázta meg.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    }
   ],
   "qs": [
@@ -3644,51 +3672,87 @@ window.TOURS=[
   "steps": [
    {
     "h": "#chromium&view=spin&level=higher",
-    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals. In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy).",
-    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van. Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia).",
-    "sec": "quantum"
+    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals.[1] In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy).",
+    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van.[1] Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia).",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#copper&view=spin&level=higher",
-    "en": "Copper does the same with a full subshell: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s². Silver and gold follow it. This is a tendency, not a law: tungsten, two rows below chromium, is 5d⁴ 6s². Copper forms both Cu⁺ (3d¹⁰) and Cu²⁺ (3d⁹); which one is favoured depends on its surroundings.",
-    "hu": "A réz ugyanezt teszi a teli alhéjjal: [Ar] 3d¹⁰ 4s¹, nem 3d⁹ 4s². Az ezüst és az arany is így tesz. Ez hajlam, nem törvény: a volfrám, két sorral a króm alatt, 5d⁴ 6s². A réz Cu⁺ (3d¹⁰) és Cu²⁺ (3d⁹) iont is képez; a környezettől függ, melyik a kedvezőbb.",
-    "sec": "quantum"
+    "en": "Copper does the same with a full subshell: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s².[1] Silver and gold follow it. This is a tendency, not a law: tungsten, two rows below chromium, is 5d⁴ 6s².[2] Copper forms both Cu⁺ (3d¹⁰) and Cu²⁺ (3d⁹); which one is favoured depends on its surroundings.",
+    "hu": "A réz ugyanezt teszi a teli alhéjjal: [Ar] 3d¹⁰ 4s¹, nem 3d⁹ 4s².[1] Az ezüst és az arany is így tesz. Ez hajlam, nem törvény: a volfrám, két sorral a króm alatt, 5d⁴ 6s².[2] A réz Cu⁺ (3d¹⁰) és Cu²⁺ (3d⁹) iont is képez; a környezettől függ, melyik a kedvezőbb.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+     "https://periodic-table.rsc.org/element/74/Tungsten"
+    ]
    },
    {
     "h": "#iron&view=spin&level=higher&charge=2",
-    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although along the table 4s fills first, its electrons also leave first. Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
-    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a táblázatban haladva a 4s töltődik be előbb, az elektronjai távoznak először is. Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
-    "sec": "quantum"
+    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although along the table 4s fills first, its electrons also leave first.[1] Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
+    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a táblázatban haladva a 4s töltődik be előbb, az elektronjai távoznak először is.[1] Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
    },
    {
     "h": "#iron&view=ox&level=higher",
-    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. In ordinary water solution zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full. (A +1 state occurs only in a few special compounds with a Zn–Zn bond.)",
-    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. Közönséges vizes oldatban a cink jellemző ionja a Zn²⁺ (3d¹⁰): d-alhéja telített marad. (+1-es oxidációs állapot csak néhány különleges, Zn–Zn kötést tartalmazó vegyületben fordul elő.)"
+    "en": "The same shows in ions. Fe²⁺ (3d⁶) is oxidised by air to Fe³⁺ (3d⁵), which is why iron(II) solutions slowly turn yellow-brown. Mn²⁺ is already 3d⁵ and is the most stable state of manganese in acid solution. In ordinary water solution zinc forms only Zn²⁺ (3d¹⁰): its d subshell stays full. (A +1 state occurs only in a few special compounds with a Zn–Zn bond.)[1]",
+    "hu": "Ugyanez látszik az ionoknál. A Fe²⁺-t (3d⁶) a levegő Fe³⁺-má (3d⁵) oxidálja, ezért sárgul meg lassan a vas(II)-oldat. A Mn²⁺ már 3d⁵, és savas oldatban ez a mangán legstabilabb állapota. Közönséges vizes oldatban a cink jellemző ionja a Zn²⁺ (3d¹⁰): d-alhéja telített marad. (+1-es oxidációs állapot csak néhány különleges, Zn–Zn kötést tartalmazó vegyületben fordul elő.)[1]",
+    "src": [
+     "https://pubmed.ncbi.nlm.nih.gov/15326350/"
+    ]
    },
    {
     "h": "#europium&view=ox&level=higher",
-    "en": "The lanthanides are almost all +3. Several common exceptions reach an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Other states exist too, such as Sm²⁺ (4f⁶). Eu²⁺ survives in water kept free of oxygen but is easily oxidised in air; Yb²⁺ is a strong reducing agent that decomposes water.",
-    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak. Több gyakori kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Más állapotok is léteznek, például a Sm²⁺ (4f⁶). Az Eu²⁺ oxigénmentes vizes oldatban fennmarad, levegőn viszont könnyen oxidálódik; az Yb²⁺ erős redukálószer, amely elbontja a vizet."
+    "en": "The lanthanides are almost all +3.[1] Several common exceptions reach an empty, half-filled or full 4f subshell: Ce⁴⁺ is 4f⁰, Eu²⁺ and Tb⁴⁺ are 4f⁷, Yb²⁺ is 4f¹⁴. Other states exist too, such as Sm²⁺ (4f⁶). Eu²⁺ survives in water kept free of oxygen but is easily oxidised in air; Yb²⁺ is a strong reducing agent that decomposes water.[2]",
+    "hu": "A lantanoidák szinte mind +3-as oxidációs állapotúak.[1] Több gyakori kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el: a Ce⁴⁺ 4f⁰, az Eu²⁺ és a Tb⁴⁺ 4f⁷, az Yb²⁺ 4f¹⁴. Más állapotok is léteznek, például a Sm²⁺ (4f⁶). Az Eu²⁺ oxigénmentes vizes oldatban fennmarad, levegőn viszont könnyen oxidálódik; az Yb²⁺ erős redukálószer, amely elbontja a vizet.[2]",
+    "src": [
+     "https://www.open.edu/openlearn/mod/oucontent/view.php?id=82441&section=3.5",
+     "https://connectsci.au/ch/article-split/72/12/927/100729/Element-70-Ytterbium"
+    ]
    },
    {
     "h": "#ytterbium&view=bp&level=higher",
-    "en": "The metals tell the same story. Europium and ytterbium keep their half-filled 4f⁷ and full 4f¹⁴ in the metal too, so each atom gives only two electrons to the metallic bond, like calcium, strontium and barium; the other lanthanides give three. The bond is weaker, and the boiling points drop: ytterbium 1469 K against 2223 K for thulium and 3675 K for lutetium, europium 1802 K against 2173 K for samarium and 3546 K for gadolinium. At 1500 K ytterbium is already a gas.",
-    "hu": "A fémek is ugyanezt mutatják. Az európium és az itterbium fémes állapotban is megtartja félig telt 4f⁷, illetve telített 4f¹⁴ alhéját, így atomonként csak két elektront ad a fémes kötésbe, mint a kalcium, a stroncium és a bárium; a többi lantanoida hármat. A kötés gyengébb, a forráspont alacsonyabb: az itterbiumé 1469 K, szemben a túlium 2223 és a lutécium 3675 K-ével, az európiumé 1802 K, szemben a szamárium 2173 és a gadolínium 3546 K-ével. 1500 K-en az itterbium már gáz."
+    "en": "The metals tell the same story. Europium and ytterbium keep their half-filled 4f⁷ and full 4f¹⁴ in the metal too, so each atom gives only two electrons to the metallic bond,[1] like calcium, strontium and barium; the other lanthanides give three. The bond is weaker, and the boiling points drop: ytterbium 1469 K[2] against 2223 K for thulium and 3675 K for lutetium, europium 1802 K[3] against 2173 K for samarium and 3546 K for gadolinium.[4] At 1500 K ytterbium is already a gas.",
+    "hu": "A fémek is ugyanezt mutatják. Az európium és az itterbium fémes állapotban is megtartja félig telt 4f⁷, illetve telített 4f¹⁴ alhéját, így atomonként csak két elektront ad a fémes kötésbe,[1] mint a kalcium, a stroncium és a bárium; a többi lantanoida hármat. A kötés gyengébb, a forráspont alacsonyabb: az itterbiumé 1469 K,[2] szemben a túlium 2223 és a lutécium 3675 K-ével, az európiumé 1802 K,[3] szemben a szamárium 2173 és a gadolínium 3546 K-ével.[4] 1500 K-en az itterbium már gáz.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Lanthanide",
+     "https://periodic-table.rsc.org/element/70/Ytterbium",
+     "https://periodic-table.rsc.org/element/63/Europium",
+     "https://periodic-table.rsc.org/element/64/Gadolinium"
+    ]
    },
    {
     "h": "#europium&view=met&level=higher",
-    "en": "With fewer bonding electrons the atoms sit farther apart. The metallic radius of europium, 198 pm, equals calcium's, and ytterbium's is 194 pm, while their neighbours are around 172–179 pm. They are lighter too: europium 5.24 g/cm³ against 7.52 for samarium and 7.90 for gadolinium, ytterbium 6.90 against 9.32 for thulium and 9.84 for lutetium.",
-    "hu": "Kevesebb kötő elektronnal az atomok távolabb kerülnek egymástól. Az európium fémes sugara, 198 pm, megegyezik a kalciuméval, az itterbiumé 194 pm, míg szomszédaiké 172–179 pm körül van. Sűrűségük is kisebb: az európiumé 5,24 g/cm³, szemben a szamárium 7,52 és a gadolínium 7,90 értékével, az itterbiumé 6,90, szemben a túlium 9,32 és a lutécium 9,84 értékével."
+    "en": "With fewer bonding electrons the atoms sit farther apart. The metallic radius of europium, 198 pm, equals calcium's, and ytterbium's is 194 pm, while their neighbours are around 172–179 pm. They are lighter too: europium 5.24 g/cm³[1] against 7.52 for samarium and 7.90 for gadolinium,[2] ytterbium 6.90[3] against 9.32 for thulium and 9.84 for lutetium.",
+    "hu": "Kevesebb kötő elektronnal az atomok távolabb kerülnek egymástól. Az európium fémes sugara, 198 pm, megegyezik a kalciuméval, az itterbiumé 194 pm, míg szomszédaiké 172–179 pm körül van. Sűrűségük is kisebb: az európiumé 5,24 g/cm³,[1] szemben a szamárium 7,52 és a gadolínium 7,90 értékével,[2] az itterbiumé 6,90,[3] szemben a túlium 9,32 és a lutécium 9,84 értékével.",
+    "src": [
+     "https://periodic-table.rsc.org/element/63/Europium",
+     "https://periodic-table.rsc.org/element/64/Gadolinium",
+     "https://periodic-table.rsc.org/element/70/Ytterbium"
+    ]
    },
    {
     "h": "#calcium&view=cat&level=higher",
-    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions: each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.",
-    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva: minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is."
+    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions:[1] each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.[2]",
+    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva:[1] minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is.[2]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Solvated_electron",
+     "https://periodic-table.rsc.org/element/63/Europium"
+    ]
    },
    {
     "h": "#gadolinium&view=mag&level=higher",
-    "en": "Gadolinium sits in the middle, with seven 4f electrons, all with parallel spins. That makes Gd³⁺ colourless and strongly magnetic: the metal is ferromagnetic below about 20 °C, and gadolinium compounds are used as contrast agents in MRI scans.",
-    "hu": "A gadolínium középen áll, hét 4f-elektronnal, mind párhuzamos spinnel. Ezért színtelen a Gd³⁺, és ezért erősen mágneses: a fém kb. 20 °C alatt ferromágneses, gadolíniumvegyületeket pedig kontrasztanyagként használnak az MR-vizsgálatokban."
+    "en": "Gadolinium sits in the middle, with seven 4f electrons, all with parallel spins.[1] That makes Gd³⁺ colourless and strongly magnetic: the metal is ferromagnetic below about 20 °C,[2] and gadolinium compounds are used as contrast agents in MRI scans.[1]",
+    "hu": "A gadolínium középen áll, hét 4f-elektronnal, mind párhuzamos spinnel.[1] Ezért színtelen a Gd³⁺, és ezért erősen mágneses: a fém kb. 20 °C alatt ferromágneses,[2] gadolíniumvegyületeket pedig kontrasztanyagként használnak az MR-vizsgálatokban.[1]",
+    "src": [
+     "https://periodic-table.rsc.org/element/64/Gadolinium",
+     "https://www.mdpi.com/2073-4352/11/2/82"
+    ]
    }
   ],
   "qs": [
@@ -3765,43 +3829,65 @@ window.TOURS=[
   "steps": [
    {
     "h": "#sodium&view=ie&level=higher",
-    "en": "So far we took one electron off an atom. We can go on. Sodium's first electron costs 496 kJ/mol, the second 4,560, about nine times as much. The first is alone in the third shell; the second has to come out of the full second shell, closer to the nucleus. The chart in the panel shows every step for sodium, in electronvolts: 1 eV for each atom is 96.5 kJ for a mole.",
-    "hu": "Eddig egyetlen elektront vettünk el az atomtól. De folytathatjuk. A nátrium első elektronja 496 kJ/mol-ba kerül, a második 4560-ba, nagyjából kilencszer annyiba. Az első egyedül van a harmadik héjon; a másodikat már a betelt, a maghoz közelebbi második héjról kell elvenni. A panel grafikonja a nátrium minden lépését mutatja, elektronvoltban: atomonként 1 eV egy mólra 96,5 kJ.",
-    "sec": "quantum"
+    "en": "So far we took one electron off an atom. We can go on. Sodium's first electron costs 496 kJ/mol, the second 4,560, about nine times as much.[1] The first is alone in the third shell; the second has to come out of the full second shell, closer to the nucleus. The chart in the panel shows every step for sodium, in electronvolts: 1 eV for each atom is 96.5 kJ for a mole.",
+    "hu": "Eddig egyetlen elektront vettünk el az atomtól. De folytathatjuk. A nátrium első elektronja 496 kJ/mol-ba kerül, a második 4560-ba, nagyjából kilencszer annyiba.[1] Az első egyedül van a harmadik héjon; a másodikat már a betelt, a maghoz közelebbi második héjról kell elvenni. A panel grafikonja a nátrium minden lépését mutatja, elektronvoltban: atomonként 1 eV egy mólra 96,5 kJ.",
+    "sec": "quantum",
+    "src": [
+     "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.12%3A_Ionization_Energy"
+    ]
    },
    {
     "h": "#magnesium&view=ie&level=higher",
-    "en": "Every further electron is harder to remove, because it leaves an ion that is already positive. That alone is not a jump. Look at the ratios for magnesium: 738, 1,451 and 7,733 kJ/mol. The second step costs twice the first, the third over five times the second. The jump comes after two electrons: magnesium has two outer electrons, forms Mg²⁺, and does not form Mg³⁺ in chemistry.",
-    "hu": "Minden további elektront nehezebb elvenni, mert már pozitív iontól szakad el. Ez önmagában még nem ugrás. Nézd meg a magnéziumnál az arányokat: 738, 1451 és 7733 kJ/mol. A második lépés kétszer annyiba kerül, mint az első, a harmadik több mint ötször annyiba, mint a második. Az ugrás két elektron után jön: a magnéziumnak két külső elektronja van, Mg²⁺-iont képez, Mg³⁺ pedig a kémiában nem keletkezik.",
-    "sec": "quantum"
+    "en": "Every further electron is harder to remove, because it leaves an ion that is already positive. That alone is not a jump. Look at the ratios for magnesium: 738, 1,451 and 7,733 kJ/mol.[1] The second step costs twice the first, the third over five times the second. The jump comes after two electrons: magnesium has two outer electrons, forms Mg²⁺, and does not form Mg³⁺ in chemistry.",
+    "hu": "Minden további elektront nehezebb elvenni, mert már pozitív iontól szakad el. Ez önmagában még nem ugrás. Nézd meg a magnéziumnál az arányokat: 738, 1451 és 7733 kJ/mol.[1] A második lépés kétszer annyiba kerül, mint az első, a harmadik több mint ötször annyiba, mint a második. Az ugrás két elektron után jön: a magnéziumnak két külső elektronja van, Mg²⁺-iont képez, Mg³⁺ pedig a kémiában nem keletkezik.",
+    "sec": "quantum",
+    "src": [
+     "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.12%3A_Ionization_Energy"
+    ]
    },
    {
     "h": "#aluminium&view=ie&level=higher",
-    "en": "So the energies alone give the group. An element of period 3 needs 578, 1,817, 2,745 and then 11,578 kJ/mol. Counting from the first electron, the first big jump comes after the third, so it has three outer electrons: aluminium. The puzzle “Ionisation energy jumps” asks exactly this. Compare ratios, not differences: the differences grow anyway as the charge of the ion grows.",
-    "hu": "Az energiákból tehát kiolvasható a csoport. Egy 3. periódusbeli elemnek 578, 1817, 2745, majd 11 578 kJ/mol kell. Az elsőtől számolva az első nagy ugrás a harmadik elektron után van, tehát három külső elektronja van: ez az alumínium. Az „Ionizációsenergia-ugrások” feladvány pontosan ezt kérdezi. Az arányokat hasonlítsd össze, ne a különbségeket: a különbségek az ion töltésével amúgy is nőnek.",
-    "sec": "quantum"
+    "en": "So the energies alone give the group. An element of period 3 needs 578, 1,817, 2,745 and then 11,578 kJ/mol.[1] Counting from the first electron, the first big jump comes after the third, so it has three outer electrons: aluminium. The puzzle “Ionisation energy jumps” asks exactly this. Compare ratios, not differences: the differences grow anyway as the charge of the ion grows.",
+    "hu": "Az energiákból tehát kiolvasható a csoport. Egy 3. periódusbeli elemnek 578, 1817, 2745, majd 11 578 kJ/mol kell.[1] Az elsőtől számolva az első nagy ugrás a harmadik elektron után van, tehát három külső elektronja van: ez az alumínium. Az „Ionizációsenergia-ugrások” feladvány pontosan ezt kérdezi. Az arányokat hasonlítsd össze, ne a különbségeket: a különbségek az ion töltésével amúgy is nőnek.",
+    "sec": "quantum",
+    "src": [
+     "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.12%3A_Ionization_Energy"
+    ]
    },
    {
     "h": "#potassium&view=ie&level=higher",
-    "en": "Take off all the electrons, and the shells appear one after another. Potassium has 19: one cheap electron, then a jump, eight on a rising slope, a jump, eight more, a jump, and the last two, right beside the nucleus. Counted from the inside: 2, 8, 8, 1. The shells are no invention: they can be read off measured numbers. The last electron costs about a thousand times as much as the first.",
-    "hu": "Vedd el az összes elektront, és egymás után megjelennek a héjak. A káliumnak 19 van: egy olcsó elektron, aztán ugrás, nyolc egy emelkedőn, ugrás, újabb nyolc, ugrás, végül az utolsó kettő, közvetlenül az atommag mellett. Belülről számolva: 2, 8, 8, 1. A héjak nem kitaláltak: mért számokból olvashatók ki. Az utolsó elektron nagyjából ezerszer annyiba kerül, mint az első.",
-    "sec": "quantum"
+    "en": "Take off all the electrons, and the shells appear one after another. Potassium has 19: one cheap electron, then a jump,[1] eight on a rising slope, a jump, eight more, a jump, and the last two, right beside the nucleus. Counted from the inside: 2, 8, 8, 1. The shells are no invention: they can be read off measured numbers. The last electron costs about a thousand times as much as the first.",
+    "hu": "Vedd el az összes elektront, és egymás után megjelennek a héjak. A káliumnak 19 van: egy olcsó elektron, aztán ugrás,[1] nyolc egy emelkedőn, ugrás, újabb nyolc, ugrás, végül az utolsó kettő, közvetlenül az atommag mellett. Belülről számolva: 2, 8, 8, 1. A héjak nem kitaláltak: mért számokból olvashatók ki. Az utolsó elektron nagyjából ezerszer annyiba kerül, mint az első.",
+    "sec": "quantum",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ]
    },
    {
     "h": "#chlorine&view=ea&level=higher",
-    "en": "Now the other way: give the atom an electron. The electron affinity is the energy released when a lone atom takes one up. The halogens release the most, chlorine 349 kJ/mol, because the newcomer completes their shell. Fluorine releases a little less, 328: its atom is so small that the seven outer electrons already there push the new one harder.",
-    "hu": "Most fordítva: adjunk az atomnak elektront. Az elektronaffinitás az az energia, amely felszabadul, ha egy magányos atom felvesz egyet. A halogéneknél a legtöbb, a klórnál 349 kJ/mol, mert az új elektronnal betelik a héjuk. A fluornál valamivel kevesebb, 328: az atomja olyan kicsi, hogy a már ott lévő hét külső elektron erősebben taszítja az újat."
+    "en": "Now the other way: give the atom an electron. The electron affinity is the energy released when a lone atom takes one up. The halogens release the most, chlorine 349 kJ/mol,[1] because the newcomer completes their shell. Fluorine releases a little less, 328:[1] its atom is so small that the seven outer electrons already there push the new one harder.",
+    "hu": "Most fordítva: adjunk az atomnak elektront. Az elektronaffinitás az az energia, amely felszabadul, ha egy magányos atom felvesz egyet. A halogéneknél a legtöbb, a klórnál 349 kJ/mol,[1] mert az új elektronnal betelik a héjuk. A fluornál valamivel kevesebb, 328:[1] az atomja olyan kicsi, hogy a már ott lévő hét külső elektron erősebben taszítja az újat.",
+    "src": [
+     "https://www.chemguide.co.uk/atoms/properties/eas.html"
+    ]
    },
    {
     "h": "#nitrogen&view=ea&level=higher",
-    "en": "The gaps are telling too. Neon has a full shell, beryllium and magnesium a full s subshell: a new electron would have to start a higher level, and no stable ion forms. In nitrogen each 2p orbital already has one electron, so the newcomer would have to pair up; that does not pay either. The pattern is the same as for ionisation: shells and subshells.",
-    "hu": "A hiányok is beszédesek. A neonnak betelt héja, a berilliumnak és a magnéziumnak betelt s-alhéja van: az új elektronnak magasabb szintet kellene kezdenie, és nem lesz stabil ion. A nitrogénben mindegyik 2p pályán van már egy elektron, az újnak párba kellene állnia; ez sem éri meg. A mintázat ugyanaz, mint az ionizációnál: héjak és alhéjak."
+    "en": "The gaps are telling too. Neon has a full shell, beryllium and magnesium a full s subshell: a new electron would have to start a higher level, and no stable ion forms.[1] In nitrogen each 2p orbital already has one electron, so the newcomer would have to pair up; that does not pay either.[2] The pattern is the same as for ionisation: shells and subshells.",
+    "hu": "A hiányok is beszédesek. A neonnak betelt héja, a berilliumnak és a magnéziumnak betelt s-alhéja van: az új elektronnak magasabb szintet kellene kezdenie, és nem lesz stabil ion.[1] A nitrogénben mindegyik 2p pályán van már egy elektron, az újnak párba kellene állnia; ez sem éri meg.[2] A mintázat ugyanaz, mint az ionizációnál: héjak és alhéjak.",
+    "src": [
+     "https://hyperphysics.gsu.edu/hbase/Chemical/eleaff.html",
+     "https://chem.libretexts.org/Courses/Mount_Royal_University/Chem_1201/Unit_2._Periodic_Properties_of_the_Elements/2.10%3A_Electron_Affinities"
+    ]
    },
    {
     "h": "#oxygen&view=ion&level=higher&charge=-2",
-    "en": "Oxygen releases 141 kJ/mol with the first electron, but the second has to be pushed onto an ion that is already negative, and that costs energy. A lone O²⁻ ion falls apart at once. In magnesium oxide it exists all the same: when Mg²⁺ and O²⁻ come together in a lattice, their attraction pays back far more than the electrons cost. So the energies of single atoms do not decide alone what forms.",
-    "hu": "Az oxigén az első elektronnál 141 kJ/mol-t ad le, a másodikat azonban már egy negatív ionra kell rákényszeríteni, és ez energiába kerül. A magányos O²⁻-ion azonnal szétesik. A magnézium-oxidban mégis létezik: amikor a Mg²⁺ és az O²⁻ rácsba rendeződik, a vonzásuk sokkal többet ad vissza, mint amennyibe az elektronok kerültek. Hogy mi keletkezik, azt tehát nem egyedül a magányos atomok energiái döntik el.",
-    "sec": "quantum"
+    "en": "Oxygen releases 141 kJ/mol with the first electron, but the second has to be pushed onto an ion that is already negative, and that costs energy.[1] A lone O²⁻ ion falls apart at once. In magnesium oxide it exists all the same: when Mg²⁺ and O²⁻ come together in a lattice, their attraction pays back far more than the electrons cost.[1] So the energies of single atoms do not decide alone what forms.",
+    "hu": "Az oxigén az első elektronnál 141 kJ/mol-t ad le, a másodikat azonban már egy negatív ionra kell rákényszeríteni, és ez energiába kerül.[1] A magányos O²⁻-ion azonnal szétesik. A magnézium-oxidban mégis létezik: amikor a Mg²⁺ és az O²⁻ rácsba rendeződik, a vonzásuk sokkal többet ad vissza, mint amennyibe az elektronok kerültek.[1] Hogy mi keletkezik, azt tehát nem egyedül a magányos atomok energiái döntik el.",
+    "sec": "quantum",
+    "src": [
+     "https://chem.libretexts.org/Courses/Mount_Royal_University/Chem_1201/Unit_2._Periodic_Properties_of_the_Elements/2.10%3A_Electron_Affinities"
+    ]
    }
   ],
   "qs": [
@@ -3858,34 +3944,54 @@ window.TOURS=[
   "steps": [
    {
     "h": "#oxygen&view=lewis&level=higher",
-    "en": "To see how molecules attract each other we need their shape. Electron pairs repel, so the pairs around an atom spread as far apart as they can. Four pairs point to the corners of a tetrahedron: methane, CH₄, 109.5°. In ammonia one of the four is a lone pair, in water two; lone pairs take a little more room, and the angles shrink to about 107° and 104.5°. In CO₂ the carbon has only two directions to serve, so the molecule is straight.",
-    "hu": "Hogy lássuk, hogyan vonzzák egymást a molekulák, tudnunk kell az alakjukat. Az elektronpárok taszítják egymást, ezért az atom körül olyan messze kerülnek egymástól, amennyire lehet. Négy pár egy tetraéder csúcsai felé mutat: metán, CH₄, 109,5°. Az ammóniában a négyből egy, a vízben kettő nemkötő pár; ezeknek kicsit több hely kell, és a szög kb. 107°-ra, illetve 104,5°-ra csökken. A CO₂-ban a szénnek csak két irányba kell kötnie, ezért a molekula egyenes.",
-    "sec": "atom"
+    "en": "To see how molecules attract each other we need their shape. Electron pairs repel, so the pairs around an atom spread as far apart as they can. Four pairs point to the corners of a tetrahedron: methane, CH₄, 109.5°. In ammonia one of the four is a lone pair, in water two; lone pairs take a little more room, and the angles shrink to about 107° and 104.5°.[1] In CO₂ the carbon has only two directions to serve, so the molecule is straight.",
+    "hu": "Hogy lássuk, hogyan vonzzák egymást a molekulák, tudnunk kell az alakjukat. Az elektronpárok taszítják egymást, ezért az atom körül olyan messze kerülnek egymástól, amennyire lehet. Négy pár egy tetraéder csúcsai felé mutat: metán, CH₄, 109,5°. Az ammóniában a négyből egy, a vízben kettő nemkötő pár; ezeknek kicsit több hely kell, és a szög kb. 107°-ra, illetve 104,5°-ra csökken.[1] A CO₂-ban a szénnek csak két irányba kell kötnie, ezért a molekula egyenes.",
+    "sec": "atom",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+    ]
    },
    {
     "h": "#oxygen&view=bond&level=higher&with=hydrogen",
-    "en": "Now charges and shape together. The O–H bond is polar: its oxygen end is slightly negative, its hydrogen end slightly positive. Water is bent, so the two bonds do not cancel, and the molecule has a negative and a positive side: it is a dipole. The two C=O bonds of carbon dioxide are polar too, but in a straight molecule they pull in opposite directions, so it is nonpolar as a whole.",
-    "hu": "Most a töltés és az alak együtt. Az O–H kötés poláris: az oxigén felőli vége kissé negatív, a hidrogén felőli kissé pozitív. A víz molekulája hajlott, ezért a két kötés hatása nem oltja ki egymást, és a molekulának van egy negatív és egy pozitív oldala: dipólus. A szén-dioxid két C=O kötése is poláris, de az egyenes molekulában ellentétes irányba húznak, ezért a molekula egészében apoláris."
+    "en": "Now charges and shape together. The O–H bond is polar: its oxygen end is slightly negative, its hydrogen end slightly positive. Water is bent, so the two bonds do not cancel, and the molecule has a negative and a positive side: it is a dipole. The two C=O bonds of carbon dioxide are polar too, but in a straight molecule they pull in opposite directions, so it is nonpolar as a whole.[1]",
+    "hu": "Most a töltés és az alak együtt. Az O–H kötés poláris: az oxigén felőli vége kissé negatív, a hidrogén felőli kissé pozitív. A víz molekulája hajlott, ezért a két kötés hatása nem oltja ki egymást, és a molekulának van egy negatív és egy pozitív oldala: dipólus. A szén-dioxid két C=O kötése is poláris, de az egyenes molekulában ellentétes irányba húznak, ezért a molekula egészében apoláris.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+    ]
    },
    {
     "h": "#iodine&view=bp&level=higher",
-    "en": "Dipoles attract each other, but nonpolar molecules do too. The electrons are always moving, so for an instant one side of a molecule is slightly negative, and this shifts the electrons of its neighbour: the attraction is called dispersion. Among similar molecules, more electrons usually mean a cloud that shifts more easily and a stronger attraction. Go down the halogens: fluorine and chlorine are gases, bromine a liquid, iodine a solid. The noble gases follow the same trend, from helium (4 K) to radon (211 K).",
-    "hu": "A dipólusok vonzzák egymást, de az apoláris molekulák is. Az elektronok folyton mozognak, ezért egy-egy pillanatra a molekula egyik oldala kissé negatív, és ez eltolja a szomszéd elektronjait: ezt a vonzást diszperziós kölcsönhatásnak hívjuk. Hasonló molekulák között a több elektron rendszerint könnyebben eltolódó felhőt és erősebb vonzást jelent. Menj végig lefelé a halogéneken: a fluor és a klór gáz, a bróm folyadék, a jód szilárd. A nemesgázok forráspontja ugyanígy nő, a héliumtól (4 K) a radonig (211 K)."
+    "en": "Dipoles attract each other, but nonpolar molecules do too. The electrons are always moving, so for an instant one side of a molecule is slightly negative, and this shifts the electrons of its neighbour: the attraction is called dispersion.[1] Among similar molecules, more electrons usually mean a cloud that shifts more easily and a stronger attraction. Go down the halogens: fluorine and chlorine are gases, bromine a liquid, iodine a solid.[1] The noble gases follow the same trend, from helium (4 K) to radon (211 K).",
+    "hu": "A dipólusok vonzzák egymást, de az apoláris molekulák is. Az elektronok folyton mozognak, ezért egy-egy pillanatra a molekula egyik oldala kissé negatív, és ez eltolja a szomszéd elektronjait: ezt a vonzást diszperziós kölcsönhatásnak hívjuk.[1] Hasonló molekulák között a több elektron rendszerint könnyebben eltolódó felhőt és erősebb vonzást jelent. Menj végig lefelé a halogéneken: a fluor és a klór gáz, a bróm folyadék, a jód szilárd.[1] A nemesgázok forráspontja ugyanígy nő, a héliumtól (4 K) a radonig (211 K).",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    ]
    },
    {
     "h": "#view=scat&level=higher&question=14",
-    "en": "Here are the boiling points of the simple hydrides, such as CH₄, NH₃, H₂O and HF. Down each group they usually rise: more electrons, stronger dispersion. But the first members of three groups, ammonia, water and hydrogen fluoride, boil far too high. If water followed its group it would be a gas in your kitchen. Something else must hold these molecules together.",
-    "hu": "Itt az egyszerű hidridek, például a CH₄, az NH₃, a H₂O és a HF forráspontja látható. Egy csoportban lefelé többnyire nő: több elektron, erősebb diszperzió. Három csoport első tagja azonban, az ammónia, a víz és a hidrogén-fluorid, túl magasan forr. Ha a víz követné a csoportját, a konyhádban gáz volna. Ezeket a molekulákat valami másnak is össze kell tartania."
+    "en": "Here are the boiling points of the simple hydrides, such as CH₄, NH₃, H₂O and HF. Down each group they usually rise: more electrons, stronger dispersion. But the first members of three groups, ammonia, water and hydrogen fluoride, boil far too high.[1] If water followed its group it would be a gas in your kitchen. Something else must hold these molecules together.",
+    "hu": "Itt az egyszerű hidridek, például a CH₄, az NH₃, a H₂O és a HF forráspontja látható. Egy csoportban lefelé többnyire nő: több elektron, erősebb diszperzió. Három csoport első tagja azonban, az ammónia, a víz és a hidrogén-fluorid, túl magasan forr.[1] Ha a víz követné a csoportját, a konyhádban gáz volna. Ezeket a molekulákat valami másnak is össze kell tartania.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    ]
    },
    {
     "h": "#nitrogen&view=en&level=higher",
-    "en": "It is the hydrogen bond. It usually forms when a hydrogen bound to nitrogen, oxygen or fluorine comes close to a lone pair of another such atom. It is far weaker than a covalent bond: in water about 20 kJ/mol, while the O–H bond inside the molecule takes about 460. But there are many of them. They keep water liquid, hold the molecules of ice in an open lattice, so that ice floats, and join the two strands of DNA.",
-    "hu": "Ez a hidrogénkötés. Rendszerint akkor jön létre, ha egy nitrogénhez, oxigénhez vagy fluorhoz kötött hidrogén egy másik ilyen atom nemkötő elektronpárjának közelébe kerül. Sokkal gyengébb a kovalens kötésnél: vízben nagyjából 20 kJ/mol, míg a molekulán belüli O–H kötés felszakításához kb. 460 kell. De nagyon sok van belőle. Ettől folyékony a víz, ez tartja a jég molekuláit laza rácsban, ezért úszik a jég, és ez köti össze a DNS két szálát."
+    "en": "It is the hydrogen bond. It usually forms when a hydrogen bound to nitrogen, oxygen or fluorine comes close to a lone pair of another such atom.[1] It is far weaker than a covalent bond:[2] in water about 20 kJ/mol, while the O–H bond inside the molecule takes about 460. But there are many of them. They keep water liquid, hold the molecules of ice in an open lattice, so that ice floats,[3] and join the two strands of DNA.[1]",
+    "hu": "Ez a hidrogénkötés. Rendszerint akkor jön létre, ha egy nitrogénhez, oxigénhez vagy fluorhoz kötött hidrogén egy másik ilyen atom nemkötő elektronpárjának közelébe kerül.[1] Sokkal gyengébb a kovalens kötésnél:[2] vízben nagyjából 20 kJ/mol, míg a molekulán belüli O–H kötés felszakításához kb. 460 kell. De nagyon sok van belőle. Ettől folyékony a víz, ez tartja a jég molekuláit laza rácsban, ezért úszik a jég,[3] és ez köti össze a DNS két szálát.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+     "https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_8A%3A_Organic_Chemistry_-_Brief_Course_(Franz)/02%3A_Electronic_Structure_and_Covalent_Bonding/2.11%3A_The_Bonds_in_Water",
+     "https://chem1.com/acad/webtext/states/water.html"
+    ]
    },
    {
     "h": "#iodine&view=vdw&level=higher",
-    "en": "How close do atoms come that are not bonded to each other? As far as their electron clouds allow: for two atoms of the same element, half of this distance is the van der Waals radius. For iodine it is 204 pm, against a covalent radius of 139 pm. In solid iodine the two atoms of a molecule are close together and the molecules lie farther apart, held only by the weak forces, so iodine turns into violet vapour when gently warmed.",
-    "hu": "Milyen közel kerülnek egymáshoz a nem kötődő atomok? Addig, ameddig az elektronfelhőik engedik: ugyanazon elem két atomjánál ennek a távolságnak a fele a Van der Waals-sugár. A jódé 204 pm, a kovalens sugara 139 pm. A szilárd jódban a molekula két atomja közel van egymáshoz, a molekulák viszont távolabb, és csak gyenge erők tartják össze őket, ezért a jód enyhe melegítésre ibolyaszínű gőzzé alakul."
+    "en": "How close do atoms come that are not bonded to each other? As far as their electron clouds allow: for two atoms of the same element, half of this distance is the van der Waals radius. For iodine it is 204 pm,[1] against a covalent radius of 139 pm. In solid iodine the two atoms of a molecule are close together and the molecules lie farther apart, held only by the weak forces, so iodine turns into violet vapour when gently warmed.",
+    "hu": "Milyen közel kerülnek egymáshoz a nem kötődő atomok? Addig, ameddig az elektronfelhőik engedik: ugyanazon elem két atomjánál ennek a távolságnak a fele a Van der Waals-sugár. A jódé 204 pm,[1] a kovalens sugara 139 pm. A szilárd jódban a molekula két atomja közel van egymáshoz, a molekulák viszont távolabb, és csak gyenge erők tartják össze őket, ezért a jód enyhe melegítésre ibolyaszínű gőzzé alakul.",
+    "src": [
+     "https://pubs.rsc.org/en/content/articlehtml/2013/dt/c3dt50599e"
+    ]
    }
   ],
   "qs": [
@@ -3943,50 +4049,78 @@ window.TOURS=[
   "steps": [
    {
     "h": "#polonium&view=lat&level=higher",
-    "en": "In a crystal the atoms repeat one pattern in every direction. The unit cell is a box whose copies, stacked side by side, build the whole crystal. The simplest has an atom at each corner of a cube. Every atom then touches six others, and touching spheres fill only 52% of the space. Such loose stacking is rare: polonium is the only element that has it at normal pressure. You can turn the lattice in the panel.",
-    "hu": "A kristályban az atomok minden irányban ugyanazt a mintát ismétlik. Az elemi cella olyan doboz, amelynek egymás mellé rakott másolataiból az egész kristály felépül. A legegyszerűbben egy kocka minden csúcsán ül egy atom. Ekkor minden atom hat másikat érint, és az egymást érintő gömbök a térnek csak 52%-át töltik ki. Az ilyen laza rendeződés ritka: normál nyomáson egyedül a polóniumé ilyen. A panelen elforgathatod a rácsot.",
-    "sec": "lattice"
+    "en": "In a crystal the atoms repeat one pattern in every direction. The unit cell is a box whose copies, stacked side by side, build the whole crystal. The simplest has an atom at each corner of a cube. Every atom then touches six others, and touching spheres fill only 52% of the space. Such loose stacking is rare: polonium is the only element that has it at normal pressure.[1] You can turn the lattice in the panel.",
+    "hu": "A kristályban az atomok minden irányban ugyanazt a mintát ismétlik. Az elemi cella olyan doboz, amelynek egymás mellé rakott másolataiból az egész kristály felépül. A legegyszerűbben egy kocka minden csúcsán ül egy atom. Ekkor minden atom hat másikat érint, és az egymást érintő gömbök a térnek csak 52%-át töltik ki. Az ilyen laza rendeződés ritka: normál nyomáson egyedül a polóniumé ilyen.[1] A panelen elforgathatod a rácsot.",
+    "sec": "lattice",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids"
+    ]
    },
    {
     "h": "#iron&view=lat&level=higher",
-    "en": "Put one more atom in the middle of the cube, and you have the body-centred cubic lattice: eight neighbours, 68% of the space filled. Iron has it at room temperature, and so do the alkali metals, chromium and tungsten. How many atoms belong to one cell? A corner atom is shared by eight cells, so the eight corners make one atom, and the one in the middle makes two. A smaller, slanted box could also build this crystal, but the cube shows its symmetry best.",
-    "hu": "Tegyél még egy atomot a kocka közepére, és megvan a tércentrált köbös rács: nyolc szomszéd, 68%-os térkitöltés. Szobahőmérsékleten ilyen a vas, az alkálifémek, a króm és a volfrám is. Hány atom tartozik egy cellához? A csúcson ülő atomon nyolc cella osztozik, ezért a nyolc csúcs együtt egy atomot ad, a középsővel pedig kettő. Egy kisebb, ferde dobozból is fel lehetne építeni ezt a kristályt, de a kocka mutatja meg legjobban a szimmetriáját.",
-    "sec": "lattice"
+    "en": "Put one more atom in the middle of the cube, and you have the body-centred cubic lattice: eight neighbours, 68% of the space filled.[1] Iron has it at room temperature, and so do the alkali metals, chromium and tungsten. How many atoms belong to one cell? A corner atom is shared by eight cells, so the eight corners make one atom, and the one in the middle makes two. A smaller, slanted box could also build this crystal, but the cube shows its symmetry best.",
+    "hu": "Tegyél még egy atomot a kocka közepére, és megvan a tércentrált köbös rács: nyolc szomszéd, 68%-os térkitöltés.[1] Szobahőmérsékleten ilyen a vas, az alkálifémek, a króm és a volfrám is. Hány atom tartozik egy cellához? A csúcson ülő atomon nyolc cella osztozik, ezért a nyolc csúcs együtt egy atomot ad, a középsővel pedig kettő. Egy kisebb, ferde dobozból is fel lehetne építeni ezt a kristályt, de a kocka mutatja meg legjobban a szimmetriáját.",
+    "sec": "lattice",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids"
+    ]
    },
    {
     "h": "#copper&view=lat&level=higher",
-    "en": "Greengrocers stack oranges more tightly: each layer sits in the hollows of the one below. Every atom touches twelve others, and 74% of the space is filled. Kepler suspected in 1611 that equal spheres cannot be packed more densely; the proof, by Thomas Hales, came only in 1998 and needed computers. If every fourth layer lies above the first (ABC), the lattice is face-centred cubic: copper, silver, gold, aluminium.",
-    "hu": "A zöldséges ennél szorosabban rakja a narancsot: minden réteg az alatta lévő mélyedéseibe ül. Így minden atom tizenkét másikat érint, és a tér 74%-a telik meg. Kepler 1611-ben sejtette meg, hogy egyforma gömböket ennél sűrűbben nem lehet elrendezni; a bizonyítás, Thomas Hales munkája, csak 1998-ban született meg, számítógépek segítségével. Ha minden negyedik réteg kerül az első fölé (ABC), a rács lapcentrált köbös: réz, ezüst, arany, alumínium.",
-    "sec": "lattice"
+    "en": "Greengrocers stack oranges more tightly: each layer sits in the hollows of the one below. Every atom touches twelve others, and 74% of the space is filled.[1] Kepler suspected in 1611 that equal spheres cannot be packed more densely; the proof, by Thomas Hales, came only in 1998 and needed computers.[2] If every fourth layer lies above the first (ABC), the lattice is face-centred cubic: copper, silver, gold, aluminium.[1]",
+    "hu": "A zöldséges ennél szorosabban rakja a narancsot: minden réteg az alatta lévő mélyedéseibe ül. Így minden atom tizenkét másikat érint, és a tér 74%-a telik meg.[1] Kepler 1611-ben sejtette meg, hogy egyforma gömböket ennél sűrűbben nem lehet elrendezni; a bizonyítás, Thomas Hales munkája, csak 1998-ban született meg, számítógépek segítségével.[2] Ha minden negyedik réteg kerül az első fölé (ABC), a rács lapcentrált köbös: réz, ezüst, arany, alumínium.[1]",
+    "sec": "lattice",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids",
+     "https://arxiv.org/pdf/2006.00603"
+    ]
    },
    {
     "h": "#magnesium&view=lat&level=higher",
-    "en": "If already the third layer lies above the first (ABAB), the lattice is hexagonal close-packed: magnesium, titanium, cobalt. The neighbours and the space filled are the same, twelve and 74%, yet the metals behave differently. Layers of atoms slide over each other most easily along close-packed planes. A face-centred cubic crystal has such planes in four directions, a hexagonal one in only one: this is one reason why copper and gold are easy to shape cold, while magnesium cracks sooner.",
-    "hu": "Ha már a harmadik réteg az első fölé kerül (ABAB), a rács hatszöges, szoros illeszkedésű: magnézium, titán, kobalt. A szomszédok száma és a térkitöltés ugyanaz, tizenkettő és 74%, a fémek mégis másképp viselkednek. Az atomrétegek a szorosan illeszkedő síkok mentén csúsznak el a legkönnyebben egymáson. A lapcentrált köbös kristályban négy irányban vannak ilyen síkok, a hatszögesben csak egyben: részben ezért alakítható hidegen könnyen a réz és az arany, a magnézium pedig ezért reped meg hamarabb.",
-    "sec": "lattice"
+    "en": "If already the third layer lies above the first (ABAB), the lattice is hexagonal close-packed: magnesium, titanium, cobalt. The neighbours and the space filled are the same, twelve and 74%,[1] yet the metals behave differently. Layers of atoms slide over each other most easily along close-packed planes. A face-centred cubic crystal has such planes in four directions, a hexagonal one in only one: this is one reason why copper and gold are easy to shape cold, while magnesium cracks sooner.[2]",
+    "hu": "Ha már a harmadik réteg az első fölé kerül (ABAB), a rács hatszöges, szoros illeszkedésű: magnézium, titán, kobalt. A szomszédok száma és a térkitöltés ugyanaz, tizenkettő és 74%,[1] a fémek mégis másképp viselkednek. Az atomrétegek a szorosan illeszkedő síkok mentén csúsznak el a legkönnyebben egymáson. A lapcentrált köbös kristályban négy irányban vannak ilyen síkok, a hatszögesben csak egyben: részben ezért alakítható hidegen könnyen a réz és az arany, a magnézium pedig ezért reped meg hamarabb.[2]",
+    "sec": "lattice",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids",
+     "https://arxiv.org/pdf/1605.02946"
+    ]
    },
    {
     "h": "#copper&view=met&level=higher",
-    "en": "The lattice gives sizes. In copper neighbouring atoms are 256 pm apart; half of that, 128 pm, is the metallic radius shown here. It gives the density too. A copper cell is a cube with edges of 362 pm holding four atoms. Four atoms weigh 4 × 63.55 g divided by 6.022 × 10²³, and divided by the volume of the cube this makes about 8.9 g/cm³. Measure the density of a piece of copper, and you find practically the same.",
-    "hu": "A rács megadja a méreteket. A rézben a szomszédos atomok távolsága 256 pm; ennek a fele, 128 pm az itt látható fémes sugár. A sűrűség is kiszámítható. A réz cellája 362 pm élű kocka, benne négy atom. Négy atom tömege 4 × 63,55 g osztva 6,022 × 10²³-nal, ezt a kocka térfogatával elosztva nagyjából 8,9 g/cm³ jön ki. Ha megméred egy darab réz sűrűségét, gyakorlatilag ugyanezt kapod."
+    "en": "The lattice gives sizes. In copper neighbouring atoms are 256 pm apart; half of that, 128 pm, is the metallic radius shown here. It gives the density too. A copper cell is a cube with edges of 362 pm holding four atoms.[1] Four atoms weigh 4 × 63.55 g divided by 6.022 × 10²³, and divided by the volume of the cube this makes about 8.9 g/cm³. Measure the density of a piece of copper, and you find practically the same.",
+    "hu": "A rács megadja a méreteket. A rézben a szomszédos atomok távolsága 256 pm; ennek a fele, 128 pm az itt látható fémes sugár. A sűrűség is kiszámítható. A réz cellája 362 pm élű kocka, benne négy atom.[1] Négy atom tömege 4 × 63,55 g osztva 6,022 × 10²³-nal, ezt a kocka térfogatával elosztva nagyjából 8,9 g/cm³ jön ki. Ha megméred egy darab réz sűrűségét, gyakorlatilag ugyanezt kapod.",
+    "src": [
+     "https://winter.group.shef.ac.uk/webelements/copper/crystal_structure.html"
+    ]
    },
    {
     "h": "#silicon&view=lat&level=higher",
-    "en": "Not every crystal packs tightly. In silicon, as in diamond, each atom has four covalent bonds pointing to the corners of a tetrahedron. The direction of the bonds decides, not the space: only four neighbours, and just 34% filled. Such crystals are hard but brittle. If a layer were to slide, the bonds would have to break, so the crystal breaks instead of bending.",
-    "hu": "Nem minden kristály szoros. A szilíciumban, akárcsak a gyémántban, minden atomnak négy kovalens kötése van, egy tetraéder csúcsai felé. Itt a kötések iránya dönt, nem a helykihasználás: csak négy szomszéd, és mindössze 34%-os térkitöltés. Az ilyen kristály kemény, de rideg. Ha egy réteg elcsúszna, a kötéseknek kellene felszakadniuk, ezért a kristály hajlás helyett eltörik.",
-    "sec": "lattice"
+    "en": "Not every crystal packs tightly. In silicon, as in diamond, each atom has four covalent bonds pointing to the corners of a tetrahedron.[1] The direction of the bonds decides, not the space: only four neighbours, and just 34% filled.[2] Such crystals are hard but brittle. If a layer were to slide, the bonds would have to break, so the crystal breaks instead of bending.",
+    "hu": "Nem minden kristály szoros. A szilíciumban, akárcsak a gyémántban, minden atomnak négy kovalens kötése van, egy tetraéder csúcsai felé.[1] Itt a kötések iránya dönt, nem a helykihasználás: csak négy szomszéd, és mindössze 34%-os térkitöltés.[2] Az ilyen kristály kemény, de rideg. Ha egy réteg elcsúszna, a kötéseknek kellene felszakadniuk, ezért a kristály hajlás helyett eltörik.",
+    "sec": "lattice",
+    "src": [
+     "https://defmech.engineering.dartmouth.edu/chapter_9.htm",
+     "https://en.wikipedia.org/wiki/Diamond_cubic"
+    ]
    },
    {
     "h": "#iron&view=lat&level=higher",
-    "en": "A lattice can change with temperature. At 912 °C pure iron rearranges from body-centred α-iron to face-centred γ-iron; the buttons in the panel show both. Steel depends on it. The hollows of γ-iron are roomier: hot, it dissolves up to about 2% carbon, α-iron only about 0.02%. If hot steel is cooled suddenly, the carbon has no time to leave and strains the lattice. This is how steel is hardened.",
-    "hu": "A rács a hőmérséklettel is változhat. 912 °C-on a tiszta vas tércentrált α-vasból lapcentrált γ-vassá rendeződik át; a panel gombjai mindkettőt megmutatják. Az acél ezen múlik. A γ-vas üregei tágasabbak: forrón nagyjából 2% szenet old, az α-vas csak kb. 0,02%-ot. Ha a forró acélt hirtelen lehűtik, a szénnek nincs ideje távozni, és megfeszíti a rácsot. Így edzik az acélt.",
-    "sec": "lattice"
+    "en": "A lattice can change with temperature. At 912 °C pure iron rearranges from body-centred α-iron to face-centred γ-iron;[1] the buttons in the panel show both. Steel depends on it. The hollows of γ-iron are roomier: hot, it dissolves up to about 2% carbon, α-iron only about 0.02%.[1] If hot steel is cooled suddenly, the carbon has no time to leave and strains the lattice. This is how steel is hardened.",
+    "hu": "A rács a hőmérséklettel is változhat. 912 °C-on a tiszta vas tércentrált α-vasból lapcentrált γ-vassá rendeződik át;[1] a panel gombjai mindkettőt megmutatják. Az acél ezen múlik. A γ-vas üregei tágasabbak: forrón nagyjából 2% szenet old, az α-vas csak kb. 0,02%-ot.[1] Ha a forró acélt hirtelen lehűtik, a szénnek nincs ideje távozni, és megfeszíti a rácsot. Így edzik az acélt.",
+    "sec": "lattice",
+    "src": [
+     "https://technav.ieee.org/topic/austenite/"
+    ]
    },
    {
     "h": "#carbon&view=lat&level=higher",
-    "en": "How do we know where the atoms are? In 1912 Max von Laue and his colleagues sent X-rays through a crystal. Its rows of atoms spread the rays into a pattern of spots, much as the grooves of a CD split light into colours. In 1913 William Henry Bragg and his son Lawrence worked back from such patterns to the positions of the atoms, in table salt and in diamond. The same method later helped to find the shape of DNA.",
-    "hu": "Honnan tudjuk, hol vannak az atomok? 1912-ben Max von Laue és munkatársai röntgensugarat bocsátottak át egy kristályon. Az atomsorok foltok mintázatává térítették el a sugarat, ahogy egy CD barázdái színekre bontják a fényt. 1913-ban William Henry Bragg és fia, Lawrence az ilyen mintázatokból visszaszámolta az atomok helyét a konyhasóban és a gyémántban. Később ugyanez a módszer segített megtalálni a DNS alakját is.",
-    "sec": "lattice"
+    "en": "How do we know where the atoms are? In 1912 Max von Laue and his colleagues sent X-rays through a crystal.[1] Its rows of atoms spread the rays into a pattern of spots, much as the grooves of a CD split light into colours. In 1913 William Henry Bragg and his son Lawrence worked back from such patterns to the positions of the atoms, in table salt and in diamond.[2] The same method later helped to find the shape of DNA.",
+    "hu": "Honnan tudjuk, hol vannak az atomok? 1912-ben Max von Laue és munkatársai röntgensugarat bocsátottak át egy kristályon.[1] Az atomsorok foltok mintázatává térítették el a sugarat, ahogy egy CD barázdái színekre bontják a fényt. 1913-ban William Henry Bragg és fia, Lawrence az ilyen mintázatokból visszaszámolta az atomok helyét a konyhasóban és a gyémántban.[2] Később ugyanez a módszer segített megtalálni a DNS alakját is.",
+    "sec": "lattice",
+    "src": [
+     "https://nobelprize.org/laureate/19",
+     "https://nobelprize.org/prizes/physics/1915/ceremony-speech"
+    ]
    }
   ],
   "qs": [
@@ -4043,43 +4177,72 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=mag&level=higher&t=298",
-    "en": "A magnet acts on every substance, but in different ways. Ferromagnets, like iron, are strongly attracted and can become magnets themselves. Paramagnets are weakly attracted, diamagnets weakly pushed away, and in antiferromagnets the atomic magnets cancel out. At 25 °C only iron, cobalt and nickel are ferromagnetic; gadolinium joins them just below 20 °C.",
-    "hu": "A mágnes minden anyagra hat, de különbözőképpen. A ferromágneses anyagokat, mint a vasat, erősen vonzza, és maguk is mágnessé válhatnak. A paramágneseseket gyengén vonzza, a diamágneseseket gyengén taszítja, az antiferromágneses anyagokban pedig az atomi mágnesek kioltják egymást. 25 °C-on csak a vas, a kobalt és a nikkel ferromágneses; a gadolínium 20 °C alatt csatlakozik hozzájuk."
+    "en": "A magnet acts on every substance, but in different ways. Ferromagnets, like iron, are strongly attracted and can become magnets themselves.[1] Paramagnets are weakly attracted, diamagnets weakly pushed away, and in antiferromagnets the atomic magnets cancel out. At 25 °C only iron, cobalt and nickel are ferromagnetic; gadolinium joins them just below 20 °C.[2]",
+    "hu": "A mágnes minden anyagra hat, de különbözőképpen. A ferromágneses anyagokat, mint a vasat, erősen vonzza, és maguk is mágnessé válhatnak.[1] A paramágneseseket gyengén vonzza, a diamágneseseket gyengén taszítja, az antiferromágneses anyagokban pedig az atomi mágnesek kioltják egymást. 25 °C-on csak a vas, a kobalt és a nikkel ferromágneses; a gadolínium 20 °C alatt csatlakozik hozzájuk.[2]",
+    "src": [
+     "https://openstax.org/books/college-physics-2e/pages/22-2-ferromagnets-and-electromagnets",
+     "https://www.mdpi.com/2073-4352/11/2/82"
+    ]
    },
    {
     "h": "#view=spin&level=higher",
-    "en": "Each electron is a tiny magnet. In a filled orbital two electrons point opposite ways and cancel; only an electron alone in its orbital, an unpaired electron, leaves a magnet behind. Half-filled subshells have the most: gadolinium and curium atoms have eight: seven in the half-filled f subshell and one in d.",
-    "hu": "Minden elektron egy parányi mágnes. Egy betöltött pályán két elektron ellentétes irányba áll, és kioltják egymást; csak a pályáján egyedül álló, párosítatlan elektron hagy maga után mágnest. A félig betöltött alhéjakban van a legtöbb: a gadolínium és a kűrium atomjában nyolc: hét a félig betöltött f-alhéjon, egy a d-n."
+    "en": "Each electron is a tiny magnet. In a filled orbital two electrons point opposite ways and cancel; only an electron alone in its orbital, an unpaired electron, leaves a magnet behind.[1] Half-filled subshells have the most: gadolinium and curium atoms have eight: seven in the half-filled f subshell and one in d.",
+    "hu": "Minden elektron egy parányi mágnes. Egy betöltött pályán két elektron ellentétes irányba áll, és kioltják egymást; csak a pályáján egyedül álló, párosítatlan elektron hagy maga után mágnest.[1] A félig betöltött alhéjakban van a legtöbb: a gadolínium és a kűrium atomjában nyolc: hét a félig betöltött f-alhéjon, egy a d-n.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Madera_Community_College/Concepts_of_Physical_Science/08%3A_The_Amazing_Connections_Between_Magnets_and_Light_Switches/8.03%3A_Natural_Magnetism"
+    ]
    },
    {
     "h": "#iron&view=spin&level=higher",
-    "en": "An iron atom has four unpaired electrons. That alone is not enough: a copper atom has one, yet copper metal is not attracted at all (it is weakly diamagnetic), and gadolinium has eight but loses its ferromagnetism above 20 °C. In a ferromagnet the unpaired electrons of neighbouring atoms must also line up with each other. They do so region by region; such a region is called a domain. In an ordinary nail the domains point in different directions, and a magnet turns them the same way.",
-    "hu": "A vasatomnak négy párosítatlan elektronja van. Ez önmagában nem elég: a rézatomnak is van egy, a fém rezet mégsem vonzza a mágnes (gyengén diamágneses), a gadolíniumnak nyolc van, de 20 °C fölött elveszíti a ferromágnességét. Egy ferromágnesben a szomszédos atomok párosítatlan elektronjainak is egy irányba kell állniuk. Ez tartományonként történik; egy ilyen tartomány neve domén. Egy közönséges szögben a domének különböző irányba mutatnak, a mágnes pedig egy irányba fordítja őket."
+    "en": "An iron atom has four unpaired electrons. That alone is not enough: a copper atom has one, yet copper metal is not attracted at all (it is weakly diamagnetic),[1] and gadolinium has eight but loses its ferromagnetism above 20 °C. In a ferromagnet the unpaired electrons of neighbouring atoms must also line up with each other. They do so region by region; such a region is called a domain.[2] In an ordinary nail the domains point in different directions, and a magnet turns them the same way.",
+    "hu": "A vasatomnak négy párosítatlan elektronja van. Ez önmagában nem elég: a rézatomnak is van egy, a fém rezet mégsem vonzza a mágnes (gyengén diamágneses),[1] a gadolíniumnak nyolc van, de 20 °C fölött elveszíti a ferromágnességét. Egy ferromágnesben a szomszédos atomok párosítatlan elektronjainak is egy irányba kell állniuk. Ez tartományonként történik; egy ilyen tartomány neve domén.[2] Egy közönséges szögben a domének különböző irányba mutatnak, a mágnes pedig egy irányba fordítja őket.",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter",
+     "https://openstax.org/books/college-physics-2e/pages/22-2-ferromagnets-and-electromagnets"
+    ]
    },
    {
     "h": "#iron&view=lat&level=higher",
-    "en": "The crystal matters as well. Ordinary iron, α-iron, has a body-centred cubic lattice, as you saw in the tour on crystals. It is ferromagnetic up to 770 °C; at this temperature, the Curie temperature, heat shakes the order of its atomic magnets apart. Above 912 °C iron rearranges into face-centred γ-iron, which is not ferromagnetic in ordinary conditions. That is why some stainless steels, which keep this structure at room temperature, do not stick to a magnet.",
-    "hu": "A kristály is számít. A közönséges vas, az α-vas tércentrált köbös rácsú, ahogy a kristályokról szóló túrában láttad. 770 °C-ig ferromágneses; ezen a hőmérsékleten, a Curie-hőmérsékleten a hő felborítja az atomi mágnesek rendjét. 912 °C fölött a vas lapcentrált γ-vassá rendeződik át, amely szokásos körülmények között nem ferromágneses. Ezért nem fogja a mágnes egyes rozsdamentes acélokat, amelyek szobahőmérsékleten is ezt a szerkezetet őrzik."
+    "en": "The crystal matters as well. Ordinary iron, α-iron, has a body-centred cubic lattice, as you saw in the tour on crystals. It is ferromagnetic up to 770 °C;[1] at this temperature, the Curie temperature, heat shakes the order of its atomic magnets apart. Above 912 °C iron rearranges into face-centred γ-iron, which is not ferromagnetic in ordinary conditions.[2] That is why some stainless steels, which keep this structure at room temperature, do not stick to a magnet.[3]",
+    "hu": "A kristály is számít. A közönséges vas, az α-vas tércentrált köbös rácsú, ahogy a kristályokról szóló túrában láttad. 770 °C-ig ferromágneses;[1] ezen a hőmérsékleten, a Curie-hőmérsékleten a hő felborítja az atomi mágnesek rendjét. 912 °C fölött a vas lapcentrált γ-vassá rendeződik át, amely szokásos körülmények között nem ferromágneses.[2] Ezért nem fogja a mágnes egyes rozsdamentes acélokat, amelyek szobahőmérsékleten is ezt a szerkezetet őrzik.[3]",
+    "src": [
+     "https://openstax.org/books/college-physics-2e/pages/22-2-ferromagnets-and-electromagnets",
+     "https://technav.ieee.org/topic/austenite/",
+     "https://www.scientificamerican.com/article/why-dont-magnets-work-on/"
+    ]
    },
    {
     "h": "#chromium&view=mag&level=higher&t=298",
-    "en": "In chromium the unpaired electrons of neighbouring atoms point in opposite directions, so on average they cancel: below about 38 °C it is antiferromagnetic. (Strictly, its magnetism varies in a long wave through the crystal.) So the metal right before manganese and iron, with plenty of unpaired electrons, is no magnet.",
-    "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, így átlagosan kioltják egymást: nagyjából 38 °C alatt antiferromágneses. (Pontosabban a mágnesessége hosszú hullámban változik a kristályban.) Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes."
+    "en": "In chromium the unpaired electrons of neighbouring atoms point in opposite directions, so on average they cancel: below about 38 °C it is antiferromagnetic. (Strictly, its magnetism varies in a long wave through the crystal.)[1] So the metal right before manganese and iron, with plenty of unpaired electrons, is no magnet.",
+    "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, így átlagosan kioltják egymást: nagyjából 38 °C alatt antiferromágneses. (Pontosabban a mágnesessége hosszú hullámban változik a kristályban.)[1] Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes.",
+    "src": [
+     "https://arxiv.org/pdf/cond-mat/0208084"
+    ]
    },
    {
     "h": "#gadolinium&view=mag&level=higher&t=100",
-    "en": "Every magnetic order has such a temperature: for ferromagnets it is the Curie, for antiferromagnets the Néel temperature. Above it the metal is only paramagnetic. The slider in this view sets the temperature. At 100 K (−173 °C) gadolinium and terbium are ferromagnetic, and dysprosium, holmium and samarium antiferromagnetic. Slide up: gadolinium gives up at about 20 °C, iron at 770 °C. Slide down to 4 K, and most of the lanthanides become ordered.",
-    "hu": "Minden mágneses rendnek van ilyen hőmérséklete: a ferromágneseknél ez a Curie-, az antiferromágneseknél a Néel-hőmérséklet. Fölötte a fém csak paramágneses. Ebben a nézetben a csúszka állítja a hőmérsékletet. 100 K-en (−173 °C) a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses. Csúsztasd felfelé: a gadolínium 20 °C körül, a vas 770 °C-on adja fel. Csúsztasd le 4 K-ig, és a lantanoidák többsége rendeződik."
+    "en": "Every magnetic order has such a temperature: for ferromagnets it is the Curie, for antiferromagnets the Néel temperature. Above it the metal is only paramagnetic. The slider in this view sets the temperature. At 100 K (−173 °C) gadolinium and terbium are ferromagnetic, and dysprosium, holmium and samarium antiferromagnetic.[1] Slide up: gadolinium gives up at about 20 °C, iron at 770 °C. Slide down to 4 K, and most of the lanthanides become ordered.",
+    "hu": "Minden mágneses rendnek van ilyen hőmérséklete: a ferromágneseknél ez a Curie-, az antiferromágneseknél a Néel-hőmérséklet. Fölötte a fém csak paramágneses. Ebben a nézetben a csúszka állítja a hőmérsékletet. 100 K-en (−173 °C) a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses.[1] Csúsztasd felfelé: a gadolínium 20 °C körül, a vas 770 °C-on adja fel. Csúsztasd le 4 K-ig, és a lantanoidák többsége rendeződik.",
+    "src": [
+     "https://ufn.ru/ufn64/ufn64_2/ufn642b.pdf"
+    ]
    },
    {
     "h": "#oxygen&view=mag&level=higher&t=298",
-    "en": "Molecules count too. An oxygen molecule, O₂, has two unpaired electrons, so it is paramagnetic: liquid oxygen visibly sticks between the poles of a strong magnet. The Lewis formula O=O shows every electron in a pair, so here that simple picture fails; the orbitals of the whole molecule explain it. In the nitrogen molecule all electrons are paired, and it is diamagnetic.",
-    "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között. Az O=O Lewis-képletben minden elektron párban áll, itt tehát ez az egyszerű kép csődöt mond; az egész molekula pályái adnak magyarázatot. A nitrogénmolekulában minden elektron párban van, ezért diamágneses."
+    "en": "Molecules count too. An oxygen molecule, O₂, has two unpaired electrons, so it is paramagnetic: liquid oxygen visibly sticks between the poles of a strong magnet.[1] The Lewis formula O=O shows every electron in a pair, so here that simple picture fails; the orbitals of the whole molecule explain it. In the nitrogen molecule all electrons are paired, and it is diamagnetic.[1]",
+    "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között.[1] Az O=O Lewis-képletben minden elektron párban áll, itt tehát ez az egyszerű kép csődöt mond; az egész molekula pályái adnak magyarázatot. A nitrogénmolekulában minden elektron párban van, ezért diamágneses.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ]
    },
    {
     "h": "#bismuth&view=mag&level=higher&t=298",
-    "en": "Diamagnetism is in all matter: a magnetic field slightly changes how electrons circle and pushes the substance away. It shows where no unpaired electrons are left to outweigh it, as in copper, gold and above all bismuth, the most diamagnetic metal.",
-    "hu": "A diamágnesség minden anyagban megvan: a mágneses tér kissé megváltoztatja az elektronok mozgását, és eltaszítja az anyagot. Ott látszik, ahol nem maradt párosítatlan elektron, amely felülmúlná, például a rézben, az aranyban és főleg a bizmutban, a legerősebben diamágneses fémben."
+    "en": "Diamagnetism is in all matter: a magnetic field slightly changes how electrons circle and pushes the substance away.[1] It shows where no unpaired electrons are left to outweigh it, as in copper, gold and above all bismuth, the most diamagnetic metal.[2]",
+    "hu": "A diamágnesség minden anyagban megvan: a mágneses tér kissé megváltoztatja az elektronok mozgását, és eltaszítja az anyagot.[1] Ott látszik, ahol nem maradt párosítatlan elektron, amely felülmúlná, például a rézben, az aranyban és főleg a bizmutban, a legerősebben diamágneses fémben.[2]",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter",
+     "https://periodictable.com/Properties/A/MolarMagneticSusceptibility.al.html"
+    ]
    }
   ],
   "qs": [
