@@ -2828,6 +2828,142 @@ window.TOURS=[
  },
  {
   "lv": 2,
+  "th": "Families of elements",
+  "en": "The noble gases: not quite so idle",
+  "hu": "A nemesgázok: nem is olyan tétlenek",
+  "pre": [
+   "The octet rule and its limits",
+   "The halogens: a family of elements"
+  ],
+  "steps": [
+   {
+    "h": "#view=cat&only=g&level=core",
+    "en": "The last column holds the noble gases: helium, neon, argon, krypton, xenon and radon. At room temperature all six are colourless, odourless gases made of single atoms. Their outer shell is full: eight electrons, or two in helium.[1] They have little to gain by giving, taking or sharing electrons, so they hardly react. For a long time they were thought unable to react at all and were called inert gases. Below them stands oganesson, which is an odd case. This tour also shows where “noble” stops being true.",
+    "hu": "Az utolsó oszlopban a nemesgázok állnak: a hélium, a neon, az argon, a kripton, a xenon és a radon. Szobahőmérsékleten mind a hat színtelen, szagtalan gáz, és különálló atomokból áll. A külső héjuk teli: nyolc elektron van rajta, a héliuménál kettő.[1] Elektron leadásával, felvételével vagy megosztásával keveset nyernének, ezért alig reagálnak. Sokáig azt hitték, hogy egyáltalán nem képesek reagálni, és inert gázoknak hívták őket. Alattuk az oganeszon áll, amely különös eset. A túra azt is megmutatja, hol ér véget a „nemesség”.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.6:_The_Elements_of_Group_18_(The_Noble_Gases)"
+    ]
+   },
+   {
+    "h": "#view=bp&level=core",
+    "en": "Compare the six. Between the atoms there is only a very weak attraction, so all boil at low temperatures. The larger the atom, the more electrons it has and the stronger this attraction, so the boiling point rises steadily. Helium boils at 4 K, lower than any other substance. Now choose the ionisation energy: downwards the outer electrons are farther from the nucleus and easier to remove.[1] Remember this, it will matter in step 7. The density of the gases grows with the mass of their atoms. Helium lifts a balloon; a balloon of xenon drops like a ball.",
+    "hu": "Hasonlítsd össze a hatot. Az atomok között csak nagyon gyenge vonzás hat, ezért mind alacsony hőmérsékleten forr. Minél nagyobb az atom, annál több az elektronja, és annál erősebb ez a vonzás, ezért a forráspont egyenletesen nő. A hélium 4 K-en forr, alacsonyabb hőmérsékleten, mint bármely más anyag. Most válaszd az ionizációs energiát: lefelé a külső elektronok egyre távolabb vannak a magtól, és könnyebb eltávolítani őket.[1] Ezt jegyezd meg, a 7. lépésben fontos lesz. A gázok sűrűsége az atomjaik tömegével nő. A hélium felemeli a léggömböt; a xenonnal töltött léggömb leesik, mint egy labda.",
+    "fig": "nobletrend",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.6:_The_Elements_of_Group_18_(The_Noble_Gases)"
+    ]
+   },
+   {
+    "h": "#view=year&year=1894&level=core",
+    "en": "A gas hid in the air, and a small difference gave it away. Lord Rayleigh weighed nitrogen. A litre made from compounds weighed 1.2505 g, a litre from the air 1.2572 g.[1] He did not dismiss the half per cent as an error. William Ramsay suspected a heavier gas in the air. He took the nitrogen away with hot magnesium, and in 1894 a gas remained that reacted with nothing: argon, from the Greek for idle.[1,2] It makes up almost 1% of the air.[2] Henry Cavendish had already been left with this small bubble in 1785, but did not know what it was.[2]",
+    "hu": "Egy gáz rejtőzött a levegőben, és egy apró eltérés árulta el. Lord Rayleigh a nitrogén tömegét mérte. Egy liter, vegyületekből előállított nitrogén 1,2505 g volt, egy liter levegőből nyert pedig 1,2572 g.[1] A fél százalékot nem intézte el mérési hibaként. William Ramsay nehezebb gázra gyanakodott a levegőben. Forró magnéziummal kivonta a nitrogént, és 1894-ben maradt egy gáz, amely semmivel sem reagált: az argon, a görög „tétlen” szóból.[1,2] A levegőnek majdnem 1%-a.[2] Henry Cavendishnek már 1785-ben is megmaradt ez a kis buborék, de nem tudta, mi az.[2]",
+    "fig": "rayleigh",
+    "src": [
+     "https://www.chem.ucl.ac.uk/resources/history/chemhistucl/hist14.html",
+     "https://periodic-table.rsc.org/element/18/argon"
+    ]
+   },
+   {
+    "h": "#helium&view=org&level=core",
+    "en": "Helium was found in the Sun first. In 1868 a yellow line in sunlight fitted no known element; the name comes from the Greek word for the Sun. Ramsay found it on Earth in 1895.[1] In the universe it is the second most common element, but on Earth it is rare, because it is so light that it escapes into space. What we use formed underground: uranium and thorium give off alpha particles, which are helium nuclei, and part of the gas collects with natural gas.[1] Most of the argon in the air also comes from a decay, that of potassium-40 in the rocks.[2]",
+    "hu": "A héliumot előbb találták meg a Napban. 1868-ban egy sárga vonal a napfényben egyetlen ismert elemhez sem illett; a neve a Nap görög nevéből származik. A Földön Ramsay találta meg 1895-ben.[1] A világegyetemben a második leggyakoribb elem, a Földön mégis ritka, mert olyan könnyű, hogy elszökik a világűrbe. Amit használunk, a föld alatt keletkezett: az urán és a tórium alfa-részecskéket bocsát ki, ezek héliumatommagok, és a gáz egy része a földgázzal együtt gyűlik össze.[1] A levegő argonjának nagy része is bomlásból ered: a kőzetekben lévő kálium-40-éből.[2]",
+    "src": [
+     "https://periodic-table.rsc.org/element/2/helium",
+     "https://scied.ucar.edu/learning-zone/air-quality/argon"
+    ]
+   },
+   {
+    "h": "#view=look&t=298&level=core",
+    "en": "You cannot see these gases, unless a current runs through them. Fast electrons in the tube strike the atoms and lift their electrons to higher levels. When these fall back, light comes out, and each gas has its own lines. Neon glows reddish orange. Only the red “neon signs” hold pure neon; other colours need other gases or a coating inside the glass.[1] The lines also helped to find these elements: when Ramsay and Morris Travers saw the bright red glow of a new gas in 1898, they knew they had neon.[1] Choose the gases one by one.",
+    "hu": "Ezeket a gázokat nem látod, hacsak nem folyik rajtuk áram. A csőben gyors elektronok ütköznek az atomokba, és magasabb szintre emelik az elektronjaikat. Amikor ezek visszaesnek, fény keletkezik, és minden gáznak megvannak a saját vonalai. A neon vöröses narancssárgán világít. Csak a vörös „neonreklámban” van tiszta neon; a többi színhez más gáz vagy a cső belső bevonata kell.[1] A vonalak a felfedezésben is segítettek: amikor Ramsay és Morris Travers 1898-ban meglátta egy új gáz élénkvörös fényét, tudták, hogy új elemet találtak, a neont.[1] Válaszd ki sorban a gázokat.",
+    "fig": "nobletube",
+    "src": [
+     "https://periodic-table.rsc.org/element/10/neon"
+    ]
+   },
+   {
+    "h": "#argon&view=tc&level=core",
+    "en": "Doing nothing is a useful skill. Argon keeps the oxygen of the air away from hot metal during welding, and it fills the gap between window panes,[1] because it conducts heat less well than air; look at its tile. Liquid helium cools the magnets of MRI scanners.[2] Xenon, pushed out at high speed by electric fields, drives satellites.[3] Not reacting does not mean harmless. A noble gas can push the oxygen out of a closed room, and since it has no smell, nobody notices. Breathing in helium for a funny voice has killed people.",
+    "hu": "A semmittevés is hasznos képesség. Az argon hegesztéskor távol tartja a levegő oxigénjét a forró fémtől, és kitölti az ablaküvegek közötti rést,[1] mert rosszabbul vezeti a hőt, mint a levegő; nézd meg a csempéjét. A folyékony hélium az MRI-készülékek mágneseit hűti.[2] A xenon, ha elektromos tér nagy sebességgel kilöki, műholdakat hajt.[3] Ami nem reagál, még lehet veszélyes. A nemesgáz kiszoríthatja az oxigént egy zárt helyiségből, és mivel nincs szaga, senki sem veszi észre. A vicces hang kedvéért belélegzett hélium is okozott már halált.",
+    "src": [
+     "https://periodic-table.rsc.org/element/18/argon",
+     "https://periodic-table.rsc.org/element/2/helium",
+     "https://periodic-table.rsc.org/element/54/xenon"
+    ]
+   },
+   {
+    "h": "#view=ie&level=core",
+    "en": "In 1962 the word “inert” fell. Neil Bartlett had found that platinum hexafluoride, PtF₆, can take an electron even from oxygen, O₂. He noticed that removing an electron from xenon needs almost the same energy. So he let the two gases meet, and a yellow-orange solid formed: the first compound of a noble gas.[1] Many followed, mostly with fluorine and oxygen, such as XeF₂ and the explosive XeO₃.[2] Here xenon has more than eight electrons around it, so the octet rule fails. Argon was caught in 2000, in HArF, but only in extreme cold.[3] Helium and neon have no compounds that last under ordinary conditions.[2]",
+    "hu": "1962-ben megdőlt az „inert” szó. Neil Bartlett rájött, hogy a platina-hexafluorid, PtF₆, még az oxigéntől, O₂, is el tud venni egy elektront. Észrevette, hogy a xenonról majdnem ugyanennyi energiával lehet leszakítani egyet. Összeengedte tehát a két gázt, és sárgás-narancssárga szilárd anyag keletkezett: egy nemesgáz első vegyülete.[1] Sok másik követte, főleg fluorral és oxigénnel, például a XeF₂ és a robbanékony XeO₃.[2] Ezekben a xenon körül nyolcnál több elektron van, vagyis az oktettszabály nem teljesül. Az argont 2000-ben sikerült rábírni, a HArF-ban, de csak rendkívüli hidegben.[3] A héliumnak és a neonnak nincs közönséges körülmények között tartós vegyülete.[2]",
+    "fig": "noblecomp",
+    "src": [
+     "https://www.acs.org/education/whatischemistry/landmarks/bartlettnoblegases.html",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.6:_The_Elements_of_Group_18_(The_Noble_Gases)",
+     "https://physicsworld.com/a/argon-makes-a-cold-compound/"
+    ]
+   },
+   {
+    "h": "#radon&view=hl&level=core",
+    "en": "Radon hardly reacts, and yet it is the dangerous one, because its nucleus is unstable. It forms from the uranium that is present in small amounts in all rocks and soils, seeps out of the ground and can collect in cellars and badly aired rooms. You cannot see or smell it. When it decays, it leaves solid radioactive particles, and those that we breathe in can damage the lungs. According to the WHO it causes 3 to 14% of lung cancers, depending on the country, and smokers are at far greater risk.[1] It can be measured with a small, cheap detector, and better ventilation helps.[1]",
+    "hu": "A radon alig reagál, mégis ő a veszélyes, mert az atommagja nem stabil. Abból az uránból keletkezik, amely kis mennyiségben minden kőzetben és talajban ott van; kiszivárog a földből, és összegyűlhet a pincékben és a rosszul szellőző helyiségekben. Nem látható, és nincs szaga. Bomlásakor szilárd, radioaktív részecskék maradnak utána, és amelyeket belélegzünk, azok károsíthatják a tüdőt. A WHO szerint országtól függően a tüdőrákok 3–14%-át okozza, és a dohányzók sokkal nagyobb veszélyben vannak.[1] Kicsi, olcsó detektorral mérhető, és a jobb szellőztetés segít.[1]",
+    "src": [
+     "https://www.who.int/news-room/fact-sheets/detail/radon-and-health"
+    ]
+   },
+   {
+    "h": "#oganesson&view=state&t=298&level=core",
+    "en": "At the bottom stands element 118, oganesson. Only five atoms had been made by 2020, and the half-life of its confirmed isotope, oganesson-294, is less than a thousandth of a second.[1] Nobody has seen a visible amount, so all we have is calculation. It predicts that oganesson would be neither a gas nor truly noble: a solid that melts at around 50 °C.[1] In such a heavy atom the electrons move so fast that Einstein’s theory of relativity changes their behaviour, and the atoms attract each other more strongly.[1] The column of the table is a good guide, but at its lower end the pattern can break.",
+    "hu": "Legalul a 118-as elem, az oganeszon áll. 2020-ig mindössze öt atomját állították elő, és a megerősített izotópja, az oganeszon-294 felezési ideje egy ezredmásodpercnél is rövidebb.[1] Látható mennyiségben senki sem látta, ezért csak számításaink vannak róla. Ezek szerint az oganeszon nem volna sem gáz, sem igazán nemes: szilárd anyag lenne, amely kb. 50 °C-on olvad.[1] Egy ilyen nehéz atomban az elektronok olyan gyorsan mozognak, hogy Einstein relativitáselmélete megváltoztatja a viselkedésüket, és az atomok erősebben vonzzák egymást.[1] A táblázat oszlopa jó útmutató, de az alsó végén a szabályosság megtörhet.",
+    "src": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814676/"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why do the noble gases hardly react?",
+     "hu": "Miért alig reagálnak a nemesgázok?"
+    },
+    "a": {
+     "en": "Their outer shell is full, and they hold their electrons tightly. Giving, taking or sharing electrons brings them little.",
+     "hu": "A külső héjuk teli, és erősen tartják az elektronjaikat. Elektron leadásával, felvételével vagy megosztásával keveset nyernek."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does xenon form compounds more easily than neon?",
+     "hu": "Miért alkot könnyebben vegyületet a xenon, mint a neon?"
+    },
+    "a": {
+     "en": "Its outer electrons are farther from the nucleus and easier to remove, so fluorine or oxygen can bind it.",
+     "hu": "A külső elektronjai távolabb vannak a magtól, és könnyebb eltávolítani őket, ezért a fluor vagy az oxigén meg tudja kötni."
+    }
+   },
+   {
+    "q": {
+     "en": "How did the density of nitrogen lead to argon?",
+     "hu": "Hogyan vezetett a nitrogén sűrűsége az argonhoz?"
+    },
+    "a": {
+     "en": "Nitrogen from the air was about half a per cent heavier than nitrogen from compounds: a heavier gas was mixed with it.",
+     "hu": "A levegőből nyert nitrogén kb. fél százalékkal nehezebb volt, mint a vegyületekből előállított: egy nehezebb gáz keveredett bele."
+    }
+   },
+   {
+    "q": {
+     "en": "Where does the helium in balloons come from?",
+     "hu": "Honnan származik a léggömbökben lévő hélium?"
+    },
+    "a": {
+     "en": "From natural gas. It formed underground from the alpha particles of uranium and thorium.",
+     "hu": "A földgázból. A föld alatt keletkezett, az urán és a tórium alfa-részecskéiből."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",

@@ -146,7 +146,7 @@ function road(){
 }
 // ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
 // the view of the table that shows what a button of a trend figure names
-const VIEW={mp:'mp',d:'dens',ie:'ie',gap:'cond'};
+const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',gap:'cond'};
 const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
 const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
  d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
@@ -358,5 +358,42 @@ function nitroroad(){
   ${NW.map(([n,v],i)=>`<rect x="${x(i)-25}" y="${Y(v)-12}" width="50" height="24" rx="12" fill="${v<0?'#8fc1ff':v?'#ffb87a':'#d5d9e0'}" stroke="${i===nst||i===nst+1?'#d97706':'#0004'}" stroke-width="${i===nst||i===nst+1?2.4:1}"/><text x="${x(i)}" y="${Y(v)+4.5}" text-anchor="middle" style="font-weight:800;font-size:12px;fill:#111">${n}</text>`).join('')}`,
   {opts:NS.map((_,i)=>[String(i),`${i+1}. ${NW[i+1][0]}`,'',i===nst]),set:k=>{nst=+k},note:tr(NS[nst][0]),alt:tr('Oxidation number of nitrogen on the way from the air to nitric acid:')+' '+NW.map(([n,v])=>n+' '+sg(v)).join('; ')+'. '+tr(NS[nst][0])});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad};
+// ----- the noble gases. Boiling point in K, first ionisation energy in kJ/mol, density of the gas in g/dm³ at 0 °C: the values of the page
+const GK=[['He',4.22,2372.3,.1785],['Ne',27.1,2080.7,.9002],['Ar',87.3,1520.6,1.784],['Kr',119.73,1350.8,3.749],['Xe',165.05,1170.4,5.894],['Rn',211.45,1037.1,9.73]];
+const GT={bp:[1,240,[0,100,200],'Boiling point','K','Kelvin counts from absolute zero: 273 K is 0 °C. All six boil far below that.'],
+ ie:[2,2600,[0,1000,2000],'Ionisation energy','kJ/mol','The energy that takes the first electron from an atom. Helium holds its electron more tightly than any other element.'],
+ d:[3,11,[0,5,10],'Density','g/dm³','Mass of one litre of the gas at 0 °C. The dashed line is air: helium and neon are lighter, the others heavier.']};
+// known compounds, shown beside the ionisation energy: sources in about.js
+const GC=[['He','none'],['Ne','none'],['Ar','HArF, only in extreme cold'],['Kr','KrF₂'],['Xe','XeF₂, XeF₄, XeF₆, XeO₃ …'],['Rn','RnF₂']];
+const GL={He:'#ffc4a8',Ne:'#ff5a26',Ar:'#b58cff',Kr:'#e3e6f2',Xe:'#86b6ff'}; // colour of the glow, roughly
+let nob='bp',glo='Ne';
+function nobletrend(){
+  const[i,m,ts,,u,note]=GT[nob],Y=v=>150-v/m*126,F=n=>n.toFixed(1),x=k=>70+k*51,v=r=>A.num(nob==='d'?r[i].toFixed(2):Math.round(r[i]));
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M42 ${F(Y(t))}H348" class="g"/><text x="36" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="13" class="k">${u}</text>
+  ${GK.map((r,k)=>`<rect x="${x(k)-17}" y="${F(Math.min(148,Y(r[i])))}" width="34" height="${F(Math.max(2,150-Y(r[i])))}" rx="3" fill="#d9a3ea"/><text x="${x(k)}" y="${F(Math.min(148,Y(nob==='d'?Math.max(r[i],1.293):r[i]))-6)}" text-anchor="middle" class="k" style="font-weight:800">${v(r)}</text><text x="${x(k)}" y="170" text-anchor="middle" class="k" style="font-weight:800">${r[0]}</text>`).join('')}
+  ${nob==='d'?`<path d="M42 ${F(Y(1.293))}H348" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>`:''}`,
+  {grp:GK.map(r=>r[0]),opts:Object.entries(GT).map(([k,a])=>[k,tr(a[3]),'',k===nob,VIEW[k]]),set:k=>{nob=k},note:tr(note),alt:tr(GT[nob][3])+', '+u+': '+GK.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+}
+// Rayleigh's two kinds of nitrogen: grams in one litre, source in about.js
+function rayleigh(){
+  const g=v=>A.num(v.toFixed(4))+' g',fl=(x,m,t,n)=>`<path d="M${x-9} 22V48A40 40 0 1 0 ${x+9} 48V22Z" fill="#8fc1ff" fill-opacity=".28" stroke="var(--ink)" stroke-width="2"/><path d="M${x-13} 22H${x+13}" stroke="var(--ink)" stroke-width="3"/>${Array.from({length:n},(_,i)=>`<circle cx="${x+[-14,16,2][i]}" cy="${[92,78,108][i]}" r="5" fill="#b58cff"/>`).join('')}<text x="${x}" y="89" text-anchor="middle" class="k" style="font-weight:800;font-size:14px">N₂</text><text x="${x}" y="146" text-anchor="middle" class="k" style="font-weight:800;font-size:15px">${g(m)}</text><text x="${x}" y="164" text-anchor="middle" class="k">${t}</text>`;
+  return out(`viewBox="0 0 354 170" aria-hidden="true" focusable="false">${fl(90,1.2505,tr('from compounds'),0)}${fl(264,1.2572,tr('from the air'),3)}<text x="177" y="80" text-anchor="middle" class="k">${tr('difference')}</text><text x="177" y="98" text-anchor="middle" class="k" style="font-weight:800">${g(.0067)}</text>`,
+  {note:tr('One litre of nitrogen from each source. The violet dots stand for the hidden heavier gas; their number is not to scale.'),alt:tr('Two flasks of nitrogen, one litre each.')+` ${tr('from compounds')}: ${g(1.2505)}; ${tr('from the air')}: ${g(1.2572)}.`});
+}
+function nobletube(){
+  const L=((window.QDATA||{}).S||{})[glo]||[],c=GL[glo],X=w=>8+(w-380)/405*338,F=n=>n.toFixed(1);
+  return out(`viewBox="0 0 354 150" aria-hidden="true" focusable="false"><defs><filter id="tfB" x="-20%" y="-120%" width="140%" height="340%"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="354" height="72" rx="8" fill="${DK}"/>
+  <rect x="58" y="27" width="238" height="18" rx="9" fill="${c}" opacity=".75" filter="url(#tfB)"/><rect x="52" y="26" width="250" height="20" rx="10" fill="${c}" fill-opacity=".9" stroke="#e8edf5" stroke-opacity=".6"/><path d="M14 36H60M294 36H340" stroke="#c9d1dc" stroke-width="4"/><text x="177" y="41" text-anchor="middle" style="font-weight:800;font-size:13px;fill:#111">${glo}</text>
+  <rect y="84" width="354" height="42" rx="6" fill="${DK}"/>${[...L].reverse().map(([w,a])=>`<path d="M${F(X(w))} 86v38" stroke="${wl(w)}" stroke-width="${F(1+a*1.4)}" stroke-opacity="${a}"/>`).join('')}
+  ${[400,500,600,700].map(w=>`<text x="${F(X(w))}" y="142" text-anchor="middle" class="k">${w}</text>`).join('')}<text x="350" y="142" text-anchor="end" class="k">nm</text>`,
+  {opts:Object.keys(GL).map(k=>[k,k,'',k===glo]),set:k=>{glo=k},note:tr('Above, a glass tube with a little of the gas and a current through it; the colour is approximate. Below, its strongest visible lines (NIST).'),
+   alt:tr('A glowing gas discharge tube and the spectral lines of its light.')+' '+glo+': '+L.slice(0,4).map(l=>Math.round(l[0])).join(', ')+' nm.'});
+}
+function noblecomp(){
+  const F=n=>n.toFixed(1),W=v=>v/2372.3*132,n=t=>/none|only/.test(t)?tr(t):t;
+  return out(`viewBox="0 0 354 196" aria-hidden="true" focusable="false"><text x="34" y="14" class="k">${tr('Ionisation energy')}, kJ/mol</text>
+  ${GK.map((r,k)=>{const y=24+k*28,t=GC[k][1],no=/none|only/.test(t);return`<text x="26" y="${y+15}" text-anchor="end" class="k" style="font-weight:800">${r[0]}</text><rect x="34" y="${y}" width="${F(W(r[2]))}" height="21" rx="3" fill="${no?'#c9ccd4':'#d9a3ea'}"/><text x="40" y="${y+15}" class="k" style="font-weight:800;fill:#111">${A.num(Math.round(r[2]))}</text><text x="${174}" y="${y+15}" class="k"${no?'':' style="font-weight:800"'}>${n(t)}</text>`}).join('')}`,
+  {note:tr('On the right: compounds. The more easily a noble gas gives up an electron, the sooner fluorine or oxygen can bind it. Radon is little studied because it is so radioactive.'),alt:tr('Noble gases with their ionisation energies in kJ/mol and their compounds.')+' '+GK.map((r,k)=>`${r[0]} ${Math.round(r[2])}: ${n(GC[k][1])}`).join('; ')+'.'});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp};
 };
