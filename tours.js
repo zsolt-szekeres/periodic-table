@@ -2,6 +2,7 @@
 // (#element&view=...); its text introduces every idea it uses. sec: a panel section to scroll to; act: a button there to press.
 // At the end come a few questions to check yourself. The facts quoted here match the data shown on the page.
 // src: the sources of a step, numbered from 1; [1] or [1,2] in its text points to them and must stand in both languages.
+// vid: films of real experiments (YouTube id, title en/hu, maker, year; no:1 = not to be tried at home), shown under the text.
 window.TOURS=[
  {
   "lv": 1,
@@ -1888,6 +1889,16 @@ window.TOURS=[
     "src": [
      "https://edu.rsc.org/experiments/halogen-reactions-with-iron-wool/804.article",
      "https://chemguide.co.uk/14to16/pt/group7.html"
+    ],
+    "vid": [
+     {
+      "id": "saLvwX3_p1s",
+      "en": "Sodium with chlorine, bromine and iodine",
+      "hu": "Nátrium klórral, brómmal és jóddal",
+      "by": "Bunsen Burns",
+      "y": 2015,
+      "no": 1
+     }
     ]
    },
    {
@@ -1908,6 +1919,16 @@ window.TOURS=[
     "hu": "Ki a legerősebb? Versenyezzenek az elektronért. A klór elveszi a bromidtól és a jodidtól is, és bróm, illetve jód szabadul fel. A bróm csak a jodidtól veszi el. A jód egyiktől sem tudja. A sorrend vízben tehát Cl₂ > Br₂ > I₂.[1] A fluor lenne az első, de így nem próbálható ki: magát a vizet támadja meg. Válaszd ki, melyik halogént adjuk az oldatokhoz.",
     "src": [
      "https://edu.rsc.org/experiments/halogens-in-aqueous-solution-and-their-displacement-reactions/733.article"
+    ],
+    "vid": [
+     {
+      "id": "P2WaUvCLyCI",
+      "en": "Halogens displace each other",
+      "hu": "A halogének kiszorítják egymást",
+      "by": "North Carolina School of Science and Mathematics",
+      "y": 2022,
+      "no": 1
+     }
     ]
    },
    {
@@ -2009,6 +2030,16 @@ window.TOURS=[
     "hu": "Az oxigén színtelen gáz, a kén sárga szilárd anyag, a szelén általában szürke, a tellúr ezüstös és rideg, a polónium fém. Miért éppen az oxigén gáz, és miért nem a többi? Az egyik ok az atomok mérete. A kicsi oxigénatomok elég közel kerülnek egymáshoz egy erős kettős kötéshez, így kettő már elég egymásnak: O₂. A nagyobb kénatomok rendszerint egyszeres kötéssel kapcsolódnak két szomszédhoz, és a szokásos formában nyolc atom gyűrűvé záródik, S₈.[1] A szürke szelénben és a tellúrban hosszú láncok vannak. A polóniumban az egész kristály osztozik az elektronokon, mint a többi fémben.",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)"
+    ],
+    "vid": [
+     {
+      "id": "rz57PJToGEs",
+      "en": "Liquid oxygen and a magnet",
+      "hu": "Folyékony oxigén és egy mágnes",
+      "by": "The Royal Institution",
+      "y": 2013,
+      "no": 1
+     }
     ]
    },
    {
@@ -2037,6 +2068,16 @@ window.TOURS=[
     "hu": "Az oxigén különbözik legjobban a családja többi tagjától. Elektronegativitása 3,44, ezen a táblázaton csak a fluoré nagyobb; a kéné 2,58, a szeléné 2,55, a tellúré 2,10. Az oxigén ezért rendszerint magához vonzza az elektronokat, és oxidációs száma a legtöbb vegyületben −2.[1] Ő a közönséges égés, a rozsdásodás és a légzés oxidálószere. A többiek le is adhatnak elektront, leginkább az oxigénnek: a kén, a szelén és a tellúr SO₂-t, SeO₂-t és TeO₂-t képez (+4), és a +6-ot is elérheti.[1]",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)"
+    ],
+    "vid": [
+     {
+      "id": "7NXfyCezUFk",
+      "en": "Liquid oxygen, in slow motion",
+      "hu": "Folyékony oxigén lassítva",
+      "by": "Periodic Videos, University of Nottingham",
+      "y": 2013,
+      "no": 1
+     }
     ]
    },
    {
@@ -2047,6 +2088,16 @@ window.TOURS=[
     "src": [
      "https://www.thenational.academy/teachers/lessons/industrial-equilibria-contact-process",
      "https://periodic-table.rsc.org/element/16/sulfur"
+    ],
+    "vid": [
+     {
+      "id": "ACo7mgawxZs",
+      "en": "Sulfur dioxide meets hydrogen sulfide",
+      "hu": "Kén-dioxid és kén-hidrogén találkozása",
+      "by": "Periodic Videos, University of Nottingham",
+      "y": 2015,
+      "no": 1
+     }
     ]
    },
    {
@@ -2162,6 +2213,16 @@ window.TOURS=[
     "src": [
      "https://chemguide.co.uk/14to16/pt/group1.html",
      "https://edu.rsc.org/resources/alkali-metals/731.article"
+    ],
+    "vid": [
+     {
+      "id": "eaChisV5uR0",
+      "en": "The alkali metals in water",
+      "hu": "Az alkálifémek vízben",
+      "by": "Royal Society of Chemistry",
+      "y": 2013,
+      "no": 1
+     }
     ]
    },
    {
@@ -2179,6 +2240,16 @@ window.TOURS=[
     "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén jól illik egymáshoz, egy elektron egy hiányhoz, ezért az egyszerű sók képlete egy az egyhez: LiF, NaCl, KBr, CsI. Ionokból állnak, és általában színtelenek vagy fehérek. A térkép elemei közül a cézium és a fluor elektronegativitása tér el legjobban, ezért itt az ő kötésük a legionosabb. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: egy vegyület nagyon más lehet, mint az elemei.[1]",
     "src": [
      "https://edu.rsc.org/exhibition-chemistry/the-reaction-between-sodium-and-chlorine/4015463.article"
+    ],
+    "vid": [
+     {
+      "id": "TLOFaWdPxB0",
+      "en": "Caesium and fluorine",
+      "hu": "Cézium és fluor",
+      "by": "The Royal Institution",
+      "y": 2012,
+      "no": 1
+     }
     ]
    },
    {
@@ -2288,6 +2359,16 @@ window.TOURS=[
     "fig": "earthwater",
     "src": [
      "https://www.chemguide.co.uk/inorganic/group2/reacth2o.html"
+    ],
+    "vid": [
+     {
+      "id": "i-rFsFwdkTU",
+      "en": "Calcium in water",
+      "hu": "Kalcium vízben",
+      "by": "North Carolina School of Science and Mathematics",
+      "y": 2011,
+      "no": 1
+     }
     ]
    },
    {
@@ -2302,6 +2383,24 @@ window.TOURS=[
      "https://periodic-table.rsc.org/element/12/magnesium",
      "https://chem.libretexts.org/Bookshelves/Ancillary_Materials/Demos_Techniques_and_Experiments/Lecture_Demonstrations/Burning_Magnesium",
      "https://chem.washington.edu/lecture-demos/magnesium-fires"
+    ],
+    "vid": [
+     {
+      "id": "1EXr_L7Ojqg",
+      "en": "Flame tests of metal ions",
+      "hu": "Fémionok lángfestése",
+      "by": "North Carolina School of Science and Mathematics",
+      "y": 2011,
+      "no": 1
+     },
+     {
+      "id": "_xCbal2YyaE",
+      "en": "Magnesium burns in dry ice",
+      "hu": "Magnézium ég szárazjégben",
+      "by": "Royal Society of Chemistry",
+      "y": 2011,
+      "no": 1
+     }
     ]
    },
    {
@@ -2418,6 +2517,15 @@ window.TOURS=[
      "https://periodic-table.rsc.org/element/31/gallium",
      "https://en.wikipedia.org/wiki/Gallium",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13"
+    ],
+    "vid": [
+     {
+      "id": "JtJgveKrHi8",
+      "en": "Gallium makes aluminium brittle",
+      "hu": "A gallium törékennyé teszi az alumíniumot",
+      "by": "The Royal Institution",
+      "y": 2026
+     }
     ]
    },
    {
@@ -2574,6 +2682,16 @@ window.TOURS=[
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/07:_Group_14/7.09:_Comparison_Between_Silicon_and_Carbon",
      "https://periodic-table.rsc.org/element/14/silicon"
+    ],
+    "vid": [
+     {
+      "id": "PoxyZjwd17k",
+      "en": "A diamond burns",
+      "hu": "Egy gyémánt elég",
+      "by": "Beda Hofmann",
+      "y": 2015,
+      "no": 1
+     }
     ]
    },
    {
@@ -2602,6 +2720,15 @@ window.TOURS=[
     "src": [
      "https://periodic-table.rsc.org/element/32/germanium",
      "https://periodic-table.rsc.org/element/50/tin"
+    ],
+    "vid": [
+     {
+      "id": "vVtCPw7RsW4",
+      "en": "White tin turns grey",
+      "hu": "A fehér ón szürkévé alakul",
+      "by": "New Scientist",
+      "y": 2008
+     }
     ]
    },
    {
@@ -2723,6 +2850,16 @@ window.TOURS=[
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/08:_Group_15_-_The_Pnictogens/8.03:_Hydrides",
      "https://www.cdc.gov/niosh/npg/npgd0040.html"
+    ],
+    "vid": [
+     {
+      "id": "X1BktOPsc7g",
+      "en": "The ammonia fountain",
+      "hu": "Az ammónia-szökőkút",
+      "by": "Royal Society of Chemistry",
+      "y": 2011,
+      "no": 1
+     }
     ]
    },
    {
@@ -2743,6 +2880,16 @@ window.TOURS=[
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Catalysis/Examples/Examples_of_Catalysis/2._Examples_of_Catalysis_in_the_Inorganic_Chemical_Industry",
      "https://periodic-table.rsc.org/element/7/nitrogen"
+    ],
+    "vid": [
+     {
+      "id": "DFfRqoIdArM",
+      "en": "Nitrogen triiodide explodes, in slow motion",
+      "hu": "Nitrogén-trijodid robbanása lassítva",
+      "by": "The Royal Institution",
+      "y": 2015,
+      "no": 1
+     }
     ]
    },
    {
@@ -2751,6 +2898,16 @@ window.TOURS=[
     "hu": "A hamburgi Hennig Brand 1669-ben a bölcsek kövét kereste. Vizeletet párolt be, hevítette a maradékot, és egy sötétben világító anyagot talált: a foszfort.[1] A fehér változat nagyon mérgező, levegőn magától meggyullad, és súlyos égési sebet okoz. A belőle készült gyufa a gyári munkások állkapcsát pusztította, ezért az 1900-as évek elején betiltották.[1] A vörösfoszfor sokkal biztonságosabb; ma ez van a gyufásdoboz oldalán.[1] A szervezetben a foszfor foszfátként fordul elő: a csontokban és a fogakban, a DNS vázában és az ATP-ben, amely a sejtekben az energiát adja tovább.[1]",
     "src": [
      "https://periodic-table.rsc.org/element/15/Phosphorus"
+    ],
+    "vid": [
+     {
+      "id": "LSYLUat03A4",
+      "en": "Phosphorus",
+      "hu": "A foszfor",
+      "by": "Periodic Videos, University of Nottingham",
+      "y": 2010,
+      "no": 1
+     }
     ]
    },
    {
@@ -2879,6 +3036,16 @@ window.TOURS=[
     "fig": "nobletube",
     "src": [
      "https://periodic-table.rsc.org/element/10/neon"
+    ],
+    "vid": [
+     {
+      "id": "DBSquEqc0_4",
+      "en": "Gas discharge tubes",
+      "hu": "Gázkisülési csövek",
+      "by": "Ohio State University",
+      "y": 2020,
+      "no": 1
+     }
     ]
    },
    {
@@ -2900,6 +3067,16 @@ window.TOURS=[
      "https://www.acs.org/education/whatischemistry/landmarks/bartlettnoblegases.html",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.6:_The_Elements_of_Group_18_(The_Noble_Gases)",
      "https://physicsworld.com/a/argon-makes-a-cold-compound/"
+    ],
+    "vid": [
+     {
+      "id": "Ejoct_6pQ74",
+      "en": "Xenon",
+      "hu": "A xenon",
+      "by": "Periodic Videos, University of Nottingham",
+      "y": 2008,
+      "no": 1
+     }
     ]
    },
    {

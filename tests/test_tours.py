@@ -715,3 +715,24 @@ def test_the_figures_of_the_noble_gases(open_page):
     page.evaluate(go, 'noblecomp')
     page.wait_for_timeout(300)
     assert 'Ne 2081: none' in label() and 'Kr 1351: KrF₂' in label()
+
+
+def test_films_of_experiments_stand_under_their_step(open_page):
+    for lang in ('en', 'hu'):
+        page = open_page('', lang)
+        ids = []
+        for i, t in enumerate(page.evaluate('window.TOURS')):
+            for k, s in enumerate(t['steps']):
+                if not s.get('vid'):
+                    continue
+                page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
+                got = page.evaluate("[...document.querySelectorAll('#tour .vd0')].map(p=>[p.querySelector('a').href,p.querySelector('a').target,p.textContent])")
+                assert len(got) == len(s['vid'])
+                for v, (href, target, text) in zip(s['vid'], got):
+                    assert re.fullmatch(r'[\w-]{11}', v['id']) and href == 'https://www.youtube.com/watch?v=' + v['id'] and target == '_blank'
+                    assert v[lang] in text and f"{v['by']}, {v['y']}" in text
+                    assert (('not for home' if lang == 'en' else 'otthon tilos') in text) == bool(v.get('no'))
+                    ids.append(v['id'])
+        assert len(ids) == len(set(ids)) == 18
+        page.evaluate('tourGo(0,0)')
+        assert page.locator('#tour .vd0').count() == 0

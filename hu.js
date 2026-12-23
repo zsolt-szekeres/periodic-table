@@ -181,6 +181,7 @@ window.HU_UI={
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',
 'Hide text':'Szöveg elrejtése',
+"Experiment on film:":"Kísérlet filmen:","in English":"angolul","not for home":"otthon tilos",
 "not confirmed":"nem megerősített",
 "its hydroxide dissolves only in traces even in concentrated sodium hydroxide, so some books call it weakly amphoteric":"a hidroxidja tömény nátrium-hidroxidban is csak nyomokban oldódik, ezért egyes könyvek gyengén amfoternek nevezik",
 "Kelvin counts from absolute zero: 273 K is 0 °C. All six boil far below that.":"A kelvin az abszolút nullától számol: 273 K a 0 °C. Mind a hat jóval ez alatt forr.",
