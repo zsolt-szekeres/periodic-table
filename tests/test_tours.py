@@ -23,7 +23,7 @@ def test_every_tour_walks_through(open_page, lang):
             except Exception:
                 got = page.evaluate("[document.querySelector('#modes [data-m][aria-pressed=true]')?.dataset.m,location.hash]")
                 raise AssertionError(f"tour {i} {t['en']!r}, step {step['h']}: view {got}")
-            assert page.inner_text('#tour p:not(.tn)') == step[lang].replace('e_g', 'eg')
+            assert page.inner_text('#tour p:not(.tn)') == re.sub(r'\[(\d+(?:,\d+)*)\]', lambda m: m[1].replace(',', ', '), step[lang]).replace('e_g', 'eg')
             page.click('#tourN')
         assert len(t['qs']) >= 2
         for k in range(len(t['qs'])):
@@ -497,3 +497,24 @@ def test_the_figures_of_the_alkali_metals(open_page):
     for m, word in (('Li', 'fizzes'), ('Na', 'silvery ball'), ('K', 'lilac'), ('Rb', 'denser'), ('Cs', 'explodes')):
         page.click(f'[data-fk={m}]')
         assert word in label() and f'2 {m}OH + H₂' in label()
+
+
+def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
+    page = open_page('', 'hu')
+    seen = 0
+    for i, t in enumerate(page.evaluate('window.TOURS')):
+        for k, s in enumerate(t['steps']):
+            marks = {l: re.findall(r'\[(\d+(?:,\d+)*)\]', s[l]) for l in ('en', 'hu')}
+            assert marks['en'] == marks['hu'], (t['en'], k + 1)
+            used = [int(n) for m in marks['en'] for n in m.split(',')]
+            src = s.get('src', [])
+            assert list(dict.fromkeys(used)) == list(range(1, len(src) + 1)), (t['en'], k + 1)
+            assert all(u.startswith('https://') for u in src) and len(set(src)) == len(src)
+            if src:
+                seen += 1
+                page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
+                got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
+                assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
+    assert seen == 25
+    # the family tours all have them
+    assert all(s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps'])

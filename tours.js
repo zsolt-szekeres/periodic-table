@@ -1,6 +1,7 @@
 // Guided tours, grouped by level (lv 1 beginner, 2 intermediate, 3 advanced). Each step opens a view through the address
 // (#element&view=...); its text introduces every idea it uses. sec: a panel section to scroll to; act: a button there to press.
 // At the end come a few questions to check yourself. The facts quoted here match the data shown on the page.
+// src: the sources of a step, numbered from 1; [1] or [1,2] in its text points to them and must stand in both languages.
 window.TOURS=[
  {
   "lv": 1,
@@ -1855,50 +1856,89 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&only=h&level=core",
-    "en": "The elements of one column resemble each other. Let us look at one family closely: group 17, the halogens. Fluorine, chlorine, bromine and iodine each have seven outer electrons, one short of a noble gas’s eight. Nearly all their chemistry follows from this single gap. Halogen means “salt former” in Greek, and that is just what they do with metals.",
-    "hu": "Egy oszlop elemei hasonlítanak egymásra. Nézzünk meg közelről egy családot: a 17. csoportot, a halogéneket. A fluornak, a klórnak, a brómnak és a jódnak is hét külső elektronja van, eggyel kevesebb a nemesgázok nyolcánál. Szinte egész kémiájuk ebből az egy hiányból következik. A halogén görögül „sóképzőt” jelent, és a fémekkel pontosan ezt teszik."
+    "en": "The elements of one column resemble each other. Let us look at one family closely: group 17, the halogens. Fluorine, chlorine, bromine and iodine each have seven outer electrons, one short of a noble gas’s eight.[1] Much of their chemistry follows from this single gap. Halogen means “salt former” in Greek, and with metals they do form salts.[2]",
+    "hu": "Egy oszlop elemei hasonlítanak egymásra. Nézzünk meg közelről egy családot: a 17. csoportot, a halogéneket. A fluornak, a klórnak, a brómnak és a jódnak is hét külső elektronja van, eggyel kevesebb a nemesgázok nyolcánál.[1] Kémiájuk nagy része ebből az egy hiányból következik. A halogén görögül „sóképzőt” jelent, és a fémekkel valóban sókat képeznek.[2]",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens/Group_17%3A_General_Properties_of_Halogens",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/17%3A_The_Group_17_Elements/17.02%3A_Occurrence_Extraction_and_Uses/17.2A%3A_Occurrence"
+    ]
    },
    {
     "h": "#chlorine&view=lewis&level=core",
-    "en": "When halogen atoms have only each other, they share. Two atoms join with one shared pair of electrons, so each counts eight: F₂, Cl₂, Br₂, I₂. The other six outer electrons of each atom stay as three lone pairs. In nature you hardly ever find these molecules, because they react with almost everything. What you find is their ions: chloride in the sea and in rock salt, fluoride in the mineral fluorite, CaF₂.",
-    "hu": "Ha a halogénatomok csak egymásra számíthatnak, osztoznak. Két atomot egy közös elektronpár kapcsol össze, így mindkettő nyolcat számol: F₂, Cl₂, Br₂, I₂. Atomonként a többi hat külső elektron három nemkötő párban marad. A természetben ezeket a molekulákat szinte sosem találod meg, mert majdnem mindennel reagálnak. Az ionjaikat igen: kloridot a tengerben és a kősóban, fluoridot a fluorit nevű ásványban, CaF₂."
+    "en": "When halogen atoms have only each other, they share. Two atoms join with one shared pair of electrons, so each counts eight: F₂, Cl₂, Br₂, I₂. The other six outer electrons of each atom stay as three lone pairs. In nature these molecules are very rare, because they react with most other elements.[1] What you usually find is their ions: chloride in the sea and in rock salt, fluoride in the mineral fluorite, CaF₂.[2]",
+    "hu": "Ha a halogénatomok csak egymásra számíthatnak, osztoznak. Két atomot egy közös elektronpár kapcsol össze, így mindkettő nyolcat számol: F₂, Cl₂, Br₂, I₂. Atomonként a többi hat külső elektron három nemkötő párban marad. A természetben ezek a molekulák nagyon ritkák, mert a legtöbb elemmel reagálnak.[1] Általában az ionjaikat találod meg: kloridot a tengerben és a kősóban, fluoridot a fluorit nevű ásványban, CaF₂.[2]",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens/Group_17%3A_General_Properties_of_Halogens",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/17%3A_The_Group_17_Elements/17.02%3A_Occurrence_Extraction_and_Uses/17.2A%3A_Occurrence"
+    ]
    },
    {
     "h": "#bromine&view=look&t=298&level=core",
-    "en": "A family is alike, not identical, and the differences run in one direction. At 25 °C fluorine and chlorine are gases, bromine is a liquid, iodine a solid. The colour deepens from pale yellow through yellow-green and red-brown to nearly black. The reason is size: the larger molecules have more electrons and cling to each other more strongly. Heated, iodine gives a violet vapour. All four elements are poisonous; their ions behave quite differently.",
-    "hu": "Egy család tagjai hasonlók, de nem egyformák, és a különbségek egy irányba mutatnak. 25 °C-on a fluor és a klór gáz, a bróm folyadék, a jód szilárd. A szín a halványsárgától a sárgászöldön és a vörösbarnán át majdnem feketéig mélyül. Az ok a méret: a nagyobb molekulákban több az elektron, és erősebben tapadnak egymáshoz. Melegítve a jód ibolyaszínű gőzt ad. Mind a négy elem mérgező; az ionjaik egészen másképp viselkednek."
+    "en": "A family is alike, not identical, and many differences run in one direction. At 25 °C fluorine and chlorine are gases, bromine is a liquid, iodine a solid. The colour deepens from pale yellow through yellow-green and red-brown to dark grey.[1] The main reason for the change of state is size: larger molecules have more electrons and usually attract each other more strongly. Heated, iodine gives a violet vapour.[1] All four elements are poisonous;[2] their ions behave quite differently.",
+    "hu": "Egy család tagjai hasonlók, de nem egyformák, és sok különbség egy irányba mutat. 25 °C-on a fluor és a klór gáz, a bróm folyadék, a jód szilárd. A szín a halványsárgától a sárgászöldön és a vörösbarnán át a sötétszürkéig mélyül.[1] A halmazállapot változásának fő oka a méret: a nagyobb molekulákban több az elektron, és általában erősebben vonzzák egymást. Melegítve a jód ibolyaszínű gőzt ad.[1] Mind a négy elem mérgező;[2] az ionjaik egészen másképp viselkednek.",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group7.html",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens/Group_17%3A_General_Properties_of_Halogens"
+    ]
    },
    {
     "h": "#sodium&view=bond&with=chlorine&level=core",
-    "en": "With metals they form salts. The metal gives electrons, each halogen atom takes one and becomes a halide ion: F⁻, Cl⁻, Br⁻, I⁻. The formula follows from the charges: NaCl, but MgCl₂ and AlF₃. Hot iron wool glows in all three when chlorine, bromine or iodine vapour passes over it, most brightly in chlorine and least in iodine. Chlorine and bromine take three electrons from each iron atom, giving FeCl₃ and FeBr₃; iodine gives mainly FeI₂.",
-    "hu": "A fémekkel sót képeznek. A fém elektront ad le, minden halogénatom egyet vesz fel, és halogenidion lesz belőle: F⁻, Cl⁻, Br⁻, I⁻. A képlet a töltésekből következik: NaCl, de MgCl₂ és AlF₃. A forró vasgyapot klórban, brómgőzben és jódgőzben is felizzik, klórban a leghevesebben, jódban a legkevésbé. A klór és a bróm vasatomonként három elektront vesz el, így FeCl₃ és FeBr₃ keletkezik; a jóddal főleg FeI₂."
+    "en": "With metals they often form salts. The metal gives electrons, each halogen atom takes one and becomes a halide ion: F⁻, Cl⁻, Br⁻, I⁻. The formula follows from the charges: NaCl, but MgCl₂ and AlF₃. Hot iron wool glows in chlorine, in bromine vapour and in iodine vapour, most brightly in chlorine and least in iodine.[1] Chlorine and bromine take three electrons from each iron atom, giving FeCl₃ and FeBr₃; iodine gives mainly FeI₂.[2]",
+    "hu": "A fémekkel gyakran sót képeznek. A fém elektront ad le, minden halogénatom egyet vesz fel, és halogenidion lesz belőle: F⁻, Cl⁻, Br⁻, I⁻. A képlet a töltésekből következik: NaCl, de MgCl₂ és AlF₃. A forró vasgyapot klórban, brómgőzben és jódgőzben is felizzik, klórban a leghevesebben, jódban a legkevésbé.[1] A klór és a bróm vasatomonként három elektront vesz el, így FeCl₃ és FeBr₃ keletkezik; a jóddal főleg FeI₂.[2]",
+    "src": [
+     "https://edu.rsc.org/experiments/halogen-reactions-with-iron-wool/804.article",
+     "https://chemguide.co.uk/14to16/pt/group7.html"
+    ]
    },
    {
     "h": "#hydrogen&view=bond&with=chlorine&level=core",
-    "en": "With hydrogen each gives a gas of the same pattern: HF, HCl, HBr, HI. How they get there shows the order again. Fluorine and hydrogen explode even in the cold and dark; chlorine and hydrogen when light falls on them; bromine needs heating; with iodine the reaction is slow and never complete. Dissolved in water all four are acids. HCl(aq) is hydrochloric acid, a strong acid like HBr and HI. HF is a weak acid, yet the most dangerous: it etches glass and passes through the skin.",
-    "hu": "Hidrogénnel mindegyik azonos felépítésű gázt ad: HF, HCl, HBr, HI. Az út megint a sorrendet mutatja. A fluor és a hidrogén hidegben, sötétben is robban; a klór és a hidrogén akkor, ha fény éri; a brómhoz melegítés kell; a jóddal lassú a reakció, és sosem teljes. Vízben oldva mind a négy sav. A HCl vizes oldata a sósav, erős sav, ahogy a HBr és a HI is. A HF gyenge sav, mégis a legveszélyesebb: megmarja az üveget, és áthatol a bőrön."
+    "en": "With hydrogen each gives a compound of the same pattern: HF, HCl, HBr, HI. How they get there shows the order again. Fluorine and hydrogen can explode even in the cold and dark;[1] chlorine and hydrogen when light falls on them; bromine needs heating; with iodine the reaction is slow and does not run to the end.[2] Dissolved in water all four are acids. HCl(aq) is hydrochloric acid, a strong acid like HBr and HI; HF is a weak one.[3] Weak does not mean harmless: HF dissolves glass, and it passes through the skin and damages the tissue below.[4]",
+    "hu": "Hidrogénnel mindegyik azonos felépítésű vegyületet ad: HF, HCl, HBr, HI. Az út megint a sorrendet mutatja. A fluor és a hidrogén hidegben, sötétben is robbanhat;[1] a klór és a hidrogén akkor, ha fény éri; a brómhoz melegítés kell; a jóddal lassú a reakció, és nem megy végig.[2] Vízben oldva mind a négy sav. A HCl vizes oldata a sósav, erős sav, ahogy a HBr és a HI is; a HF gyenge sav.[3] A gyenge nem azt jelenti, hogy ártalmatlan: a HF oldja az üveget, a bőrön pedig áthatol, és az alatta lévő szövetet is károsítja.[4]",
+    "src": [
+     "https://chemguide.co.uk/inorganic/group7/otherreactions.html",
+     "https://chemguide.co.uk/14to16/pt/group7.html",
+     "https://water.lsbu.ac.uk/water/aqueous_hydrogen_halides.html",
+     "https://hsrm.umn.edu/hydroflouric-acid"
+    ]
    },
    {
     "h": "#view=cat&only=h&level=core",
     "fig": "displace",
-    "en": "Who is the strongest? Let them compete for the electron. Chlorine takes it from bromide and from iodide, and bromine and iodine are set free. Bromine takes it only from iodide. Iodine can take it from neither. So the order is Cl₂ > Br₂ > I₂. Fluorine would come first, but it cannot be tried in this way: it attacks the water itself. Choose which halogen is added.",
-    "hu": "Ki a legerősebb? Versenyezzenek az elektronért. A klór elveszi a bromidtól és a jodidtól is, és bróm, illetve jód szabadul fel. A bróm csak a jodidtól veszi el. A jód egyiktől sem tudja. A sorrend tehát Cl₂ > Br₂ > I₂. A fluor lenne az első, de így nem próbálható ki: magát a vizet támadja meg. Válaszd ki, melyik halogént adjuk az oldatokhoz."
+    "en": "Who is the strongest? Let them compete for the electron. Chlorine takes it from bromide and from iodide, and bromine and iodine are set free. Bromine takes it only from iodide. Iodine can take it from neither. So the order in water is Cl₂ > Br₂ > I₂.[1] Fluorine would come first, but it cannot be tried in this way: it attacks the water itself. Choose which halogen is added.",
+    "hu": "Ki a legerősebb? Versenyezzenek az elektronért. A klór elveszi a bromidtól és a jodidtól is, és bróm, illetve jód szabadul fel. A bróm csak a jodidtól veszi el. A jód egyiktől sem tudja. A sorrend vízben tehát Cl₂ > Br₂ > I₂.[1] A fluor lenne az első, de így nem próbálható ki: magát a vizet támadja meg. Válaszd ki, melyik halogént adjuk az oldatokhoz.",
+    "src": [
+     "https://edu.rsc.org/experiments/halogens-in-aqueous-solution-and-their-displacement-reactions/733.article"
+    ]
    },
    {
     "h": "#fluorine&view=en&level=core",
-    "en": "Why does the strength fall going down? The electron taken up goes into the outermost shell. In fluorine that is the second shell, close to the nucleus; in iodine it is the fifth. The covalent radius grows from 57 pm through 102 and 120 to 139 pm, and more inner electrons screen the nucleus. So the pull on a further electron weakens. Electronegativity shows the same: 3.98, 3.16, 2.96, 2.66. In group 1 the trend is the opposite: there an electron has to leave, and that gets easier downwards.",
-    "hu": "Miért csökken az erő lefelé? A felvett elektron a legkülső héjra kerül. A fluorban ez a második héj, közel a maghoz; a jódban az ötödik. A kovalens sugár 57 pm-ről 102-n és 120-on át 139 pm-re nő, és több belső elektron árnyékolja a magot. Egy újabb elektronra ható vonzás ezért gyengül. Az elektronegativitás ugyanezt mutatja: 3,98; 3,16; 2,96; 2,66. Az 1. csoportban fordított az irány: ott egy elektronnak távoznia kell, és ez lefelé egyre könnyebb."
+    "en": "Why does the strength fall going down? The simplest picture uses distance. The electron taken up goes into the outermost shell: in fluorine the second, close to the nucleus, in iodine the fifth. The covalent radius grows from 57 pm through 102 and 120 to 139 pm, and more inner electrons screen the nucleus, so the pull on a further electron weakens. Electronegativity shows the same: 3.98, 3.16, 2.96, 2.66. This picture is simplified:[1] the bond in the molecule and the surroundings of the ion count too. In group 1 the trend is the opposite: there an electron has to leave, and that gets easier downwards.",
+    "hu": "Miért csökken az erő lefelé? A legegyszerűbb kép a távolsággal magyarázza. A felvett elektron a legkülső héjra kerül: a fluorban a másodikra, közel a maghoz, a jódban az ötödikre. A kovalens sugár 57 pm-ről 102-n és 120-on át 139 pm-re nő, és több belső elektron árnyékolja a magot, ezért gyengül az újabb elektronra ható vonzás. Az elektronegativitás ugyanezt mutatja: 3,98; 3,16; 2,96; 2,66. Ez a kép leegyszerűsített:[1] a molekula kötése és az ion környezete is számít. Az 1. csoportban fordított az irány: ott egy elektronnak távoznia kell, és ez lefelé egyre könnyebb.",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group7.html"
+    ]
    },
    {
     "h": "#view=cat&only=h&level=core",
     "fig": "silver",
-    "en": "The ions share a chemistry too, and one reagent tells them apart. Silver nitrate solution gives a solid with three of them: silver chloride is white, silver bromide cream, silver iodide yellow. The colours are close, so ammonia is added to decide: it dissolves the chloride easily, the bromide only when concentrated, the iodide not at all. Fluoride is the odd one out: silver fluoride dissolves in water. Silver halides darken in light, and photographic film is based on this.",
-    "hu": "Az ionoknak is közös a kémiájuk, és egyetlen reagens megkülönbözteti őket. Az ezüst-nitrát-oldat hárommal csapadékot ad: az ezüst-klorid fehér, az ezüst-bromid halványsárga, krémszínű, az ezüst-jodid sárga. A színek közel állnak egymáshoz, ezért ammónia dönt: a kloridot könnyen feloldja, a bromidot csak tömény oldatban, a jodidot egyáltalán nem. A fluorid kilóg a sorból: az ezüst-fluorid vízben oldódik. Az ezüst-halogenidek fényben megsötétednek, a fényképezőfilm erre épül."
+    "en": "The ions share a chemistry too, and one reagent helps to tell them apart. Silver nitrate solution gives a solid with three of them: silver chloride is white, silver bromide cream, silver iodide yellow. The colours are close, so ammonia is added to decide: it dissolves the chloride easily, the bromide mostly when concentrated, the iodide not at all.[1] Fluoride is the odd one out: silver fluoride dissolves in water. Silver chloride darkens quickly in bright light, silver bromide more slowly;[1] photographic film is based on such light-sensitive salts.",
+    "hu": "Az ionoknak is közös a kémiájuk, és egy reagens segít megkülönböztetni őket. Az ezüst-nitrát-oldat hárommal csapadékot ad: az ezüst-klorid fehér, az ezüst-bromid halványsárga, krémszínű, az ezüst-jodid sárga. A színek közel állnak egymáshoz, ezért ammónia dönt: a kloridot könnyen feloldja, a bromid nagy részét csak tömény oldatban, a jodidot egyáltalán nem.[1] A fluorid kilóg a sorból: az ezüst-fluorid vízben oldódik. Az ezüst-klorid erős fényben gyorsan megsötétedik, az ezüst-bromid lassabban;[1] a fényképezőfilm ilyen fényérzékeny sókra épül.",
+    "src": [
+     "https://edu.rsc.org/download?ac=12437"
+    ]
    },
    {
     "h": "#iodine&view=life&level=core",
-    "en": "Because they grab electrons, chlorine and iodine kill germs: chlorine keeps water safe, iodine disinfects wounds. Household bleach contains hypochlorite; mixed with acid it gives off poisonous chlorine, so the two must never meet. As ions they are part of life: chloride in blood and stomach acid, iodide for the thyroid gland, fluoride against tooth decay. How far does the family go? Astatine is so rare and radioactive that little is known of it, and tennessine, made atom by atom, may not behave like a halogen at all.",
-    "hu": "Mivel elveszik az elektront, a klór és a jód elpusztítja a kórokozókat: a klór az ivóvizet védi, a jód a sebeket fertőtleníti. A háztartási hipó hipokloritot tartalmaz; savval keverve mérgező klór szabadul fel belőle, ezért a kettő sosem kerülhet össze. Ionként az élethez tartoznak: klorid van a vérben és a gyomorsavban, a jodid a pajzsmirigynek kell, a fluorid a fogszuvasodás ellen véd. Meddig tart a család? Az asztácium olyan ritka és radioaktív, hogy keveset tudunk róla, az atomonként előállított tenesszium pedig talán nem is halogénként viselkedik."
+    "en": "Because they take up electrons, chlorine and iodine can kill many germs: chlorine is used to keep drinking water safe,[1] iodine to disinfect wounds. Household bleach contains hypochlorite; mixed with acid it gives off poisonous chlorine, so the two must never be mixed.[2] As ions they are part of life: chloride in blood and stomach acid, iodide for the thyroid gland,[3] and fluoride helps to prevent tooth decay.[4] How far does the family go? Astatine is so rare and radioactive that little is known of it,[5] and calculations suggest that tennessine, made atom by atom, may differ much from the other halogens.[6]",
+    "hu": "Mivel elektront vesznek fel, a klór és a jód sok kórokozót elpusztíthat: a klórral az ivóvizet fertőtlenítik,[1] a jóddal a sebeket. A háztartási hipó hipokloritot tartalmaz; savval keverve mérgező klór szabadul fel belőle, ezért a kettőt soha nem szabad összekeverni.[2] Ionként az élethez tartoznak: klorid van a vérben és a gyomorsavban, a jodid a pajzsmirigynek kell,[3] a fluorid pedig segít megelőzni a fogszuvasodást.[4] Meddig tart a család? Az asztácium olyan ritka és radioaktív, hogy keveset tudunk róla,[5] az atomonként előállított tenesszium pedig a számítások szerint sokban eltérhet a többi halogéntől.[6]",
+    "src": [
+     "https://archive.cdc.gov/www_cdc_gov/healthywater/drinking/history.html",
+     "https://www.michigan.gov/documents/michiganprepares/Bleach_Fact_Sheet_08-2014_466233_7.pdf",
+     "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
+     "https://ods.od.nih.gov/factsheets/Fluoride-Consumer/",
+     "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch10/group7.php",
+     "https://en.wikipedia.org/wiki/Superheavy_element"
+    ]
    }
   ],
   "qs": [
@@ -1956,45 +1996,83 @@ window.TOURS=[
   "steps": [
    {
     "h": "#oxygen&view=cat&level=core",
-    "en": "Group 16 starts with oxygen; below it stand sulfur, selenium, tellurium and polonium. All have six outer electrons, two short of eight, so the number two runs through their chemistry: they take up two electrons or form two bonds. But look at the colours of the column. The halogens were nonmetals almost to the bottom; here the family crosses the staircase, from nonmetals through a metalloid to a metal. The group’s name, chalcogens, means “ore formers” in Greek.",
-    "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám végigvonul a kémiájukon: két elektront vesznek fel, vagy két kötést alakítanak ki. De nézd meg az oszlop színeit. A halogének szinte a csoport aljáig nemfémek voltak; ez a család viszont átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig. A csoport neve, a kalkogének, görögül „ércképzőt” jelent."
+    "en": "Group 16 starts with oxygen; below it stand sulfur, selenium, tellurium and polonium. All have six outer electrons, two short of eight, so the number two turns up often in their chemistry: they tend to take up two electrons or to form two bonds. But look at the colours of the column. The halogens we met were all nonmetals; this family crosses the staircase, from nonmetals through a metalloid to a metal.[1] The group’s name, chalcogens, is usually read as “ore formers”, from Greek.[2]",
+    "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám gyakran előkerül a kémiájukban: hajlamosak két elektront felvenni vagy két kötést kialakítani. De nézd meg az oszlop színeit. A megismert halogének mind nemfémek voltak; ez a család átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig.[1] A csoport görög eredetű nevét, a kalkogént, általában „ércképzőnek” fordítják.[2]",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)",
+     "https://en.wikipedia.org/wiki/Chalcogen"
+    ]
    },
    {
     "h": "#sulfur&view=look&t=298&level=core",
-    "en": "Oxygen is a colourless gas, sulfur a yellow solid, selenium usually grey, tellurium silvery and brittle, polonium a metal. Why is only oxygen a gas? Its small atoms come close enough for a double bond, so two of them are satisfied with each other: O₂. Sulfur prefers single bonds to two neighbours, and eight atoms close into a ring, S₈. In grey selenium and in tellurium the atoms form long chains. In polonium the electrons are shared by the whole crystal, as in other metals.",
-    "hu": "Az oxigén színtelen gáz, a kén sárga szilárd anyag, a szelén általában szürke, a tellúr ezüstös és rideg, a polónium fém. Miért csak az oxigén gáz? Kicsi atomjai elég közel kerülnek egymáshoz a kettős kötéshez, így kettő már elég egymásnak: O₂. A kén inkább egyszeres kötést alakít ki két szomszéddal, és nyolc atom gyűrűvé záródik, S₈. A szürke szelénben és a tellúrban hosszú láncok vannak. A polóniumban az egész kristály osztozik az elektronokon, mint a többi fémben."
+    "en": "Oxygen is a colourless gas, sulfur a yellow solid, selenium usually grey, tellurium silvery and brittle, polonium a metal. Why is oxygen a gas and not the others? One reason is the size of the atoms. Small oxygen atoms come close enough for a strong double bond, so two of them are satisfied with each other: O₂. The larger sulfur atoms usually bond singly to two neighbours, and in the common form eight of them close into a ring, S₈.[1] In grey selenium and in tellurium the atoms form long chains. In polonium the electrons are shared by the whole crystal, as in other metals.",
+    "hu": "Az oxigén színtelen gáz, a kén sárga szilárd anyag, a szelén általában szürke, a tellúr ezüstös és rideg, a polónium fém. Miért éppen az oxigén gáz, és miért nem a többi? Az egyik ok az atomok mérete. A kicsi oxigénatomok elég közel kerülnek egymáshoz egy erős kettős kötéshez, így kettő már elég egymásnak: O₂. A nagyobb kénatomok rendszerint egyszeres kötéssel kapcsolódnak két szomszédhoz, és a szokásos formában nyolc atom gyűrűvé záródik, S₈.[1] A szürke szelénben és a tellúrban hosszú láncok vannak. A polóniumban az egész kristály osztozik az elektronokon, mint a többi fémben.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)"
+    ]
    },
    {
     "h": "#zinc&view=bond&with=sulfur&level=core",
-    "en": "With metals they form oxides and sulfides, with the ions O²⁻ and S²⁻ or bonds close to that. Two electrons are needed, so the formulas are Na₂O, MgO and Al₂O₃, and in the same way Na₂S, MgS and Al₂S₃. A heated mixture of iron and sulfur glows and turns into black iron sulfide, FeS. Here is the origin of the name: most metals are mined as oxides or sulfides. Iron comes from haematite, Fe₂O₃, zinc from sphalerite, ZnS, and lead from galena, PbS.",
-    "hu": "A fémekkel oxidokat és szulfidokat képeznek, O²⁻- és S²⁻-ionokkal vagy ehhez közeli kötésekkel. Két elektron kell hozzájuk, ezért a képletek: Na₂O, MgO és Al₂O₃, és ugyanígy Na₂S, MgS és Al₂S₃. A vas és a kén hevített keveréke felizzik, és fekete vas-szulfid, FeS lesz belőle. Innen ered a név: a legtöbb fémet oxidként vagy szulfidként bányásszák. A vas a hematitból, Fe₂O₃, a cink a szfaleritből, ZnS, az ólom a galenitből, PbS, származik."
+    "en": "With metals they form oxides and sulfides, with the ions O²⁻ and S²⁻ or bonds close to that. Two electrons are needed, so typical formulas are Na₂O, MgO and Al₂O₃, and in the same way Na₂S, MgS and Al₂S₃. A heated mixture of iron and sulfur glows and turns into black iron sulfide, FeS.[1] The name of the group fits: many metals are mined as oxides or sulfides.[2] Iron comes mostly from haematite, Fe₂O₃, and magnetite, Fe₃O₄, zinc from sphalerite, ZnS, and lead from galena, PbS.",
+    "hu": "A fémekkel oxidokat és szulfidokat képeznek, O²⁻- és S²⁻-ionokkal vagy ehhez közeli kötésekkel. Két elektron kell hozzájuk, ezért a jellemző képletek: Na₂O, MgO és Al₂O₃, és ugyanígy Na₂S, MgS és Al₂S₃. A vas és a kén hevített keveréke felizzik, és fekete vas-szulfid, FeS lesz belőle.[1] A csoport neve találó: sok fémet oxidként vagy szulfidként bányásznak.[2] A vas főleg a hematitból, Fe₂O₃, és a magnetitből, Fe₃O₄, a cink a szfaleritből, ZnS, az ólom a galenitből, PbS, származik.",
+    "src": [
+     "https://edu.rsc.org/experiment/iron-and-sulfur-reaction/713.article",
+     "https://en.wikipedia.org/wiki/Chalcogen"
+    ]
    },
    {
     "h": "#view=cat&level=core",
     "fig": "hydrides",
-    "en": "With hydrogen the pattern is the same four times: H₂O, H₂S, H₂Se, H₂Te. The substances could hardly differ more. Water is a liquid we drink; the other three are foul-smelling, very poisonous gases. Hydrogen sulfide smells of rotten eggs, and in high concentration it numbs the sense of smell, so it can kill unnoticed. Water stays liquid because of hydrogen bonds between its molecules, which the others hardly form. Dissolved in water, the other three are weak acids, stronger going down.",
-    "hu": "Hidrogénnel négyszer ugyanaz a minta: H₂O, H₂S, H₂Se, H₂Te. Az anyagok viszont alig különbözhetnének jobban. A víz folyadék, megisszuk; a másik három bűzös, nagyon mérgező gáz. A kén-hidrogén záptojásszagú, nagy töménységben pedig elbénítja a szaglást, ezért észrevétlenül ölhet. A víz a molekulái közti hidrogénkötések miatt folyékony, ilyet a többi alig képez. Vízben oldva a másik három gyenge sav, lefelé egyre erősebb."
+    "en": "With hydrogen the pattern is the same four times: H₂O, H₂S, H₂Se, H₂Te. The substances themselves are very different. Water is a liquid we drink; the other three are foul-smelling, very poisonous gases. Hydrogen sulfide smells of rotten eggs, but at higher concentrations it numbs the sense of smell, so people may not notice the danger.[1] Water is a liquid mainly because of the hydrogen bonds between its molecules, which matter much less in the others.[2] Dissolved in water, the other three are weak acids, and their strength grows going down.[3]",
+    "hu": "Hidrogénnel négyszer ugyanaz a minta: H₂O, H₂S, H₂Se, H₂Te. Maguk az anyagok nagyon különböznek. A víz folyadék, megisszuk; a másik három bűzös, nagyon mérgező gáz. A kén-hidrogén záptojásszagú, nagyobb töménységben viszont elbénítja a szaglást, ezért az ember nem mindig veszi észre a veszélyt.[1] A víz főleg a molekulái közti hidrogénkötések miatt folyékony, ezek a többinél sokkal kevésbé számítanak.[2] Vízben oldva a másik három gyenge sav, és az erősségük lefelé nő.[3]",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/09%3A_Group_16/9.07%3A_Chalconide_Hydrides",
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)",
+     "https://en.wikipedia.org/wiki/Hydrogen_chalcogenide"
+    ]
    },
    {
     "h": "#oxygen&view=en&level=core",
-    "en": "Oxygen is the odd one in its own family. Its electronegativity is 3.44, second only to fluorine; sulfur has 2.58, selenium 2.55, tellurium 2.10. So oxygen nearly always takes electrons, and its oxidation state is −2 in most compounds. It is the oxidising agent of burning, rusting and breathing. The others can also give electrons, above all to oxygen: sulfur, selenium and tellurium form SO₂, SeO₂ and TeO₂ (+4), and reach +6 as well.",
-    "hu": "Az oxigén kilóg a saját családjából. Elektronegativitása 3,44, csak a fluoré nagyobb; a kéné 2,58, a szeléné 2,55, a tellúré 2,10. Az oxigén ezért szinte mindig elveszi az elektront, és oxidációs száma a legtöbb vegyületben −2. Ő az égés, a rozsdásodás és a légzés oxidálószere. A többiek le is adhatnak elektront, leginkább az oxigénnek: a kén, a szelén és a tellúr SO₂-t, SeO₂-t és TeO₂-t képez (+4), és a +6-ot is elérik."
+    "en": "Oxygen differs most from the rest of its family. Its electronegativity is 3.44, second only to fluorine on this table; sulfur has 2.58, selenium 2.55, tellurium 2.10. So oxygen usually draws electrons to itself, and its oxidation state is −2 in most compounds.[1] It is the oxidising agent of ordinary burning, rusting and breathing. The others can also give electrons, above all to oxygen: sulfur, selenium and tellurium form SO₂, SeO₂ and TeO₂ (+4), and can reach +6 as well.[1]",
+    "hu": "Az oxigén különbözik legjobban a családja többi tagjától. Elektronegativitása 3,44, ezen a táblázaton csak a fluoré nagyobb; a kéné 2,58, a szeléné 2,55, a tellúré 2,10. Az oxigén ezért rendszerint magához vonzza az elektronokat, és oxidációs száma a legtöbb vegyületben −2.[1] Ő a közönséges égés, a rozsdásodás és a légzés oxidálószere. A többiek le is adhatnak elektront, leginkább az oxigénnek: a kén, a szelén és a tellúr SO₂-t, SeO₂-t és TeO₂-t képez (+4), és a +6-ot is elérheti.[1]",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)"
+    ]
    },
    {
     "h": "#view=ox&level=core",
     "fig": "road",
-    "en": "Sulfur shows the whole range, from −2 to +6. Choose a step and follow it on the ladder. The way up is one of the most important in the chemical industry: sulfur is burnt to sulfur dioxide, a catalyst helps it to take up more oxygen, and from sulfur trioxide comes sulfuric acid. At volcanoes the way can lead back to the middle, to pure sulfur.",
-    "hu": "A kén az egész skálát bejárja −2-től +6-ig. Válassz egy lépést, és kövesd a létrán. A felfelé vezető út a vegyipar egyik legfontosabbja: a ként kén-dioxiddá égetik, egy katalizátor segítségével további oxigént vesz fel, és a kén-trioxidból kénsav lesz. A vulkánoknál az út visszafelé is vezethet, középre, a tiszta kénhez."
+    "en": "Sulfur shows the whole range, from −2 to +6. Choose a step and follow it on the ladder. The way up is an important one in the chemical industry: sulfur is burnt to sulfur dioxide, a catalyst helps it to take up more oxygen, and from sulfur trioxide comes sulfuric acid.[1] Near volcanoes the way can lead back to the middle: pure sulfur is often found there.[2]",
+    "hu": "A kén az egész skálát bejárja −2-től +6-ig. Válassz egy lépést, és kövesd a létrán. A felfelé vezető út fontos a vegyiparban: a ként kén-dioxiddá égetik, egy katalizátor segítségével további oxigént vesz fel, és a kén-trioxidból kénsav lesz.[1] Vulkánok közelében az út visszafelé, középre is vezethet: ott gyakran található tiszta kén.[2]",
+    "src": [
+     "https://www.thenational.academy/teachers/lessons/industrial-equilibria-contact-process",
+     "https://periodic-table.rsc.org/element/16/sulfur"
+    ]
    },
    {
     "h": "#sulfur&view=oxa&level=core",
-    "en": "The oxides of sulfur are acidic. Coal and oil contain sulfur, and when they burn unfiltered, the sulfur dioxide becomes acid in the clouds: acid rain, which damaged forests, lakes and limestone buildings until power stations began to clean their smoke. The acid itself is made in huge amounts, mostly for fertilisers. Concentrated sulfuric acid draws water even out of sugar and leaves black carbon. It burns the skin, and it heats up so strongly with water that chemists always pour the acid into the water, never the other way round.",
-    "hu": "A kén oxidjai savasak. A szénben és az olajban kén van, és ha szűrés nélkül égetik el őket, a kén-dioxidból a felhőkben sav lesz: savas eső, amely erdőket, tavakat és mészkő épületeket károsított, amíg az erőművek el nem kezdték tisztítani a füstjüket. Magát a savat óriási mennyiségben gyártják, főleg műtrágyához. A tömény kénsav még a cukorból is elvonja a vizet, és fekete szén marad utána. Marja a bőrt, és vízzel olyan erősen felmelegszik, hogy a vegyészek mindig a savat öntik a vízbe, sosem fordítva."
+    "en": "The oxides of sulfur are acidic. Coal and oil contain sulfur, and when they burn, the sulfur dioxide can turn into acid in the air. Together with nitrogen oxides it causes acid rain,[1] which harms forests and lakes and corrodes limestone buildings; where power stations clean their smoke, much less of it falls.[2] Sulfuric acid is also made on purpose, mostly for fertilisers.[3] When concentrated it draws water even out of sugar and leaves black carbon.[4] It burns the skin, and it heats up strongly with water. That is why chemists add the acid slowly to the water, never water to the acid.[5]",
+    "hu": "A kén oxidjai savasak. A szénben és az olajban kén van, és ha elégetik őket, a kén-dioxidból a levegőben sav lehet. A nitrogén-oxidokkal együtt ez okozza a savas esőt,[1] amely árt az erdőknek és a tavaknak, és marja a mészkő épületeket; ahol az erőművek tisztítják a füstjüket, sokkal kevesebb hullik belőle.[2] A kénsavat szándékosan is gyártják, főleg műtrágyához.[3] Töményen még a cukorból is elvonja a vizet, és fekete szén marad utána.[4] Marja a bőrt, és vízzel erősen felmelegszik. Ezért a vegyészek a savat adják lassan a vízhez, soha nem a vizet a savhoz.[5]",
+    "src": [
+     "https://www.epa.gov/acid-rain/what-acid-rain",
+     "https://www.dec.ny.gov/environmental-protection/acid-rain",
+     "https://periodic-table.rsc.org/element/16/sulfur",
+     "https://edu.rsc.org/experiments/sulfuric-acid-as-a-dehydrating-agent/999.article",
+     "https://ehs.cornell.edu/book/export/html/1410"
+    ]
    },
    {
     "h": "#selenium&view=life&level=core",
-    "en": "What are they to us? Oxygen makes up nearly two thirds of the body, mostly in water. Sulfur is in proteins: it cross-links the keratin of hair, and its compounds give garlic and onions their smell. Selenium is needed only in traces, and a little more is already poisonous. Tellurium has no known task in us; with cadmium it makes solar cells. Polonium, found by Marie and Pierre Curie in 1898, is a strong alpha emitter and extremely poisonous. Of livermorium only single atoms have been made.",
-    "hu": "Mit jelentenek nekünk? A test közel kétharmada oxigén, főleg a vízben. A kén a fehérjékben van: ez köti össze a haj keratinjának szálait, vegyületei adják a fokhagyma és a hagyma szagát. Szelénből csak nyomnyi kell, és valamivel több már mérgező. A tellúrnak nem ismerjük szerepét bennünk; kadmiummal napelem készül belőle. A polónium, amelyet Marie és Pierre Curie fedezett fel 1898-ban, erős alfa-sugárzó és rendkívül mérgező. A livermóriumból csak egyes atomokat állítottak elő."
+    "en": "What are they to us? Oxygen makes up about 65% of the body’s mass,[1] mostly in water. Sulfur is in proteins: it helps to cross-link the keratin of hair,[2] and one of its compounds gives crushed garlic its smell.[3] We need selenium only in traces, and too much of it is harmful.[4] Tellurium has no known task in us; with cadmium it is used in solar cells.[5] Polonium, found by Marie and Pierre Curie in 1898, is an alpha emitter and highly toxic because of its radioactivity.[6] Livermorium has been made only in laboratories, and its atoms decay within a fraction of a second.[1]",
+    "hu": "Mit jelentenek nekünk? A test tömegének kb. 65%-a oxigén,[1] főleg a vízben. A kén a fehérjékben van: segít összekötni a haj keratinjának szálait,[2] és egyik vegyülete adja a zúzott fokhagyma szagát.[3] Szelénből csak nyomnyi kell, a túl sok pedig árt.[4] A tellúrnak nem ismerjük szerepét bennünk; kadmiummal napelemekben használják.[5] A polónium, amelyet Marie és Pierre Curie fedezett fel 1898-ban, alfa-sugárzó, és a radioaktivitása miatt erősen mérgező.[6] Livermóriumot csak laboratóriumban állítottak elő, és atomjai a másodperc törtrésze alatt elbomlanak.[1]",
+    "src": [
+     "https://en.wikipedia.org/wiki/Chalcogen",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247342",
+     "https://pubmed.ncbi.nlm.nih.gov/33801955/",
+     "https://ods.od.nih.gov/factsheets/Selenium-Consumer/",
+     "https://periodic-table.rsc.org/element/52/tellurium",
+     "https://periodic-table.rsc.org/element/84/polonium"
+    ]
    }
   ],
   "qs": [
@@ -2051,46 +2129,82 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&only=a&level=core",
-    "en": "The halogens are one electron short. The first column has the opposite situation: lithium, sodium, potassium, rubidium and caesium each have one electron more than a noble gas. They give it away more easily than almost any other element, and what remains is an ion with a single positive charge: Li⁺, Na⁺, K⁺. Nearly everything they do follows from this. Hydrogen stands above them with one electron too, but it is a nonmetal and does not belong to the family.",
-    "hu": "A halogéneknek eggyel kevesebb elektronjuk van a kelleténél. Az első oszlopban fordított a helyzet: a lítiumnak, a nátriumnak, a káliumnak, a rubídiumnak és a céziumnak eggyel több elektronja van, mint egy nemesgáznak. Ezt szinte minden más elemnél könnyebben leadják, és egyszeres pozitív töltésű ion marad belőlük: Li⁺, Na⁺, K⁺. Majdnem minden, amit tesznek, ebből következik. Fölöttük a hidrogénnek is egy elektronja van, de nemfém, és nem tartozik a családhoz."
+    "en": "The halogens are one electron short. The first column has the opposite situation: lithium, sodium, potassium, rubidium and caesium each have one electron more than a noble gas. They give it away more easily than most other elements, and what remains is an ion with a single positive charge: Li⁺, Na⁺, K⁺. Much of what they do follows from this.[1] Hydrogen stands above them with one electron too, but it is a nonmetal and is not counted in the family.",
+    "hu": "A halogéneknek eggyel kevesebb elektronjuk van a kelleténél. Az első oszlopban fordított a helyzet: a lítiumnak, a nátriumnak, a káliumnak, a rubídiumnak és a céziumnak eggyel több elektronja van, mint egy nemesgáznak. Ezt a legtöbb más elemnél könnyebben leadják, és egyszeres pozitív töltésű ion marad belőlük: Li⁺, Na⁺, K⁺. Viselkedésük nagy része ebből következik.[1] Fölöttük a hidrogénnek is egy elektronja van, de nemfém, és nem számítjuk a családhoz.",
+    "src": [
+     "https://periodic-table.rsc.org/element/55/caesium"
+    ]
    },
    {
     "h": "#view=cat&only=a&level=core",
     "fig": "alktrend",
-    "en": "They are metals, but unusual ones: shiny where freshly cut, and so soft that a knife goes through them. They are light and melt easily, and both come from the same cause. Each atom gives only one electron to the shared cloud that holds a metal together, and the atoms are the largest in their periods. Compare the five. Melting point and ionisation energy fall evenly down the group; density rises, with one step out of line at potassium.",
-    "hu": "Fémek, de szokatlanok: frissen vágva fényesek, és olyan puhák, hogy a kés átmegy rajtuk. Könnyűek és könnyen olvadnak, és a kettőnek közös az oka. Minden atom csak egy elektront ad a közös felhőbe, amely a fémet összetartja, az atomok pedig a legnagyobbak a periódusukban. Hasonlítsd össze az ötöt. Az olvadáspont és az ionizációs energia egyenletesen csökken lefelé; a sűrűség nő, a káliumnál egy kilógó lépéssel."
+    "en": "They are metals, but unusual ones: shiny where freshly cut, and soft enough to be cut with a knife.[1] They are light for metals and melt easily, and both have a common cause. Each atom gives only one electron to the shared cloud that holds a metal together, and the atoms are the largest in their periods. Compare the five. Melting point and ionisation energy fall down the group; density rises, with one step out of line at potassium.",
+    "hu": "Fémek, de szokatlanok: frissen vágva fényesek, és elég puhák ahhoz, hogy késsel vágják őket.[1] Fémhez képest könnyűek, könnyen olvadnak, és a kettőnek van közös oka. Minden atom csak egy elektront ad a közös felhőbe, amely a fémet összetartja, az atomok pedig a legnagyobbak a periódusukban. Hasonlítsd össze az ötöt. Az olvadáspont és az ionizációs energia csökken lefelé; a sűrűség nő, a káliumnál egy kilógó lépéssel.",
+    "src": [
+     "https://edu.rsc.org/resources/alkali-metals/731.article"
+    ]
    },
    {
     "h": "#sodium&view=oxa&level=core",
-    "en": "Air dulls the fresh surface within moments, so lithium, sodium and potassium are kept under oil, and rubidium and caesium sealed in glass, because they catch fire in air. Burning shows a difference inside the family: lithium gives mainly the oxide, Li₂O, sodium mostly the peroxide, Na₂O₂, potassium the superoxide, KO₂. In nature you never find the metals, only their compounds. In 1807 Humphry Davy was the first to free potassium and sodium, with electricity, from their molten hydroxides.",
-    "hu": "A levegőn a friss felület pillanatok alatt megfakul, ezért a lítiumot, a nátriumot és a káliumot olaj alatt tartják, a rubídiumot és a céziumot pedig üvegbe forrasztva, mert levegőn meggyulladnak. Az égésnél a családon belül is van különbség: a lítiumból főleg oxid lesz, Li₂O, a nátriumból többnyire peroxid, Na₂O₂, a káliumból szuperoxid, KO₂. A természetben magukat a fémeket sosem találod meg, csak a vegyületeiket. A káliumot és a nátriumot Humphry Davy szabadította fel először, 1807-ben, árammal, az olvadt hidroxidjukból."
+    "en": "Air soon dulls the fresh surface, so lithium, sodium and potassium are kept under oil, and rubidium and caesium usually sealed in glass under argon,[1] because they can catch fire in air. Burning shows a difference inside the family: lithium gives the oxide, Li₂O, sodium a mixture of the oxide and the peroxide, Na₂O₂, and potassium a mixture of its peroxide and the superoxide, KO₂.[2] The metals are not found free in nature, only as compounds. In 1807 Humphry Davy freed first potassium and then sodium from their hydroxides, with electricity.[3]",
+    "hu": "A levegőn a friss felület hamar megfakul, ezért a lítiumot, a nátriumot és a káliumot olaj alatt tartják, a rubídiumot és a céziumot pedig általában üvegbe forrasztva, argon alatt,[1] mert levegőn meggyulladhatnak. Az égésnél a családon belül is van különbség: a lítiumból oxid lesz, Li₂O, a nátriumból oxid és peroxid, Na₂O₂, keveréke, a káliumból pedig a peroxidjáé és a szuperoxidé, KO₂.[2] A természetben a fémek nem fordulnak elő szabadon, csak vegyületeikben. Humphry Davy 1807-ben szabadította fel árammal előbb a káliumot, majd a nátriumot a hidroxidjukból.[3]",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group1.html",
+     "https://chemguide.co.uk/inorganic/group1/reacto2.html",
+     "https://periodic-table.rsc.org/element/11/sodium"
+    ]
    },
    {
     "h": "#view=cat&only=a&level=core",
     "fig": "alkwater",
-    "en": "Their best-known reaction is the one with water. The metal gives its electron, hydrogen gas escapes, and the hydroxide stays in solution: 2 Na + 2 H₂O → 2 NaOH + H₂. The solution is strongly alkaline, which gave the family its name. The equation is the same for all, the vigour is not. Choose a metal. These reactions belong in the hands of trained people behind a safety screen: the metals and their hydroxides burn skin and eyes, and even a small piece can explode.",
-    "hu": "Legismertebb reakciójuk a vízzel megy végbe. A fém leadja az elektronját, hidrogéngáz távozik, és a hidroxid az oldatban marad: 2 Na + 2 H₂O → 2 NaOH + H₂. Az oldat erősen lúgos, vagyis alkáli, innen a család neve. Az egyenlet mindegyiknél ugyanaz, a hevesség nem. Válassz egy fémet. Ezek a reakciók képzett emberek kezébe valók, védőfal mögé: a fémek és a hidroxidjaik marják a bőrt és a szemet, és már egy kis darab is felrobbanhat."
+    "en": "Their best-known reaction is the one with water. The metal gives its electron, hydrogen gas escapes, and the hydroxide stays in solution: 2 Na + 2 H₂O → 2 NaOH + H₂. The solution is strongly alkaline, which gave the family its name.[1] The equation follows the same pattern for all, the vigour does not. Choose a metal.[2] These reactions belong in the hands of trained people behind a safety screen: the metals and their hydroxides burn skin and eyes, and even a small piece can explode.",
+    "hu": "Legismertebb reakciójuk a vízzel megy végbe. A fém leadja az elektronját, hidrogéngáz távozik, és a hidroxid az oldatban marad: 2 Na + 2 H₂O → 2 NaOH + H₂. Az oldat erősen lúgos, vagyis alkáli, innen a család neve.[1] Az egyenlet mindegyiknél ugyanolyan mintájú, a hevesség nem ugyanakkora. Válassz egy fémet.[2] Ezek a reakciók képzett emberek kezébe valók, védőfal mögé: a fémek és a hidroxidjaik marják a bőrt és a szemet, és már egy kis darab is felrobbanhat.",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group1.html",
+     "https://edu.rsc.org/resources/alkali-metals/731.article"
+    ]
    },
    {
     "h": "#caesium&view=ie&level=core",
-    "en": "Why does it get wilder going down? The outer electron lies farther and farther from the nucleus, and more inner electrons screen it, so it leaves more easily: 520 kJ/mol for lithium, 376 for caesium. This is the halogens’ trend turned round. There an electron has to be caught, here one has to be lost. The explosion itself was understood only in 2015. Electrons rush out of the metal so fast that the positive ions left behind repel each other and burst the drop into spikes, so fresh metal keeps meeting water.",
-    "hu": "Miért egyre vadabb lefelé? A külső elektron egyre messzebb van az atommagtól, és egyre több belső elektron árnyékolja, ezért könnyebben távozik: a lítiumnál 520 kJ/mol kell hozzá, a céziumnál 376. Ez a halogének iránya megfordítva. Ott egy elektront el kell kapni, itt egyet el kell veszíteni. Magát a robbanást csak 2015-ben értették meg. Az elektronok olyan gyorsan özönlenek ki a fémből, hogy a hátramaradó pozitív ionok taszítják egymást, és tüskékre szakítják a cseppet, így mindig friss fém ér a vízhez."
+    "en": "Why does it usually get wilder going down? One important reason is that the outer electron lies farther and farther from the nucleus, so it leaves more easily:[1] 520 kJ/mol for lithium, 376 for caesium. This is the halogens’ trend turned round. There an electron has to be caught, here one has to be lost. How does the explosion start? In 2015 researchers filmed drops of a sodium–potassium alloy at high speed and simulated the first moments. Their results suggest that electrons leave the metal so fast that the positive ions left behind repel each other: spikes shoot out of the drop, and fresh metal meets the water.[2]",
+    "hu": "Miért lesz lefelé rendszerint egyre vadabb? Az egyik fontos ok, hogy a külső elektron egyre messzebb van az atommagtól, ezért könnyebben távozik:[1] a lítiumnál 520 kJ/mol kell hozzá, a céziumnál 376. Ez a halogének iránya megfordítva. Ott egy elektront el kell kapni, itt egyet el kell veszíteni. Hogyan indul a robbanás? 2015-ben kutatók nátrium–kálium-ötvözet cseppjeit filmezték nagy sebességgel, és számítógéppel követték az első pillanatokat. Eredményeik szerint az elektronok valószínűleg olyan gyorsan hagyják el a fémet, hogy a hátramaradó pozitív ionok taszítják egymást: a cseppből tüskék lövellnek ki, és friss fém ér a vízhez.[2]",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group1.html",
+     "https://doi.org/10.1038/nchem.2161"
+    ]
    },
    {
     "h": "#caesium&view=bond&with=fluorine&level=core",
-    "en": "What happens when the givers meet the takers? An alkali metal and a halogen fit perfectly, one electron for one gap, so every formula is one to one: LiF, NaCl, KBr, CsI. All are colourless salts built of ions. The farthest corners of the table, caesium and fluorine, give the most ionic bond on this map. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: the ions behave quite unlike the elements.",
-    "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén tökéletesen illik egymáshoz, egy elektron egy hiányhoz, ezért minden képlet egy az egyhez: LiF, NaCl, KBr, CsI. Mind színtelen, ionokból álló só. A táblázat két legtávolabbi sarka, a cézium és a fluor adja a térkép legionosabb kötését. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: az ionok egészen másképp viselkednek, mint az elemek."
+    "en": "What happens when the givers meet the takers? An alkali metal and a halogen fit well, one electron for one gap, so the simple salts are one to one: LiF, NaCl, KBr, CsI. They are built of ions and are usually colourless or white. Caesium and fluorine differ most in electronegativity among the elements of this map, so their bond is the most ionic on it. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: a compound can be quite unlike its elements.[1]",
+    "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén jól illik egymáshoz, egy elektron egy hiányhoz, ezért az egyszerű sók képlete egy az egyhez: LiF, NaCl, KBr, CsI. Ionokból állnak, és általában színtelenek vagy fehérek. A térkép elemei közül a cézium és a fluor elektronegativitása tér el legjobban, ezért itt az ő kötésük a legionosabb. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: egy vegyület nagyon más lehet, mint az elemei.[1]",
+    "src": [
+     "https://edu.rsc.org/exhibition-chemistry/the-reaction-between-sodium-and-chlorine/4015463.article"
+    ]
    },
    {
     "h": "#view=flame&level=core",
     "fig": "spectrum",
-    "en": "How do you recognise them in a compound? Silver nitrate told the halides apart, but the salts of these metals nearly all dissolve in water and have no colour, so hardly any solid falls out. The flame helps: lithium crimson, sodium yellow, potassium lilac. Choose them one by one and look at their lines. In 1860 and 1861 Robert Bunsen and Gustav Kirchhoff saw lines that belonged to no known element, and so discovered caesium and rubidium before anyone had held them.",
-    "hu": "Hogyan ismered fel őket egy vegyületben? A halogenideket az ezüst-nitrát megkülönböztette, de ezeknek a fémeknek a sói szinte mind oldódnak vízben, és nincs színük, ezért alig keletkezik csapadék. A láng segít: a lítium kárminvörös, a nátrium sárga, a kálium fakóibolya. Válaszd ki őket sorban, és nézd meg a vonalaikat. Robert Bunsen és Gustav Kirchhoff 1860-ban és 1861-ben olyan vonalakat látott, amelyek egyetlen ismert elemhez sem tartoztak, és így fedezték fel a céziumot és a rubídiumot, mielőtt bárki a kezében tartotta volna."
+    "en": "How do you recognise them in a compound? Silver nitrate told the halides apart, but the common salts of these metals mostly dissolve in water and are colourless or white,[1] so a precipitate seldom helps. The flame does: lithium crimson, sodium yellow, potassium lilac.[2] Choose them one by one and look at their lines. In 1860 and 1861 Robert Bunsen and Gustav Kirchhoff saw lines that belonged to no known element, and so discovered caesium and rubidium.[3] Pure caesium metal was made only some 20 years later.[4]",
+    "hu": "Hogyan ismered fel őket egy vegyületben? A halogenideket az ezüst-nitrát megkülönböztette, de ezeknek a fémeknek a szokásos sói többnyire oldódnak vízben, és színtelenek vagy fehérek,[1] ezért a csapadék ritkán segít. A láng igen: a lítium kárminvörös, a nátrium sárga, a kálium fakóibolya.[2] Válaszd ki őket sorban, és nézd meg a vonalaikat. Robert Bunsen és Gustav Kirchhoff 1860-ban és 1861-ben olyan vonalakat látott, amelyek egyetlen ismert elemhez sem tartoztak, és így fedezték fel a céziumot és a rubídiumot.[3] Tiszta céziumfémet csak mintegy 20 évvel később állítottak elő.[4]",
+    "src": [
+     "https://edu.rsc.org/experiments/properties-of-alkali-metal-compounds/1764.article",
+     "https://edu.rsc.org/experiments/testing-salts-for-anions-and-cations/464.article",
+     "https://www.nature.com/articles/nchem.2407",
+     "https://www.aps.org/apsnews/2018/05/this-month-in-physics-history"
+    ]
    },
    {
     "h": "#potassium&view=life&level=core",
-    "en": "The metals are dangerous, the ions indispensable. Your cells pump sodium ions out and potassium ions in, and nerve signals run on the difference. Lithium ions carry the charge in rechargeable batteries, and lithium salts are a medicine. Sodium hydroxide makes soap and paper, and potassium salts feed plants. The caesium atom keeps time: the second is defined by it. And francium, at the bottom? Its longest-lived isotope halves in about 22 minutes, so nobody has ever seen a piece of it.",
-    "hu": "A fémek veszélyesek, az ionok nélkülözhetetlenek. A sejtjeid nátriumiont pumpálnak ki és káliumiont be, és az idegi jelek ebből a különbségből élnek. A lítiumionok viszik a töltést az újratölthető akkumulátorokban, a lítiumsók pedig gyógyszerek. Nátrium-hidroxiddal készül a szappan és a papír, a káliumsók a növényeket táplálják. A céziumatom méri az időt: ezzel határozzák meg a másodpercet. És legalul a francium? Leghosszabb életű izotópja kb. 22 perc alatt feleződik, ezért egy darabját még senki sem látta."
+    "en": "The metals are dangerous, but life needs two of the ions. Your cells pump sodium ions out and potassium ions in,[1] and nerve signals use the difference.[2] Lithium ions carry the charge in many rechargeable batteries, and lithium carbonate is a medicine.[3] Sodium hydroxide is used to make soap and paper, and potassium salts are fertilisers. The caesium atom keeps time: today the second is defined by it.[4] And francium, at the bottom? Its longest-lived isotope halves in about 22 minutes,[5] so nobody has seen a lump of it.[6]",
+    "hu": "A fémek veszélyesek, de két ionjukra az életnek szüksége van. A sejtjeid nátriumiont pumpálnak ki és káliumiont be,[1] és az idegi jelek ezt a különbséget használják.[2] Sok újratölthető akkumulátorban lítiumionok viszik a töltést, a lítium-karbonát pedig gyógyszer.[3] Nátrium-hidroxidot használnak a szappan- és a papírgyártásban, a káliumsók műtrágyák. A céziumatom méri az időt: ma ezzel határozzák meg a másodpercet.[4] És legalul a francium? Leghosszabb életű izotópja kb. 22 perc alatt feleződik,[5] ezért darabját még senki sem látta.[6]",
+    "src": [
+     "https://www.ncbi.nlm.nih.gov/books/NBK10857/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+     "https://periodic-table.rsc.org/element/3/lithium",
+     "https://www.bipm.org/en/si-base-units/second",
+     "https://periodic-table.rsc.org/element/87/francium",
+     "https://chemguide.co.uk/14to16/pt/group1.html"
+    ]
    }
   ],
   "qs": [
@@ -2100,8 +2214,8 @@ window.TOURS=[
      "hu": "Hasonlítsd össze az alkálifémek és a halogének külső elektronjait. Mi következik belőle?"
     },
     "a": {
-     "en": "One against seven. The metal gives its electron and becomes M⁺, the halogen takes one and becomes X⁻, so their salts are all MX.",
-     "hu": "Egy áll szemben héttel. A fém leadja az elektronját, és M⁺ lesz, a halogén felvesz egyet, és X⁻ lesz, ezért a sóik mind MX képletűek."
+     "en": "One against seven. The metal gives its electron and becomes M⁺, the halogen takes one and becomes X⁻, so their simple salts are MX.",
+     "hu": "Egy áll szemben héttel. A fém leadja az elektronját, és M⁺ lesz, a halogén felvesz egyet, és X⁻ lesz, ezért az egyszerű sóik MX képletűek."
     }
    },
    {
@@ -2130,8 +2244,8 @@ window.TOURS=[
      "hu": "Miért tartják ezeket a fémeket olaj alatt vagy leforrasztott üvegben?"
     },
     "a": {
-     "en": "To keep them away from the oxygen and moisture of the air, with which they react at once.",
-     "hu": "Hogy ne érje őket a levegő oxigénje és nedvessége, mert azonnal reagálnak velük."
+     "en": "To keep them away from the oxygen and moisture of the air, with which they react readily.",
+     "hu": "Hogy ne érje őket a levegő oxigénje és nedvessége, mert könnyen reagálnak velük."
     }
    }
   ]
