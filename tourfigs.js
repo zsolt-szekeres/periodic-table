@@ -673,5 +673,57 @@ function wlime(){
    note:tr(ok?'Together the entropy grows: the limestone falls apart by itself.':'Together the entropy would shrink: the limestone stays as it is.')+' '+tr('Change of entropy for one mole of CaCO₃. Estimate, for carbon dioxide at normal pressure.'),
    alt:tr('Change of entropy when limestone falls apart, at {0} °C, in J/K.',wlt)+` ${tr('the substances')}: +${Math.round(s)}; ${tr('the surroundings')}: ${Math.round(u)}; ${tr('together')}: ${ok?'+':''}${Math.round(t)}. `+tr(ok?'Together the entropy grows: the limestone falls apart by itself.':'Together the entropy would shrink: the limestone stays as it is.')});
 }
-return{wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- conductors and semiconductors. Resistivity in Ω·m near 20 °C (OpenStax University Physics 2, table 9.1; silver, iron, mercury: the page), as powers of ten; two numbers: a range
+const CR=[['silver',-7.8],['iron',-7.02],['mercury',-6.02],['germanium',-.22],['silicon',3.36],['glass',9,14],['sulfur',15]];
+let cht='25',cjn='none',cgp='CdS';
+function cscale(){
+  const X=v=>96+(v+9)*10,y=k=>30+k*23,c=v=>v<-5?'#8fc1ff':v<6?'#7fd6c8':'#ffb45e';
+  return out(`viewBox="0 0 354 214" aria-hidden="true" focusable="false">${[-6,0,6,12].map(v=>`<path d="M${X(v)} 18V184" class="g"/><text x="${X(v)}" y="200" text-anchor="middle" class="k">10<tspan dy="-5" style="font-size:9px">${A.num(v)}</tspan></text>`).join('')}<text x="4" y="200" class="k">Ω·m</text><text x="96" y="12" class="k" style="${wt}">${tr('conducts well')}</text><text x="350" y="12" text-anchor="end" class="k" style="${wt}">${tr('does not conduct')}</text>
+  ${CR.map(([n,a,b],k)=>`<text x="88" y="${y(k)+4.5}" text-anchor="end" class="k" style="${wt}">${tr(n)}</text><path d="M92 ${y(k)}H${X(a)}" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 3"/>${b?`<rect x="${X(a)-6}" y="${y(k)-6}" width="${X(b)-X(a)+12}" height="12" rx="6" fill="${c(a)}" stroke="#0006"/>`:`<circle cx="${f1(X(a))}" cy="${y(k)}" r="6.5" fill="${c(a)}" stroke="#0006"/>`}`).join('')}`,
+  {note:tr('Resistivity near room temperature; each line is a million times more than the one before. Germanium and silicon are shown pure.'),
+   alt:tr('Resistivity as a power of ten, in Ω·m.')+' '+CR.map(([n,a,b])=>`${tr(n)} ${A.num(Math.round(a))}${b?`–${b}`:''}`).join('; ')+'.'});
+}
+// [name, bands: [label, bottom, top, filled up to] in eV; only the gaps are to scale]
+const CG={Si:1.1,C:5.5};
+function cbands(){
+  const e=14,col=(k)=>12+k*87,B='#8fc1ff',E='#eef3f8',box=(x,w,y,h,fill)=>`<rect x="${x}" y="${f1(y)}" width="${w}" height="${f1(h)}" fill="${fill}" stroke="#0007"/>`,lab=(x,y,t)=>`<text x="${x}" y="${f1(y)}" text-anchor="middle" style="${wt};font-size:12px;fill:#111">${t}</text>`;
+  const gap=(k,g)=>{const x=col(k),y=130-g*e;return box(x,68,130,40,B)+box(x,68,y-40,40,E)+(g>2?`<path d="M${x+34} ${y+5}V125" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x+34} ${y+2}l-4 7h8ZM${x+34} 128l-4 -7h8Z" fill="var(--ink)"/><text x="${x+40}" y="${f1((y+130)/2+4)}" class="k" style="${wt}">${A.num(g)}</text>`:`<text x="${x+34}" y="${f1((y+130)/2+4.5)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${A.num(g)}</text>`)};
+  return out(`viewBox="0 0 354 200" aria-hidden="true" focusable="false"><text x="4" y="12" class="k">${tr('energy')}</text>
+  ${box(col(0),68,100,70,E)}${box(col(0),68,135,35,B)}${lab(col(0)+34,157,'3s')}
+  ${box(col(1),34,100,70,E)}${box(col(1),34,118,52,B)}${box(col(1)+34,34,70,70,E)}${box(col(1)+34,34,118,22,B)}${lab(col(1)+17,157,'3s')}${lab(col(1)+51,90,'3p')}
+  ${gap(2,CG.Si)}${gap(3,CG.C)}${['sodium','magnesium','silicon','diamond'].map((n,k)=>ttl(col(k)+34,190,tr(n),12)).join('')}`,
+  {note:tr('Blue: places taken by electrons, pale: empty places. The gaps, in eV, are drawn to scale; the rest is a sketch.'),
+   alt:tr('Four band diagrams. Sodium: one band, half full. Magnesium: two bands that overlap, both partly full. Silicon: a full band, a gap of {0} eV, an empty band. Diamond: the same with a gap of {1} eV.',A.num(CG.Si),A.num(CG.C))});
+}
+// conductivity against 25 °C. Copper: 1 / (1 + 0.0039 ΔT). Pure silicon: carriers ~ T^1.5 · exp(−1.12 eV / 2kT), mobility ~ T^−2.4; an estimate
+const chot=t=>{const T=t+273.15,r=T/298.15;return[1/(1+.0039*(t-25)),r**-.9*Math.exp(-1.12/2/8.617e-5*(1/T-1/298.15))]};
+function cheat(){
+  const V=chot(+cht),X=v=>122+Math.log10(v)*52,s=v=>v>=100?A.num(+v.toPrecision(1)):v>=10?A.num(+v.toPrecision(1)):v===1?'1':A.num(v.toFixed(1)),row=(y,n,v,c)=>`<text x="70" y="${y+20}" text-anchor="end" class="k" style="${wt}">${tr(n)}</text><rect x="78" y="${y}" width="${f1(X(v)-78)}" height="30" rx="3" fill="${c}"/><text x="${f1(X(v)+6)}" y="${y+20}" class="k" style="${wt};font-size:14px">${s(v)}×</text>`;
+  const say=tr(cht==='25'?'The starting point: here the conductivity of each counts as 1.':'Copper conducts a little worse than at 25 °C, pure silicon far better.');
+  return out(`viewBox="0 0 354 126" aria-hidden="true" focusable="false">${[1,10,100,1000].map(v=>`<path d="M${X(v)} 6V102" class="g"/><text x="${X(v)}" y="118" text-anchor="middle" class="k">${A.num(v)}</text>`).join('')}${row(16,'copper',V[0],'#e9a178')}${row(60,'silicon',V[1],'#7fd6c8')}`,
+  {opts:['25','100','200'].map(k=>[k,k+' °C','',k===cht]),set:k=>{cht=k},note:say+' '+tr('Each is compared only with itself. The scale goes up in steps of ten; calculated, the silicon values are estimates.'),
+   alt:tr('Conductivity at {0} °C compared with 25 °C.',cht)+` ${tr('copper')}: ${s(V[0])}×; ${tr('silicon')}: ${s(V[1])}×. `+say});
+}
+const CJ={none:['no battery',22,'At the border electrons have fallen into holes. The fixed ions left behind hold the others back.'],fwd:['plus on p',8,'The layer without moving charges is thin. Electrons and holes stream to the border: current flows.'],rev:['plus on n',44,'The layer without moving charges is wide: almost no current flows.']};
+function cjunction(){
+  const[,d,note]=CJ[cjn],f=cjn==='fwd',r=cjn==='rev',ys=[26,46,66,86],hole=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#fff" stroke="#c2410c" stroke-width="2.2"/>`,el=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#1d4ed8"/>`,L=[],R=[];
+  for(const[i,y]of ys.entries())for(let k=0;k<6;k++){const x=164-k*22-(i%2)*9;if(x<177-d-6)L.push(hole(x,y));if(354-x<348&&x<177-d-6)R.push(el(354-x,y))}
+  const ion=(x,y,t,c)=>`<text x="${x}" y="${y+5}" text-anchor="middle" style="${wt};font-size:14px;fill:${c}">${t}</text>`,I=[];for(const y of ys)for(let x=8;x<d;x+=14)I.push(ion(177-x,y,'−','#7c2d12'),ion(177+x,y,'+','#1e3a8a'));
+  const arrow=(x,s)=>`<path d="M${x} 114h${s*42}" stroke="#15803d" stroke-width="3"/><path d="M${x+s*52} 114l${-s*12} -6v12Z" fill="#15803d"/>`;
+  return out(`viewBox="0 0 354 178" aria-hidden="true" focusable="false"><rect x="20" y="10" width="157" height="92" fill="#ffe3cf"/><rect x="177" y="10" width="157" height="92" fill="#dbe8ff"/><rect x="${177-d}" y="10" width="${2*d}" height="92" fill="#f4f4f2" stroke="#9aa3ad" stroke-dasharray="4 3"/><rect x="20" y="10" width="314" height="92" fill="none" stroke="var(--mute)" stroke-width="1.6"/>${I.join('')}${L.join('')}${R.join('')}
+  <text x="26" y="${f||r?122:120}" class="k" style="${wt};font-size:15px">p</text><text x="328" y="${f||r?122:120}" text-anchor="end" class="k" style="${wt};font-size:15px">n</text>${f?arrow(100,1)+arrow(254,-1):''}
+  ${cjn==='none'?'':`<path d="M20 56H8V154H168M186 154H346V56H334" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${f?168:186} 140V168" stroke="var(--ink)" stroke-width="2.4"/><path d="M${f?186:168} 146V162" stroke="var(--ink)" stroke-width="5"/>${ttl(f?154:200,146,'+',16)}${ttl(f?200:154,146,'−',16)}`}`,
+  {opts:Object.entries(CJ).map(([k,v])=>[k,tr(v[0]),'',k===cjn]),set:k=>{cjn=k},note:tr(note)+' '+tr('Circles: holes, blue dots: electrons.'),alt:tr('A p-type and an n-type piece of silicon side by side.')+' '+tr(note)});
+}
+// gap in eV, name, what is seen (webexhibits.org, Causes of color); wavelength in nm = 1240 / gap
+const CC={C:[5.5,'diamond','#f4f8fb','No visible light has enough energy: all of it passes, and diamond is colourless.'],CdS:[2.6,'cadmium sulfide','#ffd21f','Violet and part of the blue are absorbed; what is left looks yellow.'],HgS:[2,'cinnabar','#d9301c','Only red light is left: this is the pigment vermilion.'],Si:[1.1,'silicon','#6f7680','All visible light is absorbed. That is why silicon is suited for solar cells.']};
+function cgap(){
+  const[g,n,c,note]=CC[cgp],X=w=>12+(w-390)/400*330,w=1240/g,x=Math.max(12,Math.min(342,X(w)));
+  return out(`viewBox="0 0 354 142" aria-hidden="true" focusable="false"><defs><linearGradient id="tfCg">${Array.from({length:41},(_,i)=>`<stop offset="${f1(i*2.5)}%" stop-color="${wl(390+i*10)}"/>`).join('')}</linearGradient></defs>
+  <rect x="12" y="24" width="330" height="40" fill="url(#tfCg)"/>${x>12?`<rect x="12" y="24" width="${f1(x-12)}" height="40" fill="#0b0d12" fill-opacity=".88"/>`:''}<rect x="12" y="24" width="330" height="40" fill="none" stroke="var(--mute)"/>
+  ${x>60?`<text x="16" y="17" class="k" style="${wt}">${tr('absorbed')}</text>`:''}${x<280?`<text x="338" y="17" text-anchor="end" class="k" style="${wt}">${tr('passes')}</text>`:''}${[400,500,600,700].map(v=>`<text x="${f1(X(v))}" y="80" text-anchor="middle" class="k">${v}</text>`).join('')}<text x="342" y="80" text-anchor="end" class="k">nm</text>
+  <rect x="12" y="94" width="58" height="40" rx="6" fill="${c}" stroke="var(--mute)" stroke-width="1.6"/><text x="82" y="111" class="k" style="${wt};font-size:13px">${tr(n)}</text><text x="82" y="129" class="k">${tr('gap')}: ${A.num(g.toFixed(1))} eV → ${Math.round(w)} nm</text>`,
+  {opts:Object.entries(CC).map(([k,v])=>[k,tr(v[1]),'',k===cgp]),set:k=>{cgp=k},note:tr(note)+' '+tr('Light of shorter wavelength has more energy.'),alt:`${tr(n)}, ${tr('gap')}: ${A.num(g.toFixed(1))} eV, ${Math.round(w)} nm. `+tr(note)});
+}
+return{cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

@@ -217,8 +217,9 @@ def test_next_tours_never_jump_two_levels(open_page):
 def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
-    seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
+    seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,(h.nextElementSibling.matches('p')?h.nextElementSibling:h).nextElementSibling.children.length])")
     assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 4], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
+    assert 'Tetszőleges sorrendben' in page.evaluate("[...document.querySelectorAll('#tour h4')].find(h=>h.textContent==='Elemcsaládok').nextElementSibling.textContent")
 
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
@@ -287,7 +288,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 12, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -518,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 377
+    assert seen == 385
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -677,6 +678,50 @@ def test_the_figures_on_why_reactions_happen(open_page):
         page.click(f'[data-fk="{c}"]')
         total = 161 + round(-178321 / (c + 273.15))
         assert f"together: {'+' if grows else ''}{round(total)}." in label() and ('grows' in label()) == grows
+
+
+def test_the_figures_on_conductors(open_page):
+    """Copper loses and silicon gains with heat, the junction is a valve, and the gap gives the wavelength."""
+    from math import exp
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.id==='conductors');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.evaluate(go, 'cscale')
+    page.wait_for_timeout(300)
+    assert 'silver −8' in label() and 'sulfur 15' in label()
+    page.evaluate(go, 'cbands')
+    page.wait_for_timeout(300)
+    assert '1.1 eV' in label() and '5.5 eV' in label()
+    page.evaluate(go, 'cheat')
+    page.wait_for_timeout(300)
+    for c, cu in ((100, '0.8'), (200, '0.6')):
+        page.click(f'[data-fk="{c}"]')
+        r = (c + 273.15) / 298.15
+        si = r ** -.9 * exp(-1.12 / 2 / 8.617e-5 * (1 / (c + 273.15) - 1 / 298.15))
+        shown = float(re.search(r'silicon: ([\d,\u202f ]+)×', label())[1].replace(',', '').replace('\u202f', '').replace(' ', ''))
+        assert f'copper: {cu}×' in label() and abs(shown / si - 1) < .15
+    page.evaluate(go, 'cjunction')
+    page.wait_for_timeout(300)
+    for k, text in (('fwd', 'current flows'), ('rev', 'almost no current')):
+        page.click(f'[data-fk={k}]')
+        assert text in label()
+    page.evaluate(go, 'cgap')
+    page.wait_for_timeout(300)
+    for k, gap in (('C', 5.5), ('CdS', 2.6), ('HgS', 2.0), ('Si', 1.1)):
+        page.click(f'[data-fk={k}]')
+        assert f'{gap} eV, {round(1240 / gap)} nm' in label()
+
+
+def test_the_family_tours_can_be_taken_in_any_order(open_page):
+    """No family tour builds on another one or speaks as if the reader had been there."""
+    page = open_page('')
+    fam = page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')")
+    names = {t['en'] for t in fam}
+    for t in fam:
+        assert not names & set(t['pre']), t['id']
+        for s in t['steps']:
+            assert not re.search(r'\b(we|you) (met|saw|have seen)\b|metals did\b|\bas in the \w+ group|told the halides', s['en']), t['id']
+            assert not re.search(r'megismert|láttad|láttuk|ahogy az \w+ek is', s['hu']), t['id']
 
 
 def test_the_figures_of_the_boron_group(open_page):

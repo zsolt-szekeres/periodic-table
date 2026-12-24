@@ -2968,8 +2968,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&only=h&level=core",
-    "en": "The elements of one column resemble each other. Let us look at one family closely: group 17, the halogens. Fluorine, chlorine, bromine and iodine each have seven outer electrons, one short of a noble gas’s eight.[1] Much of their chemistry follows from this single gap. Halogen means “salt former” in Greek, and with metals they do form salts.[2]",
-    "hu": "Egy oszlop elemei hasonlítanak egymásra. Nézzünk meg közelről egy családot: a 17. csoportot, a halogéneket. A fluornak, a klórnak, a brómnak és a jódnak is hét külső elektronja van, eggyel kevesebb a nemesgázok nyolcánál.[1] Kémiájuk nagy része ebből az egy hiányból következik. A halogén görögül „sóképzőt” jelent, és a fémekkel valóban sókat képeznek.[2]",
+    "en": "The elements of one column resemble each other like a family. This one is group 17, the halogens. Fluorine, chlorine, bromine and iodine each have seven outer electrons, one short of a noble gas’s eight.[1] Much of their chemistry follows from this single gap. Halogen means “salt former” in Greek, and with metals they do form salts.[2]",
+    "hu": "Egy oszlop elemei úgy hasonlítanak egymásra, mint egy család tagjai. Ez itt a 17. csoport, a halogéneké. A fluornak, a klórnak, a brómnak és a jódnak is hét külső elektronja van, eggyel kevesebb a nemesgázok nyolcánál.[1] Kémiájuk nagy része ebből az egy hiányból következik. A halogén görögül „sóképzőt” jelent, és a fémekkel valóban sókat képeznek.[2]",
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens/Group_17%3A_General_Properties_of_Halogens",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/17%3A_The_Group_17_Elements/17.02%3A_Occurrence_Extraction_and_Uses/17.2A%3A_Occurrence"
@@ -3044,8 +3044,8 @@ window.TOURS=[
    },
    {
     "h": "#fluorine&view=en&level=core",
-    "en": "Why does the strength fall going down? The simplest picture uses distance. The electron taken up goes into the outermost shell: in fluorine the second, close to the nucleus, in iodine the fifth. The covalent radius grows from 57 pm through 102 and 120 to 139 pm, and more inner electrons screen the nucleus, so the pull on a further electron weakens. Electronegativity shows the same: 3.98, 3.16, 2.96, 2.66. This picture is simplified:[1] the bond in the molecule and the surroundings of the ion count too. In group 1 the trend is the opposite: there an electron has to leave, and that gets easier downwards.",
-    "hu": "Miért csökken az erő lefelé? A legegyszerűbb kép a távolsággal magyarázza. A felvett elektron a legkülső héjra kerül: a fluorban a másodikra, közel a maghoz, a jódban az ötödikre. A kovalens sugár 57 pm-ről 102-n és 120-on át 139 pm-re nő, és több belső elektron árnyékolja a magot, ezért gyengül az újabb elektronra ható vonzás. Az elektronegativitás ugyanezt mutatja: 3,98; 3,16; 2,96; 2,66. Ez a kép leegyszerűsített:[1] a molekula kötése és az ion környezete is számít. Az 1. csoportban fordított az irány: ott egy elektronnak távoznia kell, és ez lefelé egyre könnyebb.",
+    "en": "Why does the strength fall going down? The simplest picture uses distance. The electron taken up goes into the outermost shell: in fluorine the second, close to the nucleus, in iodine the fifth. The covalent radius grows from 57 pm through 102 and 120 to 139 pm, and more inner electrons screen the nucleus, so the pull on a further electron weakens. Electronegativity shows the same: 3.98, 3.16, 2.96, 2.66. This picture is simplified:[1] the bond in the molecule and the surroundings of the ion count too. In the alkali metals of group 1 the trend is the opposite: their atoms give an electron away, and that gets easier downwards.",
+    "hu": "Miért csökken az erő lefelé? A legegyszerűbb kép a távolsággal magyarázza. A felvett elektron a legkülső héjra kerül: a fluorban a másodikra, közel a maghoz, a jódban az ötödikre. A kovalens sugár 57 pm-ről 102-n és 120-on át 139 pm-re nő, és több belső elektron árnyékolja a magot, ezért gyengül az újabb elektronra ható vonzás. Az elektronegativitás ugyanezt mutatja: 3,98; 3,16; 2,96; 2,66. Ez a kép leegyszerűsített:[1] a molekula kötése és az ion környezete is számít. Az 1. csoportban, az alkálifémeknél fordított az irány: az ő atomjaik leadnak egy elektront, és ez lefelé egyre könnyebb.",
     "src": [
      "https://chemguide.co.uk/14to16/pt/group7.html"
     ]
@@ -3130,8 +3130,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#oxygen&view=cat&level=core",
-    "en": "Group 16 starts with oxygen; below it stand sulfur, selenium, tellurium and polonium. All have six outer electrons, two short of eight, so the number two turns up often in their chemistry: they tend to take up two electrons or to form two bonds. But look at the colours of the column. The halogens we met were all nonmetals; this family crosses the staircase, from nonmetals through a metalloid to a metal.[1] The group’s name, chalcogens, is usually read as “ore formers”, from Greek.[2]",
-    "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám gyakran előkerül a kémiájukban: hajlamosak két elektront felvenni vagy két kötést kialakítani. De nézd meg az oszlop színeit. A megismert halogének mind nemfémek voltak; ez a család átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig.[1] A csoport görög eredetű nevét, a kalkogént, általában „ércképzőnek” fordítják.[2]",
+    "en": "Group 16 starts with oxygen; below it stand sulfur, selenium, tellurium and polonium. All have six outer electrons, two short of eight, so the number two turns up often in their chemistry: they tend to take up two electrons or to form two bonds. But look at the colours of the column. This family crosses the staircase, from nonmetals through a metalloid to a metal.[1] The group’s name, chalcogens, is usually read as “ore formers”, from Greek.[2]",
+    "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám gyakran előkerül a kémiájukban: hajlamosak két elektront felvenni vagy két kötést kialakítani. De nézd meg az oszlop színeit. Ez a család átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig.[1] A csoport görög eredetű nevét, a kalkogént, általában „ércképzőnek” fordítják.[2]",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)",
      "https://en.wikipedia.org/wiki/Chalcogen"
@@ -3167,8 +3167,8 @@ window.TOURS=[
    {
     "h": "#view=cat&level=core",
     "fig": "hydrides",
-    "en": "With hydrogen the pattern is the same four times: H₂O, H₂S, H₂Se, H₂Te. The substances themselves are very different. Water is a liquid we drink; the other three are foul-smelling, very poisonous gases. Hydrogen sulfide smells of rotten eggs, but at higher concentrations it numbs the sense of smell, so people may not notice the danger.[1] Water is a liquid mainly because of the hydrogen bonds between its molecules, which matter much less in the others.[2] Dissolved in water, the other three are weak acids, and their strength grows going down.[3]",
-    "hu": "Hidrogénnel négyszer ugyanaz a minta: H₂O, H₂S, H₂Se, H₂Te. Maguk az anyagok nagyon különböznek. A víz folyadék, megisszuk; a másik három bűzös, nagyon mérgező gáz. A kén-hidrogén záptojásszagú, nagyobb töménységben viszont elbénítja a szaglást, ezért az ember nem mindig veszi észre a veszélyt.[1] A víz főleg a molekulái közti hidrogénkötések miatt folyékony, ezek a többinél sokkal kevésbé számítanak.[2] Vízben oldva a másik három gyenge sav, és az erősségük lefelé nő.[3]",
+    "en": "With hydrogen the pattern is the same four times: H₂O, H₂S, H₂Se, H₂Te. The substances themselves are very different. Water is a liquid we drink; the other three are foul-smelling, very poisonous gases. Hydrogen sulfide smells of rotten eggs, but at higher concentrations it numbs the sense of smell, so people may not notice the danger.[1] Water is a liquid mainly because of its hydrogen bonds: the hydrogen of one molecule is attracted by a lone pair on the oxygen of the next. In the others this matters much less.[2] Dissolved in water, the other three are weak acids, and their strength grows going down.[3]",
+    "hu": "Hidrogénnel négyszer ugyanaz a minta: H₂O, H₂S, H₂Se, H₂Te. Maguk az anyagok nagyon különböznek. A víz folyadék, megisszuk; a másik három bűzös, nagyon mérgező gáz. A kén-hidrogén záptojásszagú, nagyobb töménységben viszont elbénítja a szaglást, ezért az ember nem mindig veszi észre a veszélyt.[1] A víz főleg a hidrogénkötések miatt folyékony: az egyik molekula hidrogénjét a szomszéd oxigénjének egyik nemkötő párja vonzza. A többinél ez sokkal kevesebbet számít.[2] Vízben oldva a másik három gyenge sav, és az erősségük lefelé nő.[3]",
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/09%3A_Group_16/9.07%3A_Chalconide_Hydrides",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)",
@@ -3296,8 +3296,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&only=a&level=core",
-    "en": "The halogens are one electron short. The first column has the opposite situation: lithium, sodium, potassium, rubidium and caesium each have one electron more than a noble gas. They give it away more easily than most other elements, and what remains is an ion with a single positive charge: Li⁺, Na⁺, K⁺. Much of what they do follows from this.[1] Hydrogen stands above them with one electron too, but it is a nonmetal and is not counted in the family.",
-    "hu": "A halogéneknek eggyel kevesebb elektronjuk van a kelleténél. Az első oszlopban fordított a helyzet: a lítiumnak, a nátriumnak, a káliumnak, a rubídiumnak és a céziumnak eggyel több elektronja van, mint egy nemesgáznak. Ezt a legtöbb más elemnél könnyebben leadják, és egyszeres pozitív töltésű ion marad belőlük: Li⁺, Na⁺, K⁺. Viselkedésük nagy része ebből következik.[1] Fölöttük a hidrogénnek is egy elektronja van, de nemfém, és nem számítjuk a családhoz.",
+    "en": "The metals of the first column, lithium, sodium, potassium, rubidium and caesium, each have one electron more than a noble gas. They give it away more easily than most other elements, and what remains is an ion with a single positive charge: Li⁺, Na⁺, K⁺. Much of what they do follows from this.[1] Hydrogen stands above them with one electron too, but it is a nonmetal and is not counted in the family.",
+    "hu": "Az első oszlop fémeinek, a lítiumnak, a nátriumnak, a káliumnak, a rubídiumnak és a céziumnak eggyel több elektronja van, mint egy nemesgáznak. Ezt a legtöbb más elemnél könnyebben leadják, és egyszeres pozitív töltésű ion marad belőlük: Li⁺, Na⁺, K⁺. Viselkedésük nagy része ebből következik.[1] Fölöttük a hidrogénnek is egy elektronja van, de nemfém, és nem számítjuk a családhoz.",
     "src": [
      "https://periodic-table.rsc.org/element/55/caesium"
     ]
@@ -3343,8 +3343,8 @@ window.TOURS=[
    },
    {
     "h": "#caesium&view=ie&level=core",
-    "en": "Why does it usually get wilder going down? One important reason is that the outer electron lies farther and farther from the nucleus, so it leaves more easily:[1] 520 kJ/mol for lithium, 376 for caesium. This is the halogens’ trend turned round. There an electron has to be caught, here one has to be lost. How does the explosion start? In 2015 researchers filmed drops of a sodium–potassium alloy at high speed and simulated the first moments. Their results suggest that electrons leave the metal so fast that the positive ions left behind repel each other: spikes shoot out of the drop, and fresh metal meets the water.[2]",
-    "hu": "Miért lesz lefelé rendszerint egyre vadabb? Az egyik fontos ok, hogy a külső elektron egyre messzebb van az atommagtól, ezért könnyebben távozik:[1] a lítiumnál 520 kJ/mol kell hozzá, a céziumnál 376. Ez a halogének iránya megfordítva. Ott egy elektront el kell kapni, itt egyet el kell veszíteni. Hogyan indul a robbanás? 2015-ben kutatók nátrium–kálium-ötvözet cseppjeit filmezték nagy sebességgel, és számítógéppel követték az első pillanatokat. Eredményeik szerint az elektronok valószínűleg olyan gyorsan hagyják el a fémet, hogy a hátramaradó pozitív ionok taszítják egymást: a cseppből tüskék lövellnek ki, és friss fém ér a vízhez.[2]",
+    "en": "Why does it usually get wilder going down? One important reason is that the outer electron lies farther and farther from the nucleus, so it leaves more easily:[1] 520 kJ/mol for lithium, 376 for caesium. In the halogens of group 17 the trend runs the other way: their atoms take up an electron, and that gets harder downwards. How does the explosion start? In 2015 researchers filmed drops of a sodium–potassium alloy at high speed and simulated the first moments. Their results suggest that electrons leave the metal so fast that the positive ions left behind repel each other: spikes shoot out of the drop, and fresh metal meets the water.[2]",
+    "hu": "Miért lesz lefelé rendszerint egyre vadabb? Az egyik fontos ok, hogy a külső elektron egyre messzebb van az atommagtól, ezért könnyebben távozik:[1] a lítiumnál 520 kJ/mol kell hozzá, a céziumnál 376. A 17. csoportban, a halogéneknél fordított az irány: az ő atomjaik felvesznek egy elektront, és ez lefelé egyre nehezebb. Hogyan indul a robbanás? 2015-ben kutatók nátrium–kálium-ötvözet cseppjeit filmezték nagy sebességgel, és számítógéppel követték az első pillanatokat. Eredményeik szerint az elektronok valószínűleg olyan gyorsan hagyják el a fémet, hogy a hátramaradó pozitív ionok taszítják egymást: a cseppből tüskék lövellnek ki, és friss fém ér a vízhez.[2]",
     "src": [
      "https://chemguide.co.uk/14to16/pt/group1.html",
      "https://doi.org/10.1038/nchem.2161"
@@ -3352,8 +3352,8 @@ window.TOURS=[
    },
    {
     "h": "#caesium&view=bond&with=fluorine&level=core",
-    "en": "What happens when the givers meet the takers? An alkali metal and a halogen fit well, one electron for one gap, so the simple salts are one to one: LiF, NaCl, KBr, CsI. They are built of ions and are usually colourless or white. Caesium and fluorine stand at the two ends of the electronegativity scale, so their bond is among the most ionic on this map; only francium, whose value is an estimate, matches caesium. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: a compound can be quite unlike its elements.[1]",
-    "hu": "Mi történik, ha az adók találkoznak az elvevőkkel? Egy alkálifém és egy halogén jól illik egymáshoz, egy elektron egy hiányhoz, ezért az egyszerű sók képlete egy az egyhez: LiF, NaCl, KBr, CsI. Ionokból állnak, és általában színtelenek vagy fehérek. A cézium és a fluor az elektronegativitási skála két végén áll, ezért a kötésük a térkép legionosabbjai közé tartozik; a céziummal csak a francium van egy szinten, amelynek az értéke becslés. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: egy vegyület nagyon más lehet, mint az elemei.[1]",
+    "en": "What happens when a giver meets a taker? The halogens, from fluorine to iodine, have seven outer electrons, one short of eight. An alkali metal and a halogen fit well, one electron for one gap, so the simple salts are one to one: LiF, NaCl, KBr, CsI. They are built of ions and are usually colourless or white. Caesium and fluorine stand at the two ends of the electronegativity scale, so their bond is among the most ionic on this map; only francium, whose value is an estimate, matches caesium. Sodium burns in chlorine with a bright yellow flame, and two dangerous substances turn into table salt: a compound can be quite unlike its elements.[1]",
+    "hu": "Mi történik, ha egy adó találkozik egy elvevővel? A halogéneknek, a fluortól a jódig, hét külső elektronjuk van, eggyel kevesebb nyolcnál. Egy alkálifém és egy halogén jól illik egymáshoz, egy elektron egy hiányhoz, ezért az egyszerű sók képlete egy az egyhez: LiF, NaCl, KBr, CsI. Ionokból állnak, és általában színtelenek vagy fehérek. A cézium és a fluor az elektronegativitási skála két végén áll, ezért a kötésük a térkép legionosabbjai közé tartozik; a céziummal csak a francium van egy szinten, amelynek az értéke becslés. A nátrium élénksárga lánggal ég klórban, és két veszélyes anyagból konyhasó lesz: egy vegyület nagyon más lehet, mint az elemei.[1]",
     "src": [
      "https://edu.rsc.org/exhibition-chemistry/the-reaction-between-sodium-and-chlorine/4015463.article"
     ],
@@ -3371,8 +3371,8 @@ window.TOURS=[
    {
     "h": "#view=flame&level=core",
     "fig": "spectrum",
-    "en": "How do you recognise them in a compound? Silver nitrate told the halides apart, but the common salts of these metals mostly dissolve in water and are colourless or white,[1] so a precipitate seldom helps. The flame does: lithium crimson, sodium yellow, potassium lilac.[2] Choose them one by one and look at their lines. In 1860 and 1861 Robert Bunsen and Gustav Kirchhoff saw lines that belonged to no known element, and so discovered caesium and rubidium.[3] Pure caesium metal was made only some 20 years later.[4]",
-    "hu": "Hogyan ismered fel őket egy vegyületben? A halogenideket az ezüst-nitrát megkülönböztette, de ezeknek a fémeknek a szokásos sói többnyire oldódnak vízben, és színtelenek vagy fehérek,[1] ezért a csapadék ritkán segít. A láng igen: a lítium kárminvörös, a nátrium sárga, a kálium fakóibolya.[2] Válaszd ki őket sorban, és nézd meg a vonalaikat. Robert Bunsen és Gustav Kirchhoff 1860-ban és 1861-ben olyan vonalakat látott, amelyek egyetlen ismert elemhez sem tartoztak, és így fedezték fel a céziumot és a rubídiumot.[3] Tiszta céziumfémet csak mintegy 20 évvel később állítottak elő.[4]",
+    "en": "How do you recognise them in a compound? Many ions show themselves by a solid that falls out of the solution. But the common salts of these metals mostly dissolve in water and are colourless or white,[1] so this seldom helps. The flame does: lithium crimson, sodium yellow, potassium lilac.[2] Choose them one by one: seen through a prism, each element has lines of its own. In 1860 and 1861 Robert Bunsen and Gustav Kirchhoff saw lines that belonged to no known element, and so discovered caesium and rubidium.[3] Pure caesium metal was made only some 20 years later.[4]",
+    "hu": "Hogyan ismered fel őket egy vegyületben? Sok iont az oldatból kiváló csapadék árul el. Ezeknek a fémeknek a szokásos sói viszont többnyire oldódnak vízben, és színtelenek vagy fehérek,[1] ezért ez ritkán segít. A láng igen: a lítium kárminvörös, a nátrium sárga, a kálium fakóibolya.[2] Válaszd ki őket sorban: prizmán át nézve minden elemnek megvannak a saját vonalai. Robert Bunsen és Gustav Kirchhoff 1860-ban és 1861-ben olyan vonalakat látott, amelyek egyetlen ismert elemhez sem tartoztak, és így fedezték fel a céziumot és a rubídiumot.[3] Tiszta céziumfémet csak mintegy 20 évvel később állítottak elő.[4]",
     "src": [
      "https://edu.rsc.org/experiments/properties-of-alkali-metal-compounds/1764.article",
      "https://edu.rsc.org/experiments/testing-salts-for-anions-and-cations/464.article",
@@ -3451,16 +3451,16 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&only=e&level=core",
-    "en": "Next to the alkali metals stands group 2: beryllium, magnesium, calcium, strontium, barium and radium. Each has two electrons more than a noble gas, and in most of their compounds both have been given away: Mg²⁺, Ca²⁺, Ba²⁺.[1] The name is old. Early chemists called a solid an earth if water did not dissolve it and fire did not change it. Lime and its relatives were earths, but they made water alkaline.[1] Only later did it turn out that these earths are oxides, and that each hides a metal.",
-    "hu": "Az alkálifémek mellett áll a 2. csoport: a berillium, a magnézium, a kalcium, a stroncium, a bárium és a rádium. Mindegyiknek két elektronnal több van, mint egy nemesgáznak, és a legtöbb vegyületükben mindkettőt leadták: Mg²⁺, Ca²⁺, Ba²⁺.[1] A név régi. A korai kémikusok földnek hívták az olyan szilárd anyagot, amelyet a víz nem oldott fel, és a tűz nem változtatott meg. A mész és rokonai ilyen földek voltak, de lúgossá, vagyis alkálivá tették a vizet.[1] Csak később derült ki, hogy ezek a földek oxidok, és mindegyikben egy fém rejtőzik.",
+    "en": "The second column is group 2: beryllium, magnesium, calcium, strontium, barium and radium. Each has two electrons more than a noble gas, and in most of their compounds both have been given away: Mg²⁺, Ca²⁺, Ba²⁺.[1] The name is old. Early chemists called a solid an earth if water did not dissolve it and fire did not change it. Lime and its relatives were earths, but they made water alkaline.[1] Only later did it turn out that these earths are oxides, and that each hides a metal.",
+    "hu": "A második oszlop a 2. csoport: a berillium, a magnézium, a kalcium, a stroncium, a bárium és a rádium. Mindegyiknek két elektronnal több van, mint egy nemesgáznak, és a legtöbb vegyületükben mindkettőt leadták: Mg²⁺, Ca²⁺, Ba²⁺.[1] A név régi. A korai kémikusok földnek hívták az olyan szilárd anyagot, amelyet a víz nem oldott fel, és a tűz nem változtatott meg. A mész és rokonai ilyen földek voltak, de lúgossá, vagyis alkálivá tették a vizet.[1] Csak később derült ki, hogy ezek a földek oxidok, és mindegyikben egy fém rejtőzik.",
     "src": [
      "https://en.wikipedia.org/wiki/Alkaline_earth_metal"
     ]
    },
    {
     "h": "#view=mp&level=core",
-    "en": "They are silvery metals, like their neighbours in group 1, but compare each pair. Here every atom gives two electrons to the shared cloud, and the atoms are smaller, so the metal usually holds together better: it is harder and denser and melts much higher. Going down, the first ionisation energy falls from beryllium to barium, because the outer electrons lie farther and farther from the nucleus.[1] The melting point falls too, but magnesium breaks the order, and there is no simple explanation for that.[1]",
-    "hu": "Ezüstös fémek, mint az 1. csoportbeli szomszédaik, de hasonlítsd össze a párokat. Itt minden atom két elektront ad a közös felhőbe, és az atomok kisebbek, ezért a fém rendszerint jobban összetart: keményebb, sűrűbb, és jóval magasabb hőmérsékleten olvad. Lefelé az első ionizációs energia a berilliumtól a báriumig csökken, mert a külső elektronok egyre messzebb vannak a magtól.[1] Az olvadáspont is csökken, de a magnézium megtöri a sort, és erre nincs egyszerű magyarázat.[1]",
+    "en": "They are silvery metals. Compare each with its neighbour in group 1, an alkali metal, whose atoms have only one outer electron. Here every atom gives two electrons to the shared cloud, and the atoms are smaller, so the metal usually holds together better: it is harder and denser and melts much higher. Going down, the first ionisation energy falls from beryllium to barium, because the outer electrons lie farther and farther from the nucleus.[1] The melting point falls too, but magnesium breaks the order, and there is no simple explanation for that.[1]",
+    "hu": "Ezüstös fémek. Hasonlítsd össze mindegyiket az 1. csoportbeli szomszédjával, egy alkálifémmel, amelynek az atomjaiban csak egy külső elektron van. Itt minden atom két elektront ad a közös felhőbe, és az atomok kisebbek, ezért a fém rendszerint jobban összetart: keményebb, sűrűbb, és jóval magasabb hőmérsékleten olvad. Lefelé az első ionizációs energia a berilliumtól a báriumig csökken, mert a külső elektronok egyre messzebb vannak a magtól.[1] Az olvadáspont is csökken, de a magnézium megtöri a sort, és erre nincs egyszerű magyarázat.[1]",
     "fig": "earthtrend",
     "src": [
      "https://chemguide.co.uk/inorganic/group2/properties.html"
@@ -3473,8 +3473,8 @@ window.TOURS=[
    },
    {
     "h": "#view=cat&only=e&level=core",
-    "en": "With water the family shows its order, as the alkali metals did. In cold water beryllium does nothing and magnesium almost nothing; calcium, strontium and barium react more and more briskly: Ca + 2 H₂O → Ca(OH)₂ + H₂.[1] Two things are behind this. Lower down the electrons are easier to take, so the reaction starts more easily, and beryllium is also protected by a thin layer of oxide.[1] On the whole these metals are calmer than their neighbours in group 1. Choose a metal.",
-    "hu": "A vízzel a család megmutatja a sorrendjét, ahogy az alkálifémek is. Hideg vízben a berillium nem csinál semmit, a magnézium szinte semmit; a kalcium, a stroncium és a bárium egyre élénkebben reagál: Ca + 2 H₂O → Ca(OH)₂ + H₂.[1] Két dolog áll emögött. Lejjebb könnyebb elvenni az elektronokat, ezért könnyebben indul a reakció, a berilliumot pedig vékony oxidréteg is védi.[1] Összességében ezek a fémek nyugodtabbak, mint az 1. csoportbeli szomszédaik. Válassz egy fémet.",
+    "en": "With water the family shows its order. In cold water beryllium does nothing and magnesium almost nothing; calcium, strontium and barium react more and more briskly: Ca + 2 H₂O → Ca(OH)₂ + H₂.[1] Two things are behind this. Lower down the electrons are easier to take, so the reaction starts more easily, and beryllium is also protected by a thin layer of oxide.[1] On the whole these metals are calmer than their neighbours in group 1, the alkali metals, some of which explode in water. Choose a metal.",
+    "hu": "A vízzel a család megmutatja a sorrendjét. Hideg vízben a berillium nem csinál semmit, a magnézium szinte semmit; a kalcium, a stroncium és a bárium egyre élénkebben reagál: Ca + 2 H₂O → Ca(OH)₂ + H₂.[1] Két dolog áll emögött. Lejjebb könnyebb elvenni az elektronokat, ezért könnyebben indul a reakció, a berilliumot pedig vékony oxidréteg is védi.[1] Összességében ezek a fémek nyugodtabbak az 1. csoportbeli szomszédaiknál, az alkálifémeknél, amelyek közül némelyik vízben felrobban. Válassz egy fémet.",
     "fig": "earthwater",
     "src": [
      "https://www.chemguide.co.uk/inorganic/group2/reacth2o.html"
@@ -3621,8 +3621,8 @@ window.TOURS=[
   "steps": [
    {
     "h": "#boron&view=cat&level=core",
-    "en": "Group 13, the third main group, starts with boron. Below it stand aluminium, gallium, indium and thallium, and last nihonium, made only in laboratories. All have three outer electrons. Boron is a metalloid, the next four are metals.[1] In this family you will not find smooth trends like those of the alkali metals; almost every member has a surprise. One line does run through it: at the top the oxidation state is usually +3, and towards the bottom +1 becomes more and more common.[2] Aluminium is the most abundant metal in the Earth’s crust;[3] the others are rare there.",
-    "hu": "A 13. csoport, a harmadik főcsoport a bórral kezdődik. Alatta az alumínium, a gallium, az indium és a tallium áll, legalul pedig a csak laboratóriumban előállított nihónium. Mindnek három külső elektronja van. A bór félfém, a következő négy fém.[1] Ebben a családban nem találsz olyan sima tendenciákat, mint az alkálifémeknél; szinte minden tagja tartogat meglepetést. Egy irány azért végigvonul rajta: felül az oxidációs szám rendszerint +3, lefelé pedig egyre gyakoribb a +1.[2] Az alumínium a földkéreg leggyakoribb féme;[3] a többi ott ritka.",
+    "en": "Group 13, the third main group, starts with boron. Below it stand aluminium, gallium, indium and thallium, and last nihonium, made only in laboratories. All have three outer electrons. Boron is a metalloid, the next four are metals.[1] Do not expect smooth trends in this family; almost every member has a surprise. One line does run through it: at the top the oxidation state is usually +3, and towards the bottom +1 becomes more and more common.[2] Aluminium is the most abundant metal in the Earth’s crust;[3] the others are rare there.",
+    "hu": "A 13. csoport, a harmadik főcsoport a bórral kezdődik. Alatta az alumínium, a gallium, az indium és a tallium áll, legalul pedig a csak laboratóriumban előállított nihónium. Mindnek három külső elektronja van. A bór félfém, a következő négy fém.[1] Ebben a családban ne várj sima tendenciákat; szinte minden tagja tartogat meglepetést. Egy irány azért végigvonul rajta: felül az oxidációs szám rendszerint +3, lefelé pedig egyre gyakoribb a +1.[2] Az alumínium a földkéreg leggyakoribb féme;[3] a többi ott ritka.",
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_13:_The_Boron_Family",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13",
@@ -3690,8 +3690,8 @@ window.TOURS=[
    },
    {
     "h": "#thallium&view=ox&level=core",
-    "en": "Look at the oxidation numbers. Boron and aluminium are usually +3. Further down +1 becomes more common, and for thallium it is the usual one: TlCl, Tl₂SO₄.[1] The atom then gives only its single p electron and keeps the two s electrons. This is called the inert pair effect, but the name does not explain it. You may read that heavy atoms simply hold this pair more tightly; the measured energies do not bear that out on their own. It also matters that large atoms form weaker bonds, which do not repay the use of two more electrons.[2] Next door lead (+2) and bismuth (+3) behave in the same way.",
-    "hu": "Nézd meg az oxidációs számokat. A bór és az alumínium rendszerint +3-as. Lejjebb egyre gyakoribb a +1, a talliumnál pedig ez a szokásos: TlCl, Tl₂SO₄.[1] Az atom ilyenkor csak az egyetlen p-elektronját adja le, a két s-elektront megtartja. Ezt inert pár effektusnak hívják, de a név még nem magyarázat. Olvashatod, hogy a nehéz atomok egyszerűen erősebben tartják ezt a párt; a mért energiák önmagukban ezt nem támasztják alá. Az is számít, hogy a nagy atomok gyengébb kötéseket alakítanak ki, és ezek nem térítik meg két további elektron felhasználását.[2] A szomszédban az ólom (+2) és a bizmut (+3) ugyanígy viselkedik.",
+    "en": "Look at the oxidation numbers. Boron and aluminium are usually +3. Further down +1 becomes more common, and for thallium it is the usual one: TlCl, Tl₂SO₄.[1] The atom then gives only its single p electron and keeps the two s electrons. This is called the inert pair effect, but the name does not explain it. You may read that heavy atoms simply hold this pair more tightly; the measured energies do not bear that out on their own. It also matters that large atoms form weaker bonds, which do not repay the use of two more electrons.[2] The heaviest members of the next two groups are similar: lead is usually +2 and not +4, bismuth +3 and not +5.",
+    "hu": "Nézd meg az oxidációs számokat. A bór és az alumínium rendszerint +3-as. Lejjebb egyre gyakoribb a +1, a talliumnál pedig ez a szokásos: TlCl, Tl₂SO₄.[1] Az atom ilyenkor csak az egyetlen p-elektronját adja le, a két s-elektront megtartja. Ezt inert pár effektusnak hívják, de a név még nem magyarázat. Olvashatod, hogy a nehéz atomok egyszerűen erősebben tartják ezt a párt; a mért energiák önmagukban ezt nem támasztják alá. Az is számít, hogy a nagy atomok gyengébb kötéseket alakítanak ki, és ezek nem térítik meg két további elektron felhasználását.[2] A következő két csoport nehéz tagjai hasonlók: az ólom rendszerint +2-es és nem +4-es, a bizmut +3-as és nem +5-ös.",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/06:_Group_13/6.02:_Trends_for_the_Group_13_Compounds"
@@ -3699,8 +3699,8 @@ window.TOURS=[
    },
    {
     "h": "#view=flame&level=core",
-    "en": "Three members of the family gave themselves away by their light. In 1861 William Crookes saw a bright green line that belonged to no known element, and called the new one thallium, after the Greek word for a green shoot.[1] In 1863 Ferdinand Reich, who was colour-blind, asked Hieronymus Richter to look into the spectroscope for him. Richter saw a violet line, and so indium got its name.[2] For gallium there was a gap waiting: Mendeleev had predicted an element below aluminium with a density of 5.9 g/cm³. In 1875 Paul-Émile Lecoq de Boisbaudran found it, again by a new line.[3] Choose one and look at its light.",
-    "hu": "A család három tagját a fénye árulta el. 1861-ben William Crookes egy élénkzöld vonalat látott, amely egyetlen ismert elemhez sem tartozott, és az új elemet a zöld hajtás görög nevéről talliumnak nevezte el.[1] 1863-ban a színvak Ferdinand Reich megkérte Hieronymus Richtert, hogy nézzen bele helyette a spektroszkópba. Richter ibolyaszínű vonalat látott, erről kapta a nevét az indium.[2] A galliumra egy üres hely várt: Mengyelejev megjósolt egy elemet az alumínium alá, 5,9 g/cm³ sűrűséggel. 1875-ben Paul-Émile Lecoq de Boisbaudran találta meg, szintén egy új vonal alapján.[3] Válassz egyet, és nézd meg a fényét.",
+    "en": "Three members of the family gave themselves away by their light: seen through a prism, every element has lines of its own. In 1861 William Crookes saw a bright green line that belonged to no known element, and called the new one thallium, after the Greek word for a green shoot.[1] In 1863 Ferdinand Reich, who was colour-blind, asked Hieronymus Richter to look into the spectroscope for him. Richter saw a violet line, and so indium got its name.[2] For gallium there was a gap waiting: Mendeleev had predicted an element below aluminium with a density of 5.9 g/cm³. In 1875 Paul-Émile Lecoq de Boisbaudran found it, again by a new line.[3] Choose one and look at its light.",
+    "hu": "A család három tagját a fénye árulta el: prizmán át nézve minden elemnek megvannak a saját vonalai. 1861-ben William Crookes egy élénkzöld vonalat látott, amely egyetlen ismert elemhez sem tartozott, és az új elemet a zöld hajtás görög nevéről talliumnak nevezte el.[1] 1863-ban a színvak Ferdinand Reich megkérte Hieronymus Richtert, hogy nézzen bele helyette a spektroszkópba. Richter ibolyaszínű vonalat látott, erről kapta a nevét az indium.[2] A galliumra egy üres hely várt: Mengyelejev megjósolt egy elemet az alumínium alá, 5,9 g/cm³ sűrűséggel. 1875-ben Paul-Émile Lecoq de Boisbaudran találta meg, szintén egy új vonal alapján.[3] Válassz egyet, és nézd meg a fényét.",
     "fig": "spectrum",
     "fe": "In",
     "src": [
@@ -3856,8 +3856,8 @@ window.TOURS=[
    },
    {
     "h": "#lead&view=ox&level=core",
-    "en": "As in the boron group, the heavy members like to keep two of their electrons. For carbon and silicon +4 is the most stable positive state; in tin compounds +4 is still more stable but +2 is common; for lead +2 is the rule.[1] So tin(II) and lead(IV) are not at rest. Tin(II) gives electrons, it is a reducing agent. Lead(IV) oxide, PbO₂, takes them, and even sets chlorine free from concentrated hydrochloric acid.[1] The lead battery of a car uses this: lead and PbO₂ both turn into lead(II) sulfate, and charging drives them back.",
-    "hu": "A bórcsoporthoz hasonlóan a nehéz tagok itt is szívesen megtartják két elektronjukat. A szénnél és a szilíciumnál a +4 a legstabilabb pozitív állapot; az ónvegyületekben még mindig a +4 a stabilabb, de a +2 is gyakori; az ólomnál a +2 a szabály.[1] Az ón(II) és az ólom(IV) tehát nincs nyugalomban. Az ón(II) elektront ad, vagyis redukálószer. Az ólom(IV)-oxid, PbO₂, elektront vesz el, és még a tömény sósavból is klórt szabadít fel.[1] Az autók ólomakkumulátora ezt használja ki: az ólom és a PbO₂ is ólom(II)-szulfáttá alakul, a töltés pedig visszahajtja őket.",
+    "en": "The heavy members tend to keep two of their four outer electrons. (In the group before, thallium does the same.) For carbon and silicon +4 is the most stable positive state; in tin compounds +4 is still more stable but +2 is common; for lead +2 is the rule.[1] So tin(II) and lead(IV) are not at rest. Tin(II) gives electrons, it is a reducing agent. Lead(IV) oxide, PbO₂, takes them, and even sets chlorine free from concentrated hydrochloric acid.[1] The lead battery of a car uses this: lead and PbO₂ both turn into lead(II) sulfate, and charging drives them back.",
+    "hu": "A nehéz tagok hajlamosak megtartani kettőt a négy külső elektronjukból. (Az előző csoportban a tallium ugyanígy tesz.) A szénnél és a szilíciumnál a +4 a legstabilabb pozitív állapot; az ónvegyületekben még mindig a +4 a stabilabb, de a +2 is gyakori; az ólomnál a +2 a szabály.[1] Az ón(II) és az ólom(IV) tehát nincs nyugalomban. Az ón(II) elektront ad, vagyis redukálószer. Az ólom(IV)-oxid, PbO₂, elektront vesz el, és még a tömény sósavból is klórt szabadít fel.[1] Az autók ólomakkumulátora ezt használja ki: az ólom és a PbO₂ is ólom(II)-szulfáttá alakul, a töltés pedig visszahajtja őket.",
     "src": [
      "https://www.chemguide.co.uk/inorganic/group4/oxstates.html"
     ]
@@ -3969,8 +3969,8 @@ window.TOURS=[
    },
    {
     "h": "#view=en&level=core",
-    "en": "With hydrogen each forms a gas of the same type: NH₃, PH₃, AsH₃, SbH₃. All four are low pyramids with a lone pair on top. Ammonia boils higher than expected from its small size, because its molecules are held together by hydrogen bonds.[1] Its lone pair can also bind a hydrogen ion, so ammonia is a base in water; PH₃ is practically neutral.[1] Going down, the bonds to hydrogen generally weaken, and the compounds fall apart more easily.[1] All four gases are harmful, but arsine, AsH₃, is poisonous even in tiny amounts.[2]",
-    "hu": "Hidrogénnel mindegyik azonos típusú gázt alkot: NH₃, PH₃, AsH₃, SbH₃. Mind a négy lapos piramis, a tetején magányos elektronpárral. Az ammónia magasabb hőmérsékleten forr, mint a kis méretéből várnánk, mert a molekuláit hidrogénkötések tartják össze.[1] A magányos párja hidrogéniont is meg tud kötni, ezért az ammónia vízben bázis; a PH₃ gyakorlatilag semleges.[1] Lefelé a hidrogénnel alkotott kötések általában gyengülnek, és a vegyületek egyre könnyebben bomlanak.[1] Mind a négy gáz ártalmas, de az arzin, AsH₃, már nagyon kis mennyiségben is mérgező.[2]",
+    "en": "With hydrogen each forms a gas of the same type: NH₃, PH₃, AsH₃, SbH₃. All four are low pyramids with a lone pair on top. Ammonia boils higher than expected from its small size, because hydrogen bonds hold its molecules together: the hydrogen of one is attracted by the lone pair of the next.[1] Its lone pair can also bind a hydrogen ion, so ammonia is a base in water; PH₃ is practically neutral.[1] Going down, the bonds to hydrogen generally weaken, and the compounds fall apart more easily.[1] All four gases are harmful, but arsine, AsH₃, is poisonous even in tiny amounts.[2]",
+    "hu": "Hidrogénnel mindegyik azonos típusú gázt alkot: NH₃, PH₃, AsH₃, SbH₃. Mind a négy lapos piramis, a tetején magányos elektronpárral. Az ammónia magasabb hőmérsékleten forr, mint a kis méretéből várnánk, mert a molekuláit hidrogénkötések tartják össze: az egyik hidrogénjét a másik magányos párja vonzza.[1] A magányos párja hidrogéniont is meg tud kötni, ezért az ammónia vízben bázis; a PH₃ gyakorlatilag semleges.[1] Lefelé a hidrogénnel alkotott kötések általában gyengülnek, és a vegyületek egyre könnyebben bomlanak.[1] Mind a négy gáz ártalmas, de az arzin, AsH₃, már nagyon kis mennyiségben is mérgező.[2]",
     "fig": "pnhydrides",
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/08:_Group_15_-_The_Pnictogens/8.03:_Hydrides",
@@ -4047,8 +4047,8 @@ window.TOURS=[
    },
    {
     "h": "#bismuth&view=oxa&level=core",
-    "en": "The oxides show the way to the metal: those of phosphorus are acidic, those of arsenic mainly acidic, antimony’s is amphoteric, bismuth’s is basic.[1] The most stable state changes too. Phosphorus is happiest at +5; bismuth keeps two of its electrons and is usually +3,[1] so its +5 compounds are strong oxidising agents. Bismuth is a surprisingly gentle neighbour of lead: it is far less toxic, and some of its compounds are remedies for the stomach, though too much of them can harm. Like water, it expands as it freezes.[2] It was long thought to be stable. In 2003 it turned out to decay, but with a half-life more than a billion times the age of the universe.[3]",
-    "hu": "Az oxidok is mutatják az utat a fémig: a foszforé savas, az arzéné főleg savas, az antimoné amfoter, a bizmuté bázisos.[1] A legstabilabb állapot is változik. A foszfor a +5-öt kedveli; a bizmut megtartja két elektronját, és többnyire +3-as,[1] ezért a +5-ös vegyületei erős oxidálószerek. A bizmut az ólom meglepően szelíd szomszédja: sokkal kevésbé mérgező, és egyes vegyületei gyomorgyógyszerek, bár túl nagy mennyiségben ezek is ártanak. A vízhez hasonlóan fagyáskor kitágul.[2] Sokáig stabilnak hitték. 2003-ban kiderült, hogy bomlik, de a felezési ideje több mint egymilliárdszorosa a világegyetem korának.[3]",
+    "en": "The oxides show the way to the metal: those of phosphorus are acidic, those of arsenic mainly acidic, antimony’s is amphoteric, bismuth’s is basic.[1] The most stable state changes too. Phosphorus is happiest at +5; bismuth usually gives only three of its five outer electrons and is +3,[1] so its +5 compounds are strong oxidising agents. Bismuth is a surprisingly gentle neighbour of lead: it is far less toxic, and some of its compounds are remedies for the stomach, though too much of them can harm. Like water, it expands as it freezes.[2] It was long thought to be stable. In 2003 it turned out to decay, but with a half-life more than a billion times the age of the universe.[3]",
+    "hu": "Az oxidok is mutatják az utat a fémig: a foszforé savas, az arzéné főleg savas, az antimoné amfoter, a bizmuté bázisos.[1] A legstabilabb állapot is változik. A foszfor a +5-öt kedveli; a bizmut az öt külső elektronjából többnyire csak hármat ad le, és +3-as,[1] ezért a +5-ös vegyületei erős oxidálószerek. A bizmut az ólom meglepően szelíd szomszédja: sokkal kevésbé mérgező, és egyes vegyületei gyomorgyógyszerek, bár túl nagy mennyiségben ezek is ártanak. A vízhez hasonlóan fagyáskor kitágul.[2] Sokáig stabilnak hitték. 2003-ban kiderült, hogy bomlik, de a felezési ideje több mint egymilliárdszorosa a világegyetem korának.[3]",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.3:_The_Elements_of_Group_15_(The_Pnicogens)",
      "https://periodic-table.rsc.org/element/83/bismuth",
@@ -4148,8 +4148,8 @@ window.TOURS=[
    },
    {
     "h": "#helium&view=org&level=core",
-    "en": "Helium was found in the Sun first. In 1868 a yellow line in sunlight fitted no known element; the name comes from the Greek word for the Sun. Ramsay found it on Earth in 1895.[1] In the universe it is the second most common element, but on Earth it is rare, because it is so light that it escapes into space. What we use formed underground: uranium and thorium give off alpha particles, which are helium nuclei, and part of the gas collects with natural gas.[1] Most of the argon in the air also comes from a decay, that of potassium-40 in the rocks.[2]",
-    "hu": "A héliumot előbb találták meg a Napban. 1868-ban egy sárga vonal a napfényben egyetlen ismert elemhez sem illett; a neve a Nap görög nevéből származik. A Földön Ramsay találta meg 1895-ben.[1] A világegyetemben a második leggyakoribb elem, a Földön mégis ritka, mert olyan könnyű, hogy elszökik a világűrbe. Amit használunk, a föld alatt keletkezett: az urán és a tórium alfa-részecskéket bocsát ki, ezek héliumatommagok, és a gáz egy része a földgázzal együtt gyűlik össze.[1] A levegő argonjának nagy része is bomlásból ered: a kőzetekben lévő kálium-40-éből.[2]",
+    "en": "Helium was found in the Sun first. Every element has lines of its own in its light, and in 1868 a yellow line in sunlight fitted no known one; the name comes from the Greek word for the Sun. Ramsay found it on Earth in 1895.[1] In the universe it is the second most common element, but on Earth it is rare, because it is so light that it escapes into space. What we use formed underground: uranium and thorium give off alpha particles, which are helium nuclei, and part of the gas collects with natural gas.[1] Most of the argon in the air also comes from a decay, that of potassium-40 in the rocks.[2]",
+    "hu": "A héliumot előbb találták meg a Napban. Minden elem fényében megvannak a saját vonalai, és 1868-ban egy sárga vonal a napfényben egyetlen ismerthez sem illett; a neve a Nap görög nevéből származik. A Földön Ramsay találta meg 1895-ben.[1] A világegyetemben a második leggyakoribb elem, a Földön mégis ritka, mert olyan könnyű, hogy elszökik a világűrbe. Amit használunk, a föld alatt keletkezett: az urán és a tórium alfa-részecskéket bocsát ki, ezek héliumatommagok, és a gáz egy része a földgázzal együtt gyűlik össze.[1] A levegő argonjának nagy része is bomlásból ered: a kőzetekben lévő kálium-40-éből.[2]",
     "src": [
      "https://periodic-table.rsc.org/element/2/helium",
      "https://scied.ucar.edu/learning-zone/air-quality/argon"
@@ -5525,6 +5525,136 @@ window.TOURS=[
     "a": {
      "en": "It changes from body-centred to face-centred cubic, which dissolves far more carbon: this makes the hardening of steel possible.",
      "hu": "Tércentráltból lapcentrált köbössé alakul, amely jóval több szenet old: ez teszi lehetővé az acél edzését."
+    }
+   }
+  ]
+ },
+ {
+  "id": "conductors",
+  "lv": 3,
+  "en": "Conductors and semiconductors",
+  "hu": "Vezetők és félvezetők",
+  "pre": [
+   "How are the atoms of a crystal arranged?"
+  ],
+  "steps": [
+   {
+    "h": "#silver&view=cond&level=higher",
+    "en": "Few properties differ as widely as this one. Silver conducts electricity about 10²³ times better than sulfur.[1] What passes through silver in one second would take, through sulfur, more than a hundred thousand times the age of the universe. Most elements are good conductors, and sulfur, white phosphorus and the gases are insulators. A few lie in between, such as silicon and germanium: these are the semiconductors. Yet all of them are built of nuclei and electrons, and every substance is full of electrons. So the number of electrons cannot be the answer. What decides is whether they can move.",
+    "hu": "Kevés tulajdonságban van ekkora különbség. Az ezüst nagyjából 10²³-szor jobban vezeti az áramot, mint a kén.[1] Ami az ezüstön egy másodperc alatt átfolyik, annak a kénen a világegyetem koránál több mint százezerszer hosszabb idő kellene. A legtöbb elem jó vezető, a kén, a fehérfoszfor és a gázok szigetelők. Néhány a kettő között van, például a szilícium és a germánium: ezek a félvezetők. Pedig mind atommagokból és elektronokból áll, és minden anyag tele van elektronokkal. Nem az elektronok száma a válasz tehát. Az dönt, hogy el tudnak-e mozdulni.",
+    "fig": "cscale",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance"
+    ]
+   },
+   {
+    "h": "#copper&view=cond&level=higher",
+    "en": "In a metal the outer electrons belong to the whole crystal. Copper has about one such electron for each atom, 8.3 × 10²⁸ in a cubic metre.[1] They rush about in all directions, and a voltage only adds a slow drift. In a household copper wire carrying 20 amperes this is about half a millimetre a second.[1] The lamp still lights at once, because the electric field runs along the wire at a good part of the speed of light, and the electrons start everywhere together. How well a metal conducts also depends on how often the electrons are deflected. Aluminium has three outer electrons per atom, and still conducts less well than copper.",
+    "hu": "A fémben a külső elektronok az egész kristályhoz tartoznak. A rézben atomonként nagyjából egy ilyen elektron van, köbméterenként 8,3 × 10²⁸.[1] Minden irányban száguldoznak, és a feszültség ehhez csak lassú sodródást ad. Egy 20 ampert szállító háztartási rézvezetékben ez kb. fél milliméter másodpercenként.[1] A lámpa mégis azonnal kigyullad, mert az elektromos tér a fénysebességhez mérhető sebességgel fut végig a vezetéken, és az elektronok mindenütt egyszerre indulnak el. A vezetés attól is függ, milyen gyakran térülnek el az elektronok. Az alumíniumnak atomonként három külső elektronja van, mégis rosszabbul vezet a réznél.",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-2/pages/9-2-model-of-conduction-in-metals"
+    ]
+   },
+   {
+    "h": "#magnesium&view=cond&level=higher",
+    "en": "Why are the electrons of some substances free? When very many atoms come together, their energy levels spread into broad bands, with gaps between them.[1] An electron can take up energy from the voltage only if there is an empty place just above it. In sodium, with one 3s electron, the 3s band is half full: it conducts. Magnesium has two, which would fill the band. But its 3p band overlaps the 3s band, so there are empty places after all, and magnesium is a metal.[2] In silicon and diamond the lower band is full, and the next one begins only above a gap.[1]",
+    "hu": "Miért szabadok egyes anyagok elektronjai? Ha nagyon sok atom kerül össze, az energiaszintjeik széles sávokká terülnek szét, köztük hézagokkal.[1] Egy elektron csak akkor vehet fel energiát a feszültségtől, ha közvetlenül fölötte van üres hely. A nátriumnak egy 3s-elektronja van, ezért a 3s-sáv félig telt: a nátrium vezet. A magnéziumnak kettő van, és ezek megtöltenék a sávot. A 3p-sáv azonban átfed a 3s-sel, így mégis akad üres hely, és a magnézium fém.[2] A szilíciumban és a gyémántban az alsó sáv tele van, és a következő csak egy hézag, a tiltott sáv fölött kezdődik.[1]",
+    "fig": "cbands",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids",
+     "https://chemedx.org/JCESoft/jcesoftSubscriber/SolidState2/Slides/Bonding/Notes/Bond10n.htm"
+    ]
+   },
+   {
+    "h": "#germanium&view=cond&level=higher",
+    "en": "The width of the gap decides: 5.5 eV in diamond, 1.1 in silicon, 0.7 in germanium.[1] (1 eV per electron is 96 kJ/mol.) Heat can lift a few electrons over a small gap. In silicon at room temperature it is only about one electron for five million million atoms.[2] That is why silicon conducts so little, and why it conducts much better when warm. A metal does the opposite. Warming brings it no new electrons, but its atoms vibrate more and deflect them more often.[3] This is the surest way to tell the two apart: a metal conducts worse when heated, a semiconductor better.",
+    "hu": "A tiltott sáv szélessége dönt: a gyémántban 5,5 eV, a szilíciumban 1,1, a germániumban 0,7.[1] (Elektrononként 1 eV 96 kJ/mol-nak felel meg.) A kis hézagon a hő néhány elektront át tud emelni. A szilíciumban szobahőmérsékleten ez csak kb. egy elektron ötbillió atomra.[2] Ezért vezet a szilícium olyan rosszul, és ezért vezet melegen sokkal jobban. A fém éppen fordítva viselkedik. A melegítéstől nem lesz több szabad elektronja, az atomjai viszont erősebben rezegnek, és gyakrabban eltérítik őket.[3] Így lehet a kettőt a legbiztosabban megkülönböztetni: melegítve a fém rosszabbul, a félvezető jobban vezet.",
+    "fig": "cheat",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids",
+     "https://pveducation.org/node/1005",
+     "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance"
+    ]
+   },
+   {
+    "h": "#phosphorus&view=cond&level=higher",
+    "en": "There is a far stronger way than heat. Put an atom with five outer electrons, such as phosphorus or arsenic, in the place of a silicon atom: four electrons go into bonds, and the fifth comes loose at room temperature. This is n-type silicon. An atom with three, such as boron or aluminium, leaves a hole into which neighbouring electrons can step, so the hole wanders like a positive charge. This is p-type.[1] One phosphorus atom for a million silicon atoms makes silicon conduct more than a million times better. So the silicon has to be extremely pure first: 99.9999999%.[2] Only then do the added atoms decide.",
+    "hu": "A hőnél sokkal erősebb eszköz is van. Tegyünk egy szilíciumatom helyére öt külső elektronú atomot, például foszfort vagy arzént: négy elektron kötésbe kerül, az ötödik szobahőmérsékleten elszabadul. Ez az n-típusú szilícium. A három külső elektronú atom, például a bór vagy az alumínium, lyukat hagy, amelybe a szomszédos elektronok beléphetnek, így a lyuk úgy vándorol, mint egy pozitív töltés. Ez a p-típusú.[1] Egymillió szilíciumatomra egyetlen foszforatom több mint milliószorosára javítja a vezetést. Ezért a szilíciumnak előbb rendkívül tisztának kell lennie: 99,9999999%-osnak.[2] Csak így döntenek a hozzáadott atomok.",
+    "fig": "doping",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping",
+     "https://reports.wacker.com/2021/annual-report/sustainable-solutions/ultrapure-silicon-for-solar-power.html"
+    ]
+   },
+   {
+    "h": "#boron&view=cond&level=higher",
+    "en": "Now join a p-type and an n-type piece. At the border electrons fall into holes, and a thin layer is left with hardly any charge that can move. Fixed ions remain in it, and their electric field stops the rest.[1] Connect the plus pole to the p side: the layer gets thinner and current flows. Turn the battery round: the layer gets wider and almost nothing flows. This one-way valve is the diode.[1] The charger of your phone uses it to turn alternating current into direct current. With a third piece one gets a transistor, in which a small current switches a large one.[1] A modern chip holds billions of transistors.",
+    "hu": "Illesszünk össze egy p- és egy n-típusú darabot. A határon elektronok esnek a lyukakba, és egy vékony rétegben alig marad mozgékony töltés. Rögzített ionok maradnak benne, és az elektromos terük megállítja a többit.[1] Kösd a telep pozitív pólusát a p oldalra: a réteg elvékonyodik, és folyik az áram. Fordítsd meg a telepet: a réteg kiszélesedik, és szinte semmi sem folyik. Ez az egyirányú szelep a dióda.[1] A telefontöltőd ezzel csinál a váltakozó áramból egyenáramot. Egy harmadik darabbal tranzisztor készíthető, amelyben egy kis áram egy nagyot kapcsol.[1] Egy mai chipen több milliárd tranzisztor van.",
+    "fig": "cjunction",
+    "src": [
+     "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices"
+    ]
+   },
+   {
+    "h": "#gallium&view=cond&level=higher",
+    "en": "The gap also decides what happens to light. A semiconductor absorbs only light whose energy is greater than its gap. For diamond no visible light is enough, so it is colourless. Cadmium sulfide takes away violet and some of the blue, and is yellow. Silicon absorbs all visible light.[1] In a solar cell, the field at the border of the n and p layers drives the electrons that light has set free into the wire.[2] An LED works the other way: current brings electrons and holes together, and the energy leaves as light. Its colour follows from the gap.[3] Blue needed a wide one: gallium nitride, honoured with the Nobel Prize in 2014.[3]",
+    "hu": "A tiltott sáv arról is dönt, mi történik a fénnyel. A félvezető csak azt a fényt nyeli el, amelynek az energiája nagyobb a tiltott sávnál. A gyémánthoz semmilyen látható fény nem elég, ezért színtelen. A kadmium-szulfid elveszi az ibolyát és a kék egy részét, ezért sárga. A szilícium minden látható fényt elnyel.[1] A napelemben az n- és a p-réteg határán lévő tér a vezetékbe hajtja azokat az elektronokat, amelyeket a fény kiszabadított.[2] A LED fordítva működik: az áram összehozza az elektronokat és a lyukakat, és az energia fényként távozik. A színe a tiltott sávból következik.[3] A kékhez széles kellett: a gallium-nitridé, amelyért 2014-ben Nobel-díj járt.[3]",
+    "fig": "cgap",
+    "src": [
+     "https://www.webexhibits.org/causesofcolor/10.html",
+     "https://energyresearch.ucf.edu/?p=2780",
+     "https://www.scientificamerican.com/article/physics-nobel-honors-energy-saving-lightbulbs/"
+    ]
+   },
+   {
+    "h": "#mercury&view=cond&level=higher",
+    "en": "Mercury is one of the poorer conductors among the metals. In 1911 Heike Kamerlingh Onnes cooled it with liquid helium. At 4.2 K, which is −269 °C, its resistance suddenly vanished.[1] This is superconductivity: in a ring of such a metal a current keeps flowing without a battery. Lead, tin and many other metals do the same in great cold. Copper, silver and gold, the best conductors at room temperature, have not been seen to do so.[2] The picture of single electrons cannot explain it; below this temperature electrons move in pairs. So “how well does it conduct?” always needs a second question: how pure is it, and how warm?",
+    "hu": "A higany a fémek között a gyengébb vezetők közé tartozik. 1911-ben Heike Kamerlingh Onnes folyékony héliummal hűtötte le. 4,2 K-en, azaz −269 °C-on az ellenállása hirtelen eltűnt.[1] Ez a szupravezetés: egy ilyen fémből készült gyűrűben az áram telep nélkül is tovább folyik. Az ólom, az ón és sok más fém is így viselkedik nagy hidegben. A réznél, az ezüstnél és az aranynál, a szobahőmérsékleten legjobb vezetőknél viszont ezt nem figyelték meg.[2] Az egyes elektronok képe nem ad rá magyarázatot; e hőmérséklet alatt az elektronok párokban mozognak. A „mennyire vezet jól?” kérdéshez tehát mindig tartozik egy másik: mennyire tiszta, és milyen meleg?",
+    "src": [
+     "https://www.aps.org/apsnews/2007/04/this-month-in-physics-history",
+     "https://openstax.org/books/university-physics-volume-2/pages/9-6-superconductors"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Magnesium has a filled 3s subshell. Why does it still conduct electricity?",
+     "hu": "A magnézium 3s-alhéja betöltött. Miért vezeti mégis az áramot?"
+    },
+    "a": {
+     "en": "In the crystal its 3s and 3p bands overlap, so there are empty places directly above the highest electrons.",
+     "hu": "A kristályban a 3s- és a 3p-sáv átfed, ezért közvetlenül a legfelső elektronok fölött vannak üres helyek."
+    }
+   },
+   {
+    "q": {
+     "en": "Two grey, shiny pieces lie before you, one a metal, one a semiconductor. How can you tell them apart with a battery, an ammeter and a warm place?",
+     "hu": "Két szürke, fényes darab van előtted, az egyik fém, a másik félvezető. Hogyan különbözteted meg őket egy teleppel, egy árammérővel és egy meleg hellyel?"
+    },
+    "a": {
+     "en": "Measure the current cold and warm. In the metal it falls a little on warming, in the semiconductor it grows strongly.",
+     "hu": "Mérd meg az áramot hidegen és melegen. A fémben melegítve kissé csökken, a félvezetőben erősen nő."
+    }
+   },
+   {
+    "q": {
+     "en": "Which would make silicon p-type: arsenic, gallium or germanium?",
+     "hu": "Melyik tenné p-típusúvá a szilíciumot: az arzén, a gallium vagy a germánium?"
+    },
+    "a": {
+     "en": "Gallium: it has three outer electrons, so it leaves a hole. Arsenic gives n-type silicon; germanium has four, like silicon, and gives neither electrons nor holes.",
+     "hu": "A gallium: három külső elektronja van, ezért lyukat hagy. Az arzéntól n-típusú lesz; a germániumnak négy van, mint a szilíciumnak, ezért sem elektront, sem lyukat nem ad."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can pure silicon not give blue light, however strong the current is?",
+     "hu": "Miért nem adhat a tiszta szilícium kék fényt, akármilyen erős az áram?"
+    },
+    "a": {
+     "en": "When an electron falls into a hole, about the energy of the gap is set free. In silicon this is 1.1 eV, infrared; blue light needs more than 2.5 eV.",
+     "hu": "Amikor egy elektron egy lyukba esik, nagyjából a tiltott sávnak megfelelő energia szabadul fel. A szilíciumban ez 1,1 eV, vagyis infravörös; a kék fényhez több mint 2,5 eV kell."
     }
    }
   ]

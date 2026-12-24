@@ -407,8 +407,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=5546a7f0"></script>
-<script src="about.js?v=b86c0fd1"></script>
+<script src="hu.js?v=ec7ec01c"></script>
+<script src="about.js?v=4b132c70"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -427,9 +427,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="tourmap.js?v=e02f913c"></script>
-<script src="tours.js?v=e26798a1"></script>
-<script src="tourfigs.js?v=36b9b0aa"></script>
+<script src="tourmap.js?v=96a64dcd"></script>
+<script src="tours.js?v=bc4c67ee"></script>
+<script src="tourfigs.js?v=a8176570"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -2102,7 +2102,7 @@ function tourDraw(){
   const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
   const x=`<span class="tx"><button class="sm grip" id="tourG" aria-label="${tr('Move the card')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button>${tour[0]>=0?`<button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
   if(tour[0]<0){const LV=LVN,grp=v=>{const I=T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v); // tours of one thread stand together under its name
-      return[...new Set(I.map(([t])=>t.th||''))].map(h=>`${h?`<h4>${tr(h)}</h4>`:''}<ul class="tl">${I.filter(([t])=>(t.th||'')===h).map(([t,i])=>`<li><button class="sm" data-t="${i}">${TM.done(i)?`<b aria-label="${tr('done')}">✓</b> `:''}${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('')}</ul>`).join('')};
+      return[...new Set(I.map(([t])=>t.th||''))].map(h=>`${h?`<h4>${tr(h)}</h4>`:''}${h==='Families of elements'?`<p class="tn">${tr('In any order: each of these tours stands on its own.')}</p>`:''}<ul class="tl">${I.filter(([t])=>(t.th||'')===h).map(([t,i])=>`<li><button class="sm" data-t="${i}">${TM.done(i)?`<b aria-label="${tr('done')}">✓</b> `:''}${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('')}</ul>`).join('')};
     c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p><button type="button" class="sm mapb" id="tourMap">${tr('Map of the tours')}</button>
     <h3>${tr(LV[level-1])}</h3>${grp(level)}${[1,2,3,4].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary>${grp(v)}</details>`).join('')}`}
   else{const t=T[tour[0]],n=t.steps.length,s=tour[1],last=s===n;
