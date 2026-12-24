@@ -891,7 +891,8 @@ def test_the_map_opens_shows_the_way_and_remembers(open_page):
     assert page.evaluate("localStorage.getItem('pt-tours')") == '["join"]' and page.locator('.tkn.done').count() == 1
     page.click('.tkn[data-n=read]')
     page.click('#tmG')
-    assert not page.query_selector('#tmap') and 'Hogyan olvasd' in page.inner_text('#tourH')
+    page.wait_for_selector('#tmap', state='detached')  # the window leaves a moment after it is closed
+    assert 'Hogyan olvasd' in page.inner_text('#tourH')
     # a tour read to its end counts as done
     n = page.evaluate('TOURS[0].steps.length')
     page.evaluate(f'tourGo(0,{n})')
@@ -899,7 +900,8 @@ def test_the_map_opens_shows_the_way_and_remembers(open_page):
     page.click('#tourMap')
     assert page.get_attribute('.tkn[data-n=read]', 'aria-pressed') == 'true'
     page.keyboard.press('Escape')
-    assert not page.query_selector('#tmap') and page.evaluate("document.activeElement.id") == 'tourMap'
+    page.wait_for_selector('#tmap', state='detached')  # the window leaves a moment after it is closed
+    assert page.evaluate("document.activeElement.id") == 'tourMap'
 
 
 def test_the_map_on_a_phone_is_a_list(open_page):
