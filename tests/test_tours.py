@@ -794,3 +794,39 @@ def test_the_figures_of_the_starter_tours_on_substances_and_reactions(open_page)
         assert v in label(), v
     page.click('[data-fk=solid]')
     assert 'CO₂' not in label() and 'O₂ 1.6' not in label()
+
+
+def test_the_figures_of_the_first_starter_tours(open_page):
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig===f));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    show = lambda f: (page.evaluate(go, f), page.wait_for_timeout(300))
+    dots = lambda c: page.locator(f'#tourF circle[fill="{c}"]').count()
+    show('states')
+    assert 'Solid' in label() and page.locator('#tourF circle').count() == 35
+    show('isotopes')
+    assert dots('#ff9d8f') == 18 and dots('#c3c8d0') == 6 + 7 + 8
+    assert 'carbon-14: 6 protons, 8 neutrons, only a trace, radioactive' in label()
+    # as many electrons are drawn as are counted, and none is lost on the way
+    show('giving')
+    assert (dots('#1d4ed8'), dots('#b45309')) == (11, 17) and 'Na: 11 protons, 11 electrons' in label()
+    page.click('[data-fk=after]')
+    assert (dots('#1d4ed8'), dots('#b45309')) == (11, 17)
+    assert 'Na⁺: 11 protons, 10 electrons' in label() and 'Cl⁻: 17 protons, 18 electrons' in label()
+    show('sharing')
+    assert page.locator('#tourF circle[fill="#1d4ed8"][stroke="#fff"]').count() == 2 and page.locator('#tourF circle[fill="#b45309"][stroke="#fff"]').count() == 8
+    show('pooling')
+    for k in ('rest', 'bent'):
+        page.click(f'[data-fk={k}]')
+        ions, free = (page.evaluate("c=>[...document.querySelectorAll(`#tourF circle[fill='${c}']`)].map(e=>[+e.getAttribute('cx'),+e.getAttribute('cy')])", c) for c in ('#f0a868', '#1d4ed8'))
+        assert len(ions) == len(free) == 18
+        assert min(((a - c) ** 2 + (b - d) ** 2) ** .5 for a, b in ions for c, d in free) > 15, k
+    show('hundred')
+    kg = {k: int(v) for k, v in re.findall(r'(\w+) (\d+)', label().split('100 atoms')[0].split(':')[1])}
+    atoms = {k: int(v) for k, v in re.findall(r'(\w+) (\d+)', label().split('100 atoms')[1])}
+    assert sum(kg.values()) == sum(atoms.values()) == 100
+    m = page.evaluate("Object.fromEntries([['oxygen','O'],['carbon','C'],['hydrogen','H'],['nitrogen','N']].map(([n,s])=>[n,parseFloat(TEST.E.find(e=>e.s===s).mass)]))")
+    n = {k: kg[k] / m[k] for k in m}
+    for k in m:
+        assert abs(100 * n[k] / sum(n.values()) - atoms[k]) < 0.8, k
+    assert f"about {atoms['hydrogen']} of every 100 atoms" in page.inner_text('#tour')

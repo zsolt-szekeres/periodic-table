@@ -446,5 +446,65 @@ function masses(){
   {opts:[['solid',tr('solids only'),'',!all],['all',tr('with the gases'),'',all]],set:k=>{wgh=k},note:tr(all?'Blue: solid, orange: gas. Before and after, the bars are equally long.':'Without the gases one solid seems to gain mass and the other to lose it.')+' '+tr('Calculated masses, rounded.'),
    alt:MS.map(([n,a,b])=>{const t=P=>P.filter(x=>all||!x[2]).map(([f,m])=>f+' '+g(m)).join(' + ');return`${tr(n)}. ${tr('before')}: ${t(a)}; ${tr('after')}: ${t(b)}.`}).join(' ')+' '+tr(all?'With the gases the total is the same before and after.':'Without the gases one solid seems to gain mass and the other to lose it.')});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses};
+// ----- the first Starter tours: states of matter, isotopes of carbon, the three ways of joining, and a body counted out in grams and in atoms
+const LQ=[[57,92],[94,92],[76,92],[10,74],[85,76],[94,60],[45,63],[43,81],[10,55],[28,92],[61,74],[74,61],[59,51],[10,92],[28,71]];
+const BL='#8fc1ff',EA='#1d4ed8',EB='#b45309',dot=(x,y,c,r=4)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1"/>`,pol=(x,y,r,g)=>[x+r*Math.cos(g*Math.PI/180),y+r*Math.sin(g*Math.PI/180)];
+const wt='font-weight:800',ttl=(x,y,t,z=13)=>`<text x="${x}" y="${y}" text-anchor="middle" class="k" style="${wt};font-size:${z}px">${t}</text>`,sub=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" class="k">${t}</text>`;
+function states(){
+  const a=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="${BL}" stroke="#0006"/>`,G=[[18,20,-1,-.6],[84,16,.5,-.9],[62,50,1,-.3],[18,84,-.8,.7],[86,86,.6,.8]];
+  const S=[0,1,2].flatMap(r=>[0,1,2,3,4].map(c=>[15+c*18.5,91-r*18.5]));
+  const g=G.map(([x,y,u,v])=>[14,19,24].map((d,i)=>{const l=Math.hypot(u,v),p=x-u/l*d,q=y-v/l*d,k=5-i;return`<path d="M${f1(p-v/l*k)} ${f1(q+u/l*k)}L${f1(p+v/l*k)} ${f1(q-u/l*k)}" stroke="#7d8896" stroke-width="1.6" stroke-linecap="round"/>`}).join('')+a(x,y)).join('');
+  const box=(x,c,n,t)=>`<g transform="translate(${x} 4)"><path d="M0 0V102H104V0" fill="#eef3f8" stroke="var(--mute)" stroke-width="2"/>${c}</g>${ttl(x+52,126,tr(n))}${sub(x+52,143,tr(t))}`;
+  return out(`viewBox="0 0 354 150" aria-hidden="true" focusable="false">${box(5,S.map(p=>a(...p)).join(''),'solid','in their places')}${box(125,LQ.map(p=>a(...p)).join(''),'liquid','sliding past')}${box(245,g,'gas','flying apart')}`,
+  {note:tr('In a real gas the atoms are much farther apart than drawn here.'),
+   alt:tr('Atoms in three vessels. Solid: in neat rows, touching. Liquid: close together but without order. Gas: a few atoms far apart, each flying its own way.')});
+}
+function isotopes(){
+  const K=[[12,'about 99 in 100','stable'],[13,'about 1 in 100','stable'],[14,'only a trace','radioactive']],pr=[1,7,8,9,10,11];
+  const nuc=(cx,n)=>Array.from({length:n},(_,i)=>{const r=8.6*Math.sqrt(i+.4),t=i*2.39996;return[cx+r*Math.cos(t),44+r*Math.sin(t),pr.includes(i)]}).reverse().map(([x,y,p])=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="8.6" fill="${p?'#ff9d8f':'#c3c8d0'}" stroke="#0007"/>${p?`<path d="M${f1(x-4)} ${f1(y)}h8M${f1(x)} ${f1(y-4)}v8" stroke="#111" stroke-width="1.8"/>`:''}`).join('');
+  return out(`viewBox="0 0 354 196" aria-hidden="true" focusable="false">${K.map(([a,sh,st],i)=>{const x=59+i*118;return nuc(x,a)+ttl(x,104,tr('carbon-{0}',a),14)+sub(x,124,tr('{0} protons',6))+`<text x="${x}" y="141" text-anchor="middle" class="k" style="${wt}">${tr('{0} neutrons',a-6)}</text>`+sub(x,164,tr(sh))+sub(x,181,tr(st))}).join('')}`,
+  {note:tr('Red with a plus: proton; grey: neutron. Only the nucleus is drawn.'),
+   alt:tr('The nuclei of three isotopes of carbon.')+' '+K.map(([a,sh,st])=>`${tr('carbon-{0}',a)}: ${tr('{0} protons',6)}, ${tr('{0} neutrons',a-6)}, ${tr(sh)}, ${tr(st)}`).join('; ')+'.'});
+}
+let gav='before',pul='rest';
+function giving(){
+  const b=gav==='before',ring=(x,r,d)=>`<circle cx="${x}" cy="66" r="${r}" fill="none" stroke="var(--mute)" stroke-width="1.4"${d?' stroke-dasharray="3 4" opacity=".6"':''}/>`,els=(x,r,n,c,o=0,s=360/n)=>Array.from({length:n},(_,i)=>dot(...pol(x,66,r,o+i*s),c)).join('');
+  const at=(x,t,c)=>`<circle cx="${x}" cy="66" r="15" fill="${c}" stroke="#0006"/><text x="${x}" y="70.5" text-anchor="middle" style="${wt};fill:#111">${t}</text>`;
+  const L=84,R=262,na=b?'Na':'Na⁺',cl=b?'Cl':'Cl⁻',ne=n=>tr('{0} electrons',n),np=n=>tr('{0} protons',n);
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false">${ring(L,25)}${ring(L,41)}${ring(L,58,!b)}${ring(R,25)}${ring(R,41)}${ring(R,58)}${at(L,na,AC.Na)}${at(R,cl,AC.Cl)}
+  ${els(L,25,2,EA,90)}${els(L,41,8,EA,22.5)}${b?dot(...pol(L,66,58,0),EA,5):''}${els(R,25,2,EB,90)}${els(R,41,8,EB,22.5)}${els(R,58,7,EB,225,45)}${b?`<circle cx="${R-58}" cy="66" r="5" fill="var(--panel)" stroke="${EB}" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>`:dot(...pol(R,66,58,180),EA,5)}
+  <path d="M${b?'152':'150'} 66H188" stroke="var(--ink)" stroke-width="2.4"${b?'':' opacity=".3"'}/><path d="M198 66l-11 -6v12Z" fill="var(--ink)"${b?'':' opacity=".3"'}/>
+  ${sub(L,146,np(11))}${`<text x="${L}" y="163" text-anchor="middle" class="k" style="${wt}">${ne(b?11:10)}</text>`}${sub(R,146,np(17))}${`<text x="${R}" y="163" text-anchor="middle" class="k" style="${wt}">${ne(b?17:18)}</text>`}`,
+  {opts:[['before',tr('before'),'',b],['after',tr('after'),'',!b]],set:k=>{gav=k},
+   note:tr(b?'Sodium has a single electron in its outer shell; chlorine has one free place.':'The electron has moved over. Sodium is left with one electron too few, chlorine has one too many: two ions.')+' '+tr('Sketch: electrons do not really sit on rings.'),
+   alt:`${na}: ${np(11)}, ${ne(b?11:10)}. ${cl}: ${np(17)}, ${ne(b?17:18)}. `+tr(b?'Sodium has a single electron in its outer shell; chlorine has one free place.':'The electron has moved over. Sodium is left with one electron too few, chlorine has one too many: two ions.')});
+}
+function sharing(){
+  const X=177,Y=64,H=[37.75,142.25].map(g=>[g,...pol(X,Y,58,g)]),pair=(g,c,d)=>{const[x,y]=pol(X,Y,42,g),u=Math.cos((g+90)*Math.PI/180)*6,v=Math.sin((g+90)*Math.PI/180)*6;return dot(x-u,y-v,c,4.6)+dot(x+u,y+v,d,4.6)};
+  return out(`viewBox="0 0 354 142" aria-hidden="true" focusable="false">${H.map(([,x,y])=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="27" fill="${EA}" fill-opacity=".12" stroke="var(--mute)" stroke-width="1.4"/>`).join('')}<circle cx="${X}" cy="${Y}" r="50" fill="${EB}" fill-opacity=".12" stroke="var(--mute)" stroke-width="1.4"/><circle cx="${X}" cy="${Y}" r="25" fill="none" stroke="var(--mute)" stroke-width="1.4"/>
+  <circle cx="${X}" cy="${Y}" r="14" fill="${AC.O}" stroke="#0006"/><text x="${X}" y="${Y+4.5}" text-anchor="middle" style="${wt};fill:#111">O</text>${dot(X-25,Y,EB)}${dot(X+25,Y,EB)}
+  ${H.map(([,x,y])=>`<circle cx="${f1(x+(x>X?5:-5))}" cy="${f1(y+4)}" r="10" fill="${AC.H}" stroke="#0006"/><text x="${f1(x+(x>X?5:-5))}" y="${f1(y+8)}" text-anchor="middle" style="${wt};font-size:11px;fill:#111">H</text>`).join('')}
+  ${pair(-52,EB,EB)}${pair(-128,EB,EB)}${pair(37.75,EA,EB)}${pair(142.25,EB,EA)}
+  <text x="4" y="22" class="k"><tspan style="${wt}">O</tspan>: 6 + 2 = 8</text><text x="350" y="22" text-anchor="end" class="k"><tspan style="${wt}">H</tspan>: 1 + 1 = 2</text>`,
+  {note:tr('Brown: electrons from oxygen, blue: from hydrogen. The pairs in the overlap count for both atoms.')+' '+tr('Sketch: electrons do not really sit on rings.'),
+   alt:tr('A water molecule. The outer shell of oxygen overlaps with the shells of two hydrogen atoms; in each overlap lies one electron from oxygen and one from hydrogen. Oxygen counts eight outer electrons, each hydrogen two.')});
+}
+function pooling(){
+  const s=pul==='bent',X=(r,c)=>54+c*41+(r?0:s?41:0),Y=r=>30+r*41,I=[0,1,2].flatMap(r=>[0,1,2,3,4,5].map(c=>[X(r,c),Y(r)])),J=[[2,-6],[-5,3],[4,5],[-3,-5],[6,0],[-6,-2],[1,6],[5,-4],[-4,6],[3,1]];
+  const E=[...[0,1,2,3,4].flatMap(c=>[[75+c*41+(s?41:0),30],[75+c*41,112]]),...[0,1,2,3].flatMap(c=>[[75+c*41+(s?41:0),51],[75+c*41+20,91]])].map(([x,y],i)=>dot(x+J[i%10][0]*.35,y+J[i%10][1]*(i<10?1.6:.5),EA,4));
+  return out(`viewBox="0 0 354 146" aria-hidden="true" focusable="false"><path d="M${s?72:31} 8H${s?322:281}V51H281V135H31V51H${s?72:31}Z" fill="#fde9b8" stroke="#c79a3a"/>${I.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" fill="#f0a868" stroke="#0006"/><path d="M${x-5} ${y}h10M${x} ${y-5}v10" stroke="#111" stroke-width="2"/>`).join('')}${E.join('')}${s?`<path d="M20 30H50" stroke="var(--ink)" stroke-width="3"/><path d="M62 30l-13 -7v14Z" fill="var(--ink)"/>`:''}`,
+  {opts:[['rest',tr('at rest'),'',!s],['bent',tr('pushed'),'',s]],set:k=>{pul=k},
+   note:tr(s?'A layer of atoms has slid one place over. The electrons are still all around, so the piece holds together.':'Orange: the atoms without their outer electrons, so positive. Blue: the shared electrons, which move freely among them.')+' '+tr('Sketch.'),
+   alt:tr('Three rows of positively charged metal atoms with small free electrons between them.')+' '+tr(s?'A layer of atoms has slid one place over. The electrons are still all around, so the piece holds together.':'Orange: the atoms without their outer electrons, so positive. Blue: the shared electrons, which move freely among them.')});
+}
+// of 100 grams and of 100 atoms of the body; the atoms follow from the masses and the atomic masses, rounded
+const BH=[['100 grams',[['O',65],['C',18],['H',10],['N',3],['+',4]]],['100 atoms',[['H',63],['O',26],['C',10],['N',1]]]],BC={O:'#ff9d8f',C:'#8b929d',H:'#f4f6f8',N:'#a9c6ff','+':'#d5b8f5'};
+function hundred(){
+  const nm=k=>tr({O:'oxygen',C:'carbon',H:'hydrogen',N:'nitrogen','+':'all others'}[k]);
+  const grid=(x,[t,L],sq)=>{const A=L.flatMap(([k,n])=>Array(n).fill(k));return ttl(x+62,13,tr(t))+A.map((k,i)=>{const X=x+i%10*12.4,Y=20+Math.floor(i/10)*10.6;return sq?`<rect x="${f1(X+.7)}" y="${f1(Y+.5)}" width="11" height="9.4" rx="2" fill="${BC[k]}" stroke="#0006"/>`:`<circle cx="${f1(X+6.2)}" cy="${f1(Y+5.2)}" r="4.8" fill="${BC[k]}" stroke="#0006"/>`}).join('')+L.map(([k,n],i)=>`<rect x="${x+2}" y="${132+i*15}" width="11" height="11" rx="${sq?2:5.5}" fill="${BC[k]}" stroke="#0006"/><text x="${x+20}" y="${142+i*15}" class="k">${nm(k)} <tspan style="${wt}">${n}</tspan></text>`).join('')};
+  return out(`viewBox="0 0 354 208" aria-hidden="true" focusable="false">${grid(30,BH[0],true)}${grid(206,BH[1],false)}`,
+  {note:tr('The same body twice: a square is one gram, a circle one atom. All other elements make up less than one atom in a hundred.'),
+   alt:BH.map(([t,L])=>tr(t)+': '+L.map(([k,n])=>nm(k)+' '+n).join(', ')).join('; ')+'.'});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

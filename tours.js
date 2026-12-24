@@ -85,7 +85,8 @@ window.TOURS=[
     "src": [
      "https://edu.rsc.org/download?ac=542882",
      "https://web.chemteam.info/Matter/StandardStates-Elements.html"
-    ]
+    ],
+    "fig": "states"
    },
    {
     "h": "#view=state&t=303",
@@ -207,7 +208,8 @@ window.TOURS=[
     "hu": "A protonok száma dönti el, melyik elemről van szó: hat proton mindig szén, hét mindig nitrogén. A neutronok száma eltérhet. A legtöbb szénatomban hat van, néhányban hét vagy nyolc: ezeket a változatokat izotópoknak hívjuk.[1] Egyes izotópok maguktól elbomlanak, és sugárzást bocsátanak ki: ezek radioaktívak. Ez a nézet azt mutatja, milyen nehezek az atomok.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
-    ]
+    ],
+    "fig": "isotopes"
    },
    {
     "h": "#sodium&view=cat",
@@ -303,7 +305,8 @@ window.TOURS=[
     "sec": "atom",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
-    ]
+    ],
+    "fig": "giving"
    },
    {
     "h": "#chlorine&view=photo",
@@ -320,7 +323,8 @@ window.TOURS=[
     "sec": "atom",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
-    ]
+    ],
+    "fig": "sharing"
    },
    {
     "h": "#hydrogen&view=cat",
@@ -338,7 +342,8 @@ window.TOURS=[
     "hu": "Közössé tenni. Egy darab fémben minden atom kissé elengedi a külső elektronjait. Ezek az egész darabban szabadon mozognak, minden atomhoz tartoznak, és ez tartja össze a fémet.[1] Ezért vezetik a fémek az áramot, és ezért hajlítható sok közülük törés nélkül: az atomok elcsúszhatnak egymáson, és az elektronjaik közösek maradnak.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
-    ]
+    ],
+    "fig": "pooling"
    },
    {
     "h": "#view=en",
@@ -824,11 +829,12 @@ window.TOURS=[
    },
    {
     "h": "#hydrogen&view=life",
-    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 62 of every 100 atoms in you are hydrogen, although it is only about a tenth of your mass.[1] Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
-    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 62 hidrogén, pedig a tömegednek csak kb. a tizede.[1] A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog.",
+    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 63 of every 100 atoms in you are hydrogen, although it is only about a tenth of your mass.[1] Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
+    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 63 hidrogén, pedig a tömegednek csak kb. a tizede.[1] A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog.",
     "src": [
      "https://en.wikipedia.org/wiki/Composition_of_the_human_body"
-    ]
+    ],
+    "fig": "hundred"
    },
    {
     "h": "#calcium&view=life",

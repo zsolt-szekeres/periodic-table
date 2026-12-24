@@ -395,8 +395,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=5e9f1c60"></script>
-<script src="about.js?v=25ce4337"></script>
+<script src="hu.js?v=b4a278e1"></script>
+<script src="about.js?v=8082e074"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -415,8 +415,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="tours.js?v=676ff2c0"></script>
-<script src="tourfigs.js?v=bf6d8832"></script>
+<script src="tours.js?v=653ef010"></script>
+<script src="tourfigs.js?v=acf2b807"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -1890,7 +1890,7 @@ function goHome(){
 }
 $('home').addEventListener('click',goHome);
 if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
-window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace()}});
+window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace();tourClear()}});
 // printing and SVG export: presets set classes on body only while the print dialog is open
 const prOpts=()=>{const k=document.querySelector('input[name="prk"]:checked').value,b=k==='blank';return{k,noS:b&&$('prS').checked,noV:b&&$('prV').checked,noZ:b&&$('prZ').checked}};
 const prTitle=o=>o.k==='blank'?`${tr('Periodic table')} — ${tr('Name')}: ______________________`:`${tr('Periodic table')} — ${modeName()}`;
@@ -2042,6 +2042,11 @@ function tourPlace(){
   put(best[1],best[2]);
 }
 addEventListener('resize',tourPlace);
+// on a phone the card takes most of the window: after a step the page scrolls until the chosen tile stands above it
+function tourClear(){
+  const c=$('tour'),t=sel&&tiles[sel-1];if(!t||c.hidden||tourPos||!matchMedia('(max-width:700px)').matches)return;
+  const a=t.getBoundingClientRect(),b=c.getBoundingClientRect();if(a.width&&a.bottom>b.top-4&&a.top<b.bottom&&b.top>a.height+12)scrollBy(0,a.bottom-b.top+10);
+}
 // drag the card by its grip or its top line; arrow keys on the grip move it too
 {const c=$('tour'),grab=t=>t.closest('#tourG')||(t.closest('#tour>p.tn')&&!t.closest('button'));
  c.addEventListener('pointerdown',ev=>{if(!grab(ev.target))return;ev.preventDefault();const b=c.getBoundingClientRect(),dx=ev.clientX-b.left,dy=ev.clientY-b.top;
@@ -2114,7 +2119,7 @@ function tourGo(i,s){
   clearTimeout(syncT); // a pending address update must not overwrite the step's address
   const f=figOf(t.steps[s]),v=figV(f),g=figG;figG=v&&f.grp?{s:f.grp,v:f.opts.map(o=>o[4])}:null;
   if(s===t.steps.length&&g)paint();
-  if(s<t.steps.length){const h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop()}else location.hash=h}
+  if(s<t.steps.length){const h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop();setTimeout(tourClear)}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
   setTimeout(()=>tourFocus(st&&st.sec),st&&st.sec?(st.act?750:520):60);
