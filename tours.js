@@ -2531,6 +2531,139 @@ window.TOURS=[
   ]
  },
  {
+  "id": "whyreact",
+  "lv": 2,
+  "th": "Reactions",
+  "en": "Why do reactions happen?",
+  "hu": "Miért mennek végbe a reakciók?",
+  "pre": [
+   "What happens in a chemical reaction?",
+   "Chemical bonds",
+   "How much is a mole?"
+  ],
+  "steps": [
+   {
+    "h": "#potassium&view=redox&level=core",
+    "en": "Drop potassium into water and it bursts into flame at once. Gold can lie in the sea for centuries and stays gold. Paper lies in air for years, but one match is enough and it burns. Why do some reactions happen by themselves, others only after a push, and others not at all? There are two questions hidden here, and they are easily confused. The first: in which direction does a change run by itself? The second: how fast does it go? This tour takes them one at a time. It begins with an idea that seems obvious and turns out to be only half the truth: that reactions happen because they give off energy.",
+    "hu": "Ha kálium kerül a vízbe, azonnal lángra lobban. Az arany évszázadokig heverhet a tengerben, és arany marad. A papír évekig áll a levegőn, de egyetlen gyufától lángra kap. Miért megy végbe az egyik reakció magától, a másik csak egy lökés után, a harmadik pedig sehogy? Két kérdés rejtőzik itt, és könnyű összekeverni őket. Az első: melyik irányba megy magától egy változás? A második: milyen gyorsan? Ez a túra egyenként veszi sorra őket. Egy kézenfekvőnek tűnő gondolattal kezdi, amelyről kiderül, hogy csak a fele igaz: hogy a reakciók azért mennek végbe, mert energiát adnak le."
+   },
+   {
+    "h": "#chlorine&view=en&level=core",
+    "en": "Where does the energy come from? Take H₂ + Cl₂ → 2 HCl. First bonds have to be broken, and that costs energy: 436 kJ for one mole of H–H, 243 for Cl–Cl, together 679. Then two moles of H–Cl bonds form, and each gives back 432 kJ, together 864.[1] More comes back than was spent, so 185 kJ are left over and go off as heat. Note that breaking a bond never gives energy. A reaction gives off heat when the new bonds are stronger than the old ones.",
+    "hu": "Honnan jön az energia? Nézd ezt: H₂ + Cl₂ → 2 HCl. Előbb kötéseknek kell felszakadniuk, és ez energiába kerül: egy mól H–H kötés 436 kJ, a Cl–Cl 243, együtt 679. Aztán két mól H–Cl kötés jön létre, és mindegyik 432 kJ-t ad vissza, együtt 864-et.[1] Több jön vissza, mint amennyibe került, így 185 kJ marad, és hőként távozik. Jegyezd meg: egy kötés felszakítása soha nem ad energiát. Egy reakció akkor ad le hőt, ha az új kötések erősebbek a régieknél.",
+    "fig": "wbonds",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=cat&level=core",
+    "en": "Then why do hydrogen and chlorine, or paper and air, not react at once? Because the old bonds have to loosen before the new ones can pay for it. Molecules must collide, in the right position and hard enough. The least energy this takes is the activation energy: a hill between the starting substances and the products.[1] A flame helps the first molecules over the hill, and the heat they give off helps the next ones. A catalyst opens another path with a lower hill; the start and the end stay where they are.[2] The hill decides how fast a reaction runs, not whether it leads downhill.",
+    "hu": "Akkor miért nem reagál azonnal a hidrogén a klórral vagy a papír a levegővel? Mert előbb a régi kötéseknek fel kell lazulniuk. A molekuláknak ütközniük kell, megfelelő helyzetben és elég erősen. Az ehhez szükséges legkisebb energia az aktiválási energia: egy domb a kiindulási anyagok és a termékek között.[1] A láng az első molekulákat segíti át a dombon, az általuk leadott hő pedig a következőket. A katalizátor másik utat nyit, alacsonyabb dombbal; a kezdet és a vég ott marad, ahol volt.[2] A domb a sebességet dönti el, nem az irányt.",
+    "fig": "whill",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+     "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=cat&level=core",
+    "en": "Now the surprise. An instant cold pack holds water and a salt, often ammonium nitrate, NH₄NO₃. Press it, the salt dissolves by itself, and the pack gets ice cold: down to −11 °C.[1] The process takes energy from its surroundings, it runs uphill, and still nobody has to drive it. Ice melting in a warm room does the same, and so does water that evaporates from your skin. So giving off energy cannot be the only thing that counts. What do these three have in common? In each, particles that were held close together end up freer to move about. (Ammonium nitrate can explode when heated; leave cold packs closed.)",
+    "hu": "Most jön a meglepetés. Az instant hűtőtasakban víz van és egy só, gyakran ammónium-nitrát, NH₄NO₃. Ha megnyomod, a só magától feloldódik, és a tasak jéghideg lesz: akár −11 °C-os.[1] A folyamat a környezetétől vesz el energiát, vagyis felfelé halad, és mégsem kell senkinek hajtania. Ugyanezt teszi a meleg szobában olvadó jég, és a víz is, amely a bőrödről párolog. Nem lehet tehát az energia leadása az egyetlen, ami számít. Mi közös ebben a háromban? Mindegyikben olyan részecskék, amelyek szorosan össze voltak kötve, a végén szabadabban mozognak. (Az ammónium-nitrát hevítve felrobbanhat; a tasakot ne bontsd fel.)",
+    "src": [
+     "https://chemed.chem.purdue.edu/genchem/demosheets/21.3.html"
+    ]
+   },
+   {
+    "h": "#neon&view=state&t=298&level=core",
+    "en": "Let a gas out of a bottle and it spreads through the room. It never gathers in the bottle again by itself. No force pushes it apart; it is a matter of counting. In the figure ten particles fly about in two halves of a box. Each can be left or right, which makes 2¹⁰ = 1024 arrangements, and in just one of them all ten are on the left. With four particles this happens fairly often, with ten seldom, and with a mole of them never. Spread-out states win because there are so many more of them.[1] The measure for this is called entropy: the more arrangements, the greater the entropy. Gases have much more of it than solids.[1]",
+    "hu": "Engedj ki egy gázt a palackból, és szétterjed a szobában. Magától soha nem gyűlik vissza a palackba. Nem erő hajtja szét, ez számolás kérdése. Az ábrán tíz részecske repül egy doboz két felében. Mindegyik lehet balra vagy jobbra, ez 2¹⁰ = 1024 elrendezés, és ezek közül egyetlenegyben van mind a tíz a bal oldalon. Négy részecskével ez elég gyakran előfordul, tízzel ritkán, egy mólnyival soha. A szétterjedt állapotok azért győznek, mert sokkal több van belőlük.[1] Ennek a mértéke az entrópia: minél többféle elrendezés, annál nagyobb az entrópia. A gázoké sokkal nagyobb, mint a szilárd anyagoké.[1]",
+    "fig": "wspread",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/16-2-entropy"
+    ]
+   },
+   {
+    "h": "#calcium&view=oxa&level=core",
+    "en": "Heat given off spreads too: it makes the particles of the surroundings move more, so their entropy grows. The rule is that a change runs by itself if the entropy of the substances and the surroundings together grows.[1] Take limestone, CaCO₃ → CaO + CO₂. The gas that forms adds entropy, but the reaction draws heat out of the surroundings, and that takes entropy away. The same heat counts for less in hot surroundings. At 25 °C the loss wins, and mountains of limestone stand firm. Above roughly 840 °C the gain wins, and the stone falls apart into quicklime.[2]",
+    "hu": "A leadott hő is szétterjed: a környezet részecskéi élénkebben mozognak tőle, így az ő entrópiájuk nő. A szabály: egy változás akkor megy magától, ha az anyagok és a környezet entrópiája együttvéve nő.[1] Nézd a mészkövet: CaCO₃ → CaO + CO₂. A keletkező gáz növeli az entrópiát, a reakció viszont hőt von el a környezettől, és ez csökkenti. Ugyanannyi hő forró környezetben kevesebbet számít. 25 °C-on a veszteség győz, és a mészkőhegyek szilárdan állnak. Nagyjából 840 °C fölött a nyereség győz, és a kő égetett mészre és gázra esik szét.[2]",
+    "fig": "wlime",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics",
+     "https://www2.chem.wisc.edu/deptfiles/genchem/netorial/modules/thermodynamics/entropy/entropy09.htm"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=ox&level=core",
+    "en": "Must a reaction run to the end? Often it does not. In a closed kiln the carbon dioxide cannot escape, and some of it joins the quicklime again: CaCO₃ ⇌ CaO + CO₂. After a while both directions run equally fast. Nothing seems to happen any more, though both go on. This is equilibrium.[1] In an open kiln the gas escapes, and all of the stone turns into lime. The same is true of ammonia, N₂ + 3 H₂ ⇌ 2 NH₃. Heat drives it back, while cold makes it far too slow. So factories choose a middle way, with a catalyst and high pressure, and take the ammonia out as it forms.",
+    "hu": "Végig kell mennie egy reakciónak? Sokszor nem megy végig. Zárt kemencéből a szén-dioxid nem tud elszökni, és egy része újra egyesül az égetett mésszel: CaCO₃ ⇌ CaO + CO₂. Egy idő után a két irány egyforma gyors lesz. Úgy tűnik, már semmi sem történik, pedig mindkettő zajlik. Ez az egyensúly.[1] Nyitott kemencéből a gáz elszáll, és az összes kőből mész lesz. Ugyanez áll az ammóniára: N₂ + 3 H₂ ⇌ 2 NH₃. A meleg visszafelé hajtja, hidegben viszont túlságosan lassú. A gyárak ezért középutat választanak, katalizátorral és nagy nyomással, és folyamatosan elvezetik a keletkező ammóniát.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
+    ]
+   },
+   {
+    "h": "#carbon&view=ltype&level=core",
+    "en": "Back to the two questions. Potassium and water: the direction is right and the hill low, so it goes at once. Paper in air: the direction is right but the hill is high, so it waits for the match. Diamond at room temperature: the direction leads to graphite, but the hill is so high that nothing ever shows.[1] Your ring is safe. Gold in air: the direction is wrong, and no catalyst can change that. Splitting water into hydrogen and oxygen also runs the wrong way, but electricity can drive it for as long as it flows. When you meet a new reaction, ask both questions: does it lead there by itself, and how high is the hill?",
+    "hu": "Vissza a két kérdéshez. Kálium és víz: jó az irány, és alacsony a domb, ezért azonnal megy. Papír a levegőn: jó az irány, de magas a domb, ezért gyufára vár. Gyémánt szobahőmérsékleten: az irány a grafit felé vezet, de a domb olyan magas, hogy soha semmi nem látszik belőle.[1] A gyűrűd biztonságban van. Arany a levegőn: rossz az irány, és ezen semmilyen katalizátor nem segít. A víz felbontása hidrogénre és oxigénre szintén rossz irányba menne, de az elektromos áram hajthatja, amíg folyik. Ha új reakcióval találkozol, tedd fel mindkét kérdést: magától arra vezet-e, és milyen magas a domb?",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/16-1-spontaneity"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Someone says: “Energy is released when bonds break.” What is wrong with this?",
+     "hu": "Valaki azt mondja: „A kötések felszakadásakor energia szabadul fel.” Mi a baj ezzel?"
+    },
+    "a": {
+     "en": "Breaking a bond always costs energy. Energy is released when new bonds form; a reaction gives off heat if they give more than the breaking cost.",
+     "hu": "Egy kötés felszakítása mindig energiába kerül. Az új kötések létrejöttekor szabadul fel energia; a reakció akkor ad le hőt, ha ez több, mint amennyibe a felszakítás került."
+    }
+   },
+   {
+    "q": {
+     "en": "Petrol and air can stand side by side for years. Does this mean that burning is not a favourable direction?",
+     "hu": "A benzin és a levegő évekig megfér egymás mellett. Azt jelenti ez, hogy az égés iránya nem kedvező?"
+    },
+    "a": {
+     "en": "No. The direction is favourable, but the activation energy is high. A spark helps the first molecules over the hill, and then the reaction keeps itself going.",
+     "hu": "Nem. Az irány kedvező, de nagy az aktiválási energia. Egy szikra átsegíti az első molekulákat a dombon, onnan a reakció fenntartja magát."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does a salt dissolve by itself in a cold pack, although it takes up energy?",
+     "hu": "Miért oldódik fel magától a só a hűtőtasakban, pedig energiát vesz fel?"
+    },
+    "a": {
+     "en": "Its ions leave the crystal and spread through the water. Their entropy grows by more than the surroundings lose through the heat taken from them.",
+     "hu": "Az ionjai elhagyják a kristályt, és szétterjednek a vízben. Az entrópiájuk jobban nő, mint amennyit a környezet az elvont hő miatt veszít."
+    }
+   },
+   {
+    "q": {
+     "en": "Can a catalyst make gold rust?",
+     "hu": "Rozsdásodhat-e az arany egy katalizátortól?"
+    },
+    "a": {
+     "en": "No. A catalyst lowers the hill, but it does not change the direction. The oxide of gold is not favourable, so gold does not react with oxygen by itself.",
+     "hu": "Nem. A katalizátor csökkenti a dombot, de az irányon nem változtat. Az arany-oxid keletkezése nem kedvező, ezért az arany magától nem reagál az oxigénnel."
+    }
+   },
+   {
+    "q": {
+     "en": "Limestone falls apart in a hot kiln but not on a mountain. What does the temperature change?",
+     "hu": "A mészkő szétesik a forró kemencében, a hegyen viszont nem. Min változtat a hőmérséklet?"
+    },
+    "a": {
+     "en": "The entropy that the surroundings lose. The same heat counts for less when they are hot, so above roughly 840 °C the gain from the gas that forms is greater.",
+     "hu": "Azon az entrópián, amelyet a környezet veszít. Ugyanannyi hő kevesebbet számít, ha a környezet forró, ezért nagyjából 840 °C fölött a keletkező gáz nyeresége nagyobb."
+    }
+   }
+  ]
+ },
+ {
   "id": "period3",
   "lv": 2,
   "th": "The order of the table",

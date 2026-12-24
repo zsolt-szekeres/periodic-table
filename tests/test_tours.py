@@ -218,7 +218,7 @@ def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 3], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 4], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
 
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
@@ -287,7 +287,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 26, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -518,7 +518,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 370
+    assert seen == 377
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -650,6 +650,33 @@ def test_the_figures_of_the_transition_metals(open_page):
     page.wait_for_timeout(300)
     page.click('[data-fk="1"]')
     assert '2 V₂O₄ + O₂ → 2 V₂O₅' in label()
+
+
+def test_the_figures_on_why_reactions_happen(open_page):
+    """The sums come out: bonds, arrangements, and the entropy of limestone at three temperatures."""
+    from math import comb
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.id==='whyreact');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.evaluate(go, 'wbonds')
+    page.wait_for_timeout(300)
+    for k, text in (('break', f'436 + 243 = {436 + 243}'), ('form', f'2 × 432 = {2 * 432}'), ('sum', f'{864 - 679} kJ go off')):
+        page.click(f'[data-fk={k}]')
+        assert text in label()
+    page.evaluate(go, 'whill')
+    page.wait_for_timeout(300)
+    page.click('[data-fk=cat]')
+    assert 'have not moved' in label()
+    page.evaluate(go, 'wspread')
+    page.wait_for_timeout(300)
+    page.click('[data-fk=later]')
+    assert f'{comb(10, 5)} of the {2 ** 10}' in label()
+    page.evaluate(go, 'wlime')
+    page.wait_for_timeout(300)
+    for c, grows in ((25, False), (600, False), (1000, True)):
+        page.click(f'[data-fk="{c}"]')
+        total = 161 + round(-178321 / (c + 273.15))
+        assert f"together: {'+' if grows else ''}{round(total)}." in label() and ('grows' in label()) == grows
 
 
 def test_the_figures_of_the_boron_group(open_page):

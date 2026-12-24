@@ -633,5 +633,45 @@ function dcycle(){
   ${bx(82,'V₂O₅','+5','#f2d930')}${bx(272,'V₂O₄','+4','#8fb4e8')}${tx(84,24,'SO₂',0)}${tx(272,24,'SO₃',0)}${tx(300,146,'O₂',1)}${tx(177,186,CY[s][1],s)}`,
   {opts:CY.map((c,k)=>[String(k),c[0],'',k===s]),set:k=>{dmy=k},note:tr(CY[s][2])+' '+tr('Simplified; the colours of the boxes only tell the two oxides apart.'),alt:tr('A cycle with two steps between V₂O₅ and V₂O₄.')+' '+CY[s][1]+'. '+tr(CY[s][2])});
 }
-return{dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- why reactions happen: bonds broken and formed, the hill, particles in two halves, limestone at three temperatures
+const ptr=(x,y,d)=>`<path d="M${f1(x)} ${f1(y)}l-5.5 ${-11*d}h11Z" fill="var(--ink)"/>`;
+let wst='sum',why0='plain',wsp='start',wlt='25';
+// bond energies in kJ/mol (OpenStax): H–H 436, Cl–Cl 243, H–Cl 432
+function wbonds(){
+  const Y=v=>132-v*.145,n=wst==='break'?1:wst==='form'?2:3,lv=(x,w,v,t,c='var(--ink)')=>`<path d="M${x} ${f1(Y(v))}H${x+w}" stroke="${c}" stroke-width="3.4"/><text x="${x+w/2}" y="${f1(Y(v)+(v>0?-8:17))}" text-anchor="middle" class="k" style="${wt};font-size:13px">${t}</text>`;
+  return out(`viewBox="0 0 354 186" aria-hidden="true" focusable="false"><path d="M20 ${Y(0)}H350" stroke="var(--mute)" stroke-dasharray="3 4" opacity=".6"/>${lv(12,84,0,'H₂ + Cl₂')}${lv(124,96,679,tr('single atoms'))}
+  <path d="M110 ${Y(0)}V${f1(Y(679)+13)}" stroke="#c2410c" stroke-width="7"/><path d="M110 ${f1(Y(679)+1)}l-9 15h18Z" fill="#c2410c"/><text x="102" y="${f1(Y(330))}" text-anchor="end" class="k" style="${wt};font-size:13px">+${A.num(679)}</text>
+  ${n>1?`<path d="M236 ${f1(Y(679))}V${f1(Y(-185)-13)}" stroke="#15803d" stroke-width="7"/><path d="M236 ${f1(Y(-185)-1)}l-9 -15h18Z" fill="#15803d"/><text x="246" y="${f1(Y(330))}" class="k" style="${wt};font-size:13px">${A.num(-864)}</text>${lv(254,92,-185,'2 HCl')}`:''}
+  ${n>2?`<path d="M320 ${Y(0)}V${f1(Y(-185)-6)}" stroke="var(--ink)" stroke-width="2.4"/>${ptr(320,Y(-185)-1,1)}<text x="312" y="${f1(Y(-185)-9)}" text-anchor="end" class="k" style="${wt};font-size:13px">${A.num(-185)}</text>`:''}<text x="4" y="13" class="k">kJ</text>`,
+  {opts:[['break',tr('break'),'',n===1],['form',tr('form'),'',n===2],['sum',tr('the balance'),'',n===3]],set:k=>{wst=k},
+   note:tr(['Breaking one mole of H–H and one mole of Cl–Cl bonds costs 436 + 243 = 679 kJ.','Two moles of H–Cl bonds form and give back 2 × 432 = 864 kJ.','864 kJ come back for 679 kJ spent: 185 kJ go off as heat.'][n-1])+' '+tr('The real reaction does not pass through a stage in which all atoms are separate; for the balance only the start and the end count.'),
+   alt:tr('An energy ladder for H₂ + Cl₂ → 2 HCl.')+' '+tr(['Breaking one mole of H–H and one mole of Cl–Cl bonds costs 436 + 243 = 679 kJ.','Two moles of H–Cl bonds form and give back 2 × 432 = 864 kJ.','864 kJ come back for 679 kJ spent: 185 kJ go off as heat.'][n-1])});
+}
+function whill(){
+  const c=why0==='cat',big='M22 100C86 100 104 98 134 40C146 16 164 16 176 40C214 122 232 148 330 148',low='M22 100C80 100 92 98 116 84C126 78 136 80 142 90C150 102 160 100 168 92C178 82 188 92 196 108C212 138 240 148 330 148',top=c?79:22;
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false"><path d="${big}" fill="none" stroke="${c?'var(--mute)':'#c2410c'}" stroke-width="${c?2:4}"${c?' stroke-dasharray="5 5"':''}/>${c?`<path d="${low}" fill="none" stroke="#15803d" stroke-width="4"/>`:''}
+  <path d="M22 100H${c?122:155}" stroke="var(--mute)" stroke-dasharray="3 4"/><path d="M${c?122:155} 98V${top+12}" stroke="var(--ink)" stroke-width="2.4"/>${ptr(c?122:155,top+2,-1)}<path d="M290 100V138" stroke="var(--ink)" stroke-width="2.4"/>${ptr(290,146,1)}<path d="M176 100H330" stroke="var(--mute)" stroke-dasharray="3 4"/>
+  <text x="22" y="118" class="k" style="${wt}">${tr('starting substances')}</text><text x="330" y="166" text-anchor="end" class="k" style="${wt}">${tr('products')}</text><text x="${c?2:192}" y="${c?62:34}" class="k" style="${wt}">${tr('activation energy')}</text><text x="350" y="92" text-anchor="end" class="k" style="${wt}">${tr('energy given off')}</text>
+  <circle cx="38" cy="91" r="8" fill="#ffb45e" stroke="#0007"/><text x="6" y="14" class="k">${tr('energy')}</text>`,
+  {opts:[['plain',tr('without a catalyst'),'',!c],['cat',tr('with a catalyst'),'',c]],set:k=>{why0=k},
+   note:tr(c?'The other path has lower hills. The start and the end have not moved, so just as much energy is given off.':'Only molecules that collide hard enough get over the hill. At a higher temperature there are many more of them.')+' '+tr('Sketch.'),
+   alt:tr('An energy curve: from the starting substances over a hill down to the products.')+' '+tr(c?'The other path has lower hills. The start and the end have not moved, so just as much energy is given off.':'Only molecules that collide hard enough get over the hill. At a higher temperature there are many more of them.')});
+}
+function wspread(){
+  const s=wsp==='start',P=s?[[30,28],[62,56],[96,24],[128,72],[44,92],[84,84],[140,34],[112,108],[26,122],[150,112]]:[[34,34],[92,58],[140,28],[60,106],[128,112],[206,40],[250,92],[300,30],[318,110],[220,122]];
+  return out(`viewBox="0 0 354 176" aria-hidden="true" focusable="false"><rect x="8" y="8" width="338" height="130" rx="8" fill="#eef3f8" stroke="var(--mute)" stroke-width="2"/><path d="M177 8V138" stroke="#7d8896" stroke-width="2" stroke-dasharray="6 5"/>${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#b9a4f0" stroke="#0007"/>`).join('')}
+  ${ttl(92,162,s?'10':'5',16)}${ttl(262,162,s?'0':'5',16)}`,
+  {opts:[['start',tr('all on the left'),'',s],['later',tr('five and five'),'',!s]],set:k=>{wsp=k},
+   note:tr(s?'Only 1 of the 1024 arrangements looks like this.':'252 of the 1024 arrangements have five on each side. That is why we see states like this one.'),
+   alt:tr('A box in two halves with ten particles.')+' '+tr(s?'Only 1 of the 1024 arrangements looks like this.':'252 of the 1024 arrangements have five on each side. That is why we see states like this one.')});
+}
+// entropy in J/K for one mole of CaCO₃ → CaO + CO₂: +160.6 for the substances, −178 321 J / T for the surroundings (University of Wisconsin), both taken as independent of temperature
+function wlime(){
+  const T=+wlt+273.15,s=161,u=Math.round(-178321/T),t=s+u,X=v=>262+v*.36,row=(y,n,v,c)=>`<text x="4" y="${y-6}" class="k">${tr(n)}</text><rect x="${f1(Math.min(X(0),X(v)))}" y="${y}" width="${f1(Math.max(1.5,Math.abs(v*.36)))}" height="24" rx="3" fill="${c}"/><text x="${f1(v<0?(v<-150?X(v)+6:X(v)-6):X(v)+6)}" y="${y+16.5}" text-anchor="${v<0&&v>=-150?'end':'start'}" class="k" style="${wt}${v<-150?';fill:#111':''}">${v>0?'+':''}${A.num(Math.round(v))}</text>`,ok=t>0;
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false"><path d="M${X(0)} 6V166" stroke="var(--ink)" stroke-width="1.4"/><text x="350" y="12" text-anchor="end" class="k">J/K</text>${row(20,'the substances',s,'#8fc1ff')}${row(74,'the surroundings',u,'#ffb45e')}${row(128,'together',t,ok?'#6cc086':'#ff9d8f')}`,
+  {opts:[['25','25 °C','',wlt==='25'],['600','600 °C','',wlt==='600'],['1000','1000 °C','',wlt==='1000']],set:k=>{wlt=k},
+   note:tr(ok?'Together the entropy grows: the limestone falls apart by itself.':'Together the entropy would shrink: the limestone stays as it is.')+' '+tr('Change of entropy for one mole of CaCO₃. Estimate, for carbon dioxide at normal pressure.'),
+   alt:tr('Change of entropy when limestone falls apart, at {0} °C, in J/K.',wlt)+` ${tr('the substances')}: +${Math.round(s)}; ${tr('the surroundings')}: ${Math.round(u)}; ${tr('together')}: ${ok?'+':''}${Math.round(t)}. `+tr(ok?'Together the entropy grows: the limestone falls apart by itself.':'Together the entropy would shrink: the limestone stays as it is.')});
+}
+return{wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
