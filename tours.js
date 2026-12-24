@@ -2531,6 +2531,168 @@ window.TOURS=[
   ]
  },
  {
+  "id": "hydrogen",
+  "lv": 2,
+  "th": "Families of elements",
+  "en": "Hydrogen: an element without a family",
+  "hu": "A hidrogén: elem család nélkül",
+  "pre": [
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
+  ],
+  "steps": [
+   {
+    "h": "#hydrogen&view=lewis&level=core",
+    "en": "Hydrogen has the simplest atom of all: one proton and one electron. So where does it belong? Count the dots. Lithium and sodium have one outer electron, and so has hydrogen: a point for column 1. But the first shell holds only two electrons, so hydrogen is also one short of a full shell, like fluorine and chlorine: a point for column 17.[1] Most tables put it above lithium, as this one does, yet it is not counted among the alkali metals.[2] Follow it through its reactions. At the end you can decide where you would put it.",
+    "hu": "A hidrogénnek van a legegyszerűbb atomja: egy proton és egy elektron. Hová tartozik akkor? Számold meg a pontokat. A lítiumnak és a nátriumnak egy külső elektronja van, a hidrogénnek is: egy pont az 1. oszlopnak. Az első héjon viszont csak két elektron fér el, így a hidrogénnek is egy hiányzik a telt héjhoz, mint a fluornak és a klórnak: egy pont a 17. oszlopnak.[1] A legtöbb táblázat, ez is, a lítium fölé teszi, mégsem számít alkálifémnek.[2] Kövesd végig a reakcióin. A végén eldöntheted, te hová tennéd.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/18-5-occurrence-preparation-and-compounds-of-hydrogen",
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=ie&level=core",
+    "en": "Let the numbers speak. It takes 1312 kJ/mol to remove the electron of hydrogen,[1] two and a half times as much as for lithium. The electron sits in the first shell, close to the nucleus, and no inner electrons shield it. Fluorine holds its electrons even more tightly. In electronegativity hydrogen stands between the two: a reactive metal can give it an electron, while fluorine or oxygen pulls the shared electrons away from it. And as a substance? Lithium is a metal that boils far above 1000 °C, hydrogen and fluorine are gases. Try the three buttons: each gives a different answer.",
+    "hu": "Beszéljenek a számok. A hidrogén elektronjának leszakításához 1312 kJ/mol energia kell,[1] két és félszer annyi, mint a lítiuméhoz. Ez az elektron az első héjon van, közel a maghoz, és nincsenek belső elektronok, amelyek árnyékolnák. A fluor még erősebben tartja az elektronjait. A hidrogén elektronegativitása a kettőé közé esik: egy reakcióképes fém elektront adhat neki, a fluor vagy az oxigén viszont magához húzza tőle a közös elektronokat. És anyagként? A lítium jóval 1000 °C fölött forró fém, a hidrogén és a fluor gáz. Próbáld ki a három gombot: mindegyik más választ ad.",
+    "fig": "hplace",
+    "src": [
+     "https://periodic-table.rsc.org/element/1/hydrogen"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=state&t=18&level=core",
+    "en": "Two hydrogen atoms share their electrons, and each then counts two: a full first shell. The bond in H₂ is strong: breaking it takes 436 kJ/mol, against 160 for F₂.[1] Yet the table is cooled to 18 K (−255 °C) here, and only now is hydrogen a liquid. At 20 K it already boils. Boiling leaves the molecules whole; it only has to overcome the very weak attraction between them.[2] Hydrogen is also the lightest gas: a litre weighs 0.09 g, a litre of air 1.29 g. That is why it filled balloons and airships, until the airship Hindenburg burned in 1937.[3]",
+    "hu": "Két hidrogénatom megosztja az elektronjait, így mindkettő kettőt számolhat magáénak: telt az első héj. A H₂ kötése erős: 436 kJ/mol energia kell a felszakításához, a F₂-éhoz csak 160.[1] A táblázatot itt mégis 18 K-re (−255 °C) hűtöttük, és a hidrogén csak most folyékony. 20 K-en már forr. Forráskor a molekulák egyben maradnak, csak a köztük ható nagyon gyenge vonzást kell legyőzni.[2] A hidrogén a legkönnyebb gáz is: egy litere 0,09 g, egy liter levegő 1,29 g. Ezért töltöttek vele léggömböket és léghajókat, amíg 1937-ben ki nem gyulladt a Hindenburg léghajó.[3]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds",
+     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+     "https://periodic-table.rsc.org/element/1/hydrogen"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=bond&with=oxygen&level=core",
+    "en": "Its name means water-former, and this is why: 2 H₂ + O₂ → 2 H₂O. Mixed at room temperature, the two gases can stand side by side, because strong bonds would have to break first. A spark is enough to start it, and then the mixture explodes. Each mole of water formed releases 286 kJ.[1] In a test tube a little hydrogen burns with a squeaky pop, the usual test for the gas. In air, mixtures from about 4% to 75% hydrogen can burn or explode,[2] so it must never collect in a closed room. Burned under control, it drives rockets.[1]",
+    "hu": "A neve vízképzőt jelent, és ezért: 2 H₂ + O₂ → 2 H₂O. Szobahőmérsékleten a két gáz megfér egymás mellett, mert előbb erős kötéseknek kellene felszakadniuk. Egy szikra elég az indításhoz, és a keverék felrobban, ezért hívják durranógáznak. Minden mól keletkező víz 286 kJ energiát szabadít fel.[1] Kémcsőben egy kevés hidrogén éles pukkanással ég el, erről szokás felismerni a gázt. Levegőben a nagyjából 4% és 75% közötti hidrogéntartalmú keverék éghet vagy robbanhat,[2] ezért zárt térben soha nem gyűlhet össze. Szabályozottan elégetve rakétákat hajt.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/18-5-occurrence-preparation-and-compounds-of-hydrogen",
+     "https://edu.rsc.org/download?ac=515175"
+    ]
+   },
+   {
+    "h": "#oxygen&view=en&level=core",
+    "en": "In water oxygen pulls the shared electrons towards itself. Hydrogen has no other electrons, so the outer side of its nucleus is left poorly covered and slightly positive. It attracts a lone pair of the next water molecule. This is the hydrogen bond, typical where hydrogen is bound to nitrogen, oxygen or fluorine.[1] One such bond has only 5 to 10% of the strength of a covalent bond, but there are many. Without them, water would boil at about −80 °C if it followed the trend of its relatives.[1] Hydrogen bonds also hold the two strands of DNA together.",
+    "hu": "A vízben az oxigén magához húzza a közös elektronokat. A hidrogénnek nincs más elektronja, ezért a magja a külső oldalon alig van fedve, és kissé pozitív. Vonzza a szomszédos vízmolekula egyik nemkötő elektronpárját. Ez a hidrogénkötés, amely ott jellemző, ahol a hidrogén nitrogénhez, oxigénhez vagy fluorhoz kapcsolódik.[1] Egy ilyen kötés csak 5–10%-a egy kovalens kötés erősségének, de sok van belőle. Nélkülük a víz körülbelül −80 °C-on forrna, ha követné a rokonai trendjét.[1] A DNS két szálát is hidrogénkötések tartják össze.",
+    "fig": "hydrides",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=ox&level=core",
+    "en": "First hydrogen gives. In hydrogen chloride, HCl, it has the oxidation state +1. In water the chlorine keeps the shared pair, and the nucleus of the hydrogen, a single proton, moves over to a water molecule: HCl + H₂O → H₃O⁺ + Cl⁻.[1] This is what an acid does. Compare it with Na⁺, which still has ten electrons around its nucleus. H⁺ has none left: it is a bare nucleus, tens of thousands of times smaller than an atom. In water it never stays alone, and H⁺ is just a short way of writing it. In this, hydrogen is like no other element of column 1.",
+    "hu": "Először a hidrogén ad. A hidrogén-kloridban, a HCl-ban +1 az oxidációs száma. Vízben a klór megtartja a közös elektronpárt, a hidrogén magja, egyetlen proton, pedig átkerül egy vízmolekulára: HCl + H₂O → H₃O⁺ + Cl⁻.[1] Ezt teszi egy sav. Hasonlítsd össze a Na⁺-szal, amelynek a magja körül még tíz elektron van. A H⁺-nak egy sem maradt: csupasz atommag, több tízezerszer kisebb egy atomnál. Vízben soha nincs egyedül, a H⁺ csak rövid írásmód. Ebben a hidrogén az 1. oszlop egyetlen más elemére sem hasonlít.",
+    "fig": "hgive",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=ox&level=core",
+    "en": "Now hydrogen takes. With heated sodium it forms sodium hydride: 2 Na + H₂ → 2 NaH. The crystal is built of Na⁺ and H⁻ ions, as table salt is of Na⁺ and Cl⁻.[1] The hydride ion H⁻ has two electrons, a full shell, and its oxidation state is −1. It takes a proton from water at once: NaH + H₂O → NaOH + H₂. The reaction is violent, and the hydrogen can catch fire.[2] Follow the colours in the figure: one atom of the new H₂ comes from the hydride, the other from the water. They were −1 and +1, now both are 0. This time water is the acid.",
+    "hu": "Most a hidrogén vesz fel. A felhevített nátriummal nátrium-hidridet képez: 2 Na + H₂ → 2 NaH. A kristály Na⁺- és H⁻-ionokból épül fel, ahogy a konyhasó Na⁺- és Cl⁻-ionokból.[1] A hidridionnak, a H⁻-nak két elektronja van, telt a héja, és az oxidációs száma −1. A víztől azonnal elvesz egy protont: NaH + H₂O → NaOH + H₂. A reakció heves, és a hidrogén meggyulladhat.[2] Kövesd a színeket az ábrán: az új H₂ egyik atomja a hidridből jön, a másik a vízből. Az egyik −1 volt, a másik +1, most mindkettő 0. Itt a víz a sav.",
+    "fig": "htake",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/18-5-occurrence-preparation-and-compounds-of-hydrogen",
+     "https://cameochemicals.noaa.gov/chris/SDH.pdf"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=iso&isotope=2&level=core",
+    "en": "The isotopes of hydrogen have names of their own, because in no other element do they differ so much. The nucleus of ordinary hydrogen, protium, is a single proton. Deuterium has a neutron as well, so it is twice as heavy; about one hydrogen atom in 7000 is of this kind.[1] Tritium has two neutrons and is radioactive, with a half-life of 12.3 years. Cosmic rays make a little of it in the upper air.[2] All three have one electron, so they react in the same way, if not equally fast. But mass shows: ice made of heavy water, D₂O, sinks in ordinary water.[3]",
+    "hu": "A hidrogén izotópjainak saját nevük van, mert egyetlen más elemnél sem ekkora köztük a különbség. A közönséges hidrogén, a prócium magja egyetlen proton. A deutériumé mellett egy neutron is van, ezért kétszer olyan nehéz; nagyjából minden 7000. hidrogénatom ilyen.[1] A tríciumban két neutron van, és radioaktív, a felezési ideje 12,3 év. A kozmikus sugárzás kelt belőle egy keveset a felső légkörben.[2] Mindháromnak egy elektronja van, ezért ugyanúgy reagálnak, ha nem is egyforma gyorsan. A tömeg viszont számít: a nehézvízből, D₂O-ból készült jég elsüllyed a közönséges vízben.[3]",
+    "fig": "hisotopes",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/18-5-occurrence-preparation-and-compounds-of-hydrogen",
+     "https://www.epa.gov/node/80517",
+     "https://web.stanford.edu/group/Zarelab/publinks/942.pdf"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=org&level=core",
+    "en": "About nine in ten atoms of the universe are hydrogen.[1] Nearly all of it dates from the Big Bang. In the core of the Sun its nuclei fuse into helium, and this gives us light and heat.[2] On Earth hydrogen is mostly bound in water, so the gas has to be made, usually from natural gas and steam.[3] That releases carbon dioxide. In 2025 the world used over 100 million tonnes, chiefly in refineries and industry, for example for ammonia. Less than 1% was made with low emissions.[4] So hydrogen carries energy, but it is only as clean as the way it was made.",
+    "hu": "A világegyetem minden tíz atomjából nagyjából kilenc hidrogén.[1] Szinte mind az ősrobbanásból származik. A Nap magjában a hidrogén atommagjai héliummá egyesülnek, ez adja a fényt és a meleget.[2] A Földön a hidrogén többnyire vízben van megkötve, ezért a gázt elő kell állítani, általában földgázból és vízgőzből.[3] Ez szén-dioxid-kibocsátással jár. 2025-ben a világ több mint 100 millió tonnát használt fel, főleg finomítókban és az iparban, például ammóniához. Kevesebb mint 1%-a készült alacsony kibocsátással.[4] A hidrogén tehát energiát hordoz, de csak annyira tiszta, amennyire az előállítása.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/18-5-occurrence-preparation-and-compounds-of-hydrogen",
+     "https://science.nasa.gov/sun/facts/",
+     "https://periodic-table.rsc.org/element/1/hydrogen",
+     "https://www.iea.org/reports/global-hydrogen-review-2026/executive-summary"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=cat&level=core",
+    "en": "One surprise is left. Deep inside Jupiter the pressure is so great that, scientists think, liquid hydrogen conducts electricity like a metal, and its currents produce the magnetic field of the planet.[1] So where does hydrogen belong? Above lithium the table shows its single outer electron and the +1 state. Above fluorine it would show the one missing electron, the H₂ molecule and the H⁻ ion. Some tables put it in both places or on its own.[2] Each place shows something true and hides something else. Where would you put it, and which property would your table then hide?",
+    "hu": "Egy meglepetés még maradt. A Jupiter mélyén akkora a nyomás, hogy a kutatók szerint a folyékony hidrogén úgy vezeti az áramot, mint egy fém, és az áramai keltik a bolygó mágneses terét.[1] Hová tartozik tehát a hidrogén? A lítium fölött a táblázat az egyetlen külső elektronját és a +1-es állapotot mutatja. A fluor fölött a hiányzó egy elektront, a H₂-molekulát és a H⁻-iont mutatná. Van táblázat, amely mindkét helyre vagy külön teszi.[2] Mindegyik hely megmutat valami igazat, és elrejt valami mást. Te hová tennéd, és melyik tulajdonságát rejtené el akkor a táblázatod?",
+    "src": [
+     "https://science.nasa.gov/jupiter/jupiter-facts/",
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "A friend moves hydrogen above fluorine. What does this show, and what does it hide?",
+     "hu": "Egy barátod a fluor fölé teszi a hidrogént. Mit mutat meg ez, és mit rejt el?"
+    },
+    "a": {
+     "en": "It shows that one electron is missing from a full shell and that both form molecules of two atoms. It hides that hydrogen, like lithium, has a single outer electron and usually has the oxidation state +1.",
+     "hu": "Megmutatja, hogy egy elektron hiányzik a telt héjhoz, és hogy mindkettő kétatomos molekulát alkot. Elrejti, hogy a hidrogénnek, akárcsak a lítiumnak, egyetlen külső elektronja van, és az oxidációs száma többnyire +1."
+    }
+   },
+   {
+    "q": {
+     "en": "What leaves boiling liquid hydrogen: H atoms or H₂ molecules?",
+     "hu": "Mi távozik a forrásban lévő folyékony hidrogénből: H-atomok vagy H₂-molekulák?"
+    },
+    "a": {
+     "en": "H₂ molecules. Boiling only overcomes the weak attraction between them; breaking the H–H bond would take far more energy.",
+     "hu": "H₂-molekulák. A forrás csak a köztük ható gyenge vonzást győzi le; a H–H kötés felszakításához sokkal több energia kellene."
+    }
+   },
+   {
+    "q": {
+     "en": "Water meets HCl in one reaction and NaH in another. In which one is water the acid?",
+     "hu": "A víz az egyik reakcióban HCl-lal, a másikban NaH-del találkozik. Melyikben a víz a sav?"
+    },
+    "a": {
+     "en": "With NaH: water gives a proton to the hydride ion, and OH⁻ remains. With HCl water takes the proton, so there it is the base.",
+     "hu": "A NaH-del: a víz protont ad a hidridionnak, és OH⁻ marad vissza. A HCl-tól a víz veszi át a protont, ott tehát ő a bázis."
+    }
+   },
+   {
+    "q": {
+     "en": "Does hydrogen become another element inside Jupiter? And in the Sun?",
+     "hu": "Más elemmé válik a hidrogén a Jupiter belsejében? És a Napban?"
+    },
+    "a": {
+     "en": "Not in Jupiter: every nucleus there still has one proton, only the electrons behave differently. In the Sun it does: the nuclei fuse into helium, with two protons.",
+     "hu": "A Jupiterben nem: ott minden atommagban továbbra is egy proton van, csak az elektronok viselkednek másképp. A Napban igen: az atommagok héliummá egyesülnek, amelyben két proton van."
+    }
+   },
+   {
+    "q": {
+     "en": "Burning hydrogen gives only water. Why is a hydrogen car still not automatically clean?",
+     "hu": "A hidrogén égésekor csak víz keletkezik. Miért nem lesz mégis magától tiszta egy hidrogénautó?"
+    },
+    "a": {
+     "en": "Because the hydrogen has to be made first. Most of it comes from natural gas or coal, and that releases carbon dioxide.",
+     "hu": "Mert a hidrogént előbb elő kell állítani. A legtöbb földgázból vagy szénből készül, és ez szén-dioxidot bocsát ki."
+    }
+   }
+  ]
+ },
+ {
   "id": "halogens",
   "lv": 2,
   "th": "Families of elements",

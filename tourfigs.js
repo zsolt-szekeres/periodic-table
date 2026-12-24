@@ -146,7 +146,7 @@ function road(){
 }
 // ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
 // the view of the table that shows what a button of a trend figure names
-const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',gap:'cond'};
+const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',gap:'cond'};
 const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
 const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
  d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
@@ -506,5 +506,48 @@ function hundred(){
   {note:tr('The same body twice: a square is one gram, a circle one atom. All other elements make up less than one atom in a hundred.'),
    alt:BH.map(([t,L])=>tr(t)+': '+L.map(([k,n])=>nm(k)+' '+n).join(', ')).join('; ')+'.'});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- hydrogen: beside lithium and fluorine (first ionisation energy in kJ/mol, electronegativity, boiling point in K: the values of the page), giving and taking a proton, its isotopes
+const HQ=[['Li',520.2,.98,1603],['H',1312,2.2,20.27],['F',1681,3.98,85.04]];
+const HOP={ie:[1,1800,[0,600,1200,1800],'Ionisation energy','kJ/mol','Hydrogen holds its electron far more tightly than lithium: here it is nearer to fluorine.'],
+ en:[2,4,[0,1,2,3,4],'Electronegativity','','Hydrogen stands between the two: it can take an electron from some elements and lose its hold on one to others.'],
+ bp:[3,1700,[0,500,1000,1500],'Boiling point','K','As a substance hydrogen is a gas made of molecules, like fluorine, and not a metal. 273 K is 0 °C.']};
+let hpl='ie',hgv='before',htk='before',his='nuc';
+function hplace(){
+  const[i,m,ts,,u,note]=HOP[hpl],Y=v=>140-v/m*112,x=k=>104+k*86,v=r=>A.num(hpl==='en'?r[i].toFixed(2):Math.round(r[i]));
+  return out(`viewBox="0 0 354 168" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M46 ${f1(Y(t))}H348" class="g"/><text x="40" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="13" class="k">${u}</text>
+  ${HQ.map((r,k)=>`<rect x="${x(k)-24}" y="${f1(Math.min(138,Y(r[i])))}" width="48" height="${f1(Math.max(2,140-Y(r[i])))}" rx="3" fill="${['#ff8b73','#8fc1ff','#c9ef6f'][k]}"/><text x="${x(k)}" y="${f1(Math.min(138,Y(r[i]))-6)}" text-anchor="middle" class="k" style="${wt}">${v(r)}</text>${ttl(x(k),160,r[0])}`).join('')}`,
+  {grp:HQ.map(r=>r[0]),opts:Object.entries(HOP).map(([k,a])=>[k,tr(a[3]),'',k===hpl,VIEW[k]]),set:k=>{hpl=k},note:tr(note),alt:tr(HOP[hpl][3])+(u?', '+u:'')+': '+HQ.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+}
+// the hydrogen that moves is orange, the hydride blue
+const MV='#ffb45e',hb=(x,y,c,t='H',r=12)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#0007"/><text x="${x}" y="${y+4}" text-anchor="middle" style="${wt};font-size:12px;fill:#111">${t}</text>`,
+ el=(x,y)=>`<circle cx="${x}" cy="${y-5}" r="3.8" fill="${EA}" stroke="#fff" stroke-width="1"/><circle cx="${x}" cy="${y+5}" r="3.8" fill="${EA}" stroke="#fff" stroke-width="1"/>`,bba=[['before','before'],['after','after']],
+ way2=(x1,x2)=>`<path d="M${x1} 52Q${(x1+x2)/2} 14 ${x2} 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><path d="M${x2+1} 53l-10 -5l9 -5Z" fill="var(--ink)"/>`;
+function hgive(){
+  const b=hgv==='before',eq='HCl + H₂O → H₃O⁺ + Cl⁻';
+  return out(`viewBox="0 0 354 152" aria-hidden="true" focusable="false"><circle cx="74" cy="66" r="24" fill="${AC.Cl}" stroke="#0007"/><text x="74" y="70.5" text-anchor="middle" style="${wt};font-size:14px;fill:#111">Cl</text>${b?hb(116,66,MV):''}${el(101,66)}
+  ${hb(278,44,AC.H)}${hb(278,88,AC.H)}<circle cx="254" cy="66" r="19" fill="${AC.O}" stroke="#0007"/><text x="254" y="70.5" text-anchor="middle" style="${wt};font-size:14px;fill:#111">O</text>${b?'':hb(216,66,MV)}${el(231,66)}${b?way2(122,218):''}
+  ${ttl(84,118,b?'HCl':'Cl⁻',14)}${ttl(256,118,b?'H₂O':'H₃O⁺',14)}${ttl(177,144,eq)}`,
+  {opts:bba.map(([k,n])=>[k,tr(n),'',k===hgv]),set:k=>{hgv=k},
+   note:tr(b?'Blue dots: an electron pair. The orange hydrogen shares one with chlorine; oxygen has a free pair ready.':'Chlorine has kept the pair and is now a negative ion. Only the nucleus of the hydrogen moved over, a proton.')+' '+tr('Sketch.'),
+   alt:`${b?'HCl + H₂O':'H₃O⁺ + Cl⁻'}. `+tr(b?'Blue dots: an electron pair. The orange hydrogen shares one with chlorine; oxygen has a free pair ready.':'Chlorine has kept the pair and is now a negative ion. Only the nucleus of the hydrogen moved over, a proton.')});
+}
+function htake(){
+  const b=htk==='before',eq='NaH + H₂O → NaOH + H₂',HY='#8fc1ff',ox=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" class="k" style="${wt}">${t}</text>`;
+  return out(`viewBox="0 0 354 152" aria-hidden="true" focusable="false"><circle cx="38" cy="66" r="17" fill="${AC.Na}" stroke="#0007"/><text x="38" y="70.5" text-anchor="middle" style="${wt};font-size:12px;fill:#111">Na⁺</text>
+  ${hb(b?88:134,66,HY,b?'H⁻':'H',15)}${b?el(110,66)+way2(212,122):hb(166,66,MV,'H',15)+el(150,66)}${b?hb(218,66,MV):''}${hb(282,84,AC.H)}<circle cx="256" cy="66" r="19" fill="${AC.O}" stroke="#0007"/><text x="256" y="70.5" text-anchor="middle" style="${wt};font-size:14px;fill:#111">O</text>${el(233,66)}
+  ${b?ox(88,36,'−1')+ox(218,92,'+1'):ox(134,40,'0')+ox(166,40,'0')}${ttl(b?63:38,118,b?'NaH':'Na⁺',14)}${b?'':ttl(150,118,'H₂',14)}${ttl(256,118,b?'H₂O':'OH⁻',14)}${ttl(177,144,eq)}`,
+  {opts:bba.map(([k,n])=>[k,tr(n),'',k===htk]),set:k=>{htk=k},
+   note:tr(b?'Blue: the hydride ion with its two electrons. Orange: a hydrogen of the water, which will move over as a proton.':'One atom of the new molecule was the hydride, the other came from the water. Its second hydrogen stays with the oxygen.')+' '+tr('The small numbers are oxidation states.')+' '+tr('Sketch.'),
+   alt:`${b?'NaH + H₂O':'Na⁺ + OH⁻ + H₂'}. `+tr(b?'Blue: the hydride ion with its two electrons. Orange: a hydrogen of the water, which will move over as a proton.':'One atom of the new molecule was the hydride, the other came from the water. Its second hydrogen stays with the oxygen.')});
+}
+function hisotopes(){
+  const n=his==='nuc',K=[['protium','¹H',[1],'by far the most'],['deuterium','²H, D',[1,0],'about 1 in 7000'],['tritium','³H, T',[1,0,0],'radioactive']],P=[[[0,0]],[[-13,0],[13,0]],[[0,-13],[-14,11],[14,11]]];
+  const nuc=()=>K.map(([t,s,L,w],i)=>{const x=59+i*118;return L.map((p,j)=>{const X=x+P[i][j][0],Y=44+P[i][j][1];return`<circle cx="${X}" cy="${Y}" r="14" fill="${p?'#ff9d8f':'#c3c8d0'}" stroke="#0007"/>${p?`<path d="M${X-6} ${Y}h12M${X} ${Y-6}v12" stroke="#111" stroke-width="2.4"/>`:''}`}).join('')+ttl(x,94,tr(t),14)+sub(x,112,s)+sub(x,130,tr(w))}).join('');
+  const glass=(x,y,f,d)=>`<path d="M${x-56} 34H${x+56}V116a8 8 0 0 1 -8 8H${x-48}a8 8 0 0 1 -8 -8Z" fill="#cfe5f6"/><rect x="${x-19}" y="${y}" width="38" height="34" rx="5" fill="#f5faff" fill-opacity=".9" stroke="#5f7f9f" stroke-width="1.6"/><text x="${x}" y="${y+22}" text-anchor="middle" style="${wt};font-size:13px;fill:#111">${f}</text><path d="M${x-56} 12V116a8 8 0 0 0 8 8H${x+48}a8 8 0 0 0 8 -8V12" fill="none" stroke="var(--mute)" stroke-width="2.6"/>${sub(x,143,tr(d))}`;
+  return out(`viewBox="0 0 354 150" aria-hidden="true" focusable="false">${n?nuc():glass(92,31,'H₂O','ordinary ice')+glass(262,87,'D₂O','ice of heavy water')}`,
+  {opts:[['nuc',tr('the nuclei'),'',n],['ice',tr('ice in water'),'',!n]],set:k=>{his=k},
+   note:tr(n?'Red with a plus: proton; grey: neutron. Only the nucleus is drawn.':'Both glasses hold ordinary cold water. Ice of heavy water is about 11% denser than ordinary ice, denser even than liquid water.'),
+   alt:n?K.map(([t,s,L,w])=>`${tr(t)}: ${tr(w)}, ${tr('neutrons in the nucleus')}: ${L.length-1}`).join('; ')+'.':tr('Two glasses of water. The piece of ordinary ice floats at the top, the piece of heavy ice lies at the bottom.')});
+}
+return{hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
