@@ -428,7 +428,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="tourmap.js?v=c7e5103c"></script>
-<script src="tours.js?v=fc9372ca"></script>
+<script src="tours.js?v=bc954050"></script>
 <script src="tourfigs.js?v=7e3b6f08"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
@@ -1084,7 +1084,7 @@ function paint(){
     const hit=!hits||none||hits[i],say=fact(e);
     t.tabIndex=e.z===(sel||1)?0:-1;
     t.setAttribute('aria-label',`${e.name}, ${e.z}${say?`, ${modeName()}: ${plain(say)}`:''}`);
-    t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))||(figG&&figG.v.includes(mode)&&!figG.s.includes(e.s))));
+    t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))||(figG&&figG.v.includes(mode)&&!(mode==='cat'&&catF)&&!figG.s.includes(e.s))));
     t.classList.toggle('sel',e.z===sel);
   });
   trendDraw();AN.draw(mode);sync();requestAnimationFrame(fitNames);
@@ -2057,6 +2057,13 @@ function tourPlace(){
 addEventListener('resize',tourPlace);
 // on a phone the card takes most of the window: after a step the page scrolls until the chosen tile stands above it
 function tourClear(){
+  // a step about a whole family names no single element: then the lit tiles are brought above the card
+  {const c=$('tour'),st=!sel&&tour&&tour[0]>=0&&window.TOURS[tour[0]].steps[tour[1]];
+    if(st&&(st.on||/only=/.test(st.h))&&!c.hidden&&!tourPos&&matchMedia('(max-width:700px)').matches){
+      const L=tiles.filter(t=>!t.classList.contains('dim'));if(!L.length||L.length===tiles.length)return;
+      L[L.length>>1].scrollIntoView({block:'nearest',inline:'center'});
+      const R=L.map(t=>t.getBoundingClientRect()),y0=Math.min(...R.map(r=>r.top)),y1=Math.max(...R.map(r=>r.bottom)),b=c.getBoundingClientRect();
+      scrollBy(0,Math.min(y1-b.top+10,y0-8));return}}
   const c=$('tour'),t=sel&&tiles[sel-1];if(!t||c.hidden||tourPos||!matchMedia('(max-width:700px)').matches)return;
   const a=t.getBoundingClientRect(),b=c.getBoundingClientRect();if(a.width&&a.bottom>b.top-4&&a.top<b.bottom&&b.top>a.height+12)scrollBy(0,a.bottom-b.top+10);
 }
@@ -2131,6 +2138,8 @@ function tourGo(i,s){
   tour=[i,s];
   clearTimeout(syncT); // a pending address update must not overwrite the step's address
   const f=figOf(t.steps[s]),v=figV(f),g=figG;figG=v&&f.grp?{s:f.grp,v:f.opts.map(o=>o[4])}:null;
+  // the elements a step is about stay lit in the view it opens, until a category is picked
+  {const S=t.steps[s];if(!figG&&S&&S.on)figG={s:S.on.split(' '),v:[/view=(\w+)/.exec(S.h)[1]]}}
   if(s===t.steps.length)TM.finish(i); // read to the end
   if(s===t.steps.length&&g)paint();
   if(s<t.steps.length){const h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop();setTimeout(tourClear)}else location.hash=h}

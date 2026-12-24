@@ -2811,6 +2811,7 @@ window.TOURS=[
   "steps": [
    {
     "h": "#hydrogen&view=lewis&level=core",
+    "on": "H Li F Na Cl",
     "en": "Hydrogen has the simplest atom of all: one proton and one electron. So where does it belong? Count the dots. Lithium and sodium have one outer electron, and so has hydrogen: a point for column 1. But the first shell holds only two electrons, so hydrogen is also one short of a full shell, like fluorine and chlorine: a point for column 17.[1] Most tables put it above lithium, as this one does, yet it is not counted among the alkali metals.[2] Follow it through its reactions. At the end you can decide where you would put it.",
     "hu": "A hidrogénnek van a legegyszerűbb atomja: egy proton és egy elektron. Hová tartozik akkor? Számold meg a pontokat. A lítiumnak és a nátriumnak egy külső elektronja van, a hidrogénnek is: egy pont az 1. oszlopnak. Az első héjon viszont csak két elektron fér el, így a hidrogénnek is egy hiányzik a telt héjhoz, mint a fluornak és a klórnak: egy pont a 17. oszlopnak.[1] A legtöbb táblázat, ez is, a lítium fölé teszi, mégsem számít alkálifémnek.[2] Kövesd végig a reakcióin. A végén eldöntheted, te hová tennéd.",
     "src": [
@@ -3134,7 +3135,8 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#oxygen&view=cat&level=core",
+    "h": "#view=cat&level=core",
+    "on": "O S Se Te Po Lv",
     "en": "Group 16 starts with oxygen; below it stand sulfur, selenium, tellurium and polonium. All have six outer electrons, two short of eight, so the number two turns up often in their chemistry: they tend to take up two electrons or to form two bonds. But look at the colours of the column. This family crosses the staircase, from nonmetals through a metalloid to a metal.[1] The group’s name, chalcogens, is usually read as “ore formers”, from Greek.[2]",
     "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám gyakran előkerül a kémiájukban: hajlamosak két elektront felvenni vagy két kötést kialakítani. De nézd meg az oszlop színeit. Ez a család átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig.[1] A csoport görög eredetű nevét, a kalkogént, általában „ércképzőnek” fordítják.[2]",
     "src": [
@@ -3625,7 +3627,8 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#boron&view=cat&level=core",
+    "h": "#view=cat&level=core",
+    "on": "B Al Ga In Tl Nh",
     "en": "Group 13, the third main group, starts with boron. Below it stand aluminium, gallium, indium and thallium, and last nihonium, made only in laboratories. All have three outer electrons. Boron is a metalloid, the next four are metals.[1] Do not expect smooth trends in this family; almost every member has a surprise. One line does run through it: at the top the oxidation state is usually +3, and towards the bottom +1 becomes more and more common.[2] Aluminium is the most abundant metal in the Earth’s crust;[3] the others are rare there.",
     "hu": "A 13. csoport, a harmadik főcsoport a bórral kezdődik. Alatta az alumínium, a gallium, az indium és a tallium áll, legalul pedig a csak laboratóriumban előállított nihónium. Mindnek három külső elektronja van. A bór félfém, a következő négy fém.[1] Ebben a családban ne várj sima tendenciákat; szinte minden tagja tartogat meglepetést. Egy irány azért végigvonul rajta: felül az oxidációs szám rendszerint +3, lefelé pedig egyre gyakoribb a +1.[2] Az alumínium a földkéreg leggyakoribb féme;[3] a többi ott ritka.",
     "src": [
@@ -3784,7 +3787,8 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#carbon&view=cat&level=core",
+    "h": "#view=cat&level=core",
+    "on": "C Si Ge Sn Pb Fl",
     "en": "Group 14 has a nonmetal at the top and metals at the bottom. Carbon is followed by silicon and germanium, two metalloids, then by tin and lead, two metals, and by flerovium, of which only a few atoms have been made.[1] All have four outer electrons, exactly half of eight. Giving away four or taking up four would both cost much energy, so sharing suits them best: the lighter members usually form four covalent bonds. The metallic character grows downwards,[2] and lead behaves quite differently from carbon.",
     "hu": "A 14. csoport tetején nemfém áll, az alján fémek. A szenet a szilícium és a germánium követi, két félfém, aztán az ón és az ólom, két fém, végül a fleróvium, amelyből csak néhány atomot állítottak elő.[1] Mindnek négy külső elektronja van, éppen a nyolc fele. Négyet leadni vagy négyet felvenni is sok energiába kerülne, ezért az osztozás illik hozzájuk a legjobban: a könnyebb tagok rendszerint négy kovalens kötést alakítanak ki. Lefelé nő a fémes jelleg,[2] és az ólom már egészen másképp viselkedik, mint a szén.",
     "src": [
@@ -3944,7 +3948,8 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#nitrogen&view=cat&level=core",
+    "h": "#view=cat&level=core",
+    "on": "N P As Sb Bi Mc",
     "en": "Group 15 runs from a gas to a metal. Nitrogen and phosphorus are nonmetals, arsenic and antimony metalloids, bismuth a metal.[1] At the bottom stands moscovium, of which only a few atoms have ever been made.[2] All have five outer electrons, three short of eight. The light members usually fill the gap by sharing, with three covalent bonds, and one pair of electrons remains as a lone pair. Two of the family, nitrogen and phosphorus, are indispensable to every living thing; arsenic is a notorious poison.",
     "hu": "A 15. csoport egy gáztól egy fémig vezet. A nitrogén és a foszfor nemfém, az arzén és az antimon félfém, a bizmut fém.[1] Legalul a moszkóvium áll, amelyből eddig csak néhány atomot állítottak elő.[2] Mindnek öt külső elektronja van, hárommal kevesebb nyolcnál. A könnyű tagok ezt a hiányt rendszerint osztozással pótolják, három kovalens kötéssel, és egy elektronpár magányos párként megmarad. A család két tagja, a nitrogén és a foszfor minden élőlénynek nélkülözhetetlen; az arzén hírhedt méreg.",
     "src": [
@@ -4284,6 +4289,7 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=blk&level=core",
+    "on": "Sc Ti V Cr Mn Fe Co Ni Cu Zn",
     "en": "In the middle of the table lie the metals we build with: iron, copper, nickel, chromium, zinc. This tour takes the first row of the d block, ten metals from scandium to zinc. In a museum they lie side by side in a case, and the label says “The ten transition metals”. Is the label right? It sounds like a simple question, yet chemists answer it in more than one way. First we look at what these metals have in common: their electrons, their size, their many oxidation states, their colours. Keep an eye on the two at the ends, scandium and zinc. At the end you write the label.",
     "hu": "A táblázat közepén vannak a fémek, amelyekből építkezünk: a vas, a réz, a nikkel, a króm, a cink. Ez a túra a d-mező első sorát járja végig, tíz fémet a szkandiumtól a cinkig. Egy múzeumban egymás mellett fekszenek a tárlóban, és a felirat ez: „A tíz átmenetifém”. Igaz a felirat? Egyszerű kérdésnek hangzik, a vegyészek mégis többféleképpen válaszolnak rá. Előbb megnézzük, mi közös ezekben a fémekben: az elektronjaik, a méretük, a sokféle oxidációs számuk, a színeik. Figyeld a két szélsőt, a szkandiumot és a cinket. A végén te írod meg a feliratot."
    },
@@ -5196,6 +5202,7 @@ window.TOURS=[
   "steps": [
    {
     "h": "#cerium&view=blk&level=higher",
+    "on": "La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr",
     "en": "Two rows stand below the table, as if they were a footnote. They are not: they belong in periods 6 and 7, and stand apart only to save space. Here a new subshell fills, 4f in the lanthanides and 5f in the actinides. It has seven orbitals, so there is room for 14 electrons. The filling is not quite regular, because 4f and 5d, and also 5f and 6d, are very close in energy.[1] Lanthanum and gadolinium put one electron into 5d; thorium puts two into 6d and none into 5f. Yet the chemistry of the two rows differs far more than their filling. This tour asks why.",
     "hu": "A táblázat alatt két sor áll, mintha lábjegyzet volna. Nem az: a 6. és a 7. periódusba tartoznak, és csak helytakarékosságból állnak külön. Itt új alhéj töltődik be: a lantanoidákban a 4f, az aktinoidákban az 5f. Hét pályája van, tehát 14 elektron fér el rajta. A betöltődés nem egészen szabályos, mert a 4f és az 5d, illetve az 5f és a 6d energiája nagyon közel van egymáshoz.[1] A lantán és a gadolínium egy elektront az 5d-re tesz; a tórium kettőt a 6d-re, és egyet sem az 5f-re. A két sor kémiája mégis sokkal jobban eltér, mint a betöltődésük. Ez a túra azt kérdezi, miért.",
     "fig": "fconf",

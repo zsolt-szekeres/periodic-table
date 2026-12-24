@@ -1146,3 +1146,42 @@ def test_the_live_page_does_not_show_planned_tours(open_page):
     page.click('#tourB')
     page.click('#tourMap')
     assert page.locator('.tkn').count() == page.evaluate('TOURS.length') and page.locator('.tkn.plan').count() == 0
+
+
+def test_a_family_tour_opens_with_its_elements_lit(open_page):
+    page = open_page('', width=1440, height=950)
+    lit = lambda: page.evaluate("[...document.querySelectorAll('#pt .tile')].flatMap((t,i)=>t.classList.contains('dim')?[]:[TEST.E[i].s])")
+    first = {'hydrogen': 'H Li F Na Cl', 'halogens': 'F Cl Br I At Ts', 'oxygens': 'O S Se Te Po Lv', 'alkali': 'Li Na K Rb Cs Fr',
+             'alkearth': 'Be Mg Ca Sr Ba Ra', 'borons': 'B Al Ga In Tl Nh', 'carbons': 'C Si Ge Sn Pb Fl', 'nitrogens': 'N P As Sb Bi Mc',
+             'nobles': 'He Ne Ar Kr Xe Rn Og', 'dmetals': 'Sc Ti V Cr Mn Fe Co Ni Cu Zn'}
+    assert set(page.evaluate("TOURS.filter(t=>t.th==='Families of elements').map(t=>t.id)")) == set(first)
+    go = lambda i: (page.evaluate("i=>tourGo(TOURS.findIndex(t=>t.id===i),0)", i), page.wait_for_timeout(300))
+    for i, group in first.items():
+        go(i)
+        assert lit() == group.split(), i
+    go('fblock')
+    assert page.evaluate("[...document.querySelectorAll('#pt .tile')].flatMap((t,i)=>t.classList.contains('dim')?[]:[i+1])") == [*range(57, 72), *range(89, 104)]
+    # a category picked by the reader wins, the next step and the closed tour give the table back
+    go('oxygens')
+    page.click('#key [data-c=h]')
+    assert lit() == 'F Cl Br I At Ts'.split()
+    page.click('#key [data-c=h]')
+    assert lit() == 'O S Se Te Po Lv'.split()
+    page.click('#tourN')
+    page.wait_for_timeout(300)
+    assert len(lit()) == 118
+    page.click('#tourP')
+    page.wait_for_timeout(300)
+    assert len(lit()) == 6
+    page.click('#tourX')
+    assert len(lit()) == 118
+
+
+def test_on_a_phone_the_lit_family_stands_above_the_card(open_page):
+    page = open_page('', width=390, height=800)
+    for i in ('halogens', 'nobles', 'alkali', 'alkearth', 'oxygens', 'borons', 'carbons', 'nitrogens'):
+        page.evaluate("i=>tourGo(TOURS.findIndex(t=>t.id===i),0)", i)
+        page.wait_for_timeout(400)
+        page.wait_for_function("""()=>{const c=document.getElementById('tour').getBoundingClientRect(),
+          L=[...document.querySelectorAll('#pt .tile:not(.dim)')].map(t=>t.getBoundingClientRect());
+          return L.length>5&&L.length<8&&L.every(r=>r.top>=0&&r.bottom<=c.top&&r.left>=0&&r.right<=innerWidth)}""", timeout=3000)
