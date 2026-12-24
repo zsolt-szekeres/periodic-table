@@ -146,7 +146,7 @@ function road(){
 }
 // ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
 // the view of the table that shows what a button of a trend figure names
-const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',gap:'cond'};
+const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',rad:'rad',cond:'cond',gap:'cond'};
 const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
 const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
  d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
@@ -549,5 +549,45 @@ function hisotopes(){
    note:tr(n?'Red with a plus: proton; grey: neutron. Only the nucleus is drawn.':'Both glasses hold ordinary cold water. Ice of heavy water is about 11% denser than ordinary ice, denser even than liquid water.'),
    alt:n?K.map(([t,s,L,w])=>`${tr(t)}: ${tr(w)}, ${tr('neutrons in the nucleus')}: ${L.length-1}`).join('; ')+'.':tr('Two glasses of water. The piece of ordinary ice floats at the top, the piece of heavy ice lies at the bottom.')});
 }
-return{hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- period 3. Covalent radius in pm, electronegativity, first ionisation energy in kJ/mol, melting point in °C, conductivity in MS/m (0: does not conduct): the values of the page
+const P3=[['Na',166,.93,495.8,97.8,21],['Mg',141,1.31,737.7,650,22.8],['Al',121,1.61,577.5,660.3,37.7],['Si',111,1.9,786.5,1414,0],['P',107,2.19,1011.8,44.15,0],['S',105,2.58,999.6,115.2,0],['Cl',102,3.16,1251.2,-101.5,0],['Ar',106,null,1520.6,-189.3,0]];
+const P3O={rad:[1,180,[0,60,120,180],'Covalent radius','pm','The atoms shrink step by step. The value of argon (pale) is an estimate and does not fit the series: argon forms no ordinary bonds.'],
+ en:[2,4,[0,1,2,3,4],'Electronegativity','','It grows at every step. Argon has no value here.'],
+ ie:[3,1700,[0,500,1000,1500],'Ionisation energy','kJ/mol','It rises, with two dips (orange): aluminium begins the 3p subshell, and in sulfur two electrons have to share an orbital for the first time.'],
+ mp:[4,1500,[0,500,1000,1500],'Melting point','°C','It climbs to silicon, the network, and falls at once to the small molecules of white phosphorus.'],
+ cond:[5,40,[0,10,20,30,40],'Electrical conductivity','MS/m','The three metals conduct well. Silicon is a semiconductor: far too little to be seen on this scale. The others do not conduct.']};
+let p3a='rad',p3m='mp',p3w='ox';
+function p3bars(o,keys,set){
+  const[i,m,ts,,u,note]=P3O[o],neg=o==='mp',Y=v=>(neg?122:142)-v/m*(neg?94:112),x=k=>64+k*39,v=r=>r[i]==null||o==='cond'&&!r[i]?'–':A.num(o==='en'?r[i].toFixed(2):o==='cond'?r[i].toFixed(1):r[i].toFixed(0));
+  const c=(r,k)=>o==='ie'&&(k===2||k===5)?'#ffb45e':k<3?'#a9c6ff':k===3?'#7fd6c2':'#d9a3ea';
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M42 ${f1(Y(t))}H350" ${t||!neg?'class="g"':'stroke="var(--ink)" stroke-width="1.3"'}/><text x="37" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">${u}</text>
+  ${P3.map((r,k)=>{const q=r[i]||0,y=Math.min(Y(0),Y(q)),h=Math.max(q?1.5:0,Math.abs(Y(q)-Y(0))),pale=o==='rad'&&k===7;return`<rect x="${x(k)-15}" y="${f1(y)}" width="30" height="${f1(h)}" rx="2" fill="${c(r,k)}"${pale?' opacity=".45" stroke="var(--mute)" stroke-dasharray="3 3"':''}/><text x="${x(k)}" y="${f1(q<0?Y(q)+12:y-5)}" text-anchor="middle" class="k" style="${wt};font-size:10.5px">${v(r)}</text><text x="${x(k)}" y="168" text-anchor="middle" class="k" style="${wt}">${r[0]}</text>`}).join('')}`,
+  {grp:P3.map(r=>r[0]),opts:keys.map(k=>[k,tr(P3O[k][3]),'',k===o,VIEW[k]]),set,note:tr(note),alt:tr(P3O[o][3])+(u?', '+u:'')+': '+P3.map(r=>r[0]+' '+v(r)).join('; ')+'. '+tr(note)});
+}
+const p3atoms=()=>p3bars(p3a,['rad','en','ie'],k=>{p3a=k}),p3matter=()=>p3bars(p3m,['mp','cond'],k=>{p3m=k});
+function p3build(){
+  const at=(x,y,c,r=8)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}" stroke="#0007"/>`,ln=(a,b)=>`<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="#4b5563" stroke-width="2.6"/>`,W=110,H=84;
+  const net=(P,B,c,r)=>B.map(([a,b])=>ln(P[a],P[b])).join('')+P.map(p=>at(...p,c,r)).join('');
+  const metal=[0,1,2].flatMap(r=>[0,1,2,3].map(c=>at(17+c*25.5,16+r*26,'#a9c6ff',9)+`<path d="M${17+c*25.5-3.5} ${16+r*26}h7M${17+c*25.5} ${16+r*26-3.5}v7" stroke="#111" stroke-width="1.5"/>`)).join('')+[[30,27],[55,31],[81,28],[29,57],[56,53],[80,56],[17,30],[93,55]].map(p=>dot(...p,EA,3)).join('');
+  const G=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++)G.push([17+c*25.5,16+r*26]);
+  const si=G.map(([x,y])=>`<path d="M${x-14} ${y}h28M${x} ${y-14}v28" stroke="#4b5563" stroke-width="2.6"/>`).join('')+G.map(p=>at(...p,'#7fd6c2')).join('');
+  const p4=(x,y,a)=>{const P=[0,1,2].map(k=>pol(x,y,14,a+k*120)).concat([[x,y]]);return net(P,[[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]],'#d9a3ea',6)};
+  const s8=(x,y)=>{const P=[...Array(8)].map((_,k)=>{const a=k*Math.PI/4+.39;const q=k%2?31:23;return[x+Math.cos(a)*q,y+Math.sin(a)*q]});return net(P,P.map((_,k)=>[k,(k+1)%8]),'#f2d930',6.5)};
+  const cl=(x,y,a)=>{const c=Math.cos(a)*7,s=Math.sin(a)*7;return at(x-c,y-s,'#c9ef6f',8.5)+at(x+c,y+s,'#c9ef6f',8.5)};
+  const box=(i,g,t,s)=>{const x=6+i%3*117,y=4+Math.floor(i/3)*126;return`<svg x="${x}" y="${y}" width="${W}" height="${H}"><rect width="${W}" height="${H}" rx="8" fill="#eef3f8"/>${g}</svg><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="none" stroke="var(--mute)"/>${ttl(x+W/2,y+99,t)}${sub(x+W/2,y+114,s)}`};
+  return out(`viewBox="0 0 354 250" aria-hidden="true" focusable="false">${box(0,metal,'Na, Mg, Al',tr('metal'))}${box(1,si,'Si',tr('network'))}${box(2,p4(28,28,-90)+p4(80,24,-60)+p4(54,62,-100),'P',tr('{0} molecules','P₄'))}${box(3,s8(55,42),'S',tr('{0} molecules','S₈'))}${box(4,cl(24,24,.5)+cl(74,20,-.4)+cl(38,62,-.8)+cl(88,60,1.1),'Cl',tr('{0} molecules','Cl₂'))}${box(5,[[20,22],[66,16],[92,50],[42,56],[74,72]].map(p=>at(...p,'#b9a4f0',9)).join(''),'Ar',tr('single atoms'))}`,
+  {note:tr('Sketch, flat and not to scale. In silicon the four bonds really point to the corners of a tetrahedron. Phosphorus is shown in its white form.'),
+   alt:tr('Six boxes. Sodium, magnesium and aluminium: positive ions with free electrons between them. Silicon: a network in which each atom has four bonds. Phosphorus: molecules of four atoms. Sulfur: a ring of eight atoms. Chlorine: pairs of atoms. Argon: single atoms.')});
+}
+// pH of the solutions, about 1 mol/dm³ (Chemguide, rounded); null: does not react with water; 's': strongly acidic, no value given
+const PW={ox:['oxides',[['Na₂O',14],['MgO',9],['Al₂O₃',null],['SiO₂',null],['P₄O₁₀',1],['SO₃',0],['Cl₂O₇',0]],'From strongly basic to strongly acidic. Aluminium oxide and silicon dioxide do not react with water: they show their nature with acids and bases.'],
+ cl:['chlorides',[['NaCl',7],['MgCl₂',6],['AlCl₃',2.5],['SiCl₄','s'],['PCl₅','s']],'From neutral to strongly acidic. Hollow: the reaction with water gives hydrochloric acid, no value is given in the source.']};
+function p3water(){
+  const[,L,note]=PW[p3w],Y=v=>150-v*9.6,ox=p3w==='ox',n=L.length,x=k=>62+(k+.5)*288/n,says=p=>p===null?tr('no reaction with water'):p==='s'?tr('strongly acidic'):'pH '+A.num(p);
+  return out(`viewBox="0 0 354 182" aria-hidden="true" focusable="false"><defs><linearGradient id="p3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6fd8"/><stop offset=".5" stop-color="#7fc98a"/><stop offset="1" stop-color="#e5484d"/></linearGradient></defs><rect x="40" y="${f1(Y(14))}" width="9" height="${f1(Y(0)-Y(14))}" rx="4" fill="url(#p3g)"/>
+  ${[0,7,14].map(t=>`<path d="M54 ${f1(Y(t))}H350" class="g"/><text x="34" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${t}</text>`).join('')}<text x="34" y="${f1(Y(10.5)+4)}" text-anchor="end" class="k" style="${wt}">pH</text>
+  ${L.map(([t,p],k)=>`${p===null?`<text x="${f1(x(k))}" y="${f1(Y(7)-6)}" text-anchor="middle" class="k" style="${wt};font-size:15px">–</text>`:p==='s'?`<circle cx="${f1(x(k))}" cy="${f1(Y(1))}" r="7.5" fill="var(--panel)" stroke="#e5484d" stroke-width="2.6"/>`:`<circle cx="${f1(x(k))}" cy="${f1(Y(p))}" r="8" fill="${p>7?'#3b6fd8':p===7?'#7fc98a':p>=5?'#e0b23c':'#e5484d'}" stroke="#0007"/><text x="${f1(x(k))}" y="${f1(p>12?Y(p)+22:Y(p)-12)}" text-anchor="middle" class="k" style="${wt}">${A.num(p)}</text>`}<text x="${f1(x(k))}" y="176" text-anchor="middle" class="k" style="${wt}">${t}</text>`).join('')}`,
+  {grp:P3.slice(0,ox?7:5).map(r=>r[0]),opts:Object.entries(PW).map(([k,v])=>[k,tr(v[0]),'',k===p3w]),set:k=>{p3w=k},note:tr(note)+' '+tr('Rounded values for fairly concentrated solutions.'),alt:tr(PW[p3w][0])+': '+L.map(([t,p])=>t+' '+says(p)).join('; ')+'. '+tr(note)});
+}
+return{p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

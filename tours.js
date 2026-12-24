@@ -2531,6 +2531,135 @@ window.TOURS=[
   ]
  },
  {
+  "id": "period3",
+  "lv": 2,
+  "th": "The order of the table",
+  "en": "A journey across period 3: from metal to noble gas",
+  "hu": "Végig a 3. perióduson: a fémtől a nemesgázig",
+  "pre": [
+   "One element, many forms",
+   "Atoms large and small",
+   "Acids, bases and the amphoteric staircase"
+  ],
+  "steps": [
+   {
+    "h": "#view=look&t=298&level=core",
+    "en": "Walk along one row: sodium, magnesium, aluminium, silicon, phosphorus, sulfur, chlorine, argon. A soft metal that reacts vigorously with water stands at one end, a gas that reacts with neither oxygen nor chlorine at the other.[1] Yet each step adds only one proton to the nucleus and one electron to the third shell; the ten electrons inside stay the same. So whatever changes along the row comes from these two small steps, repeated seven times. Watch how each property behaves. Some change little by little, others make a sudden jump. This tour asks why.",
+    "hu": "Járj végig egy soron: nátrium, magnézium, alumínium, szilícium, foszfor, kén, klór, argon. Az egyik végén puha, a vízzel hevesen reagáló fém áll, a másikon egy gáz, amely az oxigénnel és a klórral sem reagál.[1] Pedig minden lépés csak egy protont ad az atommaghoz és egy elektront a harmadik héjhoz; a belső tíz elektron ugyanaz marad. Ami tehát a sorban változik, az ebből a két kis lépésből következik, hétszer egymás után. Figyeld, hogyan viselkednek a tulajdonságok. Van, amelyik lépésről lépésre változik, és van, amelyik hirtelen ugrik. Ez a túra azt kérdezi, miért.",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/period3/elementsreact.html"
+    ]
+   },
+   {
+    "h": "#view=rad&level=core",
+    "en": "First the atoms themselves. From sodium to chlorine the nucleus gains six protons, while the inner electrons shield it about as much as before. The outer electrons are pulled closer, and the atoms shrink: from 166 pm to 102 pm. For the same reason the electronegativity grows from 0.93 to 3.16. Both change smoothly. Argon does not fit the series, because it forms no ordinary bonds from which a radius could be measured.[1] The ionisation energy rises too, but not at every step.",
+    "hu": "Először maguk az atomok. A nátriumtól a klórig hat protonnal nő az atommag töltése, a belső elektronok viszont nagyjából ugyanannyira árnyékolják, mint előtte. A külső elektronok közelebb kerülnek, az atomok kisebbek lesznek: 166 pm-ről 102 pm-re csökken a sugaruk. Ugyanezért nő az elektronegativitás 0,93-ról 3,16-ra. Mindkettő fokozatosan változik. Az argon nem illik a sorba, mert nincsenek olyan szokásos kötései, amelyekből sugarat lehetne mérni.[1] Az ionizációs energia is nő, de nem minden lépésnél.",
+    "fig": "p3atoms",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Period/Period_3_Elements/Physical_Properties_of_Period_3_Elements"
+    ]
+   },
+   {
+    "h": "#view=ie&level=core",
+    "en": "The ionisation energy has two small dips. Aluminium (578 kJ/mol) lies below magnesium (738). Its outermost electron is the first in the 3p subshell, which lies a little farther out and is better shielded than 3s, so it comes off more easily. Sulfur (1000) lies just below phosphorus (1012). In phosphorus the three 3p electrons each have an orbital of their own. In sulfur a fourth has to share one, and the two repel each other.[1] So the dips are no exceptions to be learned by heart: they show the subshells. Look at period 2 as well: the same dips come at boron and at oxygen.",
+    "hu": "Az ionizációs energiában két kis visszaesés van. Az alumíniumé (578 kJ/mol) kisebb, mint a magnéziumé (738). A legkülső elektronja az első a 3p alhéjon, amely kicsit kijjebb van és jobban árnyékolt, mint a 3s, ezért könnyebben leszakad. A kéné (1000) kicsivel kisebb, mint a foszforé (1012). A foszfor három 3p elektronjának külön-külön pályája van. A kénben a negyediknek osztoznia kell az egyiken, és a két elektron taszítja egymást.[1] A visszaesések tehát nem bemagolandó kivételek: az alhéjakat mutatják meg. Nézd meg a 2. periódust is: ugyanez történik a bórnál és az oxigénnél.",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Period/Period_3_Elements/Physical_Properties_of_Period_3_Elements"
+    ]
+   },
+   {
+    "h": "#view=ltype&level=core",
+    "en": "Now put many atoms together. Sodium, magnesium and aluminium have few outer electrons, and they hold them loosely: these are shared by the whole metal. Silicon has four and uses them for four bonds, one to each neighbour, so a single network runs through the crystal. Phosphorus needs only three bonds, sulfur two, chlorine one. Their bonds are used up within small molecules: P₄, S₈ and Cl₂. Argon, with eight outer electrons, stays alone.[1] This change is not gradual: between silicon and white phosphorus the endless network breaks up into separate molecules.",
+    "hu": "Most tegyünk össze sok atomot. A nátriumnak, a magnéziumnak és az alumíniumnak kevés külső elektronja van, és lazán tartják őket: ezeken az egész fém osztozik. A szilíciumnak négy van, és négy kötést létesít velük, minden szomszédjával egyet, így egyetlen háló fut végig a kristályon. A foszfornak már csak három kötés kell, a kénnek kettő, a klórnak egy. Ezek a kötések kis molekulákon belül elfogynak: P₄, S₈ és Cl₂. Az argon a nyolc külső elektronjával egyedül marad.[1] Ez a változás nem fokozatos: a szilícium és a fehérfoszfor között a végtelen háló különálló molekulákra esik szét.",
+    "fig": "p3build",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Period/Period_3_Elements/Physical_Properties_of_Period_3_Elements"
+    ]
+   },
+   {
+    "h": "#view=mp&level=core",
+    "en": "This jump shows in the melting points. Silicon melts at 1414 °C, its neighbour, white phosphorus, at 44 °C. Are the bonds in phosphorus that much weaker? No: they do not even break. To melt silicon, strong bonds in the network have to be loosened. To melt phosphorus, only the weak attraction between whole P₄ molecules has to be overcome. S₈ is larger, attracts its neighbours more strongly and melts at a higher temperature.[1] Among the metals the melting point rises, because more electrons per atom hold them together. The conductivity ends with the metals; silicon conducts only a little.",
+    "hu": "Ez az ugrás az olvadáspontokon is látszik. A szilícium 1414 °C-on olvad, a szomszédja, a fehérfoszfor 44 °C-on. Ennyivel gyengébbek volnának a foszfor kötései? Nem: fel sem szakadnak. A szilícium megolvasztásához a háló erős kötéseit kell fellazítani. A foszforéhoz csak az egész P₄-molekulák közti gyenge vonzást kell legyőzni. Az S₈ nagyobb, erősebben vonzza a szomszédait, és magasabb hőmérsékleten olvad.[1] A fémek között az olvadáspont nő, mert atomonként több elektron tartja össze őket. Jól csak a fémek vezetnek, a szilícium már csak egy kicsit.",
+    "fig": "p3matter",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Period/Period_3_Elements/Physical_Properties_of_Period_3_Elements"
+    ]
+   },
+   {
+    "h": "#view=ox&level=core",
+    "en": "Next, compounds. Look at the highest oxidation state of each element: +1, +2, +3, +4, +5, +6, +7. It equals the number of outer electrons. This is why the oxides follow one simple rhythm: Na₂O, MgO, Al₂O₃, SiO₂, P₄O₁₀, SO₃, Cl₂O₇. For each atom of the element there is half an oxygen atom more at every step. From the place in the row alone you could have written these formulas down, much as Mendeleev used such patterns to predict the compounds of undiscovered elements. Argon ends the series: no oxide of it is known. Lower states exist as well, as in SO₂ and PCl₃.",
+    "hu": "Jöjjenek a vegyületek. Nézd meg az egyes elemek legnagyobb oxidációs számát: +1, +2, +3, +4, +5, +6, +7. Megegyezik a külső elektronok számával. Ezért követnek az oxidok egyetlen egyszerű ritmust: Na₂O, MgO, Al₂O₃, SiO₂, P₄O₁₀, SO₃, Cl₂O₇. Az elem minden atomjára lépésenként fél oxigénatommal több jut. Ezeket a képleteket pusztán a sorban elfoglalt helyből felírhattad volna, ahogy Mengyelejev is ilyen szabályosságokból jósolta meg a még fel nem fedezett elemek vegyületeit. Az argon lezárja a sort: egyetlen oxidja sem ismert. Kisebb oxidációs számok is előfordulnak, például a SO₂-ban és a PCl₃-ban."
+   },
+   {
+    "h": "#view=oxa&level=core",
+    "en": "What does water do with them? Sodium oxide gives a strongly basic solution, magnesium oxide a slightly basic one. Aluminium oxide and silicon dioxide do not react with water. The oxides of phosphorus, sulfur and chlorine give acids.[1] The chlorides change too. Sodium chloride simply dissolves, and the solution stays neutral. Aluminium chloride gives an acidic solution, and silicon tetrachloride reacts violently, giving off fumes of hydrogen chloride.[2] The cause is the same: on the left the bonds are mainly ionic, on the right covalent, because the difference in electronegativity shrinks.",
+    "hu": "Mit kezd velük a víz? A nátrium-oxid erősen lúgos oldatot ad, a magnézium-oxid enyhén lúgosat. Az alumínium-oxid és a szilícium-dioxid nem reagál a vízzel. A foszfor, a kén és a klór oxidjából sav lesz.[1] A kloridok is változnak. A nátrium-klorid egyszerűen feloldódik, az oldata semleges marad. Az alumínium-klorid savas oldatot ad, a szilícium-tetraklorid pedig hevesen reagál, és hidrogén-klorid-füst száll fel belőle.[2] Az ok ugyanaz: balra a kötések főleg ionosak, jobbra kovalensek, mert csökken az elektronegativitások különbsége.",
+    "fig": "p3water",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/period3/oxidesh2o.html",
+     "https://www.chemguide.co.uk/inorganic/period3/chlorides.html"
+    ]
+   },
+   {
+    "h": "#potassium&view=rad&level=core",
+    "en": "After argon comes potassium, and the row starts again: a new shell, one outer electron, a large atom, a soft metal. That is what the word period means. Sort what you have seen. Radius, electronegativity and highest oxidation state change step by step, because they follow the charge of the nucleus and the number of electrons. Structure, melting point and conductivity jump, because they depend on what the atoms build together. Period 2 runs in a similar way, with carbon in the place of silicon, though nitrogen and oxygen form small molecules, N₂ and O₂. In period 4 ten transition metals come in between.",
+    "hu": "Az argon után a kálium jön, és a sor újrakezdődik: új héj, egy külső elektron, nagy atom, puha fém. Ezt jelenti a periódus szó. Rendezd el, amit láttál. A sugár, az elektronegativitás és a legnagyobb oxidációs szám lépésről lépésre változik, mert az atommag töltését és az elektronok számát követi. A szerkezet, az olvadáspont és a vezetés ugrik, mert azon múlik, mit építenek fel együtt az atomok. A 2. periódus hasonlóan halad, a szilícium helyén a szénnel, bár a nitrogén és az oxigén kis molekulákat alkot: N₂ és O₂. A 4. periódusban tíz átmenetifém ékelődik közbe."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Silicon and phosphorus are neighbours. Why does one melt at 1414 °C and the other, as white phosphorus, at 44 °C?",
+     "hu": "A szilícium és a foszfor szomszédok. Miért olvad az egyik 1414 °C-on, a másik, fehérfoszforként, 44 °C-on?"
+    },
+    "a": {
+     "en": "Silicon is one network of strong covalent bonds, which have to be loosened. White phosphorus is made of P₄ molecules; on melting only the weak attraction between them is overcome.",
+     "hu": "A szilícium egyetlen, erős kovalens kötésekből álló háló, ezeket kell fellazítani. A fehérfoszfor P₄-molekulákból áll; olvadáskor csak a köztük ható gyenge vonzást kell legyőzni."
+    }
+   },
+   {
+    "q": {
+     "en": "Why do the atoms become smaller from sodium to chlorine, although they have more and more electrons?",
+     "hu": "Miért lesznek egyre kisebbek az atomok a nátriumtól a klórig, pedig egyre több az elektronjuk?"
+    },
+    "a": {
+     "en": "The new electrons go into the same shell, while the charge of the nucleus grows and the inner electrons shield it about as much as before. So the shell is pulled closer.",
+     "hu": "Az új elektronok ugyanarra a héjra kerülnek, közben nő az atommag töltése, és a belső elektronok nagyjából ugyanannyira árnyékolják. Így a héj közelebb húzódik."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does aluminium lose its first electron more easily than magnesium?",
+     "hu": "Miért adja le könnyebben az első elektronját az alumínium, mint a magnézium?"
+    },
+    "a": {
+     "en": "The electron of aluminium comes from the 3p subshell, which lies farther out and is better shielded than the 3s subshell of magnesium.",
+     "hu": "Az alumínium elektronja a 3p alhéjról távozik, amely kijjebb van és jobban árnyékolt, mint a magnézium 3s alhéja."
+    }
+   },
+   {
+    "q": {
+     "en": "An element of this row forms the oxide XO₃. Which one is it, and will its solution in water be acidic or basic?",
+     "hu": "A sor egyik eleme XO₃ képletű oxidot alkot. Melyik ez, és savas vagy lúgos lesz a vizes oldata?"
+    },
+    "a": {
+     "en": "Sulfur: three oxygens at −2 make +6, so it has six outer electrons. The solution is acidic; it contains sulfuric acid.",
+     "hu": "A kén: három −2-es oxigén +6-ot jelent, tehát hat külső elektronja van. Az oldat savas, kénsavat tartalmaz."
+    }
+   },
+   {
+    "q": {
+     "en": "Which of these change step by step along the row, and which jump: melting point, radius, electronegativity, structure?",
+     "hu": "Melyik változik lépésről lépésre a sorban, és melyik ugrik: olvadáspont, sugár, elektronegativitás, szerkezet?"
+    },
+    "a": {
+     "en": "Radius and electronegativity belong to the single atom and change step by step. Structure and melting point depend on how the atoms are joined, and they jump after silicon.",
+     "hu": "A sugár és az elektronegativitás az egyes atomhoz tartozik, és lépésenként változik. A szerkezet és az olvadáspont azon múlik, hogyan kapcsolódnak össze az atomok, és a szilícium után ugrik."
+    }
+   }
+  ]
+ },
+ {
   "id": "hydrogen",
   "lv": 2,
   "th": "Families of elements",
