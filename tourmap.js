@@ -16,7 +16,7 @@ box:['dmetals','hydrogen','halogens','alkali','oxygens','alkearth','nitrogens','
 // weaker links: related, a side path, not needed
 rel:'states-mix states-forms states-uncertain join-metals metals-ident react-mole mix-body origin-body atom-disc origin-isotopes origin-nucleus ident-colours atomhist-isotopes tablehist-shape shape-period3 shape-fblock sizes-jumps sizes-inout oxstates-activity acids-activity bonds-colours halogens-alkali halogens-nobles halogens-forces oxygens-forms oxygens-forces oxygens-nitrogens alkali-alkearth alkali-colours alkali-redox alkearth-colours alkearth-react alkearth-body borons-carbons carbons-forms carbons-conductors nitrogens-forces nitrogens-whyreact nobles-light hydrogen-isotopes hydrogen-forces dmetals-ioncolours dmetals-halffull whyreact-redox whyreact-jumps forms-crystals spdf-light spdf-spectra spdf-orbitals orbitals-jumps halffull-magnets light-spectra light-chains whycolour-complexes whycolour-relativity whycolour-fblock forces-inout chains-fblock magnets-conductors jumps-redox'.split(' ').map(x=>x.split('-')),
 // planned tours, shown on the preview only: level, name, what they build on
-plan:[{id:'fblock',lv:3,en:'Lanthanides and actinides',hu:'Lantanoidák és aktinoidák',pre:['halffull']}]};
+plan:[]};
 // A: {tr, esc, lang(), level(), LV, go(i), opener()}. Gives open(i), next(i), done(i), finish(i)
 window.TOURMAPUI=A=>{
 const M=window.TOURMAP,{tr,esc}=A,T=window.TOURS,dev=/^(dev\.|localhost$|127\.)/.test(location.hostname);
@@ -93,7 +93,7 @@ function draw(){
   const v0=$$('.tkv'),at=v0?[v0.scrollLeft,v0.scrollTop]:null,s=small();
   dlg.innerHTML=`<div class="tkx"><h2>${tr('Map of the tours')}</h2>${s?'':`<button type="button" class="sm" id="tmZ" aria-pressed="${all}">${tr('Whole map')}</button>`}<button type="button" class="sm" id="tmX" aria-label="${tr('Close')}">✕</button></div>
   ${s?list():canvas()}<div class="tkf" aria-live="polite">${info()}</div>
-  ${s?'':`<p class="tkk tn"><span class="k ready"></span>${tr('you can start it')} <span class="k done">✓</span>${tr('done')} <span class="k later"></span>${tr('better after some others')}${dev?` <span class="k plan"></span>${tr('planned')}`:''} <span class="k ln"></span>${tr('builds on')} <span class="k lw"></span>${tr('related, shown for the chosen tour')}</p>`}`;
+  ${s?'':`<p class="tkk tn"><span class="k ready"></span>${tr('you can start it')} <span class="k done">✓</span>${tr('done')} <span class="k later"></span>${tr('better after some others')}${dev&&M.plan.length?` <span class="k plan"></span>${tr('planned')}`:''} <span class="k ln"></span>${tr('builds on')} <span class="k lw"></span>${tr('related, shown for the chosen tour')}</p>`}`;
   $$('#tmX').onclick=()=>dlg.close();
   const z=$$('#tmZ');if(z)z.onclick=()=>{all=!all;z.setAttribute('aria-pressed',all);fit()};
   dlg.querySelectorAll('.tkn').forEach(b=>b.onclick=()=>choose(sel===b.dataset.n?null:b.dataset.n));

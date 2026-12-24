@@ -5181,6 +5181,147 @@ window.TOURS=[
   ]
  },
  {
+  "id": "fblock",
+  "lv": 3,
+  "en": "Lanthanides and actinides",
+  "hu": "Lantanoidák és aktinoidák",
+  "pre": [
+   "Half-filled and filled subshells"
+  ],
+  "steps": [
+   {
+    "h": "#cerium&view=blk&level=higher",
+    "en": "Two rows stand below the table, as if they were a footnote. They are not: they belong in periods 6 and 7, and stand apart only to save space. Here a new subshell fills, 4f in the lanthanides and 5f in the actinides. It has seven orbitals, so there is room for 14 electrons. The filling is not quite regular, because 4f and 5d, and also 5f and 6d, are very close in energy.[1] Lanthanum and gadolinium put one electron into 5d; thorium puts two into 6d and none into 5f. Yet the chemistry of the two rows differs far more than their filling. This tour asks why.",
+    "hu": "A táblázat alatt két sor áll, mintha lábjegyzet volna. Nem az: a 6. és a 7. periódusba tartoznak, és csak helytakarékosságból állnak külön. Itt új alhéj töltődik be: a lantanoidákban a 4f, az aktinoidákban az 5f. Hét pályája van, tehát 14 elektron fér el rajta. A betöltődés nem egészen szabályos, mert a 4f és az 5d, illetve az 5f és a 6d energiája nagyon közel van egymáshoz.[1] A lantán és a gadolínium egy elektront az 5d-re tesz; a tórium kettőt a 6d-re, és egyet sem az 5f-re. A két sor kémiája mégis sokkal jobban eltér, mint a betöltődésük. Ez a túra azt kérdezi, miért.",
+    "fig": "fconf",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/4_f-Block_Elements/The_Lanthanides/aLanthanides:_Properties_and_Reactions"
+    ]
+   },
+   {
+    "h": "#ytterbium&view=ox&level=higher",
+    "en": "The lanthanides are alike as hardly any other elements are. The reason lies in the place of the new electrons. The 4f orbitals sit deep inside the atom, within the filled 5s and 5p subshells, so the neighbours hardly notice how many electrons they hold. From outside nearly all of these atoms look the same, and in compounds they are usually +3.[1] For chemists this was a nightmare. A black stone from the Swedish village of Ytterby kept yielding new elements for over a century; ytterbium, yttrium, terbium and erbium are named after the village.[2] To free lutetium from ytterbium, Georges Urbain crystallised a salt 15 000 times.[3]",
+    "hu": "A lantanoidák úgy hasonlítanak egymásra, mint szinte semelyik más elemek. Az ok az új elektronok helye. A 4f-pályák mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéjon belül, ezért a szomszédok alig veszik észre, hány elektron van rajtuk. Kívülről szinte mindegyik atom egyformának látszik, és vegyületeikben rendszerint +3-asak.[1] A vegyészeknek ez rémálom volt. Egy fekete kőből, amely a svédországi Ytterby faluból származott, több mint egy évszázadon át kerültek elő új elemek; az itterbium, az ittrium, a terbium és az erbium a faluról kapta a nevét.[2] Georges Urbain 15 000-szer kristályosított át egy sót, hogy a lutéciumot elválassza az itterbiumtól.[3]",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/4_f-Block_Elements/The_Lanthanides/aLanthanides:_Properties_and_Reactions",
+     "https://edu.rsc.org/feature/the-most-important-village-in-chemistry/3009670.article",
+     "https://link.springer.com/content/pdf/10.1557/s43577-022-00288-4.pdf"
+    ]
+   },
+   {
+    "h": "#lutetium&view=ion&level=higher",
+    "en": "One thing does change, slowly but steadily. At each step the nucleus gains a proton, and the added 4f electron screens it poorly, so the ion shrinks: from 103 pm for La³⁺ to 86 pm for Lu³⁺. This is the lanthanide contraction.[1] No single step is larger than about 2 pm, but this small difference is what the separation of these metals has to live on. The effect reaches further. Hafnium comes right after them, and its ion, Hf⁴⁺ with 71 pm, is practically as large as Zr⁴⁺ above it with 72. So the two occur together, and hafnium long went unnoticed in zirconium minerals.[2] In 1923 Dirk Coster and the Hungarian George de Hevesy found it in Copenhagen, by X-rays.[3]",
+    "hu": "Egyvalami azért változik, lassan, de folyamatosan. Lépésenként egy proton kerül az atommagba, az új 4f-elektron pedig rosszul árnyékolja, ezért az ion zsugorodik: a La³⁺ 103 pm-éről a Lu³⁺ 86 pm-ére. Ez a lantanoidakontrakció.[1] Egyik lépés sem nagyobb kb. 2 pm-nél, ezeknek a fémeknek az elválasztása mégis erre a kis különbségre épül. A hatás messzebbre is elér. Közvetlenül utánuk a hafnium jön, és ionja, a 71 pm-es Hf⁴⁺ gyakorlatilag akkora, mint a fölötte álló, 72 pm-es Zr⁴⁺. Ezért együtt fordulnak elő, és a hafnium sokáig észrevétlen maradt a cirkóniumásványokban.[2] 1923-ban Dirk Coster és a magyar Hevesy György találta meg Koppenhágában, röntgensugárzással.[3]",
+    "fig": "fradii",
+    "src": [
+     "https://www.open.edu/openlearn/science-maths-technology/metals-medicine/content-section-3.5.1",
+     "https://periodic-table.rsc.org/podcast/72/hafnium",
+     "https://www.nhm.uio.no/english/about/organization/research-collections/people/rtronnes/4/other/hf-100-eng.pdf"
+    ]
+   },
+   {
+    "h": "#europium&view=ox&level=higher",
+    "en": "Not all of them keep strictly to +3. Some exceptions reach an empty, half-filled or full 4f subshell, as you saw in the tour on such subshells: Ce⁴⁺, Eu²⁺, Tb⁴⁺ and Yb²⁺. This rule has gaps. It does not explain Sm²⁺ or Pr⁴⁺, and it says nothing about how stable a state is in water. In practice it is worth a lot, though. An ion with another charge behaves differently, and suddenly the separation is easy. Cerium oxidised to +4 falls out of solution, while its neighbour lanthanum stays dissolved as La³⁺.[1] Europium can be singled out too, after reduction to +2. In the figure compare the two rows; we shall come back to the lower one.",
+    "hu": "Nem mindegyik ragaszkodik szigorúan a +3-hoz. Néhány kivétel üres, félig vagy teljesen telt 4f-alhéjat ér el, ahogy az ilyen alhéjakról szóló túrában láttad: Ce⁴⁺, Eu²⁺, Tb⁴⁺ és Yb²⁺. A szabálynak vannak hézagai. Nem magyarázza a Sm²⁺-t vagy a Pr⁴⁺-t, és nem mondja meg, mennyire stabil egy állapot vízben. A gyakorlatban mégis sokat ér. Az eltérő töltésű ion másképp viselkedik, és az elválasztás hirtelen könnyű lesz. A +4-esre oxidált cérium kiválik az oldatból, a szomszédja, a lantán La³⁺-ként oldva marad.[1] Az európium is kiemelhető, ha +2-esre redukálják. Az ábrán hasonlítsd össze a két sort; az alsóra még visszatérünk.",
+    "fig": "fstates",
+    "src": [
+     "https://sites.chemistry.unt.edu/~jimm/REDISCOVERY%207-09-2018/Hexagon%20Articles/rare%20earths%20II.pdf"
+    ]
+   },
+   {
+    "h": "#neodymium&view=mag&t=298&level=higher",
+    "en": "Electrons hidden so deep have their uses. Because the surroundings hardly disturb them, they give light in narrow lines of almost fixed colour: Eu³⁺ red, Tb³⁺ green. Together with the blue of Eu²⁺ they turn ultraviolet light into visible light in lamps.[1] Many 4f electrons also stay unpaired. With iron and boron neodymium makes very strong magnets, which drive electric cars and sit in wind turbines.[2] The metals are often called rare earths, yet they are not rare: there is more cerium in the Earth’s crust than copper.[3] They are just seldom concentrated in one place and hard to separate. Only promethium is truly rare: it has no stable isotope.",
+    "hu": "Az ilyen mélyre rejtett elektronoknak hasznuk is van. Mivel a környezet alig zavarja őket, keskeny vonalakban, szinte állandó színnel világítanak: az Eu³⁺ vörösen, a Tb³⁺ zölden. Az Eu²⁺ kékjével együtt a lámpákban látható fénnyé alakítják az ultraibolyát.[1] Sok 4f-elektron párosítatlan is marad. A neodímium vassal és bórral nagyon erős mágnest ad; ilyen hajtja az elektromos autókat, és ilyen van a szélturbinákban.[2] Ezeket a fémeket gyakran ritkaföldfémeknek hívják, pedig nem ritkák: a földkéregben több a cérium, mint a réz.[3] Csak ritkán dúsulnak fel egy helyen, és nehéz őket elválasztani. Igazán ritka csak a prométium: nincs stabil izotópja.",
+    "src": [
+     "https://www.nature.com/articles/nchem.760",
+     "https://www.acs.org/green-chemistry-sustainability/research-innovation/endangered-elements/neodymium.html",
+     "https://pubs.usgs.gov/of/1998/0125/report.pdf"
+    ]
+   },
+   {
+    "h": "#uranium&view=ox&level=higher",
+    "en": "Now the lower row. It starts quite differently. Thorium is usually +4, protactinium +5, uranium +6 or +4, and neptunium and plutonium can even reach +7. The reason is again a matter of place. The 5f orbitals reach further out than the 4f, and 5f, 6d and 7s are close in energy, so the first actinides can use them all in bonds. Plutonium is the extreme case: four of its oxidation states can exist side by side in one solution, which no other element does.[1] Going on, the 5f electrons sink deeper with the growing charge of the nucleus. From americium on +3 rules, and the row becomes like the lanthanides. Nobelium is the exception: in water it prefers +2, which leaves it a full 5f subshell.[2]",
+    "hu": "Most az alsó sor. Egészen másképp kezdődik. A tórium rendszerint +4-es, a protaktínium +5-ös, az urán +6-os vagy +4-es, a neptúnium és a plutónium pedig még a +7-et is elérheti. Az ok megint a hely. Az 5f-pályák messzebbre nyúlnak ki, mint a 4f-ek, és az 5f, a 6d és a 7s energiája közel van egymáshoz, ezért az első aktinoidák mindet kötésbe vihetik. A plutónium a szélső eset: négy oxidációs állapota is megfér egymás mellett ugyanabban az oldatban, más elemnél ilyen nincs.[1] Továbbhaladva az atommag növekvő töltése egyre mélyebbre húzza az 5f-elektronokat. Az amerícium után már a +3 uralkodik, és a sor a lantanoidákhoz válik hasonlóvá. A nobélium kivétel: vízben a +2-t kedveli, így marad teljes az 5f-alhéja.[2]",
+    "fig": "astates",
+    "src": [
+     "https://www.taylorfrancis.com/books/9780203738764/chapters/10.1201/9780203738764-21",
+     "https://escholarship.org/content/qt081468qm/qt081468qm.pdf"
+    ]
+   },
+   {
+    "h": "#plutonium&view=dens&level=higher",
+    "en": "You can see this change in the metals themselves. Plot how much space one mole of each metal takes up. In the upper row the line falls gently, but for two peaks: europium and ytterbium give only two electrons to the bond instead of three. In the lower row the volume falls steeply from actinium to neptunium: here the 5f electrons take part in the bond and pull the atoms together.[1] Then comes the jump. In americium they have withdrawn into the atom, and the metal takes up almost half as much space again as plutonium.[1] Plutonium stands right on this border. That is thought to be why it is so odd: on heating it passes through six different crystal structures before it melts, already at 640 °C.[2]",
+    "hu": "A változás magukon a fémeken is látszik. Ábrázoljuk, mekkora helyet foglal el egy mól az egyes fémekből. A felső sorban a vonal enyhén lejt, két csúccsal: az európium és az itterbium három helyett csak két elektront ad a kötésbe. Az alsó sorban a térfogat az aktíniumtól a neptúniumig meredeken csökken: itt az 5f-elektronok részt vesznek a kötésben, és összehúzzák az atomokat.[1] Aztán jön az ugrás. Az amerícium 5f-elektronjai már visszahúzódtak az atomba, és a fém majdnem másfélszer akkora helyet foglal el, mint a plutónium.[1] A plutónium éppen ezen a határon áll. Valószínűleg ezért olyan furcsa: melegítve hat különböző kristályszerkezeten megy át, mielőtt már 640 °C-on megolvad.[2]",
+    "fig": "fvol",
+    "src": [
+     "https://www.osti.gov/biblio/942027",
+     "https://sgp.fas.org/othergov/doe/lanl/pubs/00818006.pdf"
+    ]
+   },
+   {
+    "h": "#americium&view=year&level=higher",
+    "en": "The lower row was once not there at all. Until the 1940s thorium stood under hafnium, protactinium under tantalum and uranium under tungsten; their high oxidation states fitted this well. So elements 95 and 96 were expected to be like iridium and platinum, and the search for them failed. In 1944 Glenn Seaborg suggested taking these elements out of the table and starting a new row, like that of the lanthanides. Colleagues warned him that this would ruin his reputation. But then element 95 had to resemble europium and 96 gadolinium, and with this idea both were found: americium and curium.[1] The table had misled the chemists, and, once corrected, showed them the way.",
+    "hu": "Az alsó sor valamikor nem is létezett. Az 1940-es évekig a tórium a hafnium, a protaktínium a tantál, az urán a volfrám alatt állt; nagy oxidációs számaik jól illettek ehhez. Ezért azt várták, hogy a 95-ös és a 96-os elem az irídiumra és a platinára hasonlít majd, és a keresésük kudarcot vallott. 1944-ben Glenn Seaborg azt javasolta, hogy vegyék ki ezeket az elemeket a táblázatból, és kezdjenek nekik új sort, mint a lantanoidáknak. Kollégái figyelmeztették, hogy ezzel tönkreteszi a hírnevét. Így viszont a 95-ösnek az európiumra, a 96-osnak a gadolíniumra kellett hasonlítania, és ezzel a gondolattal mindkettőt megtalálták: az ameríciumot és a kűriumot.[1] A táblázat félrevezette a vegyészeket, kijavítva viszont utat mutatott nekik.",
+    "src": [
+     "https://www.lanl.gov/media/publications/actinide-research-quarterly/0521-source-of-the-actinide-concept"
+    ]
+   },
+   {
+    "h": "#thorium&view=hl&level=higher",
+    "en": "One difference has nothing to do with electrons: every actinide is radioactive.[1] Thorium and uranium have isotopes with half-lives of billions of years, so much of them is left from the time before the Earth formed. Actinium and protactinium exist only because these two keep making them as they decay. The others, apart from traces, are made in reactors and accelerators,[1] and towards the end of the row they last less and less. They are used all the same: uranium as reactor fuel, a trace of americium-241 in one type of smoke detector,[2] the heat of plutonium-238 in space probes far from the Sun.[3] They are dangerous above all inside the body, for example when breathed in as dust. So here the nucleus decides what we can do with an element, not only its electrons.",
+    "hu": "Egy különbségnek semmi köze az elektronokhoz: minden aktinoida radioaktív.[1] A tóriumnak és az uránnak több milliárd éves felezési idejű izotópja is van, ezért sok maradt belőlük még a Föld keletkezése előtti időkből. Aktínium és protaktínium csak azért van, mert ez a kettő a bomlásával folyton újratermeli. A többit, nyomoktól eltekintve, reaktorokban és gyorsítókban állítják elő,[1] és a sor vége felé egyre rövidebb életűek. Mégis használjuk őket: az uránt reaktorok üzemanyagaként, nyomnyi amerícium-241-et az egyik füstérzékelő-típusban,[2] a plutónium-238 hőjét a Naptól távol járó űrszondákban.[3] Főleg a testen belül veszélyesek, például porként belélegezve. Itt tehát nemcsak az elektronok, hanem az atommag is eldönti, mihez kezdhetünk egy elemmel.",
+    "fig": "flife",
+    "src": [
+     "https://sites.science.oregonstate.edu/chemistry/courses/ch412/Alena%20Paulenova_webinar_Overview%20of%20Actinides%20Chemistry.pdf",
+     "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-consumer-products.aspx",
+     "https://science.nasa.gov/about-plutonium-238/"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why is it so much harder to separate neodymium from praseodymium than iron from copper?",
+     "hu": "Miért sokkal nehezebb a neodímiumot elválasztani a prazeodímiumtól, mint a vasat a réztől?"
+    },
+    "a": {
+     "en": "Both are +3, and their ions differ in size by less than 1 pm. The electron in which they differ is hidden deep inside, in 4f, so they react almost alike.",
+     "hu": "Mindkettő +3-as, és az ionjaik mérete kevesebb mint 1 pm-rel tér el. Az az elektron, amelyben különböznek, mélyen belül, a 4f-en van, ezért szinte egyformán reagálnak."
+    }
+   },
+   {
+    "q": {
+     "en": "Zirconium and niobium are much larger than titanium and vanadium above them. Why is hafnium not much larger than zirconium?",
+     "hu": "A cirkónium és a nióbium sokkal nagyobb a fölöttük álló titánnál és vanádiumnál. Miért nem sokkal nagyobb a hafnium a cirkóniumnál?"
+    },
+    "a": {
+     "en": "Between them lie the lanthanides, along which the ions shrink. This contraction just about cancels the growth that a new shell brings.",
+     "hu": "Mert előtte ott vannak a lantanoidák, amelyek mentén az ionok zsugorodnak. Ez a kontrakció nagyjából kioltja az új héj okozta növekedést."
+    }
+   },
+   {
+    "q": {
+     "en": "Uranium reaches +6 easily, neodymium above it does not. Why?",
+     "hu": "Az urán könnyen eléri a +6-ot, a fölötte álló neodímium nem. Miért?"
+    },
+    "a": {
+     "en": "The 5f orbitals of uranium reach far enough out to take part in bonds, together with 6d and 7s. The 4f electrons of neodymium are held deep inside the atom.",
+     "hu": "Az urán 5f-pályái elég messzire nyúlnak ki ahhoz, hogy a 6d-vel és a 7s-sel együtt kötésben vegyenek részt. A neodímium 4f-elektronjai mélyen az atom belsejében vannak."
+    }
+   },
+   {
+    "q": {
+     "en": "What stands under yttrium: lanthanum or lutetium?",
+     "hu": "Mi áll az ittrium alatt: a lantán vagy a lutécium?"
+    },
+    "a": {
+     "en": "Tables differ. An IUPAC working group argued in 2021 for lutetium, because then the f block is 14 and the d block 10 elements wide; IUPAC itself prescribes no form of the table. This page also puts lutetium there.",
+     "hu": "A táblázatok eltérnek. Az IUPAC egyik munkacsoportja 2021-ben a lutécium mellett érvelt, mert így az f-mező 14, a d-mező 10 elem széles; maga az IUPAC semmilyen táblázatot nem ír elő. Ez az oldal is a lutéciumot teszi oda."
+    }
+   }
+  ]
+ },
+ {
   "id": "jumps",
   "lv": 3,
   "en": "What do the ionisation jumps tell?",

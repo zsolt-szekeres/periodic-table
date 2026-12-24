@@ -288,7 +288,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 12, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 13, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 385
+    assert seen == 394
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -722,6 +722,40 @@ def test_the_family_tours_can_be_taken_in_any_order(open_page):
         for s in t['steps']:
             assert not re.search(r'\b(we|you) (met|saw|have seen)\b|metals did\b|\bas in the \w+ group|told the halides', s['en']), t['id']
             assert not re.search(r'megismert|láttad|láttuk|ahogy az \w+ek is', s['hu']), t['id']
+
+
+def test_the_figures_of_the_f_block(open_page):
+    """The figures repeat the values of the page: electrons, states, radii, volumes, half-lives."""
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.id==='fblock');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    E = page.evaluate("[...TEST.E.slice(56,71),...TEST.E.slice(88,103)].map(e=>({s:e.s,m:e.mass,d:e.d,hl:e.hl,all:(e.oxA||[]).filter(v=>v>0),com:e.oxC}))")
+    page.evaluate(go, 'fconf')
+    page.wait_for_timeout(300)
+    assert 'La 0 + 1; Ce 1 + 1; Pr 3 + 0' in label() and 'Gd 7 + 1' in label()
+    page.click('[data-fk=A]')
+    assert 'Th 0 + 2; Pa 2 + 1; U 3 + 1' in label()
+    for fig, block in (('fstates', E[:15]), ('astates', E[15:])):
+        page.evaluate(go, fig)
+        page.wait_for_timeout(300)
+        for e in block:
+            rare = [v for v in e['all'] if v not in e['com']]
+            want = f"{e['s']} " + ', '.join(f'+{v}' for v in e['com']) + (' (' + ', '.join(f'+{v}' for v in rare) + ')' if rare else '')
+            assert re.search(re.escape(want) + '[;.]', label()), want
+    page.evaluate(go, 'fradii')
+    page.wait_for_timeout(300)
+    assert 'La 103.2' in label() and 'Lu 86.1' in label()
+    page.evaluate(go, 'fvol')
+    page.wait_for_timeout(300)
+    vol = {k: float(v) for k, v in re.findall(r'([A-Z][a-z]?) (\d+\.\d)', label())}
+    for e in E:
+        if e['s'] in vol:
+            assert abs(vol[e['s']] - float(re.sub(r'[^\d.]', '', str(e['m']))) / e['d']) < .3, e['s']
+    assert vol['Am'] > 1.4 * vol['Pu'] and len(vol) == 26
+    page.evaluate(go, 'flife')
+    page.wait_for_timeout(300)
+    life = {k: float(a) * 10 ** int(b.replace('−', '-')) for k, a, b in re.findall(r'([A-Z][a-z]?) (\d\.\d)·10\^(−?\d+)', label())}
+    assert len(life) == 15 and all(abs(life[e['s']] * 31557600 / e['hl'] - 1) < .06 for e in E[15:])
 
 
 def test_the_figures_of_the_boron_group(open_page):
