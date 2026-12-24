@@ -218,7 +218,7 @@ def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,h.nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 3], ['Elemcsaládok', 9], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 3], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
 
 
 def test_every_step_opens_at_the_level_of_its_tour(open_page):
@@ -287,7 +287,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 25, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 26, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -518,9 +518,9 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 363
-    # the family tours have them, but for one step that argues from the values of the page
-    assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 1
+    assert seen == 370
+    # the family tours have them, but for three steps that argue from the values of the page or open a question
+    assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
 
 def test_the_figures_of_the_alkaline_earth_metals(open_page):
@@ -620,6 +620,36 @@ def test_the_figures_of_period_3(open_page):
     assert 'Na₂O pH 14' in label() and 'SiO₂ no reaction' in label() and 'SO₃ pH 0' in label()
     page.click('[data-fk=cl]')
     assert 'NaCl pH 7' in label()
+
+
+def test_the_figures_of_the_transition_metals(open_page):
+    """The numbers match the data, the table follows, and the cycle closes."""
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.id==='dmetals');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    want = page.evaluate("[21,22,23,24,25,26,27,28,29,30].map(z=>{const e=TEST.E[z-1];return[e.s,{mp:e.mp,rad:e.rad,dens:e.d},e.oxC]})")
+    page.evaluate(go, 'dtrend')
+    page.wait_for_timeout(300)
+    for k in ('mp', 'rad', 'dens'):
+        page.click(f'[data-fk={k}]')
+        assert page.get_attribute('#modes button[data-m][aria-pressed=true]', 'data-m') == k
+        for s, v, _ in want:
+            shown = float(re.search(rf'\b{s} (\d+(?:\.\d+)?)', label().replace(',', ''))[1])
+            assert abs(shown - v[k]) <= (.06 if k == 'dens' else .6), (k, s, shown)
+    page.evaluate(go, 'dstates')
+    page.wait_for_timeout(300)
+    for s, _, ox in want:
+        assert f"{s} {', '.join(f'+{v}' for v in ox)}" in label()
+    page.evaluate(go, 'dcount')
+    page.wait_for_timeout(300)
+    page.click('[data-fk=atom]')
+    assert 'Sc 1 + 2' in label() and 'Cr 5 + 1' in label() and 'Zn 10 + 2' in label()
+    page.click('[data-fk=ion]')
+    assert 'Sc³⁺ 0' in label() and 'Cu²⁺ 9' in label() and 'Zn²⁺ 10' in label()
+    page.evaluate(go, 'dcycle')
+    page.wait_for_timeout(300)
+    page.click('[data-fk="1"]')
+    assert '2 V₂O₄ + O₂ → 2 V₂O₅' in label()
 
 
 def test_the_figures_of_the_boron_group(open_page):

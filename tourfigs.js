@@ -146,7 +146,7 @@ function road(){
 }
 // ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
 // the view of the table that shows what a button of a trend figure names
-const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',rad:'rad',cond:'cond',gap:'cond'};
+const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',rad:'rad',cond:'cond',dens:'dens',gap:'cond'};
 const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
 const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
  d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
@@ -589,5 +589,49 @@ function p3water(){
   ${L.map(([t,p],k)=>`${p===null?`<text x="${f1(x(k))}" y="${f1(Y(7)-6)}" text-anchor="middle" class="k" style="${wt};font-size:15px">–</text>`:p==='s'?`<circle cx="${f1(x(k))}" cy="${f1(Y(1))}" r="7.5" fill="var(--panel)" stroke="#e5484d" stroke-width="2.6"/>`:`<circle cx="${f1(x(k))}" cy="${f1(Y(p))}" r="8" fill="${p>7?'#3b6fd8':p===7?'#7fc98a':p>=5?'#e0b23c':'#e5484d'}" stroke="#0007"/><text x="${f1(x(k))}" y="${f1(p>12?Y(p)+22:Y(p)-12)}" text-anchor="middle" class="k" style="${wt}">${A.num(p)}</text>`}<text x="${f1(x(k))}" y="176" text-anchor="middle" class="k" style="${wt}">${t}</text>`).join('')}`,
   {grp:P3.slice(0,ox?7:5).map(r=>r[0]),opts:Object.entries(PW).map(([k,v])=>[k,tr(v[0]),'',k===p3w]),set:k=>{p3w=k},note:tr(note)+' '+tr('Rounded values for fairly concentrated solutions.'),alt:tr(PW[p3w][0])+': '+L.map(([t,p])=>t+' '+says(p)).join('; ')+'. '+tr(note)});
 }
-return{p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- the transition metals, first row. 3d and 4s electrons of the atom, a common ion and its 3d electrons, common oxidation states, melting point in K, covalent radius in pm, density in g/cm³: the values of the page
+const DM=[['Sc',1,2,'Sc³⁺',0,[3],1814,170,2.985],['Ti',2,2,'Ti³⁺',1,[2,3,4],1943,160,4.506],['V',3,2,'V³⁺',2,[2,3,4,5],2183,153,6.11],['Cr',5,1,'Cr³⁺',3,[2,3,6],2180,139,7.19],['Mn',5,2,'Mn²⁺',5,[2,4,7],1519,139,7.47],['Fe',6,2,'Fe³⁺',5,[2,3],1811,132,7.874],['Co',7,2,'Co²⁺',7,[2,3],1768,126,8.9],['Ni',8,2,'Ni²⁺',8,[2],1728,124,8.908],['Cu',10,1,'Cu²⁺',9,[1,2],1358,132,8.96],['Zn',10,2,'Zn²⁺',10,[2],693,122,7.14]];
+const DO={mp:[6,2400,[0,1000,2000],'Melting point','K','Almost all melt above 1300 K (about 1000 °C). Manganese stands out, and zinc, with its full 3d subshell, falls far behind.'],
+ rad:[7,180,[0,60,120,180],'Covalent radius','pm','After chromium the atoms hardly change in size, so they can take each other’s places in alloys.'],
+ dens:[8,10,[0,5,10],'Density','g/cm³','The atoms get heavier but not larger, so the density grows up to copper.']};
+let dmc='atom',dma='coin',dmt='mp',dmy='0';
+const dx=k=>38+k*33;
+function dcount(){
+  const at=dmc==='atom',n=r=>at?r[1]:r[4],part=v=>v>0&&v<10;
+  return out(`viewBox="0 0 354 190" aria-hidden="true" focusable="false">${DM.map((r,k)=>{const v=n(r),X=dx(k),c=part(v)?'#4fae6a':'#aeb4be';return Array.from({length:10},(_,i)=>`<rect x="${X-11}" y="${f1(134-i*12.6)}" width="22" height="10.6" rx="2" fill="${i<v?c:'none'}" stroke="${i<v?'#0006':'var(--mute)'}"${i<v?'':' stroke-opacity=".45"'}/>`).join('')+`<text x="${X}" y="${f1(16)}" text-anchor="middle" class="k" style="${wt}">${v}</text><text x="${X}" y="164" text-anchor="middle" class="k" style="${wt};font-size:${at?13:11}px">${at?r[0]:r[3]}</text>`+(at?Array.from({length:r[2]},(_,i)=>`<circle cx="${X+(r[2]>1?(i?5:-5):0)}" cy="179" r="4" fill="${EA}" stroke="#fff"/>`).join(''):'')}).join('')}<text x="2" y="16" class="k" style="${wt}">3d</text>${at?`<text x="2" y="183" class="k" style="${wt}">4s</text>`:''}`,
+  {grp:DM.map(r=>r[0]),opts:[['atom',tr('the atoms'),'',at],['ion',tr('the ions'),'',!at]],set:k=>{dmc=k},
+   note:tr('Green: the 3d subshell is partly filled. Grey: it is empty or full.')+' '+tr(at?'Below: the 4s electrons.':'One common ion of each metal. All 4s electrons have left first.'),
+   alt:tr(at?'Number of 3d and 4s electrons in the atoms':'Number of 3d electrons in the ions')+': '+DM.map(r=>at?`${r[0]} ${r[1]} + ${r[2]}`:`${r[3]} ${r[4]}`).join('; ')+'.'});
+}
+function dalloy(){
+  const coin=dma==='coin',R=4,C=9,NI=[2,5,9,12,19,22,25,30,34],CR=[4,10,21,29],P=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)P.push([coin?22+c*36+(r%2?18:0):28+c*37,24+r*(coin?32:36)]);
+  const a=(x,y,t,c,z=17)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${c}" stroke="${z>10?'#0007':'#fff'}" stroke-width="${z>10?1:1.6}"/>${z>10?`<text x="${x}" y="${y+4.5}" text-anchor="middle" style="${wt};font-size:12px;fill:#111">${t}</text>`:''}`;
+  const g=P.map(([x,y],i)=>coin?a(x,y,NI.includes(i)?'Ni':'Cu',NI.includes(i)?'#d5d9e0':'#e8a07a'):a(x,y,CR.includes(i)?'Cr':'Fe',CR.includes(i)?'#9fd0c8':'#b9bec9')).join('')+(coin?'':[[2,0],[5,2],[7,1]].map(([c,r])=>a(28+c*37+18.5,24+r*36+18,'C','#22262d',6)).join(''));
+  return out(`viewBox="0 0 354 ${coin?146:158}" aria-hidden="true" focusable="false">${g}`,
+  {opts:[['coin',tr('10-forint coin'),'',coin],['steel',tr('stainless steel'),'',!coin]],set:k=>{dma=k},
+   note:tr(coin?'One atom in four is nickel. The two sizes are almost equal, so the crystal hardly notices the exchange. In reality the nickel atoms sit at random places.':'Chromium atoms take the places of iron atoms; the small dark carbon atoms sit in the gaps. Sketch, with far more carbon than in real steel.'),
+   alt:tr(coin?'A layer of copper atoms in which every fourth atom is a nickel atom.':'A layer of iron atoms. A few are replaced by chromium atoms, and three small carbon atoms sit in gaps between them.')});
+}
+function dtrend(){
+  const[i,m,ts,,u,note]=DO[dmt],Y=v=>142-v/m*116,v=r=>A.num(dmt==='dens'?r[i].toFixed(1):Math.round(r[i])),x=k=>58+k*31.5;
+  return out(`viewBox="0 0 354 170" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M40 ${f1(Y(t))}H350" class="g"/><text x="35" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">${u}</text>
+  ${DM.map((r,k)=>`<rect x="${f1(x(k)-13)}" y="${f1(Y(r[i]))}" width="26" height="${f1(142-Y(r[i]))}" rx="2" fill="${k===9?'#c9ccd4':'#f4cf63'}"/><text x="${f1(x(k))}" y="${f1(Y(r[i])-5)}" text-anchor="middle" class="k" style="${wt};font-size:10.5px">${v(r)}</text><text x="${f1(x(k))}" y="161" text-anchor="middle" class="k" style="${wt}">${r[0]}</text>`).join('')}`,
+  {grp:DM.map(r=>r[0]),opts:Object.entries(DO).map(([k,a])=>[k,tr(a[3]),'',k===dmt,VIEW[k]]),set:k=>{dmt=k},note:tr(note),alt:tr(DO[dmt][3])+', '+u+': '+DM.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+}
+function dstates(){
+  const Y=v=>164-v*21;
+  return out(`viewBox="0 0 354 178" aria-hidden="true" focusable="false">${[1,2,3,4,5,6,7].map(v=>`<path d="M26 ${Y(v)}H352" class="g"/><text x="21" y="${Y(v)+4}" text-anchor="end" class="k" style="${wt}">+${v}</text>`).join('')}<path d="${DM.map((r,k)=>(k?'L':'M')+(dx(k)+4)+' '+Y(Math.max(...r[5]))).join('')}" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6 4"/>
+  ${DM.map((r,k)=>r[5].map(v=>`<circle cx="${dx(k)+4}" cy="${Y(v)}" r="8" fill="${v===r[1]+r[2]?'#f0a02c':'#8fc1ff'}" stroke="#0007"/>`).join('')+`<text x="${dx(k)+4}" y="174" text-anchor="middle" class="k" style="${wt}">${r[0]}</text>`).join('')}`,
+  {grp:DM.map(r=>r[0]),note:tr('Each dot is a common state; rarer ones are left out. Orange: all 3d and 4s electrons are used. The dashed line joins the highest common states.'),
+   alt:tr('Common oxidation states')+': '+DM.map(r=>r[0]+' '+r[5].map(v=>'+'+v).join(', ')).join('; ')+'.'});
+}
+const CY=[['1. SO₂ → SO₃','SO₂ + V₂O₅ → SO₃ + V₂O₄','SO₂ takes an oxygen atom from the catalyst. Vanadium goes from +5 to +4.'],['2. O₂','2 V₂O₄ + O₂ → 2 V₂O₅','Oxygen from the air fills the gap. Vanadium is +5 again, and the next round can begin.']];
+function dcycle(){
+  const s=+dmy,on=k=>k===s?'#15803d':'var(--mute)',w=k=>k===s?4:2,bx=(x,t,q,c)=>`<rect x="${x-46}" y="62" width="92" height="44" rx="10" fill="${c}" stroke="#0007"/><text x="${x}" y="82" text-anchor="middle" style="${wt};font-size:15px;fill:#111">${t}</text><text x="${x}" y="98" text-anchor="middle" style="${wt};font-size:12px;fill:#111">V ${q}</text>`,
+   tx=(x,y,t,k)=>`<text x="${x}" y="${y}" text-anchor="middle" class="k" style="${wt};font-size:15px${k===s?'':';opacity:.45'}">${t}</text>`,hd=(x,y,d,k)=>`<path d="M${x} ${y}l${-6*d} ${-12*d}h${12*d}Z" fill="${on(k)}"/>`;
+  return out(`viewBox="0 0 354 196" aria-hidden="true" focusable="false"><path d="M96 58C110 14 244 14 256 48" fill="none" stroke="${on(0)}" stroke-width="${w(0)}"/>${hd(257,60,1,0)}<path d="M258 110C244 154 110 154 98 120" fill="none" stroke="${on(1)}" stroke-width="${w(1)}"/>${hd(97,108,-1,1)}
+  ${bx(82,'V₂O₅','+5','#f2d930')}${bx(272,'V₂O₄','+4','#8fb4e8')}${tx(84,24,'SO₂',0)}${tx(272,24,'SO₃',0)}${tx(300,146,'O₂',1)}${tx(177,186,CY[s][1],s)}`,
+  {opts:CY.map((c,k)=>[String(k),c[0],'',k===s]),set:k=>{dmy=k},note:tr(CY[s][2])+' '+tr('Simplified; the colours of the boxes only tell the two oxides apart.'),alt:tr('A cycle with two steps between V₂O₅ and V₂O₄.')+' '+CY[s][1]+'. '+tr(CY[s][2])});
+}
+return{dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

@@ -4133,6 +4133,148 @@ window.TOURS=[
   ]
  },
  {
+  "id": "dmetals",
+  "lv": 2,
+  "th": "Families of elements",
+  "en": "The transition metals: ten in a row",
+  "hu": "Az átmenetifémek: tízen egy sorban",
+  "pre": [
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series",
+   "Shells and subshells: how do we know?"
+  ],
+  "steps": [
+   {
+    "h": "#view=blk&level=core",
+    "en": "In the middle of the table lie the metals we build with: iron, copper, nickel, chromium, zinc. This tour takes the first row of the d block, ten metals from scandium to zinc. In a museum they lie side by side in a case, and the label says “The ten transition metals”. Is the label right? It sounds like a simple question, yet chemists answer it in more than one way. First we look at what these metals have in common: their electrons, their size, their many oxidation states, their colours. Keep an eye on the two at the ends, scandium and zinc. At the end you write the label.",
+    "hu": "A táblázat közepén vannak a fémek, amelyekből építkezünk: a vas, a réz, a nikkel, a króm, a cink. Ez a túra a d-mező első sorát járja végig, tíz fémet a szkandiumtól a cinkig. Egy múzeumban egymás mellett fekszenek a tárlóban, és a felirat ez: „A tíz átmenetifém”. Igaz a felirat? Egyszerű kérdésnek hangzik, a vegyészek mégis többféleképpen válaszolnak rá. Előbb megnézzük, mi közös ezekben a fémekben: az elektronjaik, a méretük, a sokféle oxidációs számuk, a színeik. Figyeld a két szélsőt, a szkandiumot és a cinket. A végén te írod meg a feliratot."
+   },
+   {
+    "h": "#iron&view=blk&level=core",
+    "en": "In a main group the new electrons go into the outer shell. Here they go one shell further in, into the 3d subshell, while outside mostly two 4s electrons remain. Chromium and copper have only one. So these neighbours look much alike from outside. There is one more rule: when such an atom becomes an ion, it loses the outer 4s electrons first and only then 3d electrons.[1] Iron, 3d⁶ 4s², becomes Fe²⁺ with 3d⁶ and Fe³⁺ with 3d⁵. In the figure, count the 3d electrons of the atoms, then switch to the ions.",
+    "hu": "Egy főcsoportban az új elektronok a külső héjra kerülnek. Itt eggyel beljebb, a 3d alhéjra, kívül pedig többnyire két 4s elektron marad. A krómnak és a réznek csak egy van. Kívülről nézve tehát ezek a szomszédok nagyon hasonlók. Van még egy szabály: amikor egy ilyen atomból ion lesz, először a külső 4s elektronjait adja le, és csak utána a 3d elektronokat.[1] A vasból, 3d⁶ 4s², így lesz Fe²⁺ 3d⁶ és Fe³⁺ 3d⁵ elektronnal. Az ábrán számold meg az atomok 3d elektronjait, aztán válts az ionokra.",
+    "fig": "dcount",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/transition/features.html"
+    ]
+   },
+   {
+    "h": "#nickel&view=rad&level=core",
+    "en": "Because the inner 3d electrons shield the nucleus, the atoms shrink only slowly: from chromium to zinc the radius stays between 122 and 139 pm. Atoms of similar size can replace each other in a crystal. Take a 10-forint coin: 75% copper and 25% nickel.[1] It is an alloy in which nickel atoms sit in the places of copper atoms, and the two metals mix in any proportion.[2] Steel is iron with a little carbon; the small carbon atoms sit in the gaps and make it harder. With about 12% chromium a very thin layer of oxide covers the steel, and it becomes stainless.[3]",
+    "hu": "Mivel a belső 3d elektronok árnyékolják a magot, az atomok csak lassan lesznek kisebbek: a krómtól a cinkig a sugár 122 és 139 pm között marad. A hasonló méretű atomok helyettesíthetik egymást a kristályban. Vegyél elő egy 10 forintost: 75% réz és 25% nikkel.[1] Olyan ötvözet, amelyben nikkelatomok ülnek a rézatomok helyén, és a két fém bármilyen arányban elegyedik.[2] Az acél vas egy kevés szénnel; a kis szénatomok a résekbe ülnek, és keményebbé teszik. Nagyjából 12% krómmal nagyon vékony oxidréteg borítja be az acélt, és rozsdamentes lesz.[3]",
+    "fig": "dalloy",
+    "src": [
+     "https://en.numista.com/810",
+     "https://www.doitpoms.ac.uk/tlplib/solid-solutions/intro.php",
+     "https://www.phase-trans.msm.cam.ac.uk/2005/Stainless_steels/stainless.html"
+    ]
+   },
+   {
+    "h": "#view=mp&level=core",
+    "en": "Most of these metals are hard and melt at high temperatures: vanadium and chromium near 2180 K, about 1900 °C. The reason is that not only the 4s but also 3d electrons take part in holding the metal together.[1] Calcium, just before them, has only its two 4s electrons and melts at 1115 K. Then look at the end of the row. In zinc the 3d subshell is full and lies deep, it hardly helps any more, and the metal melts at 693 K. Manganese, in the middle, is an exception with a complicated crystal structure. The density grows as well, from 3.0 g/cm³ for scandium to 9.0 for copper.",
+    "hu": "Ezeknek a fémeknek a többsége kemény, és magas hőmérsékleten olvad: a vanádium és a króm 2180 K, azaz körülbelül 1900 °C közelében. Az ok az, hogy nemcsak a 4s, hanem 3d elektronok is részt vesznek a fém összetartásában.[1] A közvetlenül előttük álló kalciumnak csak a két 4s elektronja van erre, és 1115 K-en olvad. Nézd meg aztán a sor végét. A cinkben a 3d alhéj tele van, mélyen fekszik, alig segít már, és a fém 693 K-en olvad. Középen a mangán kivétel, bonyolult a kristályszerkezete. A sűrűség is nő: a szkandiumé 3,0 g/cm³, a rézé 9,0.",
+    "fig": "dtrend",
+    "src": [
+     "https://www.chemguide.co.uk/atoms/bonding/metallic.html"
+    ]
+   },
+   {
+    "h": "#view=ox&level=core",
+    "en": "Sodium is always +1 in its ordinary compounds. Iron can be +2 or +3, manganese anything up to +7. The 3d and 4s electrons are so close in energy that different numbers of them can take part in bonding. Up to manganese the highest state counts all of them: scandium +3, titanium +4, vanadium +5, chromium +6, manganese +7.[1] After that the nucleus holds the 3d electrons more and more tightly, and the high states become rare. Copper is mostly +2 or +1, zinc in practice only +2. The figure shows the common states: a hill with its top at manganese.",
+    "hu": "A nátrium a szokásos vegyületeiben mindig +1. A vas +2 vagy +3 is lehet, a mangán bármi +7-ig. A 3d és a 4s elektronok energiája olyan közel van egymáshoz, hogy különböző számban vehetnek részt a kötésben. A mangánig a legnagyobb oxidációs szám mindet beszámítja: szkandium +3, titán +4, vanádium +5, króm +6, mangán +7.[1] Utána az atommag egyre erősebben tartja a 3d elektronokat, és a nagy oxidációs számok ritkák lesznek. A réz többnyire +2 vagy +1, a cink gyakorlatilag csak +2. Az ábrán a gyakori értékek láthatók: egy hegy, a csúcsán a mangánnal.",
+    "fig": "dstates",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds"
+    ]
+   },
+   {
+    "h": "#copper&view=aq&level=core",
+    "en": "Look at the ions in water. Many are coloured: Cu²⁺ is blue, Ni²⁺ green, Co²⁺ pink. Na⁺, Mg²⁺ and Al³⁺ are colourless. In the coloured ions the 3d subshell is only partly filled; light can lift a 3d electron to a slightly higher level, and the colour that is absorbed is missing from the light that passes through.[1] Now look at the ends of the row. Sc³⁺ has no 3d electron, Zn²⁺ has all ten: in the one there is nothing to lift, in the other no free place. Both are colourless. (The deep purple of permanganate arises in another way.) How this works is explained in the advanced tour on the colours of these ions.",
+    "hu": "Nézd meg az ionokat vízben. Sokuk színes: a Cu²⁺ kék, a Ni²⁺ zöld, a Co²⁺ rózsaszín. A Na⁺, a Mg²⁺ és az Al³⁺ színtelen. A színes ionokban a 3d alhéj csak részben van betöltve; a fény kicsit magasabb szintre emelhet egy 3d elektront, és az elnyelt szín hiányzik az áthaladó fényből.[1] Most nézd a sor két végét. A Sc³⁺-nak egyetlen 3d elektronja sincs, a Zn²⁺-nak mind a tíz megvan: az egyikben nincs mit felemelni, a másikban nincs szabad hely. Mindkettő színtelen. (A permanganát mélylila színe másképp keletkezik.) A részleteket a haladó szintű túra mondja el ezeknek az ionoknak a színéről.",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/transition/features.html"
+    ]
+   },
+   {
+    "h": "#vanadium&view=ox&level=core",
+    "en": "A metal that easily changes its oxidation state can do a special job: it takes part in a reaction and comes out unchanged. That is a catalyst. Sulfuric acid needs SO₃, but SO₂ and oxygen react far too slowly by themselves. On vanadium(V) oxide the reaction takes two easier steps. SO₂ takes an oxygen, and vanadium falls from +5 to +4. Then oxygen from the air brings it back to +5.[1] Iron does such a job in making ammonia, nickel in hardening vegetable oils.[2] There the gases stick to the surface of the metal, and their bonds loosen.",
+    "hu": "Az a fém, amelyik könnyen váltja az oxidációs számát, különleges munkára képes: részt vesz egy reakcióban, és a végén változatlanul kerül ki belőle. Ez a katalizátor. A kénsavhoz SO₃ kell, de a SO₂ és az oxigén magától túl lassan reagál. Vanádium(V)-oxidon a reakció két könnyebb lépésben megy végbe. A SO₂ elvisz egy oxigént, és a vanádium +5-ről +4-re kerül. Aztán a levegő oxigénje visszaviszi +5-re.[1] A vas az ammónia gyártásában, a nikkel a növényi olajok keményítésében végez ilyen munkát.[2] Ott a gázok a fém felületén kötődnek meg, és fellazulnak a kötéseik.",
+    "fig": "dcycle",
+    "src": [
+     "https://www.chemguide.co.uk/inorganic/transition/vanadium.html",
+     "https://www.chemguide.co.uk/inorganic/transition/features.html"
+    ]
+   },
+   {
+    "h": "#iron&view=mag&level=core",
+    "en": "Alike does not mean the same. Of the ten metals only iron, cobalt and nickel are strongly attracted by a magnet at room temperature. (The 10-forint coin is not, although a quarter of it is nickel. Try it!) In dilute hydrochloric acid zinc and iron give off hydrogen; copper does not react. Iron rusts through, while chromium protects itself with its oxide. Titanium is light and strong enough for aircraft and for artificial hips. Copper conducts electricity better than any metal but silver. A family name says what the members share; it does not replace looking at each of them.",
+    "hu": "A hasonló nem azt jelenti, hogy egyforma. A tíz fém közül szobahőmérsékleten csak a vasat, a kobaltot és a nikkelt vonzza erősen a mágnes. (A 10 forintost nem, pedig a negyede nikkel. Próbáld ki!) Híg sósavban a cinkből és a vasból hidrogén fejlődik; a réz nem reagál. A vas átrozsdásodik, a krómot megvédi a saját oxidja. A titán elég könnyű és erős repülőgépekhez és csípőprotézisekhez. A réz az ezüst kivételével minden fémnél jobban vezeti az áramot. A családnév megmondja, mi a közös a tagokban, de nem helyettesíti, hogy mindegyiket megnézd."
+   },
+   {
+    "h": "#zinc&view=blk&level=core",
+    "en": "Back to the label. The IUPAC Gold Book calls an element a transition element if its atom, or one of its positive ions, has an incomplete d subshell.[1] Test it in the figure. Scandium passes because of its atom, 3d¹. Copper passes because of its ion: the atom has 3d¹⁰, but Cu²⁺ has 3d⁹. Zinc has ten in both, so it does not pass. By this rule there are nine. But a later IUPAC guide, of 2011, counts all elements of groups 3 to 12,[2] and this page also gives zinc the colour of the transition metals. So the answer depends on the definition. What will your label say?",
+    "hu": "Vissza a felirathoz. Az IUPAC Arany Könyve szerint átmeneti elem az, amelynek az atomjában vagy valamelyik pozitív ionjában nem teljes a d alhéj.[1] Próbáld ki az ábrán. A szkandium az atomja miatt felel meg: 3d¹. A réz az ionja miatt: az atomja 3d¹⁰, de a Cu²⁺ 3d⁹. A cinkben mindkettőben tíz van, tehát nem felel meg. E szerint kilencen vannak. Egy későbbi, 2011-es IUPAC-útmutató viszont a 3–12. csoport minden elemét ide számítja,[2] és ez az oldal is az átmenetifémek színét adja a cinknek. A válasz tehát a definíción múlik. Mi áll majd a te feliratodon?",
+    "fig": "dcount",
+    "src": [
+     "https://old.goldbook.iupac.org/pdf/T06456.pdf",
+     "https://en.wikipedia.org/wiki/Transition_metal"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Iron is 3d⁶ 4s². How many 3d electrons does Fe³⁺ have, and which electrons left first?",
+     "hu": "A vas 3d⁶ 4s². Hány 3d elektronja van a Fe³⁺-nak, és melyik elektronok távoztak először?"
+    },
+    "a": {
+     "en": "Five. First the two 4s electrons leave, then one 3d electron.",
+     "hu": "Öt. Először a két 4s elektron távozik, aztán egy 3d elektron."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can nickel and copper be mixed in any proportion?",
+     "hu": "Miért elegyíthető a nikkel és a réz bármilyen arányban?"
+    },
+    "a": {
+     "en": "Their atoms are nearly the same size and both metals have the same crystal structure, so one atom can take the place of the other.",
+     "hu": "Az atomjaik majdnem egyforma nagyok, és a két fém kristályszerkezete azonos, ezért az egyik atom a másik helyére kerülhet."
+    }
+   },
+   {
+    "q": {
+     "en": "Zinc sulfate solution is colourless, copper(II) sulfate solution blue. What is the reason?",
+     "hu": "A cink-szulfát oldata színtelen, a réz(II)-szulfáté kék. Mi az oka?"
+    },
+    "a": {
+     "en": "The 3d subshell of Zn²⁺ is full, so no 3d electron can move to a higher 3d level. Cu²⁺ has nine 3d electrons and one free place, and it absorbs part of the visible light.",
+     "hu": "A Zn²⁺ 3d alhéja tele van, így egyetlen 3d elektron sem léphet magasabb 3d szintre. A Cu²⁺-nak kilenc 3d elektronja és egy szabad helye van, és elnyeli a látható fény egy részét."
+    }
+   },
+   {
+    "q": {
+     "en": "In making SO₃ vanadium goes from +5 to +4. What must still happen, so that we may call its oxide a catalyst?",
+     "hu": "A SO₃ gyártásakor a vanádium +5-ről +4-re kerül. Minek kell még történnie, hogy az oxidját katalizátornak hívhassuk?"
+    },
+    "a": {
+     "en": "Oxygen has to bring it back to +5. A catalyst is there again at the end, ready for the next round.",
+     "hu": "Az oxigénnek vissza kell vinnie +5-re. A katalizátor a végén újra ott van, készen a következő körre."
+    }
+   },
+   {
+    "q": {
+     "en": "Someone says: “Zinc is not a transition metal.” Is that right?",
+     "hu": "Valaki azt mondja: „A cink nem átmenetifém.” Igaza van?"
+    },
+    "a": {
+     "en": "By the definition of the Gold Book, yes: both Zn and Zn²⁺ have a full 3d subshell. By the definition that counts groups 3 to 12, no. One has to say which definition is meant.",
+     "hu": "Az Arany Könyv definíciója szerint igen: a Zn és a Zn²⁺ 3d alhéja is tele van. Aszerint, amelyik a 3–12. csoportot számítja ide, nem. Meg kell mondani, melyik definícióra gondolunk."
+    }
+   }
+  ]
+ },
+ {
   "id": "colours",
   "lv": 2,
   "th": "Light, nucleus, history",
