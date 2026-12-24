@@ -287,16 +287,16 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [9, 23, 11, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 23, 11, 7]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
-    """The two newest Starter tours: at most 60 words a step, and none of the words that later levels introduce."""
+    """The newer Starter tours: at most 60 words a step, and none of the words that later levels introduce."""
     page = open_page('')
-    for t in page.evaluate("window.TOURS.filter(t=>/^(How do we recognise|What are you made)/.test(t.en))"):
+    for t in page.evaluate("window.TOURS.filter(t=>/^(How do we recognise|What are you made|Elements, compounds|What happens in a chem)/.test(t.en))"):
         for s in t['steps']:
             assert len(s['en'].split()) <= 62 and len(s['hu'].split()) <= 60, s['en']
-        text = ' '.join(s['en'] for s in t['steps'])
+        text = ' '.join(s['en'] for s in t['steps']).replace('molecule', '')
         for word in ('electronegativ', 'orbital', 'oxidation', 'covalent', 'isotope', 'kJ', ' mole', ' mol '):
             assert word not in text, word
 
@@ -325,7 +325,7 @@ def test_spectra_tour_quotes_the_measured_levels(open_page):
             assert v in shown and v in text, (name, v)
 
 
-FIG = "(()=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig));return[i,TOURS[i].steps.findIndex(s=>s.fig)]})()"
+FIG = "(()=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig==='spectrum'));return[i,TOURS[i].steps.findIndex(s=>s.fig==='spectrum')]})()"
 
 
 @pytest.mark.parametrize('lang,width,height', [('en', 1440, 950), ('hu', 1440, 950), ('hu', 390, 800)])
@@ -518,7 +518,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 335
+    assert seen == 347
     # the family tours have them, but for one step that argues from the values of the page
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 1
 
@@ -761,3 +761,36 @@ def test_statements_corrected_after_the_review_of_december_2026(open_page):
     assert len(ground) == 3 and sum(len(x[2]) for x in ground) == 5
     assert abs(max(e for _, e in next(x for x in ground if x[1] == '3P')[2]) - 0.0054) < 0.0002
     assert 'make five levels' in text('Spectra and energy levels', 4)
+
+
+def test_the_figures_of_the_starter_tours_on_substances_and_reactions(open_page):
+    page = open_page('', width=1440, height=950)
+    go = "f=>{const i=TOURS.findIndex(t=>t.steps.some(s=>s.fig===f));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    # the riddle gives nothing away: no button, no crystals
+    page.evaluate(go, 'dropswet')
+    page.wait_for_timeout(300)
+    assert 'look alike' in label() and page.locator('[data-fk]').count() == 0
+    page.evaluate(go, 'drops')
+    page.wait_for_timeout(300)
+    assert 'Dish A is empty' in label()
+    page.click('[data-fk=wet]')
+    assert 'look alike' in label()
+    # the atoms drawn are the atoms counted, and only the balanced equation keeps both the atoms and the formula
+    page.evaluate(go, 'balance')
+    page.wait_for_timeout(300)
+    for k, mg, o in (('try', (1, 1), (2, 1)), ('bad', (1, 1), (2, 2)), ('good', (2, 2), (2, 2))):
+        page.click(f'[data-fk={k}]')
+        drawn = page.evaluate("[...document.querySelectorAll('#tourF circle')].map(c=>[c.nextElementSibling.textContent,+c.getAttribute('cx')<180])")
+        for sym, n in (('Mg', mg), ('O', o)):
+            assert (drawn.count([sym, True]), drawn.count([sym, False])) == n, (k, sym)
+            assert f"{sym}: {n[0]} {'=' if n[0] == n[1] else '≠'} {n[1]}" in label()
+    # the masses follow from the atomic masses of the page
+    page.evaluate(go, 'masses')
+    page.wait_for_timeout(300)
+    m = page.evaluate("Object.fromEntries(['Mg','O','Ca','C'].map(s=>[s,parseFloat(TEST.E.find(e=>e.s===s).mass)]))")
+    oxygen, lime = 2.4 * m['O'] / m['Mg'], 10 * (m['Ca'] + m['O']) / (m['Ca'] + m['C'] + 3 * m['O'])
+    for v in (f'Mg 2.4 g + O₂ {oxygen:.1f} g', f'MgO {2.4 + oxygen:.1f} g', f'CaO {lime:.1f} g + CO₂ {10 - lime:.1f} g'):
+        assert v in label(), v
+    page.click('[data-fk=solid]')
+    assert 'CO₂' not in label() and 'O₂ 1.6' not in label()

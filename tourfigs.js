@@ -395,5 +395,56 @@ function noblecomp(){
   ${GK.map((r,k)=>{const y=24+k*28,t=GC[k][1],no=/none|only/.test(t);return`<text x="26" y="${y+15}" text-anchor="end" class="k" style="font-weight:800">${r[0]}</text><rect x="34" y="${y}" width="${F(W(r[2]))}" height="21" rx="3" fill="${no?'#c9ccd4':'#d9a3ea'}"/><text x="40" y="${y+15}" class="k" style="font-weight:800;fill:#111">${A.num(Math.round(r[2]))}</text><text x="${174}" y="${y+15}" class="k"${no?'':' style="font-weight:800"'}>${n(t)}</text>`}).join('')}`,
   {note:tr('On the right: compounds. The more easily a noble gas gives up an electron, the sooner fluorine or oxygen can bind it. Radon is little studied because it is so radioactive.'),alt:tr('Noble gases with their ionisation energies in kJ/mol and their compounds.')+' '+GK.map((r,k)=>`${r[0]} ${Math.round(r[2])}: ${n(GC[k][1])}`).join('; ')+'.'});
 }
-return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp};
+// ----- the Starter tours on substances and reactions: two drops, particles in four boxes, an equation counted out, and masses with and without the gases
+const AC={H:'#f4f6f8',O:'#ff9d8f',N:'#a9c6ff',Mg:'#c5e08a',Na:'#d5b8f5',Cl:'#c9ef6f'},f1=n=>n.toFixed(1);
+const ball=(x,y,t,r=11)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${AC[t.replace(/[⁺⁻]/,'')]}" stroke="#0006"/>${r<8?'':`<text x="${f1(x)}" y="${f1(y+4)}" text-anchor="middle" style="font-weight:800;font-size:${r>13?12:11}px;fill:#111">${t}</text>`}`;
+const duo=(x,y,a,t,r=11)=>{const c=Math.cos(a)*(r-1.5),d=Math.sin(a)*(r-1.5);return ball(x-c,y-d,t,r)+ball(x+c,y+d,t,r)};
+const aqua=(x,y,a,r=10)=>[-.912,.912].map(b=>ball(x+Math.cos(a+b)*r*1.15,y+Math.sin(a+b)*r*1.15,'H',r*.62)).join('')+ball(x,y,'O',r); // a: where the two hydrogens point; they stand 104.5° apart
+let dry='dry',bal='try',wgh='all';
+function dishes(d){
+  const dish=(x,n,g)=>`<circle cx="${x}" cy="66" r="60" fill="#e6edf4" stroke="var(--mute)" stroke-width="2"/><circle cx="${x}" cy="66" r="50" fill="#f5f8fb" stroke="#b9c5d1"/>${g}<text x="${x}" y="148" text-anchor="middle" class="k" style="font-weight:800;font-size:15px">${n}</text>`;
+  const drop=x=>`<path d="M${x-32} 68C${x-34} 46 ${x-12} 38 ${x+6} 40C${x+28} 42 ${x+36} 58 ${x+30} 74C${x+24} 92 ${x-2} 96 ${x-16} 90C${x-26} 86 ${x-31} 80 ${x-32} 68Z" fill="#bcdcf3" stroke="#6f9dc0"/><path d="M${x-18} 58Q${x-10} 47 ${x+4} 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  const salt=x=>Array.from({length:26},(_,i)=>{const a=i*2.4,r=i<17?25+i%4*2.4:4+i%5*3.6,z=4.4+i*7%5,X=x+Math.cos(a)*r,Y=67+Math.sin(a)*r*.9;return`<rect x="${f1(X-z/2)}" y="${f1(Y-z/2)}" width="${f1(z)}" height="${f1(z)}" fill="#fff" stroke="#6f7f90" transform="rotate(${i*37%90} ${f1(X)} ${f1(Y)})"/>`}).join('');
+  return`viewBox="0 0 354 156" aria-hidden="true" focusable="false">${dish(92,'A',d?'':drop(92))}${dish(262,'B',d?salt(262):drop(262))}`;
+}
+const dropswet=()=>out(dishes(false),{note:tr('Pure water or salt water?'),alt:tr('Two glass dishes, A and B, seen from above. On each lies one clear, colourless drop; the two look alike.')});
+function drops(){
+  const d=dry==='dry';
+  return out(dishes(d),{opts:[['wet',tr('at the start'),'',!d],['dry',tr('dried'),'',d]],set:k=>{dry=k},note:tr(d?'The crystals are drawn larger than they are.':'Pure water or salt water?'),
+   alt:tr(d?'Both dishes are dry. Dish A is empty, on dish B small white crystals are left.':'Two glass dishes, A and B, seen from above. On each lies one clear, colourless drop; the two look alike.')});
+}
+function particles(){
+  const box=(x,y,g,n,k)=>`<rect x="${x}" y="${y}" width="170" height="90" rx="8" fill="#eef3f8" stroke="var(--mute)"/><g transform="translate(${x} ${y})">${g}</g><text x="${x+85}" y="${y+107}" text-anchor="middle" class="k"><tspan style="font-weight:800">${tr(k)}</tspan>: ${n}</text>`;
+  const O=[[28,24,.5],[88,20,-.4],[144,34,1.2],[54,66,-.9],[116,68,.2]].map(m=>duo(...m,'O')).join(''),W=[[26,26,.6],[74,22,2.6],[126,24,.9],[40,66,-1.2],[94,62,1.4],[146,66,-2.4]].map(m=>aqua(...m)).join('');
+  const L=[[28,24,.5,'N'],[88,20,-.4,'N'],[144,34,1.2,'N'],[54,66,-.9,'O'],[116,68,.2,'N']].map(m=>duo(...m)).join('');
+  const S=[45,135,225,315].map(g=>{const a=g*Math.PI/180,c=Math.cos(a),d=Math.sin(a);return aqua(43+c*27,45+d*25,a,8)+aqua(126+c*31,45+d*27,a+Math.PI+.912,8)}).join('')+ball(43,45,'Na⁺',14)+ball(126,45,'Cl⁻',15);
+  return out(`viewBox="0 0 354 274" aria-hidden="true" focusable="false"><text x="4" y="14" class="k" style="font-weight:800;font-size:13px">${tr('One substance')}</text>${box(4,22,O,tr('oxygen'),'element')}${box(180,22,W,tr('water'),'compound')}
+  <text x="4" y="152" class="k" style="font-weight:800;font-size:13px">${tr('Several substances')}</text>${box(4,160,L,tr('air'),'mixture')}${box(180,160,S,tr('salt water'),'solution')}`,
+  {note:tr('Atoms are not coloured; the colours only tell the elements apart. In salt water there are far more water molecules for each ion, and in a gas far more empty space.'),
+   alt:tr('Four boxes with particles. Oxygen, an element: only O₂ molecules. Water, a compound: only H₂O molecules. Air, a mixture: N₂ and O₂ molecules side by side. Salt water, a solution: sodium and chloride ions, each surrounded by water molecules.')});
+}
+// [button, equation, magnesium atoms on the left, on the right, oxygen atoms on the left, on the right, what it shows]
+const BQ={try:['first try','Mg + O₂ → MgO',1,1,2,1,'One oxygen atom would vanish. This cannot be right.'],
+ bad:['wrong fix','Mg + O₂ → MgO₂',1,1,2,2,'The atoms add up, but the formula was changed: this would be a different substance, not magnesium oxide.'],
+ good:['balanced','2 Mg + O₂ → 2 MgO',2,2,2,2,'Every atom is accounted for, and the formulas have stayed the same.']};
+function balance(){
+  const[,eq,a,b,c,d,note]=BQ[bal],ys=a>1?[30,72]:[51],G='#15803d',R='#b91c1c';
+  const mo=y=>bal==='bad'?ball(244,y,'O',12)+ball(292,y,'O',12)+ball(268,y,'Mg',15):ball(284,y,'O',12)+ball(258,y,'Mg',15);
+  const row=(y,n,l,r)=>{const k=l===r;return`<text x="62" y="${y}" text-anchor="end" class="k" style="font-weight:800">${n}</text><text x="104" y="${y}" text-anchor="middle" class="k" style="font-weight:800;font-size:14px">${l}</text><text x="177" y="${y}" text-anchor="middle" class="k" style="font-weight:800;font-size:14px">${k?'=':'≠'}</text><text x="268" y="${y}" text-anchor="middle" class="k" style="font-weight:800;font-size:14px">${r}</text><rect x="314" y="${y-14}" width="22" height="19" rx="5" fill="${k?G:R}"/><text x="325" y="${y}" text-anchor="middle" style="font-weight:800;font-size:13px;fill:#fff">${k?'✓':'✗'}</text>`};
+  return out(`viewBox="0 0 354 186" aria-hidden="true" focusable="false">${ys.map(y=>ball(62,y,'Mg',15)).join('')}<text x="92" y="56" text-anchor="middle" class="k" style="font-weight:800;font-size:18px">+</text>${duo(130,51,0,'O',12)}<path d="M168 51H192" stroke="var(--ink)" stroke-width="3"/><path d="M203 51l-13 -7v14Z" fill="var(--ink)"/>${ys.map(mo).join('')}
+  <path d="M20 98H336" class="g"/>${row(120,'Mg',a,b)}${row(146,'O',c,d)}<text x="177" y="178" text-anchor="middle" class="k" style="font-weight:800;font-size:15px${bal==='good'?'':`;fill:light-dark(${R},#ff9d8f)`}">${eq}</text>`,
+  {opts:Object.entries(BQ).map(([k,v])=>[k,tr(v[0]),'',k===bal]),set:k=>{bal=k},note:tr(note)+' '+tr('In the solid the ions build a crystal; the drawing shows only their ratio.'),
+   alt:tr('The atoms on the two sides of the equation, counted.')+` ${eq}. Mg: ${a} ${a===b?'=':'≠'} ${b}; O: ${c} ${c===d?'=':'≠'} ${d}. `+tr(note)});
+}
+// grams, worked out from the relative atomic masses and rounded to a tenth; true: a gas
+const MS=[['Burning magnesium',[['Mg',2.4],['O₂',1.6,true]],[['MgO',4]]],['Heating limestone',[['CaCO₃',10]],[['CaO',5.6],['CO₂',4.4,true]]]];
+function masses(){
+  const all=wgh==='all',g=v=>A.num(v.toFixed(1))+' g';
+  const bar=(y,n,P)=>{let x=52;return`<text x="46" y="${y+22}" text-anchor="end" class="k">${tr(n)}</text>`+P.map(([f,m,gas])=>{const w=m*30,X=x;x+=w;const hid=gas&&!all;
+    return`<rect x="${f1(X)}" y="${y}" width="${f1(w)}" height="36" fill="${hid?'none':gas?'#ffc9a3':'#a9c6ff'}" stroke="var(--mute)"${hid?' stroke-dasharray="4 4"':''}/>${hid?`<text x="${f1(X+w/2)}" y="${y+23}" text-anchor="middle" class="k" style="font-weight:800;font-size:15px">?</text>`:`<text x="${f1(X+w/2)}" y="${y+15}" text-anchor="middle" style="font-weight:800;fill:#111">${f}</text><text x="${f1(X+w/2)}" y="${y+30}" text-anchor="middle" style="fill:#111">${g(m)}</text>`}`}).join('')};
+  return out(`viewBox="0 0 354 226" aria-hidden="true" focusable="false">${MS.map(([n,a,b],i)=>`<text x="52" y="${14+i*116}" class="k" style="font-weight:800;font-size:13px">${tr(n)}</text>${bar(22+i*116,'before',a)}${bar(64+i*116,'after',b)}`).join('')}`,
+  {opts:[['solid',tr('solids only'),'',!all],['all',tr('with the gases'),'',all]],set:k=>{wgh=k},note:tr(all?'Blue: solid, orange: gas. Before and after, the bars are equally long.':'Without the gases one solid seems to gain mass and the other to lose it.')+' '+tr('Calculated masses, rounded.'),
+   alt:MS.map(([n,a,b])=>{const t=P=>P.filter(x=>all||!x[2]).map(([f,m])=>f+' '+g(m)).join(' + ');return`${tr(n)}. ${tr('before')}: ${t(a)}; ${tr('after')}: ${t(b)}.`}).join(' ')+' '+tr(all?'With the gases the total is the same before and after.':'Without the gases one solid seems to gain mass and the other to lose it.')});
+}
+return{spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses};
 };

@@ -394,6 +394,233 @@ window.TOURS=[
  },
  {
   "lv": 1,
+  "en": "Elements, compounds and mixtures",
+  "hu": "Elemek, vegyületek és keverékek",
+  "pre": [
+   "Why do atoms join together?"
+  ],
+  "steps": [
+   {
+    "h": "#view=cat",
+    "en": "Two clear drops sit on two clean glass dishes. One is pure water, the other is water with a little salt dissolved in it. By eye you cannot tell which is which, and in a laboratory nobody tastes anything. So let them dry while we look around. First question: is there a square for water in the table?",
+    "hu": "Két átlátszó csepp ül két tiszta üvegtálkán. Az egyik tiszta víz, a másikban egy kevés só van feloldva. Szemre nem lehet megmondani, melyik melyik, és laboratóriumban semmit sem kóstolunk meg. Hagyjuk hát őket megszáradni, és közben nézzünk körül. Az első kérdés: van a táblázatban négyzete a víznek?",
+    "fig": "dropswet"
+   },
+   {
+    "h": "#oxygen&view=cat",
+    "en": "No, there is not. Each square is an element, a substance made of only one kind of atom, and water contains two kinds. Oxygen has a square. In the air its atoms go in pairs, O₂.[1] In ozone, O₃, they go in threes.[2] Ozone is a different substance, but it is still the same element.",
+    "hu": "Nincs. Minden négyzet egy elem, vagyis olyan anyag, amely csak egyféle atomból áll, a vízben pedig kétféle van. Az oxigénnek van négyzete. A levegőben az atomjai párosával járnak, O₂.[1] Az ózonban hármasával, O₃.[2] Az ózon másik anyag, de ugyanaz az elem.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+     "https://en.wikipedia.org/wiki/Ozone"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=cat",
+    "en": "Water is a compound: atoms of different elements joined in a fixed ratio, always two hydrogens to one oxygen, H₂O. One more oxygen atom would make it another substance, hydrogen peroxide, H₂O₂.[1] Pure water is a single substance, though it is made of two elements.[2] That is what pure means in chemistry: only one substance is there.",
+    "hu": "A víz vegyület: különböző elemek atomjai kapcsolódnak benne össze állandó arányban, mindig két hidrogén és egy oxigén, H₂O. Még egy oxigénatommal már más anyag lenne: hidrogén-peroxid, H₂O₂.[1] A tiszta víz egyetlen anyag, pedig két elemből áll.[2] A kémiában a tiszta szó ezt jelenti: csak egyféle anyag van ott.",
+    "sec": "props",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+     "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=state&t=298",
+    "en": "Air is a mixture: several substances side by side, each still itself. Nitrogen, N₂, and oxygen, O₂, fly about without joining.[1] A compound has a fixed ratio, a mixture does not:[2] damp air holds more water vapour than dry air. Look at the four boxes. How many substances are in each, and how many kinds of atom?",
+    "hu": "A levegő keverék: többféle anyag van benne egymás mellett, és mindegyik önmaga marad. A nitrogén, N₂, és az oxigén, O₂, külön röpköd, nem kapcsolódik össze.[1] A vegyületben az arány állandó, a keverékben nem:[2] a párás levegőben több a vízgőz, mint a szárazban. Nézd meg a négy dobozt: hányféle anyag és hányféle atom van bennük?",
+    "fig": "particles",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process",
+     "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"
+    ]
+   },
+   {
+    "h": "#sodium&view=cat",
+    "en": "Stir a pinch of salt into water, and it seems to vanish. It is still there: the water molecules pull the ions out of the crystal and surround them.[1] The ions spread evenly, so every spoonful is equally salty. Such an even mixture is a solution, and water is the solvent.[2] Sand in water is an uneven mixture: it sinks.",
+    "hu": "Keverj egy csipet sót a vízbe, és mintha eltűnne. Pedig ott van: a vízmolekulák kihúzzák az ionokat a kristályból, és körülveszik őket.[1] Az ionok egyenletesen oszlanak el, ezért minden kanálnyi egyformán sós. Az ilyen egyenletes keverék az oldat, a víz benne az oldószer.[2] A vízbe szórt homok is keverék, de nem egyenletes: leülepszik.",
+    "sec": "props",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes",
+     "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process"
+    ]
+   },
+   {
+    "h": "#chlorine&view=cat",
+    "en": "The drops have dried. Dish A is empty; on dish B tiny crystals glitter. So B was the salty one. The water left as whole H₂O molecules, and the salt stayed behind.[1] Drying can separate a mixture. To split water itself into hydrogen and oxygen takes a chemical reaction.[2] The next tour is about those.",
+    "hu": "A cseppek megszáradtak. Az A tálka üres, a B tálkán apró kristályok csillognak. Tehát a B volt a sós. A víz ép H₂O-molekulák formájában távozott, a só pedig ott maradt.[1] A keveréket a szárítás is szétválaszthatja. Magát a vizet csak kémiai reakció bontja hidrogénre és oxigénre.[2] A következő túra a reakciókról szól.",
+    "fig": "drops",
+    "src": [
+     "https://manoa.hawaii.edu/exploringourfluidearth/chemical/chemistry-and-seawater/salty-sea/weird-science-pure-water-and-water-mixtures",
+     "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "A jar holds O₂ and O₃ together. How many elements are in it? Is it a pure substance?",
+     "hu": "Egy edényben O₂ és O₃ van együtt. Hányféle elem van benne? Tiszta anyag?"
+    },
+    "a": {
+     "en": "One element, oxygen. But there are two substances, ordinary oxygen and ozone, so it is a mixture.",
+     "hu": "Egyféle elem: oxigén. De kétféle anyag van ott, közönséges oxigén és ózon, ezért keverék."
+    }
+   },
+   {
+    "q": {
+     "en": "A drop of tap water dries on a glass and leaves a faint white ring. What does this tell you?",
+     "hu": "Egy csepp csapvíz rászárad az üvegre, és halvány fehér gyűrűt hagy. Mit árul ez el?"
+    },
+    "a": {
+     "en": "That tap water is a mixture, a solution. It contains a little of several minerals, and they stay behind when the water leaves.",
+     "hu": "Azt, hogy a csapvíz keverék, méghozzá oldat. Kevés ásványi anyag van benne, és ez ott marad, amikor a víz eltávozik."
+    }
+   },
+   {
+    "q": {
+     "en": "You pour more pure water into salt water and stir. Is there less salt in the glass now? And in one spoonful?",
+     "hu": "Tiszta vizet öntesz a sós vízhez, és elkevered. Kevesebb só van most a pohárban? És egy kanálnyiban?"
+    },
+    "a": {
+     "en": "In the glass there is as much salt as before. In one spoonful there is less, because the same salt is spread through more water: the solution is more dilute.",
+     "hu": "A pohárban ugyanannyi só van, mint előbb. Egy kanálnyiban kevesebb, mert ugyanaz a só több vízben oszlik el: az oldat hígabb lett."
+    }
+   },
+   {
+    "q": {
+     "en": "Element, compound or mixture: gold, carbon dioxide, sea water?",
+     "hu": "Elem, vegyület vagy keverék: az arany, a szén-dioxid, a tengervíz?"
+    },
+    "a": {
+     "en": "Pure gold is an element and carbon dioxide, CO₂, a compound. Sea water is a mixture: water with many dissolved salts.",
+     "hu": "A tiszta arany elem, a szén-dioxid, CO₂, vegyület. A tengervíz keverék: víz, sokféle oldott sóval."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
+  "en": "What happens in a chemical reaction?",
+  "hu": "Mi történik egy kémiai reakcióban?",
+  "pre": [
+   "Why do atoms join together?",
+   "Elements, compounds and mixtures"
+  ],
+  "steps": [
+   {
+    "h": "#magnesium&view=photo",
+    "en": "A riddle from the laboratory. Someone burns 2.4 grams of magnesium, a light silvery metal, in oxygen and weighs the white powder that is left: 4.0 grams. It has got heavier! Someone else heats 10.0 grams of limestone very strongly, and only 5.6 grams remain. It has got lighter! Both scales work well. What is going on?",
+    "hu": "Rejtvény a laboratóriumból. Valaki oxigénben eléget 2,4 gramm magnéziumot, egy könnyű, ezüstös fémet, és megméri a visszamaradó fehér port: 4,0 gramm. Nehezebb lett! Valaki más 10,0 gramm mészkövet nagyon erősen hevít, és csak 5,6 gramm marad belőle. Könnyebb lett! Mindkét mérleg jó. Mi történt?"
+   },
+   {
+    "h": "#hydrogen&view=cat",
+    "en": "First, what counts as a reaction? Ice melts and water boils, yet ice, water and steam are all H₂O. Only the movement of the molecules differs. That is a physical change. In a chemical reaction new substances form:[1] bonds break, and the atoms join up in a new way. The atoms themselves stay what they were.",
+    "hu": "Először is: mi számít reakciónak? A jég megolvad, a víz felforr, de a jég, a víz és a gőz is H₂O. Csak a molekulák mozgása más. Ez fizikai változás. A kémiai reakcióban új anyagok keletkeznek:[1] kötések bomlanak fel, és az atomok másképp kapcsolódnak össze. Maguk az atomok ugyanazok maradnak.",
+    "sec": "props",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/1-3-physical-and-chemical-properties"
+    ]
+   },
+   {
+    "h": "#magnesium&view=cat",
+    "en": "Magnesium burns with a dazzling white light. Never look into it: it can damage the eyes for good.[1] The metal gives electrons to the oxygen, and the ions form a new substance. Magnesium and oxygen are the starting substances; magnesium oxide, MgO, a white powder, is the product.[1] It is nothing like the shiny metal or the invisible gas.",
+    "hu": "A magnézium vakító fehér fénnyel ég. Sose nézz bele: maradandóan károsíthatja a szemet![1] A fém elektronokat ad át az oxigénnek, és az ionokból új anyag lesz. A magnézium és az oxigén a kiindulási anyag, a magnézium-oxid, MgO, egy fehér por, a termék.[1] Semmiben sem hasonlít a fényes fémre vagy a láthatatlan gázra.",
+    "sec": "props",
+    "src": [
+     "https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/Lecture_Demonstrations/Burning_Magnesium"
+    ]
+   },
+   {
+    "h": "#oxygen&view=cat",
+    "en": "Now write it down: Mg + O₂ → MgO. Count the oxygen atoms: two on the left, one on the right. That cannot be, because atoms do not get lost.[1] The cure: two magnesium atoms and two MgO. 2 Mg + O₂ → 2 MgO is a balanced equation. Only the large numbers may change: MgO₂ would be a different substance.[1]",
+    "hu": "Írjuk le: Mg + O₂ → MgO. Számold meg az oxigénatomokat: balra kettő, jobbra egy. Ez nem lehet, mert atomok nem vesznek el.[1] A megoldás: két magnéziumatom és két MgO. A 2 Mg + O₂ → 2 MgO már rendezett egyenlet. Csak a nagy számokat szabad átírni: a MgO₂ egy másik anyag lenne.[1]",
+    "fig": "balance",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+    ]
+   },
+   {
+    "h": "#magnesium&view=mass",
+    "en": "So the powder is heavier because the oxygen is in it too.[1] This view shows how heavy the atoms are: magnesium about 24, oxygen about 16. MgO has one oxygen atom for each magnesium atom, so 2.4 grams of magnesium bind 1.6 grams of oxygen. Together that makes 4.0 grams. Nobody had weighed the gas.",
+    "hu": "A por tehát azért nehezebb, mert az oxigén is benne van.[1] Ez a nézet azt mutatja, milyen nehezek az atomok: a magnézium kb. 24, az oxigén kb. 16. A MgO-ban minden magnéziumatomra egy oxigénatom jut, ezért 2,4 gramm magnézium 1,6 gramm oxigént köt meg. Ez együtt 4,0 gramm. A gázt senki sem mérte meg.",
+    "src": [
+     "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier"
+    ]
+   },
+   {
+    "h": "#calcium&view=cat",
+    "en": "And the limestone? It is calcium carbonate, CaCO₃. Strongly heated, it falls apart, and quicklime, CaO, is left.[1] Which atoms are missing? One carbon and two oxygens. They fly off as a gas, carbon dioxide: CaCO₃ → CaO + CO₂. This equation is balanced as it stands. The gas carried off the missing 4.4 grams.",
+    "hu": "És a mészkő? Az kalcium-karbonát, CaCO₃. Erősen hevítve szétesik, és égetett mész marad belőle, CaO.[1] Mely atomok hiányoznak? Egy szén és két oxigén. Gázként szállnak el, ez a szén-dioxid: CaCO₃ → CaO + CO₂. Ez az egyenlet így is rendezett. A hiányzó 4,4 grammot a gáz vitte magával.",
+    "sec": "props",
+    "src": [
+     "https://periodic-table.rsc.org/element/20/calcium"
+    ]
+   },
+   {
+    "h": "#carbon&view=cat",
+    "en": "Now weigh the gases too, and both sums come out. In a chemical reaction the total mass does not change, because the atoms are only rearranged. This is the law of conservation of mass. In the late 1700s Antoine Lavoisier convinced chemists of it by weighing everything with great care, even the gases.[1]",
+    "hu": "Mérjük meg a gázokat is, és mindkét számítás kijön. Kémiai reakcióban az össztömeg nem változik, mert az atomok csak átrendeződnek. Ez a tömegmegmaradás törvénye. Az 1700-as évek végén Antoine Lavoisier győzte meg róla a vegyészeket: mindent nagy gonddal megmért, még a gázokat is.[1]",
+    "fig": "masses",
+    "src": [
+     "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier"
+    ]
+   },
+   {
+    "h": "#view=cat",
+    "en": "Reactions move heat as well. Magnesium needs a flame to start, but then it gives off heat by itself:[1] the reaction is exothermic. Limestone takes up heat as it falls apart: that is endothermic.[2] Breaking bonds costs energy, and making new ones gives energy back.[2] What we feel is the difference.",
+    "hu": "A reakciók hőt is mozgatnak. A magnéziumot láng gyújtja meg, de utána már magától ad le hőt:[1] a reakció exoterm. A mészkő hőt vesz fel, miközben szétesik: ez endoterm.[2] A kötések felbontása energiába kerül, az újak létrejötte energiát ad vissza.[2] Amit érzünk, az a különbség.",
+    "src": [
+     "https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/Lecture_Demonstrations/Burning_Magnesium",
+     "https://www.thenational.academy/teachers/programmes/chemistry-secondary-ks4-foundation-edexcel/units/energy-changes-in-reactions/lessons/breaking-and-making-bonds"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "A candle gets shorter as it burns. Where does the wax go?",
+     "hu": "A gyertya égés közben egyre rövidebb. Hová lesz a viasz?"
+    },
+    "a": {
+     "en": "It joins with oxygen from the air and turns into carbon dioxide and water vapour, two gases we do not see. If we could weigh them, they would be heavier than the wax that burned, because the oxygen is in them too.",
+     "hu": "A levegő oxigénjével szén-dioxiddá és vízgőzzé alakul, két gázzá, amelyet nem látunk. Ha megmérnénk őket, többet nyomnának, mint az elégett viasz, mert az oxigén is bennük van."
+    }
+   },
+   {
+    "q": {
+     "en": "Water boils and bubbles. Is this a chemical reaction?",
+     "hu": "A víz forr és bugyog. Kémiai reakció ez?"
+    },
+    "a": {
+     "en": "No. The bubbles are water vapour, still H₂O. No new substance has formed.",
+     "hu": "Nem. A buborékokban vízgőz van, az is H₂O. Nem keletkezett új anyag."
+    }
+   },
+   {
+    "q": {
+     "en": "Balance this one: H₂ + O₂ → H₂O.",
+     "hu": "Rendezd ezt: H₂ + O₂ → H₂O."
+    },
+    "a": {
+     "en": "2 H₂ + O₂ → 2 H₂O. Four hydrogen and two oxygen atoms stand on each side.",
+     "hu": "2 H₂ + O₂ → 2 H₂O. Mindkét oldalon négy hidrogén- és két oxigénatom áll."
+    }
+   },
+   {
+    "q": {
+     "en": "In a tightly closed bag a reaction makes 3 grams of gas, and the bag swells. Before, it weighed 80 grams with everything in it. And now?",
+     "hu": "Egy jól lezárt zacskóban egy reakcióból 3 gramm gáz keletkezik, és a zacskó felfúvódik. Előtte mindennel együtt 80 gramm volt. És most?"
+    },
+    "a": {
+     "en": "Still 80 grams. The atoms of the gas were in the bag from the start.",
+     "hu": "Most is 80 gramm. A gáz atomjai kezdettől fogva a zacskóban voltak."
+    }
+   }
+  ]
+ },
+ {
+  "lv": 1,
   "en": "Metals and nonmetals",
   "hu": "Fémek és nemfémek",
   "pre": [
