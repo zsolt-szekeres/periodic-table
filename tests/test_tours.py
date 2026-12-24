@@ -758,6 +758,39 @@ def test_the_figures_of_the_f_block(open_page):
     assert len(life) == 15 and all(abs(life[e['s']] * 31557600 / e['hl'] - 1) < .06 for e in E[15:])
 
 
+def test_the_figures_of_the_older_core_tours_on_atom_and_bond(open_page):
+    """Charges cancel, every circle holds eight electrons, and in the drawings of carbon the neighbours are four and three."""
+    page = open_page('', width=1440, height=950)
+    go = "([t,f])=>{const i=TOURS.findIndex(x=>x.id===t);tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    page.evaluate(go, ['atomhist', 'foil'])
+    page.wait_for_timeout(300)
+    assert 'thrown back' in label() and page.locator('#tourF path[stroke="#dc2626"]').count() == 1
+    page.click('[data-fk=pud]')
+    assert 'straight on' in label() and page.locator('#tourF path[stroke="#dc2626"]').count() == 0
+    page.evaluate(go, ['ions', 'neutral'])
+    page.wait_for_timeout(300)
+    for k in ('NaCl', 'CaCl', 'NaO', 'AlO'):
+        page.click(f'[data-fk={k}]')
+        a, b, c, d = map(int, re.search(r'(\d) × \(\+(\d)\) \+ (\d) × \(−(\d)\) = 0', label()).groups())
+        assert a * b == c * d
+    page.evaluate(go, ['octet', 'multi'])
+    page.wait_for_timeout(300)
+    for k in ('O2', 'N2', 'CO2'):
+        page.click(f'[data-fk={k}]')
+        inside = page.evaluate("""()=>{const c=[...document.querySelectorAll('#tourF circle')].map(e=>['cx','cy','r'].map(a=>+e.getAttribute(a)));
+          return c.filter(e=>e[2]>40).map(e=>c.filter(d=>d[2]===5&&Math.hypot(d[0]-e[0],d[1]-e[1])<e[2]).length)}""")
+        assert inside and set(inside) == {8}, (k, inside)
+    page.evaluate(go, ['bonds', 'slip'])
+    page.wait_for_timeout(300)
+    assert 'like charges face each other' in label()
+    page.click('[data-fk=met]')
+    assert 'still hold them together' in label()
+    page.evaluate(go, ['forms', 'dgraph'])
+    page.wait_for_timeout(300)
+    assert page.locator('#tourF circle[fill="#ffd08a"]').count() == 4 + 3 and page.locator('#tourF path[stroke="#d97706"]').count() == 4 + 3
+
+
 def test_the_figures_of_the_boron_group(open_page):
     page = open_page('', width=1440, height=950)
     go = "f=>{const i=TOURS.findIndex(t=>t.en.startsWith('The boron group'));tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}"

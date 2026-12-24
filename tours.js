@@ -1184,7 +1184,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory",
      "https://en.wikipedia.org/wiki/Atomic_nucleus"
-    ]
+    ],
+    "fig": "foil"
    },
    {
     "h": "#hydrogen&view=cat&level=core",
@@ -1284,7 +1285,8 @@ window.TOURS=[
     "sec": "quantum",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
-    ]
+    ],
+    "fig": "neutral"
    },
    {
     "h": "#sodium&view=ion&level=core&charge=1",
@@ -1407,7 +1409,8 @@ window.TOURS=[
     "hu": "Két atom több elektronpáron is osztozhat. Az O₂-ben két oxigénatom két páron osztozik: ez kettős kötés, O=O. A N₂-ben két nitrogénatom hármon: ez hármas kötés, N≡N, az egyik legerősebb kötés, ezért reagál olyan nehezen a levegő nitrogénje. A szén-dioxidban a szén mindkét oxigénhez kettős kötéssel kapcsolódik: O=C=O.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
-    ]
+    ],
+    "fig": "multi"
    },
    {
     "h": "#boron&view=lewis&level=core",
@@ -1529,7 +1532,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
      "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity"
-    ]
+    ],
+    "fig": "slip"
    },
    {
     "h": "#view=ltype&level=core",
@@ -1618,7 +1622,8 @@ window.TOURS=[
     "hu": "Egyes elemek több formában, úgynevezett módosulatban léteznek: ugyanazok az atomok másképp rendeződnek, és egészen más tulajdonságokat mutatnak. Minden szénatomnak négy külső elektronja van. A gyémántban mind a néggyel kovalens kötést létesít négy szomszédjához, minden irányban, ezért ez a legkeményebb természetes anyag. A grafitban az atomok hatszögekből álló sík rétegeket alkotnak; minden atom három szomszédjához kötődik, negyedik külső elektronja pedig a réteg mentén mozoghat. Ezért vezeti a grafit az áramot, és rétegei elcsúsznak egymáson: íráskor apró grafitpikkelyek tapadnak a papírra.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
-    ]
+    ],
+    "fig": "dgraph"
    },
    {
     "h": "#carbon&view=dens&level=core",

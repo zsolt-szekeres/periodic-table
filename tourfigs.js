@@ -761,5 +761,57 @@ function flife(){
   {grp:FB.A.map(r=>r[0]),note:tr('Half-life of the longest-lived isotope of each; every line is a thousand times more than the one before, except the first. Dashed: the age of the Earth. Green: much of it is left from before the Earth formed.'),
    alt:tr('Half-life of the longest-lived isotope, in years.')+' '+FB.A.map(r=>`${r[0]} ${(r[7]/YR).toExponential(1).replace('e+','·10^').replace('e-','·10^−')}`).join('; ')+'.'});
 }
-return{fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- the older Core tours on atom and bond: the gold foil, formulas from charges, shared pairs, a slipping layer, diamond and graphite
+let foi='nuc',neu='AlO',mul='O2',sli='ion';
+// paths of alpha particles past a small heavy charge: a numerical orbit, in the units of the drawing
+function apath(b){let x=-190,y=b,u=1,v=0,p=[[x,y]];for(let i=0;i<9000&&x>=-190&&x<=168&&Math.abs(y)<=88;i++){const r=Math.hypot(x,y),k=2.2/(r*r*r);u+=k*x*.1;v+=k*y*.1;x+=u*.1;y+=v*.1;if(i%30===0)p.push([x,y])}p.push([x,y]);return p}
+function foil(){
+  const nuc=foi==='nuc',B=nuc?[-72,-54,-36,-20,-9,1,14,34,54,72]:[-72,-54,-36,-18,0,18,36,54,72],E=[[118,42],[150,132],[232,50],[214,140],[128,92],[246,104]],back=p=>p[p.length-1][0]<0;
+  const L=B.map(b=>{const p=nuc?apath(b):[[-177,b],[177,b]],q=p.map(([x,y])=>[Math.max(4,Math.min(346,177+x)),92+y]),e=q[q.length-1],z=q[Math.max(0,q.length-3)],g=Math.atan2(e[1]-z[1],e[0]-z[0])*180/Math.PI,c=nuc&&back(p)?'#dc2626':'#d97706';return`<path d="${q.map((m,i)=>(i?'L':'M')+f1(m[0])+' '+f1(m[1])).join('')}" fill="none" stroke="${c}" stroke-width="2"/><path d="M0 0l-9 -4.5v9Z" transform="translate(${f1(e[0])} ${f1(e[1])}) rotate(${f1(g)})" fill="${c}"/>`}).join('');
+  return out(`viewBox="0 0 354 186" aria-hidden="true" focusable="false"><circle cx="177" cy="92" r="84" fill="${nuc?'none':'#ffd9c2'}" stroke="var(--mute)" stroke-width="1.6"${nuc?' stroke-dasharray="4 4"':''}/>${L}${E.map(([x,y])=>dot(x,y,EA,4.5)).join('')}${nuc?'<circle cx="177" cy="92" r="6" fill="#dc2626" stroke="#fff"/>':''}`,
+  {opts:[['pud',tr('Thomson: a pudding'),'',!nuc],['nuc',tr('Rutherford: a nucleus'),'',nuc]],set:k=>{foi=k},
+   note:tr(nuc?'The positive charge sits in one point: near it the particles are deflected, and one is thrown back. The nucleus is drawn roughly a thousand times too large, so in reality this happens very rarely.':'The positive charge is spread thinly over the whole atom. It could hardly deflect the fast particles: all would fly straight on.')+' '+tr('Orange: alpha particles, blue: electrons.'),
+   alt:tr(nuc?'The positive charge sits in one point: near it the particles are deflected, and one is thrown back. The nucleus is drawn roughly a thousand times too large, so in reality this happens very rarely.':'The positive charge is spread thinly over the whole atom. It could hardly deflect the fast particles: all would fly straight on.')});
+}
+// [formula, positive ion, its charge, how many, negative ion, its charge, how many]
+const NU={NaCl:['NaCl','Na⁺',1,1,'Cl⁻',1,1],CaCl:['CaCl₂','Ca²⁺',2,1,'Cl⁻',1,2],NaO:['Na₂O','Na⁺',1,2,'O²⁻',2,1],AlO:['Al₂O₃','Al³⁺',3,2,'O²⁻',2,3]};
+function neutral(){
+  const[fo,p,pc,pn,q,qc,qn]=NU[neu],n=pc*pn,U=48,x0=177-n*U/2,row=(y,t,c,k,col,s)=>Array.from({length:k},(_,i)=>{const x=x0+i*c*U;return`<rect x="${x+2}" y="${y}" width="${c*U-4}" height="46" rx="7" fill="${col}" stroke="#0007"/><text x="${x+c*U/2}" y="${y+20}" text-anchor="middle" style="${wt};font-size:15px;fill:#111">${t}</text><text x="${x+c*U/2}" y="${y+38}" text-anchor="middle" style="${wt};font-size:14px;fill:#111">${Array(c).fill(s).join(' ')}</text>`}).join('');
+  const say=`${pn} × (+${pc}) + ${qn} × (−${qc}) = 0`;
+  return out(`viewBox="0 0 354 152" aria-hidden="true" focusable="false">${row(6,p,pc,pn,'#ffc9a3','+')}${row(56,q,qc,qn,'#a9c6ff','−')}${ttl(177,126,fo,18)}${ttl(177,146,say,13)}`,
+  {opts:Object.entries(NU).map(([k,v])=>[k,v[0],'',k===neu]),set:k=>{neu=k},note:tr('The width of a block is the charge of the ion. The formula is right when both rows are equally long.'),alt:`${fo}: ${pn} ${p}, ${qn} ${q}. ${say}`});
+}
+// [atoms: symbol, lone pairs as angles], pairs shared between neighbours
+const MU={O2:['O₂',[['O',[125,235]],['O',[55,305]]],2,'Two shared pairs: a double bond.'],N2:['N₂',[['N',[180]],['N',[0]]],3,'Three shared pairs: a triple bond.'],CO2:['CO₂',[['O',[125,235]],['C',[]],['O',[55,305]]],2,'Carbon shares two pairs with each oxygen atom: two double bonds.']};
+function multi(){
+  const[fo,at,n,note]=MU[mul],D=78,x0=177-(at.length-1)*D/2,r=52,e=(x,y)=>dot(x,y,EA,5),col={O:'#ff9d8f',N:'#a9c6ff',C:'#c3c8d0'};let g='';
+  at.forEach(([s],i)=>{g+=`<circle cx="${x0+i*D}" cy="66" r="${r}" fill="${col[s]}" fill-opacity=".3" stroke="var(--mute)" stroke-width="1.6"/>`});
+  at.forEach(([s,L],i)=>{const X=x0+i*D;g+=`<circle cx="${X}" cy="66" r="17" fill="${col[s]}" stroke="#0007"/><text x="${X}" y="71" text-anchor="middle" style="${wt};font-size:15px;fill:#111">${s}</text>`+L.map(a=>{const q=a*Math.PI/180,c=Math.cos(q),d=Math.sin(q),m=X+c*38,h=66+d*38;return e(m-d*7,h+c*7)+e(m+d*7,h-c*7)}).join('');
+    if(i)for(let k=0;k<n;k++){const y=66+(k-(n-1)/2)*16,m=X-D/2;g+=e(m-6,y)+e(m+6,y)}});
+  return out(`viewBox="0 0 354 146" aria-hidden="true" focusable="false">${g}${ttl(177,141,at.map(a=>a[0]).join(n===3?'≡':'='),17)}`,
+  {opts:Object.entries(MU).map(([k,v])=>[k,v[0],'',k===mul]),set:k=>{mul=k},note:tr(note)+' '+tr('Count the dots inside any one circle: there are eight. The shared ones count for both atoms.'),alt:`${fo}. `+tr(note)+' '+tr('Count the dots inside any one circle: there are eight. The shared ones count for both atoms.')});
+}
+function slip(){
+  const ion=sli==='ion',S=27,R=12,cell=(x0,sh)=>{let g='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const up=r<2,x=x0+16+c*S+(up?sh:0),y=(ion&&sh&&up?18:34)+r*S,pos=!ion||(r+c)%2===0;g+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${pos?'#ffc9a3':'#a9c6ff'}" stroke="#0007"/><text x="${x}" y="${y+5.5}" text-anchor="middle" style="${wt};font-size:16px;fill:#111">${pos?'+':'−'}</text>`}
+    if(!ion)for(let r=0;r<5;r++)for(let c=0;c<5;c++)g+=dot(x0+9+c*S+(r*13+c*7)%15+(r<2?sh:0),20+r*S-(r+c*2)%4,EA,3);return g};
+  return out(`viewBox="0 0 354 176" aria-hidden="true" focusable="false">${ion?'':`<rect x="1" y="12" width="140" height="124" rx="10" fill="#dbe8ff"/><path d="M212 15H347V75H320V133H185V75H212Z" fill="#dbe8ff" stroke="#dbe8ff" stroke-width="6" stroke-linejoin="round"/>`}${cell(2,0)}${cell(182,S)}${ion?`<path d="M176 71l14 -5 16 9 18 -9 18 9 18 -9 18 9 18 -9 18 8 24 -6" fill="none" stroke="#dc2626" stroke-width="2.4"/>`:''}
+  <path d="M148 58h14" stroke="#15803d" stroke-width="3"/><path d="M172 58l-10 -6v12Z" fill="#15803d"/>${sub(76,170,tr('before'))}${sub(266,170,tr('after the blow'))}`,
+  {opts:[['ion',tr('ionic crystal'),'',ion],['met',tr('metal'),'',!ion]],set:k=>{sli=k},
+   note:tr(ion?'After a small shift like charges face each other. They repel, and the crystal splits.':'The layers slide, but the shared electrons, the blue dots, still hold them together: the metal bends.'),
+   alt:tr(ion?'After a small shift like charges face each other. They repel, and the crystal splits.':'The layers slide, but the shared electrons, the blue dots, still hold them together: the metal bends.')});
+}
+// both drawn from the real distances (154 pm in diamond, 142 pm in a layer of graphite, 335 pm between layers), on one scale
+function dgraph(){
+  const K=22,ro=(p,a,t)=>{const[x,y,z]=p,c=Math.cos(a),s=Math.sin(a),X=x*c-y*s,Y=x*s+y*c;return[X*K,-(z*Math.cos(t)+Y*Math.sin(t))*K,Y*Math.cos(t)-z*Math.sin(t)]},len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+  const pic=(P,d,ox,oy,a,t,hot,r)=>{const Q=P.map(p=>ro(p,a,t)),I=[];P.forEach((p,i)=>P.forEach((q,j)=>{if(j>i&&Math.abs(len(p,q)-d)<.05){const h=hot===i||hot===j;I.push([(Q[i][2]+Q[j][2])/2+.01,`<path d="M${f1(ox+Q[i][0])} ${f1(oy+Q[i][1])}L${f1(ox+Q[j][0])} ${f1(oy+Q[j][1])}" stroke="${h?'#d97706':'#7d8896'}" stroke-width="${h?4:2.6}"/>`])}}));
+    P.forEach((p,i)=>{const n=hot===i||Math.abs(len(p,P[hot])-d)<.05;I.push([Q[i][2],`<circle cx="${f1(ox+Q[i][0])}" cy="${f1(oy+Q[i][1])}" r="${hot===i?r+2:r}" fill="${hot===i?'#f0a02c':n?'#ffd08a':'#c3c8d0'}" stroke="#0008"/>`])});return I.sort((u,v)=>v[0]-u[0]).map(x=>x[1]).join('')};
+  const l=1.54,h=l/3,w=l*Math.sqrt(8)/3,D=[[0,0,0],[0,0,l]],tri=(o,z,f)=>[0,1,2].map(k=>{const g=f+k*2*Math.PI/3;return[o[0]+w*Math.cos(g),o[1]+w*Math.sin(g),o[2]+z]});
+  const N=tri([0,0,0],-h,0);D.push(...N,...tri([0,0,l],h,Math.PI/3));for(const n of N){D.push([n[0],n[1],n[2]-l]);for(const k of[0,1,2]){const g=Math.PI/3+k*2*Math.PI/3,q=[n[0]+w*Math.cos(g),n[1]+w*Math.sin(g),n[2]+h];if(len(q,[0,0,0])>.1)D.push(q)}}
+  const c=1.42,G=[],s3=Math.sqrt(3);for(const[z,o]of[[3.35,0],[0,c],[-3.35,0]])for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)for(const u of[0,c]){const y=1.5*c*i+u*(1)-0,x=s3*c*(j+(i%2?.5:0));const p=[x,y-c/2+o*1,z];if(Math.hypot(p[0],p[1]-o)<3.9)G.push(p)}
+  let hot=0,best=9;G.forEach((p,i)=>{const k=G.filter(q=>Math.abs(len(p,q)-c)<.05).length,m=Math.hypot(p[0],p[1])+Math.abs(p[2])*3+(3-k)*5;if(m<best){best=m;hot=i}});
+  return out(`viewBox="0 0 354 226" aria-hidden="true" focusable="false">${pic(D,l,78,108,.35,.22,0,7)}${pic(G,c,262,104,.2,.27,hot,5)}${ttl(78,220,tr('diamond'))}${ttl(262,220,tr('graphite'))}`,
+  {note:tr('In both, one atom and its neighbours are coloured: four in diamond, three in graphite. Between the layers of graphite there are no bonds, only a weak attraction. Both are drawn on the same scale.'),
+   alt:tr('Two pieces of crystal. In diamond each atom is bound to four neighbours in all directions. In graphite the atoms form three separate flat layers of hexagons, each atom bound to three neighbours.')});
+}
+return{foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
