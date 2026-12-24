@@ -103,3 +103,17 @@ def test_copied_link_keeps_the_language_of_the_address(open_page):
         document.querySelector('#share').click(); await new Promise(r => setTimeout(r, 50)); return u }"""
     assert '/?lang=hu#iron' in open_page('?lang=hu#iron').evaluate(copied)
     assert 'lang=' not in open_page('#iron').evaluate(copied)
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_every_element_links_to_its_film_and_articles(open_page, lang):
+    page = open_page('#hydrogen&view=cat&level=beginner', lang)
+    seen = page.evaluate('''()=>TEST.E.map(e=>{document.querySelector(`.tile[data-z="${e.z}"]`).click();
+      return [e.z,e.nameEn,e.name,[...document.querySelectorAll('#info .out a')].map(a=>a.href)]})''')
+    films = set()
+    for z, en, name, (film, wiki, rsc) in seen:
+        assert len(film.split('?v=')[1]) == 11
+        films.add(film)
+        assert wiki.startswith(f'https://{lang}.wikipedia.org/wiki/') and 'undefined' not in wiki
+        assert rsc == f'https://periodic-table.rsc.org/element/{z}/{en.lower()}'
+    assert len(seen) == len(films) == 118
