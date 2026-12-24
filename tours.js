@@ -5,6 +5,7 @@
 // vid: films of real experiments (YouTube id, title en/hu, maker, year; no:1 = not to be tried at home), shown under the text.
 window.TOURS=[
  {
+  "id": "read",
   "lv": 1,
   "en": "How to read the table",
   "hu": "Hogyan olvasd a táblázatot?",
@@ -71,6 +72,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "states",
   "lv": 1,
   "en": "Solid, liquid or gas",
   "hu": "Szilárd, folyékony vagy gáz?",
@@ -168,6 +170,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "atom",
   "lv": 1,
   "en": "What is an atom like?",
   "hu": "Milyen az atom?",
@@ -282,6 +285,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "join",
   "lv": 1,
   "en": "Why do atoms join together?",
   "hu": "Miért kapcsolódnak össze az atomok?",
@@ -398,6 +402,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "mix",
   "lv": 1,
   "en": "Elements, compounds and mixtures",
   "hu": "Elemek, vegyületek és keverékek",
@@ -505,11 +510,11 @@ window.TOURS=[
   ]
  },
  {
+  "id": "react",
   "lv": 1,
   "en": "What happens in a chemical reaction?",
   "hu": "Mi történik egy kémiai reakcióban?",
   "pre": [
-   "Why do atoms join together?",
    "Elements, compounds and mixtures"
   ],
   "steps": [
@@ -625,11 +630,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "metals",
   "lv": 1,
   "en": "Metals and nonmetals",
   "hu": "Fémek és nemfémek",
   "pre": [
-   "Why do atoms join together?"
+   "How to read the table"
   ],
   "steps": [
    {
@@ -707,11 +713,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "ident",
   "lv": 1,
   "en": "How do we recognise an element?",
   "hu": "Miről ismerünk fel egy elemet?",
   "pre": [
-   "Metals and nonmetals"
+   "How to read the table"
   ],
   "steps": [
    {
@@ -812,6 +819,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "body",
   "lv": 1,
   "en": "What are you made of, and what is the Earth?",
   "hu": "Miből van a tested, és miből a Föld?",
@@ -936,6 +944,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "origin",
   "lv": 1,
   "en": "Where the elements come from",
   "hu": "Honnan származnak az elemek?",
@@ -1016,6 +1025,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "disc",
   "lv": 1,
   "en": "Discovering the elements",
   "hu": "Az elemek felfedezése",
@@ -1132,6 +1142,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "atomhist",
   "lv": 2,
   "th": "Atom and bond",
   "en": "How we came to know the atom",
@@ -1228,6 +1239,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "ions",
   "lv": 2,
   "th": "Atom and bond",
   "en": "Ions: atoms with a charge",
@@ -1355,12 +1367,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "octet",
   "lv": 2,
   "th": "Atom and bond",
   "en": "The octet rule and its limits",
   "hu": "Az oktettszabály és határai",
   "pre": [
-   "Why do atoms join together?",
    "Ions: atoms with a charge"
   ],
   "steps": [
@@ -1469,6 +1481,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "bonds",
   "lv": 2,
   "th": "Atom and bond",
   "en": "Chemical bonds",
@@ -1590,6 +1603,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "forms",
   "lv": 2,
   "th": "Atom and bond",
   "en": "One element, many forms",
@@ -1693,12 +1707,13 @@ window.TOURS=[
   ]
  },
  {
+  "id": "mole",
   "lv": 2,
   "th": "The order of the table",
   "en": "How much is a mole?",
   "hu": "Mennyi egy mól?",
   "pre": [
-   "What is an atom like?"
+   "Why do atoms join together?"
   ],
   "steps": [
    {
@@ -1795,6 +1810,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "shells",
   "lv": 2,
   "th": "The order of the table",
   "en": "Shells and subshells: how do we know?",
@@ -1910,6 +1926,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "shape",
   "lv": 2,
   "th": "The order of the table",
   "en": "Why the table has this shape",
@@ -2027,12 +2044,13 @@ window.TOURS=[
   ]
  },
  {
+  "id": "sizes",
   "lv": 2,
   "th": "The order of the table",
   "en": "Atoms large and small",
   "hu": "Nagy és kicsi atomok",
   "pre": [
-   "How much is a mole?",
+   "Chemical bonds",
    "Shells and subshells: how do we know?"
   ],
   "steps": [
@@ -2109,12 +2127,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "oxstates",
   "lv": 2,
   "th": "Reactions",
   "en": "Oxidation states",
   "hu": "Oxidációs számok",
   "pre": [
-   "Ions: atoms with a charge",
    "Chemical bonds"
   ],
   "steps": [
@@ -2249,12 +2267,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "acids",
   "lv": 2,
   "th": "Reactions",
   "en": "Acids, bases and the amphoteric staircase",
   "hu": "Savak, bázisok és az amfoter lépcső",
   "pre": [
-   "Ions: atoms with a charge",
    "Oxidation states"
   ],
   "steps": [
@@ -2383,13 +2401,13 @@ window.TOURS=[
   ]
  },
  {
+  "id": "activity",
   "lv": 2,
   "th": "Reactions",
   "en": "Who gives, who takes: the activity series",
   "hu": "Ki ad, ki kap: az aktivitási sor",
   "pre": [
-   "Oxidation states",
-   "Acids, bases and the amphoteric staircase"
+   "Ions: atoms with a charge"
   ],
   "steps": [
    {
@@ -2513,12 +2531,14 @@ window.TOURS=[
   ]
  },
  {
+  "id": "halogens",
   "lv": 2,
   "th": "Families of elements",
   "en": "The halogens: a family of elements",
   "hu": "A halogének: egy elemcsalád",
   "pre": [
-   "Ions: atoms with a charge",
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
    "Who gives, who takes: the activity series"
   ],
   "steps": [
@@ -2673,13 +2693,15 @@ window.TOURS=[
   ]
  },
  {
+  "id": "oxygens",
   "lv": 2,
   "th": "Families of elements",
   "en": "The oxygen group: from gas to metal",
   "hu": "Az oxigéncsoport: a gáztól a fémig",
   "pre": [
-   "Oxidation states",
-   "The halogens: a family of elements"
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -2837,12 +2859,15 @@ window.TOURS=[
   ]
  },
  {
+  "id": "alkali",
   "lv": 2,
   "th": "Families of elements",
   "en": "The alkali metals: one electron too many",
   "hu": "Az alkálifémek: eggyel több elektron",
   "pre": [
-   "The halogens: a family of elements"
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -2989,12 +3014,15 @@ window.TOURS=[
   ]
  },
  {
+  "id": "alkearth",
   "lv": 2,
   "th": "Families of elements",
   "en": "The alkaline earth metals: two electrons to give",
   "hu": "Az alkáliföldfémek: két leadható elektron",
   "pre": [
-   "The alkali metals: one electron too many"
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -3156,13 +3184,15 @@ window.TOURS=[
   ]
  },
  {
+  "id": "borons",
   "lv": 2,
   "th": "Families of elements",
   "en": "The boron group: from +3 to +1",
   "hu": "A bórcsoport: a +3-tól a +1-ig",
   "pre": [
-   "The octet rule and its limits",
-   "Oxidation states"
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -3313,13 +3343,15 @@ window.TOURS=[
   ]
  },
  {
+  "id": "carbons",
   "lv": 2,
   "th": "Families of elements",
   "en": "The carbon group: from diamond to lead",
   "hu": "A széncsoport: a gyémánttól az ólomig",
   "pre": [
-   "Chemical bonds",
-   "The boron group: from +3 to +1"
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -3471,13 +3503,15 @@ window.TOURS=[
   ]
  },
  {
+  "id": "nitrogens",
   "lv": 2,
   "th": "Families of elements",
   "en": "The nitrogen group: from air to bismuth",
   "hu": "A nitrogéncsoport: a levegőtől a bizmutig",
   "pre": [
-   "Oxidation states",
-   "The carbon group: from diamond to lead"
+   "How much is a mole?",
+   "Acids, bases and the amphoteric staircase",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -3651,13 +3685,14 @@ window.TOURS=[
   ]
  },
  {
+  "id": "nobles",
   "lv": 2,
   "th": "Families of elements",
   "en": "The noble gases: not quite so idle",
   "hu": "A nemesgázok: nem is olyan tétlenek",
   "pre": [
    "The octet rule and its limits",
-   "The halogens: a family of elements"
+   "How much is a mole?"
   ],
   "steps": [
    {
@@ -3807,13 +3842,14 @@ window.TOURS=[
   ]
  },
  {
+  "id": "colours",
   "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Colours in the chemistry of the elements",
   "hu": "Színek az elemek kémiájában",
   "pre": [
-   "Chemical bonds",
-   "How we came to know the atom"
+   "How we came to know the atom",
+   "Ions: atoms with a charge"
   ],
   "steps": [
    {
@@ -3939,6 +3975,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "isotopes",
   "lv": 2,
   "th": "Light, nucleus, history",
   "en": "Isotopes and radioactivity",
@@ -4046,11 +4083,13 @@ window.TOURS=[
   ]
  },
  {
+  "id": "tablehist",
   "lv": 2,
   "th": "Light, nucleus, history",
   "en": "How the periodic table was found",
   "hu": "Hogyan találták meg a periódusos rendszert?",
   "pre": [
+   "Why do atoms join together?",
    "Discovering the elements"
   ],
   "steps": [
@@ -4171,6 +4210,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "spdf",
   "lv": 3,
   "en": "Where do s, p, d and f come from?",
   "hu": "Honnan jön az s, p, d és f?",
@@ -4272,11 +4312,11 @@ window.TOURS=[
   ]
  },
  {
+  "id": "orbitals",
   "lv": 3,
   "en": "Orbitals: the quantum atom",
   "hu": "Atompályák: a kvantumos atom",
   "pre": [
-   "How we came to know the atom",
    "Shells and subshells: how do we know?"
   ],
   "steps": [
@@ -4417,6 +4457,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "halffull",
   "lv": 3,
   "en": "Half-filled and filled subshells",
   "hu": "Félig és teljesen telt alhéjak",
@@ -4574,12 +4615,13 @@ window.TOURS=[
   ]
  },
  {
+  "id": "jumps",
   "lv": 3,
   "en": "What do the ionisation jumps tell?",
   "hu": "Mit árulnak el az ionizációs ugrások?",
   "pre": [
-   "Shells and subshells: how do we know?",
-   "Orbitals: the quantum atom"
+   "Ions: atoms with a charge",
+   "Shells and subshells: how do we know?"
   ],
   "steps": [
    {
@@ -4689,11 +4731,11 @@ window.TOURS=[
   ]
  },
  {
+  "id": "forces",
   "lv": 3,
   "en": "Forces between molecules",
   "hu": "Erők a molekulák között",
   "pre": [
-   "The octet rule and its limits",
    "Chemical bonds"
   ],
   "steps": [
@@ -4793,12 +4835,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "crystals",
   "lv": 3,
   "en": "How are the atoms of a crystal arranged?",
   "hu": "Hogyan rendeződnek a kristály atomjai?",
   "pre": [
    "Chemical bonds",
-   "One element, many forms",
    "How much is a mole?"
   ],
   "steps": [
@@ -4922,11 +4964,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "magnets",
   "lv": 3,
   "en": "Why some elements are magnetic",
   "hu": "Miért mágneses egyik-másik elem?",
   "pre": [
-   "Half-filled and filled subshells",
+   "Orbitals: the quantum atom",
    "How are the atoms of a crystal arranged?"
   ],
   "steps": [
@@ -5044,10 +5087,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "redox",
   "lv": 3,
   "en": "Redox potentials and the galvanic cell",
   "hu": "Redoxpotenciál és galvánelem",
   "pre": [
+   "Chemical bonds",
    "Who gives, who takes: the activity series"
   ],
   "steps": [
@@ -5150,6 +5195,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "ioncolours",
   "lv": 3,
   "en": "Colours of transition-metal ions",
   "hu": "Az átmenetifémek ionjainak színe",
@@ -5227,6 +5273,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "light",
   "lv": 3,
   "en": "Light from heat and radiation",
   "hu": "Fény hőből és sugárzásból",
@@ -5346,6 +5393,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "chains",
   "lv": 3,
   "en": "Decay chains",
   "hu": "Bomlási sorok",
@@ -5433,12 +5481,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "spectra",
   "lv": 4,
   "en": "Spectra and energy levels",
   "hu": "Színképek és energiaszintek",
   "pre": [
-   "Orbitals: the quantum atom",
-   "Light from heat and radiation"
+   "Orbitals: the quantum atom"
   ],
   "steps": [
    {
@@ -5560,6 +5608,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "whycolour",
   "lv": 4,
   "en": "Why ions are coloured",
   "hu": "Mitől színes egy ion?",
@@ -5659,12 +5708,13 @@ window.TOURS=[
   ]
  },
  {
+  "id": "complexes",
   "lv": 4,
   "en": "Complexes",
   "hu": "Komplexek",
   "pre": [
    "Half-filled and filled subshells",
-   "Why ions are coloured"
+   "Colours of transition-metal ions"
   ],
   "steps": [
    {
@@ -5801,6 +5851,7 @@ window.TOURS=[
   ]
  },
  {
+  "id": "relativity",
   "lv": 4,
   "en": "Relativity in heavy atoms",
   "hu": "Relativitás a nehéz atomokban",
@@ -5896,11 +5947,11 @@ window.TOURS=[
   ]
  },
  {
+  "id": "inout",
   "lv": 4,
   "en": "Electrons in and out",
   "hu": "Elektronok be és ki",
   "pre": [
-   "Atoms large and small",
    "What do the ionisation jumps tell?"
   ],
   "steps": [
@@ -5969,11 +6020,11 @@ window.TOURS=[
   ]
  },
  {
+  "id": "nucleus",
   "lv": 4,
   "en": "The periodic table of the nucleus",
   "hu": "Az atommag periódusos rendszere",
   "pre": [
-   "Isotopes and radioactivity",
    "Decay chains"
   ],
   "steps": [
@@ -6081,11 +6132,12 @@ window.TOURS=[
   ]
  },
  {
+  "id": "uncertain",
   "lv": 4,
   "en": "How sure are we? Uncertainty in the data",
   "hu": "Mennyire biztos? Az adatok bizonytalansága",
   "pre": [
-   "Solid, liquid or gas",
+   "One element, many forms",
    "Isotopes and radioactivity"
   ],
   "steps": [

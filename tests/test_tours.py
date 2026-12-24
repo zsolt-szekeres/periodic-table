@@ -830,3 +830,97 @@ def test_the_figures_of_the_first_starter_tours(open_page):
     for k in m:
         assert abs(100 * n[k] / sum(n.values()) - atoms[k]) < 0.8, k
     assert f"about {atoms['hydrogen']} of every 100 atoms" in page.inner_text('#tour')
+
+
+MAP = "TOURMAPUI({tr:x=>x,esc:x=>x,lang:()=>'en',level:()=>1,LV:[]})"
+
+
+def test_the_map_of_the_tours_holds_together(open_page):
+    """Every tour has a place, links lead rightwards and from lower levels to higher ones, nothing is said twice."""
+    page = open_page('')
+    tours, m = page.evaluate('TOURS.map(t=>({id:t.id,lv:t.lv,pre:t.pre.map(n=>TOURS.find(x=>x.en===n).id)}))'), page.evaluate('TOURMAP')
+    nodes = {t['id']: t for t in tours} | {p['id']: p for p in m['plan']}
+    assert len(nodes) == len(tours) + len(m['plan']) and set(nodes) == set(m['at'])
+    place = [tuple(v) for v in m['at'].values()]
+    assert len(set(place)) == len(place)
+    rows = {t[0]: t[4] for t in m['threads']}
+    anc = {}
+
+    def up(k):
+        if k not in anc:
+            anc[k] = set(nodes[k]['pre']).union(*[up(p) for p in nodes[k]['pre']])
+        return anc[k]
+    for k, n in nodes.items():
+        thread, row, col = m['at'][k]
+        assert row <= rows[thread] - .8 and m['cols'][n['lv'] - 1] <= col < m['cols'][n['lv']], k
+        for p in n['pre']:
+            assert m['at'][p][2] < col and nodes[p]['lv'] <= n['lv'], (k, p)
+            assert not any(p in up(q) for q in n['pre'] if q != p), f'{k}: {p} is already behind another one'
+    seen = set()
+    for a, b in m['rel']:
+        assert a in nodes and b in nodes and a not in up(b) and b not in up(a), (a, b)
+        assert frozenset((a, b)) not in seen
+        seen.add(frozenset((a, b)))
+    # the families stand side by side: none needs another
+    for k in m['box']:
+        assert not up(k) & set(m['box'])
+        assert k == 'nobles' or set(m['gates']) <= up(k)
+
+
+def test_what_follows_a_tour_comes_from_the_map(open_page):
+    page = open_page('')
+    got = page.evaluate(f"(M=>TOURS.map((t,i)=>[t.id,M.next(i).map(k=>TOURS[k].id),[...M.anc(t.id)]]))({MAP})")
+    pre = dict(page.evaluate('TOURS.map(t=>[t.id,t.pre.map(n=>TOURS.find(x=>x.en===n).id)])'))
+    lv = dict(page.evaluate('TOURS.map(t=>[t.id,t.lv])'))
+    for k, nxt, behind in got:
+        assert len(nxt) == len(set(nxt)) == 3, k
+        for n in nxt:
+            assert n not in behind and n != k, (k, n)
+            assert all(p in behind or p == k or lv[p] < lv[k] for p in pre[n]), (k, n)
+
+
+def test_the_map_opens_shows_the_way_and_remembers(open_page):
+    page = open_page('', 'hu', width=1440, height=950)
+    page.click('#tourB')
+    page.click('#tourMap')
+    assert page.is_visible('#tmap') and page.locator('.tkn').count() == page.evaluate('TOURS.length+TOURMAP.plan.length')
+    page.click('.tkn[data-n=join]')
+    assert 'Milyen az atom?' in page.inner_text('.tkf')
+    assert page.evaluate("[...document.querySelectorAll('.tkn.on')].map(b=>b.dataset.n).sort()") == ['atom', 'join', 'read']
+    page.click('#tmD')
+    assert page.evaluate("localStorage.getItem('pt-tours')") == '["join"]' and page.locator('.tkn.done').count() == 1
+    page.click('.tkn[data-n=read]')
+    page.click('#tmG')
+    assert not page.query_selector('#tmap') and 'Hogyan olvasd' in page.inner_text('#tourH')
+    # a tour read to its end counts as done
+    n = page.evaluate('TOURS[0].steps.length')
+    page.evaluate(f'tourGo(0,{n})')
+    assert set(page.evaluate("JSON.parse(localStorage.getItem('pt-tours'))")) == {'join', 'read'}
+    page.click('#tourMap')
+    assert page.get_attribute('.tkn[data-n=read]', 'aria-pressed') == 'true'
+    page.keyboard.press('Escape')
+    assert not page.query_selector('#tmap') and page.evaluate("document.activeElement.id") == 'tourMap'
+
+
+def test_the_map_on_a_phone_is_a_list(open_page):
+    page = open_page('', width=390, height=800)
+    page.click('#tourB')
+    page.click('#tourMap')
+    page.click('[data-th=react]')
+    assert not page.query_selector('.tkw') and page.locator('.tkn').count() == 6
+    page.click('.tkn[data-n=redox]')
+    page.click('.tkf .tkc[data-n=bonds]')
+    assert page.get_attribute('[data-th=bond]', 'aria-pressed') == 'true' and page.get_attribute('.tkn[data-n=bonds]', 'aria-pressed') == 'true'
+    assert page.evaluate('document.getElementById("tmap").scrollWidth<=innerWidth')
+
+
+def test_the_live_page_does_not_show_planned_tours(open_page):
+    """The preview and a local copy show the planned tours, the live address does not."""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent
+    page = open_page('')
+    page.route('https://elementography.pages.dev/**', lambda r: r.fulfill(path=root / (r.request.url.split('pages.dev/')[1].split('?')[0].split('#')[0] or 'index.html')))
+    page.goto('https://elementography.pages.dev/')
+    page.click('#tourB')
+    page.click('#tourMap')
+    assert page.locator('.tkn').count() == page.evaluate('TOURS.length') and page.locator('.tkn.plan').count() == 0
