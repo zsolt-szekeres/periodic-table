@@ -288,7 +288,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 13, 7]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 13, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 394
+    assert seen == 402
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1209,3 +1209,28 @@ def test_statements_corrected_after_the_second_review(open_page):
             for L in ('en', 'hu'):
                 used = {int(n) for g in re.findall(r'\[(\d+(?:,\d+)*)\]', s[L]) for n in g.split(',')}
                 assert used == set(range(1, len(s.get('src', [])) + 1)), (t['id'], k, L)
+
+
+def test_the_figures_of_wrong_for_good_reasons(open_page):
+    page = open_page('', width=1440, height=950)
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    go = lambda f: (page.evaluate("f=>{const i=TOURS.findIndex(t=>t.id==='wrong');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", f), page.wait_for_timeout(300))
+    go('flog')
+    assert 'phlogiston leaves' in label()
+    page.click('[data-fk=O]')
+    assert 'oxygen joins' in label()
+    # the powder weighs what the atomic masses say
+    m = page.evaluate("Object.fromEntries(['Mg','O'].map(s=>[s,parseFloat(TEST.E.find(e=>e.s===s).mass)]))")
+    assert abs(2.4 * (m['Mg'] + m['O']) / m['Mg'] - 4.0) < .05
+    go('nebul')
+    assert '588' in label()
+    he = page.evaluate('QDATA.S.He.map(x=>x[0])')
+    assert all(any(abs(w - x) < .1 for x in he) for w in (667.8, 587.6, 501.6, 492.2))
+    page.click('[data-fk=Nb]')
+    assert '501, 496' in label()
+    go('oldtable')
+    assert 'U under W' in label()
+    page.click('[data-fk=new]')
+    assert 'Ac to Lr' in label()
+    # the same figure stands in the tour on the f block
+    assert page.evaluate("TOURS.find(t=>t.id==='fblock').steps[7].fig") == 'oldtable'

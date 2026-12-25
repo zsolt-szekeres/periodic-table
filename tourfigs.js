@@ -813,5 +813,43 @@ function dgraph(){
   {note:tr('In both, one atom and its neighbours are coloured: four in diamond, three in graphite. Between the layers of graphite there are no bonds, only a weak attraction. Both are drawn on the same scale.'),
    alt:tr('Two pieces of crystal. In diamond each atom is bound to four neighbours in all directions. In graphite the atoms form three separate flat layers of hexagons, each atom bound to three neighbours.')});
 }
-return{foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- ideas that were wrong for good reasons
+let flo='P',neb='He',otb='old';
+// one gram-scale example, magnesium: 2.4 g give 4.0 g of powder
+function flog(){
+  const P=flo==='P',bx=(x,w,c,t,u)=>`<rect x="${x}" y="22" width="${w}" height="46" rx="8" fill="${c}" stroke="#0005"/><text x="${x+w/2}" y="50" text-anchor="middle" style="font-weight:800;font-size:14px;fill:#111">${t}</text>`,ar=(d,c,m='flA')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" marker-end="url(#${m})"/>`;
+  const bar=(y,m,t,c,d)=>`<text x="4" y="${y+16}" class="k">${t}</text><rect x="104" y="${y}" width="${f1(m*50)}" height="22" rx="3" fill="${c}"${d?' fill-opacity=".25" stroke="var(--ink)" stroke-dasharray="4 3"':' stroke="#0005"'}/><text x="${f1(110+m*50)}" y="${y+16}" class="k" style="${wt}">${d||A.num(m.toFixed(1))+' g'}</text>`;
+  return out(`viewBox="0 0 354 186" aria-hidden="true" focusable="false"><defs><marker id="flA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker><marker id="flB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${P?'#d9480f':'#1c7ed6'}"/></marker></defs>
+  ${bx(8,96,'#c9d1dc',tr('metal'))}${bx(250,96,'#f4f0e4',tr('powder'))}${ar('M112 45H240','var(--ink)')}
+  ${P?ar('M176 40V4','#d9480f','flB')+`<text x="186" y="18" class="k" style="${wt}">${tr('phlogiston')}</text>`:ar('M176 2V38','#1c7ed6','flB')+`<text x="186" y="18" class="k" style="${wt}">${tr('oxygen')}</text>`}
+  ${bar(92,2.4,tr('metal'),'#c9d1dc')}${P?bar(124,1.7,tr('expected'),'#d9480f',tr('lighter')):bar(124,3,tr('expected'),'#1c7ed6',tr('heavier'))}${bar(156,4,tr('measured'),'#f4f0e4')}`,
+  {opts:[['P',tr('phlogiston'),'',P],['O',tr('oxygen'),'',!P]],set:k=>{flo=k},
+   note:tr(P?'With phlogiston something leaves the metal, so the powder should be lighter. The scale says the opposite.':'With oxygen something joins the metal, so the powder should be heavier. It is.')+' '+tr('The masses are those of magnesium.'),
+   alt:tr(P?'Metal turns into powder and phlogiston leaves it. Expected: lighter. Measured: 4.0 g from 2.4 g.':'Metal turns into powder and oxygen joins it. Expected: heavier. Measured: 4.0 g from 2.4 g.')});
+}
+// lines in nm: hydrogen and helium from quantum-data.js, the green pair of the nebulae is that of O²⁺
+function nebul(){
+  const H=neb==='He',X=w=>84+(w-470)/200*264,B=(y,a,b,ls)=>`<text x="4" y="${y+14}" class="k" style="${wt}">${a}</text><text x="4" y="${y+30}" class="k">${b}</text><rect x="84" y="${y}" width="268" height="38" rx="4" fill="#0b0d12"/>${ls.map(w=>`<path d="M${f1(X(w))} ${y+3}v32" stroke="${wl(w)}" stroke-width="2.4"/>`).join('')}`;
+  const top=H?[656.3,587.6,486.1]:[500.7,495.9,486.1],un=H?[587.6]:[500.7,495.9];
+  return out(`viewBox="0 0 354 196" aria-hidden="true" focusable="false">${un.map(w=>`<path d="M${f1(X(w))} 20V172" stroke="var(--mute)" stroke-dasharray="3 4"/>`).join('')}<text x="${f1(X(H?587.6:498.3))}" y="14" text-anchor="middle" class="k" style="${wt};font-size:15px">?</text>
+  ${B(20,tr(H?'Sun':'nebula'),H?'1868':'1864',top)}${B(72,tr('hydrogen'),tr('lamp'),[656.3,486.1])}${B(124,H?tr('helium'):'O²⁺',H?'1895':'1927',H?[667.8,587.6,501.6,492.2]:[500.7,495.9])}
+  ${[500,550,600,650].map(w=>`<text x="${f1(X(w))}" y="188" text-anchor="middle" class="k">${w}</text>`).join('')}<text x="4" y="188" class="k">nm</text>`,
+  {opts:[['He',tr('helium'),'',H],['Nb','nebulium','',!H]],set:k=>{neb=k},
+   note:tr(H?'The yellow line fits no known lamp. In 1895 a gas from a uranium mineral showed it: helium, a new element.':'Hydrogen explains one line of the nebula, but not the green pair. In 1927 it was explained by calculation: oxygen without two of its electrons.'),
+   alt:(H?tr('Sun')+': 656, 588, 486 nm; '+tr('hydrogen')+': 656, 486 nm; '+tr('helium')+': 668, 588, 502, 492 nm.':tr('nebula')+': 501, 496, 486 nm; '+tr('hydrogen')+': 656, 486 nm; O²⁺: 501, 496 nm.')});
+}
+// groups 3 to 10 before Seaborg's row and today
+function oldtable(){
+  const O=otb==='old',R4=['Sc Ti V Cr Mn Fe Co Ni','Y Zr Nb Mo Tc Ru Rh Pd',O?'La Hf Ta W Re Os Ir Pt':'* Hf Ta W Re Os Ir Pt',O?'Ac Th Pa U 93 94 95 96':'** Rf Db Sg Bh Hs Mt Ds'].map(r=>r.split(' '));
+  const mark={Eu:'#ffd43b',Am:'#ffd43b',Gd:'#8ce99a',Cm:'#8ce99a',Ir:O?'#ffd43b':'',95:'#ffd43b',Pt:O?'#8ce99a':'',96:'#8ce99a'},act=/^(Ac|Th|Pa|U|Np|Pu|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr|9\d)$/;
+  const c=(x,y,w,h,t,z)=>{const q=/^(9\d|61)$/.test(t),st=/^\*/.test(t);return`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" rx="4" fill="${st?'none':mark[t]||(act.test(t)?'#ffc48a':'#dfe5ec')}" stroke="${st||q?'var(--ink)':'#0004'}"${st||q?' stroke-dasharray="3 3"':''}/><text x="${f1(x+w/2)}" y="${y+h/2+4.5}" text-anchor="middle" style="font-weight:800;font-size:${z}px;fill:${st?'var(--ink)':'#111'}">${t}</text>`};
+  const F=O?['Ce Pr Nd 61 Sm Eu Gd Tb Dy Ho Er Tm Yb Lu'.split(' ')]:['La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu'.split(' '),'Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'.split(' ')];
+  if(O)delete mark.Eu,delete mark.Gd;
+  return out(`viewBox="0 0 354 208" aria-hidden="true" focusable="false">${[3,4,5,6,7,8,9,10].map((g,i)=>`<text x="${25+i*43.6}" y="12" text-anchor="middle" class="k">${g}</text>`).join('')}${R4.map((r,j)=>r.map((t,i)=>c(5+i*43.6,18+j*30,40,27,t,13)).join('')).join('')}
+  ${F.map((r,j)=>`<text x="1" y="${168+j*28}" class="k">${O?'':'*'.repeat(j+1)}</text>`+r.map((t,i)=>c(16+(i+(O?1:0))*22.5,150+j*28,21,25,t,10.5)).join('')).join('')}`,
+  {opts:[['old',tr('before 1940'),'',O],['new',tr('today'),'',!O]],set:k=>{otb=k},
+   note:tr(O?'Thorium, protactinium and uranium stand under hafnium, tantalum and tungsten. Elements 93 to 96, not yet known, would follow under rhenium, osmium, iridium and platinum. Redrawn with today’s symbols and group numbers.':'The actinides have a row of their own under the lanthanides: americium stands under europium, curium under gadolinium. Heavier elements have taken the old places.'),
+   alt:tr(O?'Part of the periodic table before 1940: Th under Hf, Pa under Ta, U under W, and empty places for 93 to 96 under Re, Os, Ir and Pt.':'The same part today: Rf, Db, Sg, Bh, Hs, Mt and Ds in those places, and a separate row from Ac to Lr under the lanthanides.')});
+}
+return{flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

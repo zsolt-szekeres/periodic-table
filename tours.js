@@ -5275,11 +5275,12 @@ window.TOURS=[
    },
    {
     "h": "#americium&view=year&level=higher",
-    "en": "The lower row was once not there at all. Until the 1940s thorium stood under hafnium, protactinium under tantalum and uranium under tungsten; their high oxidation states fitted this well. So elements 95 and 96 were expected to be like iridium and platinum, and the search for them failed. In 1944 Glenn Seaborg suggested taking these elements out of the table and starting a new row, like that of the lanthanides. Colleagues warned him that this would ruin his reputation. But then element 95 had to resemble europium and 96 gadolinium, and with this idea both were found: americium and curium.[1] The table had misled the chemists, and, once corrected, showed them the way.",
-    "hu": "Az alsó sor valamikor nem is létezett. Az 1940-es évekig a tórium a hafnium, a protaktínium a tantál, az urán a volfrám alatt állt; nagy oxidációs számaik jól illettek ehhez. Ezért azt várták, hogy a 95-ös és a 96-os elem az irídiumra és a platinára hasonlít majd, és a keresésük kudarcot vallott. 1944-ben Glenn Seaborg azt javasolta, hogy vegyék ki ezeket az elemeket a táblázatból, és kezdjenek nekik új sort, mint a lantanoidáknak. Kollégái figyelmeztették, hogy ezzel tönkreteszi a hírnevét. Így viszont a 95-ösnek az európiumra, a 96-osnak a gadolíniumra kellett hasonlítania, és ezzel a gondolattal mindkettőt megtalálták: az ameríciumot és a kűriumot.[1] A táblázat félrevezette a vegyészeket, kijavítva viszont utat mutatott nekik.",
+    "en": "The lower row was once not there at all. Until the 1940s thorium stood under hafnium, protactinium under tantalum and uranium under tungsten; their high oxidation states fitted this well. So elements 95 and 96 were expected to be like iridium and platinum, and the search for them failed. A second idea, a new row starting at uranium, did not help either. In 1944 Glenn Seaborg suggested taking these elements out of the table and starting the new row right after actinium, like that of the lanthanides. Colleagues warned him that this would ruin his reputation. But then element 95 had to resemble europium and 96 gadolinium, and with this idea both were found: americium and curium.[1] The table had misled the chemists, and, once corrected, showed them the way.",
+    "hu": "Az alsó sor valamikor nem is létezett. Az 1940-es évekig a tórium a hafnium, a protaktínium a tantál, az urán a volfrám alatt állt; nagy oxidációs számaik jól illettek ehhez. Ezért azt várták, hogy a 95-ös és a 96-os elem az irídiumra és a platinára hasonlít majd, és a keresésük kudarcot vallott. Egy második ötlet, az uránnal kezdődő új sor, sem segített. 1944-ben Glenn Seaborg azt javasolta, hogy vegyék ki ezeket az elemeket a táblázatból, és az új sor közvetlenül az aktínium után kezdődjön, ahogy a lantanoidáké a lantán után. Kollégái figyelmeztették, hogy ezzel tönkreteszi a hírnevét. Így viszont a 95-ösnek az európiumra, a 96-osnak a gadolíniumra kellett hasonlítania, és ezzel a gondolattal mindkettőt megtalálták: az ameríciumot és a kűriumot.[1] A táblázat félrevezette a vegyészeket, kijavítva viszont utat mutatott nekik.",
     "src": [
      "https://www.lanl.gov/media/publications/actinide-research-quarterly/0521-source-of-the-actinide-concept"
-    ]
+    ],
+    "fig": "oldtable"
    },
    {
     "h": "#thorium&view=hl&level=higher",
@@ -7139,6 +7140,147 @@ window.TOURS=[
     "a": {
      "en": "With its spread or its source: for example “about 2480 to 2670 K, depending on the source”, or “2502 K (CRC Handbook)”. “2502 K” alone suggests a certainty nobody has.",
      "hu": "A szórásával vagy a forrásával együtt: például „forrástól függően kb. 2480–2670 K” vagy „2502 K (CRC-kézikönyv)”. A puszta „2502 K” olyan bizonyosságot sugall, amely senkinek sincs meg."
+    }
+   }
+  ]
+ },
+ {
+  "id": "wrong",
+  "lv": 4,
+  "en": "Wrong for good reasons",
+  "hu": "Jó okkal tévedtek",
+  "pre": [
+   "How the periodic table was found",
+   "Isotopes and radioactivity"
+  ],
+  "steps": [
+   {
+    "h": "#gold&view=cat&level=expert",
+    "on": "Fe Cu Ag Sn Au Hg Pb",
+    "en": "Lead into gold? It sounds foolish today, but the idea had good reasons. Metals were thought to be compounds, mercury and sulfur in varying proportions.[1] Mines seemed to confirm it: lead ore often contains some silver, and silver ore some gold, as if metals ripened underground.[1] The mistake was in the starting point. Metals are elements, and no fire or acid reaches the nucleus. In 1980 an accelerator did: fast nuclei knocked protons out of bismuth, and a trace of gold was left, at an absurd price.[2] This tour asks three things of seven ideas. Why were they believed? What broke them? What was left?",
+    "hu": "Ólomból arany? Ma butaságnak hangzik, pedig jó okuk volt rá. A fémeket vegyületnek hitték: higany és kén, változó arányban.[1] A bányák ezt látszottak igazolni: az ólomércben gyakran van egy kis ezüst, az ezüstércben egy kis arany, mintha a fémek a föld alatt érnének.[1] A hiba a kiindulásban volt. A fémek elemek, és sem tűz, sem sav nem ér el az atommagig. 1980-ban egy gyorsító elért: gyors atommagok protonokat ütöttek ki a bizmutból, és nyomnyi arany maradt, képtelen áron.[2] A túra hét ötlettől kérdezi ugyanazt a hármat. Miért hitték el? Mi döntötte meg? Mi maradt belőle?",
+    "src": [
+     "https://www.sciencehistory.org/distillations/magazine/gold-secrecy-and-prestige",
+     "https://www.scientificamerican.com/article/fact-or-fiction-lead-can-be-turned-into-gold/"
+    ]
+   },
+   {
+    "h": "#oxygen&view=year&year=1774&level=expert",
+    "fig": "flog",
+    "en": "What leaves a burning log? In the early 1700s Georg Ernst Stahl answered: phlogiston, the stuff of fire. One idea explained a lot. Metals lose it too and become powder; charcoal, which is rich in it, gives it back, and the powder is metal again. A flame under a jar goes out because the air is full.[1] One thing did not fit: the powder is heavier than the metal. Some gave phlogiston a negative weight.[1] Antoine Lavoisier turned the picture round: nothing leaves, oxygen joins. What was left is the insight that burning, the change of metals to powder and breathing belong together.[1]",
+    "hu": "Mi távozik az égő fából? Georg Ernst Stahl válasza az 1700-as évek elején: a flogiszton, a tűz anyaga. Egyetlen ötlet sok mindent megmagyarázott. A fémek is ezt vesztik el, amikor porrá alakulnak; a flogisztonban gazdag faszén visszaadja, és a porból újra fém lesz. A bura alatt azért alszik el a láng, mert megtelt a levegő.[1] Valami nem illett bele: a por nehezebb a fémnél. Volt, aki negatív súlyt adott a flogisztonnak.[1] Antoine Lavoisier megfordította a képet: nem távozik semmi, hanem oxigén kapcsolódik hozzá. Megmaradt a felismerés, hogy az égés, a fémek elporladása és a légzés összetartozik.[1]",
+    "src": [
+     "https://www.ebsco.com/research-starters/history/stahls-phlogiston-theory"
+    ]
+   },
+   {
+    "h": "#oxygen&view=mass&level=expert",
+    "en": "John Dalton could measure how much oxygen joins with how much hydrogen, but not how many atoms. So he took the simplest rule: if only one compound of two elements is known, count one atom of each. Water became HO, and oxygen got the atomic weight 7, later 8, instead of 16.[1] The rule was honest, because there was nothing better, but simplicity is not evidence. The volumes of gases were: two of hydrogen use up one of oxygen. It still took about half a century until H₂O and a consistent set of atomic weights were accepted.[1,2] What was left is the main thing: atoms with definite weights.",
+    "hu": "John Dalton meg tudta mérni, mennyi oxigén mennyi hidrogénnel egyesül, de azt nem, hogy hány atom. Ezért a legegyszerűbb szabályt választotta: ha két elemnek csak egy vegyülete ismert, mindegyikből egy atomot számolunk. A víz így HO lett, az oxigén atomtömege pedig 7, később 8, a 16 helyett.[1] A szabály becsületes volt, mert jobb nem akadt, de az egyszerűség nem bizonyíték. A gázok térfogata már az: két térfogat hidrogénhez egy térfogat oxigén kell. Mégis nagyjából fél évszázadba telt, mire a H₂O-t és az egységes atomtömegeket elfogadták.[1,2] Megmaradt a lényeg: az atomoknak meghatározott tömegük van.",
+    "src": [
+     "https://chimia.ch/chimia/article/download/2021_1052/37/10594",
+     "https://en.wikipedia.org/wiki/Karlsruhe_Congress"
+    ]
+   },
+   {
+    "h": "#helium&view=exc&level=expert",
+    "fig": "nebul",
+    "en": "In 1868 a yellow line in sunlight matched no known element. A new element was proposed, helium, and in 1895 it turned up on the Earth. A triumph.[1] Glowing nebulae had two green lines that matched nothing either, seen by William Huggins in 1864. The same reasoning gave a new element, nebulium.[2] This time it was wrong. In 1927 Ira Bowen showed that the lines come from oxygen that has lost two electrons. The jumps are “forbidden”, so rare that in ordinary gases a collision comes first; in the nebulae, thinner than any vacuum made on Earth, there is time for them.[2] The method was sound. It had one blind spot: a known element under unknown conditions.",
+    "hu": "1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett. Új elemet javasoltak, a héliumot, és 1895-ben a Földön is megtalálták. Diadal.[1] A világító ködökben is volt két zöld vonal, amely semmihez sem illett; William Huggins látta meg őket 1864-ben. Ugyanez a gondolatmenet új elemhez vezetett, a nebuliumhoz.[2] Ezúttal tévedtek. 1927-ben Ira Bowen megmutatta, hogy a vonalak két elektronját elvesztett oxigéntől erednek. Ezek az ugrások „tiltottak”, olyan ritkák, hogy közönséges gázban előbb jön egy ütközés; a ködökben, amelyek minden földi vákuumnál ritkábbak, van rájuk idő.[2] A módszer jó volt. Egyetlen vakfoltja akadt: az ismert elem ismeretlen körülmények között.",
+    "src": [
+     "https://www.aps.org/apsnews/2014/08/discovery-of-helium-1868",
+     "https://en.wikipedia.org/wiki/Nebulium"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=mass&level=expert",
+    "on": "H He Ne Ar Kr Xe",
+    "en": "Dmitri Mendeleev had predicted unknown elements from the gaps of his table, and been right. When the noble gases added a new column, he extended it upwards as well. In 1902 he proposed two gases lighter than hydrogen: one, about 0.4, for an unexplained green line of the solar corona, the other, about 0.14, for the ether that was thought to carry light.[1] But a pattern need not go on beyond the place where it was found. Atomic numbers settled it: hydrogen has one proton, and nothing can come before one. The green line turned out to be iron that has lost thirteen electrons.[1] What was left is a surprise: the corona is over a million degrees hot.",
+    "hu": "Dmitrij Mengyelejev a táblázata hézagaiból ismeretlen elemeket jósolt meg, és igaza lett. Amikor a nemesgázok új oszlopot adtak hozzá, felfelé is meghosszabbította. 1902-ben két, a hidrogénnél könnyebb gázt javasolt: az egyiket, kb. 0,4-es atomtömeggel, a napkorona megmagyarázatlan zöld vonalára, a másikat, kb. 0,14-dal, az éterre, amelyről azt hitték, hogy a fényt hordozza.[1] Egy mintázat azonban nem folytatódik szükségképpen ott, ahol már nem vizsgálták. A rendszám döntött: a hidrogénnek egy protonja van, az egy előtt pedig nincs semmi. A zöld vonalról kiderült, hogy tizenhárom elektronját elvesztett vasé.[1] Maradt egy meglepetés: a korona több mint egymillió fokos.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Coronium"
+    ]
+   },
+   {
+    "h": "#uranium&view=cat&level=expert",
+    "on": "U Ba Kr",
+    "en": "In 1934 Enrico Fermi’s group fired neutrons at uranium and got new radioactive substances. They behaved like none of the elements just below uranium, so they had to be 93 and beyond.[1] The step seemed safe, because nobody believed that a neutron could knock out anything bigger than an alpha particle.[1] Ida Noddack objected in the same year: the nucleus might have broken into large pieces.[1] Nobody followed it up. In December 1938 Fermi received the Nobel Prize, in part for new radioactive elements;[2] days later Otto Hahn and Fritz Strassmann reported barium from uranium.[1] It had been fission. Slow neutrons, the other half of the prize, stood firm, and the real element 93 was made in 1940.",
+    "hu": "1934-ben Enrico Fermi csoportja neutronokkal lőtte az uránt, és új radioaktív anyagokat kapott. Egyikük sem úgy viselkedett, mint az urán előtti elemek, tehát a 93-as vagy még nagyobb rendszámúak lehettek.[1] A lépés biztosnak látszott, mert senki sem hitte, hogy egy neutron alfa-részecskénél nagyobbat is ki tud ütni.[1] Ida Noddack még abban az évben ellenvetette: az atommag nagy darabokra is törhetett.[1] Nem járt utána senki. 1938 decemberében Fermi Nobel-díjat kapott, részben új radioaktív elemekért;[2] napokkal később Otto Hahn és Fritz Strassmann báriumot jelentett az uránból.[1] Maghasadás volt. A lassú neutronok, a díj másik fele, megálltak a helyükön, a valódi 93-as elemet pedig 1940-ben állították elő.",
+    "src": [
+     "https://physicstoday.aip.org/features/on-the-belated-discovery-of-fission",
+     "https://www.nobelprize.org/prizes/physics/1938/fermi/facts/"
+    ]
+   },
+   {
+    "h": "#uranium&view=ox&level=expert",
+    "on": "Th Pa U Np Pu Am Cm Hf Ta W Re Os Ir Pt",
+    "fig": "oldtable",
+    "en": "Even the periodic table misled chemists. Until the 1940s it had no actinide row: in a table of 1925 thorium stands under hafnium.[1] The chemistry agreed: thorium is +4 like hafnium, protactinium +5 like tantalum, uranium +6 like tungsten. So 93 to 96 should have followed rhenium, osmium, iridium and platinum.[2] Neptunium and plutonium turned out to resemble uranium instead. A second guess, a new row starting at uranium, failed as well.[2] Only when Glenn Seaborg let the row begin right after actinium, in 1944, were 95 and 96 found.[2] Well-known chemists had advised him not to publish it.[2] What was left is the table itself, with a second row below it.",
+    "hu": "Még a periódusos rendszer is félrevezette a vegyészeket. Az 1940-es évekig nem volt benne aktinoidasor: egy 1925-ös táblázatban a tórium a hafnium alatt áll.[1] A kémia is ezt mutatta: a tórium +4-es, mint a hafnium, a protaktínium +5-ös, mint a tantál, az urán +6-os, mint a volfrám. A 93–96-os elemeknek tehát a réniumot, az ozmiumot, az irídiumot és a platinát kellett volna követniük.[2] A neptúnium és a plutónium viszont az uránra hasonlított. A második ötlet, egy uránnal kezdődő új sor, szintén kudarcot vallott.[2] Csak akkor találták meg a 95-öst és a 96-ost, amikor Glenn Seaborg 1944-ben közvetlenül az aktínium után kezdte a sort.[2] Neves vegyészek azt tanácsolták neki, hogy ne közölje.[2] Megmaradt maga a táblázat, alatta egy második sorral.",
+    "src": [
+     "https://meta-synthesis.com/webbook/35_pt/pt_database.php?PT_id=460",
+     "https://www.lanl.gov/media/publications/actinide-research-quarterly/0521-source-of-the-actinide-concept"
+    ]
+   },
+   {
+    "h": "#view=blk&level=expert",
+    "on": "Sc Y La Ac Lu Lr",
+    "en": "And today? Which of our certainties will look like this in a hundred years? Nobody knows, but weak points have signs. An exception is patched up, like the negative weight. The only argument is simplicity, as in HO. A pattern is stretched beyond where it was tested. An objection goes unanswered. The table has an open question too. Which elements belong under scandium and yttrium: lanthanum and actinium, or lutetium and lawrencium? A working group of IUPAC wrote in 2021 that part of the answer is convention.[1] Being wrong for good reasons is no shame. It is how the better reasons were found.",
+    "hu": "És ma? Melyik bizonyosságunk fest majd így száz év múlva? Senki sem tudja, de a gyenge pontoknak vannak jelei. Foltozni kell egy kivételt, mint a negatív súllyal. Az egyetlen érv az egyszerűség, mint a HO-nál. Egy mintázatot olyan helyre is kiterjesztenek, ahol nem vizsgálták. Egy ellenvetés válasz nélkül marad. A táblázatnak is van nyitott kérdése. Mely elemek valók a szkandium és az ittrium alá: a lantán és az aktínium, vagy a lutécium és a laurencium? Az IUPAC egyik munkacsoportja 2021-ben azt írta, hogy a válasz részben megállapodás kérdése.[1] Jó okkal tévedni nem szégyen. Így találták meg a jobb okokat.",
+    "src": [
+     "https://www.degruyterbrill.com/document/doi/10.1515/ci-2021-0115/html?lang=en"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Phlogiston and oxygen explain the same fires. Which measurement decides between them?",
+     "hu": "A flogiszton és az oxigén ugyanazt a tüzet magyarázza. Melyik mérés dönt köztük?"
+    },
+    "a": {
+     "en": "The mass. If something leaves the metal, the powder should be lighter; it is heavier, because oxygen has joined.",
+     "hu": "A tömeg. Ha valami távozik a fémből, a pornak könnyebbnek kellene lennie; nehezebb, mert oxigén kapcsolódott hozzá."
+    }
+   },
+   {
+    "q": {
+     "en": "Helium was a success, nebulium a failure. Was the reasoning different?",
+     "hu": "A hélium siker volt, a nebulium kudarc. Más volt a gondolatmenet?"
+    },
+    "a": {
+     "en": "No. Both times an unknown line was taken for a new element. For the nebulae the other possibility was true: a known element, oxygen, in a state nobody had seen on Earth.",
+     "hu": "Nem. Mindkétszer új elemnek tulajdonítottak egy ismeretlen vonalat. A ködöknél a másik lehetőség volt igaz: ismert elem, az oxigén, olyan állapotban, amelyet a Földön még senki sem látott."
+    }
+   },
+   {
+    "q": {
+     "en": "Why was uranium placed under tungsten, and what spoke against it later?",
+     "hu": "Miért tették az uránt a volfrám alá, és mi szólt később ellene?"
+    },
+    "a": {
+     "en": "Its highest oxidation state is +6, like that of tungsten. But neptunium and plutonium did not resemble rhenium and osmium; they resembled uranium.",
+     "hu": "A legnagyobb oxidációs száma +6, mint a volfrámé. A neptúnium és a plutónium viszont nem a réniumra és az ozmiumra hasonlított, hanem az uránra."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can chemistry not turn lead into gold, although an accelerator can change nuclei?",
+     "hu": "Miért nem tud a kémia ólomból aranyat csinálni, ha egy gyorsító meg tudja változtatni az atommagot?"
+    },
+    "a": {
+     "en": "Chemical reactions rearrange only the outer electrons. The element is decided by the protons in the nucleus, and changing them takes about a million times more energy.",
+     "hu": "A kémiai reakció csak a külső elektronokat rendezi át. Az elemet az atommag protonjai döntik el, és a megváltoztatásukhoz nagyjából milliószor több energia kell."
+    }
+   },
+   {
+    "q": {
+     "en": "Choose one idea of the tour. What was left of it?",
+     "hu": "Válassz egyet a túra ötletei közül. Mi maradt meg belőle?"
+    },
+    "a": {
+     "en": "For example: from phlogiston, that burning and breathing are related; from HO, that atoms have definite weights; from Fermi’s experiment, slow neutrons and, once understood, fission.",
+     "hu": "Például a flogisztonból az, hogy az égés és a légzés rokon; a HO-ból az, hogy az atomoknak meghatározott tömegük van; Fermi kísérletéből a lassú neutronok és, amikor megértették, a maghasadás."
     }
    }
   ]
