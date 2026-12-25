@@ -354,6 +354,9 @@ def test_the_starter_level_has_the_activity_series_without_volts(open_page):
     # only the metals of the school series and hydrogen carry a word and a colour
     words = page.evaluate("Object.fromEntries([...document.querySelectorAll('#pt .tile')].map(t=>[t.querySelector('.s').textContent,t.querySelector('.v').textContent]))")
     assert {s for s, w in words.items() if w != '—'} == set('K Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Ag Au'.split())
+    # each word says what the metal does, and the sample tile says with what
+    assert (words['K'], words['Fe'], words['Au'], words['H']) == ('gives easily', 'gives', 'hardly gives', 'borderline')
+    assert 'electrons?' in page.inner_text('#smp .lv')
     assert page.is_hidden('#trend')
     page.click('.tile[data-z="9"]')
     assert 'not in the series' in page.inner_text('#info .redox')

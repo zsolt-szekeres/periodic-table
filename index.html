@@ -414,7 +414,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=5ca2d626"></script>
+<script src="hu.js?v=030b48d3"></script>
 <script src="about.js?v=a0b2392c"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -992,7 +992,7 @@ const MODES={
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
-  redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: holds on to them':'+2.87 fluorine: grabs them'},get note(){return level<2?'The activity series of school books. A bluer metal gives its electrons away more easily and pushes a less blue one out of its dissolved salt. Hydrogen is there for comparison. Grey: not in this series.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
+  redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: hardly gives them away':'+2.87 fluorine: grabs them'},get note(){return level<2?'The activity series of school books. A bluer metal gives its electrons away more easily and pushes a less blue one out of its dissolved salt. Hydrogen is there for comparison. Grey: not in this series.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
@@ -1069,7 +1069,7 @@ const condT=e=>level<2?condW(e):e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semicond
 // the metals of the school series and hydrogen: the only ones shown at the starter level
 const inSer=e=>SERM.includes(e.s);
 // the redox view in words, for the starter level: short for the tile, long for the panel
-const rxW=e=>e.E0==null?null:e.z===1?['in between','stands between the metals that release hydrogen from acids and those that do not']:'aetplc'.includes(e.cat)?(e.E0<-2?['easily','gives its electrons away very easily']:e.E0<0?['gives','gives its electrons away']:['holds','holds on to its electrons']):['F','Cl','Br','I','O'].includes(e.s)?['takes','takes electrons from others']:['weak','neither gives nor takes strongly in water'];
+const rxW=e=>e.E0==null?null:e.z===1?['borderline','stands between the metals that release hydrogen from acids and those that do not']:'aetplc'.includes(e.cat)?(e.E0<-2?['gives easily','gives its electrons away very easily']:e.E0<0?['gives','gives its electrons away']:['hardly gives','holds on to its electrons']):['F','Cl','Br','I','O'].includes(e.s)?['takes','takes electrons from others']:['weak','neither gives nor takes strongly in water'];
 function fact(e){
   if(mode==='redox'&&level<2)return tr(inSer(e)?rxW(e)[1]:'not in this series');
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
@@ -1225,7 +1225,7 @@ let keyAll=[];
 const SMZ={lewis:[8],flame:[11],aq:[29],org:[1]};
 function smpLabel(v,e){
   if(v===e.name)return tr('name');
-  const own={lewis:'number of outer electrons',iso:isoAll?'number of known isotopes':'number of stable isotopes',year:'year of discovery'}[mode];if(own)return tr(own);
+  const own={lewis:'number of outer electrons',iso:isoAll?'number of known isotopes':'number of stable isotopes',year:'year of discovery',redox:level<2&&'does it give electrons?'}[mode];if(own)return tr(own);
   const n=modeName(),u=mode==='redox'&&level<2?'':mode==='cond'?(level>1?'MS/m':''):mode==='tc'?'W/(m·K)':(UNIT[mode]||'').trim();
   return(/^(Mohs|Van |Lewis)/.test(n)?n:n[0].toLowerCase()+n.slice(1))+(u?', '+u:'');
 }
@@ -1315,7 +1315,7 @@ function phases(e,t,P){
 function ladder(e,p=e){
   const pos=v=>clamp((v+3.1)/6.1)*100,R=E.filter(x=>x.E0!=null);
   const a=pos(e.E0),b=pos(p.E0);
-  return`<div class="lad" aria-hidden="true"><div class="ax" style="background:${grad(DIV)}"></div>${R.filter(x=>level>1||inSer(x)).map(x=>`<i style="left:${pos(x.E0)}%"></i>`).join('')}<div class="span" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="mk" style="left:${a}%">${e.s}</div>${p===e?'':`<div class="mk" style="left:${b}%;opacity:.65">${p.s}</div>`}${(level<2?[[-2.6,tr('gives')],[1.4,tr('holds')]]:[-3,0,2].map(v=>[v,`${v>0?'+':v<0?'−':''}${Math.abs(v)} V`])).map(([v,l])=>`<span class="tk" style="left:${pos(v)}%">${l}</span>`).join('')}</div>`;
+  return`<div class="lad" aria-hidden="true"><div class="ax" style="background:${grad(DIV)}"></div>${R.filter(x=>level>1||inSer(x)).map(x=>`<i style="left:${pos(x.E0)}%"></i>`).join('')}<div class="span" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="mk" style="left:${a}%">${e.s}</div>${p===e?'':`<div class="mk" style="left:${b}%;opacity:.65">${p.s}</div>`}${(level<2?[[-2.4,tr('gives easily')],[1.4,tr('hardly gives')]]:[-3,0,2].map(v=>[v,`${v>0?'+':v<0?'−':''}${Math.abs(v)} V`])).map(([v,l])=>`<span class="tk" style="left:${pos(v)}%">${l}</span>`).join('')}</div>`;
 }
 // a metal plate in a solution of another metal's ions: how much heavier or lighter it gets, per mole of the plate's metal
 const ionOf=e=>{const m=/^([A-Z][a-z]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)⁺ \+ (\d*)e⁻ → ([A-Z][a-z]?)$/.exec(e.couple||'');return m&&m[1]===e.s&&m[4]===e.s?{ion:m[1]+m[2]+'⁺',n:+(m[3]||1)}:null};
