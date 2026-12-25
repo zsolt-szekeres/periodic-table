@@ -1016,5 +1016,123 @@ function oldtable(){
    note:tr(O?'Thorium, protactinium and uranium stand under hafnium, tantalum and tungsten. Elements 93 to 96, not yet known, would follow under rhenium, osmium, iridium and platinum. Redrawn with today’s symbols and group numbers.':'The actinides have a row of their own under the lanthanides: americium stands under europium, curium under gadolinium. Heavier elements have taken the old places.'),
    alt:tr(O?'Part of the periodic table before 1940: Th under Hf, Pa under Ta, U under W, and empty places for 93 to 96 under Re, Os, Ir and Pt.':'The same part today: Rf, Db, Sg, Bh, Hs, Mt and Ds in those places, and a separate row from Ac to Lr under the lanthanides.')});
 }
-return{gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- the Advanced tours on crystals, forces, magnets, ions and decay chains
+let sth='h',stc='c',dpm='a',icv='ice',mgo='anti',mht='100',dsp='Cu',dsq='Cow',uck=0;
+const STC={A:'#8fc1ff',B:'#ffb45e',C:'#a8e6a1'};
+// equal spheres in layers: from above (three layers) and from the side, along a row of touching spheres (five layers)
+function stackf(abc,set){
+  const a=29,h=a*Math.sqrt(3)/2,o=[a/2,h/3],lay=(k,n)=>{const p=[];for(let j=0;j<5;j++)for(let i=-3;i<8;i++){const x=i*a+j*a/2+k*o[0],y=j*h+k*o[1];if(n(x,y,j))p.push([x,y])}return p};
+  const A0=lay(0,(x,y,j)=>x>=-1&&x<=4.6*a),near=(P,x,y,d)=>P.filter(p=>Math.abs(Math.hypot(p[0]-x,p[1]-y)-d)<1).length,B0=lay(1,(x,y)=>near(A0,x,y,a/Math.sqrt(3))===3),T0=(abc?lay(2,()=>1):lay(0,()=>1)).filter(([x,y])=>near(B0,x,y,a/Math.sqrt(3))===3);
+  const ball=(x,y,k,t=1)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${a/2}" fill="${STC[k]}" stroke="#0008"/>${t?`<text x="${f1(x)}" y="${f1(y+4)}" text-anchor="middle" style="${wt};font-size:11px;fill:#111">${k}</text>`:''}`;
+  const top=(P,k)=>P.map(([x,y])=>ball(x+22,y+42,k)).join(''),seq=abc?'ABCAB':'ABABA',s=h,off={A:0,B:s*2/3,C:s/3},hh=a*.8165,X0=204,Y0=162;
+  const row=(k,j)=>Array.from({length:4},(_,i)=>ball(X0+off[k]+i*s,Y0-j*hh,k,0)).join(''),pt=[...seq].map((k,j)=>{const n=abc?[0,2/3,4/3,2,8/3][j]:[0,2/3,0,2/3,0][j];return`${f1(X0+s+n*s)} ${f1(Y0-j*hh)}`});
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${sub(92,14,tr('from above, three layers'))}${sub(270,14,tr('from the side'))}${top(A0,'A')}${top(B0,'B')}${top(T0,abc?'C':'A')}
+  ${[...seq].map(row).join('')}<path d="M${pt.join('L')}" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>${[...seq].map((k,j)=>ttl(326,f1(Y0-j*hh+5),k)).join('')}${ttl(177,200,abc?'ABCABC…':'ABABAB…',15)}`,
+  {opts:[['c','ABC','',abc],['h','ABAB','',!abc]],set,
+   note:tr(abc?'The third layer covers the hollows left open by the first two, so it stands above neither of them. Only the fourth repeats the first: face-centred cubic, as in copper. The line climbs straight.':'The third layer stands exactly above the first, and channels stay open through all the layers: hexagonal close-packed, as in magnesium. The line zigzags.')+' '+tr('In both, every sphere touches twelve others: six in its own layer, three above and three below.'),
+   alt:tr(abc?'Layers of equal spheres in the order ABC: three different positions, the fourth layer above the first.':'Layers of equal spheres in the order ABAB: two positions in turn, the third layer above the first.')});
+}
+const stackabc=()=>stackf(stc==='c',k=>{stc=k}),stackab=()=>stackf(sth==='c',k=>{sth=k});
+// a molecule in the plane of the page: bonds [angle, kind], kind 0 in the plane, 1 towards the viewer, 2 away; lone pairs at the angles lp
+const SHP={CH4:['CH₄','C','H',[[90,0],[199.5,0],[340,2],[305,1]],[],'109.5°',[199.5,90]],NH3:['NH₃','N','H',[[200,0],[340,2],[290,1]],[90],'107°',[200,290]],H2O:['H₂O','O','H',[[217.75,0],[322.25,0]],[55,125],'104.5°',[217.75,322.25]],CO2:['CO₂','C','O',[[0,0],[180,0]],[],'180°',[180,360]]};
+const COL={H:'#e9edf2',C:'#aeb6c2',O:'#ff9d8f',N:'#a9c6ff'};
+function molec(k,x,y,z,ang){
+  const[,c,e,B,lp,t,A2]=SHP[k],R=z*(k==='CO2'?1.12:1),P=(r,g)=>[x+r*Math.cos(g*Math.PI/180),y-r*Math.sin(g*Math.PI/180)],r1=z*.34,r2=z*(e==='H'?.25:.34);
+  const bond=([g,q])=>{const[u,v]=P(R,g),n=(g+90)*Math.PI/180,w=q===1?6:3.2,dx=w*Math.cos(n),dy=-w*Math.sin(n);return q===1?`<path d="M${f1(x)} ${f1(y)}L${f1(u+dx)} ${f1(v+dy)}L${f1(u-dx)} ${f1(v-dy)}Z" fill="var(--ink)"/>`:q===2?`<path d="M${f1(x)} ${f1(y)}L${f1(u)} ${f1(v)}" stroke="var(--ink)" stroke-width="7" stroke-dasharray="2 3"/>`:k==='CO2'?`<path d="M${f1(x)} ${f1(y-4)}L${f1(u)} ${f1(v-4)}M${f1(x)} ${f1(y+4)}L${f1(u)} ${f1(v+4)}" stroke="var(--ink)" stroke-width="3"/>`:`<path d="M${f1(x)} ${f1(y)}L${f1(u)} ${f1(v)}" stroke="var(--ink)" stroke-width="3.4"/>`};
+  const at=(u,v,r,s)=>`<circle cx="${f1(u)}" cy="${f1(v)}" r="${f1(r)}" fill="${COL[s]}" stroke="#0007"/><text x="${f1(u)}" y="${f1(v+r*.36)}" text-anchor="middle" style="${wt};font-size:${f1(r)}px;fill:#111">${s}</text>`;
+  const lobe=g=>{const[u,v]=P(z*.62,g);return`<ellipse cx="${f1(u)}" cy="${f1(v)}" rx="${f1(z*.34)}" ry="${f1(z*.19)}" transform="rotate(${-g} ${f1(u)} ${f1(v)})" fill="#8fc1ff" fill-opacity=".45" stroke="#3b82f6"/>${[-1,1].map(d=>{const[p,q]=P(z*.64,g+d*9);return`<circle cx="${f1(p)}" cy="${f1(q)}" r="2.6" fill="${EA}"/>`}).join('')}`};
+  const a0=P(z*.58,A2[0]),a1=P(z*.58,A2[1]),arc=ang?`<path d="M${f1(a0[0])} ${f1(a0[1])}A${f1(z*.58)} ${f1(z*.58)} 0 0 ${A2[1]>A2[0]?0:1} ${f1(a1[0])} ${f1(a1[1])}" fill="none" stroke="#dc2626" stroke-width="2.2"/>`:'';
+  const S=[...B].sort((p,q)=>[1,0,2][q[1]]*0+({2:0,0:1,1:2})[p[1]]-({2:0,0:1,1:2})[q[1]]);
+  return lp.map(lobe).join('')+S.filter(b=>b[1]!==1).map(b=>bond(b)+at(...P(R,b[0]),r2,e)).join('')+arc+at(x,y,r1,c)+S.filter(b=>b[1]===1).map(b=>bond(b)+at(...P(R,b[0]),r2,e)).join('');
+}
+function shapes(){
+  const L=[['CH4',88,72,'four bonds'],['NH3',266,62,'three bonds, one lone pair'],['H2O',88,216,'two bonds, two lone pairs'],['CO2',266,212,'two directions only']];
+  return out(`viewBox="0 0 354 306" aria-hidden="true" focusable="false">${L.map(([k,x,y,t],i)=>molec(k,x,y,46,1)+ttl(x,i<2?142:284,`${SHP[k][0]}: ${A.num(SHP[k][5].replace('°',''))}°`,14)+sub(x,i<2?158:300,tr(t))).join('')}`,
+  {note:tr('Wedge: the bond points towards you; dashes: away from you. The blue clouds are lone pairs: they take up room and push the bonds closer together.'),
+   alt:L.map(([k,,,t])=>`${SHP[k][0]}: ${A.num(SHP[k][5].replace('°',''))}°, ${tr(t)}`).join('; ')+'.'});
+}
+function dipoles(){
+  const D=dpm==='a'?['H2O','CO2']:['NH3','CH4'],Z=54,mk=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" marker-end="url(#dp${c==='#dc2626'?'R':'G'})"/>`;
+  const one=(k,x)=>{const y=k==='CO2'?96:k==='CH4'?98:84,[,c,,B]=SHP[k],inw=k!=='CO2',P=(r,g,o)=>[x+r*Math.cos(g*Math.PI/180)+o*Math.sin(g*Math.PI/180),y-r*Math.sin(g*Math.PI/180)+o*Math.cos(g*Math.PI/180)],s=k==='CH4'?1.9:2.8;
+    const ar=B.map(([g])=>{const o=k==='CO2'?(g?-26:26):k==='CH4'?({90:16,199.5:-16,340:-17,305:17})[g]:({290:17,340:-17})[g]||(Math.cos(g*Math.PI/180)<0?-17:17),p=P(Z*(k==='CH4'?.86:1.1),g,o),q=P(Z*.36,g,o),[u,v]=inw?[p,q]:[q,p];return mk(`M${f1(u[0])} ${f1(u[1])}L${f1(v[0])} ${f1(v[1])}`,'#dc2626',s)}).join('');
+    const pol=k==='H2O'||k==='NH3';
+    return molec(k,x,y,Z,0)+ar+(k==='CH4'?'':k==='CO2'?ttl(x,y-34,'δ+')+ttl(x-Z*1.12,y-30,'δ−')+ttl(x+Z*1.12,y-30,'δ−'):ttl(x-(k==='NH3'?34:0),y-(k==='NH3'?10:30),'δ−')+ttl(x-Z*1.3,y+44,'δ+')+ttl(x+Z*(k==='NH3'?1.42:1.3),y+44,'δ+'))+(pol?mk(`M${x} 204V164`,'#15803d',5):`<circle cx="${x}" cy="184" r="9" fill="none" stroke="#15803d" stroke-width="3"/><path d="M${x-6.5} 190.500L${x+6.5} 177.5" stroke="#15803d" stroke-width="3"/>`)+ttl(x,226,SHP[k][0],15)+sub(x,243,tr(pol?'together: polar':'together: nonpolar'))};
+  const m=(i,c)=>`<marker id="dp${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${i==='R'?4.4:3}" markerHeight="${i==='R'?4.4:3}" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`;
+  return out(`viewBox="0 0 354 250" aria-hidden="true" focusable="false"><defs>${m('R','#dc2626')}${m('G','#15803d')}</defs>${one(D[0],88)}${one(D[1],266)}`,
+  {opts:[['a','H₂O, CO₂','',dpm==='a'],['b','NH₃, CH₄','',dpm==='b']],set:k=>{dpm=k},
+   note:tr(dpm==='a'?'Each red arrow is the pull of one bond and points to the negative end. In bent water the two add up to the green arrow; in straight CO₂ they point in opposite directions and cancel.':'In ammonia the three bonds all pull towards nitrogen, and something is left over. In methane four weak and equal pulls spread evenly in space cancel exactly.')+' '+tr('The arrows only show directions.'),
+   alt:D.map(k=>`${SHP[k][0]}: ${tr(k==='H2O'||k==='NH3'?'the pulls of the bonds add up; the molecule is polar':'the pulls of the bonds cancel; the molecule is nonpolar')}`).join('; ')+'.'});
+}
+// the same forty molecules as ice and as liquid water; a flat sketch, areas in the ratio of the densities 0.917 and 1.000 g/cm³
+const LQW=[[11,11,80],[14,37,355],[52,12,0],[65,35,235],[78,11,10],[116,43,95],[157,11,25],[139,30,50],[206,11,145],[180,40,130],[40,43,30],[28,88,70],[91,34,130],[84,87,25],[111,70,335],[109,96,30],[186,72,85],[163,60,75],[219,59,90],[219,86,70],[18,64,320],[11,110,315],[37,113,20],[61,100,40],[136,61,275],[100,132,20],[146,89,25],[151,131,295],[190,100,80],[197,126,35],[60,127,30],[23,135,25],[45,149,140],[78,146,80],[131,111,0],[126,137,345],[165,108,50],[173,148,35],[219,112,145],[219,149,260]];
+const LQB=[[0,1],[1,10],[1,20],[2,4],[2,10],[3,2],[3,12],[4,3],[5,14],[5,12],[6,7],[7,5],[9,17],[10,20],[11,22],[12,4],[13,15],[13,23],[14,24],[14,15],[15,34],[16,28],[16,17],[17,24],[18,19],[19,38],[19,28],[20,11],[21,11],[21,31],[22,30],[22,31],[23,22],[24,7],[25,35],[25,33],[26,36],[26,34],[27,36],[27,37],[28,29],[29,39],[29,37],[30,33],[30,32],[31,32],[34,35],[35,27],[38,29]];
+function icewater(){
+  const I=icv==='ice',b=26,q=Math.sqrt(3)*b,X0=12,H=I?174.5:160,Y0=190-H,P=[],B=[];
+  if(I)for(let j=0;j<4;j++)for(let i=0;i<5;i++){const x=14+i*q+(j%2)*q/2-4,y=16+j*1.5*b;P.push([x,y,[90,-30],0],[x,y+b,[30],1])}
+  else LQW.forEach(([x,y,a])=>P.push([x,y,[a,a+105],0]));
+  const at=(x,y)=>P.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<3);
+  if(I)P.forEach((p,i)=>p[2].forEach(a=>{const j=at(p[0]+b*Math.cos(a*Math.PI/180),p[1]+b*Math.sin(a*Math.PI/180));if(j>=0)B.push([i,j])}));else B.push(...LQB);
+  const w=([x,y,h,z])=>h.map(a=>{const[u,v]=pol(x,y,8.5,a);return`<circle cx="${f1(u)}" cy="${f1(v)}" r="3.2" fill="${COL.H}" stroke="#0007"/>`}).join('')+`<circle class="wo" cx="${f1(x)}" cy="${f1(y)}" r="6.4" fill="${COL.O}" stroke="#0007"/>`+(z?`<circle cx="${f1(x-1)}" cy="${f1(y+1)}" r="3.2" fill="${COL.H}" stroke="#0007"/>`:'');
+  const bar=(x,h,c,on,n,t)=>`<rect x="${x}" y="${f1(166-h)}" width="34" height="${f1(h)}" rx="3" fill="${c}" stroke="#0006" fill-opacity="${on?1:.35}"/>${sub(x+17,f1(160-h),n)}<text x="${x+17}" y="182" text-anchor="middle" class="k"${on?` style="${wt}"`:''}>${t}</text>`;
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false"><rect x="${X0-6}" y="${f1(Y0)}" width="242" height="${H}" rx="6" fill="${I?'#cfe6f7':'#8cc8f2'}" stroke="#0005"/><g transform="translate(${X0} ${f1(Y0)})">${B.map(([i,j])=>`<path class="hb" d="M${f1(P[i][0])} ${f1(P[i][1])}L${f1(P[j][0])} ${f1(P[j][1])}" stroke="#1d4ed8" stroke-width="2.6" stroke-dasharray="3 2"/>`).join('')}${P.map(w).join('')}</g>
+  ${sub(302,14,tr('1 gram, in cm³'))}${bar(262,109,'#cfe6f7',I,A.num('1.09'),tr('ice'))}${bar(308,100,'#8cc8f2',!I,A.num('1.00'),tr('water'))}`,
+  {opts:[['ice',tr('ice'),'',I],['liq',tr('liquid water'),'',!I]],set:k=>{icv=k},
+   note:tr(I?'In ice every molecule holds on to four neighbours by hydrogen bonds (dashed). That keeps the molecules at arm’s length, around empty six-sided channels. In this flat drawing three of the four bonds are seen; the fourth points out of the page.':'In the liquid the bonds break and form again all the time, and the molecules fall partly into the gaps. The same forty molecules need less room, so water is denser and ice floats on it.')+' '+tr('Sketch.'),
+   alt:tr(I?'Forty water molecules in an open net of six-sided rings.':'The same forty water molecules, disordered and closer together.')+' '+tr('One gram of ice takes up {0} cm³, one gram of water {1} cm³.',A.num('1.09'),A.num('1.00'))});
+}
+// atomic magnets as arrows, 8 by 5; tilts by lot, always the same draw
+const TLT=(()=>{let s=29;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<20;i++)r();return Array.from({length:40},()=>2*r()-1)})();
+const magar=(x,y,a,c)=>{const g=a*Math.PI/180,u=Math.sin(g),v=-Math.cos(g);return`<path class="ma" d="M${f1(x-u*12)} ${f1(y-v*12)}L${f1(x+u*6)} ${f1(y+v*6)}" stroke="${c}" stroke-width="4"/><path d="M${f1(x+u*14)} ${f1(y+v*14)}L${f1(x+u*4-v*6)} ${f1(y+v*4+u*6)}L${f1(x+u*4+v*6)} ${f1(y+v*4-u*6)}Z" fill="${c}"/>`};
+const magfield=(ang,sum,cap)=>`<rect x="4" y="4" width="252" height="172" rx="8" fill="var(--panel)" stroke="var(--line)"/>${TLT.map((t,i)=>{const x=24+i%8*30.4,y=24+Math.floor(i/8)*33,a=ang(i,t);return magar(x,y,a,Math.cos(a*Math.PI/180)>=0?'#dc2626':'#2563eb')}).join('')}${sub(305,20,tr('together'))}${sum>.08?`<path d="M305 ${f1(94+sum*52)}V${f1(94-sum*52+14)}" stroke="#dc2626" stroke-width="12"/><path d="M305 ${f1(94-sum*52-6)}l-16 24h32Z" fill="#dc2626"/>`:ttl(305,102,'0',26)}${sub(305,172,cap)}`;
+function morder(){
+  const F=mgo==='ferro';
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${magfield((i,t)=>t*7+(F||(i%8+Math.floor(i/8))%2===0?0:180),F?1:0,tr(F?'a magnet':'no magnet'))}`,
+  {opts:[['ferro',tr('ferromagnetic: iron'),'',F],['anti',tr('antiferromagnetic: chromium'),'',!F]],set:k=>{mgo=k},
+   note:tr(F?'The atomic magnets of neighbours point the same way, and their effects add up. This is the inside of one domain.':'Each atomic magnet points against its neighbours. There is order here too, but outwards the two directions cancel.')+' '+tr('Sketch: one arrow for each atom.'),
+   alt:tr(F?'Forty arrows, all pointing up: together they make a magnet.':'Forty arrows pointing up and down in turn: together they cancel.')});
+}
+const MHT={100:[24,'−173 °C','well below the Curie temperature'],280:[88,'7 °C','just below it'],320:[180,'47 °C','above it']};
+function mheat(){
+  const[w,t,cap]=MHT[mht],ang=(i,r)=>r*w,m=TLT.reduce((s,r)=>s+Math.cos(r*w*Math.PI/180),0)/40,s=mht==='320'?0:m;
+  return out(`viewBox="0 0 354 180" aria-hidden="true" focusable="false">${magfield(ang,s,t)}`,
+  {opts:Object.entries(MHT).map(([k,v])=>[k,v[1],'',k===mht,'mag',+k]),set:k=>{mht=k},
+   note:tr('Gadolinium, {0}: {1}.',t,tr(cap))+' '+tr(mht==='100'?'The atomic magnets hold together almost in step.':mht==='280'?'Heat tilts them more and more, and the common magnetism fades.':'Each points wherever heat turns it. The atoms are still magnets, but the order is gone: the metal is paramagnetic.')+' '+tr('A sketch, not a calculation.'),
+   alt:tr('Gadolinium, {0}: {1}.',t,tr(cap))+' '+tr(mht==='320'?'The arrows point in all directions and cancel.':mht==='280'?'The arrows point roughly upwards, but many are tilted.':'Nearly all arrows point up.')});
+}
+// d levels and the light an ion takes away. ab: share absorbed at w nm, a sketch
+const DSP={Cu:['Cu²⁺','in water: six neighbours',0,[2,2,2],[2,1],w=>.96/(1+Math.exp((625-w)/17)),'#4aa8ea','absorbs red and part of the orange','looks blue'],
+  Cow:['Co²⁺','in water: six neighbours',0,[2,2,1],[1,1],w=>.85*Math.exp(-(((w-515)/38)**2)),'#f08fb0','absorbs green','looks pink'],
+  Coc:['Co²⁺','in concentrated hydrochloric acid: four neighbours',1,[2,2],[1,1,1],w=>.95/(1+Math.exp((605-w)/10))/(1+Math.exp((w-715)/9)),'#2f5fd8','absorbs orange and red','looks blue']};
+function splitf(k,set){
+  const[ion,env,tet,lo,hi,ab,col,takes,looks]=DSP[k],yl=tet?122:134,yh=tet?88:56,X=w=>10+(w-400)/350*334;
+  const el=(x,y,n)=>[[-4,-1],[4,1]].slice(0,n).map(([d,s])=>`<path d="M${x+d} ${y-(s<0?2:18)}V${y-(s<0?18:2)}M${x+d-3.5} ${y-(s<0?13.5:6.5)}L${x+d} ${y-(s<0?18.5:1.5)}L${x+d+3.5} ${y-(s<0?13.5:6.5)}" fill="none" stroke="${EA==='#1d4ed8'?'light-dark(#1d4ed8,#8fc1ff)':EA}" stroke-width="1.8"/>`).join('');
+  const lv=(xs,y,E)=>xs.map((x,i)=>`<path d="M${x-10} ${y}h20" stroke="var(--ink)" stroke-width="3"/>${E?el(x,y,E[i]):''}`).join(''),c=n=>Array.from({length:n},(_,i)=>144+(i-(n-1)/2)*26);
+  const strip=Array.from({length:70},(_,i)=>400+i*5).map(w=>`<rect x="${f1(X(w))}" y="190" width="5.2" height="22" fill="${wl(w+2.5)}" fill-opacity="${f1((1-ab(w))*100)}%"/>`).join('');
+  return out(`viewBox="0 0 354 250" aria-hidden="true" focusable="false">${ttl(177,16,`${ion} ${tr(env)}`,13)}
+  ${lv([18,31,44,57,70].map(x=>x-4),102).replace(/h20/g,'h9')}${sub(44,122,tr('free ion'))}<path d="M76 102L106 ${yl}M76 102L106 ${yh}" stroke="var(--mute)" stroke-dasharray="3 3"/>
+  ${lv(c(hi.length),yh,hi)}${lv(c(lo.length),yl,lo)}<path d="M196 ${yl}V${yh+7}" stroke="#b45309" stroke-width="3"/><path d="M196 ${yh}l-6 10h12Z" fill="#b45309"/><text x="205" y="${(yl+yh)/2+4}" class="k">${tr('split')}</text>${sub(144,154,tr('d levels in the ion'))}
+  <path d="M278 40h24v34l24 62a8 8 0 0 1 -7 12h-58a8 8 0 0 1 -7 -12l24 -62Z" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M269 102h42l13 35a6 6 0 0 1 -5.5 8.500h-57a6 6 0 0 1 -5.5 -8.500Z" fill="${col}"/>${sub(290,166,tr(looks))}
+  <text x="10" y="184" class="k">${tr('light that gets through')}</text><rect x="9" y="189" width="336" height="24" rx="3" fill="#0b0d12"/>${strip}${[400,500,600,700].map(w=>`<text x="${f1(Math.max(20,X(w)))}" y="227" text-anchor="middle" class="k">${w}</text>`).join('')}<text x="345" y="227" text-anchor="end" class="k">nm</text>${sub(177,245,tr(takes))}`,
+  {opts:Object.entries(DSP).map(([q,v])=>[q,q==='Cu'?tr('Cu²⁺ in water'):q==='Cow'?tr('Co²⁺ in water'):tr('Co²⁺ in acid'),'',q===k]),set,
+   note:tr(tet?'With four neighbours the order is reversed, two levels below and three above, and the gap is usually less than half as wide.':'Six neighbours push two of the five d orbitals up and leave three lower down. A d electron can jump up by taking energy from light.')+' '+tr('A sketch: in real ions the levels split further, and more than one jump is possible, so the colour cannot be read off the gap alone.'),
+   alt:`${ion} ${tr(env)}: ${tr(tet?'two d levels below, three above, small gap':'three d levels below, two above, large gap')}; ${tr(takes)}; ${tr(looks)}.`});
+}
+const dsplit=()=>splitf(dsp,k=>{dsp=k}),dsplit2=()=>splitf(dsq,k=>{dsq=k});
+// uranium-238 to lead-206: Z, A, decay, half-life [value, unit]; NUBASE through isotopes.js, rounded. Pa-234: the excited state of 1.16 minutes, through which nearly all of the chain runs (NNDC)
+const UCH=[[92,238,'α',4.5,'{0} billion years'],[90,234,'β⁻',24,'{0} days'],[91,234,'β⁻',1.2,'{0} minutes'],[92,234,'α','246\u00a0000','{0} years'],[90,230,'α','75\u00a0000','{0} years'],[88,226,'α',1600,'{0} years'],[86,222,'α',3.8,'{0} days'],[84,218,'α',3.1,'{0} minutes'],[82,214,'β⁻',27,'{0} minutes'],[83,214,'β⁻',20,'{0} minutes'],[84,214,'α',.16,'{0} thousandths of a second'],[82,210,'β⁻',22,'{0} years'],[83,210,'β⁻',5,'{0} days'],[84,210,'α',138,'{0} days'],[82,206,'',0,'']];
+const UEL={82:'Pb',83:'Bi',84:'Po',85:'At',86:'Rn',87:'Fr',88:'Ra',89:'Ac',90:'Th',91:'Pa',92:'U'},SUP=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+function uchain(){
+  const X=n=>62+(n-124)*12.6,Y=z=>14+(92-z)*16.4,p=UCH.map(([z,a])=>[X(a-z),Y(z)]),[z,a,d,v,u]=UCH[uck],nm=`${SUP(a)}${UEL[z]}`,hl=d?tr(u,A.num(String(v))):tr('stable'),nx=UCH[uck+1];
+  const al=UCH.slice(0,uck).filter(q=>q[2]==='α').length,be=uck-al;
+  return out(`viewBox="0 0 354 258" aria-hidden="true" focusable="false">${Object.entries(UEL).map(([k,s])=>`<path d="M54 ${f1(Y(+k))}H346" class="g" stroke-opacity=".6"/><text x="20" y="${f1(Y(+k)+4)}" text-anchor="end" class="k">${k}</text><text x="28" y="${f1(Y(+k)+4)}" class="k"${+k===z?` style="${wt}"`:''}>${s}</text>`).join('')}
+  ${[124,130,136].map(n=>`<text x="${f1(X(n))}" y="199" text-anchor="middle" class="k">${n}</text>`).join('')}<text x="346" y="199" text-anchor="end" class="k">${tr('neutrons')} →</text>
+  <path d="M${p.map(q=>q.map(f1).join(' ')).join('L')}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="3 3"/>${UCH.slice(0,uck).map((q,i)=>`<path class="us" d="M${p[i].map(f1).join(' ')}L${p[i+1].map(f1).join(' ')}" stroke="${q[2]==='α'?'#d97706':'#2563eb'}" stroke-width="4"/>`).join('')}
+  ${p.map(([x,y],i)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${i===uck?8.5:5.5}" fill="${i===14?'var(--ink)':i===uck?'#facc15':i<uck?'#d6dbe2':'var(--bg)'}" stroke="${i===uck?'#111':'var(--mute)'}" stroke-width="${i===uck?2.4:1.5}"/>`).join('')}
+  <path d="M70 210h22" stroke="#d97706" stroke-width="4"/><text x="98" y="214" class="k">α: ${al}</text><path d="M150 210h22" stroke="#2563eb" stroke-width="4"/><text x="178" y="214" class="k">β⁻: ${be}</text>
+  ${ttl(177,240,d?`${nm} → ${SUP(nx[1])}${UEL[nx[0]]} + ${d==='α'?'⁴He':'e⁻'}`:nm,17)}${sub(177,255,d?tr('half-life: {0}',hl):hl)}`,
+  {opts:[['back','← '+tr('back'),'',false],['next',tr('next decay')+' →','',false],['all',tr(uck===14?'from the start':'to the end'),'',false]],set:k=>{uck=k==='back'?Math.max(0,uck-1):k==='next'?Math.min(14,uck+1):uck===14?0:14},
+   note:(z===91?tr('Protactinium-234 forms almost always in an excited state, which lives for about 1.2 minutes; its ordinary form has a half-life of 6.7 hours.')+' ':'')+tr('α: two protons and two neutrons fewer. β⁻: one neutron turns into a proton. Rare side branches are left out; half-lives are rounded.'),
+   alt:`${nm}, ${d?`${d}, ${tr('half-life: {0}',hl)}`:hl}. α: ${al}, β⁻: ${be}. ${tr('The chain runs from uranium-238 to lead-206 in fourteen decays.')}`});
+}
+return{stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

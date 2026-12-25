@@ -416,8 +416,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=4e0bfd08"></script>
-<script src="about.js?v=a0b2392c"></script>
+<script src="hu.js?v=6a28bda8"></script>
+<script src="about.js?v=4af8166b"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -439,8 +439,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=013691e2"></script>
 <script src="tourmap.js?v=bdde5ac7"></script>
-<script src="tours.js?v=940eec5a"></script>
-<script src="tourfigs.js?v=bef21ce3"></script>
+<script src="tours.js?v=56344a29"></script>
+<script src="tourfigs.js?v=106c752e"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -2135,7 +2135,7 @@ const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${e
 // a figure whose buttons name a property that the table can show too: the table follows the pressed button, and the elements of the figure stand out
 const figV=f=>f&&f.opts&&(f.opts.find(o=>o[3]&&o[4])||[])[4];
 function figView(){
-  const v=figV(figOf(window.TOURS[tour[0]].steps[tour[1]]));if(!v||v===mode)return;
+  const f=figOf(window.TOURS[tour[0]].steps[tour[1]]),v=figV(f),K=f&&f.opts&&(f.opts.find(o=>o[3])||[])[5];if(K!=null&&v===mode)return void setT(K);if(!v||v===mode)return;
   const y=scrollY;if(need(v)>level){level=need(v);levelUI()}setMode(v);scrollTo(0,y);
 }
 function figZoom(f){
@@ -2189,7 +2189,7 @@ function tourGo(i,s){
   {const S=t.steps[s];if(!figG&&S&&S.on)figG={s:S.on.split(' '),v:[/view=(\w+)/.exec(S.h)[1]]}}
   if(s===t.steps.length)TM.finish(i); // read to the end
   if(s===t.steps.length&&g)paint();
-  if(s<t.steps.length){const h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop();setTimeout(tourClear)}else location.hash=h}
+  if(s<t.steps.length){const K=v&&(f.opts.find(o=>o[3])||[])[5],h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v).replace(/t=\d+/,m=>K==null?m:'t='+K):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop();setTimeout(tourClear)}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
   setTimeout(()=>tourFocus(st&&st.sec),st&&st.sec?(st.act?750:520):60);

@@ -5582,15 +5582,17 @@ window.TOURS=[
     "sec": "atom",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
-    ]
+    ],
+    "fig": "shapes"
    },
    {
-    "h": "#oxygen&view=bond&level=higher&with=hydrogen",
+    "h": "#oxygen&view=en&level=higher",
     "en": "Now charges and shape together. The O–H bond is polar: its oxygen end is slightly negative, its hydrogen end slightly positive. Water is bent, so the two bonds do not cancel, and the molecule has a negative and a positive side: it is a dipole. The two C=O bonds of carbon dioxide are polar too, but in a straight molecule they pull in opposite directions, so it is nonpolar as a whole.[1]",
     "hu": "Most a töltés és az alak együtt. Az O–H kötés poláris: az oxigén felőli vége kissé negatív, a hidrogén felőli kissé pozitív. A víz molekulája hajlott, ezért a két kötés hatása nem oltja ki egymást, és a molekulának van egy negatív és egy pozitív oldala: dipólus. A szén-dioxid két C=O kötése is poláris, de az egyenes molekulában ellentétes irányba húznak, ezért a molekula egészében apoláris.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
-    ]
+    ],
+    "fig": "dipoles"
    },
    {
     "h": "#iodine&view=bp&level=higher",
@@ -5616,7 +5618,8 @@ window.TOURS=[
      "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
      "https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_8A%3A_Organic_Chemistry_-_Brief_Course_(Franz)/02%3A_Electronic_Structure_and_Covalent_Bonding/2.11%3A_The_Bonds_in_Water",
      "https://chem1.com/acad/webtext/states/water.html"
-    ]
+    ],
+    "fig": "icewater"
    },
    {
     "h": "#iodine&view=vdw&level=higher",
@@ -5706,7 +5709,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids",
      "https://arxiv.org/pdf/2006.00603"
-    ]
+    ],
+    "fig": "stackabc"
    },
    {
     "h": "#magnesium&view=lat&level=higher",
@@ -5716,7 +5720,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids",
      "https://arxiv.org/pdf/1605.02946"
-    ]
+    ],
+    "fig": "stackab"
    },
    {
     "h": "#copper&view=met&level=higher",
@@ -5982,7 +5987,8 @@ window.TOURS=[
     "hu": "A krómban a szomszédos atomok párosítatlan elektronjai ellentétes irányba állnak, így átlagosan kioltják egymást: nagyjából 38 °C alatt antiferromágneses. (Pontosabban a mágnesessége hosszú hullámban változik a kristályban.)[1] Így a mangán és a vas előtti fém, bár bőven van párosítatlan elektronja, nem mágnes.",
     "src": [
      "https://arxiv.org/pdf/cond-mat/0208084"
-    ]
+    ],
+    "fig": "morder"
    },
    {
     "h": "#gadolinium&view=mag&level=higher&t=100",
@@ -5990,7 +5996,8 @@ window.TOURS=[
     "hu": "Minden mágneses rendnek van ilyen hőmérséklete: a ferromágneseknél ez a Curie-, az antiferromágneseknél a Néel-hőmérséklet. Fölötte a fém csak paramágneses. Ebben a nézetben a csúszka állítja a hőmérsékletet. 100 K-en (−173 °C) a lantanoidák közül a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses.[1] Csúsztasd felfelé: a gadolínium 20 °C körül, a vas 770 °C-on adja fel. Csúsztasd le 4 K-ig, és a lantanoidák többsége rendeződik.",
     "src": [
      "https://ufn.ru/ufn64/ufn64_2/ufn642b.pdf"
-    ]
+    ],
+    "fig": "mheat"
    },
    {
     "h": "#oxygen&view=mag&level=higher&t=298",
@@ -6167,7 +6174,8 @@ window.TOURS=[
     "hu": "Középszinten láttad, hogy a réz(II)-oldat kék, a nátriumé színtelen. Most jön az ok. Sok átmenetifém-ion azért színes, mert a d-alhéja csak részben van betöltve. Az iont körülvevő vízmolekulák a d-pályákat két energiaszintre hasítják, és egy d-elektron látható fény elnyelésével átugorhatja a kettő közötti rést.[1] A Cu²⁺ a narancs és a vörös fényt nyeli el, ezért oldatai, például a réz(II)-szulfát oldata, kéknek látszanak. Azoknak az ionoknak, amelyeknek nincs d-elektronjuk, vagy telített a d-alhéjuk, mint a Na⁺, a Mg²⁺, az Al³⁺ és a Zn²⁺, nincs ilyen ugrásuk, és vízben színtelenek.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
-    ]
+    ],
+    "fig": "dsplit"
    },
    {
     "h": "#cobalt&view=aq&level=higher",
@@ -6176,7 +6184,8 @@ window.TOURS=[
     "src": [
      "https://edu.rsc.org/experiments/the-equilibrium-between-two-coloured-cobalt-species/1.article",
      "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
-    ]
+    ],
+    "fig": "dsplit2"
    },
    {
     "h": "#manganese&view=aq&level=higher",
@@ -6381,7 +6390,8 @@ window.TOURS=[
    {
     "h": "#uranium&view=nuc&level=higher",
     "en": "The chart of nuclides is a map of the nuclei: neutrons run across, protons up, and each square is one kind of nucleus from the data set used here. The black squares (white in dark mode) are stable. A decay is a step on this map: α goes two down and two to the left, β⁻ one up and one to the left. Follow uranium-238 this way, and you zigzag down to lead-206. The expert tour “The periodic table of the nucleus” explains why the stable nuclei lie where they do.",
-    "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy fajta atommag az itt használt adatsorból. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt a profi szintű „Az atommag periódusos rendszere” túra magyarázza meg."
+    "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy fajta atommag az itt használt adatsorból. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt a profi szintű „Az atommag periódusos rendszere” túra magyarázza meg.",
+    "fig": "uchain"
    },
    {
     "h": "#radon&view=iso&level=higher&isotope=222",

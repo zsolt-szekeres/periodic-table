@@ -1322,3 +1322,72 @@ def test_the_cell_figure_uses_the_potentials_of_the_page(open_page):
         assert f"+{e[s]:.2f} V" in text['redox'], s
     assert abs(e['Cu'] - 0.0592 / 2 - 0.31) < .005 and abs(-0.0592 * 7 + 0.41) < .005 and abs(1.23 - 0.0592 * 7 - 0.82) < .005
     assert '+0.31 V' in text['potential'] and '−0.41 V' in text['potential'] and '+0.82 V' in text['potential']
+
+
+def test_the_figures_of_the_advanced_tours(open_page):
+    page = open_page('#view=cat&level=higher', width=1440, height=950)
+    go = lambda t, f: (page.evaluate("([t,f])=>{const i=TOURS.findIndex(x=>x.id===t);tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", [t, f]), page.wait_for_timeout(300))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    pick = lambda k: page.click(f'[data-fk="{k}"]')
+    go('crystals', 'stackabc')
+    assert 'order ABC' in label()
+    go('crystals', 'stackab')
+    assert 'order ABAB' in label()
+    go('forces', 'shapes')
+    assert all(x in label() for x in ('CH₄: 109.5°', 'NH₃: 107°', 'H₂O: 104.5°', 'CO₂: 180°'))
+    go('forces', 'dipoles')
+    assert 'H₂O: the pulls of the bonds add up' in label() and 'CO₂: the pulls of the bonds cancel' in label()
+    # the same molecules in both; every one inside its box; the volumes follow from the densities
+    go('forces', 'icewater')
+    for k in ('ice', 'liq'):
+        pick(k)
+        assert page.locator('#tourF .wo').count() == 40 and page.locator('#tourF .hb').count() > 40
+    assert abs(1 / .917 - 1.09) < .005 and '1.09 cm³' in label()
+    go('magnets', 'morder')
+    assert 'cancel' in label() and page.locator('#tourF .ma').count() == 40
+    # the table takes the temperature of the button, also when the step is opened again
+    go('magnets', 'mheat')
+    t = lambda: page.evaluate("+document.getElementById('t').value")
+    gd = lambda: page.inner_text('#pt .tile[data-z="64"] .v')
+    assert t() == 100 and 'ferro' in gd()
+    pick('280')
+    assert t() == 280 and 'ferro' in gd() and 'antiferro' not in gd()
+    pick('320')
+    assert t() == 320 and 'para' in gd() and 'cancel' in label()
+    go('magnets', 'morder')
+    go('magnets', 'mheat')
+    assert t() == 320 and '47 °C' in label()
+    go('ioncolours', 'dsplit')
+    assert 'Cu²⁺' in label() and 'looks blue' in label()
+    go('ioncolours', 'dsplit2')
+    assert 'absorbs green; looks pink' in label()
+    pick('Coc')
+    assert 'three above, small gap' in label() and 'looks blue' in label()
+
+
+def test_the_uranium_chain_follows_the_isotope_data(open_page):
+    import pathlib
+    import re
+    raw = (pathlib.Path(__file__).resolve().parent.parent / 'isotopes.js').read_text(encoding='utf-8')
+    rows = raw[raw.index('`') + 1:raw.rindex('`')].split('\n')
+    sym = {82: 'Pb', 83: 'Bi', 84: 'Po', 86: 'Rn', 88: 'Ra', 90: 'Th', 91: 'Pa', 92: 'U'}
+    unit = {'billion years': 3.15576e16, 'years': 3.15576e7, 'days': 86400, 'minutes': 60, 'thousandths of a second': .001}
+    page = open_page('#view=cat&level=higher', width=1440, height=950)
+    page.evaluate("()=>{const i=TOURS.findIndex(x=>x.id==='chains');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig==='uchain'))}")
+    page.wait_for_timeout(300)
+    z, a, n = 92, 238, [0, 0]
+    for k in range(14):
+        label = page.get_attribute('#tourF', 'aria-label').translate(str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789'))
+        m = re.match(r'(\d+)(\w+), (α|β⁻), half-life: ([\d.,\s]+) ([a-z ]+)\. α: (\d), β⁻: (\d)\.', label)
+        assert m and int(m[1]) == a and m[2] == sym[z] and [int(m[6]), int(m[7])] == n, label
+        d = next(x for x in rows[z - 1].split() if x.startswith(f'{a}:'))
+        sec, kind = re.match(r'\d+:([\d.e+-]+)([a-z])', d).groups()
+        assert kind == ('a' if m[3] == 'α' else 'b'), d
+        if (z, a) == (91, 234):
+            assert '6.7 hours' in page.inner_text('#tour') and abs(float(sec) / 3600 - 6.7) < .05
+        else:
+            assert abs(float(re.sub(r'[,\s]', '', m[4])) * unit[m[5]] / float(sec) - 1) < .03, label
+        z, a = (z - 2, a - 4) if kind == 'a' else (z + 1, a)
+        n[0 if kind == 'a' else 1] += 1
+        page.click('[data-fk=next]')
+    assert (z, a, n) == (82, 206, [8, 6]) and 'stable' in page.get_attribute('#tourF', 'aria-label')
