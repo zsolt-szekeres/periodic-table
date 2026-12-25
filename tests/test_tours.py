@@ -231,9 +231,9 @@ def test_every_step_opens_at_the_level_of_its_tour(open_page):
             assert {'beginner': 1, 'intermediate': 3, 'advanced': 4}.get(level) == t['lv'] or names.index(level) + 1 == t['lv'], (t['en'], s['h'])
 
 
-def test_core_tours_leave_volts_and_orbitals_to_the_advanced_level(open_page):
+def test_core_tours_keep_volts_to_the_redox_tour_and_leave_orbitals_to_the_advanced_level(open_page):
     page = open_page('')
-    for t in page.evaluate('window.TOURS.filter(t=>t.lv===2)'):
+    for t in page.evaluate('window.TOURS.filter(t=>t.lv===2&&t.id!=="redox")'):
         text = ' '.join(x['en'] for x in t['steps'] + [y[k] for y in t['qs'] for k in 'qa'])
         for word in (' V)', ' V ', 'E°', ' volt', '18-electron', 'charge transfer', 'spin'):
             assert word not in text, (t['en'], word)
@@ -288,13 +288,13 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [11, 27, 13, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 27, 13, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
     """The newer Starter tours: at most 60 words a step, and none of the words that later levels introduce."""
     page = open_page('')
-    for t in page.evaluate("window.TOURS.filter(t=>/^(How do we recognise|What are you made|Elements, compounds|What happens in a chem)/.test(t.en))"):
+    for t in page.evaluate("window.TOURS.filter(t=>/^(How do we recognise|What are you made|Elements, compounds|What happens in a chem|Who gives)/.test(t.en))"):
         for s in t['steps']:
             assert len(s['en'].split()) <= 62 and len(s['hu'].split()) <= 60, s['en']
         text = ' '.join(s['en'] for s in t['steps']).replace('molecule', '')
@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 402
+    assert seen == 406
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -970,7 +970,7 @@ def test_statements_corrected_after_the_review_of_december_2026(open_page):
     assert not any('Scratch it' in s['en'] or 'Karcold' in s['hu'] for s in metal)
     assert 'smallest box' not in text('How are the atoms of a crystal arranged?', 1)
     assert 'react with the water first' in text('Who gives, who takes: the activity series', 2)
-    assert 'always the cathode' not in text('Redox potentials and the galvanic cell', 3)
+    assert 'always the cathode' not in text('Redox potentials and the galvanic cell', 4)
     assert 'all known nuclei' not in text('Decay chains', 3)
     assert 'only with fluoride' not in text('Complexes', 4)
     assert '283 ± 11 K' in text('How sure are we? Uncertainty in the data', 10)
@@ -1129,10 +1129,10 @@ def test_the_map_on_a_phone_is_a_list(open_page):
     page.click('#tourB')
     page.click('#tourMap')
     page.click('[data-th=react]')
-    assert not page.query_selector('.tkw') and page.locator('.tkn').count() == 6
+    assert not page.query_selector('.tkw') and page.locator('.tkn').count() == 7
     page.click('.tkn[data-n=redox]')
-    page.click('.tkf .tkc[data-n=bonds]')
-    assert page.get_attribute('[data-th=bond]', 'aria-pressed') == 'true' and page.get_attribute('.tkn[data-n=bonds]', 'aria-pressed') == 'true'
+    page.click('.tkf .tkc[data-n=ions]')
+    assert page.get_attribute('[data-th=bond]', 'aria-pressed') == 'true' and page.get_attribute('.tkn[data-n=ions]', 'aria-pressed') == 'true'
     assert page.evaluate('document.getElementById("tmap").scrollWidth<=innerWidth')
 
 
@@ -1264,7 +1264,7 @@ def test_the_figures_of_the_older_core_tours_on_reactions(open_page):
     assert 'iron is intact' in label()
     page.click('[data-fk=Sn]')
     assert 'pit forms' in label()
-    go('activity', 'displace')
+    go('redox', 'displace')
     assert 'potassium' in label()
 
 
@@ -1305,3 +1305,20 @@ def test_the_figures_of_the_core_tours_on_amounts_light_nuclei_and_history(open_
     assert '72 → 72.63' in label() and '5.5 → 5.32' in label()
     pick('Al')
     assert '68 → 69.72' in label() and 'Ga₂O₃' in label()
+
+
+def test_the_cell_figure_uses_the_potentials_of_the_page(open_page):
+    page = open_page('', width=1440, height=950)
+    page.evaluate("()=>{const i=TOURS.findIndex(x=>x.id==='redox');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig==='gcell'))}")
+    page.wait_for_timeout(300)
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.s,e.E0]))")
+    for k, (an, ca) in {'ZnCu': ('Zn', 'Cu'), 'CuAg': ('Cu', 'Ag')}.items():
+        page.click(f'[data-fk={k}]')
+        label = page.get_attribute('#tourF', 'aria-label')
+        assert f'{e[ca] - e[an]:.2f} V' in label and f'anode: {an}' in label and f'cathode: {ca}' in label
+    # what the texts of the two redox tours say about potentials follows from the values of the page
+    text = page.evaluate("Object.fromEntries(['redox','potential'].map(k=>[k,TOURS.find(t=>t.id===k).steps.map(s=>s.en).join(' ')]))")
+    for s in ('Cl', 'Br', 'I'):
+        assert f"+{e[s]:.2f} V" in text['redox'], s
+    assert abs(e['Cu'] - 0.0592 / 2 - 0.31) < .005 and abs(-0.0592 * 7 + 0.41) < .005 and abs(1.23 - 0.0592 * 7 - 0.82) < .005
+    assert '+0.31 V' in text['potential'] and '−0.41 V' in text['potential'] and '+0.82 V' in text['potential']

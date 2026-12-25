@@ -414,8 +414,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=c8b339c9"></script>
-<script src="about.js?v=50ed7eee"></script>
+<script src="hu.js?v=5ca2d626"></script>
+<script src="about.js?v=a0b2392c"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -435,9 +435,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="tourmap.js?v=82a5cc92"></script>
-<script src="tours.js?v=17253bb9"></script>
-<script src="tourfigs.js?v=2d3e8ae7"></script>
+<script src="tourmap.js?v=ad0456f4"></script>
+<script src="tours.js?v=49455c3b"></script>
+<script src="tourfigs.js?v=bef21ce3"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -678,7 +678,7 @@ const tiles=[...pt.querySelectorAll('.tile')];
 const key=$('key'),key2=$('key2'),smp=$('smp'),narrow=matchMedia('(max-width:700px)');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 // four levels, each building on the one before: 1 starter (no chemistry needed), 2 core, 3 advanced, 4 expert
-const LEVELS=['starter','core','higher','expert'],OLDLV={beginner:1,intermediate:3,advanced:4,university:4},MINLV={price:3,aq:2,nuc:3,oxa:2,scat:2,bond:2,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,lewis:2,ltype:2,tc:2,iso:2,hl:2,spin:3,blk:2,exc:4,rel:4,pol:4};
+const LEVELS=['starter','core','higher','expert'],OLDLV={beginner:1,intermediate:3,advanced:4,university:4},MINLV={price:3,aq:2,nuc:3,oxa:2,scat:2,bond:2,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:1,ie:2,ea:3,eta:4,cp:3,lewis:2,ltype:2,tc:2,iso:2,hl:2,spin:3,blk:2,exc:4,rel:4,pol:4};
 let stoOpen=false,level=1; // the page always opens at the beginner level, unless a link asks for another
 const need=m=>MINLV[m]||1;
 // a chemistry question in the legend that opens the matching chart in Patterns
@@ -693,7 +693,7 @@ const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:
 const lensLine=()=>!LENS[mode]?'':`<p class="lens lens-${LENS[mode]}">${tr(LENS[mode]==='a'?'A property of a single atom':'A property of the element as a substance, made of very many atoms')}</p>`;
 const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:2,iso:17,cond:18,tc:18};
 const lvNote=l=>l>level?` <small>${tr('(opens at the {0} level)',tr(LVN[l-1]).toLowerCase())}</small>`:'';
-const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1]||Q[n-1].lv>level+1||(mode==='redox'&&level<3))return'';const l=Math.max(level,Q[n-1].lv);return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a>${lvNote(l)}</p>`};
+const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1]||Q[n-1].lv>level+1||(mode==='redox'&&level<2))return'';const l=Math.max(level,Q[n-1].lv);return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a>${lvNote(l)}</p>`};
 // level on the planned four-level scale (1 starter … 4 expert); until then beginner = 1, intermediate = 3, advanced = 4
 const L4=()=>level;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
@@ -992,7 +992,7 @@ const MODES={
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
-  redox:(b=>({...b,val:e=>level<3?(rxW(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<3?'Who gives and who takes electrons in water':'Standard reduction potential, volts'},S:DIV,get:e=>e.E0,f:v=>(v+3.1)/6,get lo(){return level<3?'lithium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<3?'fluorine: grabs them':'+2.87 fluorine: grabs them'},get note(){return level<3?'Blue elements give electrons away easily when they react in water, red ones hold on to them or take them from others. A blue metal pushes a less blue one out of its dissolved salt. The colours follow a measured scale, the redox potential, which comes at the advanced level. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
+  redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: holds on to them':'+2.87 fluorine: grabs them'},get note(){return level<2?'The activity series of school books. A bluer metal gives its electrons away more easily and pushes a less blue one out of its dissolved salt. Hydrogen is there for comparison. Grey: not in this series.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
@@ -1066,10 +1066,12 @@ const COND2={C:[INSUL,'diamond: insulator'],P:[SEMI,'black phosphorus: semicondu
 const oxRare=e=>e.oxA.filter(v=>v&&!e.oxC.includes(v)).sort((a,b)=>a-b);
 const condW=e=>e.rho?tr(e.rho<30?'very well':e.rho<250?'well':'poorly'):e.rhoF==='s'?tr('a little'):e.rhoF==='i'?tr('no'):'—';
 const condT=e=>level<2?condW(e):e.rho?condS(e)+' MS/m':e.rhoF==='s'?tr('Semiconductor').toLowerCase():e.rhoF==='i'?tr('Insulator').toLowerCase():'—';
-// the redox view in words, for the core level: short for the tile, long for the panel
+// the metals of the school series and hydrogen: the only ones shown at the starter level
+const inSer=e=>SERM.includes(e.s);
+// the redox view in words, for the starter level: short for the tile, long for the panel
 const rxW=e=>e.E0==null?null:e.z===1?['in between','stands between the metals that release hydrogen from acids and those that do not']:'aetplc'.includes(e.cat)?(e.E0<-2?['easily','gives its electrons away very easily']:e.E0<0?['gives','gives its electrons away']:['holds','holds on to its electrons']):['F','Cl','Br','I','O'].includes(e.s)?['takes','takes electrons from others']:['weak','neither gives nor takes strongly in water'];
 function fact(e){
-  if(mode==='redox'&&level<3)return tr(rxW(e)?rxW(e)[1]:'no data');
+  if(mode==='redox'&&level<2)return tr(inSer(e)?rxW(e)[1]:'not in this series');
   const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
   let v=mode==='tc'?tcT(e):mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?hlT(e):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(level<2?(magS(e)?'a magnet attracts it strongly':'a magnet hardly affects it'):MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
@@ -1135,7 +1137,7 @@ const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.v
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
 function trendDraw(){
-  const box=$('trend'),D=level>1&&!(mode==='redox'&&level<3)&&TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
+  const box=$('trend'),D=level>1&&TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
   const[get,log,est]=D,f=v=>log?Math.log10(v):v,P=E.map(e=>{const v=get(e);return v==null?null:f(v)}),V=P.filter(v=>v!=null);
   const W=Math.max(700,pt.clientWidth),Hh=230,L=66,R=12,Tp=24,B=30,tx=z=>L+(z-.5)*(W-L-R)/118;
   let lo=Math.min(...V),hi=Math.max(...V);const ticks=[];
@@ -1224,7 +1226,7 @@ const SMZ={lewis:[8],flame:[11],aq:[29],org:[1]};
 function smpLabel(v,e){
   if(v===e.name)return tr('name');
   const own={lewis:'number of outer electrons',iso:isoAll?'number of known isotopes':'number of stable isotopes',year:'year of discovery'}[mode];if(own)return tr(own);
-  const n=modeName(),u=mode==='redox'&&level<3?'':mode==='cond'?(level>1?'MS/m':''):mode==='tc'?'W/(m·K)':(UNIT[mode]||'').trim();
+  const n=modeName(),u=mode==='redox'&&level<2?'':mode==='cond'?(level>1?'MS/m':''):mode==='tc'?'W/(m·K)':(UNIT[mode]||'').trim();
   return(/^(Mohs|Van |Lewis)/.test(n)?n:n[0].toLowerCase()+n.slice(1))+(u?', '+u:'');
 }
 // it stands beside the legend; where there is no room for both (phones, narrow windows, the short form) it stands under the table
@@ -1313,7 +1315,7 @@ function phases(e,t,P){
 function ladder(e,p=e){
   const pos=v=>clamp((v+3.1)/6.1)*100,R=E.filter(x=>x.E0!=null);
   const a=pos(e.E0),b=pos(p.E0);
-  return`<div class="lad" aria-hidden="true"><div class="ax" style="background:${grad(DIV)}"></div>${R.map(x=>`<i style="left:${pos(x.E0)}%"></i>`).join('')}<div class="span" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="mk" style="left:${a}%">${e.s}</div>${p===e?'':`<div class="mk" style="left:${b}%;opacity:.65">${p.s}</div>`}${(level<3?[[-2.6,tr('gives')],[2.2,tr('takes')]]:[-3,0,2].map(v=>[v,`${v>0?'+':v<0?'−':''}${Math.abs(v)} V`])).map(([v,l])=>`<span class="tk" style="left:${pos(v)}%">${l}</span>`).join('')}</div>`;
+  return`<div class="lad" aria-hidden="true"><div class="ax" style="background:${grad(DIV)}"></div>${R.filter(x=>level>1||inSer(x)).map(x=>`<i style="left:${pos(x.E0)}%"></i>`).join('')}<div class="span" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="mk" style="left:${a}%">${e.s}</div>${p===e?'':`<div class="mk" style="left:${b}%;opacity:.65">${p.s}</div>`}${(level<2?[[-2.6,tr('gives')],[1.4,tr('holds')]]:[-3,0,2].map(v=>[v,`${v>0?'+':v<0?'−':''}${Math.abs(v)} V`])).map(([v,l])=>`<span class="tk" style="left:${pos(v)}%">${l}</span>`).join('')}</div>`;
 }
 // a metal plate in a solution of another metal's ions: how much heavier or lighter it gets, per mole of the plate's metal
 const ionOf=e=>{const m=/^([A-Z][a-z]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)⁺ \+ (\d*)e⁻ → ([A-Z][a-z]?)$/.exec(e.couple||'');return m&&m[1]===e.s&&m[4]===e.s?{ion:m[1]+m[2]+'⁺',n:+(m[3]||1)}:null};
@@ -1329,23 +1331,23 @@ function series(e){
   return`<h4>${tr(S===SERM?'Its place in the activity series':'Its place among the halogens')}</h4><p class="ser">${S.map(x=>x===e.s?`<b>${x}</b>`:x==='H'?'(H)':x).join(' › ')}</p><p class="note">${tr(S===SERM?'Metals on the left give up electrons more readily. A metal can push those to its right out of their dissolved salts, unless it reacts with the water first (potassium, calcium, sodium). Those before hydrogen can release it from acids.':'A halogen can push those to its right out of their dissolved salts; fluorine reacts with the water itself first.')}</p>`;
 }
 function redox(e){
+  if(level<2)return mode!=='redox'?'':`<section class="full redox"><h3>${tr('Giving electrons away')}</h3>${inSer(e)?`<p>${cap1(tr(rxW(e)[1]))}.</p>${ladder(e)}${series(e)}`:`<p class="note">${tr('This element is not in the series of school books.')}</p>`}</section>`;
   if(e.E0==null){
     const why=e.cat==='g'?tr('noble gases hardly react'):e.z>=97?tr('too little has ever been made to measure'):tr('no well-established standard value');
     return`<section><h3>${tr('Redox')}</h3><p class="note">${tr('No standard reduction potential listed: {0}.',why)}</p></section>`;
   }
-  const head=`<section class="full redox"><h3>${tr('Redox')} <small>${level<3?'':tr('standard reduction potential')}</small></h3>
-  ${level<3?`<p>${cap1(tr(rxW(e)[1]))}.</p>`:`<p class="ev">${sgn(e.E0)} V</p>`}<p class="cpl">${e.couple}</p>`;
-  if(level<3)return`${head}<p class="note">${redoxNote(e)}</p>${ladder(e)}${series(e)}</section>`;
+  const head=`<section class="full redox"><h3>${tr('Redox')} <small>${tr('standard reduction potential')}</small></h3>
+  <p class="ev">${sgn(e.E0)} V</p><p class="cpl">${e.couple}</p>`;
   if(pair===e.z||E[pair-1].E0==null)pair=e.z===29?30:29;
   const p=E[pair-1],[cat,an]=e.E0>=p.E0?[e,p]:[p,e],v=cat.E0-an.E0;
   const opts=E.filter(x=>x.E0!=null&&x.z!==e.z).sort((a,b)=>a.E0-b.E0).map(x=>`<option value="${x.z}"${x.z===pair?' selected':''}>${x.name} (${sgn(x.E0)} V)</option>`).join('');
   return`${head}
-  ${e.more.length?`<ul class="rcp">${e.more.map(([c,v])=>`<li>${c} <b>${sgn(v)} V</b></li>`).join('')}</ul>`:''}
+  ${level>2&&e.more.length?`<ul class="rcp">${e.more.map(([c,v])=>`<li>${c} <b>${sgn(v)} V</b></li>`).join('')}</ul>`:''}
   <p class="note">${redoxNote(e)}</p>
   ${ladder(e,p)}
   <label for="pair">${tr('Pair it with another electrode')}</label>
   <select id="pair">${opts}</select>
-  <p class="cell">${tr('Anode (oxidation)')}: ${an.name}<br>${tr('Cathode (reduction)')}: ${cat.name}<br>${tr('Cell voltage')} <b>${dec(v.toFixed(2))} V</b></p>${plate(an,cat)}</section>`;
+  <p class="cell">${tr('Anode (oxidation)')}: ${an.name}<br>${tr('Cathode (reduction)')}: ${cat.name}<br>${tr('Cell voltage')} <b>${dec(v.toFixed(2))} V</b></p>${level>2?plate(an,cat):series(e)}</section>`;
 }
 function redoxNote(e){
   if(e.z===1)return tr('The zero of the scale: the standard hydrogen electrode.');
@@ -1674,7 +1676,7 @@ const propShut=new Set();
 const propGroups=G=>G.filter(([,h])=>h.includes('<dt>')).map(([n,h])=>`<details class="pg" data-pg="${n}"${propShut.has(n)?'':' open'}><summary>${tr(n)}</summary><dl>${h}</dl></details>`).join('');
 // everyday compounds: formula, English, Hungarian
 const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"],["Na2CO3","washing soda","szóda (sziksó)"],["Na2SO4","Glauber’s salt","glaubersó"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"],["MgSO4","Epsom salt","keserűsó"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"],["Al2O3","alumina, for making aluminium","timföld, az alumíniumgyártás alapanyaga"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","kálisalétrom"],["K2CO3","potash","hamuzsír"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"],["CaO","quicklime","égetett mész"],["Ca(OH)2","slaked lime","oltott mész"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"],["FeSO4","green vitriol","vasgálic"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue vitriol","rézgálic"]],"Zn":[["ZnO","in sun cream","naptejben"],["ZnSO4","white vitriol","cinkgálic"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
-const MORE=['Want to go deeper? The core level adds ions, Lewis symbols, the bond map, subshells, oxidation states, the activity series, isotopes and trend graphs.','Want to go deeper? The advanced level adds orbital clouds, unpaired electrons, redox potentials and galvanic cells, crystal structures, electron affinity, similar elements and the chart of nuclides.','Want to go deeper? The expert level adds measured excited states, term symbols, relativistic effects, crystal-field splitting and Frost diagrams, and lets you choose the axes of the charts in Patterns.'];
+const MORE=['Want to go deeper? The core level adds ions, Lewis symbols, the bond map, subshells, oxidation states, redox potentials and galvanic cells, isotopes and trend graphs.','Want to go deeper? The advanced level adds orbital clouds, unpaired electrons, crystal structures, electron affinity, similar elements and the chart of nuclides.','Want to go deeper? The expert level adds measured excited states, term symbols, relativistic effects, crystal-field splitting and Frost diagrams, and lets you choose the axes of the charts in Patterns.'];
 const moreBox=()=>level>3?'':`<section class="full more"><p>${tr(MORE[level-1])}</p><button type="button" class="sm" id="lvup">${tr(['Switch to core','Switch to advanced','Switch to expert'][level-1])}</button></section>`;
 // links out: the element's film, its Wikipedia article in the language of the page, and the Royal Society of Chemistry's page
 function outFig(e){
@@ -1703,7 +1705,7 @@ function show(){
    ${level>1?`<dt>${tr("Group · period · block")}</dt><dd>${e.grp??'—'} · ${e.per} · ${e.block}</dd>`:''}</dl>${level>1?sizeFig(e):''}${level<2?`<p class="note">${tr('Each ring is a shell, each dot an electron. The outermost ones decide how the element reacts. A simplified picture: electrons do not really run on rings.')}</p>`:''}</section>
   ${QU.on(mode)||level<2?'':QU.fig(e)}
   ${mode==='ox'||level<2?'':oxFig(e)}
-  ${level<2?'':redox(e)}
+  ${redox(e)}
   ${mode==='iso'||level<2?'':isoFig(e)}
   ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3>${propGroups([['The substance',`<dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
     <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>
@@ -1853,8 +1855,8 @@ const LVN=['Starter','Core','Advanced','Expert'],LVT=['Starter: no chemistry nee
 function levelUI(){for(const b of $('level').children)b.title=tr(LVT[b.dataset.lv-1]);try{if(pz){if(!pzOK(pz.t))pz.t='mix';pzNew();pzDraw()}}catch(x){/* puzzles not set up yet */}
   for(const b of $('level').children)b.setAttribute('aria-pressed',+b.dataset.lv===level);$('shapeW').hidden=level<2&&shape==='18';$('level').style.setProperty('--p',(level-1)/3);
   for(const b of modeBtns)b.hidden=need(b.dataset.m)>level;
-  // at the core level these views are about subshells and the activity series; orbital clouds and volts come at the advanced level
-  EN_MODE.blk=level<3?'Subshells':'Orbitals';EN_MODE.redox=level<3?'Activity series':'Redox potential';for(const m of['blk','redox'])modeBtns.find(b=>b.dataset.m===m).textContent=tr(EN_MODE[m]);
+  // at the core level the orbital view is about subshells, and at the starter level the redox view is the activity series; orbital clouds come at the advanced level, volts at the core level
+  EN_MODE.blk=level<3?'Subshells':'Orbitals';EN_MODE.redox=level<2?'Activity series':'Redox potential';for(const m of['blk','redox'])modeBtns.find(b=>b.dataset.m===m).textContent=tr(EN_MODE[m]);
   for(const g of $('modes').querySelectorAll(':scope>.mg'))g.hidden=[...g.querySelectorAll('button')].every(b=>b.hidden);
   $('modesel').innerHTML=[...$('modes').querySelectorAll(':scope>.mg')].filter(g=>!g.hidden).map(g=>`<optgroup label="${g.querySelector('span').textContent}">${[...g.querySelectorAll('button')].filter(b=>!b.hidden).map(b=>`<option value="${b.dataset.m}">${b.textContent}</option>`).join('')}</optgroup>`).join('');
   grpSel=null;groupUI();
@@ -1911,7 +1913,7 @@ function fromHash(){
   // a link without a level still opens what it points to
   if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;else if(OLDLV[P.level])level=OLDLV[P.level]; // links made before there were four levels
   if(P.quantum==='excited'||P.quantum==='calc')level=4;
-  if((P.view==='redox'&&P.pair)||(P.view==='blk'&&P.orbital))level=Math.max(level,3);
+  if(P.view==='redox'&&P.pair)level=Math.max(level,2);if(P.view==='blk'&&P.orbital)level=Math.max(level,3);
   if(Object.hasOwn(MODES,P.view||'')){
     level=Math.max(level,need(P.view));
     mode=P.view;stoOpen=mode==='story';catF=latF=oxF=magF=hazF=null;isoAll=mode==='iso'&&P.all==='1';catFam=P.families==='1';
@@ -2201,7 +2203,7 @@ function tourFocus(sec){
 let pz=null; // {t: chosen kind, q: current question, score:[right, asked]}
 // everyday substances for the mystery clues: no formula and no name that gives the element away
 const PZD={"H": [["water", "víz"], ["ammonia solution", "szalmiákszesz"]], "Li": [["rechargeable phone batteries", "mobiltelefonok akkumulátorai"]], "C": [["natural gas", "földgáz"], ["dry ice", "szárazjég"], ["the bubbles in soda water", "a szódavíz buborékai"]], "N": [["laughing gas", "kéjgáz"], ["ammonia solution", "szalmiákszesz"]], "O": [["water", "víz"], ["sand", "homok"]], "F": [["fluoride toothpaste", "fluoridos fogkrém"]], "Na": [["table salt", "konyhasó"], ["baking soda", "szódabikarbóna"]], "Mg": [["climbers' chalk", "a sziklamászók fehér pora"]], "Al": [["ruby and sapphire", "rubin és zafír"]], "Si": [["quartz", "kvarc"], ["glass", "üveg"]], "P": [["cola, in the acid that makes it taste sharp", "kóla, a fanyar ízt adó savban"]], "S": [["the gas that gives rotten eggs their smell", "a záptojás szagát okozó gáz"], ["battery acid", "akkumulátorsav"]], "Cl": [["table salt", "konyhasó"], ["stomach acid", "gyomorsav"], ["household bleach", "hipó"]], "K": [["saltpetre, in gunpowder", "salétrom, a puskapor része"], ["potash", "hamuzsír"]], "Ca": [["limestone and eggshell", "mészkő és tojáshéj"], ["plaster", "gipsz"], ["quicklime and slaked lime", "égetett és oltott mész"], ["kettle scale", "vízkő"]], "Ti": [["the white pigment of most white paints", "a legtöbb fehér festék fehér pigmentje"]], "Cr": [["emerald, whose green colour it gives", "smaragd, amelynek zöld színét adja"]], "Mn": [["pyrolusite, a black mineral", "barnakő"]], "Fe": [["rust", "rozsda"], ["fool's gold (pyrite)", "bolondok aranya (pirit)"]], "Cu": [["blue crystals used to make a spray for grapevines", "a szőlő permetezéséhez használt oldat kék kristályos alapanyaga"]], "Zn": [["mineral sun cream", "ásványi fényvédő krém"]], "Sr": [["red fireworks", "piros tűzijáték"]], "Ag": [["old photographic film", "régi fényképészeti film"]], "Cd": [["a yellow pigment", "sárga festék"]], "Sn": [["some toothpastes against sensitive teeth", "egyes fogérzékenység elleni fogkrémek"]], "I": [["salt enriched against goitre", "golyva ellen dúsított só"]], "Ba": [["the drink given before stomach X-rays", "gyomorröntgen előtt itatott kontrasztanyag"]], "W": [["drill tips", "fúróhegyek"]], "Hg": [["cinnabar, a red mineral", "cinóber, vörös ásvány"]], "Pb": [["galena, a shiny ore", "galenit, fényes érc"]]};
-const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['give','Give, take or share?',1],['iam','What am I?',1],['form','What is its formula?',2],['kind','What kind of bond?',2],['push','Who pushes out whom?',2],['phase','What becomes of it?',1],['ab','A, B, both or neither?',1],['sub','Subshells',2],['iej','Ionisation energy jumps',3],['ar','Atomic mass from isotopes',2],['set','Four mystery elements',3],['cell','Build a galvanic cell',3],['part','Particles',2],['decay','Decay',3],['elec','Electrons',2],['hue','What colour is the solution?',3],['boil','Which boils higher?',3],['hsls','High or low spin?',4],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
+const PZT=[['mix','Mixed',1],['who','Mystery element',1],['rank','Smallest to largest',1],['last','The last one that still…',1],['tf','True or false?',1],['give','Give, take or share?',1],['iam','What am I?',1],['form','What is its formula?',2],['kind','What kind of bond?',2],['push','Who pushes out whom?',2],['phase','What becomes of it?',1],['ab','A, B, both or neither?',1],['sub','Subshells',2],['iej','Ionisation energy jumps',3],['ar','Atomic mass from isotopes',2],['set','Four mystery elements',3],['cell','Build a galvanic cell',2],['part','Particles',2],['decay','Decay',3],['elec','Electrons',2],['hue','What colour is the solution?',3],['boil','Which boils higher?',3],['hsls','High or low spin?',4],['nuc','Nuclei',4]],pzOK=k=>(PZT.find(p=>p[0]===k)||[0,0,9])[2]<=L4();
 const ri=n=>Math.floor(Math.random()*n),rp=a=>a[ri(a.length)],shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=ri(i+1);[b[i],b[j]]=[b[j],b[i]]}return b};
 const zOf=s=>E.findIndex(e=>e.s===s)+1,nm=e=>lang==='hu'?e.name.toLowerCase():e.name;
 // everyday substances of two elements, for the puzzle on giving, taking and sharing: metal, nonmetal; two nonmetals; two metals

@@ -346,15 +346,28 @@ def test_activity_puzzle_follows_the_series(open_page):
     assert len(seen) == 6
 
 
-def test_core_has_the_activity_series_without_volts(open_page):
-    page = open_page('#zinc&view=redox&level=core')
+def test_the_starter_level_has_the_activity_series_without_volts(open_page):
+    page = open_page('#zinc&view=redox&level=starter')
     assert page.inner_text('#modes [data-m=redox]') == 'Activity series'
-    assert ' V' not in page.inner_text('#info').split('Isotopes')[0].split('Redox')[-1]
-    assert page.evaluate("[...document.querySelectorAll('#pt .tile .v')].every(v=>!/\\d/.test(v.textContent))")
+    panel = page.inner_text('#info .redox')
+    assert ' V' not in panel and 'e⁻' not in panel and 'Zn' in panel and '(H)' in panel
+    # only the metals of the school series and hydrogen carry a word and a colour
+    words = page.evaluate("Object.fromEntries([...document.querySelectorAll('#pt .tile')].map(t=>[t.querySelector('.s').textContent,t.querySelector('.v').textContent]))")
+    assert {s for s, w in words.items() if w != '—'} == set('K Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Ag Au'.split())
     assert page.is_hidden('#trend')
-    page = open_page('#zinc&view=redox&level=higher')
-    assert page.inner_text('#modes [data-m=redox]') == 'Redox potential' and '−0.76 V' in page.inner_text('#info')
+    page.click('.tile[data-z="9"]')
+    assert 'not in the series' in page.inner_text('#info .redox')
+    # in the other views the starter panel stays as short as it was
+    page.evaluate("document.querySelector('#modes [data-m=cat]').click()")
+    assert page.locator('#info .redox').count() == 0
 
+
+def test_the_core_level_has_potentials_a_cell_and_the_series(open_page):
+    page = open_page('#zinc&view=redox&level=core')
+    assert page.inner_text('#modes [data-m=redox]') == 'Redox potential' and page.is_visible('#trend')
+    panel = page.inner_text('#info .redox')
+    assert '−0.76 V' in panel and 'Anode' in panel and 'Its place in the activity series' in panel and 'A plate of' not in panel
+    assert 'A plate of' in open_page('#zinc&view=redox&level=higher').inner_text('#info .redox')
 
 def test_the_kinds_stand_in_one_list_by_level(open_page):
     page = open_page('#view=cat&level=university', 'hu')

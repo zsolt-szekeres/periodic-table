@@ -432,7 +432,7 @@ def test_starter_legends_are_short(open_page):
 GROUPS = ['Overview', 'The substance', 'The atom', 'Electrons', 'Bonding and structure', 'Reactions', 'Nucleus', 'Nature and people']
 
 
-@pytest.mark.parametrize('level, groups, views', [('starter', 5, 19), ('core', 8, 35), ('higher', 8, 44), ('expert', 8, 48)])
+@pytest.mark.parametrize('level, groups, views', [('starter', 5, 20), ('core', 8, 35), ('higher', 8, 44), ('expert', 8, 48)])
 def test_eight_groups_in_the_same_order(open_page, level, groups, views):
     page = open_page(f'#view=cat&level={level}')
     seen = page.evaluate("[...document.querySelectorAll('#modes>.mg')].filter(g=>!g.hidden).map(g=>[g.querySelector('span').textContent,[...g.querySelectorAll('button')].filter(b=>!b.hidden).length])")
@@ -454,12 +454,12 @@ def test_a_value_shows_where_its_view_does(open_page, level):
 def test_core_panel_leaves_the_harder_parts_to_advanced(open_page):
     text = open_page('#zinc&view=cat&level=core').text_content('#info')
     assert 'Its place in the activity series' in text
-    for word in ('Anode', 'Unpaired', 'standard reduction potential', 'Van der Waals', 'Clementi', 'MeV', 'Specific heat', 'spin'):
+    for word in ('A plate of', 'Unpaired', 'Van der Waals', 'Clementi', 'MeV', 'Specific heat', 'spin'):
         assert word not in text, word
     high = open_page('#zinc&view=cat&level=higher').text_content('#info')
-    assert 'Anode' in high and 'Van der Waals' in high and 'Specific heat' in high
+    assert 'A plate of' in high and 'Van der Waals' in high and 'Specific heat' in high
     old = open_page('#zinc&view=redox&pair=silver')
-    assert old.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '3' and 'Anode' in old.text_content('#info')
+    assert old.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '2' and 'Anode' in old.text_content('#info')
 
 
 def test_property_groups_stay_closed(open_page):

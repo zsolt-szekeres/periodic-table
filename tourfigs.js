@@ -883,6 +883,24 @@ function scratch(){
    note:tr(Z?'A scratch, with a drop of water on it. Zinc dissolves and gives its electrons to the iron; there the oxygen in the water takes them up. The iron stays intact.':'The same scratch in a tin coating. Now iron is the one that dissolves; its electrons go to the tin, where oxygen takes them up. The iron is eaten away under the scratch.'),
    alt:tr(Z?'Zinc coating with a scratch: Zn²⁺ goes into the water, the iron is intact.':'Tin coating with a scratch: Fe²⁺ goes into the water, a pit forms in the iron.')});
 }
+// ----- a galvanic cell. [anode, its ion, electrons], [cathode, its ion, electrons], volts from the potentials of the page
+let gcl='ZnCu';
+const GALV={ZnCu:[['Zn','Zn²⁺','2 ','#b9c0c9','#e3edf5'],['Cu','Cu²⁺','2 ','#c8703f','#5fb0ee'],1.10],CuAg:[['Cu','Cu²⁺','2 ','#c8703f','#5fb0ee'],['Ag','Ag⁺','','#e4e7ec','#e3edf5'],.46]};
+function gcell(){
+  const[a,c,v]=GALV[gcl],V=A.num(v.toFixed(2))+' V',half=(x,[s,ion,,m,liq])=>`<path d="M${x+2} 118H${x+128}V190a10 10 0 0 1 -10 10H${x+12}a10 10 0 0 1 -10 -10Z" fill="${liq}"/><path d="M${x} 100V190a12 12 0 0 0 12 12H${x+118}a12 12 0 0 0 12 -12V100" fill="none" stroke="var(--mute)" stroke-width="3"/>`;
+  const el=(x,[s,,,m])=>`<rect x="${x}" y="58" width="30" height="122" rx="3" fill="${m}" stroke="#0006"/><text x="${x+15}" y="80" text-anchor="middle" style="${wt};font-size:14px;fill:#111">${s}</text>`,io=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" style="${wt};font-size:13px;fill:#111">${t}</text>`,ar=(d,k)=>`<path d="${d}" fill="none" stroke="${k||'#111'}" stroke-width="2.2" marker-end="url(#${k?'gcE':'gcA'})"/>`;
+  const mk=(i,k)=>`<marker id="${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${k}"/></marker>`;
+  return out(`viewBox="0 0 354 252" aria-hidden="true" focusable="false"><defs>${mk('gcA','#111')}${mk('gcE','#3b82f6')}</defs>${half(10,a)}${half(214,c)}
+  <path d="M116 176V104a16 16 0 0 1 16 -16H222a16 16 0 0 1 16 16V176" fill="none" stroke="var(--mute)" stroke-width="18"/><path d="M116 176V104a16 16 0 0 1 16 -16H222a16 16 0 0 1 16 16V176" fill="none" stroke="#fdf3d8" stroke-width="14"/>
+  ${el(36,a)}${el(288,c)}<path d="M51 58V24H140M214 24H303V58" fill="none" stroke="var(--ink)" stroke-width="2.4"/><circle cx="177" cy="26" r="25" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><text x="177" y="31" text-anchor="middle" style="${wt};font-size:13.5px;fill:#111">${V}</text><path d="M140 24H152M202 24H214" stroke="var(--ink)" stroke-width="2.4"/>
+  ${ar('M66 38H128','#3b82f6')}${ar('M224 38H286','#3b82f6')}<text x="96" y="53" text-anchor="middle" class="k" style="${wt}">e⁻</text><text x="254" y="53" text-anchor="middle" class="k" style="${wt}">e⁻</text>
+  ${io(87,152,a[1])}${ar('M67 164H98')}${io(263,152,c[1])}${ar('M284 164H254'.replace('M284 164H254','M254 164H285'))}
+  <text x="177" y="93" text-anchor="middle" style="${wt};font-size:11.5px;fill:#111">${tr('salt bridge')}</text>
+  ${ttl(75,220,tr('anode')+' (−)',13)}${ttl(279,220,tr('cathode')+' (+)',13)}${sub(75,240,`${a[0]} → ${a[1]} + ${a[2]}e⁻`)}${sub(279,240,`${c[1]} + ${c[2]}e⁻ → ${c[0]}`)}`,
+  {opts:[['ZnCu',tr('zinc and copper'),'',gcl==='ZnCu'],['CuAg',tr('copper and silver'),'',gcl==='CuAg']],set:k=>{gcl=k},
+   note:tr(gcl==='ZnCu'?'Zinc has the lower potential, so it is the anode: it dissolves, and its electrons go through the wire to the copper, where copper ions take them up. Ions move through the salt bridge.':'Now copper has the lower potential, so copper is the anode and dissolves. The same metal can be either, depending on its partner.')+' '+tr('The voltage is the standard one.'),
+   alt:`${a[0]} | ${a[1]} || ${c[1]} | ${c[0]}, ${V}. ${tr('anode')}: ${a[0]}, ${tr('cathode')}: ${c[0]}.`});
+}
 // ----- the older Core tours on amounts, light, nuclei and the history of the table
 let mvo='cond',cus='Cu',hlf=0,dcy='a',avo='two',eka='Si';
 // one mole each: name, colour, volume in cm³ from molar mass and density of the page; the gas as an ideal gas at 20 °C and 1 atm
@@ -998,5 +1016,5 @@ function oldtable(){
    note:tr(O?'Thorium, protactinium and uranium stand under hafnium, tantalum and tungsten. Elements 93 to 96, not yet known, would follow under rhenium, osmium, iridium and platinum. Redrawn with today’s symbols and group numbers.':'The actinides have a row of their own under the lanthanides: americium stands under europium, curium under gadolinium. Heavier elements have taken the old places.'),
    alt:tr(O?'Part of the periodic table before 1940: Th under Hf, Pa under Ta, U under W, and empty places for 93 to 96 under Re, Os, Ir and Pt.':'The same part today: Rf, Db, Sg, Bh, Hs, Mt and Ds in those places, and a separate row from Ac to Lr under the lanthanides.')});
 }
-return{molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+return{gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

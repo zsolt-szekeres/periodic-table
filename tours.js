@@ -630,6 +630,117 @@ window.TOURS=[
   ]
  },
  {
+  "id": "activity",
+  "lv": 1,
+  "en": "Who gives, who takes: the activity series",
+  "hu": "Ki ad, ki kap: az aktivitási sor",
+  "pre": [
+   "Why do atoms join together?"
+  ],
+  "steps": [
+   {
+    "h": "#zinc&view=redox",
+    "en": "A strip of zinc stands in blue copper sulfate solution. Red-brown copper settles on it, and the blue fades.[1] Electrons have changed hands: each zinc atom gives two away and goes into the water as an ion. We write it Zn²⁺, because two electrons are missing. A copper ion, Cu²⁺, takes up the two and becomes a copper atom.[2]",
+    "hu": "Egy cinklemez kék réz-szulfát-oldatban áll. Vörösbarna réz válik ki rajta, és a kék szín elhalványul.[1] Elektronok cseréltek gazdát: minden cinkatom kettőt lead, és ionként a vízbe kerül. A jele Zn²⁺, mert két elektronja hiányzik. A rézion, a Cu²⁺ felveszi a két elektront, és rézatom lesz belőle.[2]",
+    "sec": "redox",
+    "fig": "zincstrip",
+    "src": [
+     "https://edu.rsc.org/download?ac=513971",
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
+   },
+   {
+    "h": "#copper&view=redox",
+    "en": "The other way round nothing happens: copper in zinc sulfate solution stays as it is. Comparing pairs like this lines the metals up by how easily they give electrons away: this is the activity series, shown in the panel. A metal can push those after it out of their dissolved salts, if it does not react with the water first.",
+    "hu": "Fordítva nem történik semmi: a réz a cink-szulfát oldatában változatlan marad. Hasonlítsd össze így páronként a fémeket, és sorba állíthatod őket aszerint, milyen könnyen adják le az elektronjaikat. Ez az aktivitási sor, a panel is mutatja. Egy fém kiszoríthatja az utána állókat az oldott sóikból, ha nem reagál előbb a vízzel.",
+    "sec": "redox"
+   },
+   {
+    "h": "#sodium&view=redox",
+    "en": "Hydrogen has a place in the series too, although it is not a metal. Potassium, calcium and sodium, at the beginning, react even with cold water, potassium and sodium violently.[1] Zinc and iron stand before hydrogen: in dilute hydrochloric acid they give off hydrogen gas. Copper, silver and gold stand after it, and this acid does not dissolve them.[2]",
+    "hu": "A hidrogénnek is van helye a sorban, pedig nem fém. A sor elején álló kálium, kalcium és nátrium már hideg vízzel is reagál, a kálium és a nátrium hevesen.[1] A cink és a vas a hidrogén előtt áll: híg sósavból hidrogéngázt fejleszt. A réz, az ezüst és az arany mögötte áll, ez a sav nem oldja őket.[2]",
+    "sec": "redox",
+    "src": [
+     "https://chemguide.co.uk/14to16/pt/group1.html",
+     "https://edu.rsc.org/practical/reactivity-of-metals-practical-videos-14-16-years/4012974.article"
+    ]
+   },
+   {
+    "h": "#aluminium&view=redox",
+    "en": "The series also hints at how hard it is to win a metal from its ore. Gold, at the end, is found as metal. Iron is won in the blast furnace with the help of carbon.[1] Aluminium holds oxygen so tightly that it takes a great deal of electricity instead.[2] People have worked iron since antiquity; aluminium was first made in 1825.",
+    "hu": "A sor arról is árulkodik, milyen nehéz egy fémet kinyerni az ércéből. A sor végén álló arany fémként is előfordul. A vasat nagyolvasztóban, szén segítségével nyerik ki.[1] Az alumínium olyan erősen köti az oxigént, hogy ahhoz rengeteg elektromos áram kell.[2] A vasat már az ókorban megmunkálták, alumíniumot viszont először csak 1825-ben állítottak elő.",
+    "sec": "redox",
+    "src": [
+     "https://chemguide.co.uk/inorganic/extraction/iron.html",
+     "https://chemguide.co.uk/inorganic/extraction/aluminium.html"
+    ]
+   },
+   {
+    "h": "#iron&view=redox",
+    "en": "Iron rusts in damp air. Galvanised iron is coated with zinc, which stands before iron. Where the coating is scratched and wet, zinc gives its electrons away first, and the iron stays intact.[1] Food cans are coated with tin, which stands after iron. A whole layer protects the can, but at a scratch the iron can rust even faster.[2]",
+    "hu": "A vas nedves levegőn rozsdásodik. A horganyzott vasat cink borítja, amely a vas előtt áll. Ahol a bevonat megsérül és nedves lesz, a cink adja le előbb az elektronjait, a vas pedig ép marad.[1] A konzervdobozt ón borítja, amely a vas után áll. Az ép réteg véd, de egy karcolásnál a vas még gyorsabban rozsdásodhat.[2]",
+    "sec": "redox",
+    "fig": "scratch",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
+     "https://www.princeton.edu/~maelabs/mae324/12/corro_30.htm"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Zinc stands in copper sulfate solution. Which of the two metals gives electrons away, and which one settles as metal?",
+     "hu": "Cink áll réz-szulfát-oldatban. A két fém közül melyik ad le elektront, és melyik válik ki fémként?"
+    },
+    "a": {
+     "en": "Zinc gives electrons away and dissolves; copper settles.",
+     "hu": "A cink ad le elektront, és feloldódik; a réz kiválik."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does zinc dissolve in dilute hydrochloric acid, and why does copper not?",
+     "hu": "Miért oldódik a cink híg sósavban, és miért nem oldódik a réz?"
+    },
+    "a": {
+     "en": "Zinc stands before hydrogen in the series and gives electrons to the hydrogen ions of the acid; copper stands after it.",
+     "hu": "A cink a hidrogén előtt áll a sorban, és elektront ad a sav hidrogénionjainak; a réz mögötte áll."
+    }
+   },
+   {
+    "q": {
+     "en": "Which of these release hydrogen from dilute hydrochloric acid: magnesium, iron, copper, silver?",
+     "hu": "Melyek fejlesztenek hidrogént híg sósavból: magnézium, vas, réz, ezüst?"
+    },
+    "a": {
+     "en": "Magnesium and iron: they stand before hydrogen.",
+     "hu": "A magnézium és a vas: ők a hidrogén előtt állnak."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is gold found as metal, while iron and aluminium are not mined as metal?",
+     "hu": "Miért fordul elő az arany fémként, miközben a vasat és az alumíniumot ércből kell kinyerni?"
+    },
+    "a": {
+     "en": "Gold stands at the end of the series: it hardly gives its electrons away, so it seldom forms compounds in nature.",
+     "hu": "Az arany a sor végén áll: alig adja le az elektronjait, ezért a természetben ritkán alkot vegyületet."
+    }
+   },
+   {
+    "q": {
+     "en": "Does a scratched tin coating protect iron? And a scratched zinc coating?",
+     "hu": "Megvédi-e a vasat a megkarcolt ónbevonat? És a megkarcolt cinkbevonat?"
+    },
+    "a": {
+     "en": "Zinc does: it stands before iron and gives up its electrons in its place. Tin does not: it stands after iron, so at a scratch the iron corrodes where it meets air and moisture.",
+     "hu": "A cink igen: a vas előtt áll, és helyette adja le az elektronjait. Az ón nem: a vas után áll, így a karcolásnál, ahol levegő és nedvesség éri, a vas korrodál."
+    }
+   }
+  ]
+ },
+ {
   "id": "metals",
   "lv": 1,
   "en": "Metals and nonmetals",
@@ -2411,73 +2522,71 @@ window.TOURS=[
   ]
  },
  {
-  "id": "activity",
+  "id": "redox",
   "lv": 2,
-  "th": "Reactions",
-  "en": "Who gives, who takes: the activity series",
-  "hu": "Ki ad, ki kap: az aktivitási sor",
+  "en": "Redox potentials and the galvanic cell",
+  "hu": "Redoxpotenciál és galvánelem",
   "pre": [
-   "Ions: atoms with a charge"
+   "Ions: atoms with a charge",
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
     "h": "#zinc&view=redox&level=core",
-    "en": "Put a strip of zinc into blue copper(II) sulfate solution, and red-brown copper settles on it while the blue fades.[1] Electrons have changed hands: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. Copper ions take them up: this is reduction.[2] One never happens without the other; together they are a redox reaction.",
-    "hu": "Tegyél egy cinklemezt kék réz(II)-szulfát-oldatba: vörösbarna réz válik ki rajta, és a kék szín elhalványul.[1] Elektronok cseréltek gazdát: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézionok felveszik őket: ez a redukció.[2] Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció.",
+    "en": "Zinc in copper(II) sulfate solution, now as an equation: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. The copper ion takes them up: this is reduction.[1] One never happens without the other; together they are a redox reaction. Zinc, which gives the electrons, is the reducing agent; the copper ion, which takes them, is the oxidising agent.[1]",
+    "hu": "Cink a réz(II)-szulfát oldatában, most már egyenlettel: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézion felveszi őket: ez a redukció.[1] Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció. A cink, amely az elektronokat adja, a redukálószer; a rézion, amely felveszi őket, az oxidálószer.[1]",
     "sec": "redox",
     "src": [
-     "https://edu.rsc.org/download?ac=513971",
      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
+   },
+   {
+    "h": "#zinc&view=redox&level=core&pair=copper",
+    "en": "In the zinc and copper reaction the electrons jump straight across. Separate the two halves, and they have to take a wire: this is a galvanic cell. Every battery works on this principle. Zinc dips into a zinc salt solution, copper into a copper salt solution, and a salt bridge, a tube soaked with salt solution, lets ions through so that no charge builds up.[1] At the anode zinc is oxidised, at the cathode copper ions are reduced.[1] The panel builds the cell: 1.10 V.",
+    "hu": "A cink és a réz reakciójában az elektronok közvetlenül ugranak át. Ha szétválasztjuk a két felet, dróton kell menniük: ez a galvánelem. Ezen az elven működik minden elem és akkumulátor. A cink egy cinksó, a réz egy rézsó oldatába merül, és egy sóhíd, sóoldattal átitatott cső engedi át az ionokat, hogy ne halmozódjon fel töltés.[1] Az anódon a cink oxidálódik, a katódon a rézionok redukálódnak.[1] A panel összerakja a cellát: 1,10 V.",
+    "sec": "redox",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
     ],
-    "fig": "zincstrip"
+    "fig": "gcell"
    },
    {
-    "h": "#copper&view=redox&level=core",
-    "en": "The reverse does not happen: copper stays unchanged in zinc sulfate. Compare the metals in pairs like this, and you can line them up. This is the activity series, shown in the panel: potassium, calcium, sodium, magnesium, aluminium, zinc, iron … copper, silver, gold. A metal gives electrons to the ions of those standing after it and so pushes them out of their dissolved salts, as long as it does not react with the water first. Potassium, calcium and sodium do.",
-    "hu": "Fordítva nem megy: a réz a cink-szulfát oldatában változatlan marad. Hasonlítsd össze így páronként a fémeket, és sorba állíthatod őket. Ez az aktivitási sor, a panel is mutatja: kálium, kalcium, nátrium, magnézium, alumínium, cink, vas … réz, ezüst, arany. A fém elektront ad az utána állók ionjainak, és így kiszorítja őket az oldott sóikból, hacsak nem reagál előbb a vízzel. A kálium, a kalcium és a nátrium ilyen.",
-    "sec": "redox"
-   },
-   {
-    "h": "#sodium&view=redox&level=core",
-    "en": "Hydrogen has a place in the series too, because the H⁺ ions of water and acids can also take electrons. Potassium, calcium and sodium react even with cold water, sodium and potassium violently.[1] Zinc and iron, before hydrogen, release hydrogen gas from dilute hydrochloric acid; lead hardly does, because a poorly soluble layer soon covers it. Copper, silver and gold stand after hydrogen, and hydrochloric acid does not dissolve them.[2]",
-    "hu": "A hidrogénnek is van helye a sorban, mert a víz és a savak H⁺-ionjai is felvehetnek elektront. A kálium, a kalcium és a nátrium már hideg vízzel is reagál, a nátrium és a kálium hevesen.[1] A hidrogén előtt álló cink és vas híg sósavból hidrogéngázt fejleszt; az ólom alig, mert hamar rosszul oldódó réteg vonja be. A réz, az ezüst és az arany a hidrogén után áll, a sósav nem oldja őket.[2]",
-    "sec": "redox",
+    "h": "#view=redox&level=core",
+    "en": "The standard redox potential, E°, measures in volts how eagerly an element and its ion trade electrons in water, compared with hydrogen at 0 V.[1] Very negative means the metal gives electrons away easily, a strong reducing agent, like lithium at −3.04 V. Very positive means the substance grabs electrons, a strong oxidising agent, like fluorine at +2.87 V.[1]",
+    "hu": "A standard redoxpotenciál, az E° voltban méri, mennyire szívesen cserél elektront egy elem és az ionja vízben, a 0 V-os hidrogénhez képest.[1] Erősen negatív érték: a fém könnyen leadja az elektronjait, erős redukálószer, mint a −3,04 V-os lítium. Erősen pozitív érték: az anyag elragadja az elektronokat, erős oxidálószer, mint a +2,87 V-os fluor.[1]",
     "src": [
-     "https://chemguide.co.uk/14to16/pt/group1.html",
-     "https://edu.rsc.org/practical/reactivity-of-metals-practical-videos-14-16-years/4012974.article"
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
     ]
    },
    {
-    "h": "#aluminium&view=redox&level=core",
-    "en": "The series is a rough guide to how hard it is to win a metal from its ore. Gold, at the end, is found as metal. Iron is made in the blast furnace, where carbon monoxide made from coke takes the oxygen away from the ore.[1] Aluminium holds oxygen so tightly that this does not pay: it is made with electricity from molten material, which takes a great deal of energy.[2] In the air a thin, tough oxide skin protects aluminium.[3]",
-    "hu": "A sor durva támpontot ad arról is, milyen nehéz egy fémet kinyerni az ércéből. A sor végén álló arany fémként is előfordul. A vasat nagyolvasztóban állítják elő, ahol a kokszból képződő szén-monoxid vonja el az érc oxigénjét.[1] Az alumínium olyan erősen köti az oxigént, hogy ez nála nem kifizetődő: olvadékból, elektromos árammal gyártják, ami nagyon sok energiát igényel.[2] Levegőn vékony, ellenálló oxidréteg védi az alumíniumot.[3]",
+    "h": "#silver&view=redox&level=core&pair=copper",
+    "en": "The standard voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V.[1] Here silver, with the higher potential, is the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar.[1] In other solutions the voltage is somewhat different.",
+    "hu": "Egy cella standard feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V.[1] Itt a nagyobb potenciálú ezüst a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent.[1] Más töménységnél a feszültség is kicsit más.",
     "sec": "redox",
     "src": [
-     "https://chemguide.co.uk/inorganic/extraction/iron.html",
-     "https://chemguide.co.uk/inorganic/extraction/aluminium.html",
-     "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/18%3A_Representative_Metals_Metalloids_and_Nonmetals/18.02%3A_Periodicity"
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
     ]
    },
    {
-    "h": "#iron&view=redox&level=core",
-    "en": "A coating can protect iron in two ways. Galvanised iron is coated with zinc. Zinc stands before iron, so where the coating is scratched and wet, zinc gives up its electrons first and the iron stays intact: the zinc sacrifices itself.[1] Food cans are coated with tin. Tin stands after iron: a whole layer shields the iron, but at a scratch the iron is the one that gives up electrons, and it can rust even faster.[2]",
-    "hu": "Egy bevonat kétféleképpen védheti a vasat. A horganyzott vasat cink borítja. A cink a vas előtt áll, ezért ahol a bevonat megsérül és nedves lesz, a cink adja le előbb az elektronjait, a vas ép marad: a cink feláldozza magát.[1] A konzervdobozt ón borítja. Az ón a vas után áll: az ép réteg véd, de egy karcolásnál a vas adja le az elektronokat, és még gyorsabban rozsdásodhat.[2]",
+    "h": "#iron&view=redox&level=core&pair=zinc",
+    "en": "Back to rusting iron, now with numbers. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V),[1] so in a scratched zinc coating zinc is the anode and dissolves, while the iron is protected.[2] Tin's (−0.14 V) is higher, so at a scratch in a tin can iron is the anode and rusts.[3] The cell builder in the panel pairs iron with zinc; choose tin instead, and see the roles change.",
+    "hu": "Vissza a rozsdásodó vashoz, most már számokkal. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V),[1] ezért a megkarcolt cinkbevonatban a cink az anód, az oldódik, a vas pedig védve marad.[2] Az óné (−0,14 V) nagyobb, ezért a megkarcolt konzervdobozon a vas az anód, és rozsdásodik.[3] A panel galvánelem-építője a vasat a cinkkel párosítja; válaszd helyette az ónt, és nézd meg, hogyan cserélődnek a szerepek.",
     "sec": "redox",
     "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials",
      "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
      "https://www.princeton.edu/~maelabs/mae324/12/corro_30.htm"
-    ],
-    "fig": "scratch"
+    ]
    },
    {
     "h": "#chlorine&view=redox&level=core",
-    "en": "The halogens make a series of their own, for taking electrons: fluorine, chlorine, bromine, iodine. A halogen higher up pushes the lower ones out of their salts. Chlorine water turns potassium bromide solution yellow-brown with bromine: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.[1] From potassium iodide it frees iodine, which turns starch blue-black. The reverse does not happen. Chlorine and bromine are poisonous.",
-    "hu": "A halogének saját sort alkotnak, az elektronfelvétel szerint: fluor, klór, bróm, jód. A feljebb álló halogén kiszorítja az alatta lévőket a sóikból. A klóros víz sárgásbarnára színezi a kálium-bromid oldatát, mert bróm szabadul fel: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.[1] Kálium-jodidból jódot tesz szabaddá, amely a keményítőt kékesfeketére festi. Fordítva ez nem történik meg. A klór és a bróm mérgező.",
+    "en": "Nonmetals have potentials too. The halogens take electrons: the tiles show +1.36 V for chlorine, +1.07 V for bromine and +0.54 V for iodine. The higher the value, the more strongly the element takes them, so each halogen pushes those with a lower value out of their salts. Chlorine water turns potassium bromide solution yellow-brown with bromine: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.[1] The reverse does not happen. Chlorine and bromine are poisonous.",
+    "hu": "A nemfémeknek is van potenciáljuk. A halogének elektront vesznek fel: a csempéken a klóré +1,36 V, a brómé +1,07 V, a jódé +0,54 V. Minél nagyobb az érték, annál erősebben veszi el az elem az elektront, ezért mindegyik halogén kiszorítja a kisebb értékűeket a sóikból. A klóros víz sárgásbarnára színezi a kálium-bromid oldatát, mert bróm szabadul fel: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.[1] Fordítva ez nem történik meg. A klór és a bróm mérgező.",
     "sec": "redox",
+    "fig": "displace",
     "src": [
      "https://edu.rsc.org/experiments/halogens-in-aqueous-solution-and-their-displacement-reactions/733.article"
-    ],
-    "fig": "displace"
+    ]
    }
   ],
   "qs": [
@@ -2493,32 +2602,32 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "Why does zinc dissolve in hydrochloric acid but copper does not?",
-     "hu": "Miért oldódik a cink sósavban, a réz pedig miért nem?"
+     "en": "What is the standard voltage of a cell made of zinc (−0.76 V) and silver (+0.80 V)?",
+     "hu": "Mekkora a cinkből (−0,76 V) és ezüstből (+0,80 V) álló cella standard feszültsége?"
     },
     "a": {
-     "en": "Zinc stands before hydrogen in the series and gives its electrons to the H⁺ ions; copper stands after it and does not.",
-     "hu": "A cink a hidrogén előtt áll a sorban, és átadja az elektronjait a H⁺-ionoknak; a réz mögötte áll, ezért nem."
+     "en": "0.80 V − (−0.76 V) = 1.56 V; zinc is the anode.",
+     "hu": "0,80 V − (−0,76 V) = 1,56 V; a cink az anód."
     }
    },
    {
     "q": {
-     "en": "Which of these release hydrogen from dilute hydrochloric acid: magnesium, iron, copper, silver?",
-     "hu": "Melyek fejlesztenek hidrogént híg sósavból: magnézium, vas, réz, ezüst?"
+     "en": "What is the salt bridge for?",
+     "hu": "Mire való a sóhíd?"
     },
     "a": {
-     "en": "Magnesium and iron: they stand before hydrogen.",
-     "hu": "A magnézium és a vas: ők a hidrogén előtt állnak."
+     "en": "It lets ions move between the two solutions, so that no charge builds up and the current can go on flowing.",
+     "hu": "Átengedi az ionokat a két oldat között, így nem halmozódik fel töltés, és tovább folyhat az áram."
     }
    },
    {
     "q": {
-     "en": "Why is aluminium not made in a blast furnace, like iron?",
-     "hu": "Miért nem nagyolvasztóban állítják elő az alumíniumot, mint a vasat?"
+     "en": "Which element is the strongest oxidising agent?",
+     "hu": "Melyik elem a legerősebb oxidálószer?"
     },
     "a": {
-     "en": "Aluminium oxide is so stable that carbon cannot reduce it economically in an ordinary furnace. Aluminium is made by electrolysis of alumina dissolved in molten cryolite.",
-     "hu": "Az alumínium-oxid olyan stabil, hogy közönséges kohóban szénnel nem lehet gazdaságosan redukálni. Az alumíniumot olvadt kriolitban oldott timföld elektrolízisével állítják elő."
+     "en": "Fluorine, at +2.87 V: it takes electrons from almost anything.",
+     "hu": "A fluor, +2,87 V-tal: szinte bármitől elveszi az elektronokat."
     }
    },
    {
@@ -2530,18 +2639,9 @@ window.TOURS=[
      "en": "Bromine frees iodine, because it stands above it in the group; iodine cannot free bromine.",
      "hu": "A bróm kiszorítja a jódot, mert fölötte áll a csoportban; a jód a brómot nem."
     }
-   },
-   {
-    "q": {
-     "en": "Does a scratched tin coating protect iron? And a scratched zinc coating?",
-     "hu": "Megvédi-e a vasat a megkarcolt ónbevonat? És a megkarcolt cinkbevonat?"
-    },
-    "a": {
-     "en": "Zinc does: it stands before iron and gives up its electrons in its place. Tin does not: it stands after iron, so at a scratch the iron corrodes where it meets air and moisture.",
-     "hu": "A cink igen: a vas előtt áll, és helyette adja le az elektronjait. Az ón nem: a vas után áll, így a karcolásnál, ahol levegő és nedvesség éri, a vas korrodál."
-    }
    }
-  ]
+  ],
+  "th": "Reactions"
  },
  {
   "id": "whyreact",
@@ -5953,41 +6053,14 @@ window.TOURS=[
   ]
  },
  {
-  "id": "redox",
+  "id": "potential",
   "lv": 3,
-  "en": "Redox potentials and the galvanic cell",
-  "hu": "Redoxpotenciál és galvánelem",
+  "en": "What does a redox potential depend on?",
+  "hu": "Mitől függ a redoxpotenciál?",
   "pre": [
-   "Chemical bonds",
-   "Who gives, who takes: the activity series"
+   "Redox potentials and the galvanic cell"
   ],
   "steps": [
-   {
-    "h": "#zinc&view=redox&level=higher&pair=copper",
-    "en": "In the zinc and copper reaction the electrons jump straight across. Separate the two halves, and they have to take a wire: this is a galvanic cell. Every battery works on this principle. Zinc dips into a zinc salt solution, copper into a copper salt solution, and a salt bridge, a tube soaked with salt solution, lets ions through so that no charge builds up.[1] At the anode zinc is oxidised, at the cathode copper ions are reduced.[1] The panel builds the cell: 1.10 V.",
-    "hu": "A cink és a réz reakciójában az elektronok közvetlenül ugranak át. Ha szétválasztjuk a két felet, dróton kell menniük: ez a galvánelem. Ezen az elven működik minden elem és akkumulátor. A cink egy cinksó, a réz egy rézsó oldatába merül, és egy sóhíd, sóoldattal átitatott cső engedi át az ionokat, hogy ne halmozódjon fel töltés.[1] Az anódon a cink oxidálódik, a katódon a rézionok redukálódnak.[1] A panel összerakja a cellát: 1,10 V.",
-    "sec": "redox",
-    "src": [
-     "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
-    ]
-   },
-   {
-    "h": "#view=redox&level=higher",
-    "en": "The standard redox potential, E°, measures in volts how eagerly an element and its ion trade electrons in water, compared with hydrogen at 0 V.[1] Very negative means the metal gives electrons away easily, a strong reducing agent, like lithium at −3.04 V. Very positive means the substance grabs electrons, a strong oxidising agent, like fluorine at +2.87 V.[1]",
-    "hu": "A standard redoxpotenciál, az E° voltban méri, mennyire szívesen cserél elektront egy elem és az ionja vízben, a 0 V-os hidrogénhez képest.[1] Erősen negatív érték: a fém könnyen leadja az elektronjait, erős redukálószer, mint a −3,04 V-os lítium. Erősen pozitív érték: az anyag elragadja az elektronokat, erős oxidálószer, mint a +2,87 V-os fluor.[1]",
-    "src": [
-     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
-    ]
-   },
-   {
-    "h": "#silver&view=redox&level=higher&pair=copper",
-    "en": "The standard voltage of a cell is the difference of the two potentials, cathode minus anode. For silver and copper: +0.80 V − (+0.34 V) = 0.46 V.[1] Here silver, with the higher potential, is the cathode. The potentials are not multiplied by the numbers in the equation, although silver takes one electron and copper gives two. “Standard” means 25 °C, 1 mol/dm³ solutions and gases at 1 bar.[1] In other solutions the potentials shift, and the half that is higher under the actual conditions is the cathode.",
-    "hu": "Egy cella standard feszültsége a két potenciál különbsége: katód mínusz anód. Az ezüst és a réz esetén +0,80 V − (+0,34 V) = 0,46 V.[1] Itt a nagyobb potenciálú ezüst a katód. A potenciálokat nem szorozzuk az egyenlet együtthatóival, pedig az ezüstion egy elektront vesz fel, a réz kettőt ad le. A „standard” 25 °C-ot, 1 mol/dm³-es oldatokat és 1 bar nyomású gázokat jelent.[1] Más töménységnél a potenciálok eltolódnak, és az a fél a katód, amelyiké a tényleges körülmények között nagyobb.",
-    "sec": "redox",
-    "src": [
-     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
-    ]
-   },
    {
     "h": "#view=scat&level=higher&question=3",
     "en": "The two scales rank the elements almost alike, although one is about bonds and the other about reactions in water. Metals on the left pull weakly and give electrons easily; nonmetals on the right pull hard and take them. A dot also depends on the reaction chosen: iron stands here with Fe²⁺/Fe, −0.44 V, while Fe³⁺/Fe²⁺ would put it at +0.77 V.[1]",
@@ -6006,14 +6079,31 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#iron&view=redox&level=higher&pair=zinc",
-    "en": "Back to rusting iron, now with numbers. Zinc's E° (−0.76 V) is lower than iron's (−0.44 V),[1] so in a scratched zinc coating zinc is the anode and dissolves, while the iron is protected.[2] Tin's (−0.14 V) is higher, so at a scratch in a tin can iron is the anode and rusts.[3] The cell builder in the panel pairs iron with zinc; choose tin instead, and see the roles change.",
-    "hu": "Vissza a rozsdásodó vashoz, most már számokkal. A cink E°-je (−0,76 V) kisebb a vasénál (−0,44 V),[1] ezért a megkarcolt cinkbevonatban a cink az anód, az oldódik, a vas pedig védve marad.[2] Az óné (−0,14 V) nagyobb, ezért a megkarcolt konzervdobozon a vas az anód, és rozsdásodik.[3] A panel galvánelem-építője a vasat a cinkkel párosítja; válaszd helyette az ónt, és nézd meg, hogyan cserélődnek a szerepek.",
+    "h": "#copper&view=redox&level=higher&pair=zinc",
+    "en": "E° holds for solutions of 1 mol/dm³. In a more dilute solution a metal's potential is lower: at 25 °C each tenfold dilution takes off 0.0592 V divided by the number of electrons. This is what the Nernst equation says.[1] For Cu²⁺, with two electrons, that is about 0.03 V: +0.34 V falls to +0.31 V at 0.1 mol/dm³. So even two strips of the same metal give a small voltage if their solutions differ: this is a concentration cell.[1]",
+    "hu": "Az E° 1 mol/dm³-es oldatra érvényes. Hígabb oldatban a fém potenciálja kisebb: 25 °C-on minden tízszeres hígítás 0,0592 V-ot von le, osztva az elektronok számával. Ezt mondja ki a Nernst-egyenlet.[1] A két elektront felvevő Cu²⁺-nál ez nagyjából 0,03 V: a +0,34 V 0,1 mol/dm³-nél +0,31 V-ra csökken. Ezért két azonos fémlemez is ad egy kis feszültséget, ha az oldatuk töménysége eltér: ez a koncentrációs elem.[1]",
     "sec": "redox",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials",
-     "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
-     "https://www.princeton.edu/~maelabs/mae324/12/corro_30.htm"
+     "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=redox&level=higher",
+    "en": "Where H⁺ ions take part, the pH counts too. The potential of hydrogen is 0 V only at pH 0. Each step of the pH lowers it by 0.0592 V,[1] so in neutral water it is −0.41 V. Iron, at −0.44 V, is then hardly below it. In damp air another partner does the work: oxygen dissolved in the water. Its potential, +1.23 V at pH 0,[2] falls in the same way, but at pH 7 it is still +0.82 V, far above that of iron.",
+    "hu": "Ahol H⁺-ionok is részt vesznek, a pH is számít. A hidrogén potenciálja csak 0-s pH-n 0 V. A pH minden egysége 0,0592 V-tal csökkenti,[1] ezért semleges vízben −0,41 V. A −0,44 V-os vas ekkor már alig van alatta. Nedves levegőn egy másik partner végzi a munkát: a vízben oldott oxigén. A potenciálja 0-s pH-n +1,23 V,[2] ez ugyanúgy csökken, de 7-es pH-n még mindig +0,82 V, messze a vasé fölött.",
+    "sec": "redox",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+     "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
+    ]
+   },
+   {
+    "h": "#aluminium&view=redox&level=higher",
+    "en": "What the potential does not tell: how fast a reaction goes. With −1.66 V, aluminium should give off hydrogen from water. Yet a window frame lasts for decades, because a thin, tough oxide layer keeps water and air away from the metal.[1] E° says which way a reaction can go under standard conditions; whether anything is seen of it depends on the surface and on the speed too.",
+    "hu": "Amit a potenciál nem árul el: milyen gyors a reakció. A −1,66 V-os alumíniumnak hidrogént kellene fejlesztenie a vízből. Egy ablakkeret mégis évtizedekig megmarad, mert vékony, ellenálló oxidréteg tartja távol a fémtől a vizet és a levegőt.[1] Az E° azt mondja meg, merre mehet végbe egy reakció standard körülmények között; hogy látszik-e belőle valami, az a felületen és a sebességen is múlik.",
+    "sec": "redox",
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/18%3A_Representative_Metals_Metalloids_and_Nonmetals/18.02%3A_Periodicity"
     ]
    }
   ],
@@ -6030,32 +6120,32 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "Which element is the strongest oxidising agent?",
-     "hu": "Melyik elem a legerősebb oxidálószer?"
+     "en": "A copper strip stands in 0.01 mol/dm³ copper sulfate solution. Is its potential higher or lower than +0.34 V, and by about how much?",
+     "hu": "Egy rézlemez 0,01 mol/dm³-es réz-szulfát-oldatban áll. Nagyobb vagy kisebb a potenciálja +0,34 V-nál, és nagyjából mennyivel?"
     },
     "a": {
-     "en": "Fluorine, at +2.87 V: it takes electrons from almost anything.",
-     "hu": "A fluor, +2,87 V-tal: szinte bármitől elveszi az elektronokat."
+     "en": "Lower by about 0.06 V: two tenfold dilutions, each worth 0.0592 V ÷ 2.",
+     "hu": "Nagyjából 0,06 V-tal kisebb: két tízszeres hígítás, mindegyik 0,0592 V ÷ 2."
     }
    },
    {
     "q": {
-     "en": "What is the standard voltage of a cell made of zinc (−0.76 V) and silver (+0.80 V)?",
-     "hu": "Mekkora a cinkből (−0,76 V) és ezüstből (+0,80 V) álló cella standard feszültsége?"
+     "en": "Can two copper strips give a voltage?",
+     "hu": "Adhat-e feszültséget két rézlemez?"
     },
     "a": {
-     "en": "0.80 V − (−0.76 V) = 1.56 V; zinc is the anode.",
-     "hu": "0,80 V − (−0,76 V) = 1,56 V; a cink az anód."
+     "en": "Yes, if they stand in copper salt solutions of different concentration: this is a concentration cell.",
+     "hu": "Igen, ha különböző töménységű rézsóoldatban állnak: ez a koncentrációs elem."
     }
    },
    {
     "q": {
-     "en": "What is the salt bridge for?",
-     "hu": "Mire való a sóhíd?"
+     "en": "Why does an aluminium window frame last, although E° is −1.66 V?",
+     "hu": "Miért marad meg az alumínium ablakkeret, pedig az E° −1,66 V?"
     },
     "a": {
-     "en": "It lets ions move between the two solutions, so that no charge builds up and the current can go on flowing.",
-     "hu": "Átengedi az ionokat a két oldat között, így nem halmozódik fel töltés, és tovább folyhat az áram."
+     "en": "An oxide layer covers the metal. E° tells what is possible, not how fast it goes.",
+     "hu": "Oxidréteg borítja a fémet. Az E° azt mondja meg, mi lehetséges, nem azt, hogy milyen gyorsan."
     }
    }
   ]
