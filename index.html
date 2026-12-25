@@ -108,7 +108,7 @@ body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj head
  .tile,.chip,#key *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile{box-shadow:inset 0 0 0 1px #0003}.tile .v{display:block}
  body.prBlank .tile *,body.prMono .tile *{text-shadow:none!important;color:#000!important}body.prBlank .tile,body.prMono .tile{background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 1px #000!important}
  body.prBlank .tile img,body.prMono .tile img{display:none!important}body.prMono .chip{background:#fff!important;color:#000;box-shadow:inset 0 0 0 1px #000}
- body.prBlank #key{display:none}body.prCard .wrap,body.prCard #prT{display:none!important}body.prCard #prC{display:block}body.prNoS .tile .s,body.prNoV .tile .v,body.prNoZ .tile .z{visibility:hidden}}
+ body.prBlank #key,body.prBlank #smp{display:none}body.prBlank #key{margin-left:0}body.prMono .smt{background:#fff!important;color:#000!important;text-shadow:none!important;box-shadow:inset 0 0 0 1px #000!important}body.prNoS .smt .s,body.prNoV .smt .v,body.prNoZ .smt .z,body.prNoS .sml .ls,body.prNoV .sml .lv,body.prNoZ .sml .lz{visibility:hidden}.smt{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.prCard .wrap,body.prCard #prT{display:none!important}body.prCard #prC{display:block}body.prNoS .tile .s,body.prNoV .tile .v,body.prNoZ .tile .z{visibility:hidden}}
 .ql{margin:6px 0 0;font-weight:600}.ql a{text-decoration:none}.ql a:hover{text-decoration:underline}.bigl{font-size:40px;font-weight:800;display:inline-block}.lwms{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.lwm{margin:0;text-align:center}.lwm svg{width:var(--w);height:var(--w);display:block;margin:auto}.lwms .bigl{align-self:center;margin-right:6px}.lwm text{font:700 16px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.lwm path{stroke:var(--ink);stroke-width:2}.lwm circle{fill:var(--ink)}.lwm figcaption{font-weight:600}.lwm small{display:block;font-weight:400;color:var(--mute);font-size:12px}.tile .v{font-size:clamp(10px,22cqi,12px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:28px){.tile .v{display:none}.tile{justify-content:center;gap:2px}}
 .tile.dim{opacity:.18}
@@ -127,6 +127,12 @@ body.touring .tile.sel{outline:4px solid #15803d;outline-offset:2px;box-shadow:0
 #key2{grid-column:2/-1;grid-row:12;padding:10px 4px 2px;display:grid;gap:8px;max-width:760px}#key2:empty{display:none}
 @media(max-width:700px){#key2{position:sticky;left:0;justify-self:start;width:calc(100vw - 2*max(16px,3vw) - 20px)}}
 .note{margin:0;color:var(--mute);font-size:13px}
+#smp{grid-column:4/14;grid-row:2/5;justify-self:start;align-self:center;display:grid;grid-template-columns:88px 72px;gap:4px;pointer-events:none}#smp[hidden]{display:none}#pt.smon:not(.smlow) #key{margin-left:168px}
+.sml{position:relative;font-size:11px;line-height:1.1;color:var(--mute)}.sml span{position:absolute;right:0;max-width:100%;text-align:right;text-wrap:balance}.sml .lz{top:5px}.sml .ls{top:46%;transform:translateY(-50%)}.sml .lv{bottom:5px}
+.smt:not(:has(.v)){justify-content:flex-start;gap:9px}.smt{position:relative;height:88px;border-radius:8px;padding:5px 6px;color:var(--tink);container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 0 0 1px #0000001a}.smt .z{font-size:13px;line-height:1;font-weight:500}.smt .s{font-size:27px;font-weight:800;line-height:1;letter-spacing:-.02em}.smt .v{font-size:max(8px,min(13px,calc(168cqi / var(--n,7))))!important;line-height:1.1;white-space:nowrap;letter-spacing:-.03em}.smt .v:empty{display:none}
+.smt .s.lw{position:relative;align-self:flex-start;padding:.2em .26em;margin:-.1em 0 -.12em .05em;font-size:23px}.smt.lt{color:#fff;text-shadow:0 1px 2px #000a}.smt.gas{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.smt.gas span{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
+#pt.smlow #smp{align-self:start;margin-top:8px}@media(max-width:700px){#smp{position:sticky;left:0}}
+#key.tight{gap:5px;padding-top:0;padding-bottom:0}#key.tight h2{font-size:15px}#key.tight .chip{min-height:24px;padding:2px 8px;font-size:12px}#key.tight .chips{gap:4px}#key.tight .note{font-size:12px;line-height:1.3}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{border:0;border-radius:999px;padding:4px 10px;min-height:30px;font:500 13px Figtree,sans-serif;color:var(--tink);cursor:pointer}
 .chip[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
@@ -408,7 +414,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=bcd795c5"></script>
+<script src="hu.js?v=c8b339c9"></script>
 <script src="about.js?v=50ed7eee"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -665,11 +671,11 @@ const PH=window.PHOTOS||{},ALLO=window.ALLOTROPES||{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 pt.innerHTML=E.map(e=>`<button class="tile" data-z="${e.z}" style="grid-column:${e.x+1};grid-row:${e.y+1}" tabindex="-1"><span class="z">${e.z}</span><span class="s">${e.s}</span><span class="v"></span></button>`).join('')
- +`<div class="ph" style="grid-column:4;grid-row:7">57–71</div><div class="ph" style="grid-column:4;grid-row:8">89–103</div><div id="key"></div><div id="key2"></div>`
+ +`<div class="ph" style="grid-column:4;grid-row:7">57–71</div><div class="ph" style="grid-column:4;grid-row:8">89–103</div><div id="key"></div><div id="smp" role="img" hidden></div><div id="key2"></div>`
  +[...Array(18)].map((_,i)=>`<span class="ax" data-g="${i+1}" style="grid-column:${i+2};grid-row:1" aria-hidden="true">${i+1}<span class="rn">${['I.A','II.A','III.B','IV.B','V.B','VI.B','VII.B','VIII.B','VIII.B','VIII.B','I.B','II.B','III.A','IV.A','V.A','VI.A','VII.A','VIII.A'][i]}</span></span>`).join('')
  +[1,2,3,4,5,6,7,9,10].map(y=>`<span class="ax" data-p="${y}" style="grid-column:1;grid-row:${y+1}" aria-hidden="true">${y>7?y-3:y}</span>`).join('');
 const tiles=[...pt.querySelectorAll('.tile')];
-const key=$('key'),key2=$('key2');
+const key=$('key'),key2=$('key2'),smp=$('smp'),narrow=matchMedia('(max-width:700px)');
 // Three levels of detail. Each view has a lowest level; the panel's sections follow the same steps.
 // four levels, each building on the one before: 1 starter (no chemistry needed), 2 core, 3 advanced, 4 expert
 const LEVELS=['starter','core','higher','expert'],OLDLV={beginner:1,intermediate:3,advanced:4,university:4},MINLV={price:3,aq:2,nuc:3,oxa:2,scat:2,bond:2,sim:3,lat:3,rad:2,vol:2,met:3,ion:2,vdw:3,ox:2,redox:2,ie:2,ea:3,eta:4,cp:3,lewis:2,ltype:2,tc:2,iso:2,hl:2,spin:3,blk:2,exc:4,rel:4,pol:4};
@@ -1092,7 +1098,7 @@ function paint(){
     t.classList.toggle('dim',!!(!hit||(mode==='cat'&&catF&&e.cat!==catF)||(M.dim&&M.dim(e))||(figG&&figG.v.includes(mode)&&!(mode==='cat'&&catF)&&!figG.s.includes(e.s))));
     t.classList.toggle('sel',e.z===sel);
   });
-  trendDraw();AN.draw(mode);sync();requestAnimationFrame(fitNames);
+  trendDraw();AN.draw(mode);drawSmp();sync();requestAnimationFrame(fitNames);
 }
 // a name that is still too wide for its tile (another font, a narrow window) is shrunk a little more
 function fitNames(){const vs=tiles.map(t=>t.querySelector('.v'));vs.forEach(v=>v.style.fontSize='');const w=vs.map(v=>[v.scrollWidth,v.clientWidth]);vs.forEach((v,i)=>{const[a,b]=w[i];if(b&&a>b+1){const f=parseFloat(getComputedStyle(v).fontSize);v.style.fontSize=Math.max(6.5,f*b/a-.2).toFixed(2)+'px'}})}
@@ -1196,7 +1202,7 @@ function applyShape(){
   pt.querySelectorAll('.sfh').forEach(h=>h.remove());
   if(sh)pt.insertAdjacentHTML('beforeend',['I','II','III','IV','V','VI','VII','VIII'].map((r,i)=>`<span class="ax sfh" aria-hidden="true" style="grid-column:${i+2}${i===7?'/span 3':''};grid-row:1">${r}</span>`).join('')+[1,2,3,4,5,6,7].map(p=>`<span class="ax sfh" aria-hidden="true" style="grid-column:1;grid-row:${(p<4?p:2*p-3)+1}${p>3?'/span 2':''}">${p}</span>`).join(''));
   pt.querySelectorAll('.ax:not(.sfh)').forEach(a=>{const g=+a.dataset.g,p=+a.dataset.p;a.hidden=shape==='janet'||sh||(shape==='32'&&p>7);if(g)a.style.gridColumn=(shape==='32'&&g>2?g+14:g)+1});
-  key.style.gridColumn=shape==='32'?'5/17':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';key.hidden=sh;key2.style.gridRow=sh?'18':'';
+  key.style.gridColumn=shape==='32'?'5/27':shape==='janet'?'2/25':'';key.style.gridRow=wide?'2/5':'';key.hidden=sh;
   $('shape').querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===shape));shapeLbl();$('shapeW').hidden=level<2&&shape==='18';
   const n=$('shapeN');if(n)n.remove();
   if(wide||sh)$('pt').insertAdjacentHTML('beforebegin',`<p class="note" id="shapeN">${tr(sh?'Mendeleev\'s short form, still used in Russian schools: eight groups, each split into a main group (A, symbols on the left) and a side group (B, on the right). From period 4 each period takes two rows; group VIII holds the noble gases and, in three cells, iron, cobalt, nickel and their heavier kin. The lanthanides and actinides sit below.':shape==='32'?'The two lower rows put back in place: 32 columns. Here lutetium and lawrencium stand in group 3, the f block holds lanthanum to ytterbium and actinium to nobelium.':'Charles Janet, about 1928: rows follow the order in which subshells fill (n + l), so the f, d, p and s blocks each form a neat rectangle. Helium sits above beryllium, with the s elements.')}</p>`);
@@ -1213,11 +1219,35 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('shape').hidde
 const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 // The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
 let keyAll=[];
+// A sample tile that says what stands where: a copy of a real tile, with only the lines that the tiles of this view, level and shape show.
+const SMZ={lewis:[8],flame:[11],aq:[29],org:[1]};
+function smpLabel(v,e){
+  if(v===e.name)return tr('name');
+  const own={lewis:'number of outer electrons',iso:isoAll?'number of known isotopes':'number of stable isotopes',year:'year of discovery'}[mode];if(own)return tr(own);
+  const n=modeName(),u=mode==='redox'&&level<3?'':mode==='cond'?(level>1?'MS/m':''):mode==='tc'?'W/(m·K)':(UNIT[mode]||'').trim();
+  return(/^(Mohs|Van |Lewis)/.test(n)?n:n[0].toLowerCase()+n.slice(1))+(u?', '+u:'');
+}
+// it stands beside the legend; where there is no room for both (phones, narrow windows, the short form) it stands under the table
+function placeSmp(){
+  const sh=shape==='short',low=sh||narrow.matches||pt.clientWidth<780;pt.classList.toggle('smlow',low);
+  smp.style.gridColumn=low?'2/-1':key.style.gridColumn;smp.style.gridRow=low?(sh?'18':'12'):key.style.gridRow;key2.style.gridRow=low?(sh?'19':'13'):'';
+}
+function drawSmp(){
+  const seen=n=>n.textContent.trim()&&n.textContent!=='—'&&getComputedStyle(n).display!=='none',c=[...(SMZ[mode]||[]),26,29,11,8],z=c.find(z=>seen(tiles[z-1].querySelector('.v')))||c[0],t=tiles[z-1],e=E[z-1];
+  const L=[['z','atomic number'],['s','symbol'],['v']].filter(([k])=>seen(t.querySelector('.'+k))).map(([k,l])=>[k,l?tr(l):smpLabel(t.querySelector('.v').textContent,e),t.querySelector('.'+k).outerHTML]);
+  smp.hidden=pt.classList.contains('mini');pt.classList.toggle('smon',!smp.hidden);if(smp.hidden)return; // the small tiles of the charts show only the symbol
+  smp.setAttribute('aria-label',tr('Sample tile, {0}: {1}',e.name,L.map(l=>l[1]).join('; ')));
+  smp.innerHTML=`<div class="sml">${L.map(([k,l])=>`<span class="l${k}">${l} –</span>`).join('')}</div><div class="smt${t.classList.contains('lt')?' lt':''}${t.classList.contains('gas')?' gas':''}">${L.map(l=>l[2]).join('')}</div>`;
+  smp.lastChild.style.background=t.style.background;
+}
+narrow.addEventListener('change',fitKey);
 function fitKey(){
+  placeSmp();drawSmp();
   if(shape==='short'){key2.append(...keyAll);return}
-  key.append(...keyAll);key.style.alignSelf='start';
+  key.append(...keyAll);key.style.alignSelf='start';key.classList.remove('tight');
   const room=3*pt.querySelector('.tile').offsetHeight+6,low=n=>key2.prepend(n);
   const tall=()=>key.offsetHeight>room+1,rest=keyAll.filter(n=>n.tagName!=='H2'&&!n.matches('.hd')).reverse();
+  if(tall())key.classList.add('tight');
   for(const n of [...rest.filter(n=>n.matches('.note')),...rest.filter(n=>!n.matches('.note'))]){if(!tall())break;low(n)}
   const moved=[...key2.children];key2.append(...keyAll.filter(n=>moved.includes(n)));
   key.style.alignSelf='';

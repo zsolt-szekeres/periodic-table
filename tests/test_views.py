@@ -498,3 +498,27 @@ def test_what_an_element_is_like_at_room_temperature(open_page):
     page.mouse.move(2, 2)
     page.hover('.tile[data-z="1"]')
     assert 'atomtömeg' in page.inner_text('#tip') and page.locator('#tip .rm').count() == 0
+
+
+def test_a_sample_tile_shows_what_the_tiles_of_the_view_show(open_page):
+    page = open_page('#view=cat&level=expert', 'hu', width=1440, height=900)
+    text = lambda: page.inner_text('#smp .sml').split('\n')
+    assert text() == ['rendszám –', 'vegyjel –', 'név –'] and page.inner_text('#smp .smt .v') == 'Vas'
+    # the same lines, words and colour as on the real tile, in every view that writes something on the tiles
+    bad = page.evaluate("""()=>{const out=[];for(const b of document.querySelectorAll('#modes [data-m]')){if(b.hidden)continue;b.click();const s=document.getElementById('smp');
+      if(document.getElementById('pt').classList.contains('mini')){if(!s.hidden)out.push(b.dataset.m);continue}
+      const z=s.querySelector('.z').textContent,t=document.querySelector(`#pt .tile[data-z="${z}"]`),m=s.querySelector('.smt'),v=t.querySelector('.v').textContent;
+      if(s.hidden||m.style.background!==t.style.background||(m.querySelector('.v')?.textContent||'')!==v||!!s.querySelector('.lv')!==!!v||s.querySelector('.s').textContent!==t.querySelector('.s').textContent||m.scrollWidth>m.clientWidth+1)out.push(b.dataset.m)}return out}""")
+    assert bad == []
+    page.evaluate("document.querySelector('#modes [data-m=ie]').click()")
+    assert text()[-1].endswith('kJ/mol –') and page.locator('#pt .tile').count() == 118
+    # beside the legend on a wide screen, under the table where there is no room for both
+    top = lambda q: page.evaluate("q=>document.querySelector(q).getBoundingClientRect().top", q)
+    assert top('#smp') < top('#pt .tile[data-z="26"]')
+    page.set_viewport_size({'width': 390, 'height': 800})
+    page.wait_for_timeout(300)
+    assert top('#smp') > top('#pt .tile[data-z="103"]')
+    # narrow tiles of the 32-column form carry no third line, so the sample has none either
+    page = open_page('#view=ie&level=expert&shape=32', width=1300, height=900)
+    seen = page.evaluate("getComputedStyle(document.querySelector('#pt .tile[data-z=\"26\"] .v')).display!=='none'")
+    assert (page.locator('#smp .lv').count() == 1) == seen
