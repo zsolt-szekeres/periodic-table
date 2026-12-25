@@ -216,6 +216,7 @@ select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1p
 #tip[hidden]{display:none}
 #tip b{display:block;font-size:13px;font-weight:500;opacity:.75;margin-bottom:2px}
 #tip strong{display:block;font-size:17px;line-height:1.3}#tip>span{display:block}
+#tip:has(.rm){max-width:min(360px,calc(100vw - 24px))}.rm{line-height:1.45}.rm small{display:block;font-size:12.5px;opacity:.75;margin-bottom:2px}.rm>span{display:block}.rm>span+span{margin-top:4px}.rm i{font-style:normal;font-weight:700}#tip .rm+span{margin-top:6px}
 #tip ul{list-style:none;margin:0;padding:0;font-size:17px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 #tip:has(.st){max-width:min(580px,calc(100vw - 24px))}
 #tip .st{display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -342,8 +343,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div class="bar0">
   <div class="seg" id="mgt" role="tablist"></div>
   <div class="seg" id="modes" role="group" aria-label="Colour by">
-    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="cat" data-i>Category</button><button data-m="photo" data-i>Photos</button><button data-m="look" data-i>Appearance</button><button data-m="story" data-i>Story</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>The substance</span><div><button data-m="state" data-i>State</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="dens" data-i>Density</button><button data-m="mohs" data-i>Mohs hardness</button><button data-m="mag" data-i>Magnetism</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="tc" data-i>Thermal conductivity</button><button data-m="vol" data-i>Atomic volume</button><button data-m="cp" data-i>Specific heat</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="cat" data-i>Category</button><button data-m="story" data-i>Story</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>The substance</span><div><button data-m="photo" data-i>Photos</button><button data-m="look" data-i>Appearance</button><button data-m="state" data-i>State</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="dens" data-i>Density</button><button data-m="mohs" data-i>Mohs hardness</button><button data-m="mag" data-i>Magnetism</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="tc" data-i>Thermal conductivity</button><button data-m="vol" data-i>Atomic volume</button><button data-m="cp" data-i>Specific heat</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>The atom</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="en" data-i>Electronegativity</button><button data-m="rad" data-i>Covalent radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Electrons</span><div><button data-m="blk" data-i>Orbitals</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="spin" data-i>Unpaired electrons</button><button data-m="ea" data-i>Electron affinity</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="eta" data-i>Chemical hardness</button><button data-m="pol" data-i>Polarisability</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Bonding and structure</span><div><button data-m="lewis" data-i>Lewis symbols</button><button data-m="bond" data-i>Bond map</button><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal structure</button><button data-m="met" data-i>Metallic radius</button></div></div>
@@ -407,8 +408,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=86b80a8f"></script>
-<script src="about.js?v=7569d1a7"></script>
+<script src="hu.js?v=be71967f"></script>
+<script src="about.js?v=bc036588"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -425,6 +426,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="quantum.js?v=fc5970a2"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
+<script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="tourmap.js?v=82a5cc92"></script>
@@ -818,6 +820,9 @@ function lookTile(e,t){
   const col=k.ph==='gas'?`rgb(${k.c.join(' ')} / .3)`:rgb(k.c);
   return{...b,bg:`linear-gradient(to top right,transparent 71%,#0005 71% 72.5%,${col} 72.5%),${b.bg}`};
 }
+// one sentence for a newcomer: what the element is like at 25 °C and ordinary pressure, whatever the temperature slider shows; one line per form (room.js)
+const roomTxt=e=>`<small>${tr('At room temperature (25 °C)')}</small>${window.ROOM(e).map(r=>`<span>${r.f?`<i>${cap1(r.f[lang])}:</i> `:''}${r[lang]}</span>`).join('')}`;
+const roomTip=e=>mode==='look'?`<div class="rm">${roomTxt(e)}</div>`:'';
 const lookTip=e=>{if(mode!=='look')return'';const k=corner(e,T);return k?`<span>${tr('Corner: {0}, {1} ({2})',tr(k.f),tr(k.w),tr(k.ph))}</span>`:''};
 // every form side by side in the panel
 function lookForms(e,t){
@@ -1655,6 +1660,7 @@ function show(){
   const look=e.look||tr('Only a few atoms have ever been made, so no one has seen it. Its longest-lived isotope lasts about {0}.',hlT(e));
   const foc=document.activeElement&&info.contains(document.activeElement)?document.activeElement.id:null;
   info.innerHTML=`<div class="big full"><div class="bt" style="background:var(--${e.cat})"><span>${e.z}</span><b>${e.s}</b><span>${dec(e.mass)}</span></div><div><h2>${e.name}</h2><p>${tr(CATS[e.cat])}</p></div></div>
+  <div class="rm full">${roomTxt(e)}</div>
   <nav class="sn full" aria-label="${tr('Sections')}">${SECT.filter(([s])=>level>=SECLV[s]).map(([s,l])=>`<button type="button" data-s="${s}">${tr(s==='quantum'&&level<3?'Electrons':l)}</button>`).join('')}</nav>
   ${mode==='lat'?latFig(e):mode==='ox'?oxFig(e):mode==='iso'?isoFig(e):QU.on(mode)?QU.fig(e):''}
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
@@ -1784,7 +1790,7 @@ function pick(z,focus){
   if(focus)tiles[z-1].focus();
 }
 
-function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong><span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>${f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}${mode==='cond'&&level>1&&CONDF[e.s]?CONDF[e.s].map(([n,w])=>`<span>• ${tr(n)}: ${tr(w)}</span>`).join(''):''}${mode==='tc'?tcRows(e).map(r=>`<span>• ${r}</span>`).join(''):''}`;place(t);}
+function tileTip(e,t){const f=fact(e);$('tip').innerHTML=`<strong>${e.name}</strong>${mode==='look'?'':`<span>${tr('Relative atomic mass')}: ${dec(e.mass)}</span>`}${roomTip(e)}${mode==='look'?(f&&T!==298?`<span>${cap1(tr('{0} at {1}',f,level<2?degC(T)+' °C':T+' K'))}</span>`:''):f?`<span>${modeName()}: ${f}</span>`:''}${airTip(e)}${ltTip(e)}${oxaTip(e)}${formsTip(e)}${lookTip(e)}${mode==='cond'&&level>1&&CONDF[e.s]?CONDF[e.s].map(([n,w])=>`<span>• ${tr(n)}: ${tr(w)}</span>`).join(''):''}${mode==='tc'?tcRows(e).map(r=>`<span>• ${r}</span>`).join(''):''}`;place(t);}
 // hover card: full name, mass and the property being shown (mouse only; the panel has it all)
 pt.addEventListener('pointerover',ev=>{
   const t=ev.target.closest('.tile');if(ev.pointerType!=='mouse'||!t)return;

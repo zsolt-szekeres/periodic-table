@@ -270,7 +270,7 @@ def test_two_row_categories_on_wide_screens(open_page):
     page = open_page('#view=dens')
     page.set_viewport_size({'width': 1700, 'height': 900})
     page.wait_for_timeout(200)
-    assert page.is_visible('#mgt') and not page.is_visible('[data-m="photo"]')
+    assert page.is_visible('#mgt') and not page.is_visible('[data-m="story"]')
 
 
 def test_price_moved_to_overview_at_advanced(open_page):
@@ -474,3 +474,27 @@ def test_whole_kelvins(open_page):
     text = open_page('#iron&view=cat&level=core').inner_text('#info .props')
     assert '1811 K (1538 °C)' in text and '1811.15' not in text
     assert '4.2 K (−268.9 °C)' in open_page('#helium&view=cat&level=core').inner_text('#info .props')
+
+
+def test_what_an_element_is_like_at_room_temperature(open_page):
+    # Photos and Appearance stand among the views of the substance
+    page = open_page('#view=look&t=400&level=core', 'hu')
+    first = page.evaluate("[...document.querySelectorAll('#mg1~div button')].slice(0,3).map(b=>b.dataset.m)")
+    assert first == ['photo', 'look', 'state']
+    assert page.evaluate("[...document.querySelectorAll('#mg0~div button')].map(b=>b.dataset.m)") == ['cat', 'story', 'scat', 'sim']
+    # every element has a sentence in both languages; the state it names is the state at 25 °C
+    bad = page.evaluate("""()=>TEST.E.filter(e=>{const R=ROOM(e),t=R[0],s=TEST.state(e,298);
+      return R.some(r=>!r.en.endsWith('.')||!r.hu.endsWith('.')||(R.length>1)!==!!r.f)||
+        (s==='gas')!==(/ gas/.test(t.en)&&/gáz/.test(t.hu))&&e.z<100||(s==='liquid')!==(/liquid/.test(t.en)&&/folyad|folyéko/.test(t.hu))&&e.z<100}).map(e=>e.s)""")
+    assert bad == []
+    # the box: the sentence for 25 °C also when the slider stands elsewhere, one line per form, no atomic mass
+    page.hover('.tile[data-z="15"]')
+    tip = page.inner_text('#tip')
+    assert 'Szobahőmérsékleten (25 °C)' in tip and 'Fehérfoszfor:' in tip and 'Feketefoszfor:' in tip and 'atomtömeg' not in tip
+    # the same words open the panel in every view
+    page.click('.tile[data-z="1"]')
+    page.evaluate("document.querySelector('[data-m=mp]').click()")
+    assert 'Színtelen, szagtalan, éghető gáz' in page.inner_text('#info .rm')
+    page.mouse.move(2, 2)
+    page.hover('.tile[data-z="1"]')
+    assert 'atomtömeg' in page.inner_text('#tip') and page.locator('#tip .rm').count() == 0
