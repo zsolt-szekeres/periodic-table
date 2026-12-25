@@ -2343,7 +2343,7 @@ const PZ={
   const REL=[['en',1,'{0} is the most electronegative of the four.'],['en',0,'{0} is the least electronegative of the four.'],['rad',1,'{0} has the largest atoms of the four.'],['rad',0,'{0} has the smallest atoms of the four.'],['ie',1,'{0} has the highest first ionisation energy of the four.'],['ie',0,'{0} has the lowest first ionisation energy of the four.']];
   const okC=(c,a,S)=>{const e=S[a];if(c[0]==='rel'){const[p,hi]=c[1],v=S.map(x=>x[p]);if(v.some(x=>x==null))return false;const m=hi?Math.max(...v):Math.min(...v);return e[p]===m&&v.filter(x=>x===m).length===1}
     if(c[0]==='ox')return(OXD[e.s]||[]).some(x=>x[1]===c[1]);if(c[0]==='st')return state(e,298)===c[1];if(c[0]==='hi')return HI(e)===c[1];return false};
-  for(let k=0;k<600;k++){
+  for(let k=0;k<3000;k++){
    const per=rp([2,3,3,4]),pool=E.filter(e=>e.per===per&&(e.grp<=2||e.grp>=13&&e.grp<=17)),S=shuf(pool).slice(0,4);if(S.length<4)continue;
    const clue=[];
    for(let a=0;a<4;a++){const e=S[a],c=[];
