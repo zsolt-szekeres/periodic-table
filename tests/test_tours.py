@@ -1234,3 +1234,35 @@ def test_the_figures_of_wrong_for_good_reasons(open_page):
     assert 'Ac to Lr' in label()
     # the same figure stands in the tour on the f block
     assert page.evaluate("TOURS.find(t=>t.id==='fblock').steps[7].fig") == 'oldtable'
+
+
+def test_the_figures_of_the_older_core_tours_on_reactions(open_page):
+    page = open_page('', width=1440, height=950)
+    go = lambda t, f: (page.evaluate("([t,f])=>{const i=TOURS.findIndex(x=>x.id===t);tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", [t, f]), page.wait_for_timeout(300))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    # the dots drawn are the electrons counted, none is lost, and the oxidation states add up to zero
+    go('oxstates', 'pairs')
+    for k, want in {'H2O': [1, -2, 1], 'SO2': [-2, 4, -2], 'H2O2': [1, -1, -1, 1]}.items():
+        page.click(f'[data-fk={k}]')
+        rows = re.findall(r'[HOS] (\d) → (\d), ([+−]?\d)', label())
+        assert [int(o.replace('−', '-')) for _, _, o in rows] == want and sum(want) == 0
+        assert sum(int(b) for b, _, _ in rows) == sum(int(n) for _, n, _ in rows) == page.locator('#tourF circle[r="4.5"]').count()
+    go('acids', 'proton')
+    n = lambda: page.locator('#tourF circle[r="12"]').count()
+    assert 'H₃O⁺' in label() and n() == 3 + 3
+    page.click('[data-fk=NH3]')
+    assert 'NH₄⁺' in label() and n() == 5 + 5
+    go('acids', 'phscale')
+    assert 'pH 2' in label() and '100\u00a0000' in label()
+    page.click('[data-fk=ammonia]')
+    assert 'pH 11' in label() and 'fewer' in label()
+    go('activity', 'zincstrip')
+    for k, w in (('b', 'red-brown'), ('e', 'two electrons')):
+        page.click(f'[data-fk={k}]')
+        assert w in label()
+    go('activity', 'scratch')
+    assert 'iron is intact' in label()
+    page.click('[data-fk=Sn]')
+    assert 'pit forms' in label()
+    go('activity', 'displace')
+    assert 'potassium' in label()

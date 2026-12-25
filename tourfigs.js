@@ -813,6 +813,76 @@ function dgraph(){
   {note:tr('In both, one atom and its neighbours are coloured: four in diamond, three in graphite. Between the layers of graphite there are no bonds, only a weak attraction. Both are drawn on the same scale.'),
    alt:tr('Two pieces of crystal. In diamond each atom is bound to four neighbours in all directions. In graphite the atoms form three separate flat layers of hexagons, each atom bound to three neighbours.')});
 }
+// ----- the older Core tours on reactions
+let bok='H2O',prt='HCl',phs='lemon',znc='a',coa='Zn';
+const ATC={H:'#e9edf2',O:'#ff9d8f',S:'#ffe27a',N:'#a9c6ff',Cl:'#a8e6a1'},atm=(x,y,r,s,c)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c||ATC[s]}" stroke="#0007"/><text x="${f1(x)}" y="${f1(y+r*.32)}" text-anchor="middle" style="${wt};font-size:${f1(r*.95)}px;fill:#111">${s}</text>`;
+const ox=n=>n>0?'+'+n:n<0?'−'+-n:'0';
+// atoms in a row: [symbol, outer electrons it brings, lone pairs, electrons counted for it on its left and on its right side]
+const BOK={H2O:['H₂O',[['H',1,0,0,0],['O',6,2,2,2],['H',1,0,0,0]],'Oxygen pulls harder than hydrogen, so both electrons of each bond count for oxygen.'],
+  SO2:['SO₂',[['O',6,2,0,4],['S',6,1,0,0],['O',6,2,4,0]],'Oxygen pulls harder than sulfur, so all the shared electrons count for the two oxygen atoms.'],
+  H2O2:['H₂O₂',[['H',1,0,0,0],['O',6,2,2,1],['O',6,2,1,2],['H',1,0,0,0]],'Between the two oxygen atoms neither pulls harder: each counts one electron of that bond, so oxygen is only −1.']};
+const bokN=([,b,l,p,q])=>[b,2*l+p+q];
+function pairs(){
+  const[,at,note]=BOK[bok],D=at.length>3?90:104,x0=177-(at.length-1)*D/2,e=(x,y)=>dot(x,y,EA,4.5);
+  const side=(x,n,d)=>n===1?e(x+d*31,62):n===2?e(x+d*31,55)+e(x+d*31,69):n===4?[42,54,70,82].map(y=>e(x+d*(y===54||y===70?33:27),y)).join(''):'';
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false">${at.map((a,i)=>{const x=x0+i*D,[b,n]=bokN(a);return`<circle cx="${x}" cy="62" r="${a[0]==='H'?24:44}" fill="${ATC[a[0]]}" fill-opacity=".3" stroke="var(--mute)" stroke-dasharray="4 4"/>${atm(x,62,17,a[0])}${a[2]>0?e(x-6,30)+e(x+6,30):''}${a[2]>1?e(x-6,94)+e(x+6,94):''}${side(x,a[3],-1)}${side(x,a[4],1)}${sub(x,128,`${b} → ${n}`)}${ttl(x,155,ox(b-n),20)}`}).join('')}`,
+  {opts:Object.entries(BOK).map(([k,v])=>[k,v[0],'',k===bok]),set:k=>{bok=k},
+   note:tr(note)+' '+tr('Under each atom: how many outer electrons it brought, how many are counted for it, and the oxidation state, which is the difference.'),
+   alt:`${BOK[bok][0]}: `+at.map(a=>{const[b,n]=bokN(a);return`${a[0]} ${b} → ${n}, ${ox(b-n)}`}).join('; ')+'. '+tr(note)});
+}
+// a central atom with hydrogens at the given angles; the one that moves is red
+const mol=(x,y,s,R,hs,red)=>hs.map((a,i)=>{const q=a*Math.PI/180;return atm(x+(R+9)*Math.cos(q),y+(R+9)*Math.sin(q),12,'H',i===red?'#ff6b6b':'')}).join('')+atm(x,y,R,s);
+function proton(){
+  const A=prt==='HCl',X=98,Y=262,ar=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" marker-end="url(#prA)"/>`;
+  return out(`viewBox="0 0 354 252" aria-hidden="true" focusable="false"><defs><marker id="prA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#dc2626"/></marker></defs>
+  ${A?mol(X,56,'Cl',26,[0],0):mol(X,56,'O',22,[0,115],0)}${A?mol(Y,56,'O',22,[60,-60]):mol(Y,56,'N',22,[70,0,-70])}${ar(`M${X+48} 44Q190 14 ${Y-26} 44`,'#dc2626')}
+  ${sub(X,108,(A?'HCl':'H₂O')+': '+tr('gives H⁺'))}${sub(Y,108,(A?'H₂O':'NH₃')+': '+tr('takes H⁺'))}
+  <text x="177" y="142" text-anchor="middle" style="font-size:24px;fill:var(--ink)">${A?'↓':'⇅'}</text>
+  ${A?mol(X,186,'Cl',26,[]):mol(X,186,'O',22,[115])}${A?mol(Y,186,'O',22,[60,-60,180],2):mol(Y,186,'N',22,[70,0,-70,180],3)}
+  ${ttl(X,244,A?'Cl⁻':'OH⁻',15)}${ttl(Y,244,A?'H₃O⁺':'NH₄⁺',15)}`,
+  {opts:[['HCl','HCl + H₂O','',A],['NH3','NH₃ + H₂O','',!A]],set:k=>{prt=k},
+   note:tr(A?'The red hydrogen leaves its electron behind and goes over as H⁺, a bare proton. Hydrogen chloride is the acid; water takes the proton, so here it acts as a base.':'Now water is the one that gives the proton, and ammonia, the base, takes it. The double arrow says that it also goes back: at any moment only a small part of the ammonia is NH₄⁺.'),
+   alt:tr(A?'Hydrogen chloride hands a proton to water. Chloride and H₃O⁺ are left.':'Water hands a proton to ammonia. OH⁻ and NH₄⁺ are left.')});
+}
+// typical pH values, rounded: sources in about.js
+const PH=[['lemon','lemon juice',2],['vinegar','vinegar',3],['coffee','coffee',5],['water','pure water',7],['sea','sea water',8],['ammonia','household ammonia',11]];
+function phscale(){
+  const X=p=>15+p*23.1,c=p=>`hsl(${[0,8,16,26,38,50,75,125,165,190,210,225,245,262,275][p]} 78% 58%)`,[,n,v]=PH.find(p=>p[0]===phs),s=7-v,fac=Math.abs(s),big=String(10**fac).replace(/(?=(...)+$)/g,(m,_,i)=>i?'\u00a0':'');
+  const say=s>0?tr('about {0} times as many H₃O⁺ ions as in pure water',big):s<0?tr('about {0} times fewer H₃O⁺ ions than in pure water',big):tr('neutral: as many H₃O⁺ as OH⁻ ions');
+  return out(`viewBox="0 0 354 158" aria-hidden="true" focusable="false">${Array.from({length:15},(_,p)=>`<rect x="${f1(X(p)-11)}" y="44" width="22" height="30" rx="3" fill="${c(p)}" stroke="#0005"/><text x="${f1(X(p))}" y="64" text-anchor="middle" style="${wt};font-size:12.5px;fill:#111">${p}</text>`).join('')}
+  ${ttl(Math.max(60,Math.min(294,X(v))),14,tr(n),14)}<path d="M${f1(X(v)-7)} 22h14l-7 13Z" fill="var(--ink)"/>${PH.filter(p=>p[0]!==phs).map(p=>`<circle cx="${f1(X(p[2]))}" cy="36" r="3" fill="var(--mute)"/>`).join('')}
+  ${Array.from({length:fac},(_,i)=>{const a=X(7)-Math.sign(s)*i*23.1,b=a-Math.sign(s)*23.1;return`<path d="M${f1(a)} 80Q${f1((a+b)/2)} 97 ${f1(b)} 80" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="${f1((a+b)/2)}" y="104" text-anchor="middle" class="k" style="font-size:10.5px">${s>0?'×10':'÷10'}</text>`}).join('')}
+  ${s?ttl(177,130,(s>0?'× ':'÷ ')+big,17):''}${sub(177,s?150:128,s?tr('H₃O⁺ ions, compared with pure water'):say)}`,
+  {opts:PH.map(p=>[p[0],tr(p[1]),'',p[0]===phs]),set:k=>{phs=k},
+   note:tr('Typical values, rounded; they vary from sample to sample. One step on the scale is a factor of ten.'),
+   alt:tr(n)+`: pH ${v}, `+say+'.'});
+}
+function zincstrip(){
+  const m=znc,B=(body)=>`<path d="M82 40V176a12 12 0 0 0 12 12H260a12 12 0 0 0 12 -12V40" fill="none" stroke="var(--mute)" stroke-width="3"/>${body}`;
+  const liq=c=>`<path d="M84 66H270V176a10 10 0 0 1 -10 10H94a10 10 0 0 1 -10 -10Z" fill="${c}"/>`,strip='<rect x="156" y="12" width="42" height="150" rx="3" fill="#b9c0c9" stroke="#0006"/>';
+  const lump='M150 66q-7 6 -2 13q-7 7 -1 14q-6 8 0 15q-7 8 0 16q-6 7 0 14q-5 9 1 15q0 14 14 13q15 6 29 1q15 -1 14 -14q6 -7 1 -15q6 -8 0 -15q6 -8 0 -16q6 -7 0 -15q6 -8 -2 -13q5 -7 -3 -13Z';
+  const ion=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="17" fill="${c}" stroke="#0007"/><text x="${x}" y="${y+5}" text-anchor="middle" style="${wt};font-size:13px;fill:#111">${t}</text>`,ar=d=>`<path d="${d}" fill="none" stroke="#111" stroke-width="2.4" marker-end="url(#znA)"/>`;
+  const zoom=()=>`<defs><marker id="znA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111"/></marker></defs><rect x="4" y="12" width="150" height="176" fill="#cfd5dc"/><rect x="154" y="12" width="196" height="176" fill="#9fd0f5"/>
+   ${[36,76,116].flatMap(x=>[36,76,164].map(y=>[x,y])).map(([x,y])=>ion(x,y,'Zn','#aab2bd')).join('')}${ion(212,50,'Zn²⁺','#d6dbe1')}${ar('M137 50H190')}${dot(60,120,EA,5)}${dot(76,120,EA,5)}<text x="92" y="125" style="${wt};font-size:13px;fill:#111">2 e⁻</text>
+   <path d="M122 120H168" stroke="${EA}" stroke-width="2.4"/><path d="M178 120l-11 -6v12Z" fill="${EA}"/>${ion(198,120,'Cu','#d98a5b')}${ion(304,120,'Cu²⁺','#4f9fe0')}${ar('M284 120H220')}<text x="79" y="206" text-anchor="middle" class="k">${tr('zinc strip')}</text><text x="252" y="206" text-anchor="middle" class="k">${tr('solution')}</text>`;
+  return out(`viewBox="0 0 354 212" aria-hidden="true" focusable="false">${m==='e'?zoom():B(liq(m==='a'?'#5fb0ee':'#cfe8fa')+strip+(m==='b'?`<path d="${lump}" fill="#a5512c" stroke="#0005"/>`:'')+`<text x="210" y="34" class="k" style="${wt}">Zn</text><text x="177" y="206" text-anchor="middle" class="k">${m==='a'?'Cu²⁺, SO₄²⁻':'Zn²⁺, SO₄²⁻'}</text>`)}`,
+  {opts:[['a',tr('at the start'),'',m==='a'],['b',tr('later'),'',m==='b'],['e',tr('electrons'),'',m==='e']],set:k=>{znc=k},
+   note:tr({a:'A grey strip of zinc in a blue solution of copper(II) sulfate. The blue comes from the copper ions.',b:'Red-brown copper covers the zinc, and the blue has faded: zinc ions, which are colourless, have taken the place of the copper ions.',e:'A zinc atom leaves the metal as Zn²⁺ and leaves two electrons behind. They go through the metal to a copper ion on the surface, which becomes a copper atom.'}[m]),
+   alt:tr({a:'At the start: grey zinc strip, blue solution with copper ions.',b:'Later: the strip is covered with red-brown copper, the solution is pale and holds zinc ions.',e:'At the surface of the zinc: Zn²⁺ goes into the solution, two electrons go to Cu²⁺, and copper settles.'}[m])});
+}
+function scratch(){
+  const Z=coa==='Zn',cc=Z?'#aebccb':'#e3e1da',coat=(x,w)=>`<rect x="${x}" y="92" width="${w}" height="20" fill="${cc}" stroke="#0006"/>`,ion=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="15" fill="${c}" stroke="#0007"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="${wt};font-size:11.5px;fill:#111">${t}</text>`;
+  const ea=(d,h)=>`<path d="${d}" fill="none" stroke="${EA}" stroke-width="2.6"/><path d="${h}" fill="${EA}"/>`;
+  return out(`viewBox="0 38 354 142" aria-hidden="true" focusable="false"><path d="M92 92C96 34 258 34 262 92L${Z?'236 92L214 112H140L118 92':'206 92V112H148V92'}Z" fill="#a9d5f7"/>
+  ${Z?'<path d="M2 112H352V178H2Z" fill="#8b929c" stroke="#0006"/>':'<path d="M2 112H146C150 142 204 142 208 112H352V178H2Z" fill="#8b929c" stroke="#0006"/><path d="M147 113C151 141 203 141 207 113Z" fill="#a9d5f7"/>'}
+  ${Z?`<path d="M2 92H118C128 94 134 102 140 112H2Z" fill="${cc}" stroke="#0006"/><path d="M352 92H236C226 94 220 102 214 112H352Z" fill="${cc}" stroke="#0006"/>`:coat(2,146)+coat(206,146)}
+  ${Z?ion(132,74,'Zn²⁺','#d6dbe1')+ion(222,74,'Zn²⁺','#d6dbe1'):ion(177,106,'Fe²⁺','#c9ced6')+ion(212,72,'Fe²⁺','#c9ced6')}<text x="${Z?177:138}" y="${Z?66:78}" text-anchor="middle" style="${wt};font-size:13px;fill:#111">O₂</text>
+  ${Z?ea('M104 104Q112 146 160 130','M171 125l-12 -2 5 11Z')+`<text x="100" y="150" text-anchor="end" style="${wt};font-size:13px;fill:#fff">e⁻</text>`:ea('M146 146Q112 146 108 116','M107 105l-6 12h12Z')+`<text x="106" y="150" text-anchor="end" style="${wt};font-size:13px;fill:#fff">e⁻</text>`}
+  <text x="12" y="107" style="${wt};font-size:13px;fill:#111">${tr(Z?'zinc':'tin')}</text><text x="12" y="168" style="${wt};font-size:13px;fill:#fff">${tr('iron')}</text><text x="272" y="60" class="k">${tr('water')}</text>`,
+  {opts:[['Zn',tr('zinc on iron'),'',Z],['Sn',tr('tin on iron'),'',!Z]],set:k=>{coa=k},
+   note:tr(Z?'A scratch, with a drop of water on it. Zinc dissolves and gives its electrons to the iron; there the oxygen in the water takes them up. The iron stays intact.':'The same scratch in a tin coating. Now iron is the one that dissolves; its electrons go to the tin, where oxygen takes them up. The iron is eaten away under the scratch.'),
+   alt:tr(Z?'Zinc coating with a scratch: Zn²⁺ goes into the water, the iron is intact.':'Tin coating with a scratch: Fe²⁺ goes into the water, a pit forms in the iron.')});
+}
 // ----- ideas that were wrong for good reasons
 let flo='P',neb='He',otb='old';
 // one gram-scale example, magnesium: 2.4 g give 4.0 g of powder
@@ -851,5 +921,5 @@ function oldtable(){
    note:tr(O?'Thorium, protactinium and uranium stand under hafnium, tantalum and tungsten. Elements 93 to 96, not yet known, would follow under rhenium, osmium, iridium and platinum. Redrawn with today’s symbols and group numbers.':'The actinides have a row of their own under the lanthanides: americium stands under europium, curium under gadolinium. Heavier elements have taken the old places.'),
    alt:tr(O?'Part of the periodic table before 1940: Th under Hf, Pa under Ta, U under W, and empty places for 93 to 96 under Re, Os, Ir and Pt.':'The same part today: Rf, Db, Sg, Bh, Hs, Mt and Ds in those places, and a separate row from Ac to Lr under the lanthanides.')});
 }
-return{flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+return{pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

@@ -2155,7 +2155,8 @@ window.TOURS=[
     "hu": "A legtöbb képlethez elég négy szabály. 1. Tiszta elemben minden atomé 0. 2. Egyszerű ionban a töltéssel egyenlő: a Fe²⁺-ban +2. 3. Vegyületben a hidrogéné többnyire +1, az oxigéné többnyire −2, a fluoré mindig −1. 4. Az összeg az egész töltésével egyenlő: molekulánál 0.[1] Az SO₂-ban a két oxigén −4-et ér, a kéné ezért +4. (Vannak kivételek: a hidrogén-peroxidban, a H₂O₂-ban az oxigéné −1.)[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
-    ]
+    ],
+    "fig": "pairs"
    },
    {
     "h": "#sulfur&view=ox&level=core",
@@ -2287,7 +2288,8 @@ window.TOURS=[
     "hu": "Először is: mi a sav? Olyan anyag, amely hidrogéniont, H⁺-t ad le: ez egyetlen proton, amelyet egy vízmolekula vesz át.[1] A hidrogén-klorid vízben ezt teszi: HCl + H₂O → H₃O⁺ + Cl⁻; az oldat a sósav. A bázis H⁺-t vesz fel. Ilyen az ammónia: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻.[1] A nátrium-hidroxid készen hozza magával az OH⁻-ionjait.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
-    ]
+    ],
+    "fig": "proton"
    },
    {
     "h": "#hydrogen&view=oxa&level=core",
@@ -2296,7 +2298,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
-    ]
+    ],
+    "fig": "phscale"
    },
    {
     "h": "#view=oxa&level=core",
@@ -2424,7 +2427,8 @@ window.TOURS=[
     "src": [
      "https://edu.rsc.org/download?ac=513971",
      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
-    ]
+    ],
+    "fig": "zincstrip"
    },
    {
     "h": "#copper&view=redox&level=core",
@@ -2461,7 +2465,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
      "https://www.princeton.edu/~maelabs/mae324/12/corro_30.htm"
-    ]
+    ],
+    "fig": "scratch"
    },
    {
     "h": "#chlorine&view=redox&level=core",
@@ -2470,7 +2475,8 @@ window.TOURS=[
     "sec": "redox",
     "src": [
      "https://edu.rsc.org/experiments/halogens-in-aqueous-solution-and-their-displacement-reactions/733.article"
-    ]
+    ],
+    "fig": "displace"
    }
   ],
   "qs": [
