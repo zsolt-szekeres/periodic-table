@@ -361,6 +361,11 @@ def test_the_starter_level_has_the_activity_series_without_volts(open_page):
     assert page.locator('#trend svg').count() == 0 and page.locator('#trend [data-sz]').count() == 14
     assert page.evaluate("[...document.querySelectorAll('#trend [data-sz]')].every(b=>b.style.background===document.querySelector(`.tile[data-z=\"${b.dataset.sz}\"]`).style.background)")
     assert 'push those to its right' in page.inner_text('#trend')
+    for width in (390, 900, 1300):  # right under the table, above the panel or beside it
+        page.set_viewport_size({'width': width, 'height': 900})
+        assert page.evaluate('''()=>{const r=id=>document.getElementById(id).getBoundingClientRect(),p=r('pt'),t=r('trend'),i=r('info');
+          return t.top>=p.bottom-1&&t.top-p.bottom<60&&(!i.height||i.left>=t.left+300||i.top>=t.bottom-1)}''')
+    page.set_viewport_size({'width': 1300, 'height': 900})
     page.click('#trend [data-sz="29"]')
     assert 'Copper' in page.inner_text('#info h2') and page.get_attribute('#trend [data-sz="29"]', 'aria-pressed') == 'true'
     page.click('.tile[data-z="9"]')
