@@ -7004,11 +7004,10 @@ window.TOURS=[
   "steps": [
    {
     "h": "#lead&view=nuc&level=expert",
-    "en": "The periodic table sorts atoms by their protons alone, because the electrons, and so the chemistry, follow from them. The chart of nuclides adds the neutrons: protons up, neutrons across, one square for each of the 3088 nuclei in this table (stable or with a measured half-life; about 250 more were known in 2020[1]). 251 of them are marked stable, including a few whose decay has never been observed[2]: the black squares (white in dark mode), which trace the valley of stability. Light stable nuclei have about as many neutrons as protons; heavy ones need more, because neutrons add to the strong force that holds the nucleus together without adding electric repulsion.[3] Lead-208 has 82 protons and 126 neutrons.",
-    "hu": "A periódusos rendszer csak a protonok szerint rendezi az atomokat, mert az elektronok, és így a kémia, ezekből következnek. A nuklidtérkép a neutronokat is hozzáveszi: felfelé a protonok, vízszintesen a neutronok, egy négyzet a táblázat mind a 3088 atommagjának (ezek stabilak, vagy megmérték a felezési idejüket; 2020-ban további mintegy 250 volt ismert[1]). Közülük 251-et jelölünk stabilnak, köztük néhányat, amelynek bomlását még nem figyelték meg[2]: ezek a fekete négyzetek (sötét módban fehérek), és ezek rajzolják ki a stabilitási völgyet. A könnyű stabil atommagokban nagyjából ugyanannyi neutron van, mint proton; a nehezekben több kell, mert a neutronok erősítik az atommagot összetartó erős kölcsönhatást, de elektromos taszítást nem okoznak.[3] Az ólom-208-ban 82 proton és 126 neutron van.",
+    "en": "The periodic table sorts atoms by their protons alone, because the electrons, and so the chemistry, follow from them. The chart of nuclides adds the neutrons: protons up, neutrons across, one square for each of the 3088 nuclei in this table (stable or with a measured half-life; about 250 more were known in 2020[1]). 251 of them are marked stable, which means that no half-life of theirs has been measured; some of them could in principle still decay[1]: the black squares (white in dark mode), which trace the valley of stability. Light stable nuclei have about as many neutrons as protons; heavy ones need more, because neutrons add to the strong force that holds the nucleus together without adding electric repulsion.[2] Lead-208 has 82 protons and 126 neutrons.",
+    "hu": "A periódusos rendszer csak a protonok szerint rendezi az atomokat, mert az elektronok, és így a kémia, ezekből következnek. A nuklidtérkép a neutronokat is hozzáveszi: felfelé a protonok, vízszintesen a neutronok, egy négyzet a táblázat mind a 3088 atommagjának (ezek stabilak, vagy megmérték a felezési idejüket; 2020-ban további mintegy 250 volt ismert[1]). Közülük 251-et jelölünk stabilnak: ez azt jelenti, hogy felezési időt nem mértek rájuk, elvileg némelyikük még bomolhat[1]; ezek a fekete négyzetek (sötét módban fehérek), és ezek rajzolják ki a stabilitási völgyet. A könnyű stabil atommagokban nagyjából ugyanannyi neutron van, mint proton; a nehezekben több kell, mert a neutronok erősítik az atommagot összetartó erős kölcsönhatást, de elektromos taszítást nem okoznak.[2] Az ólom-208-ban 82 proton és 126 neutron van.",
     "src": [
      "https://www-nds.iaea.org/amdc/ame2020/NUBASE2020.pdf",
-     "https://en.wikipedia.org/wiki/Stable_nuclide",
      "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
     ]
    },
@@ -7018,19 +7017,21 @@ window.TOURS=[
     "hu": "Az elektronok héjakat töltenek fel, és a telített héj adja a nemesgázt. A protonok és a neutronok is héjakat töltenek fel az atommagban, egymástól külön. A telített héjak a 2, 8, 20, 28, 50, 82 és 126 mágikus számoknál vannak,[1] ezek a szaggatott vonalak; Maria Goeppert Mayer és J. Hans D. Jensen 1949-ben magyarázta meg őket,[2] és ezért megosztva megkapták az 1963-as fizikai Nobel-díj felét (a másik felét Wigner Jenő kapta).[3] Ha egy atommag protonszáma és neutronszáma is mágikus, kétszeresen mágikus: ez az atommagok nemesgáza, például a hélium-4, az oxigén-16, a kalcium-40 és -48, az ólom-208. Nem mind stabil azonban: a kétszeresen mágikus nikkel-56 felezési ideje nagyjából hat nap. Előbb kobalt-56, majd vas-56 keletkezik belőle, és a felszabaduló energia sok szupernóva fényét hetekig fenntartja.[4]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability",
-     "https://en.wikipedia.org/wiki/Magic_number_(physics)",
+     "https://www.nobelprize.org/prizes/physics/1963/mayer/facts/",
      "https://www.nobelprize.org/prizes/physics/1963/summary/",
-     "https://en.wikipedia.org/wiki/Nickel-56"
+     "https://arxiv.org/abs/astro-ph/0304112"
     ]
    },
    {
     "h": "#tin&view=iso&level=expert",
-    "en": "Magic numbers show in the table too. Tin, with 50 protons, has ten stable isotopes, more than any other element, and nothing beyond lead, with 82, is stable.[1] Pairs matter as well: protons and neutrons are bound more tightly two by two, so elements with an even atomic number tend to have more stable isotopes and are often more abundant than their odd neighbours.[2]",
-    "hu": "A mágikus számok a táblázatban is megmutatkoznak. Az ónnak, amelyben 50 proton van, tíz stabil izotópja van, több, mint bármely más elemnek, és az ólmon (82 proton) túl semmi sem stabil.[1] A párok is számítanak: a protonok és a neutronok kettesével erősebben kötődnek, ezért a páros rendszámú elemeknek általában több stabil izotópjuk van, és gyakran nagyobb mennyiségben fordulnak elő, mint páratlan szomszédaik.[2]",
+    "en": "Magic numbers show in the table too. Tin, with 50 protons, has ten stable isotopes, more than any other element.[1] Nothing beyond lead, with 82, is stable: even bismuth-209, long thought to be, turned out in 2003 to decay, extremely slowly.[2] Pairs matter as well: protons and neutrons are bound more tightly two by two, so elements with an even atomic number tend to have more stable isotopes[3] and are often more abundant than their odd neighbours.[4]",
+    "hu": "A mágikus számok a táblázatban is megmutatkoznak. Az ónnak, amelyben 50 proton van, tíz stabil izotópja van, több, mint bármely más elemnek.[1] Az ólmon (82 proton) túl semmi sem stabil: 2003-ban a sokáig stabilnak hitt bizmut-209-ről is kiderült, hogy bomlik, csak rendkívül lassan.[2] A párok is számítanak: a protonok és a neutronok kettesével erősebben kötődnek, ezért a páros rendszámú elemeknek általában több stabil izotópjuk van,[3] és gyakran nagyobb mennyiségben fordulnak elő, mint páratlan szomszédaik.[4]",
     "sec": "iso",
     "src": [
-     "https://en.wikipedia.org/wiki/Stable_nuclide",
-     "https://en.wikipedia.org/wiki/Oddo%E2%80%93Harkins_rule"
+     "https://www.lanl.gov/science-engineering/periodic-table/element/tin",
+     "https://www.sciencenews.org/article/not-even-bismuth-209-lasts-forever",
+     "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability",
+     "https://www.oxfordreference.com/display/10.1093/oi/authority.20110803100245510"
     ]
    },
    {
@@ -7040,25 +7041,25 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability",
      "https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy",
-     "https://en.wikipedia.org/wiki/Nucleosynthesis"
+     "https://doi.org/10.1098/rsta.2019.0301"
     ]
    },
    {
     "h": "#uranium&view=nuc&level=expert",
-    "en": "Unstable nuclei decay towards the valley. On the chart, α decay moves two squares down and two to the left (two protons and two neutrons fewer); β⁻ decay moves one up and one to the left, as a neutron turns into a proton; β⁺ decay and electron capture move one down and one to the right.[1] Nuclei with too many neutrons, in blue, decay mainly by β⁻; those with too few, in red, by β⁺ or electron capture;[2] many heavy ones, in yellow, by α. Each square shows the main mode recorded here. Uranium-238 zigzags this way through fourteen steps to lead-206.[1]",
-    "hu": "Az instabil atommagok a völgy felé bomlanak. A térképen az alfa-bomlás két négyzettel lefelé és kettővel balra visz (két protonnal és két neutronnal kevesebb); a béta-mínusz bomlás eggyel felfelé és eggyel balra, mert egy neutron protonná alakul; a béta-plusz bomlás és az elektronbefogás eggyel lefelé és eggyel jobbra.[1] A túl sok neutront tartalmazó atommagok, kékkel, főként béta-mínusz bomlással alakulnak át, a túl kevés neutronúak, pirossal, béta-plusz bomlással vagy elektronbefogással,[2] sok nehéz atommag, sárgával, alfa-bomlással. Minden négyzet az itt megadott fő bomlásmódot mutatja. Az urán-238 így cikcakkozik tizennégy lépésen át az ólom-206-ig.[1]",
+    "en": "Unstable nuclei decay towards the valley. On the chart, α decay moves two squares down and two to the left (two protons and two neutrons fewer); β⁻ decay moves one up and one to the left, as a neutron turns into a proton; β⁺ decay and electron capture move one down and one to the right.[1] Nuclei with too many neutrons, in blue, decay mainly by β⁻; those with too few, in red, by β⁺ or electron capture;[1] many heavy ones, in yellow, by α. Each square shows the main mode recorded here. Uranium-238 zigzags this way through fourteen steps to lead-206.[1]",
+    "hu": "Az instabil atommagok a völgy felé bomlanak. A térképen az alfa-bomlás két négyzettel lefelé és kettővel balra visz (két protonnal és két neutronnal kevesebb); a béta-mínusz bomlás eggyel felfelé és eggyel balra, mert egy neutron protonná alakul; a béta-plusz bomlás és az elektronbefogás eggyel lefelé és eggyel jobbra.[1] A túl sok neutront tartalmazó atommagok, kékkel, főként béta-mínusz bomlással alakulnak át, a túl kevés neutronúak, pirossal, béta-plusz bomlással vagy elektronbefogással,[1] sok nehéz atommag, sárgával, alfa-bomlással. Minden négyzet az itt megadott fő bomlásmódot mutatja. Az urán-238 így cikcakkozik tizennégy lépésen át az ólom-206-ig.[1]",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
-     "https://en.wikipedia.org/wiki/Beta_decay"
+     "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
     ]
    },
    {
     "h": "#oganesson&view=nuc&level=expert&colour=halflife",
-    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms[1] (oganesson-295 may live longer, but its value is very uncertain[2]). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.[1]",
-    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms[1] (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan[2]). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani.[1]",
+    "en": "Coloured by half-life, the chart darkens towards the edges and at the top. Beyond lead, half-lives mostly shrink: oganesson-294, the heaviest nucleus made more than once, has a half-life of roughly 0.7 ms[1] (oganesson-295 may live longer, but its value is very uncertain[2]). Some models predict longer half-lives further on, near 114 to 126 protons and 184 neutrons, where closed shells might help: an island of stability. No one has reached it yet: it would need nuclei with more neutrons than we can make.[3]",
+    "hu": "Felezési idő szerint színezve a térkép a szélek felé és a tetején sötétedik. Az ólmon túl a felezési idők többnyire csökkennek: a többször is előállított legnehezebb atommag, az oganeszon-294 felezési ideje nagyjából 0,7 ms[1] (az oganeszon-295 talán tovább él, de az értéke nagyon bizonytalan[2]). Egyes modellek ennél tovább, 114–126 proton és 184 neutron táján hosszabb felezési időket jósolnak, ahol a telített héjak segíthetnek: ez a stabilitás szigete. Még senki sem jutott el oda: ehhez több neutront tartalmazó atommagok kellenének, mint amilyeneket elő tudunk állítani.[3]",
     "src": [
-     "https://en.wikipedia.org/wiki/Island_of_stability",
-     "https://doi.org/10.1140/epja/i2016-16180-4"
+     "https://www-nds.iaea.org/amdc/ame2020/NUBASE2020.pdf",
+     "https://doi.org/10.1140/epja/i2016-16180-4",
+     "https://arxiv.org/abs/1812.05805"
     ]
    }
   ],
@@ -7152,10 +7153,10 @@ window.TOURS=[
    },
    {
     "h": "#phosphorus&view=dens&level=expert",
-    "en": "Sometimes the question is which substance was measured. Even everyday allotropes leave gaps. The density of red phosphorus is quoted from about 2.2 to 2.34 g/cm³, because its structure depends on how it was made. Heat flows about 340 times better along the layers of well-ordered graphite than across them.[1] For rhombic and monoclinic sulfur the melting points lie several degrees apart, and one form turns into the other during the measurement. For the thermal conductivity of grey tin we found no measured value at all. A number is complete only together with the form, the sample and the conditions.",
-    "hu": "Van, amikor az a kérdés, hogy melyik anyagot mérték meg. Még a hétköznapi allotrópoknál is maradnak hézagok. A vörösfoszfor sűrűségére kb. 2,2 és 2,34 g/cm³ közötti értékeket közölnek, mert a szerkezete attól függ, hogyan készült. A jól rendezett grafitban a hő a rétegek mentén nagyjából 340-szer jobban terjed, mint rájuk merőlegesen.[1] A rombos és a monoklin kén olvadáspontja több fokkal eltér, és mérés közben az egyik átalakul a másikká. A szürke ón hővezetésére egyáltalán nem találtunk mért értéket. Egy szám csak a módosulattal, a mintával és a körülményekkel együtt teljes.",
+    "en": "Sometimes the question is which substance was measured. Even everyday allotropes leave gaps. The density of red phosphorus is quoted from about 2.2 to 2.34 g/cm³, because its structure depends on how it was made. Heat flows about 300 times better along the layers of well-ordered graphite than across them.[1] For rhombic and monoclinic sulfur the melting points lie several degrees apart, and one form turns into the other during the measurement. For the thermal conductivity of grey tin we found no measured value at all. A number is complete only together with the form, the sample and the conditions.",
+    "hu": "Van, amikor az a kérdés, hogy melyik anyagot mérték meg. Még a hétköznapi allotrópoknál is maradnak hézagok. A vörösfoszfor sűrűségére kb. 2,2 és 2,34 g/cm³ közötti értékeket közölnek, mert a szerkezete attól függ, hogyan készült. A jól rendezett grafitban a hő a rétegek mentén nagyjából 300-szor jobban terjed, mint rájuk merőlegesen.[1] A rombos és a monoklin kén olvadáspontja több fokkal eltér, és mérés közben az egyik átalakul a másikká. A szürke ón hővezetésére egyáltalán nem találtunk mért értéket. Egy szám csak a módosulattal, a mintával és a körülményekkel együtt teljes.",
     "src": [
-     "https://en.wikipedia.org/wiki/Thermal_conductivities_of_the_elements"
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10301785/"
     ]
    },
    {
@@ -7169,10 +7170,11 @@ window.TOURS=[
    },
    {
     "h": "#hydrogen&view=en&level=expert",
-    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here.[1] Allen's scale, from the energies of the outer electrons, gives 2.30.[1] Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or about 2.85 when a textbook formula converts it to Pauling's scale;[2] other conversion formulas give other numbers. None of these is a mistake. Compare values only within one scale.",
-    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt.[1] Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad.[1] Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), egy tankönyvi képlettel Pauling skálájára átszámolva kb. 2,85;[2] más átszámító képletek más számot adnak. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!",
+    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data[1] and got 2.20, the value shown here.[2] Allen's scale, from the energies of the outer electrons, gives 2.30.[2] Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or about 2.85 when a textbook formula converts it to Pauling's scale;[3] other conversion formulas give other numbers.[2] None of these is a mistake. Compare values only within one scale.",
+    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte,[1] és 2,20-at kapott, ez áll itt.[2] Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad.[2] Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), egy tankönyvi képlettel Pauling skálájára átszámolva kb. 2,85;[3] más átszámító képletek más számot adnak.[2] Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!",
     "src": [
-     "https://en.wikipedia.org/wiki/Electronegativity",
+     "https://ri.conicet.gov.ar/bitstream/handle/11336/77420/CONICET_Digital_Nro.dfa66314-22e8-4558-896d-cd12631d4169_A.pdf?sequence=2&isAllowed=n",
+     "https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Atomic_and_Molecular_Properties/A2:_Electronegativity_Values",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/02%3A_Basic_Concepts-_Molecules/2.05%3A_Electronegativity_Values/2.5B%3A_Mulliken_Electronegativity_Values"
     ]
    },
@@ -7182,7 +7184,7 @@ window.TOURS=[
     "hu": "Van olyan érték, amely azért régi, mert maga az anyag áll ellen. Amit a folyékony és a szilárd radonról tudunk, többnyire 1909 körülről való: Whytlaw-Gray és Ramsay nagyjából 0,1 mm³ gázzal, körülbelül egy mikrogrammal dolgozott.[1] Átlátszó, világító folyadékot írtak le, és szilárd anyagot, amelynek fénye hűtéskor sárgából narancsvörösbe váltott. A radon fele 3,8 nap alatt elbomlik. Egy gramm a bomlástermékeivel együtt becslésünk szerint kb. 20 kilowattot adna le, ettől elforrna, a gamma-sugárzás pedig hamar tönkretenné a közeli kamerát. A folyadék sűrűségére ezért 4,4[2] és 5,7 g/cm³ is olvasható, a kristályszerkezetét pedig csak számításból ismerjük.",
     "src": [
      "https://zenodo.org/records/1529110",
-     "https://en.wikipedia.org/wiki/Radon"
+     "https://pubchem.ncbi.nlm.nih.gov/compound/Radon"
     ]
    },
    {
@@ -7296,26 +7298,27 @@ window.TOURS=[
     "hu": "John Dalton meg tudta mérni, mennyi oxigén mennyi hidrogénnel egyesül, de azt nem, hogy hány atom. Ezért a legegyszerűbb szabályt választotta: ha két elemnek csak egy vegyülete ismert, mindegyikből egy atomot számolunk. A víz így HO lett, az oxigén atomtömege pedig 7, később 8, a 16 helyett.[1] A szabály becsületes volt, mert jobb nem akadt, de az egyszerűség nem bizonyíték. A gázok térfogata már az: két térfogat hidrogénhez egy térfogat oxigén kell. Mégis nagyjából fél évszázadba telt, mire a H₂O-t és az egységes atomtömegeket elfogadták.[1,2] Megmaradt a lényeg: az atomoknak meghatározott tömegük van.",
     "src": [
      "https://chimia.ch/chimia/article/download/2021_1052/37/10594",
-     "https://en.wikipedia.org/wiki/Karlsruhe_Congress"
+     "https://sites.pitt.edu/~jdnorton/papers/material_large/11_Atomic_weights.pdf"
     ]
    },
    {
     "h": "#helium&view=exc&level=expert",
     "fig": "nebul",
-    "en": "In 1868 a yellow line in sunlight matched no known element. A new element was proposed, helium, and in 1895 it turned up on the Earth. A triumph.[1] Glowing nebulae had two green lines that matched nothing either, seen by William Huggins in 1864. The same reasoning gave a new element, nebulium.[2] This time it was wrong. In 1927 Ira Bowen showed that the lines come from oxygen that has lost two electrons. The jumps are “forbidden”, so rare that in ordinary gases a collision comes first; in the nebulae, thinner than any vacuum made on Earth, there is time for them.[2] The method was sound. It had one blind spot: a known element under unknown conditions.",
-    "hu": "1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett. Új elemet javasoltak, a héliumot, és 1895-ben a Földön is megtalálták. Diadal.[1] A világító ködökben is volt két zöld vonal, amely semmihez sem illett; William Huggins látta meg őket 1864-ben. Ugyanez a gondolatmenet új elemhez vezetett, a nebuliumhoz.[2] Ezúttal tévedtek. 1927-ben Ira Bowen megmutatta, hogy a vonalak két elektronját elvesztett oxigéntől erednek. Ezek az ugrások „tiltottak”, olyan ritkák, hogy közönséges gázban előbb jön egy ütközés; a ködökben, amelyek minden földi vákuumnál ritkábbak, van rájuk idő.[2] A módszer jó volt. Egyetlen vakfoltja akadt: az ismert elem ismeretlen körülmények között.",
+    "en": "In 1868 a yellow line in sunlight matched no known element. A new element was proposed, helium, and in 1895 it turned up on the Earth. A triumph.[1] Glowing nebulae had two green lines that matched nothing either, seen by William Huggins in 1864. The same reasoning gave a new element, nebulium.[2] This time it was wrong. In 1927 Ira Bowen showed that the lines come from oxygen that has lost two electrons.[2] The jumps are “forbidden”, so rare that in ordinary gases a collision comes first; in the nebulae, thinner than any vacuum made on Earth, there is time for them. The method was sound. It had one blind spot: a known element under unknown conditions.",
+    "hu": "1868-ban a napfény egyik sárga vonala egyetlen ismert elemhez sem illett. Új elemet javasoltak, a héliumot, és 1895-ben a Földön is megtalálták. Diadal.[1] A világító ködökben is volt két zöld vonal, amely semmihez sem illett; William Huggins látta meg őket 1864-ben. Ugyanez a gondolatmenet új elemhez vezetett, a nebuliumhoz.[2] Ezúttal tévedtek. 1927-ben Ira Bowen megmutatta, hogy a vonalak két elektronját elvesztett oxigéntől erednek.[2] Ezek az ugrások „tiltottak”, olyan ritkák, hogy közönséges gázban előbb jön egy ütközés; a ködökben, amelyek minden földi vákuumnál ritkábbak, van rájuk idő. A módszer jó volt. Egyetlen vakfoltja akadt: az ismert elem ismeretlen körülmények között.",
     "src": [
      "https://www.aps.org/apsnews/2014/08/discovery-of-helium-1868",
-     "https://en.wikipedia.org/wiki/Nebulium"
+     "https://aas.org/posts/news/2019/02/month-astronomical-history-march"
     ]
    },
    {
     "h": "#hydrogen&view=mass&level=expert",
     "on": "H He Ne Ar Kr Xe",
-    "en": "Dmitri Mendeleev had predicted unknown elements from the gaps of his table, and been right. When the noble gases added a new column, he extended it upwards as well. In 1902 he proposed two gases lighter than hydrogen: one, about 0.4, for an unexplained green line of the solar corona, the other, about 0.14, for the ether that was thought to carry light.[1] But a pattern need not go on beyond the place where it was found. Atomic numbers settled it: hydrogen has one proton, and nothing can come before one. The green line turned out to be iron that has lost thirteen electrons.[1] What was left is a surprise: the corona is over a million degrees hot.",
-    "hu": "Dmitrij Mengyelejev a táblázata hézagaiból ismeretlen elemeket jósolt meg, és igaza lett. Amikor a nemesgázok új oszlopot adtak hozzá, felfelé is meghosszabbította. 1902-ben két, a hidrogénnél könnyebb gázt javasolt: az egyiket, kb. 0,4-es atomtömeggel, a napkorona megmagyarázatlan zöld vonalára, a másikat, kb. 0,14-dal, az éterre, amelyről azt hitték, hogy a fényt hordozza.[1] Egy mintázat azonban nem folytatódik szükségképpen ott, ahol már nem vizsgálták. A rendszám döntött: a hidrogénnek egy protonja van, az egy előtt pedig nincs semmi. A zöld vonalról kiderült, hogy tizenhárom elektronját elvesztett vasé.[1] Maradt egy meglepetés: a korona több mint egymillió fokos.",
+    "en": "Dmitri Mendeleev had predicted unknown elements from the gaps of his table, and been right. When the noble gases added a new column, he extended it upwards as well. In the early 1900s he proposed two gases lighter than hydrogen: one, at most 0.4, for an unexplained green line of the solar corona, the other, at most 0.17, for the ether that was thought to carry light.[1] But a pattern need not go on beyond the place where it was found. Atomic numbers settled it: hydrogen has one proton, and nothing can come before one. The green line turned out to be iron that has lost thirteen electrons.[2] What was left is a surprise: the corona is over a million degrees hot.",
+    "hu": "Dmitrij Mengyelejev a táblázata hézagaiból ismeretlen elemeket jósolt meg, és igaza lett. Amikor a nemesgázok új oszlopot adtak hozzá, felfelé is meghosszabbította. Az 1900-as évek elején két, a hidrogénnél könnyebb gázt javasolt: az egyiket, legfeljebb 0,4-es atomtömeggel, a napkorona megmagyarázatlan zöld vonalára, a másikat, legfeljebb 0,17-dal, az éterre, amelyről azt hitték, hogy a fényt hordozza.[1] Egy mintázat azonban nem folytatódik szükségképpen ott, ahol már nem vizsgálták. A rendszám döntött: a hidrogénnek egy protonja van, az egy előtt pedig nincs semmi. A zöld vonalról kiderült, hogy tizenhárom elektronját elvesztett vasé.[2] Maradt egy meglepetés: a korona több mint egymillió fokos.",
     "src": [
-     "https://en.wikipedia.org/wiki/Coronium"
+     "https://d-nb.info/1203969031/34",
+     "https://aas.org/posts/news/2019/02/month-astronomical-history-march"
     ]
    },
    {
