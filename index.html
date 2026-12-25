@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive periodic table</title>
-<meta name="claude:search" content="An interactive periodic table of all 118 chemical elements. A photo wall shows real photographs of nearly every element. Click an element for its photos and drawings as a solid, liquid and gas, its standard reduction potential with a galvanic cell builder, an animated Bohr shell diagram, and properties such as ionisation energy, radius, abundance, half-life and cosmic origin. Recolour the table by category, state or appearance at any temperature, redox potential, electronegativity, density, melting point, abundance, radioactivity, origin or discovery year. A colourful classroom-poster style chemistry reference.">
+<meta name="claude:search" content="An interactive periodic table of all 118 chemical elements. Click an element for its photos and drawings as a solid, liquid and gas, its standard reduction potential with a galvanic cell builder, an animated Bohr shell diagram, and properties such as ionisation energy, radius, abundance, half-life and cosmic origin. Recolour the table by category, state or appearance at any temperature, redox potential, electronegativity, density, melting point, abundance, radioactivity, origin or discovery year. A colourful classroom-poster style chemistry reference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -294,7 +294,7 @@ aside section{scroll-margin-top:60px}
 @container(min-width:680px){.sb{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.sp{position:sticky;top:112px}.sb .hero img{aspect-ratio:4/5;max-height:none}}
 @media(max-width:700px){#sto{inset:0;width:auto;border:0;border-radius:0;padding:0 16px 20px}.sh{margin:0 -16px;padding:10px 16px}html:has(#sto:not([hidden])){overflow:hidden}}
 #stoB{justify-self:start}#sto>.nav{position:sticky;bottom:-22px;z-index:2;background:var(--panel);margin:0 -26px -22px;padding:12px 26px 16px;border-top:1px solid var(--line)}@media(max-width:700px){#sto>.nav{bottom:-20px;margin:0 -16px -20px;padding:10px 16px 14px}}
-#trend{min-width:717px;margin-top:22px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
+#trend{min-width:717px;margin-top:22px}#pt.words .tile .v{white-space:normal;font-size:clamp(6.5px,21.5cqi,11px);line-height:.98;letter-spacing:-.02em}.serb{position:sticky;left:0;width:min(100%,calc(100vw - 2*max(16px,3vw)))}.serl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 1px;margin:8px 0}.serl i{font-style:normal;color:var(--mute);font-weight:700}.serl button{border:0;border-radius:8px;min-width:41px;min-height:44px;padding:4px 3px;color:var(--tink);font:inherit;cursor:pointer;display:grid;justify-items:center;align-content:center;box-shadow:inset 0 0 0 1px #0000001a}.serl button.lt{color:#fff}.serl b{font-size:17px;line-height:1.1}.serl span{font-size:10.5px;line-height:1.2}.serl .h{box-shadow:inset 0 0 0 1.5px var(--mute)}.serl button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}.serb .note{max-width:760px}#trend h2{margin:0 0 4px;font-size:17px;line-height:1.2}#trend svg{display:block;width:100%;height:auto;cursor:pointer}
 #trend svg text{font:500 11.5px Figtree,sans-serif;fill:var(--mute)}#trend .nm{font-weight:700;fill:var(--ink)}#trend .nm.s{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 #trend .b0{fill:var(--panel)}#trend .b1{fill:none}#trend .g{stroke:var(--line);fill:none}#trend .ln{stroke:var(--mute);stroke-width:1;fill:none;opacity:.6}
 #trend circle{stroke:#0003;stroke-width:.8}#trend circle.sel{stroke:var(--ink);stroke-width:2.5}#trend circle.dim{opacity:.2}#thov circle{fill:none;stroke:var(--ink);stroke-width:2}#thov .hl{stroke:var(--ink);stroke-width:1;opacity:.4}#trend .note{margin-top:4px}
@@ -350,7 +350,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
   <div class="seg" id="mgt" role="tablist"></div>
   <div class="seg" id="modes" role="group" aria-label="Colour by">
     <div class="mg" role="group" aria-labelledby="mg0"><span id="mg0" data-i>Overview</span><div><button data-m="cat" data-i>Category</button><button data-m="story" data-i>Story</button><button data-m="scat" data-i>Patterns</button><button data-m="sim" data-i>Similar elements</button></div></div>
-    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>The substance</span><div><button data-m="photo" data-i>Photos</button><button data-m="look" data-i>Appearance</button><button data-m="state" data-i>State</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="dens" data-i>Density</button><button data-m="mohs" data-i>Mohs hardness</button><button data-m="mag" data-i>Magnetism</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="tc" data-i>Thermal conductivity</button><button data-m="vol" data-i>Atomic volume</button><button data-m="cp" data-i>Specific heat</button></div></div>
+    <div class="mg" role="group" aria-labelledby="mg1"><span id="mg1" data-i>The substance</span><div><button data-m="look" data-i>Appearance</button><button data-m="state" data-i>State</button><button data-m="mp" data-i>Melting point</button><button data-m="bp" data-i>Boiling point</button><button data-m="dens" data-i>Density</button><button data-m="mohs" data-i>Mohs hardness</button><button data-m="mag" data-i>Magnetism</button><button data-m="cond" data-i>Electrical conductivity</button><button data-m="tc" data-i>Thermal conductivity</button><button data-m="vol" data-i>Atomic volume</button><button data-m="cp" data-i>Specific heat</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg2"><span id="mg2" data-i>The atom</span><div><button data-m="mass" data-i>Relative atomic mass</button><button data-m="en" data-i>Electronegativity</button><button data-m="rad" data-i>Covalent radius</button><button data-m="ion" data-i>Ionic radius</button><button data-m="vdw" data-i>Van der Waals radius</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg3"><span id="mg3" data-i>Electrons</span><div><button data-m="blk" data-i>Orbitals</button><button data-m="ie" data-i>Ionisation energy</button><button data-m="spin" data-i>Unpaired electrons</button><button data-m="ea" data-i>Electron affinity</button><button data-m="exc" data-i>Excitation energy</button><button data-m="rel" data-i>Relativistic effect</button><button data-m="eta" data-i>Chemical hardness</button><button data-m="pol" data-i>Polarisability</button></div></div>
     <div class="mg" role="group" aria-labelledby="mg4"><span id="mg4" data-i>Bonding and structure</span><div><button data-m="lewis" data-i>Lewis symbols</button><button data-m="bond" data-i>Bond map</button><button data-m="ltype" data-i>Lattice type</button><button data-m="lat" data-i>Crystal structure</button><button data-m="met" data-i>Metallic radius</button></div></div>
@@ -414,7 +414,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=030b48d3"></script>
+<script src="hu.js?v=2fa2bb22"></script>
 <script src="about.js?v=a0b2392c"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -436,7 +436,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="tourmap.js?v=ad0456f4"></script>
-<script src="tours.js?v=49455c3b"></script>
+<script src="tours.js?v=4795f133"></script>
 <script src="tourfigs.js?v=bef21ce3"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
@@ -689,7 +689,7 @@ const FAM={a:'Alkali metals: soft, shiny metals with one outer electron. They re
 const degC=v=>String(Math.round(v-273.15)).replace('-','−');
 // a property of one atom, or of the element as a substance: textbooks print the two tables apart
 const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:'a',eta:'a',pol:'a',rel:'a',exc:'a',iso:'a',hl:'a',nuc:'a',mass:'a',
-  photo:'b',look:'b',state:'b',mp:'b',bp:'b',dens:'b',ltype:'b',lat:'b',vol:'b',met:'b',cond:'b',tc:'b',mag:'b',mohs:'b',cp:'b',redox:'b'};
+  look:'b',state:'b',mp:'b',bp:'b',dens:'b',ltype:'b',lat:'b',vol:'b',met:'b',cond:'b',tc:'b',mag:'b',mohs:'b',cp:'b',redox:'b'};
 const lensLine=()=>!LENS[mode]?'':`<p class="lens lens-${LENS[mode]}">${tr(LENS[mode]==='a'?'A property of a single atom':'A property of the element as a substance, made of very many atoms')}</p>`;
 const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:2,iso:17,cond:18,tc:18};
 const lvNote=l=>l>level?` <small>${tr('(opens at the {0} level)',tr(LVN[l-1]).toLowerCase())}</small>`:'';
@@ -967,10 +967,8 @@ const MODES={
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
   state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>${level<2?`<p class="note">${tr('Drag the slider to warm or cool the whole table. Kelvin (K) counts from the coldest possible temperature, −273 °C.')}</p>`:''}`,
     tile:e=>({bg:stateEst(e,T)?`repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),${STATE[state(e,T)]}`:STATE[state(e,T)],cls:''}),val:e=>tr(state(e,T))+(stateEst(e,T)?'?':'')},
-  photo:{key:()=>`<h2>${tr('Photographs of the elements')}</h2><p class="note">${tr('{0} of 118 elements have a freely licensed photo of the element itself. Hatched ones were never made in visible amounts, or no such free photo exists. Click any element for its photos in each phase.',E.filter(e=>(PH[e.s]||[]).some(p=>p.main)).length)}</p>`,
-    tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
-    tile:e=>MODES.photo.tile(e),val:e=>e.name},
+    tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
   aq:{key:()=>`<h2>${tr('Ions in water')}</h2><div class="chips">${Object.keys(AQ).flatMap(s=>aqIons(s).map(([i,n,c,tier])=>`<span class="chip${tier===3?' fh':''}" style="background:${c};color:${inkOn(c)}">${i} ${tr(n.split(';')[0])}</span>`)).join('')}<span class="chip" style="background:#f4f6f9;color:#111">${tr('colourless')}</span></div>
     <p class="note">${tr('In water, metal ions are wrapped in water molecules, or in oxide ions in oxoanions such as MnO₄⁻ and Cr₂O₇²⁻. Many transition-metal ions are coloured, and the colour changes with the oxidation state (Fe²⁺ against Fe³⁺) and with what surrounds the ion (Co²⁺ is pink in water, blue with chloride). Ions of the main-group metals, and Zn²⁺ or Ag⁺, are colourless.')}</p>
     ${level>2?`<p class="note">${tr('There are two causes. Ions with a partly filled d subshell (Ti³⁺ to Cu²⁺) absorb light as a d electron jumps across the crystal-field gap (d–d). Ions with no d electrons at all, VO₂⁺, CrO₄²⁻, Cr₂O₇²⁻ and MnO₄⁻, get their much more intense colour from charge transfer: an electron jumps from an oxide ion onto the empty d orbitals of the metal. Manganate, MnO₄²⁻, has one d electron, but its green is charge transfer too: its d–d band lies in the near infrared. Pure [Cr(H₂O)₆]³⁺ and [Fe(H₂O)₆]³⁺ are violet; ordinary solutions look green (chloride or sulfate replaces water) or yellow-brown (the ion loses a proton).')}</p>`:''}
@@ -992,7 +990,7 @@ const MODES={
     col:e=>oxF!=null?(e.oxC.includes(oxF)?OXC(oxF):e.oxA.includes(oxF)?'#f1ece2':null):e.oxC.length?OXC(Math.max(...e.oxC)):null,
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
-  redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: hardly gives them away':'+2.87 fluorine: grabs them'},get note(){return level<2?'The activity series of school books. A bluer metal gives its electrons away more easily and pushes a less blue one out of its dissolved salt. Hydrogen is there for comparison. Grey: not in this series.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
+  redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: hardly gives them away':'+2.87 fluorine: grabs them'},get note(){return level<2?'The bluer the metal, the more easily it gives its electrons away. Hydrogen is there for comparison. Grey: not in the series of school books.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
@@ -1072,7 +1070,7 @@ const inSer=e=>SERM.includes(e.s);
 const rxW=e=>e.E0==null?null:e.z===1?['borderline','stands between the metals that release hydrogen from acids and those that do not']:'aetplc'.includes(e.cat)?(e.E0<-2?['gives easily','gives its electrons away very easily']:e.E0<0?['gives','gives its electrons away']:['hardly gives','holds on to its electrons']):['F','Cl','Br','I','O'].includes(e.s)?['takes','takes electrons from others']:['weak','neither gives nor takes strongly in water'];
 function fact(e){
   if(mode==='redox'&&level<2)return tr(inSer(e)?rxW(e)[1]:'not in this series');
-  const M=MODES[mode];if(mode==='photo'||mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
+  const M=MODES[mode];if(mode==='story')return'';if(mode==='scat'||mode==='bond'||mode==='sim'||mode==='nuc')return AN.text(mode,e);
   let v=mode==='tc'?tcT(e):mode==='cat'?tr(CATS[e.cat]):mode==='lat'?(l=>l?tr(LT.KIND[LT.kind(l)][0])+(l.pred?'?':''):'—')(lat0(e)):mode==='ox'?((e.oxC.length?[...e.oxC].sort((a,b)=>a-b):e.oxA).map(oxs).join(', ')||'—')+(e.oxC.length&&oxRare(e).length?'; '+tr('less common: {0}',oxRare(e).map(oxs).join(', ')):''):mode==='org'?e.org.map(o=>tr(ORG[o][0])).join(', '):mode==='dens'&&e.d!=null?dec(+e.d.toPrecision(3)):mode==='hl'?hlT(e):mode==='iso'?tr('{0} stable, {1} in all',stab(e),ISO[e.z-1].length):mode==='mag'&&e.mag?tr(level<2?(magS(e)?'a magnet attracts it strongly':'a magnet hardly affects it'):MAG[magAt(e)][0]).toLowerCase():mode==='aq'&&aqIons(e.s).length?aqIons(e.s).map(([i,n])=>`${i} ${tr(n.split(';')[0])}`).join(', '):mode==='aq'&&aq0(e.s)?`${aq0(e.s)} ${tr('colourless')}`:mode==='cond'?condT(e)+(CONDF[e.s]?' ('+tr(CONDF[e.s][0][0])+')':''):mode==='mohs'&&e.s==='C'?tr('graphite {0}, diamond {1}',dec(.5),10):mode==='ion'&&e.ion!=null?`${ionT(e,e.ionQ)} ${dec(e.ion)}`:mode==='spin'&&QU.ground(e)?`${QU.unp(e)} (${QU.termT(QU.ground(e)[1])})`:M.val(e);
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
@@ -1084,7 +1082,7 @@ const modeName=()=>tr(EN_MODE[mode]);
 function paint(){
   const M=MODES[mode],qs=norm(q.value.trim()),hits=qs?E.map(e=>rank(e,qs)):null,none=!!hits&&!hits.some(Boolean);
   for(const b of modeBtns)b.setAttribute('aria-pressed',b.dataset.m===mode);
-  $('modesel').value=mode;pt.dataset.mode=mode;if(grpMode!==mode){grpMode=mode;grpSel=null;groupUI()}
+  $('modesel').value=mode;pt.dataset.mode=mode;pt.classList.toggle('words',mode==='redox'&&level<2);if(grpMode!==mode){grpMode=mode;grpSel=null;groupUI()}
   $('nores').hidden=!none;$('noresT').textContent=none?tr('No matching elements'):'';
   const cur=E[sel-1]||{};pt.querySelectorAll('.ax').forEach(a=>a.classList.toggle('on',a.dataset.g?+a.dataset.g===cur.grp:+a.dataset.p===cur.y));
   tiles.forEach((t,i)=>{
@@ -1136,8 +1134,15 @@ const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.v
  crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
+// under the table of the activity series: the series itself, in the colours of the tiles
+function serDraw(box){
+  box.hidden=false;const foc=box.contains(document.activeElement)?document.activeElement.dataset.sz:null;
+  box.innerHTML=`<div class="serb"><h2>${tr('The activity series of the better-known metals')}</h2><div class="serl">${SERM.map(x=>{const e=E[zOf(x)-1],t=tiles[e.z-1];return`<button type="button" data-sz="${e.z}" class="${t.classList.contains('lt')?'lt':''}${x==='H'?' h':''}" style="background:${t.style.background}" aria-pressed="${e.z===sel}"><b>${x==='H'?'(H)':x}</b> <span>${e.name}</span></button>`}).join('<i aria-hidden="true">›</i>')}</div><p class="note">${tr(SERN)}</p></div>`;
+  box.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>pick(+b.dataset.sz));
+  if(foc){const b=box.querySelector(`[data-sz="${foc}"]`);if(b)b.focus({preventScroll:true})}
+}
 function trendDraw(){
-  const box=$('trend'),D=level>1&&TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
+  const box=$('trend');if(level<2&&mode==='redox')return serDraw(box);const D=level>1&&TREND[mode];box.hidden=!D;if(!D)return void(box.innerHTML='');
   const[get,log,est]=D,f=v=>log?Math.log10(v):v,P=E.map(e=>{const v=get(e);return v==null?null:f(v)}),V=P.filter(v=>v!=null);
   const W=Math.max(700,pt.clientWidth),Hh=230,L=66,R=12,Tp=24,B=30,tx=z=>L+(z-.5)*(W-L-R)/118;
   let lo=Math.min(...V),hi=Math.max(...V);const ticks=[];
@@ -1178,7 +1183,7 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,tc:37,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,look:36,photo:25,look:26,story:26};
+const SRCI={nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,tc:37,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,look:26,story:26};
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e'],tc:['Ho, Powell & Liley 1972','10.1063/1.3253100']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
@@ -1325,10 +1330,10 @@ function plate(an,cat){
   return`<p class="cell">${tr('A plate of {0} in a solution of {1} ions: {0} dissolves and {2} is deposited on the plate. If all of it sticks, per mole of {0} dissolved: −{3} g + {4} × {5} g ≈ {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f1(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
 }
 // the activity series of school books, in the order of the potentials on this page, with the chosen element picked out
-const SERM='K Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Ag Au'.split(' '),SERH='F Cl Br I'.split(' ');
+const SERM='K Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Ag Au'.split(' '),SERH='F Cl Br I'.split(' '),SERN='Metals on the left give up electrons more readily. A metal can push those to its right out of their dissolved salts, unless it reacts with the water first (potassium, calcium, sodium). Those before hydrogen can release it from acids.';
 function series(e){
   const S=SERM.includes(e.s)?SERM:SERH.includes(e.s)?SERH:null;if(!S)return'';
-  return`<h4>${tr(S===SERM?'Its place in the activity series':'Its place among the halogens')}</h4><p class="ser">${S.map(x=>x===e.s?`<b>${x}</b>`:x==='H'?'(H)':x).join(' › ')}</p><p class="note">${tr(S===SERM?'Metals on the left give up electrons more readily. A metal can push those to its right out of their dissolved salts, unless it reacts with the water first (potassium, calcium, sodium). Those before hydrogen can release it from acids.':'A halogen can push those to its right out of their dissolved salts; fluorine reacts with the water itself first.')}</p>`;
+  return`<h4>${tr(S===SERM?'Its place in the activity series':'Its place among the halogens')}</h4><p class="ser">${S.map(x=>x===e.s?`<b>${x}</b>`:x==='H'?'(H)':x).join(' › ')}</p><p class="note">${tr(S===SERM?SERN:'A halogen can push those to its right out of their dissolved salts; fluorine reacts with the water itself first.')}</p>`;
 }
 function redox(e){
   if(level<2)return mode!=='redox'?'':`<section class="full redox"><h3>${tr('Giving electrons away')}</h3>${inSer(e)?`<p>${cap1(tr(rxW(e)[1]))}.</p>${ladder(e)}${series(e)}`:`<p class="note">${tr('This element is not in the series of school books.')}</p>`}</section>`;
@@ -1910,6 +1915,7 @@ function fromHash(){
   const e=find(name),n=(k,a,b)=>/^\d+$/.test(P[k]||'')?Math.min(b,Math.max(a,+P[k])):null;
   if(e&&sel!==e.z){sel=e.z;hero=null;al=null;lv=0}
   if(P.tab==='story')P.view='story'; // an older form of the link
+  if(P.view==='photo')P.view='look'; // the wall of photos is gone; the photos are in the panels
   // a link without a level still opens what it points to
   if(LEVELS.includes(P.level))level=LEVELS.indexOf(P.level)+1;else if(OLDLV[P.level])level=OLDLV[P.level]; // links made before there were four levels
   if(P.quantum==='excited'||P.quantum==='calc')level=4;
@@ -2013,7 +2019,7 @@ function bldOpen(){
   const d=$('bld');d.hidden=false;
   const vs=bldViews(),opt=k=>`<option value="${k}">${esc(vName(k))}</option>`;
   $('bldV').innerHTML=`<option value="">${tr('no colour')}</option>`+vs.map(opt).join('');
-  d.querySelectorAll('.bldX').forEach(s=>s.innerHTML=`<option value="">${tr('none')}</option>`+vs.filter(k=>k!=='cat'&&k!=='look'&&k!=='photo').map(opt).join(''));
+  d.querySelectorAll('.bldX').forEach(s=>s.innerHTML=`<option value="">${tr('none')}</option>`+vs.filter(k=>k!=='cat'&&k!=='look').map(opt).join(''));
   if(!BLD.title)BLD.title=tr('Periodic table');
   if(!BLD.foot)BLD.foot=tr('For elements with no stable isotope, the mass number of the longest-lived isotope is given in brackets.');
   if(BLD.view&&!MODES[BLD.view])BLD.view=mode;

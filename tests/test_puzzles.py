@@ -357,7 +357,12 @@ def test_the_starter_level_has_the_activity_series_without_volts(open_page):
     # each word says what the metal does, and the sample tile says with what
     assert (words['K'], words['Fe'], words['Au'], words['H']) == ('gives easily', 'gives', 'hardly gives', 'borderline')
     assert 'electrons?' in page.inner_text('#smp .lv')
-    assert page.is_hidden('#trend')
+    # the series itself stands under the table, in the colours of the tiles, and opens the elements
+    assert page.locator('#trend svg').count() == 0 and page.locator('#trend [data-sz]').count() == 14
+    assert page.evaluate("[...document.querySelectorAll('#trend [data-sz]')].every(b=>b.style.background===document.querySelector(`.tile[data-z=\"${b.dataset.sz}\"]`).style.background)")
+    assert 'push those to its right' in page.inner_text('#trend')
+    page.click('#trend [data-sz="29"]')
+    assert 'Copper' in page.inner_text('#info h2') and page.get_attribute('#trend [data-sz="29"]', 'aria-pressed') == 'true'
     page.click('.tile[data-z="9"]')
     assert 'not in the series' in page.inner_text('#info .redox')
     # in the other views the starter panel stays as short as it was

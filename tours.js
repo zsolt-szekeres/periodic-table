@@ -30,15 +30,15 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#view=photo",
-    "en": "The Photos view shows real samples of 96 elements. A hatched tile means there is no suitable free photo. The heaviest elements have only ever been made a few atoms at a time, far too few to see.[1]",
-    "hu": "A Fotók nézet 96 elem valódi mintáját mutatja. A sraffozott mező azt jelzi, hogy nincs hozzá megfelelő, szabadon felhasználható fotó. A legnehezebb elemekből egyszerre csak néhány atomot állítottak elő, ennyit nem lehet látni.[1]",
+    "h": "#view=look&t=298",
+    "en": "The Appearance view shows roughly what the elements look like at room temperature. A dotted tile is a gas. Nobody has ever seen a visible piece of the hatched ones: the heaviest elements have only ever been made a few atoms at a time, far too few to see.[1]",
+    "hu": "A Megjelenés nézet nagyjából azt mutatja, milyenek az elemek szobahőmérsékleten. A pöttyös mező gáz. A sraffozott elemekből még senki sem látott szemmel látható darabot: a legnehezebbekből egyszerre csak néhány atomot állítottak elő, ennyit nem lehet látni.[1]",
     "src": [
      "https://chemistryworld.com/3010921.article"
     ]
    },
    {
-    "h": "#iron&view=photo",
+    "h": "#iron&view=look&t=298",
     "en": "Click any element to open its own panel: photos, a drawing of its atom, the most important data and its story. Here it is iron. The arrows at the bottom of the panel step to the next element.",
     "hu": "Kattints bármelyik elemre, és megnyílik a saját panelje: fotók, az atomja rajza, a legfontosabb adatai és a sztorija. Itt most a vasé. A panel alján lévő nyilakkal a következő elemre léphetsz."
    },
@@ -313,7 +313,7 @@ window.TOURS=[
     "fig": "giving"
    },
    {
-    "h": "#chlorine&view=photo",
+    "h": "#chlorine&view=look&t=298",
     "en": "Positive and negative attract, so the two kinds line up by turns in every direction and build a crystal: table salt. This attraction is what makes the exchange pay off. A metal that reacts violently with water and a poisonous gas have become something you eat.[1] A substance made of the joined atoms of different elements is a compound, and it can be quite unlike the elements it is made of.",
     "hu": "A pozitív és a negatív vonzza egymást, ezért a kétféle atom minden irányban felváltva sorakozik, és kristályt épít: ez a konyhasó. Ettől a vonzástól éri meg a csere. Egy vízzel hevesen reagáló fémből és egy mérgező gázból olyasmi lett, amit megeszünk.[1] Az olyan anyag, amelyben különböző elemek atomjai kapcsolódnak össze, vegyület, és egészen más lehet, mint az elemek, amelyekből áll.",
     "src": [
@@ -519,7 +519,7 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#magnesium&view=photo",
+    "h": "#magnesium&view=look&t=298",
     "en": "A riddle from the laboratory. Someone burns 2.4 grams of magnesium, a light silvery metal, in oxygen and weighs the white powder that is left: 4.0 grams. It has got heavier! Someone else heats 10.0 grams of limestone very strongly, and only 5.6 grams remain. It has got lighter! Both scales work well. What is going on?",
     "hu": "Rejtvény a laboratóriumból. Valaki oxigénben eléget 2,4 gramm magnéziumot, egy könnyű, ezüstös fémet, és megméri a visszamaradó fehér port: 4,0 gramm. Nehezebb lett! Valaki más 10,0 gramm mészkövet nagyon erősen hevít, és csak 5,6 gramm marad belőle. Könnyebb lett! Mindkét mérleg jó. Mi történt?"
    },
@@ -1289,7 +1289,7 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#gold&view=photo&level=core",
+    "h": "#gold&view=look&t=298&level=core",
     "en": "Around 1909, in Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden fired fast alpha particles, the positively charged nuclei of helium atoms, at a very thin gold foil. Almost all went straight through, but a few bounced back, as if they had hit something tiny and heavy.[1] In 1911 Rutherford explained it: nearly all the mass and all the positive charge sit in a tiny nucleus, and the electrons move in the empty space around it. Today we know that a nucleus is ten thousand to a hundred thousand times narrower than its atom.[2] Its positive particles are protons; in 1932 James Chadwick found the neutrons beside them.[1]",
     "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors alfa-részecskéket, vagyis pozitív töltésű héliumatommagokat lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna.[1] Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, az elektronok pedig a körülötte lévő üres térben mozognak. Ma már tudjuk, hogy az atommag tízezerszer–százezerszer kisebb átmérőjű az atomnál.[2] A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel.[1]",
     "src": [

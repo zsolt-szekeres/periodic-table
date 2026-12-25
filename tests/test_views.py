@@ -93,9 +93,10 @@ def test_semimetals_are_not_called_metals(open_page):
         assert 'for a metal' not in open_page(f'#{name}').inner_text('#info')
 
 
-def test_photo_count_matches_the_tiles(open_page):
+def test_an_old_link_to_the_photos_opens_the_appearance(open_page):
     page = open_page('#iron&view=photo')
-    assert int(page.inner_text('#key .note').split()[0]) == page.evaluate("[...document.querySelectorAll('#pt .tile')].filter(t=>/img\\/t\\//.test(t.style.background||t.style.backgroundImage)).length")
+    assert page.evaluate("document.querySelector('#modes [data-m][aria-pressed=true]').dataset.m") == 'look'
+    assert page.locator('#modes [data-m=photo]').count() == 0 and page.locator('#info .hero img').count() == 1
 
 
 def test_story_keeps_the_focus_on_a_phone(open_page):
@@ -432,7 +433,7 @@ def test_starter_legends_are_short(open_page):
 GROUPS = ['Overview', 'The substance', 'The atom', 'Electrons', 'Bonding and structure', 'Reactions', 'Nucleus', 'Nature and people']
 
 
-@pytest.mark.parametrize('level, groups, views', [('starter', 5, 20), ('core', 8, 35), ('higher', 8, 44), ('expert', 8, 48)])
+@pytest.mark.parametrize('level, groups, views', [('starter', 5, 19), ('core', 8, 34), ('higher', 8, 43), ('expert', 8, 47)])
 def test_eight_groups_in_the_same_order(open_page, level, groups, views):
     page = open_page(f'#view=cat&level={level}')
     seen = page.evaluate("[...document.querySelectorAll('#modes>.mg')].filter(g=>!g.hidden).map(g=>[g.querySelector('span').textContent,[...g.querySelectorAll('button')].filter(b=>!b.hidden).length])")
@@ -477,10 +478,10 @@ def test_whole_kelvins(open_page):
 
 
 def test_what_an_element_is_like_at_room_temperature(open_page):
-    # Photos and Appearance stand among the views of the substance
+    # Appearance stands first among the views of the substance
     page = open_page('#view=look&t=400&level=core', 'hu')
     first = page.evaluate("[...document.querySelectorAll('#mg1~div button')].slice(0,3).map(b=>b.dataset.m)")
-    assert first == ['photo', 'look', 'state']
+    assert first == ['look', 'state', 'mp']
     assert page.evaluate("[...document.querySelectorAll('#mg0~div button')].map(b=>b.dataset.m)") == ['cat', 'story', 'scat', 'sim']
     # every element has a sentence in both languages; the state it names is the state at 25 °C
     bad = page.evaluate("""()=>TEST.E.filter(e=>{const R=ROOM(e),t=R[0],s=TEST.state(e,298);
