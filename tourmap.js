@@ -17,7 +17,7 @@ box:['dmetals','hydrogen','halogens','alkali','oxygens','alkearth','nitrogens','
 rel:'states-mix states-forms states-uncertain join-metals metals-ident react-mole mix-body origin-body atom-disc origin-isotopes origin-nucleus ident-colours atomhist-isotopes tablehist-shape shape-period3 shape-fblock sizes-jumps sizes-inout oxstates-redox react-activity activity-metals acids-activity bonds-colours halogens-alkali halogens-nobles halogens-forces oxygens-forms oxygens-forces oxygens-nitrogens alkali-alkearth alkali-colours alkali-potential alkearth-colours alkearth-react alkearth-body borons-carbons carbons-forms carbons-conductors nitrogens-forces nitrogens-whyreact nobles-light hydrogen-isotopes hydrogen-forces dmetals-ioncolours dmetals-halffull whyreact-redox whyreact-jumps forms-crystals spdf-light spdf-spectra spdf-orbitals orbitals-jumps halffull-magnets light-spectra light-chains whycolour-complexes whycolour-relativity whycolour-fblock forces-inout chains-fblock magnets-conductors jumps-potential wrong-react wrong-spectra wrong-fblock wrong-uncertain wrong-shape'.split(' ').map(x=>x.split('-')),
 // planned tours, shown on the preview only: level, name, what they build on
 plan:[]};
-// A: {tr, esc, lang(), level(), LV, go(i), opener()}. Gives open(i), next(i), done(i), finish(i)
+// A: {tr, esc, lang(), level(), LV, go(i,step), opener()}. Gives open(i), next(i), done(i), finish(i)
 window.TOURMAPUI=A=>{
 const M=window.TOURMAP,{tr,esc}=A,T=window.TOURS,dev=/^(dev\.|localhost$|127\.)/.test(location.hostname);
 const N={},by=Object.fromEntries(T.map(t=>[t.en,t.id]));
@@ -40,7 +40,8 @@ function next(i){
 }
 const PX=168,PY=60,NW=142,NH=50,LX=132,GAP=22;
 const X=c=>LX+14+c*PX+M.cols.slice(1,4).filter(v=>c>=v).length*GAP;
-let dlg=null,sel=null,all=false,thr='fam';
+let dlg=null,sel=null,all=false,thr='fam',qry='';
+const F={},find=()=>{const l=A.lang();return(F[l]||(F[l]=window.TOURFIND(T,l)))(qry,A.level()).slice(0,8)};
 const small=()=>matchMedia('(max-width:700px)').matches,$$=s=>dlg.querySelector(s);
 const chip=k=>`<button type="button" class="tkc" data-n="${k}" style="--c:${col(k)}">${D.has(k)?'✓ ':''}${esc(name(k))}</button>`,col=k=>M.threads.find(t=>t[0]===M.at[k][0])[3];
 const says={done:'done',ready:'you can start it',later:'better after some others',plan:'planned'};
@@ -88,13 +89,34 @@ function wire(root){
   on('#tmD',()=>{D.has(sel)?D.delete(sel):D.add(sel);save();draw();$$('#tmD').focus()});
   on('#tmR',()=>{D.clear();save();draw()});
 }
+// the search above the map: the list opens under the field, a choice closes it and shows the tour on the map
+function hits(){
+  const o=$$('.tks ul'),n=$$('.tks [role=status]'),R=qry.trim().length>1?find():null;
+  o.hidden=!R||!R.length;o.innerHTML=(R||[]).map(({id,step})=>`<li><button type="button" data-h="${id}" style="--c:${col(id)}"><b>${esc(name(id))}</b> <span class="tn">${tr(A.LV[N[id].lv-1])}${D.has(id)?` · ✓ ${tr('done')}`:''}</span></button>${step==null?'':`<button type="button" class="sm" data-h="${id}" data-s="${step}" title="${tr('Open the tour at this step')}">${tr('Step {0}',step+1)}</button>`}</li>`).join('');
+  n.textContent=!R?'':R.length?tr('Tours found: {0}',R.length):tr('No tour found. Try another word.');n.classList.toggle('sr',!R||!!R.length);
+  $$('.tks .cl').hidden=!qry;
+  o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.h;if(b.dataset.s){dlg.close('go');A.go(N[k].i,+b.dataset.s);return}shut();choose(k,true);const t=$$(`.tkn[data-n=${k}]`);if(t)t.focus({preventScroll:true})});
+}
+const shut=()=>{const o=$$('.tks ul');if(o)o.hidden=true};
+function seek(){
+  const f=$$('.tks input'),box=$$('.tks');f.value=qry;$$('.tks .cl').hidden=!qry;
+  f.oninput=()=>{qry=f.value;hits()};f.onfocus=()=>{if(qry)hits()};
+  $$('.tks .cl').onclick=()=>{qry=f.value='';hits();f.focus()};
+  box.onkeydown=e=>{
+    const B=[f,...box.querySelectorAll('ul:not([hidden]) button[data-h]:not([data-s])')],i=B.indexOf(e.target.closest('li')?e.target.closest('li').firstChild:f);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const b=B[i+(e.key==='ArrowDown'?1:-1)];if(b)b.focus()}
+    else if(e.key==='Enter'&&e.target===f){e.preventDefault();if(B[1])B[1].click()}
+    else if(e.key==='Escape'&&(qry||e.target!==f)){e.preventDefault();e.stopPropagation();qry=f.value='';hits();f.focus()}
+  };
+  box.onfocusout=e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))shut()};
+}
 function fit(){const v=$$('.tkv'),w=$$('.tkw');if(w)w.style.zoom=all?Math.min(1,(v.clientWidth-4)/w.offsetWidth):''}
 function draw(){
   const v0=$$('.tkv'),at=v0?[v0.scrollLeft,v0.scrollTop]:null,s=small();
-  dlg.innerHTML=`<div class="tkx"><h2>${tr('Map of the tours')}</h2>${s?'':`<button type="button" class="sm" id="tmZ" aria-pressed="${all}">${tr('Whole map')}</button>`}<button type="button" class="sm" id="tmX" aria-label="${tr('Close')}">✕</button></div>
+  dlg.innerHTML=`<div class="tkx"><h2>${tr('Map of the tours')}</h2><div class="tks" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" enterkeyhint="search" placeholder="${tr('Search the tours')}" aria-label="${tr('Search the tours')}" autocomplete="off" maxlength="80"><button type="button" class="cl" aria-label="${tr('Clear the search')}" hidden>✕</button><ul hidden></ul><p role="status" class="sr"></p></div>${s?'':`<button type="button" class="sm" id="tmZ" aria-pressed="${all}">${tr('Whole map')}</button>`}<button type="button" class="sm" id="tmX" aria-label="${tr('Close')}">✕</button></div>
   ${s?list():canvas()}<div class="tkf" aria-live="polite">${info()}</div>
   ${s?'':`<p class="tkk tn"><span class="k ready"></span>${tr('you can start it')} <span class="k done">✓</span>${tr('done')} <span class="k later"></span>${tr('better after some others')}${dev&&M.plan.length?` <span class="k plan"></span>${tr('planned')}`:''} <span class="k ln"></span>${tr('builds on')} <span class="k lw"></span>${tr('related, shown for the chosen tour')}</p>`}`;
-  $$('#tmX').onclick=()=>dlg.close();
+  seek();$$('#tmX').onclick=()=>dlg.close();
   const z=$$('#tmZ');if(z)z.onclick=()=>{all=!all;z.setAttribute('aria-pressed',all);fit()};
   dlg.querySelectorAll('.tkn').forEach(b=>b.onclick=()=>choose(sel===b.dataset.n?null:b.dataset.n));
   dlg.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{thr=b.dataset.th;sel=null;draw();$$(`[data-th=${thr}]`).focus()});
@@ -105,9 +127,10 @@ function draw(){
   if(!s)v.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button||e.target.closest('button'))return;const x=e.clientX+v.scrollLeft,y=e.clientY+v.scrollTop;v.setPointerCapture(e.pointerId);v.classList.add('drag');v.onpointermove=m=>{v.scrollLeft=x-m.clientX;v.scrollTop=y-m.clientY};v.onpointerup=v.onpointercancel=()=>{v.onpointermove=null;v.classList.remove('drag')}};
 }
 function open(i){
-  if(dlg)dlg.remove();dlg=document.createElement('dialog');dlg.id='tmap';dlg.setAttribute('aria-label',tr('Map of the tours'));document.body.append(dlg);
+  if(dlg)dlg.remove();dlg=document.createElement('dialog');dlg.id='tmap';dlg.setAttribute('aria-label',tr('Map of the tours'));document.body.append(dlg);qry='';
   sel=i>=0?T[i].id:null;if(sel)thr=M.at[sel][0];draw();
   const rs=()=>{if(dlg&&small()!==!$$('.tkw'))draw();else fit()};addEventListener('resize',rs);
+  dlg.onpointerdown=e=>{if(!e.target.closest('.tks'))shut()};
   dlg.onclose=()=>{removeEventListener('resize',rs);const go=dlg.returnValue==='go';dlg.remove();dlg=null;if(!go)A.opener()};
   dlg.showModal();fit();const v=$$('.tkv');
   if(sel){const b=$$(`.tkn[data-n=${sel}]`);b.scrollIntoView({block:'center',inline:'center'});b.focus({preventScroll:true})}

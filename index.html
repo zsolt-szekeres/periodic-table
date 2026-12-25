@@ -251,6 +251,8 @@ aside section{scroll-margin-top:60px}
 .mapb{margin:8px 0 2px;border-color:#15803d!important;font-weight:700}
 #tmap{width:min(1500px,98vw);max-width:none;height:min(1000px,96dvh);max-height:none;padding:12px;border:0;border-radius:14px;background:var(--bg);color:var(--ink)}#tmap[open]{display:flex;flex-direction:column;gap:8px}#tmap::backdrop{background:#000a}
 #tmap .tkx{display:flex;gap:8px;align-items:center}#tmap h2{margin:0;flex:1;font-size:20px}#tmap .tkx .sm{min-height:44px;min-width:44px}
+.tks{position:relative;flex:0 1 440px}.tks>svg{position:absolute;left:15px;top:12px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;pointer-events:none}.tks input{width:100%;box-sizing:border-box;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 16px Figtree,sans-serif;padding:0 46px 0 44px}.tks input:focus{outline:3px solid var(--ink);outline-offset:1px}.tks .cl{position:absolute;right:0;top:0;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--mute);font-size:16px;cursor:pointer}
+.tks ul,.tks p:not(.sr){position:absolute;top:50px;left:0;right:0;z-index:9;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 10px 30px #0005;max-height:min(460px,60dvh);overflow:auto}.tks p:not(.sr){padding:12px 16px;font-size:15px}.tks li{display:flex;gap:6px;align-items:center}.tks li button[style]{flex:1;min-width:0;min-height:48px;text-align:left;padding:6px 10px;border:0;border-left:5px solid var(--c);border-radius:8px;background:none;color:var(--ink);font:500 15px/1.25 Figtree,sans-serif;cursor:pointer;display:grid}.tks li button[style]:is(:hover,:focus-visible){background:var(--panel)}.tks li .tn{font-size:13px}.tks li .sm{flex:none}
 .tkv{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;position:relative}.tkv.drag{cursor:grabbing;user-select:none}.tkw{position:relative}.tkw svg{position:absolute;inset:0;pointer-events:none}
 .tkh{position:sticky;top:0;height:36px;z-index:5;background:var(--bg)}.tkh span{position:absolute;top:4px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);text-align:center;line-height:28px;font-size:14px}.tkh b{position:sticky;left:140px;right:8px;padding:0 10px}
 .tkl{position:absolute;left:0;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,var(--bg))}.tkl span{position:sticky;left:0;z-index:4;display:flex;align-items:center;justify-content:center;width:124px;height:100%;box-sizing:border-box;padding:6px;border-radius:10px;background:var(--c);color:#fff;font-weight:700;font-size:14px;line-height:1.25;text-align:center}
@@ -259,7 +261,7 @@ aside section{scroll-margin-top:60px}
 .tkw path{fill:none}.tkw marker path{fill:context-stroke;stroke:none}.tkw .s{stroke:var(--c);stroke-width:2;stroke-opacity:.7}.tkw .gate{stroke-width:4}.tkw .w{stroke:var(--mute);stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;display:none}.tkw .w.on{display:inline}.tkw.has .s{stroke-opacity:.1}.tkw.has .s.on{stroke-opacity:1;stroke-width:4}
 .tkf{max-height:34%;overflow:auto;font-size:14px}.tkf p{margin:4px 0;line-height:1.45}.tkf h3{margin:0;font-size:17px}.tki{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.tka{display:flex;gap:8px;flex:none}.tka .sm{min-height:44px}.tkr{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tkc{font:600 13px Figtree,sans-serif;min-height:30px;padding:2px 10px;border-radius:15px;border:1.5px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer}.tkc:focus-visible{outline:3px solid var(--ink)}
 .tkk{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:var(--mute)}.tkk .k{width:22px;height:14px;box-sizing:border-box;border:2px solid #15803d;border-radius:4px;margin-left:12px;font-size:10px;line-height:10px;text-align:center;color:var(--ink)}.tkk .k:first-child{margin-left:0}.tkk .ready{box-shadow:0 0 0 2px #15803d61}.tkk .done{background:#15803d3d}.tkk .later{border-width:1px}.tkk .plan{border-style:dashed}.tkk .ln{border:0;border-top:3px solid #15803d;height:0;border-radius:0}.tkk .lw{border:0;border-top:3px dotted var(--mute);height:0;border-radius:0}
-@media(max-width:700px){#tmap{width:100vw;height:100dvh;border-radius:0;margin:0}.tkt{display:flex;gap:6px;overflow-x:auto;flex:none;padding:3px}.tkt button{flex:none;font:700 13px Figtree,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--c);background:var(--bg);color:var(--ink)}.tkt button[aria-pressed=true]{background:var(--c);color:#fff}#tmap .tkv{padding:4px 8px 12px}#tmap .tkv h3{margin:12px 0 6px;font-size:14px}#tmap .tkn{opacity:1;position:static;display:block;width:100%;height:auto;min-height:46px;margin:8px 0;padding:6px 12px;font-size:15px;text-align:left}.tkf{max-height:46%}.tki{flex-direction:column;gap:6px}}
+@media(max-width:700px){#tmap{width:100vw;height:100dvh;border-radius:0;margin:0}#tmap .tkx{flex-wrap:wrap}.tks{order:9;flex:1 0 100%}.tkt{display:flex;gap:6px;overflow-x:auto;flex:none;padding:3px}.tkt button{flex:none;font:700 13px Figtree,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--c);background:var(--bg);color:var(--ink)}.tkt button[aria-pressed=true]{background:var(--c);color:#fff}#tmap .tkv{padding:4px 8px 12px}#tmap .tkv h3{margin:12px 0 6px;font-size:14px}#tmap .tkn{opacity:1;position:static;display:block;width:100%;height:auto;min-height:46px;margin:8px 0;padding:6px 12px;font-size:15px;text-align:left}.tkf{max-height:46%}.tki{flex-direction:column;gap:6px}}
 .tl{font-size:12px;color:var(--mute);line-height:1.3}
 .tb{position:relative;display:grid;gap:2px;padding:4px 0;background:var(--bg);border-radius:4px;overflow:hidden}
 .tb i{display:block;height:7px;border-radius:4px}.tb u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
@@ -414,7 +416,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=2fa2bb22"></script>
+<script src="hu.js?v=4e0bfd08"></script>
 <script src="about.js?v=a0b2392c"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -435,7 +437,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="tourmap.js?v=ad0456f4"></script>
+<script src="toursearch.js?v=013691e2"></script>
+<script src="tourmap.js?v=bdde5ac7"></script>
 <script src="tours.js?v=4795f133"></script>
 <script src="tourfigs.js?v=bef21ce3"></script>
 <script src="nucdata.js?v=acd46973"></script>
@@ -2147,7 +2150,7 @@ const sub=t=>esc(t).replace(/\be_g/g,'e<sub>g</sub>'); // Unicode has no small l
 const subS=(x,L)=>x.src?sub(x[L]).replace(/\[(\d+(?:,\d+)*)\]/g,(_,n)=>`<sup class="rf0">${n.split(',').map(k=>srcN([x.src[k-1]],k-1)).join(', ')}</sup>`):sub(x[L]);
 // films of real experiments that a step shows; they illustrate the text, the numbered sources support it
 const vidS=(x,L)=>(x.vid||[]).map(v=>`<p class="vd0"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">▶ ${tr('Experiment on film:')} ${esc(v[L])}</a> <span>${esc(v.by)}, ${v.y} · ${tr('in English')}${v.no?` · <b>${tr('not for home')}</b>`:''}</span></p>`).join('');
-const TM=window.TOURMAPUI({tr,esc,lang:()=>lang==='hu'?'hu':'en',level:()=>level,LV:LVN,go:i=>tourGo(i,0),opener:()=>{const b=$('tourMap')||$('tourB');if(b)b.focus()}});
+const TM=window.TOURMAPUI({tr,esc,lang:()=>lang==='hu'?'hu':'en',level:()=>level,LV:LVN,go:(i,s=0)=>tourGo(i,s),opener:()=>{const b=$('tourMap')||$('tourB');if(b)b.focus()}});
 function tourDraw(){
   if(figG&&(!tour||tour[0]<0)){figG=null;paint()}
   const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
