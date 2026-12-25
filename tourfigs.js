@@ -62,9 +62,9 @@ function series(){
 }
 // energy levels of the outer electron of sodium above its ground state, in kJ/mol of atoms, from the NIST levels
 const LV={s:[['3s',0],['4s',308],['5s',397],['6s',435]],p:[['3p',203],['4p',362],['5p',419]],d:[['3d',349],['4d',413],['5d',443]],f:[['4f',414]]};
-const JMP={p:[['3p','3s',589],['4p','3s',330]],s:[['5s','3p',616],['6s','3p',515]],d:[['3d','3p',819],['4d','3p',569],['5d','3p',498]],f:[['4f','3d',1847]]};
+const JMP={p:[['3p','3s',589],['4p','3s',330]],s:[['5s','3p',616],['6s','3p',515],['4s','3p',1140]],d:[['3d','3p',819],['4d','3p',569],['5d','3p',498]],f:[['4f','3d',1847]]};
 // where each arrow leaves and lands on its level (0 to 36), and where its label stands: share of the way, then a shift
-const AT={all:{p:[[18,18,.5,0,0]],s:[[18,9,.68,-6,0]],d:[[18,27,.5,0,0]],f:[[18,22,.5,18,20]]},p:[[32,30,.5,30,0],[4,6,.45,-27,0]],s:[[32,28,.32,28,0],[4,6,.8,-28,0]],d:[[33,32,.4,30,8],[18,18,.45,0,0],[3,4,.62,-28,0]],f:[[18,22,.5,18,20]]};
+const AT={all:{p:[[18,18,.5,0,0]],s:[[18,9,.68,-6,0]],d:[[18,27,.5,0,0]],f:[[18,22,.5,18,20]]},p:[[32,30,.5,30,0],[4,6,.45,-27,0]],s:[[32,28,.32,28,0],[4,6,.35,-30,2],[18,0,.5,-30,12]],d:[[33,32,.4,30,8],[18,18,.45,0,0],[3,4,.62,-28,0]],f:[[18,22,.5,18,20]]};
 let ser='all';
 function letters(){
   const W=354,XC={s:34,p:122,d:212,f:296},y=e=>40+(496-e)/496*196,F=n=>n.toFixed(1),E={};for(const k in LV)for(const[n,e]of LV[k])E[n]=[XC[k],y(e)];
@@ -122,7 +122,7 @@ function hydrides(){
   const Y=t=>112-t*.82,F=n=>n.toFixed(1),nm=e=>`H₂${e}`,x=i=>74+i*72;
   const bars=()=>`<path d="M44 ${Y(0)}H348" stroke="var(--ink)" stroke-width="1.5"/>${[100,50,-50].map(t=>`<path d="M44 ${Y(t)}H348" class="g"/>`).join('')}${[100,50,0,-50].map(t=>`<text x="38" y="${F(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}
    ${HY.map(([e,t,,c],i)=>`<rect x="${x(i)-18}" y="${F(Math.min(Y(0),Y(t)))}" width="36" height="${F(Math.max(2,Math.abs(t)*.82))}" rx="3" fill="${c}"/><text x="${x(i)}" y="${F(t>0?Y(t)-6:Y(t)+15)}" text-anchor="middle" class="k" style="font-weight:800">${A.num(t)}</text>`).join('')}
-   <path d="M${x(3)} ${F(Y(-2))}L${x(1)} ${F(Y(-60))}L${x(0)+22} ${F(Y(-74))}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+   <path d="M${x(3)} ${F(Y(-2))}L${x(1)} ${F(Y(-60))}L${x(0)+22} ${F(Y(-80.1))}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 4"/>`;
   const mol=([e,,a,c],i)=>{const r=a*Math.PI/360,b=30+i*4,X=48+i*86,dx=Math.sin(r)*b,dy=Math.cos(r)*b;return`<path d="M${X} 80L${F(X-dx)} ${F(80+dy)}M${X} 80L${F(X+dx)} ${F(80+dy)}" stroke="var(--ink)" stroke-width="3"/><circle cx="${X}" cy="80" r="${14+i*2}" fill="${c}" stroke="#0003"/><text x="${X}" y="84.5" text-anchor="middle" style="font-weight:800;fill:#111">${e}</text>${[-1,1].map(s=>`<circle cx="${F(X+s*dx)}" cy="${F(80+dy)}" r="9" fill="#f4f6f8" stroke="#0006"/><text x="${F(X+s*dx)}" y="${F(84.5+dy)}" text-anchor="middle" style="fill:#111">H</text>`).join('')}<text x="${X}" y="152" text-anchor="middle" class="k">${A.num(a)}°</text>`};
   const bp=hyd==='bp';
   return out(`viewBox="0 0 354 200" aria-hidden="true" focusable="false">${bp?bars():HY.map(mol).join('')}${HY.map(([e],i)=>`<text x="${bp?x(i):48+i*86}" y="${bp?194:176}" text-anchor="middle" class="k" style="font-weight:800">${nm(e)}</text>`).join('')}${bp?'<text x="4" y="14" class="k">°C</text>':''}`,

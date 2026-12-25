@@ -660,8 +660,8 @@ window.TOURS=[
    },
    {
     "h": "#copper&view=cond",
-    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires:[1] copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly)[2], and the solid ones are brittle.[3] In reactions metals tend to give away electrons and nonmetals to take them:[4] in table salt, sodium gave one to chlorine, as you saw in the tour “Why do atoms join together?”.",
-    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható:[1] a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt)[2], a szilárdak pedig ridegek.[3] Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat:[4] a konyhasóban a nátrium egy elektront adott át a klórnak, ahogy a „Miért kapcsolódnak össze az atomok?” túrában láttad.",
+    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires:[1] copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly)[2], and the solid ones are brittle.[3] In reactions metals tend to give away electrons and nonmetals to take them:[4] in table salt, sodium gave one to chlorine. The tour “Why do atoms join together?” shows how.",
+    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható:[1] a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt)[2], a szilárdak pedig ridegek.[3] Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat:[4] a konyhasóban a nátrium egy elektront adott át a klórnak. Hogy hogyan, azt a „Miért kapcsolódnak össze az atomok?” túra mutatja meg.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
      "https://en.wikipedia.org/wiki/List_of_thermal_conductivities",
@@ -736,8 +736,8 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=mohs",
-    "en": "The third clue is the hardness. The harder material leaves a mark on the softer one. The Mohs scale puts materials in order in this way, from 1, very soft, to 10, diamond, which scratches everything here.[1] A steel knife, at about 5.5,[2] scratches copper and iron, but not chromium. You need not try it: the number is in the table.",
-    "hu": "A harmadik nyom a keménység. A keményebb anyag nyomot hagy a puhábbon. A Mohs-skála így állítja sorba az anyagokat, az 1-estől, a nagyon puhától a 10-esig, a gyémántig, amely itt mindent megkarcol.[1] Az acélkés, kb. 5,5-del,[2] megkarcolja a rezet és a vasat, a krómot viszont nem. Nem kell kipróbálnod: a szám ott van a táblázatban.",
+    "en": "The third clue is the hardness: the harder material scratches the softer one. The Mohs scale runs from 1, talc, to 10, diamond.[1] Some elements are softer than talc, such as graphite, 0.5, on carbon’s tile. Diamond, made of the same atoms, scratches everything here. A steel knife, about 5.5,[2] scratches copper and iron, but not chromium. You need not try it.",
+    "hu": "A harmadik nyom a keménység: a keményebb anyag megkarcolja a puhábbat. A Mohs-skála az 1-estől, a zsírkőtől a 10-esig, a gyémántig tart.[1] Néhány elem a zsírkőnél is puhább, például a grafit, 0,5-del, a szén csempéjén. Az ugyanilyen atomokból álló gyémánt itt mindent megkarcol. Az acélkés, kb. 5,5-del,[2] megkarcolja a rezet és a vasat, a krómot nem. Nem kell kipróbálnod.",
     "src": [
      "https://en.wikipedia.org/wiki/Mohs_scale",
      "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20276&section=3.6"
@@ -766,7 +766,7 @@ window.TOURS=[
     "hu": "Ne feledd a nyomozók szabályát: ismeretlen anyagot soha ne kóstolj, ne szagolj, ne fogj meg. Ez a nézet mutatja, miért. A higany szép, de a gőze mérgező, és nincs szaga.[1] Ma műszerek végzik a munkát: fénnyel vagy röntgensugárral világítják meg a mintát, és leolvassák, milyen elemek vannak benne.[2]",
     "src": [
      "https://www.cdc.gov/niosh/ershdb/EmergencyResponseCard_29750021.html",
-     "https://ims.evidentscientific.com/en/insights/understanding-x-ray-fluorescence-how-does-xrf-work"
+     "https://serc.carleton.edu/research_education/geochemsheets/techniques/XRF.html"
     ]
    },
    {
@@ -2094,7 +2094,7 @@ window.TOURS=[
     "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok bizonyos tekintetben hasonlítanak egymásra:[1] a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja savakkal és erős bázisokkal is reagál, ezt nevezzük amfoter viselkedésnek;[2] a bór és a szilícium savas oxidot[1] és üvegszerű hálózatot alkot, például a boroszilikát üvegben.",
     "src": [
      "https://en.wikipedia.org/wiki/Diagonal_relationship",
-     "https://www.products.pcc.eu/en/academy/oxides/"
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
     ]
    }
   ],
@@ -2325,10 +2325,11 @@ window.TOURS=[
    },
    {
     "h": "#chromium&view=oxa&level=core",
-    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic; with water CrO₃ gives chromic acid.[1] Manganese goes the same way, up to Mn₂O₇ (+7).[2] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
-    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad.[1] A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[2] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
+    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic;[1] with water CrO₃ gives chromic acid.[2] Manganese goes the same way, up to Mn₂O₇ (+7).[3] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
+    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas,[1] vízzel krómsavat ad.[2] A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[3] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
     "src": [
-     "https://www.products.pcc.eu/en/academy/oxides/",
+     "https://en.wikipedia.org/wiki/Chromium(II)_oxide",
+     "https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
     ]
    },
@@ -3959,10 +3960,11 @@ window.TOURS=[
    },
    {
     "h": "#view=mp&level=core",
-    "en": "Compare the five. The melting point does not simply rise or fall. Nitrogen and white phosphorus consist of small separate molecules, which hold on to each other only weakly. In grey arsenic and in antimony the atoms are linked into puckered layers, so much more heat is needed. In bismuth, with its larger atoms, the bonds are weaker, and it melts at 271 °C.[1] The other two quantities change steadily: downwards the outer electrons are easier to remove, and the elements become denser and more metallic.[2]",
-    "hu": "Hasonlítsd össze az ötöt. Az olvadáspont nem egyszerűen nő vagy csökken. A nitrogén és a fehérfoszfor kis, különálló molekulákból áll, amelyek csak gyengén vonzzák egymást. A szürke arzénben és az antimonban az atomok hullámos rétegekké kapcsolódnak össze, ezért sokkal több hő kell. A nagyobb atomokból álló bizmutban gyengébbek a kötések, és már 271 °C-on megolvad.[1] A másik két mennyiség egyenletesen változik: lefelé könnyebb eltávolítani a külső elektronokat, az elemek pedig egyre sűrűbbek és fémesebbek.[2]",
+    "en": "Compare the five. The melting point does not simply rise or fall. Nitrogen and white phosphorus consist of small separate molecules, which hold on to each other only weakly. In grey arsenic, antimony and bismuth the atoms are linked into puckered layers,[1] so much more heat is needed. In bismuth, with its larger atoms, the bonds are weaker, and it melts at 271 °C.[2] The other two quantities change steadily: downwards the outer electrons are easier to remove, and the elements become denser and more metallic.[3]",
+    "hu": "Hasonlítsd össze az ötöt. Az olvadáspont nem egyszerűen nő vagy csökken. A nitrogén és a fehérfoszfor kis, különálló molekulákból áll, amelyek csak gyengén vonzzák egymást. A szürke arzénben, az antimonban és a bizmutban az atomok hullámos rétegekké kapcsolódnak össze,[1] ezért sokkal több hő kell. A nagyobb atomokból álló bizmutban gyengébbek a kötések, és már 271 °C-on megolvad.[2] A másik két mennyiség egyenletesen változik: lefelé könnyebb eltávolítani a külső elektronokat, az elemek pedig egyre sűrűbbek és fémesebbek.[3]",
     "fig": "pnictrend",
     "src": [
+     "https://arxiv.org/pdf/1407.2179",
      "https://periodic-table.rsc.org/element/83/bismuth",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.3:_The_Elements_of_Group_15_(The_Pnicogens)"
     ]
@@ -5064,11 +5066,12 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=spin&level=higher&charge=2",
-    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although along the table 4s fills first, its electrons also leave first.[1] Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Once the atom is charged, 3d lies lower in energy than 4s.",
-    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a táblázatban haladva a 4s töltődik be előbb, az elektronjai távoznak először is.[1] Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Ha az atom töltést kap, a 3d energiája a 4s alá kerül.",
+    "en": "Now ions. Fe²⁺ is shown. Iron is [Ar] 3d⁶ 4s²: although along the table 4s fills first, its electrons also leave first.[1] Press + e⁻ twice to see neutral iron, then − e⁻ twice and watch the 4s boxes empty: Fe²⁺ is 3d⁶, and the free ion has four unpaired electrons. Why these two? In the neutral atom 3d already lies lower in energy than 4s, but it is small, and electrons crowded into it repel each other strongly. So the last two stay outside, in the roomier 4s,[2] and the outermost electrons are the first to go.",
+    "hu": "Most ionok. Az Fe²⁺ látható. A vas [Ar] 3d⁶ 4s²: bár a táblázatban haladva a 4s töltődik be előbb, az elektronjai távoznak először is.[1] Nyomd meg kétszer a + e⁻ gombot, hogy a semleges vasat lásd, majd kétszer a − e⁻ gombot, és figyeld, ahogy a 4s dobozai kiürülnek: az Fe²⁺ 3d⁶, és a szabad ionnak négy párosítatlan elektronja van. Miért éppen ez a kettő? A 3d energiája már a semleges atomban is a 4s alatt van, de ez az alhéj kicsi, és a beléje zsúfolt elektronok erősen taszítják egymást. Ezért az utolsó kettő kívül marad, a tágasabb 4s-en,[2] és a legkülső elektronok távoznak elsőként.",
     "sec": "quantum",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+     "https://edu.rsc.org/opinion/five-ideas-in-chemical-education-that-must-die-part-three/2010034.article"
     ]
    },
    {
@@ -5841,10 +5844,11 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=spin&level=higher",
-    "en": "An iron atom has four unpaired electrons. That alone is not enough: a copper atom has one, yet copper metal is not attracted at all (it is weakly diamagnetic),[1] and gadolinium has eight but loses its ferromagnetism above 20 °C. In a ferromagnet the unpaired electrons of neighbouring atoms must also line up with each other. They do so region by region; such a region is called a domain.[2] In an ordinary nail the domains point in different directions, and a magnet turns them the same way.",
-    "hu": "A vasatomnak négy párosítatlan elektronja van. Ez önmagában nem elég: a rézatomnak is van egy, a fém rezet mégsem vonzza a mágnes (gyengén diamágneses),[1] a gadolíniumnak nyolc van, de 20 °C fölött elveszíti a ferromágnességét. Egy ferromágnesben a szomszédos atomok párosítatlan elektronjainak is egy irányba kell állniuk. Ez tartományonként történik; egy ilyen tartomány neve domén.[2] Egy közönséges szögben a domének különböző irányba mutatnak, a mágnes pedig egy irányba fordítja őket.",
+    "en": "An iron atom has four unpaired electrons. That alone is not enough: a copper atom has one, yet a magnet does not attract copper metal: it is weakly diamagnetic.[1] There the outer electrons are shared and give only a very weak attraction, and the opposing response of the filled inner shells is stronger.[2] And gadolinium has eight unpaired electrons but loses its ferromagnetism above 20 °C. In a ferromagnet the unpaired electrons of neighbouring atoms must also line up with each other. They do so region by region; such a region is called a domain.[3] In an ordinary nail the domains point in different directions, and a magnet turns them the same way.",
+    "hu": "A vasatomnak négy párosítatlan elektronja van. Ez önmagában nem elég: a rézatomnak is van egy, a fém rezet mégsem vonzza a mágnes: gyengén diamágneses.[1] Ott a külső elektronok közösek, és csak nagyon gyenge vonzást adnak; a betöltött belső héjak ellentétes hatása erősebb.[2] A gadolíniumnak nyolc párosítatlan elektronja van, de 20 °C fölött elveszíti a ferromágnességét. Egy ferromágnesben a szomszédos atomok párosítatlan elektronjainak is egy irányba kell állniuk. Ez tartományonként történik; egy ilyen tartomány neve domén.[3] Egy közönséges szögben a domének különböző irányba mutatnak, a mágnes pedig egy irányba fordítja őket.",
     "src": [
      "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter",
+     "https://arxiv.org/pdf/2111.05056",
      "https://openstax.org/books/college-physics-2e/pages/22-2-ferromagnets-and-electromagnets"
     ]
    },
@@ -5868,8 +5872,8 @@ window.TOURS=[
    },
    {
     "h": "#gadolinium&view=mag&level=higher&t=100",
-    "en": "Every magnetic order has such a temperature: for ferromagnets it is the Curie, for antiferromagnets the Néel temperature. Above it the metal is only paramagnetic. The slider in this view sets the temperature. At 100 K (−173 °C) gadolinium and terbium are ferromagnetic, and dysprosium, holmium and samarium antiferromagnetic.[1] Slide up: gadolinium gives up at about 20 °C, iron at 770 °C. Slide down to 4 K, and most of the lanthanides become ordered.",
-    "hu": "Minden mágneses rendnek van ilyen hőmérséklete: a ferromágneseknél ez a Curie-, az antiferromágneseknél a Néel-hőmérséklet. Fölötte a fém csak paramágneses. Ebben a nézetben a csúszka állítja a hőmérsékletet. 100 K-en (−173 °C) a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses.[1] Csúsztasd felfelé: a gadolínium 20 °C körül, a vas 770 °C-on adja fel. Csúsztasd le 4 K-ig, és a lantanoidák többsége rendeződik.",
+    "en": "Every magnetic order has such a temperature: for ferromagnets it is the Curie, for antiferromagnets the Néel temperature. Above it the metal is only paramagnetic. The slider in this view sets the temperature. Among the lanthanides, at 100 K (−173 °C), gadolinium and terbium are ferromagnetic, and dysprosium, holmium and samarium antiferromagnetic.[1] Slide up: gadolinium gives up at about 20 °C, iron at 770 °C. Slide down to 4 K, and most of the lanthanides become ordered.",
+    "hu": "Minden mágneses rendnek van ilyen hőmérséklete: a ferromágneseknél ez a Curie-, az antiferromágneseknél a Néel-hőmérséklet. Fölötte a fém csak paramágneses. Ebben a nézetben a csúszka állítja a hőmérsékletet. 100 K-en (−173 °C) a lantanoidák közül a gadolínium és a terbium ferromágneses, a diszprózium, a holmium és a szamárium antiferromágneses.[1] Csúsztasd felfelé: a gadolínium 20 °C körül, a vas 770 °C-on adja fel. Csúsztasd le 4 K-ig, és a lantanoidák többsége rendeződik.",
     "src": [
      "https://ufn.ru/ufn64/ufn64_2/ufn642b.pdf"
     ]
@@ -5899,8 +5903,8 @@ window.TOURS=[
      "hu": "Miért mágneses a vas, és miért nem a réz?"
     },
     "a": {
-     "en": "Iron atoms have four unpaired electrons, and in the metal their magnets line up in large regions called domains. In copper metal the single outer electron of each atom joins the shared sea of electrons and no such order forms; a weak opposing response wins, so copper is slightly diamagnetic.",
-     "hu": "A vasatomnak négy párosítatlan elektronja van, és a fémben ezek mágnesei nagy tartományokban, úgynevezett doménekben egy irányba állnak. A fém rézben az atomok egyetlen külső elektronja beolvad a közös elektrontengerbe, és nem alakul ki ilyen rend; egy gyenge, ellentétes hatás érvényesül, ezért a réz gyengén diamágneses."
+     "en": "Iron atoms have four unpaired electrons, and in the metal their magnets line up in large regions called domains. In copper metal the single outer electron of each atom joins the shared sea of electrons and no such order forms. These shared electrons are only very weakly attracted; the opposing response of the filled inner shells is stronger, so copper is slightly diamagnetic.",
+     "hu": "A vasatomnak négy párosítatlan elektronja van, és a fémben ezek mágnesei nagy tartományokban, úgynevezett doménekben egy irányba állnak. A fém rézben az atomok egyetlen külső elektronja beolvad a közös elektrontengerbe, és nem alakul ki ilyen rend. Ezeket a közös elektronokat a mágnes csak nagyon gyengén vonzza; a betöltött belső héjak ellentétes hatása erősebb, ezért a réz gyengén diamágneses."
     }
    },
    {
@@ -6384,8 +6388,8 @@ window.TOURS=[
    },
    {
     "h": "#helium&view=exc&level=expert",
-    "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone.[1] Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds;[2] most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
-    "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja.[1] A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott;[2] a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
+    "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone.[1] The parity must change with it: a state is odd if the ℓ values of its electrons add up to an odd number, and even otherwise. The panel marks odd states with a small circle, as in ²P° for sodium’s 3p. Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds;[2] most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
+    "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja.[1] Ezzel a paritásnak is változnia kell: egy állapot páratlan, ha az elektronjai ℓ-jének összege páratlan, különben páros. A panel kis körrel jelöli a páratlan állapotokat, például a nátrium 3p szintjénél: ²P°. A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott;[2] a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
     "sec": "quantum",
     "act": "#ql1",
     "src": [
@@ -6395,8 +6399,8 @@ window.TOURS=[
    },
    {
     "h": "#mercury&view=exc&level=expert",
-    "en": "In heavy atoms the spin rule weakens, because spin–orbit coupling mixes states of different spin. Mercury's ³P level has a component with J = 1 at 4.89 eV. Its jump to the ground state ¹S should be forbidden, yet it gives the strong ultraviolet line at 254 nm.[1] Fluorescent tubes use it: a coating on the glass turns this ultraviolet into white light. Germicidal lamps use it directly, and it harms eyes and skin.[2]",
-    "hu": "A nehéz atomokban a spinszabály gyengül, mert a spin–pálya csatolás összekeveri a különböző spinű állapotokat. A higany ³P szintjének van egy J = 1 összetevője 4,89 eV-nál. Innen az ¹S alapállapotba tiltott volna az ugrás, mégis ez adja az erős, 254 nm-es ultraibolya vonalat.[1] A fénycsövek ezt használják: az üveg bevonata fehér fénnyé alakítja. A csíraölő lámpák közvetlenül ezt a sugárzást adják, amely a szemnek és a bőrnek is árt.[2]",
+    "en": "In heavy atoms the spin rule weakens, because spin–orbit coupling mixes states of different spin. Mercury's ³P° level has a component with J = 1 at 4.89 eV. Its jump to the ground state ¹S should be forbidden, yet it gives the strong ultraviolet line at 254 nm.[1] Fluorescent tubes use it: a coating on the glass turns this ultraviolet into white light. Germicidal lamps use it directly, and it harms eyes and skin.[2]",
+    "hu": "A nehéz atomokban a spinszabály gyengül, mert a spin–pálya csatolás összekeveri a különböző spinű állapotokat. A higany ³P° szintjének van egy J = 1 összetevője 4,89 eV-nál. Innen az ¹S alapállapotba tiltott volna az ugrás, mégis ez adja az erős, 254 nm-es ultraibolya vonalat.[1] A fénycsövek ezt használják: az üveg bevonata fehér fénnyé alakítja. A csíraölő lámpák közvetlenül ezt a sugárzást adják, amely a szemnek és a bőrnek is árt.[2]",
     "sec": "quantum",
     "act": "#ql1",
     "src": [
@@ -6496,17 +6500,18 @@ window.TOURS=[
    },
    {
     "h": "#uranium&view=aq&level=expert&ions=all",
-    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranium glass glows bright green,[1] and so do many uranyl salts. The ion absorbs the ultraviolet,[2] the excited electron falls back, and the energy comes out as visible light. This is photoluminescence, light made from absorbed light, often simply called fluorescence, unlike the radioluminescence of radon.",
-    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uránüveg élénkzölden világít,[1] és sok uranilsó is. Az ion elnyeli az ultraibolyát,[2] a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fotolumineszcencia, elnyelt fényből keletkező fény, amelyet gyakran egyszerűen fluoreszcenciának hívnak, szemben a radon radiolumineszcenciájával.",
+    "en": "The uranyl ion, UO₂²⁺, is yellow through charge transfer, like chromate. It also gives light back: under ultraviolet light uranium glass glows bright green,[1] and so do many uranyl salts. The ion absorbs the ultraviolet,[2] the excited electron falls back, and the energy comes out as visible light. This is photoluminescence, light made from absorbed light, unlike the radioluminescence of radon. It is often called fluorescence, but it fades unusually slowly: in about 2 millionths of a second in water and a thousandth of a second in solids, because the way back is partly spin-forbidden. In this it is closer to phosphorescence.[3]",
+    "hu": "Az uranilion (UO₂²⁺) töltésátvitel miatt sárga, mint a kromát. Fényt is ad vissza: ultraibolya fényben az uránüveg élénkzölden világít,[1] és sok uranilsó is. Az ion elnyeli az ultraibolyát,[2] a gerjesztett elektron visszaesik, és az energia látható fényként távozik. Ez a fotolumineszcencia, elnyelt fényből keletkező fény, szemben a radon radiolumineszcenciájával. Gyakran fluoreszcenciának hívják, de szokatlanul lassan cseng le: vízben kb. 2 milliomod, szilárd anyagban kb. ezred másodperc alatt, mert a visszaút részben spintiltott. Ebben inkább a foszforeszcenciára hasonlít.[3]",
     "src": [
      "https://www.epa.gov/node/214529",
-     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811152"
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811152",
+     "https://baes.uc.pt/bitstream/10316/10732/1/Deactivation%20processes%20of%20the%20lowest%20excited%20state.pdf"
     ]
    },
    {
     "h": "#gold&view=rel&level=expert",
-    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the 6s band (in a metal the orbitals of all the atoms merge into such bands of energy). In silver this takes about 4 eV, ultraviolet light,[1] so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up,[2] so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish.[1] This map shows how much the outermost s orbital shrinks across the table.",
-    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a 6s-sávba emel elektronokat (a fémben az összes atom pályái olvadnak össze ilyen energiasávokká). Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény,[1] így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja,[2] így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes.[1] Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban.",
+    "en": "Gold's colour also comes from an electron jump: light lifts electrons from the filled 5d band into the empty levels above it, which come mostly from the 6s orbitals (in a metal the orbitals of all the atoms merge into such bands of energy). In silver this takes about 4 eV, ultraviolet light,[1] so silver reflects all visible light and looks white. In gold, relativity pulls the 6s orbital in and lowers it and pushes the 5d up,[2] so the gap narrows to about 2.4 eV: gold absorbs blue light and reflects yellow. Osmium shows the reverse: its 5d electrons absorb more red and orange, its reflectivity dips near 2.0 eV (orange) and peaks near 3.0 eV (blue-violet), so it looks bluish.[1] This map shows how much the outermost s orbital shrinks across the table.",
+    "hu": "Az arany színét is egy elektronugrás adja: a fény a betöltött 5d-sávból a fölötte lévő üres szintekre emel elektronokat, amelyek főleg a 6s-pályákból származnak (a fémben az összes atom pályái olvadnak össze ilyen energiasávokká). Az ezüstben ehhez kb. 4 eV kell, ez ultraibolya fény,[1] így az ezüst minden látható fényt visszaver, és fehérnek látszik. Az aranyban a relativitás összehúzza és lesüllyeszti a 6s-pályát, az 5d-t pedig feljebb tolja,[2] így a rés kb. 2,4 eV-ra szűkül: az arany elnyeli a kék fényt, és sárgát ver vissza. Az ozmium fordított eset: 5d-elektronjai több vörös és narancs fényt nyelnek el, visszaverőképessége 2,0 eV (narancs) körül mélypontra süllyed, 3,0 eV (kékesibolya) körül csúcsra ér, ezért kékes.[1] Ez a térkép azt mutatja, mennyire húzódik össze a legkülső s-pálya a táblázatban.",
     "src": [
      "https://arxiv.org/pdf/1906.06942",
      "https://math.ucr.edu/home/baez/physics/Relativity/SR/gold_color.html"
@@ -6710,18 +6715,19 @@ window.TOURS=[
   "steps": [
    {
     "h": "#gold&view=rel&level=expert",
-    "en": "In a heavy atom the nucleus pulls so hard that the innermost electrons move at a large fraction of the speed of light. By Einstein's relativity they behave as if heavier, and the s orbitals shrink.[1] The tiles show by how much the mean radius of the outermost s orbital shrinks compared with a calculation without relativity, both done for this page: about 14% for gold.",
-    "hu": "Egy nehéz atomban az atommag olyan erősen vonz, hogy a legbelső elektronok a fénysebesség jelentős részével mozognak. Einstein relativitáselmélete szerint úgy viselkednek, mintha nehezebbek lennének, és az s-pályák összehúzódnak.[1] A csempék azt mutatják, mennyivel kisebb a legkülső s-pálya átlagos sugara, mint relativitás nélkül számolva, az oldal saját számítása szerint: az aranynál nagyjából 14%-kal.",
+    "en": "In a heavy atom the nucleus pulls so hard that the innermost electrons move at a large fraction of the speed of light. By Einstein's relativity they behave as if heavier, and the s orbitals shrink.[1] The outermost one shrinks too, because its electrons also spend some time close to the nucleus. The tiles show by how much the mean radius of the outermost s orbital shrinks compared with a calculation without relativity, both done for this page: about 14% for gold.",
+    "hu": "Egy nehéz atomban az atommag olyan erősen vonz, hogy a legbelső elektronok a fénysebesség jelentős részével mozognak. Einstein relativitáselmélete szerint úgy viselkednek, mintha nehezebbek lennének, és az s-pályák összehúzódnak.[1] A legkülső is, mert az elektronjai néha szintén az atommag közelében járnak. A csempék azt mutatják, mennyivel kisebb a legkülső s-pálya átlagos sugara, mint relativitás nélkül számolva, az oldal saját számítása szerint: az aranynál nagyjából 14%-kal.",
     "src": [
      "https://link.springer.com/10.1007/BF03215471"
     ]
    },
    {
     "h": "#silver&view=rel&level=expert",
-    "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In the metal the atomic levels spread into bands. In gold, relativity lifts the 5d band and pulls the 6s level down,[1] so strong absorption starts at about 2.4 eV, near 520 nm, at the green-blue edge. Gold absorbs much of the blue and violet and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5%, and the same absorption needs more energy than violet light carries, so it lies in the ultraviolet;[2] silver reflects visible light evenly and looks white.",
-    "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. A fémben az atomi energiaszintek sávokká szélesednek. Az aranyban a relativitás megemeli az 5d-sávot, és lejjebb húzza a 6s-szintet,[1] így az erős elnyelés nagyjából 2,4 eV-nál, 520 nm körül, a zöld és a kék határán kezdődik. Az arany elnyeli a kék és az ibolya fény nagy részét, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az elnyelés az ibolyaszínű fénynél is több energiát igényel, vagyis az ultraibolyába esik;[2] az ezüst egyenletesen veri vissza a látható fényt, ezért fehérnek látszik.",
+    "en": "Why does that make gold yellow? A metal's colour comes from the light it absorbs. In the metal the atomic levels spread into bands. In gold, relativity pulls the 6s level down. The shrunken s and p orbitals also screen the nucleus better, so the 5d electrons are held less tightly, and the 5d band rises.[1,2] Light can now lift electrons from the filled 5d band into the empty levels above it more easily: strong absorption starts at about 2.4 eV, near 520 nm, at the green-blue edge. Gold absorbs much of the blue and violet and reflects the rest, which looks yellow. In silver, one row up, the contraction is only about 5%, and the same absorption needs more energy than violet light carries, so it lies in the ultraviolet;[3] silver reflects visible light evenly and looks white.",
+    "hu": "Miért lesz ettől sárga az arany? Egy fém színe attól függ, milyen fényt nyel el. A fémben az atomi energiaszintek sávokká szélesednek. Az aranyban a relativitás lejjebb húzza a 6s-szintet. Az összehúzódott s- és p-pályák ráadásul jobban árnyékolják az atommagot, így az gyengébben tartja az 5d-elektronokat, és az 5d-sáv feljebb kerül.[1,2] A fény így könnyebben emel elektronokat a betöltött 5d-sávból a fölötte lévő üres szintekre: az erős elnyelés nagyjából 2,4 eV-nál, 520 nm körül, a zöld és a kék határán kezdődik. Az arany elnyeli a kék és az ibolya fény nagy részét, és visszaveri a többit, ami sárgának látszik. Az egy sorral feljebb álló ezüstben az összehúzódás csak nagyjából 5%, és ugyanez az elnyelés az ibolyaszínű fénynél is több energiát igényel, vagyis az ultraibolyába esik;[3] az ezüst egyenletesen veri vissza a látható fényt, ezért fehérnek látszik.",
     "src": [
      "https://math.ucr.edu/home/baez/physics/Relativity/SR/gold_color.html",
+     "https://edu.rsc.org/feature/is-relativity-creating-cracks-in-the-periodic-table/2000091.article",
      "https://arxiv.org/pdf/1906.06942"
     ]
    },
@@ -6745,10 +6751,11 @@ window.TOURS=[
    },
    {
     "h": "#view=rel&level=expert",
-    "en": "The effect grows roughly with the square of the atomic number.[1] It is small in the first rows and large in the sixth and seventh: in row 6 it peaks at gold, and in row 7 it reaches 26% at copernicium.",
-    "hu": "A hatás nagyjából a rendszám négyzetével nő.[1] Az első sorokban kicsi, a hatodikban és a hetedikben nagy: a 6. sorban az aranynál a legnagyobb, a 7. sorban a koperníciumnál eléri a 26%-ot.",
+    "en": "The effect grows roughly with the square of the atomic number.[1] It is small in the first rows and large in the sixth and seventh. Along a row, though, it does not simply grow. In this calculation it climbs while the d subshell fills, and falls back once the new electrons go into p: in row 6 from 8% at hafnium to a peak of 14% at gold,[2] then down to 11% at radon. In row 7 the peak is 26%, at copernicium. The calculation is a simplified one for free atoms; more exact methods give slightly different numbers.",
+    "hu": "A hatás nagyjából a rendszám négyzetével nő.[1] Az első sorokban kicsi, a hatodikban és a hetedikben nagy. Egy soron belül viszont nem egyszerűen nő. Számításunkban addig emelkedik, amíg a d-alhéj töltődik, és visszaesik, amikor az új elektronok már a p-re kerülnek: a 6. sorban a hafnium 8%-ától az arany 14%-os csúcsáig,[2] majd a radonnál 11%-ra. A 7. sor csúcsa 26%, a koperníciumnál. Ez egyszerűsített számítás szabad atomokra; a pontosabb módszerek kissé más számokat adnak.",
     "src": [
-     "https://link.springer.com/10.1007/BF03215471"
+     "https://link.springer.com/10.1007/BF03215471",
+     "https://edu.rsc.org/feature/is-relativity-creating-cracks-in-the-periodic-table/2000091.article"
     ]
    }
   ],
@@ -7010,8 +7017,8 @@ window.TOURS=[
    },
    {
     "h": "#tungsten&view=bp&level=expert",
-    "en": "Surely tungsten is better known? Its melting point is: 3687 K, with an uncertainty of only about 7 K, or 0.2%,[1] although many tables still print 3695 K. Its boiling point is not: the CRC Handbook has 5828 K, Zhang and co-workers 6203 K,[2] a gap of 375 degrees, wider than for gallium. No vessel stays solid at such temperatures, so this value too is worked out from measurements made far below. A number printed to four digits is not automatically known to four digits.",
-    "hu": "A volfrámot biztosan jobban ismerjük? Az olvadáspontját igen: 3687 K, mindössze kb. 7 K, vagyis 0,2% bizonytalansággal,[1] bár sok táblázatban még 3695 K áll. A forráspontját nem: a CRC-kézikönyvben 5828 K, Zhang és munkatársainál 6203 K szerepel,[2] a különbség 375 fok, nagyobb, mint a galliumnál. Ilyen hőmérsékleten semmilyen edény nem marad szilárd, ezért ezt az értéket is jóval hidegebben végzett mérésekből számolják ki. Attól, hogy egy számot négy jegyre írnak ki, még nem ismerjük négy jegyre.",
+    "en": "Surely tungsten is better known? Its melting point is: 3687 K, with an uncertainty of only about 7 K, or 0.2%,[1] although many tables still print 3695 K. Its boiling point is not: the CRC Handbook has 5828 K, Zhang and co-workers 6203 K,[2] a gap of 375 degrees, wider than for gallium. The tile shows the second value. No vessel stays solid at such temperatures, so this value too is worked out from measurements made far below. A number printed to four digits is not automatically known to four digits.",
+    "hu": "A volfrámot biztosan jobban ismerjük? Az olvadáspontját igen: 3687 K, mindössze kb. 7 K, vagyis 0,2% bizonytalansággal,[1] bár sok táblázatban még 3695 K áll. A forráspontját nem: a CRC-kézikönyvben 5828 K, Zhang és munkatársainál 6203 K szerepel,[2] a különbség 375 fok, nagyobb, mint a galliumnál. A csempén a második érték áll. Ilyen hőmérsékleten semmilyen edény nem marad szilárd, ezért ezt az értéket is jóval hidegebben végzett mérésekből számolják ki. Attól, hogy egy számot négy jegyre írnak ki, még nem ismerjük négy jegyre.",
     "src": [
      "https://www.researchgate.net/publication/44062540_Recommended_Values_of_Temperature_on_the_International_Temperature_Scale_of_1990_for_a_Selected_Set_of_Secondary_Reference_Points",
      "https://doi.org/10.1021/je1011086"
@@ -7044,10 +7051,11 @@ window.TOURS=[
    },
    {
     "h": "#hydrogen&view=en&level=expert",
-    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here.[1] Allen's scale, from the energies of the outer electrons, gives 2.30.[1] Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or 3.06 when converted to Pauling's scale. None of these is a mistake. Compare values only within one scale.",
-    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt.[1] Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad.[1] Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), Pauling skálájára átszámolva 3,06. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!",
+    "en": "Electronegativity sounds simple: how strongly an atom pulls shared electrons. But it is not a quantity you can read off an instrument; it is defined by a calculation, and there are several. Pauling worked from bond energies and gave hydrogen 2.1; Allred repeated this in 1961 with better data and got 2.20, the value shown here.[1] Allen's scale, from the energies of the outer electrons, gives 2.30.[1] Mulliken's is half the sum of ionisation energy and electron affinity: 7.18 eV for hydrogen (see Quantum, Calculation in the panel), or about 2.85 when a textbook formula converts it to Pauling's scale;[2] other conversion formulas give other numbers. None of these is a mistake. Compare values only within one scale.",
+    "hu": "Az elektronegativitás egyszerűnek hangzik: milyen erősen vonzza az atom a közös elektronokat. Csakhogy ezt nem lehet műszerről leolvasni: egy számítás határozza meg, és ilyen számításból több is van. Pauling a kötési energiákból indult ki, és a hidrogénnek 2,1-et adott; Allred 1961-ben jobb adatokkal megismételte, és 2,20-at kapott, ez áll itt.[1] Allen skálája, amely a külső elektronok energiájára épül, 2,30-at ad.[1] Mullikené az ionizációs energia és az elektronaffinitás összegének a fele: a hidrogénre 7,18 eV (a panelen: Kvantum, Számítás), egy tankönyvi képlettel Pauling skálájára átszámolva kb. 2,85;[2] más átszámító képletek más számot adnak. Egyik sem hiba. Csak azonos skálán belül hasonlíts össze értékeket!",
     "src": [
-     "https://en.wikipedia.org/wiki/Electronegativity"
+     "https://en.wikipedia.org/wiki/Electronegativity",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/02%3A_Basic_Concepts-_Molecules/2.05%3A_Electronegativity_Values/2.5B%3A_Mulliken_Electronegativity_Values"
     ]
    },
    {

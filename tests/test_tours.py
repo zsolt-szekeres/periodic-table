@@ -440,7 +440,7 @@ def test_series_and_levels_fit_each_other(open_page):
     src = page.evaluate("fetch('tourfigs.js').then(r=>r.text())")
     lv = {n: int(e) for n, e in re.findall(r"\['(\d[spdf])',(\d+)\]", src)}
     jumps = re.findall(r"\['(\d[spdf])','(\d[spdf])',(\d+)\]", src)
-    assert len(jumps) == 8
+    assert len(jumps) == 9
     for a, b, nm in jumps:
         assert abs(119627 / (lv[a] - lv[b]) / float(nm) - 1) < 0.012, (a, b, nm)
     na = page.evaluate('QDATA.S.Na.map(x=>x[0])')
@@ -1185,3 +1185,27 @@ def test_on_a_phone_the_lit_family_stands_above_the_card(open_page):
         page.wait_for_function("""()=>{const c=document.getElementById('tour').getBoundingClientRect(),
           L=[...document.querySelectorAll('#pt .tile:not(.dim)')].map(t=>t.getBoundingClientRect());
           return L.length>5&&L.length<8&&L.every(r=>r.top>=0&&r.bottom<=c.top&&r.left>=0&&r.right<=innerWidth)}""", timeout=3000)
+
+
+def test_statements_corrected_after_the_second_review(open_page):
+    page = open_page('')
+    T = {t['id']: t for t in page.evaluate('window.TOURS')}
+    text = lambda i, k: T[i]['steps'][k - 1]['en']
+    # 3d lies below 4s in the neutral atom of iron, as in the orbitals of the page
+    O = page.evaluate('QDATA.O[26]')
+    assert O['3d']['e'][1] < O['4s']['e'][0] and 'In the neutral atom 3d already lies lower' in text('halffull', 3)
+    # the converted Mulliken value follows from the formula of its source
+    assert abs(0.187 * (13.598 + 0.754) + 0.17 - 2.85) < 0.01 and '2.85' in text('uncertain', 7)
+    # the peak of the contraction in rows 6 and 7
+    shrink = lambda z, k: page.evaluate('([z,k])=>{const o=QDATA.O[z][k];return 100*(1-o.r[0]/o.n)}', [z, k])
+    assert max(range(72, 87), key=lambda z: shrink(z, '6s')) == 79 and max(range(104, 119), key=lambda z: shrink(z, '7s')) == 112
+    assert [round(shrink(z, '6s')) for z in (72, 79, 86)] == [8, 14, 11]
+    assert 'graphite, 0.5' in text('ident', 3) and 'as you saw' not in text('metals', 3)
+    assert 'filled inner shells' in T['magnets']['qs'][0]['a']['en']
+    # every number in a text has its source, and every source its number
+    import re
+    for t in T.values():
+        for k, s in enumerate(t['steps'], 1):
+            for L in ('en', 'hu'):
+                used = {int(n) for g in re.findall(r'\[(\d+(?:,\d+)*)\]', s[L]) for n in g.split(',')}
+                assert used == set(range(1, len(s.get('src', [])) + 1)), (t['id'], k, L)
