@@ -1391,3 +1391,42 @@ def test_the_uranium_chain_follows_the_isotope_data(open_page):
         n[0 if kind == 'a' else 1] += 1
         page.click('[data-fk=next]')
     assert (z, a, n) == (82, 206, [8, 6]) and 'stable' in page.get_attribute('#tourF', 'aria-label')
+
+
+def test_the_second_figures_of_the_advanced_tours(open_page):
+    import math
+    page = open_page('#view=cat&level=higher', width=1440, height=950)
+    go = lambda t, f: (page.evaluate("([t,f])=>{const i=TOURS.findIndex(x=>x.id===t);tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", [t, f]), page.wait_for_timeout(300))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    # the visible share follows from Planck's law, and the table takes the temperature
+    go('light', 'planck')
+    for t in (1000, 1500, 2700, 5772):
+        page.click(f'[data-fk="{t}"]')
+        assert page.evaluate("+document.getElementById('t').value") == t
+        v = sum(1 / ((l + .5) ** 5 * (math.exp(14387769 / ((l + .5) * t)) - 1)) for l in range(380, 780))
+        whole = sum(5 / ((l + 2.5) ** 5 * (math.exp(min(700, 14387769 / ((l + 2.5) * t))) - 1)) for l in range(50, 60000, 5))
+        shown = float(label().split('visible light: ')[1].split('%')[0])
+        assert abs(shown / (100 * v / whole) - 1) < .2, (t, shown, 100 * v / whole)
+    go('potential', 'ironph')
+    fe = page.evaluate("TEST.E[25].E0")
+    for ph in (0, 4, 7):
+        page.click(f'[data-fk="{ph}"]')
+        assert f'oxygen − iron: {1.23 - .0592 * ph - fe:.2f} V, hydrogen − iron: {-.0592 * ph - fe:.2f} V' in label()
+    # the steps are the energies of the page, and the cycle closes on the enthalpies of formation
+    go('jumps', 'mgostair')
+    e = page.evaluate("[TEST.ies(TEST.E[11]).slice(0,2).map(v=>v>100?v:v*96.485),TEST.E[7].ea]")
+    assert abs(e[0][0] - 738) < 2 and abs(e[0][1] - 1451) < 2 and abs(e[1] - 141) < 1
+    assert '738 kJ/mol' in label() and '2,189 kJ/mol' in label() and '2,048 kJ/mol' in label()
+    assert abs(-601.6 - 147.1 - 249.2 + 1000) < 5 and abs((-601.6 - 147.1 - 249.2) - (738 + 1451 - 141 + 750) + 3800) < 10
+
+
+def test_a_flame_figure_takes_the_element_of_its_step_when_paged_to(open_page):
+    """The figure is drawn again once the step has chosen its element, not with the element of the step before."""
+    page = open_page('#view=cat&level=higher', width=1440, height=950)
+    for t, k, want in (('colours', 5, 'Sodium: 589'), ('light', 4, 'Sodium: 589'), ('alkearth', 5, 'Calcium'), ('borons', 8, 'Indium')):
+        page.evaluate("([t,k])=>tourGo(TOURS.findIndex(x=>x.id===t),k-2)", [t, k])
+        page.wait_for_timeout(500)
+        page.click('#tourN')
+        page.wait_for_timeout(500)
+        assert want in page.get_attribute('#tourF', 'aria-label'), t
+        assert page.evaluate("document.activeElement.id") == 'tourN'

@@ -5520,7 +5520,8 @@ window.TOURS=[
     "sec": "quantum",
     "src": [
      "https://chem.libretexts.org/Courses/Mount_Royal_University/Chem_1201/Unit_2._Periodic_Properties_of_the_Elements/2.10%3A_Electron_Affinities"
-    ]
+    ],
+    "fig": "mgostair"
    }
   ],
   "qs": [
@@ -6103,7 +6104,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
      "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
-    ]
+    ],
+    "fig": "ironph"
    },
    {
     "h": "#aluminium&view=redox&level=higher",
@@ -6263,7 +6265,8 @@ window.TOURS=[
      "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
      "https://en.wikipedia.org/wiki/Black-body_radiation",
      "https://www.nobelprize.org/prizes/physics/1918/planck/facts/"
-    ]
+    ],
+    "fig": "planck"
    },
    {
     "h": "#tungsten&view=look&t=5772&level=higher",
@@ -6281,7 +6284,8 @@ window.TOURS=[
     "src": [
      "https://uwaterloo.ca/centre-advanced-science-education/news/spectroscopy",
      "https://en.wikipedia.org/wiki/Fraunhofer_lines"
-    ]
+    ],
+    "fig": "spectrum"
    },
    {
     "h": "#neon&view=look&t=298&level=higher",

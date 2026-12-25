@@ -416,8 +416,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=6a28bda8"></script>
-<script src="about.js?v=4af8166b"></script>
+<script src="hu.js?v=441e9120"></script>
+<script src="about.js?v=a893b868"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -439,8 +439,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=013691e2"></script>
 <script src="tourmap.js?v=bdde5ac7"></script>
-<script src="tours.js?v=56344a29"></script>
-<script src="tourfigs.js?v=106c752e"></script>
+<script src="tours.js?v=c577912d"></script>
+<script src="tourfigs.js?v=fdfb9fde"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -1950,7 +1950,8 @@ function goHome(){
 }
 $('home').addEventListener('click',goHome);
 if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
-window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace();tourClear()}});
+window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const F=figOf(window.TOURS[tour[0]].steps[tour[1]]);if(F&&F.pick){const f=document.activeElement&&document.activeElement.id;tourDraw();if(f==='tourN'&&$('tourN'))$('tourN').focus({preventScroll:true})} // the figure was drawn before the element of the step was chosen
+    const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace();tourClear()}});
 // printing and SVG export: presets set classes on body only while the print dialog is open
 const prOpts=()=>{const k=document.querySelector('input[name="prk"]:checked').value,b=k==='blank';return{k,noS:b&&$('prS').checked,noV:b&&$('prV').checked,noZ:b&&$('prZ').checked}};
 const prTitle=o=>o.k==='blank'?`${tr('Periodic table')} — ${tr('Name')}: ______________________`:`${tr('Periodic table')} — ${modeName()}`;
@@ -2130,7 +2131,7 @@ function tourClear(){
   if(ev.key==='Home'){tourPos=null;tourPlace();ev.preventDefault();return}if(!d)return;ev.preventDefault();const b=c.getBoundingClientRect();tourPos=[(tourPos?tourPos[0]:b.left)+d[0],(tourPos?tourPos[1]:b.top)+d[1]];tourPlace()});}addEventListener('scroll',()=>requestAnimationFrame(tourPlace),{passive:true});
 // a figure in the card (tourfigs.js); a click shows it large
 let figZ0=0; // the element a figure starts with (fe of the step) while none is chosen
-const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl,bc:QU.BC,num:v=>dec(v).replace('-','−'),sel:()=>{const z=sel||figZ0;return z?{s:E[z-1].s,name:nm(E[z-1])}:null},flame:()=>Object.entries(FLAME).filter(([s,f])=>f[2]<3&&flameOK(s)).map(([s,f])=>[s,f[0],nm(E[zOf(s)-1])])}):{},figOf=st=>{figZ0=st&&st.fe?zOf(st.fe):0;return st&&st.fig&&TF[st.fig]?TF[st.fig]():null};
+const TF=window.TOURFIGS?window.TOURFIGS({tr,wl:QU.wl,bb,bc:QU.BC,num:v=>dec(v).replace('-','−'),sel:()=>{const z=sel||figZ0;return z?{s:E[z-1].s,name:nm(E[z-1])}:null},flame:()=>Object.entries(FLAME).filter(([s,f])=>f[2]<3&&flameOK(s)).map(([s,f])=>[s,f[0],nm(E[zOf(s)-1])])}):{},figOf=st=>{figZ0=st&&st.fe?zOf(st.fe):0;return st&&st.fig&&TF[st.fig]?TF[st.fig]():null};
 const figBox=f=>f?`<button type="button" class="tfig" id="tourF" aria-label="${esc(f.alt)} ${tr('Enlarge the figure')}">${f.svg}</button>${f.pick?`<div class="fch" role="group" aria-label="${tr('Element in the flame')}">${f.pick.map(([s,c,n])=>`<button type="button" data-fe="${s}" aria-pressed="${s===f.sym}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c};color:${inkOn(c)}">${s}</button>`).join('')}</div>`:''}${f.opts?`<div class="fch fo" role="group" aria-label="${tr('Series')}">${f.opts.map(([k,n,c,on])=>`<button type="button" data-fk="${k}" aria-pressed="${on}"${c?` style="background:${c};color:${inkOn(c)}"`:''}>${n}</button>`).join('')}</div>`:''}<p class="tn">${f.note} ${tr('Tap the figure to enlarge it.')}</p>`:'';
 // a figure whose buttons name a property that the table can show too: the table follows the pressed button, and the elements of the figure stand out
 const figV=f=>f&&f.opts&&(f.opts.find(o=>o[3]&&o[4])||[])[4];

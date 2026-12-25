@@ -1134,5 +1134,54 @@ function uchain(){
    note:(z===91?tr('Protactinium-234 forms almost always in an excited state, which lives for about 1.2 minutes; its ordinary form has a half-life of 6.7 hours.')+' ':'')+tr('α: two protons and two neutrons fewer. β⁻: one neutron turns into a proton. Rare side branches are left out; half-lives are rounded.'),
    alt:`${nm}, ${d?`${d}, ${tr('half-life: {0}',hl)}`:hl}. α: ${al}, β⁻: ${be}. ${tr('The chain runs from uranium-238 to lead-206 in fourteen decays.')}`});
 }
-return{stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- light of a glowing body: Planck's law, each curve drawn to its own height
+let pkT='1500';
+const PKN={1000:['peak in the infrared, off the scale','red heat',5],1500:['peak in the infrared','orange glow',5],2700:['peak in the infrared','yellowish white: a light bulb',5],5772:['peak in visible light','white: the surface of the Sun',5]};
+const plk=(l,T)=>1/(l**5*(Math.exp(14387769/(l*T))-1)); // l in nm; relative
+const visShare=T=>{let v=0;for(let l=380;l<780;l++)v+=plk(l+.5,T);return v*1e27*2*Math.PI*6.62607015e-34*299792458**2*1e9/(5.670374e-8*T**4)};
+function planck(){
+  const T=+pkT,X=l=>12+(l-250)/2750*332,pk=Math.min(3000,2897772/T),top=plk(2897772/T,T),Y=l=>150-plk(l,T)/top*124,ls=Array.from({length:111},(_,i)=>250+i*25),sh=visShare(T)*100,[pn,look]=PKN[pkT],c=`rgb(${A.bb(T).map(Math.round).join(',')})`;
+  const st=sh<.01?'0.001':sh<1?sh.toFixed(1):String(Math.round(sh)),rel=Math.round((T/1000)**4),path=ls.map(l=>`${f1(X(l))} ${f1(Y(l))}`).join('L');
+  const vis=Array.from({length:40},(_,i)=>380+i*10);
+  return out(`viewBox="0 0 354 214" aria-hidden="true" focusable="false"><rect x="${f1(X(250))}" y="18" width="332" height="132" fill="var(--panel)"/>
+  ${vis.map(l=>`<path d="M${f1(X(l))} 150V${f1(Y(l))}L${f1(X(l+10))} ${f1(Y(l+10))}V150Z" fill="${wl(l+5)}"/><rect x="${f1(X(l))}" y="150" width="1.6" height="7" fill="${wl(l+5)}"/>`).join('')}
+  <path d="M${path}" fill="none" stroke="var(--ink)" stroke-width="2.6"/><path d="M12 150H344" stroke="var(--ink)" stroke-width="1.4"/>
+  ${T>1000?`<path d="M${f1(X(pk))} 26V150" stroke="var(--mute)" stroke-dasharray="3 3"/>`:''}
+  <text x="${f1(X(380))}" y="13" class="k">${tr('visible light')}</text><text x="344" y="13" text-anchor="end" class="k">${tr('infrared: heat radiation')} →</text>
+  ${[500,1000,1500,2000,2500].map(l=>`<text x="${f1(X(l))}" y="171" text-anchor="middle" class="k">${l}</text>`).join('')}<text x="354" y="171" text-anchor="end" class="k"> nm</text>
+  <circle cx="26" cy="194" r="13" fill="${c}" stroke="#0007"/><text x="48" y="190" class="k" style="${wt}">${tr(look)}</text><text x="48" y="206" class="k">${tr('visible light: {0}% of the radiation',A.num(st))}</text>`,
+  {opts:Object.keys(PKN).map(k=>[k,k+' K','',k===pkT,'look',+k]),set:k=>{pkT=k},
+   note:tr('The spectrum of an ideal black body, from Planck’s law. Each curve is drawn to its own height.')+' '+(T===1000?tr('Almost all of it is infrared; only a faint red reaches the eye.'):tr('From the same area a body at {0} K radiates {1} times as much as at 1000 K.',pkT,rel)),
+   alt:tr('Black body at {0} K: {1}.',pkT,tr(pn))+' '+tr('visible light: {0}% of the radiation',A.num(st))+'. '+tr(look)+'.'});
+}
+// ----- potentials against pH: hydrogen and oxygen fall by 0.0592 V per step, iron as Fe²⁺ at 1 mol/dm³
+let phe='7';
+function ironph(){
+  const p=+phe,X=v=>46+v*21,Y=e=>112-e*70,H=v=>-.0592*v,O=v=>1.23-.0592*v,FE=-.44,s=v=>(v>0?'+':v<0?'−':'')+A.num(Math.abs(v).toFixed(2))+' V',hx=X(p),gh=H(p)-FE,go=O(p)-FE;
+  const lab=(x,y,t,c)=>`<text x="${x}" y="${f1(y)}" class="k" style="${wt};fill:${c}">${t}</text>`,CO='light-dark(#1d4ed8,#8fc1ff)',CH='light-dark(#6b7280,#cbd5e1)',CF='light-dark(#b45309,#ffb45e)';
+  return out(`viewBox="0 0 354 212" aria-hidden="true" focusable="false">${[1,.5,0,-.5].map(e=>`<path d="M46 ${Y(e)}H340" class="g" stroke-opacity=".6"/><text x="40" y="${Y(e)+4}" text-anchor="end" class="k">${e>0?'+':e<0?'−':''}${A.num(Math.abs(e)||0)}</text>`).join('')}<text x="4" y="12" class="k">V</text>
+  ${[0,2,4,6,8,10,12,14].map(v=>`<text x="${X(v)}" y="192" text-anchor="middle" class="k"${v===p?` style="${wt}"`:''}>${v}</text>`).join('')}${p===7?`<text x="${X(7)}" y="192" text-anchor="middle" class="k" style="${wt}">7</text>`:''}<text x="${X(7)}" y="207" text-anchor="middle" class="k">pH</text>
+  <path d="M${X(0)} ${f1(Y(O(0)))}L${X(14)} ${f1(Y(O(14)))}" stroke="${CO}" stroke-width="3.4"/><path d="M${X(0)} ${f1(Y(0))}L${X(14)} ${f1(Y(H(14)))}" stroke="${CH}" stroke-width="3.4"/><path d="M${X(0)} ${f1(Y(FE))}H${X(7)}" stroke="${CF}" stroke-width="4"/>
+  ${lab(X(8.3),Y(O(8))-12,tr('oxygen'),CO)}${lab(X(9),Y(H(9))-10,tr('hydrogen'),CH)}${lab(X(1),Y(FE)+18,tr('iron'),CF)}
+  <path d="M${hx} ${f1(Y(FE))}V${f1(Y(O(p))+9)}" stroke="${CO}" stroke-width="2.4"/><path d="M${hx} ${f1(Y(O(p))+1)}l-5 9h10Z" fill="${CO}"/><path d="M${hx+9} ${f1(Y(FE))}V${f1(Y(H(p)))}" stroke="${CH}" stroke-width="5"/>
+  <text x="${hx+8}" y="${f1((Y(O(p))+Y(H(p)))/2+(p===0?6:0))}" class="k" style="${wt}">${A.num(go.toFixed(2))} V</text><text x="${hx+17}" y="${f1((Y(FE)+Y(H(p)))/2+(p===7?18:p===4?-9:5))}" class="k" style="${wt}">${A.num(gh.toFixed(2))} V</text>`,
+  {opts:[['0','pH 0','',p===0],['4','pH 4','',p===4],['7','pH 7','',p===7]],set:k=>{phe=k},
+   note:tr('How far a line lies above iron shows how strongly that partner pulls electrons from it. Hydrogen nearly loses its lead in neutral water, oxygen keeps most of it.')+' '+tr('The iron line holds for 1 mol/dm³ Fe²⁺. It ends near pH 7, because there solid iron hydroxide forms, and from then on it falls as well.'),
+   alt:`pH ${p}: ${tr('oxygen')} ${s(O(p))}, ${tr('hydrogen')} ${p?s(H(p)):'0 V'}, ${tr('iron')} ${s(FE)}. ${tr('oxygen')} − ${tr('iron')}: ${A.num(go.toFixed(2))} V, ${tr('hydrogen')} − ${tr('iron')}: ${A.num(gh.toFixed(2))} V.`});
+}
+// ----- from single atoms to magnesium oxide, kJ/mol. First four steps: ionisation energies and electron affinities (the second one of oxygen about 750, it cannot be measured on the lone ion);
+// the end: enthalpies of formation, MgO −601.6, Mg(g) +147.1, O(g) +249.2; the lattice is the difference
+const MGE=[['Mg + O',0],['Mg⁺ + e⁻ + O',738],['Mg²⁺ + 2 e⁻ + O',2189],['Mg²⁺ + e⁻ + O⁻',2048],['Mg²⁺ + O²⁻',2800],['MgO',-1000]],MGL=['+738','+1451','−141','≈ +750','≈ −3800'];
+function mgostair(){
+  const Y=e=>150-e/2800*118,x=i=>[8,64,120,176,232,298][i],w=52,g=n=>n.replace(/(\d)(\d{3})$/,(m,a,b)=>a+(A.num('1.5')==='1,5'?'':',')+b);
+  return out(`viewBox="0 0 354 228" aria-hidden="true" focusable="false"><path d="M4 ${Y(0)}H350" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="350" y="${Y(0)-5}" text-anchor="end" class="k">0</text>
+  ${MGE.map(([n,e],i)=>`<path d="M${x(i)} ${f1(Y(e))}h${w}" stroke="${i===5?'#15803d':'var(--ink)'}" stroke-width="4.5"/>`).join('')}
+  ${MGL.map((t,i)=>{const a=Y(MGE[i][1]),b=Y(MGE[i+1][1]),up=b<a,X=i===4?291:x(i+1)-2,c=up?'#dc2626':'#15803d';return`<path d="M${X} ${f1(a)}V${f1(b+(up?9:-9))}" stroke="${c}" stroke-width="${i===4?6:3}"/><path d="M${X} ${f1(b+(up?1:-1))}l-${i===4?9:6} ${up?10:-13}h${i===4?18:12}Z" fill="${c}"/>`}).join('')}
+  ${ttl(38,Y(738)+20,'+738',12)}${ttl(92,Y(1500)+4,g('+1451'),12)}${ttl(148,Y(2189)-9,'−141',12)}${ttl(202,Y(2800)+6,'≈ +750',12)}${ttl(258,Y(900),g('≈ −3800'),12)}${ttl(324,f1(Y(-1000)+18),g('≈ −1000'),12)}
+  ${sub(34,167,'Mg + O')}${ttl(258,Y(2800)-8,'Mg²⁺ + O²⁻',12)}${ttl(324,f1(Y(-1000)-9),'MgO',14)}<text x="8" y="14" class="k">kJ/mol</text>
+  ${sub(120,190,tr('taking and giving electrons'))}${sub(120,206,tr('costs about {0}',g('2800')))}${sub(248,220,tr('the ions form a crystal'))}`,
+  {note:tr('From one mole of single atoms to the crystal. Red arrows cost energy, green ones give it back. The second electron of oxygen cannot be measured on the lone ion; its value of about 750, and with it that of the lattice, is worked out from crystals.'),
+   alt:MGE.map(([n,e],i)=>`${n}: ${i>3?'≈ ':''}${g(String(e).replace('-','−'))} kJ/mol`).join('; ')+'.'});
+}
+return{planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
