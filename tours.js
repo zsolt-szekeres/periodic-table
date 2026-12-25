@@ -1760,7 +1760,8 @@ window.TOURS=[
     "hu": "Mennyi helyet foglal el egy mól? Oszd el a moláris tömeget a sűrűséggel. A nátriumnál 22,99 g/mol ÷ 0,968 g/cm³ ≈ 23,8 cm³/mol: ez egy majdnem 3 cm élű kocka. Ez a csempéken látható atomtérfogat. A gázok sokkal több helyet kérnek: egy mól gázrészecske szobahőmérsékleten, normál nyomáson nagyjából 24 litert tölt ki, bármelyik gáz legyen is.[1] A részecske itt molekula, például O₂, a nemesgázoknál pedig egyetlen atom.",
     "src": [
      "https://en.wikipedia.org/wiki/Molar_volume"
-    ]
+    ],
+    "fig": "molvol"
    },
    {
     "h": "#sodium&view=ie&level=core",
@@ -4495,7 +4496,8 @@ window.TOURS=[
     "hu": "Vízben ismét az elnyelt fény számít. A réz(II)-ionok a fehér fény narancs és vörös részét nyelik el, ezért a réz(II)-szulfát oldata kéknek látszik.[1] Sok átmenetifém-ion színes, a főcsoportok ionjai, például a Na⁺, a Mg²⁺, az Al³⁺ és a Cl⁻ viszont színtelenek.[1] Az ok a belső elektronjaikban rejlik; a haladó szintű „Az átmenetifémek ionjainak színe” túra magyarázza meg.",
     "src": [
      "https://chemguide.co.uk/inorganic/complexions/colour.html"
-    ]
+    ],
+    "fig": "cuband"
    },
    {
     "h": "#iron&view=aq&level=core",
@@ -4594,7 +4596,8 @@ window.TOURS=[
      "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
      "https://en.wikipedia.org/wiki/Stable_nuclide",
      "https://en.wikipedia.org/wiki/Technetium"
-    ]
+    ],
+    "fig": "hundredn"
    },
    {
     "h": "#uranium&view=hl&level=core",
@@ -4613,7 +4616,8 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
      "https://en.wikipedia.org/wiki/Beta_decay"
-    ]
+    ],
+    "fig": "decays"
    },
    {
     "h": "#carbon&view=iso&level=core&isotope=14",
@@ -4693,7 +4697,8 @@ window.TOURS=[
     "src": [
      "https://en.wikipedia.org/wiki/Karlsruhe_Congress",
      "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
-    ]
+    ],
+    "fig": "avogadro"
    },
    {
     "h": "#view=year&year=1865&level=core",
@@ -4720,7 +4725,8 @@ window.TOURS=[
      "https://en.wikipedia.org/wiki/History_of_the_periodic_table",
      "https://chemed.chem.purdue.edu/genchem/history/mendeleeff.html",
      "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
-    ]
+    ],
+    "fig": "ekasil"
    },
    {
     "h": "#argon&view=year&year=1898&level=core",

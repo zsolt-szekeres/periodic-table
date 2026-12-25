@@ -1266,3 +1266,42 @@ def test_the_figures_of_the_older_core_tours_on_reactions(open_page):
     assert 'pit forms' in label()
     go('activity', 'displace')
     assert 'potassium' in label()
+
+
+def test_the_figures_of_the_core_tours_on_amounts_light_nuclei_and_history(open_page):
+    page = open_page('', width=1440, height=950)
+    go = lambda t, f: (page.evaluate("([t,f])=>{const i=TOURS.findIndex(x=>x.id===t);tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", [t, f]), page.wait_for_timeout(300))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    pick = lambda k: page.click(f'[data-fk="{k}"]')
+    go('mole', 'molvol')
+    assert '7.1 cm³' in label() and '18.1 cm³' in label() and '23.8 cm³' in label() and '24 l' not in label()
+    pick('gas')
+    assert '24 l' in label()
+    go('colours', 'cuband')
+    assert 'Red and part of the orange' in label()
+    pick('Na')
+    assert 'unchanged' in label()
+    # as many nuclei are drawn as the label says, never more than before
+    go('isotopes', 'hundredn')
+    left = []
+    for k in range(5):
+        pick(k)
+        left.append(page.locator('#tourF circle[r="6.4"]').count())
+        assert label().startswith(f'{left[-1]} of 100') and left[-1] + page.locator('#tourF circle[r="5.8"]').count() == 100
+    assert left[0] == 100 and left == sorted(left, reverse=True) and all(abs(n - 100 / 2 ** t) < 12 for t, n in enumerate(left))
+    # protons and neutrons add up on both sides of the arrow
+    go('isotopes', 'decays')
+    n = lambda k: page.locator(f'#tourF [data-n={k}]').count()
+    assert (n('p'), n('n')) == (92 * 2, 146 * 2)
+    pick('b')
+    assert (n('p'), n('n')) == (6 + 7, 8 + 7)
+    # four particles in every full box
+    go('tablehist', 'avogadro')
+    atoms = lambda: (page.locator('#tourF circle[r="6.5"]').count(), page.locator('#tourF circle[r="8.5"]').count())
+    assert atoms() == (16 + 16, 8 + 8)
+    pick('one')
+    assert atoms() == (8 + 8, 4 + 4)
+    go('tablehist', 'ekasil')
+    assert '72 → 72.63' in label() and '5.5 → 5.32' in label()
+    pick('Al')
+    assert '68 → 69.72' in label() and 'Ga₂O₃' in label()

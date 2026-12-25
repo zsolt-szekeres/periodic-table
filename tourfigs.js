@@ -883,6 +883,83 @@ function scratch(){
    note:tr(Z?'A scratch, with a drop of water on it. Zinc dissolves and gives its electrons to the iron; there the oxygen in the water takes them up. The iron stays intact.':'The same scratch in a tin coating. Now iron is the one that dissolves; its electrons go to the tin, where oxygen takes them up. The iron is eaten away under the scratch.'),
    alt:tr(Z?'Zinc coating with a scratch: Zn²⁺ goes into the water, the iron is intact.':'Tin coating with a scratch: Fe²⁺ goes into the water, a pit forms in the iron.')});
 }
+// ----- the older Core tours on amounts, light, nuclei and the history of the table
+let mvo='cond',cus='Cu',hlf=0,dcy='a',avo='two',eka='Si';
+// one mole each: name, colour, volume in cm³ from molar mass and density of the page; the gas as an ideal gas at 20 °C and 1 atm
+const MOV=[['Fe','iron','#9aa3ae',55.845/7.874],['H2O','water','#8cc8f2',18.015/.998],['Na','sodium','#d9dde3',22.99/.968]],MOG=24055;
+// a cube seen from the front and a little from above; (x, y) is the lower left corner of its front, a its edge
+const cube=(x,y,a,c,o=1)=>{const d=a*.36,p=(...q)=>'M'+q.map(([u,v])=>`${f1(u)} ${f1(v)}`).join('L')+'Z',P=(q,k)=>`<path d="${p(...q)}" fill="${c}" fill-opacity="${o}" stroke="#0009" stroke-width="${a<20?.7:1.2}"/>${k?`<path d="${p(...q)}" fill="${k}"/>`:''}`;
+  return P([[x,y-a],[x+a,y-a],[x+a+d,y-a-d],[x+d,y-a-d]],'#ffffff66')+P([[x+a,y],[x+a+d,y-d],[x+a+d,y-a-d],[x+a,y-a]],'#0000002e')+P([[x,y],[x+a,y],[x+a,y-a],[x,y-a]])};
+function molvol(){
+  const G=mvo==='gas',k=G?5.2:27,e=v=>Math.cbrt(v),cm=v=>A.num(e(v).toFixed(1))+' cm',vol=v=>A.num(v.toFixed(1))+' cm³';
+  const body=G?cube(120,216,e(MOG)*k,'#bfe3c4',.45)+MOV.map(([,n,c,v],i)=>cube(12+i*30,216,e(v)*k,c)).join('')+ttl(196,150,'24 l',20)+sub(196,170,tr('one mole of any gas'))+sub(196,236,tr('edge: {0}',cm(MOG)))+sub(52,236,tr('iron, water, sodium'))
+    :MOV.map(([,n,c,v],i)=>{const x=[28,130,246][i];return cube(x,126,e(v)*k,c)+ttl(x+e(v)*k/2+8,150,tr(n),14)+sub(x+e(v)*k/2+8,168,vol(v))+sub(x+e(v)*k/2+8,185,tr('edge: {0}',cm(v)))}).join('')+`<path d="M28 204v8h27v-8" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="62" y="213" class="k">1 cm</text>`;
+  return out(`viewBox="0 0 354 ${G?242:220}" aria-hidden="true" focusable="false">${body}`,
+  {opts:[['cond',tr('solids and water'),'',!G],['gas',tr('beside a gas'),'',G]],set:k=>{mvo=k},
+   note:tr(G?'The same three cubes beside one mole of a gas at 20 °C and normal pressure, all on one scale. The gas fills about a thousand times as much room: its particles are far apart.':'One mole of each, on one scale: the same number of particles, but 56 g of iron, 18 g of water and 23 g of sodium. How much room they need depends on the size of the particles and on how closely they are packed.'),
+   alt:MOV.map(([,n,,v])=>`${tr(n)}: ${vol(v)}, ${tr('edge: {0}',cm(v))}`).join('; ')+(G?`; ${tr('one mole of any gas')}: 24 l, ${tr('edge: {0}',cm(MOG))}`:'')+'.'});
+}
+// what a solution takes out of white light. The band of copper is a sketch: it begins in the orange and grows towards the infrared
+function cuband(){
+  const C=cus==='Cu',X=w=>10+(w-400)/350*334,ab=w=>C?.96/(1+Math.exp((625-w)/17)):0,ws=Array.from({length:71},(_,i)=>400+i*5);
+  const bar=(y,f)=>`<rect x="9" y="${y-1}" width="336" height="28" rx="3" fill="#0b0d12"/>`+ws.slice(0,-1).map(w=>`<rect x="${f1(X(w))}" y="${y}" width="5.2" height="26" fill="${wl(w+2.5)}" fill-opacity="${f1(f(w)*100)}%"/>`).join('');
+  return out(`viewBox="0 0 354 214" aria-hidden="true" focusable="false"><text x="10" y="14" class="k">${tr('white light goes in')}</text>${bar(21,()=>1)}
+  <rect x="9" y="58" width="336" height="66" rx="8" fill="${C?'#9fd3f6':'#eef4f8'}" stroke="#0005"/><text x="20" y="80" style="${wt};font-size:14px;fill:#111">${C?'Cu²⁺':'Na⁺'}</text>
+  ${C?`<path d="M${X(400)} 122${ws.map(w=>`L${f1(X(w))} ${f1(122-ab(w)*56)}`).join('')}V122Z" fill="#0006"/><text x="${X(615)}" y="80" text-anchor="end" style="${wt};font-size:12.5px;fill:#111">${tr('absorbed light')} →</text>`:`<text x="177" y="100" text-anchor="middle" style="${wt};font-size:12.5px;fill:#111">${tr('nothing is absorbed')}</text>`}
+  <text x="10" y="144" class="k">${tr('what comes out')}</text>${bar(151,w=>1-ab(w))}${[400,500,600,700].map(w=>`<text x="${f1(Math.max(20,X(w)))}" y="194" text-anchor="middle" class="k">${w}</text>`).join('')}<text x="345" y="194" text-anchor="end" class="k">nm</text>
+  <text x="177" y="210" text-anchor="middle" class="k" style="${wt}">${tr(C?'together: blue':'together: colourless')}</text>`,
+  {opts:[['Cu',tr('copper(II) ions'),'',C],['Na',tr('sodium ions'),'',!C]],set:k=>{cus=k},
+   note:tr(C?'Copper(II) ions take out the red light and part of the orange; the band goes on into the infrared, which we cannot see. What is left looks blue. The curve is a sketch.':'Sodium ions absorb no visible light. All the colours come out again, and together they are white: the solution is colourless.'),
+   alt:tr(C?'White light enters a solution of copper(II) ions. Red and part of the orange are missing from the light that comes out.':'White light enters a solution of sodium ions and comes out unchanged.')});
+}
+// 100 nuclei; when each decays is drawn by lot once, with a fixed seed, so that the picture is the same for everyone
+const HLT=(()=>{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<20;i++)r();return Array.from({length:100},()=>-Math.log2(r()))})();
+function hundredn(){
+  const left=t=>HLT.filter(h=>h>t).length,n=left(hlf);
+  return out(`viewBox="0 0 354 204" aria-hidden="true" focusable="false">${HLT.map((h,i)=>{const x=13+i%10*16.4,y=13+Math.floor(i/10)*16.4;return h>hlf?`<circle cx="${f1(x)}" cy="${f1(y)}" r="6.4" fill="#f59f00" stroke="#0006"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="5.8" fill="none" stroke="var(--mute)" stroke-dasharray="2 2"/>`}).join('')}
+  ${[0,1,2,3,4].map(t=>{const m=left(t),x=192+t*33,h=m*1.36,ex=100/2**t*1.36;return`<rect x="${x}" y="${f1(161-h)}" width="24" height="${f1(h)}" rx="2" fill="#f59f00" fill-opacity="${t===hlf?1:.35}" stroke="#0005"/><path d="M${x-3} ${f1(161-ex)}h30" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><text x="${x+12}" y="${f1(161-Math.max(h,ex)-6)}" text-anchor="middle" class="k"${t===hlf?` style="${wt}"`:''}>${m}</text><text x="${x+12}" y="177" text-anchor="middle" class="k"${t===hlf?` style="${wt}"`:''}>${t}</text>`}).join('')}<path d="M186 161H352" stroke="var(--ink)" stroke-width="1.4"/>${sub(269,195,tr('half-lives'))}${sub(87,195,tr('{0} of 100 are left',n))}`,
+  {opts:[0,1,2,3,4].map(t=>[t,String(t),'',t===hlf]),set:k=>{hlf=+k},
+   note:tr('Choose how many half-lives have passed. The dashed line is exact halving; the bars are one draw by lot. Which nucleus decays next cannot be told. In a small sample chance shows, in a large one the halving is nearly exact.'),
+   alt:tr('{0} of 100 are left',n)+'. '+tr('half-lives')+': '+hlf+'. '+tr('Exact halving: {0}.',A.num(String(100/2**hlf)))});
+}
+// every proton and neutron drawn once, packed in a disc
+const PC='#ff8a80',NC='#b9c4d0';
+const lot=N=>{let s=N*97+5;const o=Array.from({length:N},(_,i)=>i);for(let i=N-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
+// the places of the protons are drawn by lot, the same for every nucleus of the same size; hi marks the last one added
+const nucl=(cx,cy,p,n,c,r,hi)=>{const o=lot(p+n),P=new Set(o.slice(0,p)),w=o[p-1],d=i=>{const q=c*Math.sqrt(i+.5),a=i*2.39996,h=hi&&i===w;return`<circle cx="${f1(cx+q*Math.cos(a))}" cy="${f1(cy+q*Math.sin(a))}" r="${r}" fill="${P.has(i)?PC:NC}" stroke="${h?'var(--ink)':'#0007'}" stroke-width="${h?3:.6}" data-n="${P.has(i)?'p':'n'}"/>`};return Array.from(o,(_,i)=>i).sort((a,b)=>hi?(a===w)-(b===w):a-b).map(d).join('')};
+function decays(){
+  const a=dcy==='a',ln=(x,t,p,n)=>ttl(x,168,t,16)+sub(x,187,`${p} p + ${n} n`),ar=(x,w,y=84)=>`<path d="M${x} ${y}h${w-8}" stroke="var(--ink)" stroke-width="2.6"/><path d="M${x+w} ${y}l-11 -6v12Z" fill="var(--ink)"/>`;
+  const key=`<circle cx="92" cy="210" r="5.5" fill="${PC}" stroke="#0007"/><text x="102" y="214" class="k">${tr('proton')}</text><circle cx="192" cy="210" r="5.5" fill="${NC}" stroke="#0007"/><text x="202" y="214" class="k">${tr('neutron')}</text>`;
+  const body=a?nucl(70,84,92,146,4.1,2.7)+ar(142,24)+nucl(238,84,90,144,4.1,2.7)+`<path d="M298 60l14 -8" stroke="var(--ink)" stroke-width="2"/>`+nucl(328,42,2,2,6,6)+ln(70,'²³⁸U',92,146)+ln(228,'²³⁴Th',90,144)+ln(318,'α',2,2)
+    :nucl(66,84,6,8,12,10.5)+ar(130,28)+nucl(222,84,7,7,12,10.5,1)+`<circle cx="318" cy="42" r="6" fill="${EA}" stroke="#0007"/><text x="318" y="28" text-anchor="middle" class="k" style="${wt}">e⁻</text><path d="M272 62L300 50" stroke="var(--ink)" stroke-width="2"/><circle cx="318" cy="112" r="4" fill="none" stroke="var(--ink)" stroke-dasharray="2 2"/><path d="M276 102L302 109" stroke="var(--mute)" stroke-width="2" stroke-dasharray="3 3"/>${sub(306,134,tr('antineutrino'))}`+ln(66,'¹⁴C',6,8)+ln(222,'¹⁴N',7,7);
+  return out(`viewBox="0 0 354 222" aria-hidden="true" focusable="false">${body}${key}`,
+  {opts:[['a',tr('α decay'),'',a],['b',tr('β⁻ decay'),'',!a]],set:k=>{dcy=k},
+   note:tr(a?'Two protons and two neutrons leave together: 238 = 234 + 4 and 92 = 90 + 2. Nothing is lost from the count.':'One neutron has become a proton (thick rim). The count stays 14, but there is one more proton, so it is another element.')+' '+tr('A sketch: every proton and neutron is drawn once.'),
+   alt:a?`²³⁸U (92 p, 146 n) → ²³⁴Th (90 p, 144 n) + α (2 p, 2 n)`:`¹⁴C (6 p, 8 n) → ¹⁴N (7 p, 7 n) + e⁻ + ${tr('antineutrino')}`});
+}
+// equal volumes hold equal numbers of molecules: four in every box
+function avogadro(){
+  const T=avo==='two',H=(x,y)=>atm(x,y,6.5,'H'),O=(x,y)=>atm(x,y,8.5,'O'),W=(x,y)=>H(x-8,y+6)+H(x+8,y+6)+O(x,y-1),h=T?(x,y)=>H(x-6,y)+H(x+6,y):H,o=T?(x,y)=>O(x-7.5,y)+O(x+7.5,y):O;
+  const box=(x,f,c,q)=>`<rect x="${x}" y="30" width="62" height="96" rx="5" fill="${c}" fill-opacity=".25" stroke="var(--ink)" stroke-width="1.4"${q?' stroke-dasharray="4 4"':''}/>${f?[[21,15],[41,37],[21,59],[41,81]].map(([a,b])=>f(x+a,30+b)).join(''):''}`;
+  return out(`viewBox="0 0 354 184" aria-hidden="true" focusable="false">${box(2,h,'#dbe4ec')}${box(67,h,'#dbe4ec')}${ttl(139,84,'+',18)}${box(149,o,'#ff9d8f')}${ttl(219,83,'→',17)}${box(228,W,'#8cc8f2')}${box(292,T?W:null,'#8cc8f2',!T)}${T?'':ttl(323,86,'?',24)}
+  ${ttl(66,20,tr('hydrogen'),13)}${ttl(180,20,tr('oxygen'),13)}${ttl(291,20,tr('steam'),13)}${sub(66,144,tr('{0} volumes',2))}${sub(180,144,tr('{0} volume',1))}${sub(291,144,tr('{0} volumes',2))}
+  ${ttl(177,174,T?'2 H₂ + O₂ → 2 H₂O':tr('only enough for one box'),15)}`,
+  {opts:[['one',tr('single atoms'),'',!T],['two',tr('molecules of two'),'',T]],set:k=>{avo=k},
+   note:tr(T?'If the particles of hydrogen and oxygen are pairs of atoms, there are enough atoms for two boxes of steam. That is what is measured.':'If the particles of hydrogen and oxygen were single atoms, they would fill only one box with steam. But two are measured.')+' '+tr('In every box there are equally many particles, here four: that is Avogadro’s idea.'),
+   alt:tr(T?'Two boxes of H₂ and one box of O₂ give two boxes of H₂O.':'Two boxes of single H atoms and one box of single O atoms give only one box of H₂O; the second stays empty.')});
+}
+// predictions of 1871 and today's values: source in about.js
+const EKA={Si:['Ge',['Si','Sn'],'Prediction for eka-silicon',[['atomic weight','72',72.63],['density','5.5',5.32],['density of its oxide','4.7',4.23],['boiling point of its chloride','<100','86.5'],['density of its chloride','1.9',1.88]]],
+  Al:['Ga',['Al','In'],'Prediction for eka-aluminium',[['atomic weight','68',69.72],['density','6.0',5.91],['melting point','low','29.8'],['formula of its oxide','Ea₂O₃','Ga₂O₃'],['density of its oxide','5.5',5.88]]]};
+function ekasil(){
+  const[s,nb,,R]=EKA[eka],deg=n=>/point/.test(n)?' °C':'',v=(x,n)=>x==='low'?tr('low'):x[0]==='E'||x[0]==='G'?x:(x[0]==='<'?tr('below {0}',x.slice(1)):A.num(x))+deg(n),row=R.map(([n,p,m])=>[tr(n),v(p,n),v(String(m),n)]);
+  const tile=(x,t,q)=>`<rect x="${x}" y="2" width="38" height="34" rx="5" fill="${q?'none':'#dfe5ec'}" stroke="${q?'var(--ink)':'#0004'}"${q?' stroke-dasharray="4 3"':''}/><text x="${x+19}" y="25" text-anchor="middle" style="font-weight:800;font-size:16px;fill:${q?'var(--ink)':'#111'}">${t}</text>`;
+  return out(`viewBox="0 0 354 196" aria-hidden="true" focusable="false">${tile(4,nb[0])}${tile(46,'?',1)}${tile(88,nb[1])}${ttl(222,18,tr('his prediction'),12.5)}${sub(222,35,'1871')}${ttl(314,18,s,15)}${sub(314,35,tr('today'))}
+  ${row.map((r,i)=>`<rect x="2" y="${44+i*30}" width="350" height="28" rx="5" fill="var(--mute)" fill-opacity="${i%2?.08:.18}"/><text x="8" y="${62.5+i*30}" class="k">${r[0]}</text>${ttl(222,63+i*30,r[1],13.5)}${ttl(314,63+i*30,r[2],13.5)}`).join('')}`,
+  {opts:[['Si',tr('eka-silicon'),'',eka==='Si'],['Al',tr('eka-aluminium'),'',eka==='Al']],set:k=>{eka=k},
+   note:tr('He worked the values out from the neighbours of the empty place. On the right: today’s values. Densities in g/cm³. Not all his predictions came true; these are the famous ones.'),
+   alt:tr(EKA[eka][2])+' → '+s+'. '+row.map(r=>`${r[0]}: ${r[1]} → ${r[2]}`).join('; ')+'.'});
+}
 // ----- ideas that were wrong for good reasons
 let flo='P',neb='He',otb='old';
 // one gram-scale example, magnesium: 2.4 g give 4.0 g of powder
@@ -921,5 +998,5 @@ function oldtable(){
    note:tr(O?'Thorium, protactinium and uranium stand under hafnium, tantalum and tungsten. Elements 93 to 96, not yet known, would follow under rhenium, osmium, iridium and platinum. Redrawn with today’s symbols and group numbers.':'The actinides have a row of their own under the lanthanides: americium stands under europium, curium under gadolinium. Heavier elements have taken the old places.'),
    alt:tr(O?'Part of the periodic table before 1940: Th under Hf, Pa under Ta, U under W, and empty places for 93 to 96 under Re, Os, Ir and Pt.':'The same part today: Rf, Db, Sg, Bh, Hs, Mt and Ds in those places, and a separate row from Ac to Lr under the lanthanides.')});
 }
-return{pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+return{molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
