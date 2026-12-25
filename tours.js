@@ -4579,7 +4579,8 @@ window.TOURS=[
     "src": [
      "https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article",
      "https://en.wikipedia.org/wiki/Flame_test"
-    ]
+    ],
+    "fig": "spectrum"
    },
    {
     "h": "#potassium&view=flame&level=core",
