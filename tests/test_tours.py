@@ -1450,13 +1450,13 @@ def test_the_figures_of_hunds_rule(open_page):
         page.click(f'[data-fk="{d}"]')
         u = d if d <= 5 else 10 - d
         assert (f'{u} unpaired' if u else 'all in pairs') in label(), d
-    # the three energies are the measured terms of the page
+    # the gap is that between the two lowest measured terms of the page
     label = _fig(page, 'orbitals', 'hundwhy')
     for s in ('C', 'Si', 'O'):
         page.click(f'[data-fk="{s}"]')
         L = page.evaluate("s=>window.QDATA.L[s].slice(0,3).map(l=>[l[1],l[2][0][1]])", s)
         assert [x[0] for x in L] == ['3P', '1D', '1S'] and L[0][1] == 0
-        assert all(f'+{x[1]:.2f} eV' in label() for x in L[1:]), (L, label())
+        assert f'+{L[1][1]:.2f} eV' in label(), (L, label())
     # the ground terms worked out with the three rules are the measured ones
     label = _fig(page, 'spectra', 'hundrules')
     sup = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
@@ -1499,11 +1499,11 @@ def test_the_figures_of_the_split_d_orbitals(open_page):
     # the orbitals of the first four shells: 1 + 4 + 9 + 16; the panel shows the orbital the text speaks of
     _fig(page, 'orbitals', 'qgrid')
     assert page.locator('#tourF .ob').count() == 30 and page.get_attribute('#qa1', 'aria-pressed') == 'true'
-    # two electrons in each of the three fillings that make up the top state of p², four in p⁴
+    # two electrons in both fillings of p², four in p⁴
     _fig(page, 'orbitals', 'hundwhy')
-    for s, n in (('C', 2), ('O', 4)):
+    for s, n in (('C', 4), ('O', 8)):
         page.click(f'[data-fk="{s}"]')
-        assert page.evaluate("[...document.querySelectorAll('#tourF .alt')].map(g=>g.querySelectorAll('.sa').length)") == [n] * 3
+        assert page.locator('#tourF .sa').count() == n
 
 
 def test_a_step_with_a_figure_and_the_quantum_section_shows_both(open_page):

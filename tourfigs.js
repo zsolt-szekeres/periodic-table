@@ -1220,18 +1220,17 @@ function hundf(w,n,name,k,opts,set){
 }
 const hundp=()=>hundf(3,HP.indexOf(hpn)+1,tr(HPN[HP.indexOf(hpn)]),'2p',HP.map(s=>[s,s,'',s===hpn]),k=>{hpn=k});
 const hundd=()=>hundf(5,+hdn,HD[hdn-1],'3d',HD.map((s,i)=>[String(i+1),s,'',String(i+1)===hdn]),k=>{hdn=k});
-// the three terms of p² and p⁴, eV (NIST, lowest level of each term)
-const HWY={C:['2p²',[0,1.26,2.68]],Si:['3p²',[0,.78,1.91]],O:['2p⁴',[0,1.97,4.19]]};
+// the two lowest terms of p² and p⁴ and the gap between them, eV (NIST). The third, ¹S, cannot be drawn with boxes (the pair is spread over all three orbitals) and is left to the expert tour on spectra
+const HWY={C:['2p²',1.26],Si:['3p²',.78],O:['2p⁴',1.97]};
 function hundwhy(){
-  const[k,E]=HWY[hwy],four=k.endsWith('⁴'),top=E[2],Y=e=>172-e/top*128,B=four?[['ud','u','u'],['ud','ud','']]:[['u','u',''],['ud','','']],nm=tr({C:'carbon',Si:'silicon',O:'oxygen'}[hwy]),T=['as many parallel as possible','one pair more',four?'two pairs, in all three ways at once':'one pair, in all three ways at once'];
-  const f=e=>e?`+${A.num(e.toFixed(2))} eV`:'0';
-  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${ttl(64,16,`${nm}, ${k}`,13)}<path d="M14 182V28m-5 9l5-9 5 9" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="6" y="200" class="k">${tr('energy')}</text>
-  ${E.map((e,i)=>`<path class="lv" d="M24 ${f1(Y(e))}H104" stroke="${i?'var(--ink)':'light-dark(#15803d,#7fd6a0)'}" stroke-width="4.5"/><text x="64" y="${f1(Y(e)-7)}" text-anchor="middle" class="k" style="${wt}">${f(e)}</text><path d="M108 ${f1(Y(e))}L130 ${[162,96,34][i]}" stroke="var(--mute)" stroke-dasharray="3 3"/>`).join('')}
-  ${row0(134,146,30,B[0])}${row0(134,80,30,B[1])}${[0,1,2].map(j=>`<g class="alt">${row0(130+j*76,24,21,[0,1,2].map(q=>(q===j)!==four?'ud':''),1.5)}</g>${j<2?ttl(130+j*76+71,40,'+',15):''}`).join('')}
-  ${[162,96,34].map((y,i)=>`<text x="134" y="${y+30}" class="k">${tr(T[i])}</text>`).join('')}`,
+  const[k,E]=HWY[hwy],four=k.endsWith('⁴'),y0=202,y1=y0-E/1.97*150,B=four?[['ud','u','u'],['ud','ud','']]:[['u','u',''],['ud','','']],nm=tr({C:'carbon',Si:'silicon',O:'oxygen'}[hwy]),d=`${A.num(E.toFixed(2))} eV`,T=['two parallel spins: lowest',four?'opposite spins, two pairs: higher':'opposite spins, one pair: higher'],GN='light-dark(#15803d,#7fd6a0)';
+  return out(`viewBox="0 0 354 240" aria-hidden="true" focusable="false">${ttl(177,15,`${nm}, ${k}`,14)}<path d="M12 224V24m-5 9l5-9 5 9" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="20" y="234" class="k">${tr('energy')}</text>
+  <path class="lv" d="M26 ${y0}H124" stroke="${GN}" stroke-width="5"/><path class="lv" d="M26 ${f1(y1)}H124" stroke="var(--ink)" stroke-width="5"/>
+  <path d="M44 ${y0-4}V${f1(y1+12)}" stroke="#d97706" stroke-width="3"/><path d="M44 ${f1(y1+4)}l-6 10h12Z" fill="#d97706"/><text x="54" y="${f1((y0+y1)/2+5)}" class="k" style="${wt};font-size:14px">${d}</text>
+  ${[y0,y1].map((y,q)=>`${row0(136,y-17,34,B[q])}<text x="136" y="${f1(y+31)}" class="k">${tr(T[q])}</text>`).join('')}`,
   {opts:Object.keys(HWY).map(s=>[s,s,'',s===hwy]),set:q=>{hwy=q},
-   note:tr('The same electrons in the same subshell, yet three energies, read from the light of the atoms. The filling with the most parallel spins lies lowest.')+' '+tr(four?'At the top there are still four electrons, not twelve: the atom is in all three fillings at once, in equal parts, and the plus signs join them into one state.':'At the top there are still two electrons, not six: the atom is in all three fillings at once, in equal parts, and the plus signs join them into one state.'),
-   alt:`${nm}, ${k}: ${E.map((e,i)=>`${tr(T[i])}: ${f(e)}`).join('; ')}.`});
+   note:tr('The same electrons in the same subshell. The energy between the two levels is read from the light of the atoms: this much is needed to turn the parallel spins into opposite ones.')+' '+tr('The boxes show the upper level only roughly.'),
+   alt:`${nm}, ${k}: ${tr(T[0])}; ${tr(T[1])}, +${d}.`});
 }
 // ground term by Hund's three rules, for one open subshell
 const HRL={C:[1,2,'2p'],N:[1,3,'2p'],O:[1,4,'2p'],Ti:[2,2,'3d'],Fe:[2,6,'3d'],Nd:[3,4,'4f']},jhf=v=>v%2?`${v}/2`:String(v/2);
