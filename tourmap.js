@@ -78,8 +78,8 @@ function mark(){ // what the chosen tour builds on stands out, with the tours it
   w.querySelectorAll('path[data-a]').forEach(p=>{const{a,b}=p.dataset,x=b==='box'?sel&&(a===sel||inBox(sel)&&N[sel].pre.length>2&&on.has(a)):p.classList.contains('w')?a===sel||b===sel:sel&&on.has(a)&&(on.has(b)||a===sel);p.classList.toggle('on',!!x)});
 }
 function choose(k,move){
-  sel=k;if(k&&small()&&M.at[k][0]!==thr){thr=M.at[k][0];draw();return}
-  $$('.tkf').innerHTML=info();mark();wire($$('.tkf'));
+  sel=k;if(k&&small()&&M.at[k][0]!==thr){thr=M.at[k][0];draw()}
+  else{$$('.tkf').innerHTML=info();mark();wire($$('.tkf'))}
   if(move&&k){const b=$$(`.tkn[data-n=${k}]`);if(b)b.scrollIntoView({block:'nearest',inline:'center'})}
 }
 function wire(root){
@@ -95,7 +95,7 @@ function hits(){
   o.hidden=!R||!R.length;o.innerHTML=(R||[]).map(({id,step})=>`<li><button type="button" data-h="${id}" style="--c:${col(id)}"><b>${esc(name(id))}</b> <span class="tn">${tr(A.LV[N[id].lv-1])}${D.has(id)?` · ✓ ${tr('done')}`:''}</span></button>${step==null?'':`<button type="button" class="sm" data-h="${id}" data-s="${step}" title="${tr('Open the tour at this step')}">${tr('Step {0}',step+1)}</button>`}</li>`).join('');
   n.textContent=!R?'':R.length?tr('Tours found: {0}',R.length):tr('No tour found. Try another word.');n.classList.toggle('sr',!R||!!R.length);
   $$('.tks .cl').hidden=!qry;
-  o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.h;if(b.dataset.s){dlg.close('go');A.go(N[k].i,+b.dataset.s);return}shut();choose(k,true);const t=$$(`.tkn[data-n=${k}]`);if(t)t.focus({preventScroll:true})});
+  o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.h;if(b.dataset.s){dlg.close('go');A.go(N[k].i,+b.dataset.s);return}shut();$$('.tks input').blur();choose(k,true);const t=$$(`.tkn[data-n=${k}]`);if(t)t.focus({preventScroll:true})});
 }
 const shut=()=>{const o=$$('.tks ul');if(o)o.hidden=true};
 function seek(){
@@ -108,7 +108,9 @@ function seek(){
     else if(e.key==='Enter'&&e.target===f){e.preventDefault();if(B[1])B[1].click()}
     else if(e.key==='Escape'&&(qry||e.target!==f)){e.preventDefault();e.stopPropagation();qry=f.value='';hits();f.focus()}
   };
-  box.onfocusout=e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))shut()};
+  // leaving with the Tab key closes the list. Not every loss of focus may: Safari gives a tapped button no focus, and a list closed at the touch would swallow the tap
+  let tab=false;box.addEventListener('keydown',e=>{tab=e.key==='Tab'},true);box.addEventListener('pointerdown',()=>{tab=false},true);
+  box.addEventListener('focusout',e=>{if(tab&&e.relatedTarget&&!box.contains(e.relatedTarget))shut();if(!box.contains(e.relatedTarget))tab=false});
 }
 function fit(){const v=$$('.tkv'),w=$$('.tkw');if(w)w.style.zoom=all?Math.min(1,(v.clientWidth-4)/w.offsetWidth):''}
 function draw(){

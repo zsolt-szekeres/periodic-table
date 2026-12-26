@@ -60,3 +60,35 @@ def test_a_hit_opens_the_tour_at_its_step(open_page):
     b.click()
     page.wait_for_selector('#tmap', state='detached')
     assert label in page.inner_text('#tour')
+
+
+def test_a_tapped_hit_is_chosen_where_buttons_take_no_focus(open_page):
+    """Safari on the iPad gives a tapped button no focus: it goes to the dialog, and the list must not close before the tap counts."""
+    for width, height in ((1024, 768), (820, 1180), (390, 800)):
+        page = open_page('', 'hu', width=width, height=height)
+        page.click('#tourB')
+        page.click('#tourMap')
+        page.evaluate("""()=>{const d=document.getElementById('tmap');d.tabIndex=-1;d.addEventListener('mousedown',e=>{if(e.target.closest('button')){e.preventDefault();d.focus()}},true)}""")
+        page.fill('.tks input', 'félvezető')
+        page.click('.tks li button >> nth=0')
+        assert page.get_attribute('.tkn[data-n=conductors]', 'aria-pressed') == 'true', width
+        assert page.is_visible('#tmG') and not page.is_visible('.tks ul')
+        r = page.evaluate("(()=>{const a=document.querySelector('.tkn[data-n=conductors]').getBoundingClientRect(),v=document.querySelector('.tkv').getBoundingClientRect();return a.top>=v.top-1&&a.bottom<=v.bottom+1&&a.left>=v.left-1&&a.right<=v.right+1})()")
+        assert r, width
+        assert page.evaluate("document.activeElement.tagName") != 'INPUT'
+        page.click('#tmG')
+        page.wait_for_selector('#tmap', state='detached')
+        assert 'Vezetők és félvezetők' in page.inner_text('#tour')
+
+
+def test_the_tab_key_closes_the_list_of_hits(open_page):
+    page = open_page('', 'hu', width=1300, height=800)
+    page.click('#tourB')
+    page.click('#tourMap')
+    page.fill('.tks input', 'félvezető')
+    n = page.locator('.tks ul button').count()
+    for _ in range(n + 1):
+        page.keyboard.press('Tab')
+        assert page.is_visible('.tks ul')
+    page.keyboard.press('Tab')
+    assert not page.is_visible('.tks ul')
