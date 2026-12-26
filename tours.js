@@ -5061,12 +5061,16 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#view=blk&level=higher",
-    "en": "Three numbers label every orbital. The shell n is 1, 2, 3 … The type ℓ runs from 0 to n − 1 and is written s, p, d, f, so shell 2 has only 2s and 2p. The third number picks one orbital of the subshell: s has one, p three, d five, f seven.[1] (The pictured pₓ and pᵧ are combinations of two such orbitals.) They give the nodes too: in hydrogen an orbital has n − 1 in all, of which ℓ pass through the nucleus and the rest are spheres.[1]",
-    "hu": "Minden pályát három szám jellemez. A héj, n: 1, 2, 3 … A típus, ℓ: 0-tól n − 1-ig terjed, és s, p, d, f betűvel írjuk, ezért a második héjon csak 2s és 2p van. A harmadik szám az alhéj egyik pályáját választja ki: az s-nek egy van, a p-nek három, a d-nek öt, az f-nek hét.[1] (A képen látható pₓ és pᵧ két ilyen pálya kombinációja.) A csomófelületek is ezekből adódnak: a hidrogénben egy pályának összesen n − 1 van, ebből ℓ megy át az atommagon, a többi gömb.[1]",
+    "h": "#carbon&view=blk&level=higher&orbital=2p",
+    "en": "Three numbers label every orbital. The shell n is 1, 2, 3 … The type ℓ runs from 0 to n − 1 and is written s, p, d, f, so shell 2 has only 2s and 2p. The third number picks one orbital of the subshell: s has one, p three, d five, f seven.[1] (The pₓ in the panel, like pᵧ, is a combination of two such orbitals.) They give the nodes too: in hydrogen an orbital has n − 1 in all, of which ℓ pass through the nucleus and the rest are spheres.[1]",
+    "hu": "Minden pályát három szám jellemez. A héj, n: 1, 2, 3 … A típus, ℓ: 0-tól n − 1-ig terjed, és s, p, d, f betűvel írjuk, ezért a második héjon csak 2s és 2p van. A harmadik szám az alhéj egyik pályáját választja ki: az s-nek egy van, a p-nek három, a d-nek öt, az f-nek hét.[1] (A panelen látható pₓ, ahogy a pᵧ is, két ilyen pálya kombinációja.) A csomófelületek is ezekből adódnak: a hidrogénben egy pályának összesen n − 1 van, ebből ℓ megy át az atommagon, a többi gömb.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
-    ]
+    ],
+    "fig": "qgrid",
+    "side": 1,
+    "sec": "quantum",
+    "act": "#qa1"
    },
    {
     "h": "#silver&view=spin&level=higher",
@@ -6778,12 +6782,13 @@ window.TOURS=[
    },
    {
     "h": "#iron&view=spin&level=expert&charge=2",
-    "en": "Now the electrons, with Hund’s rule. With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻.[1] The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
-    "hu": "Most jönnek az elektronok, a Hund-szabállyal. Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻.[1] Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
+    "en": "Now the electrons. Hund’s rule is about orbitals of equal energy: there a free box costs nothing. Here e_g lies higher by Δ, so two costs compete: the climb, Δ, and the pair, P.[1,2] In Fe²⁺, P is about 2.2 eV, while with water Δ is only about 1.2 eV:[2] climbing is cheaper, and four electrons stay unpaired. This is high spin, [Fe(H₂O)₆]²⁺. With cyanide Δ is larger than P: all six crowd into t₂g. This is low spin, [Fe(CN)₆]⁴⁻.[1] A magnet attracts the first but not the second. P has two parts: the two electrons repel each other, and the advantage of parallel spins is lost.[2]",
+    "hu": "Most jönnek az elektronok. A Hund-szabály egyforma energiájú pályákról szól: ott az üres doboz ingyen van. Itt az e_g Δ-val magasabban fekszik, ezért két ár versenyez: a felugrásé, Δ, és a párba állásé, P.[1,2] A Fe²⁺-ban a P kb. 2,2 eV, a Δ vízzel csak kb. 1,2 eV:[2] felugrani olcsóbb, és négy elektron párosítatlan marad. Ez a nagy spinű [Fe(H₂O)₆]²⁺. Cianiddal a Δ nagyobb, mint a P: mind a hat elektron a t₂g-n zsúfolódik össze. Ez a kis spinű [Fe(CN)₆]⁴⁻.[1] Az elsőt vonzza a mágnes, a másodikat nem. A P két részből áll: a pár két tagja taszítja egymást, és elvész a párhuzamos spinek előnye.[2]",
     "sec": "quantum",
     "act": "#cfstrong",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+     "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_(LibreTexts)/10:_Coordination_Chemistry_II_-_Bonding/10.03:_Ligand_Field_Theory/10.3.02:_Orbital_Splitting_and_Electron_Spin"
     ],
     "fig": "hilo",
     "side": 1

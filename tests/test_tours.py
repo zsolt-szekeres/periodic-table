@@ -1493,12 +1493,23 @@ def test_the_figures_of_the_split_d_orbitals(open_page):
     for d, (hi, lo) in {3: (3, 3), 4: (4, 2), 5: (5, 1), 6: (4, 0), 7: (3, 1), 8: (2, 2)}.items():
         page.click(f'[data-fk="{d}"]')
         assert f'high spin: {hi};' in label() and f'low spin: {lo}.' in label(), label()
+    # one electron in each box first pays off exactly when the climb costs less than the pair: bars on one scale
+    gap, pair, gap2, pair2 = (b['height'] for b in page.evaluate("[...document.querySelectorAll('#tourF .cb')].map(n=>({height:n.getTotalLength()}))"))
+    assert gap < pair == pair2 < gap2
+    # the orbitals of the first four shells: 1 + 4 + 9 + 16; the panel shows the orbital the text speaks of
+    _fig(page, 'orbitals', 'qgrid')
+    assert page.locator('#tourF .ob').count() == 30 and page.get_attribute('#qa1', 'aria-pressed') == 'true'
+    # two electrons in each of the three fillings that make up the top state of p², four in p⁴
+    _fig(page, 'orbitals', 'hundwhy')
+    for s, n in (('C', 2), ('O', 4)):
+        page.click(f'[data-fk="{s}"]')
+        assert page.evaluate("[...document.querySelectorAll('#tourF .alt')].map(g=>g.querySelectorAll('.sa').length)") == [n] * 3
 
 
 def test_a_step_with_a_figure_and_the_quantum_section_shows_both(open_page):
     """The tall card floats over the table, so that the cloud in the panel can be turned beside it."""
     page = open_page('#view=cat&level=expert', width=1440, height=950)
-    for t, f, sel in (('complexes', 'dclouds', '#qcv'), ('complexes', 'hilo', '.qb'), ('orbitals', 'hundp', '.qb'), ('spectra', 'hundrules', '#qls')):
+    for t, f, sel in (('complexes', 'dclouds', '#qcv'), ('complexes', 'hilo', '.qb'), ('orbitals', 'hundp', '.qb'), ('orbitals', 'qgrid', '#qcv'), ('spectra', 'hundrules', '#qls')):
         _fig(page, t, f)
         page.wait_for_timeout(700)
         a, b = page.evaluate("s=>[document.getElementById('tour'),document.querySelector(s)].map(n=>{const r=n.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})", sel)

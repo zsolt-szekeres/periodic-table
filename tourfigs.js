@@ -1204,8 +1204,8 @@ function sterng(){
    alt:tr('A beam of silver atoms passes between the poles of an uneven magnet and lands on a glass plate.')+' '+tr(S?'seen: two spots, nothing between':'expected: one smear')+'.'});
 }
 function spinbox(){
-  const R=[[['u','d'],'one electron, alone','unpaired; both drawings mean the same'],[['ud'],'two electrons, a pair','opposite spins, together no magnet'],[['uu'],'impossible in one box','two equal spins: the Pauli principle forbids it'],[['']  ,'empty orbital','a place, but no electron in it']],z=44;
-  return out(`viewBox="0 0 354 222" aria-hidden="true" focusable="false">${R.map(([B,a,b],i)=>{const y=6+i*54,x0=B.length>1?8:34;return B.map((s,j)=>obx(x0+j*(z+8),y,z,s,i===2?RDC:AR)).join('')+(i===2?`<path d="M26 ${y-3}L${34+z+8} ${y+z+3}M${34+z+8} ${y-3}L26 ${y+z+3}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>`:'')+`<text x="118" y="${y+19}" class="k" style="${wt};font-size:13px">${tr(a)}</text><text x="118" y="${y+36}" class="k">${tr(b)}</text>`}).join('')}`,
+  const R=[[['u','d'],'one electron, alone','unpaired; either drawing is right'],[['ud'],'two electrons, a pair','opposite spins, together no magnet'],[['uu'],'impossible in one box','equal spins: the Pauli principle forbids it'],[[''],'empty orbital','a place, but no electron in it']],z=40;
+  return out(`viewBox="0 0 354 222" aria-hidden="true" focusable="false">${R.map(([B,a,b],i)=>{const y=6+i*54,x0=B.length>1?2:37;return B.map((s,j)=>obx(x0+j*(z+30),y,z,s,i===2?RDC:AR)).join('')+(B.length>1?sub(x0+z+15,y+z/2+4,tr('or')):'')+(i===2?`<path d="M29 ${y-3}L${37+z+8} ${y+z+3}M${37+z+8} ${y-3}L29 ${y+z+3}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>`:'')+`<text x="118" y="${y+19}" class="k" style="${wt};font-size:13px">${tr(a)}</text><text x="118" y="${y+36}" class="k">${tr(b)}</text>`}).join('')}`,
   {note:tr('A box is an orbital, an arrow an electron, its direction the spin. In a free atom no direction counts as up: a lone electron is drawn upwards only by custom. What counts is whether two arrows point the same way or opposite ways.'),
    alt:R.map(([,a,b])=>`${tr(a)}: ${tr(b)}`).join('; ')+'.'});
 }
@@ -1223,14 +1223,14 @@ const hundd=()=>hundf(5,+hdn,HD[hdn-1],'3d',HD.map((s,i)=>[String(i+1),s,'',Stri
 // the three terms of p² and p⁴, eV (NIST, lowest level of each term)
 const HWY={C:['2p²',[0,1.26,2.68]],Si:['3p²',[0,.78,1.91]],O:['2p⁴',[0,1.97,4.19]]};
 function hundwhy(){
-  const[k,E]=HWY[hwy],four=k.endsWith('⁴'),top=E[2],Y=e=>172-e/top*128,B=four?[['ud','u','u'],['ud','ud','']]:[['u','u',''],['ud','','']],nm=tr({C:'carbon',Si:'silicon',O:'oxygen'}[hwy]),T=['as many parallel as possible','one pair more','pairs spread evenly over all three'];
+  const[k,E]=HWY[hwy],four=k.endsWith('⁴'),top=E[2],Y=e=>172-e/top*128,B=four?[['ud','u','u'],['ud','ud','']]:[['u','u',''],['ud','','']],nm=tr({C:'carbon',Si:'silicon',O:'oxygen'}[hwy]),T=['as many parallel as possible','one pair more',four?'two pairs, in all three ways at once':'one pair, in all three ways at once'];
   const f=e=>e?`+${A.num(e.toFixed(2))} eV`:'0';
   return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${ttl(64,16,`${nm}, ${k}`,13)}<path d="M14 182V28m-5 9l5-9 5 9" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="6" y="200" class="k">${tr('energy')}</text>
   ${E.map((e,i)=>`<path class="lv" d="M24 ${f1(Y(e))}H104" stroke="${i?'var(--ink)':'light-dark(#15803d,#7fd6a0)'}" stroke-width="4.5"/><text x="64" y="${f1(Y(e)-7)}" text-anchor="middle" class="k" style="${wt}">${f(e)}</text><path d="M108 ${f1(Y(e))}L130 ${[162,96,34][i]}" stroke="var(--mute)" stroke-dasharray="3 3"/>`).join('')}
-  ${row0(134,146,30,B[0])}${row0(134,80,30,B[1])}${[0,1,2].map(j=>`<g opacity=".5">${obx(134+j*34,18,30,'ud')}</g>`).join('')}
+  ${row0(134,146,30,B[0])}${row0(134,80,30,B[1])}${[0,1,2].map(j=>`<g class="alt">${row0(130+j*76,24,21,[0,1,2].map(q=>(q===j)!==four?'ud':''),1.5)}</g>${j<2?ttl(130+j*76+71,40,'+',15):''}`).join('')}
   ${[162,96,34].map((y,i)=>`<text x="134" y="${y+30}" class="k">${tr(T[i])}</text>`).join('')}`,
   {opts:Object.keys(HWY).map(s=>[s,s,'',s===hwy]),set:q=>{hwy=q},
-   note:tr('The same electrons in the same subshell, yet three energies, read from the light of the atoms. The filling with the most parallel spins lies lowest.')+' '+tr('Boxes cannot show the upper states exactly: in the top one the pair belongs to all three orbitals at once.'),
+   note:tr('The same electrons in the same subshell, yet three energies, read from the light of the atoms. The filling with the most parallel spins lies lowest.')+' '+tr(four?'At the top there are still four electrons, not twelve: the atom is in all three fillings at once, in equal parts, and the plus signs join them into one state.':'At the top there are still two electrons, not six: the atom is in all three fillings at once, in equal parts, and the plus signs join them into one state.'),
    alt:`${nm}, ${k}: ${E.map((e,i)=>`${tr(T[i])}: ${f(e)}`).join('; ')}.`});
 }
 // ground term by Hund's three rules, for one open subshell
@@ -1288,12 +1288,21 @@ function symlab(){
 // the same number of d electrons with a small and with a large gap
 function hilo(){
   const d=+hln,fl=st=>{const t=['','',''],g=['',''],o=[t,t,t,g,g],ix=[0,1,2,0,1],Q=st?[0,1,2,0,1,2,3,4,3,4]:[0,1,2,3,4,0,1,2,3,4];for(let i=0;i<d;i++){const q=Q[i];o[q][ix[q]]+=o[q][ix[q]]?'d':'u'}return[t,g]};
-  const one=(x,st)=>{const[t,g]=fl(st),yt=st?148:126,yg=st?28:56,u=lone1(t)+lone1(g);return[ttl(x+58,18,tr(st?'large gap: low spin':'small gap: high spin'),12.5)+row0(x+20,yg,36,g)+row0(x,yt,36,t)+`<path d="M${x+58} ${yt-3}V${yg+43}" stroke="#d97706" stroke-width="2.5"/><text x="${x+66}" y="${(yt+yg+36)/2+5}" class="k" style="${wt}">Δ</text>`+ttl(x+58,204,u?tr('{0} unpaired',u):tr('all in pairs'),13),u]};
-  const H=one(44,0),L=one(222,1),same=H[1]===L[1];
-  return out(`viewBox="0 0 354 212" aria-hidden="true" focusable="false"><path d="M186 8V206" class="g"/>${H[0]}${L[0]}<text x="4" y="79" class="k" style="${wt}">${EG}</text><text x="4" y="149" class="k" style="${wt}">${T2}</text>`,
+  // bars on one scale: the gap from level to level, and the cost of a pair, the same on both sides
+  const bar=(x,y,h,c,t)=>`<path class="cb" d="M${x} ${y}v${-h}" stroke="${c}" stroke-width="9"/><text x="${x}" y="${y-h-5}" text-anchor="middle" class="k" style="${wt};font-size:14px">${t}</text>`;
+  const one=(x,st)=>{const[t,g]=fl(st),yt=st?150:130,yg=st?36:66,u=lone1(t)+lone1(g);return[ttl(x+62,16,tr(st?'Δ > P: low spin':'Δ < P: high spin').replace('<','&lt;'),13)+row0(x+18,yg,32,g)+row0(x,yt,32,t)+bar(x+118,yt+16,yt-yg,'#d97706','Δ')+bar(x+136,yt+16,92,'#7a8596','P')+ttl(x+52,206,u?tr('{0} unpaired',u):tr('all in pairs'),13),u]};
+  const H=one(32,0),L=one(204,1),same=H[1]===L[1];
+  return out(`viewBox="0 0 354 212" aria-hidden="true" focusable="false"><path d="M188 8V206" class="g"/>${H[0]}${L[0]}<text x="2" y="86" class="k" style="${wt}">${EG}</text><text x="2" y="150" class="k" style="${wt}">${T2}</text>`,
   {opts:['3','4','5','6','7','8'].map(q=>[q,`d${SUP(q)}`,'',q===hln]),set:q=>{hln=q},
-   note:tr(same?'Here there is no choice: small gap or large, the electrons end up in the same boxes.':'Hund’s rule wins on the left: climbing the gap costs less than pairing. On the right the gap is wider than the cost of a pair, so the lower boxes fill first. Inside each level Hund’s rule still holds.'),
-   alt:`d${SUP(d)}: ${tr('small gap: high spin')}: ${H[1]}; ${tr('large gap: low spin')}: ${L[1]}. (${tr('Unpaired electrons')})`});
+   note:tr(same?'Here there is no choice: small gap or large, the electrons end up in the same boxes.':'Δ is the cost of the climb, P the cost of making a pair. On the left the climb is cheaper, so the electrons spread out over all five boxes. On the right the pair is cheaper, so the lower boxes fill first. Inside one level the climb costs nothing, and there Hund’s rule always holds.')+' '+tr('The lengths of the bars are only examples.'),
+   alt:`d${SUP(d)}: ${tr('Δ < P: high spin').replace('<','&lt;')}: ${H[1]}; ${tr('Δ > P: low spin')}: ${L[1]}. (${tr('Unpaired electrons')})`});
 }
-return{sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+function qgrid(){
+  const z=17,X=l=>[24,51,116,219][l]+0,W=l=>(2*l+1)*19-2;
+  return out(`viewBox="0 0 354 170" aria-hidden="true" focusable="false">${['s','p','d','f'].map((k,l)=>ttl(X(l)+W(l)/2,14,k,15)+sub(X(l)+W(l)/2,30,`ℓ = ${l}`)).join('')}
+  ${[1,2,3,4].map(n=>{const y=42+(n-1)*32;return`<text x="2" y="${y+14}" class="k" style="${wt};font-size:15px">${n}</text>${[0,1,2,3].filter(l=>l<n).map(l=>Array.from({length:2*l+1},(_,i)=>`<rect class="ob" x="${X(l)+i*19}" y="${y}" width="${z}" height="${z}" rx="3" fill="${C('spdf'[l])}" stroke="#0008"/>`).join('')).join('')}`}).join('')}`,
+  {note:tr('Every box is one orbital. Rows: the shell n. Columns: the type ℓ, which stops at n − 1. The third number tells the boxes of one group apart; it runs from −ℓ to +ℓ. So the shells have 1, 4, 9 and 16 orbitals.'),
+   alt:tr('The orbitals of the first four shells: 1s; 2s and three 2p; 3s, three 3p and five 3d; 4s, three 4p, five 4d and seven 4f.')});
+}
+return{qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
