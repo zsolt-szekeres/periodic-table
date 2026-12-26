@@ -305,12 +305,12 @@ def test_starter_steps_stay_short_and_free_of_later_words(open_page):
 def test_spectra_tour_selects_the_level_it_talks_about(open_page):
     page = open_page('', 'hu')
     i = page.evaluate("TOURS.findIndex(t=>t.en==='Spectra and energy levels')")
-    for step, want in ((1, '2p⁶ 3p'), (4, '³S')):
+    for step, want in ((1, '2p⁶ 3p'), (5, '³S')):
         page.evaluate(f'tourGo({i},{step})')
         page.wait_for_timeout(1300)
         assert want in page.locator('#qls option:checked').inner_text()
     j = page.evaluate("TOURS.findIndex(t=>t.en==='Complexes')")
-    page.evaluate(f'tourGo({j},2)')
+    page.evaluate(f'tourGo({j},3)')
     page.wait_for_timeout(1300)
     assert page.get_attribute('#cfstrong', 'aria-pressed') == 'true'
     assert 'e_g' not in page.inner_text('#tour') and page.locator('#tour sub').count() == 1
@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 406
+    assert seen == 410
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1430,3 +1430,78 @@ def test_a_flame_figure_takes_the_element_of_its_step_when_paged_to(open_page):
         page.wait_for_timeout(500)
         assert want in page.get_attribute('#tourF', 'aria-label'), t
         assert page.evaluate("document.activeElement.id") == 'tourN'
+
+
+def _fig(page, t, f):
+    page.evaluate("([t,f])=>{const i=TOURS.findIndex(x=>x.id===t);tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", [t, f])
+    page.wait_for_timeout(700)
+    return lambda: page.get_attribute('#tourF', 'aria-label')
+
+
+def test_the_figures_of_hunds_rule(open_page):
+    page = open_page('#view=cat&level=expert', width=1440, height=950)
+    # one electron in each box first: the count of lone ones, and no box ever holds two equal spins
+    label = _fig(page, 'orbitals', 'hundp')
+    for s, u in zip(('B', 'C', 'N', 'O', 'F', 'Ne'), (1, 2, 3, 2, 1, 0)):
+        page.click(f'[data-fk="{s}"]')
+        assert (f'{u} unpaired' if u else 'all in pairs') in label(), s
+    label = _fig(page, 'halffull', 'hundd')
+    for d in range(1, 11):
+        page.click(f'[data-fk="{d}"]')
+        u = d if d <= 5 else 10 - d
+        assert (f'{u} unpaired' if u else 'all in pairs') in label(), d
+    # the three energies are the measured terms of the page
+    label = _fig(page, 'orbitals', 'hundwhy')
+    for s in ('C', 'Si', 'O'):
+        page.click(f'[data-fk="{s}"]')
+        L = page.evaluate("s=>window.QDATA.L[s].slice(0,3).map(l=>[l[1],l[2][0][1]])", s)
+        assert [x[0] for x in L] == ['3P', '1D', '1S'] and L[0][1] == 0
+        assert all(f'+{x[1]:.2f} eV' in label() for x in L[1:]), (L, label())
+    # the ground terms worked out with the three rules are the measured ones
+    label = _fig(page, 'spectra', 'hundrules')
+    sup = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+    for s in ('C', 'N', 'O', 'Ti', 'Fe', 'Nd'):
+        page.click(f'[data-fk="{s}"]')
+        t, j = page.evaluate("s=>{const g=window.QDATA.L[s][0];return[g[1],g[2][0][0]]}", s)
+        assert f"{t[0].translate(sup)}{t[1]}, J = {j}." in label(), (s, t, j, label())
+
+
+def test_the_figures_of_the_split_d_orbitals(open_page):
+    page = open_page('#view=cat&level=expert', width=1440, height=950)
+    label = _fig(page, 'complexes', 'dclouds')
+    assert page.locator('#tourF .dc').count() == 5 and page.locator('#tourF .lg').count() == 30
+    page.click('[data-fk="tet"]')
+    assert page.locator('#tourF .lg').count() == 20 and 'Above, t₂' in label()
+    # the panel shows the same orbital among its ligands and says to which set it belongs
+    assert page.get_attribute('#qlg6', 'aria-pressed') == 'true'
+    for n, sets in ((6, ('e_g', 'e_g', 't₂g', 't₂g', 't₂g')), (4, ('to e:', 'to e:', 't₂:', 't₂:', 't₂:'))):
+        page.evaluate(f"document.getElementById('qlg{n}').click()")
+        for a, want in enumerate(sets):
+            page.evaluate(f"document.getElementById('qa{a}').click()")
+            text = page.inner_html('#qlgt').replace('e<sub>g</sub>', 'e_g')
+            assert want in text, (n, a, text)
+            assert ('higher' in text) == ((want == 'e_g') or want == 't₂:')
+    # what the signs claim is true of the functions: xy turned by a quarter changes sign, p does not; d is even
+    import math
+    xy, z2 = (lambda x, y, z: x * y), (lambda x, y, z: 2 * z * z - x * x - y * y)
+    p = (.3, .5, -.7)
+    assert xy(-p[1], p[0], p[2]) == -xy(*p) and xy(*(-c for c in p)) == xy(*p)
+    assert math.isclose(z2(*p), (p[2]**2 - p[0]**2) + (p[2]**2 - p[1]**2))
+    _fig(page, 'complexes', 'symlab')
+    assert [b.inner_text().split(':')[0] for b in page.locator('.fch.fo button').all()] == ['t', '2', 'g', 'e']
+    label = _fig(page, 'complexes', 'hilo')
+    for d, (hi, lo) in {3: (3, 3), 4: (4, 2), 5: (5, 1), 6: (4, 0), 7: (3, 1), 8: (2, 2)}.items():
+        page.click(f'[data-fk="{d}"]')
+        assert f'high spin: {hi};' in label() and f'low spin: {lo}.' in label(), label()
+
+
+def test_a_step_with_a_figure_and_the_quantum_section_shows_both(open_page):
+    """The tall card floats over the table, so that the cloud in the panel can be turned beside it."""
+    page = open_page('#view=cat&level=expert', width=1440, height=950)
+    for t, f, sel in (('complexes', 'dclouds', '#qcv'), ('complexes', 'hilo', '.qb'), ('orbitals', 'hundp', '.qb'), ('spectra', 'hundrules', '#qls')):
+        _fig(page, t, f)
+        page.wait_for_timeout(700)
+        a, b = page.evaluate("s=>[document.getElementById('tour'),document.querySelector(s)].map(n=>{const r=n.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})", sel)
+        assert b[1] >= 0 and b[1] < 900 and (a[2] <= b[0] or b[2] <= a[0]), (t, f, a, b)
+        tile = page.evaluate("(()=>{const r=document.querySelector('#pt .tile.sel').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})()")
+        assert tile[2] <= a[0] or tile[0] >= a[2] or tile[3] <= a[1] or tile[1] >= a[3], (t, f, a, tile)

@@ -416,8 +416,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=9df8557d"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=441e9120"></script>
-<script src="about.js?v=a893b868"></script>
+<script src="hu.js?v=8eac9e26"></script>
+<script src="about.js?v=9adf3537"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -431,16 +431,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=7a96e40f"></script>
 <script src="quantum-data.js?v=91b7e1ba"></script>
-<script src="quantum.js?v=fc5970a2"></script>
+<script src="quantum.js?v=ed4871e1"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="toursearch.js?v=013691e2"></script>
+<script src="toursearch.js?v=543a875a"></script>
 <script src="tourmap.js?v=bdde5ac7"></script>
-<script src="tours.js?v=1a24d1a6"></script>
-<script src="tourfigs.js?v=fdfb9fde"></script>
+<script src="tours.js?v=c837264f"></script>
+<script src="tourfigs.js?v=941c58eb"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -2086,7 +2086,9 @@ let tour=null; // [tour index or -1 for the list, step]
 // keep the card off the chosen element: try the four corners, the first that does not cover it wins
 let tourPos=null,tourSize=null; // where the reader has put the card and how large they made it, in pixels
 // on a wide screen the active tour sits at the top of the right-hand column, above the element's panel; dragged, it floats
-const tourDock=()=>!!tour&&tour[0]>=0&&!tourPos&&$('sto').hidden&&matchMedia('(min-width:1080px)').matches&&!document.body.classList.contains('proj');
+// a step with `side` (a tall figure that belongs to a section of the panel) floats over the table instead, so that figure and panel are seen side by side
+const tourSide=()=>{const s=tour&&tour[0]>=0&&window.TOURS[tour[0]].steps[tour[1]];return!!(s&&s.side)};
+const tourDock=()=>!!tour&&tour[0]>=0&&!tourPos&&!tourSide()&&$('sto').hidden&&matchMedia('(min-width:1080px)').matches&&!document.body.classList.contains('proj');
 function tourPlace(){
   {const c=$('tour'),z=tourPos&&tourSize&&matchMedia('(min-width:701px)').matches&&!c.classList.contains('min')&&tour&&tour[0]>=0;c.style.width=z?Math.min(tourSize[0],innerWidth-8)+'px':'';c.style.height=z?Math.min(tourSize[1],innerHeight-8)+'px':'';c.style.maxHeight=z?'none':'';c.classList.toggle('sized',!!z)}
   {const c=$('tour'),d=!c.hidden&&tourDock();document.body.classList.toggle('tdock',d);if(d){c.style.left=c.style.right=c.style.top=c.style.bottom='';document.body.style.setProperty('--ttop',Math.round(document.querySelector('main').getBoundingClientRect().top+scrollY)+'px');document.body.style.setProperty('--tdh',c.offsetHeight+12+'px');return}}

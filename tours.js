@@ -1960,7 +1960,8 @@ window.TOURS=[
     "src": [
      "https://chemguide.co.uk/atoms/properties/ies.html",
      "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
-    ]
+    ],
+    "fig": "hundp"
    },
    {
     "h": "#view=flame&level=core",
@@ -5068,23 +5069,51 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#helium&view=spin&level=higher",
-    "en": "The electron has one more property, spin. It behaves like a tiny magnet that, along any direction we measure, shows only two values: “up” (+½) or “down” (−½).[1] Nothing really turns inside it. In 1925 Wolfgang Pauli stated that no two electrons in an atom can agree in all four numbers. So an orbital holds at most two electrons, with opposite spins:[1] helium's two fill 1s. The arrows in the boxes are the spins.",
-    "hu": "Az elektronnak van még egy tulajdonsága, a spin. Úgy viselkedik, mint egy parányi mágnes, amely bármelyik irányban mérjük, csak kétféle értéket mutat: „fel” (+½) vagy „le” (−½).[1] Valójában semmi sem forog benne. 1925-ben Wolfgang Pauli kimondta, hogy egy atomban nincs két elektron, amely mind a négy számban megegyezik. Ezért egy pályán legfeljebb két elektron fér el, ellentétes spinnel:[1] a hélium két elektronja betölti az 1s-t. A dobozokban a nyilak a spineket jelölik.",
+    "h": "#silver&view=spin&level=higher",
     "sec": "quantum",
+    "fig": "sterng",
+    "en": "The electron has one more property, spin. In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through an uneven magnet. A silver atom has a single unpaired outer electron and no other source of magnetism, and the beam split in two.[1] So this electron is a tiny magnet that, along any direction we measure, gives only one of two answers: “up” (+½) or “down” (−½).[1] Nothing really turns inside it, in spite of the name.",
+    "hu": "Az elektronnak van még egy tulajdonsága, a spin. 1922-ben Otto Stern és Walther Gerlach ezüstatomok nyalábját küldte át egy egyenetlen terű mágnesen. Az ezüstatomnak egyetlen párosítatlan külső elektronja van, más nem teszi mágnessé, és a nyaláb kettévált.[1] Ez az elektron tehát olyan parányi mágnes, amely bármelyik irányban mérjük, csak kétféle választ ad: „fel” (+½) vagy „le” (−½).[1] A neve ellenére (spin: pörgés) semmi sem forog benne.",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
-    ]
+     "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_III_-_Optics_and_Modern_Physics_(OpenStax)/08:_Atomic_Structure/8.04:_Electron_Spin"
+    ],
+    "side": 1
+   },
+   {
+    "h": "#helium&view=spin&level=higher",
+    "sec": "quantum",
+    "fig": "spinbox",
+    "en": "How to read the boxes: a box is an orbital, an arrow an electron, and its direction the spin. In 1925 Wolfgang Pauli stated that no two electrons in an atom can agree in all four numbers: n, ℓ, the number of the orbital, and the spin. Two electrons in one box agree in the first three, so their spins must differ:[1] that is why a pair is always ↑↓, and why a third does not fit. Helium’s two fill 1s.",
+    "hu": "Így olvasd a dobozokat: a doboz egy pálya, a nyíl egy elektron, az iránya a spin. 1925-ben Wolfgang Pauli kimondta, hogy egy atomban nincs két elektron, amely mind a négy számban megegyezik: ezek az n, az ℓ, a pálya száma és a spin. Az egy dobozban lévő kettőnek az első három közös, tehát a spinjüknek különböznie kell:[1] ezért ↑↓ mindig a pár, és ezért nem fér be harmadik. A hélium két elektronja betölti az 1s-t.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ],
+    "side": 1
    },
    {
     "h": "#nitrogen&view=spin&level=higher",
-    "en": "How do electrons fill the three 2p orbitals? They spread out first. Nitrogen's three 2p electrons each have an orbital of their own, with parallel spins: this is Hund's rule.[1] Apart, they repel each other less, and with parallel spins they avoid each other even more. Oxygen's fourth 2p electron has to pair up; step to oxygen and look. This is the dip in ionisation energy[2] that you met at the core level.",
-    "hu": "Hogyan töltik be az elektronok a három 2p pályát? Előbb szétszóródnak. A nitrogén három 2p elektronjának mind külön pályája van, párhuzamos spinnel: ez a Hund-szabály.[1] Külön-külön kevésbé taszítják egymást, párhuzamos spinnel pedig még jobban elkerülik egymást. Az oxigén negyedik 2p elektronjának már párba kell állnia; lépj át az oxigénre, és nézd meg. Ez az ionizációs energia visszaesése,[2] amellyel középszinten találkoztál.",
     "sec": "quantum",
+    "fig": "hundp",
+    "en": "How do electrons fill the three 2p orbitals, which have the same energy? By Hund’s rule. First put one into each box, all with parallel spins. Only when no box is empty do you start to make pairs. Then count the lone arrows.[1] Carbon has two, nitrogen three; oxygen’s fourth 2p electron has to pair up, and two are left. This is the dip in ionisation energy[2] that you met at the core level. Go through the six elements with the buttons.",
+    "hu": "Hogyan töltik be az elektronok a három egyforma energiájú 2p-pályát? A Hund-szabály szerint. Előbb tégy mindegyik dobozba egyet, mind párhuzamos spinnel. Csak ha már nincs üres doboz, akkor kezdj párokat alkotni. Végül számold meg a magányos nyilakat.[1] A szénnek kettő van, a nitrogénnek három; az oxigén negyedik 2p-elektronjának párba kell állnia, és kettő marad. Ez az ionizációs energia visszaesése,[2] amellyel középszinten találkoztál. Lépkedj végig a gombokkal a hat elemen.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
      "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
-    ]
+    ],
+    "side": 1
+   },
+   {
+    "h": "#carbon&view=spin&level=higher",
+    "sec": "quantum",
+    "fig": "hundwhy",
+    "en": "Where does the rule come from? From measurement. In 1925 Friedrich Hund found it while he was putting the spectra of atoms in order.[1] In carbon, for example, the filling with two parallel spins lies 1.26 eV below the next one.[2] The reason was understood later. Electrons with parallel spins are never found at the same place and keep out of each other’s way. So they screen the nucleus less from one another, and it holds them more tightly. The older explanation, that they simply repel each other less, did not stand up to calculation.[3]",
+    "hu": "Honnan jön a szabály? Mérésekből. 1925-ben Friedrich Hund az atomok színképeinek rendezése közben talált rá.[1] A szénben például a két párhuzamos spint tartalmazó betöltés 1,26 eV-tal van a következő alatt.[2] Az okát később értették meg. A párhuzamos spinű elektronok sosem találhatók ugyanazon a helyen, és kitérnek egymás elől. Így kevésbé árnyékolják le egymás elől a magot, és az erősebben köti őket. A régebbi magyarázat, hogy egyszerűen kevésbé taszítják egymást, nem állta ki a számítások próbáját.[3]",
+    "src": [
+     "https://css.au.dk/fileadmin/CentreScienceStudies/2012_material/hosta004.pdf",
+     "https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable5.htm",
+     "https://doi.org/10.1038/310480a0"
+    ],
+    "side": 1
    },
    {
     "h": "#view=blk&level=higher",
@@ -5145,6 +5174,16 @@ window.TOURS=[
      "en": "Two: the first three spread over the three orbitals, and the fourth pairs up with one of them.",
      "hu": "Kettő: az első három szétszóródik a három pályán, a negyedik pedig párba áll az egyikkel."
     }
+   },
+   {
+    "q": {
+     "en": "Two books draw the lone electron of hydrogen differently, one as ↑, the other as ↓. Which is right?",
+     "hu": "Két könyv másképp rajzolja a hidrogén magányos elektronját: az egyik ↑, a másik ↓ nyíllal. Melyiknek van igaza?"
+    },
+    "a": {
+     "en": "Both. A free atom has no “up”; the direction matters only compared with another electron, or with a magnet from outside.",
+     "hu": "Mindkettőnek. Szabad atomban nincs „fel”; az irány csak egy másik elektronhoz vagy egy külső mágneshez képest számít."
+    }
    }
   ]
  },
@@ -5185,7 +5224,9 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
      "https://edu.rsc.org/opinion/five-ideas-in-chemical-education-that-must-die-part-three/2010034.article"
-    ]
+    ],
+    "fig": "hundd",
+    "side": 1
    },
    {
     "h": "#iron&view=ox&level=higher",
@@ -6505,6 +6546,18 @@ window.TOURS=[
     ]
    },
    {
+    "h": "#iron&view=exc&level=expert",
+    "sec": "quantum",
+    "fig": "hundrules",
+    "en": "Which term lies lowest? Hund’s three rules tell, and they work on paper. First: as many parallel spins as possible (largest S). Second: among those, the largest L. Third: the smallest J if the subshell is less than half full, the largest if it is more than half full.[1] The rules were read from spectra in 1925 and are very reliable for the lowest term, but not for the order of the higher ones.[2] Compare each result with the term symbol in the panel.",
+    "hu": "Melyik term van legalul? Ezt Hund három szabálya mondja meg, papíron is. Az első: a lehető legtöbb párhuzamos spin (legnagyobb S). A második: ezek közül a legnagyobb L. A harmadik: a legkisebb J, ha az alhéj félignél kevésbé telt, a legnagyobb, ha félignél jobban.[1] A szabályokat 1925-ben színképekből olvasták ki; a legalsó termre nagyon megbízhatók, a magasabbak sorrendjére nem.[2] Vesd össze az eredményeket a panel termszimbólumaival.",
+    "src": [
+     "https://en.citizendium.org/wiki/Hund%27s_rules",
+     "https://doi.org/10.1016/S0065-3276(08)60580-8"
+    ],
+    "side": 1
+   },
+   {
     "h": "#helium&view=exc&level=expert",
     "en": "Not every jump is allowed. Light normally moves one electron between orbitals whose ℓ differs by one, such as s and p, and leaves the spin alone.[1] The parity must change with it: a state is odd if the ℓ values of its electrons add up to an odd number, and even otherwise. The panel marks odd states with a small circle, as in ²P° for sodium’s 3p. Helium's lowest excited state, ³S (1s 2s, 19.82 eV), breaks both rules. An undisturbed atom stays there for over two hours on average, 7870 seconds;[2] most excited states last nanoseconds. The panel tells for each level whether light can reach it.",
     "hu": "Nem minden ugrás megengedett. A fény rendszerint olyan pályák között mozdít el egy elektront, amelyek ℓ-je eggyel különbözik, például s és p között, és a spint nem változtatja.[1] Ezzel a paritásnak is változnia kell: egy állapot páratlan, ha az elektronjai ℓ-jének összege páratlan, különben páros. A panel kis körrel jelöli a páratlan állapotokat, például a nátrium 3p szintjénél: ²P°. A hélium legalsó gerjesztett állapota, a ³S (1s 2s, 19,82 eV) mindkét szabályba ütközik. Egy zavartalan atom átlagosan több mint két óráig, 7870 másodpercig marad ott;[2] a legtöbb gerjesztett állapot nanoszekundumokig él. A panel minden szintnél megmondja, eléri-e a fény.",
@@ -6699,24 +6752,41 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#iron&view=spin&level=expert&charge=2",
-    "en": "Put six ligands on the x, y and z axes: an octahedron. Two of the five 3d orbitals (e_g) point straight at them, three (t₂g) point in between. Electrons in the first two are repelled more, so the level splits in two, by the energy Δ.[1] The model that explains this with charges alone is crystal field theory. In the panel choose a splitting and watch the six 3d electrons of Fe²⁺.",
-    "hu": "Tégy hat ligandumot az x, y és z tengelyre: ez az oktaéder. Az öt 3d pálya közül kettő (e_g) egyenesen feléjük mutat, három (t₂g) közéjük. Az előbbieken lévő elektronokat erősebb taszítás éri, ezért a szint kettéhasad, a különbség Δ.[1] A modell, amely ezt pusztán töltésekkel magyarázza, a kristálytér-elmélet. A panelen válassz felhasadást, és figyeld az Fe²⁺ hat 3d elektronját.",
+    "h": "#iron&view=blk&level=expert&orbital=3d",
     "sec": "quantum",
-    "act": "#cfweak",
+    "act": "#qlg6",
+    "fig": "dclouds",
+    "en": "Put six ligands on the x, y and z axes: an octahedron. Of the five 3d orbitals, z² and x²−y² point straight at them; xy, xz and yz point in between. Electrons in the first two are repelled more, so the level splits in two, by the energy Δ.[1] The model that explains this with charges alone is crystal field theory. In the panel the same orbital stands among its ligands: turn it with a finger or the mouse, and go through all five. With four ligands, in a tetrahedron, the order is reversed and the gap smaller.[1]",
+    "hu": "Tégy hat ligandumot az x, y és z tengelyre: ez az oktaéder. Az öt 3d-pálya közül a z² és az x²−y² egyenesen feléjük mutat, az xy, az xz és a yz közéjük. Az első kettőn lévő elektronokat erősebb taszítás éri, ezért a szint kettéhasad, a különbség Δ.[1] A modell, amely ezt pusztán töltésekkel magyarázza, a kristálytér-elmélet. A panelen ugyanez a pálya áll a ligandumai között: forgasd ujjal vagy egérrel, és nézd végig mind az ötöt. Négy ligandumnál, tetraéderben a sorrend fordított, és a rés kisebb.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
-    ]
+    ],
+    "side": 1
+   },
+   {
+    "h": "#iron&view=blk&level=expert&orbital=3d",
+    "sec": "quantum",
+    "act": "#qlg6",
+    "fig": "symlab",
+    "en": "The upper two are called e_g, the lower three t₂g. These names tell how the orbitals behave when the octahedron is turned or mirrored onto itself; they say nothing about spin. The letter is the size of the set: e two, t three orbitals of equal energy. The g means that the wave has the same sign on opposite sides of the centre.[1] The 2 marks a sign that changes in a quarter turn, where it would stay the same for a 1.[2] Go through the four signs with the buttons. Spin comes in only when electrons are put into the orbitals.",
+    "hu": "A felső kettő neve e_g, az alsó háromé t₂g. Ezek a nevek arról szólnak, hogyan viselkednek a pályák, amikor az oktaédert önmagába forgatjuk vagy tükrözzük; a spinről semmit sem mondanak. A betű a csoport mérete: az e kettő, a t három egyforma energiájú pálya. A g azt jelenti, hogy a hullám előjele a középpont két átellenes oldalán azonos.[1] A 2 olyan előjelet jelöl, amely negyedfordulatra megváltozik; 1-esnél megmaradna.[2] Nézd végig a gombokkal a négy jelet. A spin csak akkor jön szóba, amikor elektronokat teszünk a pályákra.",
+    "src": [
+     "https://xuv.scs.illinois.edu/516/handouts/Mulliken%20Symbols%20for%20Irreducible%20Representations.pdf",
+     "https://mcgrady.chem.ox.ac.uk/lectures/Group%20Theory%202024.pdf"
+    ],
+    "side": 1
    },
    {
     "h": "#iron&view=spin&level=expert&charge=2",
-    "en": "With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻.[1] The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
-    "hu": "Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻.[1] Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
+    "en": "Now the electrons, with Hund’s rule. With a small Δ it costs less to climb into e_g than to pair up: the electrons spread out, four stay unpaired. This is high spin, as in [Fe(H₂O)₆]²⁺. With a large Δ pairing is cheaper: all six crowd into t₂g, none is unpaired. This is low spin, as in [Fe(CN)₆]⁴⁻.[1] The first is attracted by a magnet, the second is not. Same ion, same number of electrons, different neighbours.",
+    "hu": "Most jönnek az elektronok, a Hund-szabállyal. Ha a Δ kicsi, olcsóbb felugrani az e_g-re, mint párba állni: az elektronok szétszóródnak, négy párosítatlan marad. Ez a nagy spinű állapot, például a [Fe(H₂O)₆]²⁺. Ha a Δ nagy, a párosodás az olcsóbb: mind a hat a t₂g-n zsúfolódik össze, egy sem párosítatlan. Ez a kis spinű, például a [Fe(CN)₆]⁴⁻.[1] Az elsőt vonzza a mágnes, a másodikat nem. Ugyanaz az ion, ugyanannyi elektron, más szomszédok.",
     "sec": "quantum",
     "act": "#cfstrong",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
-    ]
+    ],
+    "fig": "hilo",
+    "side": 1
    },
    {
     "h": "#cobalt&view=spin&level=expert&charge=3",
@@ -6778,6 +6848,16 @@ window.TOURS=[
     "a": {
      "en": "One: five electrons in the three t₂g orbitals make two pairs and one alone.",
      "hu": "Egy: öt elektron a három t₂g-pályán két párt és egy magányosat ad."
+    }
+   },
+   {
+    "q": {
+     "en": "What do the letters and the number say in t₂g?",
+     "hu": "Mit mond a t₂g-ben a két betű és a szám?"
+    },
+    "a": {
+     "en": "t: a set of three orbitals of equal energy. 2: the sign of the wave changes in a quarter turn. g: it is the same on opposite sides of the centre. None of them is about spin.",
+     "hu": "t: három egyforma energiájú pálya. 2: a hullám előjele negyedfordulatra megváltozik. g: a középpont két átellenes oldalán azonos. Egyik sem a spinről szól."
     }
    },
    {

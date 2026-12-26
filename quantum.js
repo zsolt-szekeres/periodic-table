@@ -4,7 +4,7 @@ window.QUANTUM=A=>{
 const{tr,E,dec,fmt,fill,esc,hex,info,again}=A,D=window.QDATA||{L:{},S:{},R:{},O:{},X:{}},HA=27.211386,A0=52.9177,HC=1239.84198,CM=1.239841984e-4;
 const BC={s:'#ff9b8a',p:'#ffc84a',d:'#6fa8ff',f:'#7fd6a0'},LN='spdf',NG=[2,10,18,36,54,86],SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉';
 const supN=n=>String(n).replace(/\d/g,c=>SUP[c]),CAP=k=>2*(2*LN.indexOf(k[1])+1),key=(a,b)=>a[0]-b[0]||LN.indexOf(a[1])-LN.indexOf(b[1]);
-let tab='ground',orb=null,ang=0,lev=0,cv=[.6,-.35],noRel=false,pts=null,last=0,ionq=0,cf='free';
+let tab='ground',orb=null,ang=0,lev=0,cv=[.6,-.35],noRel=false,pts=null,last=0,ionq=0,cf='free',lig=0;
 
 // --- reading the spectroscopic labels
 const occOf=c=>{const o={};for(const t of c.replace(/\([^)]*\)|<[^>]*>|\?/g,'').split(/[.\s]+/)){const m=/^(\d+)([spdf])(\d*)$/.exec(t);if(m&&+m[1]<10)o[m[1]+m[2]]=(o[m[1]+m[2]]||0)+(+m[3]||1);else if(t&&/\d/.test(t))return null}return o};
@@ -94,7 +94,7 @@ function cfPart(d,lone){
   let s=`<div class="row" role="group" aria-label="${tr('In a complex')}"><button class="sm" data-cf="free" id="cffree" aria-pressed="${cf==='free'}">${tr('Free ion')}</button><button class="sm" data-cf="weak" id="cfweak" aria-pressed="${cf==='weak'}">${tr('Octahedral, small splitting')}</button><button class="sm" data-cf="strong" id="cfstrong" aria-pressed="${cf==='strong'}">${tr('Octahedral, large splitting')}</button></div>`;
   const[t,g]=cf==='free'?[null,null]:cfFill(d,cf==='strong'),un=cf==='free'?lone:[...t,...g].filter(n=>n===1).length,mu=Math.sqrt(un*(un+2));
   if(cf!=='free')s+=`<div class="qb" role="img" aria-label="e_g: ${g.join(' ')}, t₂g: ${t.join(' ')}">${row('e<sub>g</sub>',g)}<p class="note" style="margin:2px 0 2px 40px">↕ Δ</p>${row('t<sub>2g</sub>',t)}</div>`;
-  return s+`<dl>${cf==='free'?'':`<dt>${tr('Unpaired in the complex')}</dt><dd>${un}</dd>`}<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${un}·${un+2}) = ${A.dec(mu.toFixed(2))} BM</dd></dl><p class="note">${tr(cf==='free'?'In an octahedral complex, six neighbours split the five 3d orbitals into three lower (t₂g) and two higher (e_g) ones. Pick a splitting.':cf==='weak'?'Small splitting Δ: electrons spread out first and pair up later (high spin). How large Δ is depends on the metal, its charge and the ligands: for Fe²⁺, water gives a small splitting, and [Fe(H₂O)₆]²⁺ has 4 unpaired electrons, 4.90 BM.':'Large splitting Δ: electrons pair up in t₂g first (low spin). For Fe²⁺, cyanide gives a large splitting, and [Fe(CN)₆]⁴⁻ has no unpaired electrons and is diamagnetic. Even water gives a large splitting for some ions, such as Co³⁺.').replace(/\be_g/g,'e<sub>g</sub>')}</p>`;
+  return s+`<dl>${cf==='free'?'':`<dt>${tr('Unpaired in the complex')}</dt><dd>${un}</dd>`}<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${un}·${un+2}) = ${A.dec(mu.toFixed(2))} BM</dd></dl><p class="note">${tr(cf==='free'?'In an octahedral complex, six neighbours split the five 3d orbitals into three lower (t₂g) and two higher (e_g) ones. The letters describe shape, not spin: t is a set of three, e a set of two, and g means the same sign on opposite sides of the centre. Pick a splitting.':cf==='weak'?'Small splitting Δ: electrons spread out first and pair up later (high spin). How large Δ is depends on the metal, its charge and the ligands: for Fe²⁺, water gives a small splitting, and [Fe(H₂O)₆]²⁺ has 4 unpaired electrons, 4.90 BM.':'Large splitting Δ: electrons pair up in t₂g first (low spin). For Fe²⁺, cyanide gives a large splitting, and [Fe(CN)₆]⁴⁻ has no unpaired electrons and is diamagnetic. Even water gives a large splitting for some ions, such as Co³⁺.').replace(/\be_g/g,'e<sub>g</sub>')}</p>`;
 }
 function boxesOf(e,o){
   const tot=Object.values(o).reduce((a,b)=>a+b,0),core=[...NG].reverse().find(n=>{const c=fill(n);return n<tot&&Object.keys(c).every(k=>o[k]===c[k])}),cf=core?fill(core):{};
@@ -123,7 +123,7 @@ const measNote=e=>e.z===101?'Calculated: no spectrum of mendelevium has been mea
 function groundTab(e){
   const neutralPart=()=>`${e.z>105?`<p class="note">${tr('Predicted, never measured.')}</p>`:''}${A.level()>2&&e.z in JJ&&jjGap(e)?`<p>${tr('The usual rule, one electron in each orbital before any pairs, fails here. In so heavy an atom spin–orbit coupling splits 7p: room for two electrons (7p₁/₂) lies {0} eV below the rest (7p₃/₂) in this page’s calculation, so the first two 7p electrons pair up.',dec(jjGap(e).toFixed(1)))}</p>`:''}
     ${odd?`<p>${tr('An exception: the simple filling order would give {0}, not {1}.',diff.map(k=>std[k]?k+supN(std[k]):'').filter(Boolean).join(' '),diff.map(k=>o[k]?k+supN(o[k]):'').filter(Boolean).join(' '))}</p>`:''}
-    ${A.level()<3?`<p>${tr(e.z in JJ?'Each box has room for two electrons.':'Each box has room for two electrons. In a subshell the electrons spread out before they pair up.')}</p>`:!adv()?`<p>${tr(e.z in JJ?'Each box is an orbital, a home for at most two electrons; the arrows are their spins.':'Each box is an orbital, a home for at most two electrons; the arrows are their spins. Electrons spread out before they pair up.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
+    ${A.level()<3?`<p>${tr(e.z in JJ?'Each box has room for two electrons.':'Each box has room for two electrons, and each arrow is one electron. The two in one box always point opposite ways; the advanced level explains why. In a subshell the electrons first spread out over the boxes, one in each with the arrows the same way, and pair up only afterwards.')}</p>`:!adv()?`<p>${tr(e.z in JJ?'Each box is an orbital, a home for at most two electrons; the arrows are their spins.':'Each box is an orbital, a home for at most two electrons; each arrow is an electron, and its direction is the spin, up or down. Two in one box must have opposite spins. A lone electron is drawn upwards only by custom; what counts is which arrows point the same way. Electrons first spread out with parallel spins and pair up only afterwards: Hund’s rule.')}</p>`:q?`<div class="qt"><b>${termH(g[1],J)}</b><p>${tr('The term symbol, read from the spectrum. Spin: {0}, so {1} spin directions. Orbital motion: L = {2} (letter {3}). Both together: J = {4}.',dec(q.S),q.m,q.L,q.l,J)}${e.z===58?' '+tr('Cerium is unusual: its two lone electrons have opposite spins.'):''}</p></div>`:`<p class="note">${tr('No term symbol has been assigned.')}</p>`}
     <dl>${A.level()>2?`<dt>${tr('Unpaired electrons')}</dt><dd>${u}</dd>`:''}
     ${so&&adv()?`<dt>${tr('Spin–orbit splitting')}</dt><dd>${eV(so[1])} eV<small>${tr('between J = {0} and J = {1} of the ground term',J,so[0])}</small></dd>`:''}
     ${x.z&&A.level()>2?`<dt>${tr('Charge felt by the outermost electrons')}</dt><dd>${dec(x.z.toFixed(2))}<small>${tr('of the {0} protons; inner electrons screen the rest (Clementi)',e.z)}</small></dd>`:''}</dl>`;
@@ -182,6 +182,7 @@ function orbTab(e){
   return`${measNote(e)?`<p class="note">${tr(measNote(e))}</p>`:''}<div class="row qo" role="group" aria-label="${tr('Orbital')}">${K.map(k=>`<button class="sm" id="qo${k}" data-qo="${k}" aria-pressed="${k===orb}" style="--c:${BC[k[1]]}">${k}</button>`).join('')}</div>
   ${window.ORBITALS?`<canvas id="qcv" tabindex="0" role="img" aria-label="${tr('Cloud picture of the {0} orbital. Drag or use the arrow keys to turn it.',orb+(S[ang][0]?' '+S[ang][0]:''))}"></canvas>`:`<div class="qw" id="qerr">${tr('Loading…')}</div>`}
   ${S.length>1?`<div class="row" role="group" aria-label="${tr('Direction')}">${S.map(([t],i)=>`<button class="sm" id="qa${i}" data-qa="${i}" aria-pressed="${i===ang}">${t}</button>`).join('')}</div>`:''}
+  ${orb[1]==='d'&&adv()?`<div class="row" role="group" aria-label="${tr('Neighbours in a complex')}">${[[0,'No neighbours'],[6,'Six ligands: octahedron'],[4,'Four ligands: tetrahedron']].map(([n,t])=>`<button class="sm" id="qlg${n}" data-lg="${n}" aria-pressed="${n===lig}">${tr(t)}</button>`).join('')}</div>${lig?`<p id="qlgt">${ligT()}</p>`:''}`:''}
   <p class="note">${tr('Each dot is one place where the electron could be found; dense means likely. Orange and blue: the wave is positive or negative. Where they meet, the electron is never found.')}</p>
   ${sph?`<p>${tr('With spin–orbit coupling this strong, 7p splits in two. The lower level, 7p₁/₂, takes the first two electrons, and its cloud is a sphere, not a dumbbell. The z, x and y pictures leave the coupling out.')}</p>`:''}<p>${tr('Nodes, where the wave is zero: {0} through the nucleus (flat or cone-shaped) and {1} spherical.',sph&&!ang?0:l,n-l-1)}${e.z===1&&orb!=='1s'?' '+tr('In hydrogen this orbital is empty unless the atom is excited.'):''}</p>
   ${window.ORBITALS?radFig(e):''}
@@ -191,6 +192,12 @@ function orbTab(e){
   ${ladFig(e)}
   <p class="note">${e.z===1?tr('Hydrogen is solved exactly.'):tr('Calculated for this page with a relativistic average-field method (LDA), checked against NIST reference values for H to U. Energies of the outer electrons come out smaller than the measured ionisation energies.')}${split>1.5&&l&&adv()?' '+tr('With splitting this strong, the simple shapes are only a guide.'):''}</p>`;
 }
+// a d orbital among the ligands of a complex: to which set it belongs
+function ligT(){
+  const n=SH.d[ang][0],ax=ang<2,s=x=>x.replace(/\be_g/g,'e<sub>g</sub>');
+  return s(lig===6?tr(ax?'{0} belongs to e_g: its lobes run into the ligands on the axes, so its energy is higher.':'{0} belongs to t₂g: its lobes pass between the ligands, so its energy is lower.',n):tr(ax?'{0} belongs to e: its lobes keep farther from the four ligands, so its energy is lower.':'{0} belongs to t₂: its lobes come closer to the four ligands, so its energy is higher.',n));
+}
+const LGP={6:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],4:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(c=>c/Math.sqrt(3)))};
 function radFig(e){
   const P=radial(e.z,orb);if(!P)return'';
   const W=364,H=130,B=20,c=cum(P),R=rOf(c,.995)*1.12,X=r=>r/R*W,N=180,K=subs(e).filter(k=>e.z>1||k===orb);
@@ -226,8 +233,12 @@ function paintCloud(){
   const pr=(x,y,z)=>{const u=x*ca-y*sa,v=x*sa+y*ca;return[w/2+u*s,h/2-(z*cb+v*sb)*s,v*cb-z*sb]};
   const ink=getComputedStyle(el).color;g.strokeStyle=ink;g.fillStyle=ink;g.globalAlpha=.35;g.lineWidth=1;g.font='600 12px Figtree,sans-serif';
   for(const[n,x,y,z]of[['x',1,0,0],['y',0,1,0],['z',0,0,1]]){const k=pts.R*1.02,p=pr(x*k,y*k,z*k),m=pr(-x*k,-y*k,-z*k);g.beginPath();g.moveTo(m[0],m[1]);g.lineTo(p[0],p[1]);g.stroke();g.fillText(n,p[0]+4,p[1]-3)}
+  // ligands: those behind the atom first, those in front of it last; the distance is only indicated
+  const LP=lig&&orb[1]==='d'&&adv()?LGP[lig].map(v=>pr(...v.map(c=>c*pts.R))):[],ball=p=>{g.globalAlpha=1;g.fillStyle='#9aa4b2';g.strokeStyle=ink;g.lineWidth=1.2;g.beginPath();g.arc(p[0],p[1],11,0,7);g.fill();g.stroke()};
+  LP.filter(p=>p[2]>0).forEach(ball);
   const q=pts.q,B=[[[],[]],[[],[]]];for(let i=0;i<q.length;i+=4){const p=pr(q[i],q[i+1],q[i+2]);B[p[2]>0?0:1][q[i+3]>0?0:1].push(p[0],p[1])}
   B.forEach((r,far)=>r.forEach((L,sg)=>{g.globalAlpha=far?.85:.5;g.fillStyle=sg?'#3f86ff':'#f2743a';for(let i=0;i<L.length;i+=2)g.fillRect(L[i]-.8,L[i+1]-.8,1.7,1.7)}));
+  LP.filter(p=>p[2]<=0).forEach(ball);
   g.globalAlpha=.8;g.fillStyle=ink;const W=pts.R*A0,u=[.1,.2,.5,1,2,5,10,20,50,100,200,500].filter(x=>x<W*.75).pop()||.1,px=u/A0*s;g.fillRect(12,h-14,px,2);g.fillText(dec(u)+' pm',12,h-20);
 }
 
@@ -288,7 +299,7 @@ function calcTab(e){
 const adv=()=>A.level()>3,tabs=()=>adv()?TABS:TABS.slice(0,A.level()>2?2:1); // core: shells and boxes only, advanced: the orbital clouds too
 const TABS=[['ground','Ground state',groundTab],['orbitals','Orbitals',orbTab],['excited','Excited states',excTab],['calc','Calculation',calcTab]];
 function fig(e){
-  if(last!==e.z){last=e.z;orb=null;lev=0;ang=0;ionq=0;cf='free';isoMark([])}
+  if(last!==e.z){last=e.z;orb=null;lev=0;ang=0;ionq=0;cf='free';lig=0;isoMark([])}
   if(!tabs().some(t=>t[0]===tab))tab='ground';
   const g=adv()&&ground(e);
   return`<section class="full quantum"><h3>${tr(A.level()>2?'Quantum':'Electrons')} ${g?`<small>${A.config(e.z)}, ${termH(g[1],g[2][0][0])}</small>`:`<small>${A.config(e.z)}</small>`}</h3>
@@ -303,6 +314,7 @@ function bind(e){
   b.querySelectorAll('[data-qa]').forEach(x=>x.onclick=()=>{ang=+x.dataset.qa;draw(e)});
   b.querySelectorAll('[data-ql]').forEach(x=>x.onclick=()=>{lev=+x.dataset.ql;draw(e)});
   b.querySelectorAll('[data-qi]').forEach(x=>x.onclick=()=>{ionq+=+x.dataset.qi;draw(e);A.sync()});
+  b.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{lig=+x.dataset.lg;draw(e)});
   b.querySelectorAll('[data-cf]').forEach(x=>x.onclick=()=>{cf=x.dataset.cf;draw(e)});
   const s=document.getElementById('qls');if(s)s.onchange=()=>{lev=+s.value;draw(e)};
   const c=document.getElementById('qcv');if(!c)return;

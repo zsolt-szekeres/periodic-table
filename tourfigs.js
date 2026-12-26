@@ -1183,5 +1183,117 @@ function mgostair(){
   {note:tr('From one mole of single atoms to the crystal. Red arrows cost energy, green ones give it back. The second electron of oxygen cannot be measured on the lone ion; its value of about 750, and with it that of the lattice, is worked out from crystals.'),
    alt:MGE.map(([n,e],i)=>`${n}: ${i>3?'≈ ':''}${g(String(e).replace('-','−'))} kJ/mol`).join('; ')+'.'});
 }
-return{planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- spin, Hund's rule and the split d orbitals
+let sgo='seen',hpn='N',hdn='6',hwy='C',hrl='Fe',dcl='oct',syl='t',hln='6';
+const AR='light-dark(#1d4ed8,#8fc1ff)',PO='#f2743a',NE='#3f86ff',RDC='light-dark(#dc2626,#ff8a80)';
+// one orbital box with arrows: s = 'u', 'd', 'ud', 'uu' or '', z its size, no: the numbers of the electrons
+const arw=(x,y,z,up,c=AR)=>{const h=z*.33,k=up?1:-1;return`<path class="sa" d="M${f1(x)} ${f1(y+k*h)}V${f1(y-k*h)}M${f1(x-z*.12)} ${f1(y-k*(h-z*.15))}L${f1(x)} ${f1(y-k*h)}L${f1(x+z*.12)} ${f1(y-k*(h-z*.15))}" fill="none" stroke="${c}" stroke-width="${f1(Math.max(1.8,z*.062))}" stroke-linecap="round" stroke-linejoin="round"/>`};
+const obx=(x,y,z,s,c)=>`<rect class="ob" x="${f1(x)}" y="${f1(y)}" width="${z}" height="${z}" rx="${f1(z*.1)}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>${[...s].map((a,i)=>arw(x+z*(s.length>1?.31+.38*i:.5),y+z/2,z,a==='u',c)).join('')}`;
+const row0=(x,y,z,L,g=4)=>L.map((s,i)=>obx(x+i*(z+g),y,z,s)).join('');
+const hfill=(w,n)=>Array.from({length:w},(_,i)=>i+w<n?'ud':i<n?'u':''),lone1=L=>L.filter(s=>s.length===1).length;
+function sterng(){
+  const S=sgo==='seen',Y=78,sp=S?[[Y-30],[Y+30]]:[[Y]];
+  return out(`viewBox="0 0 354 176" aria-hidden="true" focusable="false"><rect x="6" y="${Y-22}" width="50" height="44" rx="6" fill="#6b7280" stroke="var(--ink)"/><circle cx="29" cy="${Y}" r="9" fill="#d6dbe2"/><path d="M56 ${Y}H94" stroke="#9aa4b2" stroke-width="5"/>
+  <path d="M94 ${Y-34}V${Y-5}M94 ${Y+5}V${Y+34}" stroke="var(--ink)" stroke-width="6"/>
+  <path d="M94 ${Y}H128" stroke="#9aa4b2" stroke-width="4"/>${S?`<path d="M128 ${Y}C180 ${Y} 200 ${Y-8} 306 ${Y-32}" fill="none" stroke="#f2743a" stroke-width="4"/><path d="M128 ${Y}C180 ${Y} 200 ${Y+8} 306 ${Y+32}" fill="none" stroke="#3f86ff" stroke-width="4"/>`:`<path d="M128 ${Y}C180 ${Y} 200 ${Y-8} 306 ${Y-32}V${Y+32}C200 ${Y+8} 180 ${Y} 128 ${Y}Z" fill="#9aa4b2" fill-opacity=".55"/>`}
+  <path d="M122 ${Y-58}H214V${Y-32}L168 ${Y-18}L122 ${Y-32}Z" fill="#e5675b" fill-opacity=".85" stroke="#0007"/><path d="M122 ${Y+58}H214V${Y+20}H190Q168 ${Y+34} 146 ${Y+20}H122Z" fill="#6f9bea" fill-opacity=".85" stroke="#0007"/><text x="168" y="${Y-38}" text-anchor="middle" style="${wt};font-size:15px;fill:#111">N</text><text x="168" y="${Y+52}" text-anchor="middle" style="${wt};font-size:15px;fill:#111">S</text>
+  <rect x="306" y="${Y-56}" width="9" height="112" fill="#d6dbe2" stroke="#0007"/>${S?`<rect x="305" y="${Y-38}" width="11" height="12" rx="3" fill="#111"/><rect x="305" y="${Y+26}" width="11" height="12" rx="3" fill="#111"/>${arw(335,Y-32,34,true)}${arw(335,Y+32,34,false)}`:`<rect x="305" y="${Y-38}" width="11" height="76" rx="3" fill="#111" fill-opacity=".65"/>`}
+  ${sub(34,Y+76,tr('silver vapour'))}${sub(168,Y+76,tr('uneven magnet'))}${sub(308,Y+76,tr('glass plate'))}${ttl(177,172,tr(S?'seen: two spots, nothing between':'expected: one smear'),13)}`,
+  {opts:[['exp',tr('expected'),'',!S],['seen',tr('seen'),'',S]],set:k=>{sgo=k},
+   note:tr(S?'The magnet sorts the silver atoms into two groups. Each has one lone outer electron, and along the direction of the magnet its spin gives only one of two answers: up or down.':'Tiny magnets that could point in any direction would be deflected by any amount and leave one smear.')+' '+tr('A sketch, the split drawn much wider than it was.'),
+   alt:tr('A beam of silver atoms passes between the poles of an uneven magnet and lands on a glass plate.')+' '+tr(S?'seen: two spots, nothing between':'expected: one smear')+'.'});
+}
+function spinbox(){
+  const R=[[['u','d'],'one electron, alone','unpaired; both drawings mean the same'],[['ud'],'two electrons, a pair','opposite spins, together no magnet'],[['uu'],'impossible in one box','two equal spins: the Pauli principle forbids it'],[['']  ,'empty orbital','a place, but no electron in it']],z=44;
+  return out(`viewBox="0 0 354 222" aria-hidden="true" focusable="false">${R.map(([B,a,b],i)=>{const y=6+i*54,x0=B.length>1?8:34;return B.map((s,j)=>obx(x0+j*(z+8),y,z,s,i===2?RDC:AR)).join('')+(i===2?`<path d="M26 ${y-3}L${34+z+8} ${y+z+3}M${34+z+8} ${y-3}L26 ${y+z+3}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>`:'')+`<text x="118" y="${y+19}" class="k" style="${wt};font-size:13px">${tr(a)}</text><text x="118" y="${y+36}" class="k">${tr(b)}</text>`}).join('')}`,
+  {note:tr('A box is an orbital, an arrow an electron, its direction the spin. In a free atom no direction counts as up: a lone electron is drawn upwards only by custom. What counts is whether two arrows point the same way or opposite ways.'),
+   alt:R.map(([,a,b])=>`${tr(a)}: ${tr(b)}`).join('; ')+'.'});
+}
+// electrons put one by one into the boxes of a subshell; numbers show the order
+const HP=['B','C','N','O','F','Ne'],HPN=['boron','carbon','nitrogen','oxygen','fluorine','neon'],HD=['Ti³⁺','V³⁺','Cr³⁺','Mn³⁺','Mn²⁺','Fe²⁺','Co²⁺','Ni²⁺','Cu²⁺','Zn²⁺'];
+function hundf(w,n,name,k,opts,set){
+  const L=hfill(w,n),z=w===3?64:54,g=6,x0=(354-w*z-(w-1)*g)/2,u=lone1(L);
+  return out(`viewBox="0 0 354 134" aria-hidden="true" focusable="false">${ttl(177,16,`${name}: ${k}${SUP(n)}`,15)}${row0(x0,26,z,L,g)}
+  ${L.map((s,i)=>[...s].map((_,j)=>`<text x="${f1(x0+i*(z+g)+z*(s.length>1?.31+.38*j:.5))}" y="${26+z+15}" text-anchor="middle" class="k">${j*w+i+1}.</text>`).join('')).join('')}${ttl(177,128,u?tr('{0} unpaired',u):tr('all in pairs'),14)}`,
+  {opts,set,note:tr('The numbers show the order. First every box gets one electron, all with their arrows the same way; only when none is empty does a second one join, pointing the opposite way.')+' '+tr(n<=w?n===w?'Here the subshell is exactly half full: no other filling has more lone electrons.':'It does not matter which boxes stay empty: they have the same energy.':n===2*w?'Here the subshell is full, and no lone electron is left.':'From here on every new electron makes a pair, and the number of lone ones falls again.'),
+   alt:`${name}: ${k}${SUP(n)}. ${L.map(s=>s.length).join(', ')}. ${u?tr('{0} unpaired',u):tr('all in pairs')}.`});
+}
+const hundp=()=>hundf(3,HP.indexOf(hpn)+1,tr(HPN[HP.indexOf(hpn)]),'2p',HP.map(s=>[s,s,'',s===hpn]),k=>{hpn=k});
+const hundd=()=>hundf(5,+hdn,HD[hdn-1],'3d',HD.map((s,i)=>[String(i+1),s,'',String(i+1)===hdn]),k=>{hdn=k});
+// the three terms of p² and p⁴, eV (NIST, lowest level of each term)
+const HWY={C:['2p²',[0,1.26,2.68]],Si:['3p²',[0,.78,1.91]],O:['2p⁴',[0,1.97,4.19]]};
+function hundwhy(){
+  const[k,E]=HWY[hwy],four=k.endsWith('⁴'),top=E[2],Y=e=>172-e/top*128,B=four?[['ud','u','u'],['ud','ud','']]:[['u','u',''],['ud','','']],nm=tr({C:'carbon',Si:'silicon',O:'oxygen'}[hwy]),T=['as many parallel as possible','one pair more','pairs spread evenly over all three'];
+  const f=e=>e?`+${A.num(e.toFixed(2))} eV`:'0';
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${ttl(64,16,`${nm}, ${k}`,13)}<path d="M14 182V28m-5 9l5-9 5 9" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="6" y="200" class="k">${tr('energy')}</text>
+  ${E.map((e,i)=>`<path class="lv" d="M24 ${f1(Y(e))}H104" stroke="${i?'var(--ink)':'light-dark(#15803d,#7fd6a0)'}" stroke-width="4.5"/><text x="64" y="${f1(Y(e)-7)}" text-anchor="middle" class="k" style="${wt}">${f(e)}</text><path d="M108 ${f1(Y(e))}L130 ${[162,96,34][i]}" stroke="var(--mute)" stroke-dasharray="3 3"/>`).join('')}
+  ${row0(134,146,30,B[0])}${row0(134,80,30,B[1])}${[0,1,2].map(j=>`<g opacity=".5">${obx(134+j*34,18,30,'ud')}</g>`).join('')}
+  ${[162,96,34].map((y,i)=>`<text x="134" y="${y+30}" class="k">${tr(T[i])}</text>`).join('')}`,
+  {opts:Object.keys(HWY).map(s=>[s,s,'',s===hwy]),set:q=>{hwy=q},
+   note:tr('The same electrons in the same subshell, yet three energies, read from the light of the atoms. The filling with the most parallel spins lies lowest.')+' '+tr('Boxes cannot show the upper states exactly: in the top one the pair belongs to all three orbitals at once.'),
+   alt:`${nm}, ${k}: ${E.map((e,i)=>`${tr(T[i])}: ${f(e)}`).join('; ')}.`});
+}
+// ground term by Hund's three rules, for one open subshell
+const HRL={C:[1,2,'2p'],N:[1,3,'2p'],O:[1,4,'2p'],Ti:[2,2,'3d'],Fe:[2,6,'3d'],Nd:[3,4,'4f']},jhf=v=>v%2?`${v}/2`:String(v/2);
+const gterm=(l,n)=>{const w=2*l+1,F=hfill(w,n),S2=lone1(F),Lq=Math.abs(F.reduce((s,b,i)=>s+b.length*(l-i),0)),J2=n<w?Math.abs(2*Lq-S2):n===w?S2:2*Lq+S2;return{F,S2,L:Lq,J2}};
+function hundrules(){
+  const[l,n,k]=HRL[hrl],w=2*l+1,{F,S2,L,J2}=gterm(l,n),z=w===7?40:46,x0=(354-w*(z+4)+4)/2,c='SPDFGHI'[L],R=[[tr('most parallel spins'),`S = ${jhf(S2)}, 2S + 1 = ${S2+1}`],[tr('largest orbital motion'),`L = ${L} → ${c}`],[tr(n<w?'less than half full: smallest J':n===w?'half full: L is 0, only the spin counts':'more than half full: largest J'),n<w?`J = |L − S| = ${jhf(J2)}`:n===w?`J = S = ${jhf(J2)}`:`J = L + S = ${jhf(J2)}`]];
+  return out(`viewBox="0 0 354 262" aria-hidden="true" focusable="false">${ttl(177,16,`${hrl}: ${k}${SUP(n)}`,15)}${row0(x0,26,z,F)}${F.map((_,i)=>`<text x="${f1(x0+i*(z+4)+z/2)}" y="${26+z+15}" text-anchor="middle" class="k">${l-i>0?'+':l-i<0?'−':''}${Math.abs(l-i)}</text>`).join('')}
+  ${R.map(([a,b],i)=>`<text x="10" y="${114+i*38}" class="k" style="${wt}">${i+1}. ${a}</text><text x="26" y="${130+i*38}" class="k">${b}</text>`).join('')}
+  <text x="177" y="244" text-anchor="middle" class="k" style="${wt};font-size:30px"><tspan dy="-11" font-size="17">${S2+1}</tspan><tspan dy="11">${c}</tspan><tspan dy="7" font-size="17">${jhf(J2)}</tspan></text>`,
+  {opts:Object.keys(HRL).map(s=>[s,s,'',s===hrl]),set:q=>{hrl=q},
+   note:tr('Below each box stands its share of the orbital motion, from +ℓ to −ℓ. Fill from the left, one each, then pairs; the sum of the shares is L.')+' '+tr('Use the rules only for the lowest term and for one open subshell.'),
+   alt:`${hrl}: ${k}${SUP(n)}. ${R.map(([a,b],i)=>`${i+1}. ${a}: ${b}`).join('; ')}. ${SUP(S2+1)}${c}, J = ${jhf(J2)}.`});
+}
+// a 3d orbital as a cloud of dots: radial part r⁶e^(−2ζr) of a hydrogen-like 3d orbital, 97% within the distance 1; always the same draw
+const DF={'z²':(x,y,z)=>(3*z*z-1)/2,'x²−y²':(x,y)=>.866*(x*x-y*y),xy:(x,y)=>1.732*x*y,xz:(x,y,z)=>1.732*x*z,yz:(x,y,z)=>1.732*y*z,'z²−x²':(x,y,z)=>.866*(z*z-x*x),'z²−y²':(x,y,z)=>.866*(z*z-y*y)},dmem={};
+function dpts(k){
+  if(dmem[k])return dmem[k];let s=71;const r=()=>(s=s*16807%2147483647)/2147483647,P=[];for(let i=0;i<9;i++)r();
+  while(P.length<800){const z=2*r()-1,a=2*Math.PI*r(),q=Math.sqrt(1-z*z),x=q*Math.cos(a),y=q*Math.sin(a),v=DF[k](x,y,z);if(r()>v*v)continue;let R=0;for(let i=0;i<7;i++)R-=Math.log(r());R/=12.6;if(R<=1.1)P.push([x*R,y*R,z*R,v>0])}
+  return dmem[k]=P;
+}
+const VW=[.42,-.38],prj=(x,y,z)=>{const[ca,sa,cb,sb]=[Math.cos(VW[0]),Math.sin(VW[0]),Math.cos(VW[1]),Math.sin(VW[1])],v=x*sa+y*ca;return[x*ca-y*sa,-(z*cb+v*sb),v*cb-z*sb]};
+const LG={oct:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],tet:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(c=>c/Math.sqrt(3))),'':[]};
+function dcl0(k,cx,cy,R,lig='',ax=true){
+  const p=(v,m=1)=>{const[a,b,c]=prj(v[0]*m,v[1]*m,v[2]*m);return[cx+a*R,cy+b*R,c]},pt=dpts(k),L=LG[lig].map(v=>p(v,1.08)),ball=q=>`<circle class="lg" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(R*.115)}" fill="#9aa4b2" stroke="var(--ink)" stroke-width="1.2"/>`;
+  const dots=(pos,back)=>`<path d="${pt.filter(q=>q[3]===pos).map(q=>p(q)).filter(q=>(q[2]>0)===back).map(q=>`M${f1(q[0])} ${f1(q[1])}h0`).join('')}" stroke="${pos?PO:NE}" stroke-width="2.1" stroke-linecap="round" stroke-opacity="${back?.5:.95}"/>`;
+  return`<g class="dc">${ax?[[1,0,0],[0,1,0],[0,0,1]].map((v,i)=>{const a=p(v,-1),b=p(v,1),t=p(v,1.24);return`<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="var(--mute)" stroke-width="1"/>${lig?'':`<text x="${f1(t[0])}" y="${f1(t[1]+4)}" text-anchor="middle" class="k">${'xyz'[i]}</text>`}`}).join(''):''}${L.filter(q=>q[2]>.05).map(ball).join('')}${dots(true,true)}${dots(false,true)}${dots(true,false)}${dots(false,false)}${L.filter(q=>q[2]<=.05).map(ball).join('')}</g>`;
+}
+const EG='e<tspan dy="4" font-size="10">g</tspan>',T2='t₂<tspan dy="4" font-size="10">g</tspan>';
+function dclouds(){
+  const O=dcl==='oct',E2=['z²','x²−y²'],T3=['xy','xz','yz'],up=O?E2:T3,lo=O?T3:E2,X=L=>L.length===2?[130,258]:[76,188,301],R=42;
+  const rw=(L,y)=>L.map((k,i)=>dcl0(k,X(L)[i],y,R,dcl)+ttl(X(L)[i],y+67,k,13)).join(''),lab=(y,t)=>`<text x="6" y="${y+5}" class="k" style="${wt};font-size:17px">${t}</text>`;
+  return out(`viewBox="0 0 354 290" aria-hidden="true" focusable="false">${rw(up,56)}${rw(lo,206)}${lab(56,O?EG:'t₂')}${lab(206,O?T2:'e')}<path d="M16 ${O?184:174}V${O?88:98}" stroke="#d97706" stroke-width="3"/><path d="M16 ${O?78:88}l-6 11h12Z" fill="#d97706"/><text x="26" y="136" class="k" style="${wt};font-size:15px">Δ</text>`,
+  {opts:[['oct',tr('six ligands: octahedron'),'',O],['tet',tr('four ligands: tetrahedron'),'',!O]],set:k=>{dcl=k},
+   note:tr(O?'Grey balls: ligands on the axes. The lobes of the upper two orbitals run straight into them, those of the lower three pass between them.':'Grey balls: ligands at four corners of a cube, between the axes. No orbital points straight at them, but the three with lobes between the axes come closer. The order turns round, and the gap is smaller.')+' '+tr('Orange and blue: opposite signs of the wave.'),
+   alt:tr(O?'Dot clouds of the five d orbitals among six ligands. Above, e_g: z² and x²−y², pointing at the ligands. Below, t₂g: xy, xz and yz, pointing between them.':'Dot clouds of the five d orbitals among four ligands. Above, t₂: xy, xz and yz. Below, e: z² and x²−y².')});
+}
+// what the letters of t2g and eg stand for
+const lobe=(x,y,a,L,w,c)=>`<ellipse cx="${f1(x+L/2*Math.cos(a*Math.PI/180))}" cy="${f1(y-L/2*Math.sin(a*Math.PI/180))}" rx="${L/2}" ry="${w}" transform="rotate(${-a} ${f1(x+L/2*Math.cos(a*Math.PI/180))} ${f1(y-L/2*Math.sin(a*Math.PI/180))})" fill="${c}" fill-opacity=".82" stroke="#0006"/>`;
+const clov=(x,y,s)=>`<path d="M${x-40} ${y}H${x+40}M${x} ${y-40}V${y+40}" stroke="var(--mute)"/>${[45,135,225,315].map((a,i)=>lobe(x,y,a,38,11,(i%2===0)===s?PO:NE)).join('')}`,dumb=(x,y,s)=>`<path d="M${x-40} ${y}H${x+40}M${x} ${y-42}V${y+42}" stroke="var(--mute)"/>${lobe(x,y,90,37,14,s?PO:NE)}${lobe(x,y,270,37,14,s?NE:PO)}`;
+const SY={t:['t','three alike'],two:['2','a quarter turn'],g:['g','through the centre'],e:['e','two alike']};
+function symlab(){
+  const k=syl,big=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" style="${wt};font-size:26px" class="k">${t}</text>`,go=(x,y,w)=>`<path d="M${x} ${y}h${w-8}" stroke="var(--ink)" stroke-width="3"/><path d="M${x+w} ${y}l-10 -6v12Z" fill="var(--ink)"/>`;
+  let b,H=200,note,alt;
+  if(k==='t'){H=158;b=['xy','yz','xz'].map((q,i)=>dcl0(q,[62,180,298][i],62,42)+ttl([62,180,298][i],134,q,14)).join('')+go(108,130,28)+go(224,130,28);b+=sub(177,153,tr('a third of a turn about the diagonal of the cube'));
+    note=tr('t: a set of three. A third of a turn about the diagonal between x, y and z carries xy into yz, yz into xz and xz back into xy. If six equal neighbours cannot tell them apart, their energies must be equal.');alt=tr('The clouds of xy, yz and xz: the same shape in three positions.')}
+  else if(k==='e'){H=158;b=['z²−x²','z²−y²','z²'].map((q,i)=>dcl0(q,[62,180,298][i],62,42)+ttl([62,180,298][i],134,q,14)).join('')+big(122,48,'+')+big(240,48,'=')+sub(177,153,tr('two clovers added give the odd one out'));
+    note=tr('e: a set of two. There are three clovers along the axes, x²−y², z²−x² and z²−y², but any one follows from the other two, so only two count. The usual choice is x²−y² and the sum of the other two: that is z², short for 2z²−x²−y², with its two lobes and a ring. It looks different, yet belongs to the same set.');alt=tr('The clouds of z²−x² and z²−y² added give z².')}
+  else{const G=k==='g',D=(y,f,s2,t,l)=>f(46,y,true)+go(92,y,34)+f(172,y,s2)+`<text x="217" y="${y-4}" class="k" style="${wt};font-size:22px">${l}</text><text x="217" y="${y+15}" class="k">${tr(t)}</text>`;H=226;
+    b=sub(46,14,tr('before'))+sub(172,14,tr('after'))+(G?D(66,clov,true,'signs the same','g')+D(172,dumb,false,'signs swapped','u'):D(66,clov,false,'signs swapped','2')+D(172,dumb,true,'signs the same','1'))+`<text x="92" y="50" class="k">d: xy</text><text x="92" y="156" class="k">p: z</text>`;
+    note=tr(G?'g, from German gerade, even: move every point through the centre to the opposite side, and the wave keeps its sign. All d orbitals do this. In p orbitals the sign changes: u, ungerade, odd. A tetrahedron has no such centre, so there the g is left out: e and t₂.':'2: turn xy by a quarter about the axis at right angles to it, and orange and blue change places. A set of three that keeps its signs in such a turn, like the p orbitals, gets a 1. The number does not count electrons, and it has nothing to do with the shell.');
+    alt=tr(G?'Through the centre: the clover of a d orbital keeps its colours, the two lobes of a p orbital swap them.':'After a quarter turn the clover xy has its colours swapped; a p orbital turned about its own axis is unchanged.')}
+  return out(`viewBox="0 0 354 ${H}" aria-hidden="true" focusable="false">${b}`,{opts:Object.entries(SY).map(([q,[n,f]])=>[q,`<b>${n}</b>: ${tr(f)}`,'',q===k]),set:q=>{syl=q},note,alt});
+}
+// the same number of d electrons with a small and with a large gap
+function hilo(){
+  const d=+hln,fl=st=>{const t=['','',''],g=['',''],o=[t,t,t,g,g],ix=[0,1,2,0,1],Q=st?[0,1,2,0,1,2,3,4,3,4]:[0,1,2,3,4,0,1,2,3,4];for(let i=0;i<d;i++){const q=Q[i];o[q][ix[q]]+=o[q][ix[q]]?'d':'u'}return[t,g]};
+  const one=(x,st)=>{const[t,g]=fl(st),yt=st?148:126,yg=st?28:56,u=lone1(t)+lone1(g);return[ttl(x+58,18,tr(st?'large gap: low spin':'small gap: high spin'),12.5)+row0(x+20,yg,36,g)+row0(x,yt,36,t)+`<path d="M${x+58} ${yt-3}V${yg+43}" stroke="#d97706" stroke-width="2.5"/><text x="${x+66}" y="${(yt+yg+36)/2+5}" class="k" style="${wt}">Δ</text>`+ttl(x+58,204,u?tr('{0} unpaired',u):tr('all in pairs'),13),u]};
+  const H=one(44,0),L=one(222,1),same=H[1]===L[1];
+  return out(`viewBox="0 0 354 212" aria-hidden="true" focusable="false"><path d="M186 8V206" class="g"/>${H[0]}${L[0]}<text x="4" y="79" class="k" style="${wt}">${EG}</text><text x="4" y="149" class="k" style="${wt}">${T2}</text>`,
+  {opts:['3','4','5','6','7','8'].map(q=>[q,`d${SUP(q)}`,'',q===hln]),set:q=>{hln=q},
+   note:tr(same?'Here there is no choice: small gap or large, the electrons end up in the same boxes.':'Hund’s rule wins on the left: climbing the gap costs less than pairing. On the right the gap is wider than the cost of a pair, so the lower boxes fill first. Inside each level Hund’s rule still holds.'),
+   alt:`d${SUP(d)}: ${tr('small gap: high spin')}: ${H[1]}; ${tr('large gap: low spin')}: ${L[1]}. (${tr('Unpaired electrons')})`});
+}
+return{sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
