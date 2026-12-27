@@ -1784,7 +1784,16 @@ window.TOURS=[
     "en": "Tin is a metal, but below about 13 °C a second form, grey tin, is the stable one. Grey tin has the same crystal structure as diamond and is a brittle semiconductor, not a metal. As white tin turns grey it expands by about a quarter and can crumble to powder.[1] The change is very slow, but in long, hard cold tin objects can fall apart; this is called tin pest.",
     "hu": "Az ón fém, de kb. 13 °C alatt egy másik formája, a szürke ón a stabil. A szürke ón kristályszerkezete ugyanolyan, mint a gyémánté, és rideg félvezető, nem fém. Amikor a fehér ón szürke ónná alakul, térfogata nagyjából negyedével megnő, és porrá morzsolódhat.[1] Az átalakulás nagyon lassú, de tartós, kemény hidegben az óntárgyak szétmállhatnak; ezt nevezik ónpestisnek.",
     "src": [
-     "https://en.wikipedia.org/wiki/Tin_pest"
+     "https://calce.umd.edu/tin-pests"
+    ],
+    "vid": [
+     {
+      "id": "vVtCPw7RsW4",
+      "en": "White tin turns grey",
+      "hu": "A fehér ón szürkévé alakul",
+      "by": "New Scientist",
+      "y": 2008
+     }
     ]
    }
   ],
@@ -5631,7 +5640,7 @@ window.TOURS=[
     "en": "The metals tell the same story. Europium and ytterbium keep their half-filled 4f⁷ and full 4f¹⁴ in the metal too, so each atom gives only two electrons to the metallic bond,[1] like calcium, strontium and barium; the other lanthanides give three. The bond is weaker, and the boiling points drop: ytterbium 1469 K[2] against 2223 K for thulium and 3675 K for lutetium, europium 1802 K[3] against 2173 K for samarium and 3546 K for gadolinium.[4] At 1500 K ytterbium is already a gas.",
     "hu": "A fémek is ugyanezt mutatják. Az európium és az itterbium fémes állapotban is megtartja félig telt 4f⁷, illetve telített 4f¹⁴ alhéját, így atomonként csak két elektront ad a fémes kötésbe,[1] mint a kalcium, a stroncium és a bárium; a többi lantanoida hármat. A kötés gyengébb, a forráspont alacsonyabb: az itterbiumé 1469 K,[2] szemben a túlium 2223 és a lutécium 3675 K-ével, az európiumé 1802 K,[3] szemben a szamárium 2173 és a gadolínium 3546 K-ével.[4] 1500 K-en az itterbium már gáz.",
     "src": [
-     "https://en.wikipedia.org/wiki/Lanthanide",
+     "https://arxiv.org/html/0903.1808v1",
      "https://periodic-table.rsc.org/element/70/Ytterbium",
      "https://periodic-table.rsc.org/element/63/Europium",
      "https://periodic-table.rsc.org/element/64/Gadolinium"
@@ -5649,10 +5658,11 @@ window.TOURS=[
    },
    {
     "h": "#calcium&view=cat&level=higher",
-    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions:[1] each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.[2]",
-    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva:[1] minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is.[2]",
+    "en": "Like the alkali metals and calcium, strontium and barium, europium and ytterbium dissolve in liquid ammonia and give blue solutions:[1,2] each atom releases electrons that the ammonia molecules surround. Europium has a bright side too: its compounds give the red of many screens and lamps, and fluorescent europium compounds help protect euro banknotes against forgery.[3]",
+    "hu": "Az alkálifémekhez és a kalciumhoz, stronciumhoz, báriumhoz hasonlóan az európium és az itterbium is feloldódik cseppfolyós ammóniában, kék oldatot adva:[1,2] minden atom elektronokat ad le, amelyeket ammóniamolekulák vesznek körül. Az európiumnak fényes oldala is van: vegyületei adják sok képernyő és lámpa vörös színét, és fluoreszkáló európiumvegyületek védik a hamisítás ellen az euróbankjegyeket is.[3]",
     "src": [
-     "https://en.wikipedia.org/wiki/Solvated_electron",
+     "https://doi.org/10.1021/j150545a033",
+     "https://www.chemistryviews.org/?p=36497",
      "https://periodic-table.rsc.org/element/63/Europium"
     ]
    },
@@ -6161,7 +6171,7 @@ window.TOURS=[
     "sec": "lattice",
     "src": [
      "https://defmech.engineering.dartmouth.edu/chapter_9.htm",
-     "https://en.wikipedia.org/wiki/Diamond_cubic"
+     "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Physical_Methods_in_Chemistry_and_Nano_Science_(Barron)/07:_Molecular_and_Solid_State_Structure/7.01:_Crystal_Structure"
     ]
    },
    {
@@ -6633,11 +6643,11 @@ window.TOURS=[
    },
    {
     "h": "#lithium&view=redox&level=higher",
-    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium: removing it from a gas atom costs 376 against 520 kJ/mol. Yet in water lithium edges ahead as a reducing agent (−3.04 V against −3.03 V).[1] The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 265 for the large Cs⁺.[2] That bonus makes up for the harder start.[1]",
-    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium: gázállapotú atomjáról eltávolítani 376 kJ/mol-ba kerül, a lítiumnál 520-ba. Vízben mégis a lítium a valamivel erősebb redukálószer (−3,04 V a −3,03 V-tal szemben).[1] Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 265.[2] Ez a többlet ellensúlyozza a nehezebb kezdést.[1]",
+    "en": "But there is a twist. Caesium holds its outer electron more loosely than lithium: removing it from a gas atom costs 376 against 520 kJ/mol. Yet in water lithium edges ahead as a reducing agent (−3.04 V against −3.03 V).[1] The reason is hydration: water molecules crowd around the tiny Li⁺ ion and release a lot of energy, about 520 kJ/mol, against about 276 for the large Cs⁺.[2] That bonus makes up for the harder start.[1]",
+    "hu": "Van azonban egy csavar. A cézium lazábban tartja a külső elektronját, mint a lítium: gázállapotú atomjáról eltávolítani 376 kJ/mol-ba kerül, a lítiumnál 520-ba. Vízben mégis a lítium a valamivel erősebb redukálószer (−3,04 V a −3,03 V-tal szemben).[1] Az ok a hidratáció: a vízmolekulák körülveszik a parányi Li⁺-iont, és sok energia szabadul fel, nagyjából 520 kJ/mol, a nagy Cs⁺-nál csak körülbelül 276.[2] Ez a többlet ellensúlyozza a nehezebb kezdést.[1]",
     "src": [
      "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s25-03-the-alkali-metals-group-1.html",
-     "https://en.wikipedia.org/wiki/Hydration_energy"
+     "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Thermodynamics/Energies_and_Potentials/Enthalpy/Hydration"
     ]
    },
    {
@@ -6807,16 +6817,15 @@ window.TOURS=[
     "en": "So far colour came from light that a substance absorbs. A hot body makes light itself. In the dark, the eye sees every opaque solid start to glow dull red at about 525 °C (798 K), the Draper point,[1] whatever it is made of. At 1000 K the metals here glow faintly red, while the dotted gases stay dark: a thin gas does not glow like this.",
     "hu": "Eddig a szín abból a fényből jött, amelyet az anyag elnyel. A forró test viszont maga termel fényt. Sötétben a szem minden átlátszatlan szilárd anyagot kb. 525 °C-tól (798 K, Draper-pont)[1] lát tompa vörösen izzani, bármiből áll is. Itt, 1000 K-en a fémek halványan vörösen izzanak, a pöttyözött gázok viszont sötétek maradnak: a ritka gáz nem izzik így.",
     "src": [
-     "https://en.wikipedia.org/wiki/Draper_point"
+     "https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S0187-893X2013000200006"
     ]
    },
    {
     "h": "#iron&view=look&t=1500&level=higher",
-    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament,[1] yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material,[2] because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.[3]",
-    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén,[1] sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig,[2] mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban.[3]",
+    "en": "The hotter the body, the more its light shifts from red towards yellow and blue: at 1500 K it glows orange, at 2700 K, the temperature of a light-bulb filament,[1] yellowish white. A smith judges the temperature of iron from this colour. The colour depends on the temperature, hardly on the material,[1] because the light comes from the heat motion of all the particles together. An ideal glowing body is called a black body; Max Planck found the law of its light in 1900.[2]",
+    "hu": "Minél forróbb a test, fénye annál inkább a vöröstől a sárga és a kék felé tolódik: 1500 K-en narancssárgán, 2700 K-en, egy izzólámpa izzószálának hőmérsékletén,[1] sárgásfehéren izzik. A kovács ebből a színből becsüli meg a vas hőmérsékletét. A szín a hőmérséklettől függ, az anyagtól alig,[1] mert a fény az összes részecske hőmozgásából együtt ered. Az ideális izzó testet fekete testnek hívjuk; fényének törvényét Max Planck találta meg 1900-ban.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
-     "https://en.wikipedia.org/wiki/Black-body_radiation",
+     "https://scienceinschool.org/article/2015/starlight-inside-light-bulb/",
      "https://www.nobelprize.org/prizes/physics/1918/planck/facts/"
     ],
     "fig": "planck"
@@ -6827,7 +6836,7 @@ window.TOURS=[
     "hu": "5772 K-en, a Nap felszínének hőmérsékletén[1] az izzás fehér. Már csak a volfrám és a rénium folyékony; minden más elem, amelynek ismert a forráspontja, gáz lenne (néhány nehéz elemé nem ismert). A napfény közel áll egy ilyen hőmérsékletű fekete test fényéhez,[2] ezért van benne minden szín.",
     "src": [
      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
-     "https://en.wikipedia.org/wiki/Black-body_radiation"
+     "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_III_-_Optics_and_Modern_Physics_(OpenStax)/06:_Photons_and_Matter_Waves/6.02:_Blackbody_Radiation"
     ]
    },
    {
@@ -6836,17 +6845,17 @@ window.TOURS=[
     "hu": "Az izzó szilárd test folytonos szivárványt ad, a nátriummal festett láng csak néhány éles vonalat. Prizmán át a különbség jól látszik. 1859 és 1861 között Robert Bunsen és Gustav Kirchhoff ismeretlen vonalak alapján két új elemet talált: a céziumot, amelyet égszínkék vonalairól, és a rubídiumot, amelyet mélyvörös vonalairól neveztek el.[1] Kirchhoff azt is megmutatta, hogy a napfény sötét vonalai ott, ahol a nátrium sárgája lenne, azt jelentik, hogy a Napban nátrium van.[2]",
     "src": [
      "https://uwaterloo.ca/centre-advanced-science-education/news/spectroscopy",
-     "https://en.wikipedia.org/wiki/Fraunhofer_lines"
+     "https://www.lindahall.org/about/news/scientist-of-the-day/gustav-kirchhoff"
     ],
     "fig": "spectrum"
    },
    {
     "h": "#neon&view=look&t=298&level=higher",
-    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, lifting them to higher energy levels.[1] As they fall back they give off light, each gas in its own colour: neon red-orange, argon violet, krypton whitish, xenon blue.[2] This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.[1]",
-    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, vagyis magasabb energiaszintre emeli őket.[1] Visszatérve fényt adnak ki, mindegyik gáz a maga színében: a neon vörösesnarancs, az argon ibolya, a kripton fehéres, a xenon kék.[2] Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé.[1]",
+    "en": "Noble gases do not colour a flame, but an electric current through a thin tube of gas excites their atoms, lifting them to higher energy levels.[1] As they fall back they give off light, each gas in its own colour: neon red-orange, argon violet, krypton pale lavender, xenon blue.[2] This is cold light, made by the current, not by heat. Neon signs of other colours hold other gases, or a coating inside the tube turns the light into another colour.[1]",
+    "hu": "A nemesgázok nem festik a lángot, de ha elektromos áram halad át egy vékony, gázzal töltött csövön, gerjeszti az atomjaikat, vagyis magasabb energiaszintre emeli őket.[1] Visszatérve fényt adnak ki, mindegyik gáz a maga színében: a neon vörösesnarancs, az argon ibolya, a kripton halvány levendulaszínű, a xenon kék.[2] Ez hideg fény: nem a hő, hanem az áram kelti. A más színű neonreklámokban más gáz van, vagy a cső belső bevonata alakítja át a fényt más színűvé.[1]",
     "src": [
      "https://www.scientificamerican.com/article/how-do-neon-lights-work/",
-     "https://en.wikipedia.org/wiki/Gas-discharge_lamp"
+     "https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/Lecture_Demonstrations/Additional_Demos/Gas_Discharge_Tubes"
     ]
    },
    {
@@ -6855,20 +6864,19 @@ window.TOURS=[
     "hu": "A radioaktív elemek hő és áram nélkül is adhatnak fényt. A radon −71 °C-on fagy meg; a szilárd radon saját alfa-sugárzásától világít: közvetlenül a fagyáspontja alatt acélkéken, aztán sárgán, −180 °C felé hűtve pedig narancsvörösen.[1] Halványan már a folyadék is világít.[2] Ez a radiolumineszcencia: a bomlás energiája gerjeszti a kristály atomjait, amelyek fényként adják le. Mozgasd a csúszkát 202 K alatt, és figyeld a változást.",
     "src": [
      "https://www.webelements.com/radon/",
-     "https://en.wikipedia.org/wiki/Radon"
+     "https://doi.org/10.1039/CT9099501073"
     ]
    },
    {
     "h": "#actinium&view=look&t=298&level=higher",
-    "en": "Actinium,[1] polonium and einsteinium glow pale blue in the dark,[2] and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites.[3] Radiation also changes colours: glass kept near radium can turn violet,[4] and the brown of smoky quartz comes from natural radiation in the rock.[5] And decay gives heat: a lump of plutonium feels warm,[6] and einsteinium damages its own crystal.[2]",
-    "hu": "Az aktínium,[1] a polónium és az einsteinium sötétben halványkéken dereng,[2] a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti.[3] A sugárzás színt is változtat: a rádium közelében tartott üveg lilára színeződhet,[4] a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza.[5] A bomlás hőt is termel: egy darab plutónium tapintásra meleg,[6] az einsteinium pedig a saját kristályát rongálja.[2]",
+    "en": "Actinium[1] and einsteinium[2] glow pale blue in the dark, polonium too, and radium compounds faintly too. Much of this light comes from the air around them, whose molecules the radiation excites.[1] Radiation also changes colours: glass kept near radium can turn violet,[3] and the brown of smoky quartz comes from natural radiation in the rock.[4] And decay gives heat: a lump of plutonium feels warm,[5] and einsteinium damages its own crystal.[2]",
+    "hu": "Az aktínium[1] és az einsteinium[2] sötétben halványkéken dereng, a polónium is, a rádiumvegyületek is halványan. Ennek a fénynek nagy része a körülöttük lévő levegőből jön, amelynek molekuláit a sugárzás gerjeszti.[1] A sugárzás színt is változtat: a rádium közelében tartott üveg lilára színeződhet,[3] a füstkvarc barnáját pedig a kőzet természetes sugárzása okozza.[4] A bomlás hőt is termel: egy darab plutónium tapintásra meleg,[5] az einsteinium pedig a saját kristályát rongálja.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Actinium",
-     "https://en.wikipedia.org/wiki/Einsteinium",
-     "https://en.wikipedia.org/wiki/Ionized-air_glow",
+     "https://periodic-table.rsc.org/element/89/Actinium",
+     "https://www.ccdc.cam.ac.uk/elements/einsteinium/",
      "https://chemed.chem.purdue.edu/genchem/demosheets/23.1.html",
      "https://orau.org/health-physics-museum/collection/lichtenberg/gemstones/quartz.html",
-     "https://en.wikipedia.org/wiki/Plutonium"
+     "https://periodic.lanl.gov/94.shtml"
     ]
    }
   ],
@@ -6941,7 +6949,7 @@ window.TOURS=[
     "hu": "Az urán-238-ból egész sor indul. Egy alfa-bomlásból tórium-234 lesz, két béta-mínusz bomlás a protaktínium-234-en át az urán-234-hez vezet, és így tovább: nyolc alfa- és hat béta-mínusz bomlás, összesen tizennégy lépés a stabil ólom-206-ig.[1] Az első lépés felezési ideje évmilliárdokban mérhető, másoké egy másodperc sincs.[2] A panel felsorolja a sort: bármelyik tagjára koppintva odaugorhatsz.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
-     "https://en.wikipedia.org/wiki/Decay_chain"
+     "https://egqsj.copernicus.org/articles/75/131/2026/egqsj-75-131-2026-f05-high-res.pdf"
     ]
    },
    {
@@ -6956,7 +6964,7 @@ window.TOURS=[
     "hu": "A sor egyik tagja gáz. A 3,8 nap felezési idejű radon-222[1] kiszivárog a kőzetből és a talajból, és pincékben, földszinti helyiségekben összegyűlhet. Maga a radon nagyrészt kilélegezhető, de szilárd bomlástermékei a tüdőben maradnak. Az Egészségügyi Világszervezet szerint a dohányzás után a tüdőrák egyik vezető oka.[2] Szellőztetéssel és a padló tömítésével csökkenthető;[2] hogy egy házban mennyi van, azt csak mérés mutatja meg.",
     "sec": "iso",
     "src": [
-     "https://en.wikipedia.org/wiki/Decay_chain",
+     "https://www.epa.gov/sites/production/files/2018-12/documents/radon-22-decay-chain.pdf",
      "https://www.who.int/news-room/fact-sheets/detail/radon-and-health"
     ]
    },
@@ -6966,7 +6974,7 @@ window.TOURS=[
     "hu": "A sor a stabil ólom-206-nál ér véget. Két másik természetes bomlási sor, az urán-235-é és a tórium-232-é, az ólom-207-nél és az ólom-208-nál végződik.[1] Minél idősebb egy urántartalmú ásvány, annál több ólom gyűlt fel benne: a kettő arányából kiszámítható a kora, ha azóta egyik sem jutott ki vagy be. A legidősebb ismert cirkonkristályok, így mérve, nagyjából 4,4 milliárd évesek.[2]",
     "sec": "iso",
     "src": [
-     "https://en.wikipedia.org/wiki/Decay_chain",
+     "https://egqsj.copernicus.org/articles/75/131/2026/egqsj-75-131-2026-f05-high-res.pdf",
      "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
     ]
    }

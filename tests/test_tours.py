@@ -956,7 +956,8 @@ def test_films_of_experiments_stand_under_their_step(open_page):
                     assert v[lang] in text and f"{v['by']}, {v['y']}" in text
                     assert (('not for home' if lang == 'en' else 'otthon tilos') in text) == bool(v.get('no'))
                     ids.append(v['id'])
-        assert len(ids) == len(set(ids)) == 18
+        # the tin film stands in two tours: the carbon group and the forms of an element
+        assert len(set(ids)) == 18 and sorted(ids) == sorted([*set(ids), 'vVtCPw7RsW4']), ids
         page.evaluate('tourGo(0,0)')
         assert page.locator('#tour .vd0').count() == 0
 
@@ -1591,3 +1592,8 @@ def test_the_tours_on_rates_electrolysis_and_molecular_orbitals(open_page):
     # molecular orbitals: order and unpaired electrons
     for s, order, lone in (('B2', 1, 2), ('C2', 2, 0), ('N2', 3, 0), ('O2', 2, 2), ('F2', 1, 0)):
         assert show('mos', 'modiag', s).startswith(s.replace('2', '₂')) and f'bond order {order}, unpaired electrons {lone}' in page.get_attribute('#tourF', 'aria-label')
+
+
+def test_advanced_tours_cite_no_wikipedia(open_page):
+    T = open_page('', 'en').evaluate('window.TOURS')
+    assert not [(t['id'], k) for t in T if t['lv'] == 3 for k, s in enumerate(t['steps'], 1) for u in s.get('src', []) if 'wikipedia' in u]
