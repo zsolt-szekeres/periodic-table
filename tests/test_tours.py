@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 410
+    assert seen == 415
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1200,7 +1200,7 @@ def test_statements_corrected_after_the_second_review(open_page):
     shrink = lambda z, k: page.evaluate('([z,k])=>{const o=QDATA.O[z][k];return 100*(1-o.r[0]/o.n)}', [z, k])
     assert max(range(72, 87), key=lambda z: shrink(z, '6s')) == 79 and max(range(104, 119), key=lambda z: shrink(z, '7s')) == 112
     assert [round(shrink(z, '6s')) for z in (72, 79, 86)] == [8, 14, 11]
-    assert 'graphite, 0.5' in text('ident', 3) and 'as you saw' not in text('metals', 3)
+    assert 'Graphite lies between 1 and 2' in text('ident', 3) and 'as you saw' not in text('metals', 3)
     assert 'filled inner shells' in T['magnets']['qs'][0]['a']['en']
     # every number in a text has its source, and every source its number
     import re
@@ -1516,3 +1516,36 @@ def test_a_step_with_a_figure_and_the_quantum_section_shows_both(open_page):
         assert b[1] >= 0 and b[1] < 900 and (a[2] <= b[0] or b[2] <= a[0]), (t, f, a, b)
         tile = page.evaluate("(()=>{const r=document.querySelector('#pt .tile.sel').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})()")
         assert tile[2] <= a[0] or tile[0] >= a[2] or tile[3] <= a[1] or tile[1] >= a[3], (t, f, a, tile)
+
+
+def test_the_notation_dilution_strength_and_redox_steps(open_page):
+    """The four steps that close the gaps found in the review of all the tours."""
+    page = open_page('')
+
+    def show(tour, fig, key):
+        label = _fig(page, tour, fig)
+        page.click(f'[data-fk="{key}"]')
+        page.wait_for_timeout(150)
+        return label()
+    want = {('shells', 'econf'): {'O': (8, '[He] 2s² 2p⁴'), 'Na': (11, '[Ne] 3s¹'), 'Cl': (17, '[Ne] 3s² 3p⁵'), 'Fe': (26, '[Ar] 3d⁶ 4s²')},
+            ('mole', 'dilute'): {'1': (0.5, '0.2 mol/dm³'), '2': (1, '0.1 mol/dm³'), '10': (5, '0.02 mol/dm³')}}
+    for (tour, fig), cases in want.items():
+        for key, (n, text) in cases.items():
+            label = show(tour, fig, key)
+            assert text in label and str(n) in label, label
+            if fig == 'econf':
+                assert page.locator('#tourF svg circle[stroke="#0007"]').count() == n == page.evaluate('s=>TEST.E.find(e=>e.s===s).z', key)
+            else:
+                assert page.locator('#tourF svg circle').count() == 20
+    # 1.3% of 0.1 mol/dm³ gives the pH of the text
+    import math
+    assert abs(-math.log10(0.1 / 75) - 2.9) < 0.05
+    assert 'one molecule of 75' in show('acids', 'acidstr', 'w')
+    assert 'C 0 → +4, oxidised; O 0 → −2, reduced' in show('oxstates', 'oxchange', 'C')
+    assert show('oxstates', 'oxchange', 'Na').count('unchanged') == 4
+    # what a tour uses, a tour before it explains
+    T = {t['en']: t for t in page.evaluate('TOURS')}
+    up = lambda t: set(t['pre']).union(*[up(T[p]) for p in t['pre']])
+    ids = lambda i: {T[p]['id'] for p in up(next(t for t in T.values() if t['id'] == i))}
+    assert 'shells' in ids('borons') & ids('conductors') & ids('halffull') & ids('dmetals')
+    assert 'mole' in ids('redox') & ids('potential')

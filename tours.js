@@ -771,10 +771,17 @@ window.TOURS=[
    },
    {
     "h": "#copper&view=cond",
-    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires:[1] copper wires carry the electricity in your home. Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly)[2], and the solid ones are brittle.[3] In reactions metals tend to give away electrons and nonmetals to take them:[4] in table salt, sodium gave one to chlorine. The tour “Why do atoms join together?” shows how.",
-    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható:[1] a lakásban rézdrótok vezetik az áramot. A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt)[2], a szilárdak pedig ridegek.[3] Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat:[4] a konyhasóban a nátrium egy elektront adott át a klórnak. Hogy hogyan, azt a „Miért kapcsolódnak össze az atomok?” túra mutatja meg.",
+    "en": "Most metals conduct electricity and heat well, and many can be hammered into sheets or drawn into wires:[1] copper wires carry the electricity in your home.",
+    "hu": "A legtöbb fém jól vezeti az áramot és a hőt, és sok lemezzé kalapálható vagy dróttá húzható:[1] a lakásban rézdrótok vezetik az áramot.",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+     "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    ]
+   },
+   {
+    "h": "#sulfur&view=cond",
+    "en": "Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly)[1], and the solid ones are brittle.[2] In reactions metals tend to give away electrons and nonmetals to take them:[3] in table salt, sodium gave one to chlorine. The tour “Why do atoms join together?” shows how.",
+    "hu": "A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt)[1], a szilárdak pedig ridegek.[2] Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat:[3] a konyhasóban a nátrium egy elektront adott át a klórnak. Hogy hogyan, azt a „Miért kapcsolódnak össze az atomok?” túra mutatja meg.",
+    "src": [
      "https://en.wikipedia.org/wiki/List_of_thermal_conductivities",
      "https://en.wikipedia.org/wiki/Nonmetal",
      "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
@@ -847,10 +854,11 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=mohs",
-    "en": "The third clue is the hardness: the harder material scratches the softer one. The Mohs scale runs from 1, talc, to 10, diamond.[1] Some elements are softer than talc, such as graphite, 0.5, on carbon’s tile. Diamond, made of the same atoms, scratches everything here. A steel knife, about 5.5,[2] scratches copper and iron, but not chromium. You need not try it.",
-    "hu": "A harmadik nyom a keménység: a keményebb anyag megkarcolja a puhábbat. A Mohs-skála az 1-estől, a zsírkőtől a 10-esig, a gyémántig tart.[1] Néhány elem a zsírkőnél is puhább, például a grafit, 0,5-del, a szén csempéjén. Az ugyanilyen atomokból álló gyémánt itt mindent megkarcol. Az acélkés, kb. 5,5-del,[2] megkarcolja a rezet és a vasat, a krómot nem. Nem kell kipróbálnod.",
+    "en": "The third clue is the hardness: the harder material scratches the softer. The Mohs scale runs from 1, talc, to 10, diamond.[1] Some elements are even softer, such as potassium, 0.4. Graphite lies between 1 and 2;[2] diamond, made of the same atoms, scratches everything here. A steel knife, about 5.5,[3] scratches copper and iron, not chromium. You need not try it.",
+    "hu": "A harmadik nyom a keménység: a keményebb anyag megkarcolja a puhábbat. A Mohs-skála az 1-estől, a zsírkőtől a 10-esig, a gyémántig tart.[1] A kálium ennél is puhább, 0,4-es. A grafit 1 és 2 közé esik,[2] az ugyanilyen atomokból álló gyémánt itt mindent megkarcol. Az acélkés, kb. 5,5-del,[3] megkarcolja a rezet és a vasat, a krómot nem. Nem kell kipróbálnod.",
     "src": [
      "https://en.wikipedia.org/wiki/Mohs_scale",
+     "https://commonminerals.esci.umn.edu/minerals-g-m/graphite",
      "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20276&section=3.6"
     ]
    },
@@ -1192,10 +1200,11 @@ window.TOURS=[
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fires vanadium at curium to make it, and in Russia the institute in Dubna fires titanium at berkelium;[1] in the USA, Berkeley Lab wants to make element 120 from titanium and californium.[2]",
-    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lő kűriumra, hogy előállítsa, Oroszországban a dubnai intézet titánt berkéliumra;[1] az Egyesült Államokban a Berkeley Lab titánból és kaliforniumból szeretné előállítani a 120-ast.[2]",
+    "en": "Are people looking for more? Yes, but no new element has been found since 2010. Element 119 would open an eighth row. In Japan, RIKEN fired vanadium at curium to make it; in 2026 it ended this series for the time being and is planning the next step.[1] In Russia, the institute in Dubna began to fire titanium at berkelium in 2026.[2] In the USA, Berkeley Lab wants to make element 120 from titanium and californium.[3]",
+    "hu": "Keresnek-e továbbiakat? Igen, de 2010 óta nem találtak új elemet. A 119-es elem nyitná a nyolcadik sort. Japánban a RIKEN vanádiumot lőtt kűriumra, hogy előállítsa; 2026-ban ezt a sorozatot egyelőre lezárta, és a folytatást tervezi.[1] Oroszországban a dubnai intézet 2026-ban kezdett titánt lőni berkéliumra.[2] Az Egyesült Államokban a Berkeley Lab titánból és kaliforniumból szeretné előállítani a 120-ast.[3]",
     "src": [
-     "https://en.wikipedia.org/wiki/Ununennium",
+     "https://indico.gsi.de/event/23727/contributions/95308/attachments/54987/83923/TASCA26_abstract_Morimoto_v3.pdf",
+     "https://jinrmag.jinr.ru/eng/2026/28/nb28.html",
      "https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/"
     ]
    },
@@ -1875,6 +1884,15 @@ window.TOURS=[
     "fig": "molvol"
    },
    {
+    "h": "#sodium&view=mass&level=core",
+    "fig": "dilute",
+    "en": "And in a solution? There we ask how many moles are dissolved in each litre of it. This is the concentration; its unit is mol/dm³, because 1 dm³ is 1 litre.[1] Dissolve 5.8 g of table salt, 0.1 mol, and add water until the solution fills half a litre: 0.1 ÷ 0.5 = 0.2 mol/dm³. More water makes it dilute: the amount of salt stays the same, only the volume grows. In ten times the volume the concentration is a tenth, 0.02 mol/dm³.[1] A solution with a lot dissolved in each litre is called concentrated.",
+    "hu": "És egy oldatban? Ott azt kérdezzük, hány mól van feloldva az oldat minden literében. Ez a koncentráció; az egysége mol/dm³, mert 1 dm³ éppen 1 liter.[1] Oldj fel 5,8 g konyhasót, ez 0,1 mol, és adj hozzá annyi vizet, hogy az oldat fél liter legyen: 0,1 ÷ 0,5 = 0,2 mol/dm³. Több víztől az oldat hígabb lesz: a só mennyisége ugyanaz marad, csak a térfogat nő. Tízszeres térfogatban a koncentráció tizedakkora, 0,02 mol/dm³.[1] Ha literenként sok anyag van feloldva, az oldat tömény.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+    ]
+   },
+   {
     "h": "#sodium&view=ie&level=core",
     "en": "Energies are given per mole too. Pulling the outermost electron off a sodium atom takes a tiny energy; for one mole of atoms, 23 grams of sodium vapour, it adds up to 496 kilojoules, written 496 kJ/mol.[1] That would heat about one and a half litres of water from 20 °C to boiling. In this view every value is of this kind.",
     "hu": "Az energiát is egy mólra adjuk meg. Egyetlen nátriumatom legkülső elektronjának leszakításához parányi energia kell; egy mól atomnál, vagyis 23 gramm nátriumgőznél ez összesen 496 kilojoule, így írjuk: 496 kJ/mol.[1] Ennyi energia nagyjából másfél liter vizet melegítene fel 20 °C-ról forrásig. Ebben a nézetben minden érték ilyen.",
@@ -1922,6 +1940,16 @@ window.TOURS=[
     "a": {
      "en": "That it takes 900 kilojoules to pull one electron off every atom in a mole of beryllium atoms in the gas.",
      "hu": "Azt, hogy 900 kilojoule kell ahhoz, hogy egy mól gáz halmazállapotú berilliumatom mindegyikéről leszakítsunk egy-egy elektront."
+    }
+   },
+   {
+    "q": {
+     "en": "How many moles of salt are in 100 cm³ of a 0.5 mol/dm³ solution? What is the concentration if you add water up to 500 cm³?",
+     "hu": "Hány mól só van 100 cm³ 0,5 mol/dm³-es oldatban? Mekkora lesz a koncentráció, ha vízzel 500 cm³-re töltöd fel?"
+    },
+    "a": {
+     "en": "0.1 dm³ × 0.5 mol/dm³ = 0.05 mol. In five times the volume the concentration is a fifth: 0.1 mol/dm³.",
+     "hu": "0,1 dm³ × 0,5 mol/dm³ = 0,05 mol. Ötszörös térfogatban a koncentráció ötödakkora: 0,1 mol/dm³."
     }
    }
   ]
@@ -1992,6 +2020,15 @@ window.TOURS=[
     ]
    },
    {
+    "h": "#oxygen&view=blk&level=core",
+    "fig": "econf",
+    "en": "How the electrons of an atom are spread over the subshells is its electron configuration, and it has a short way of writing. Oxygen has 8 electrons: 1s² 2s² 2p⁴. The number in front is the shell, the letter the subshell, and the small raised number says how many electrons are in it. It is not a power: 2p⁴ is four electrons.[1] Sodium is 1s² 2s² 2p⁶ 3s¹. Its first ten electrons are arranged as in neon, so [Ne] 3s¹ is enough.[1] Iron is [Ar] 3d⁶ 4s²: 4s is filled first, but we write the shells in order. Try the buttons.",
+    "hu": "Azt, hogy az atom elektronjai hogyan oszlanak el az alhéjakon, elektronszerkezetnek hívjuk, és rövid jelölése van. Az oxigénnek 8 elektronja van: 1s² 2s² 2p⁴. Az elöl álló szám a héj, a betű az alhéj, a kis felső szám pedig azt mondja meg, hány elektron van rajta. Ez nem hatvány: a 2p⁴ négy elektront jelent.[1] A nátriumé 1s² 2s² 2p⁶ 3s¹. Az első tíz elektronja úgy helyezkedik el, mint a neoné, ezért elég ennyi: [Ne] 3s¹.[1] A vasé [Ar] 3d⁶ 4s²: a 4s töltődik be előbb, de a héjakat sorrendben írjuk. Próbáld ki a gombokat.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ]
+   },
+   {
     "h": "#iron&view=blk&level=core",
     "en": "Subshells explain why the transition metals resemble each other: they differ in their inner d electrons, while their outermost s electrons stay alike. The lanthanides fill the 4f subshell, deeper still, which makes them so similar that separating them took chemists a century.[1] Why a subshell holds exactly 2, 6, 10 or 14 electrons, and what the places look like, is answered by quantum mechanics: the tour “Orbitals: the quantum atom”, at the advanced level, continues from here.",
     "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak.[1] Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: a haladó szintű „Atompályák: a kvantumos atom” túra innen folytatja.",
@@ -2039,6 +2076,16 @@ window.TOURS=[
     "a": {
      "en": "Its lines give three different energies for 3s, 3p and 3d. In hydrogen the three practically coincide.",
      "hu": "A vonalaiból három különböző energia adódik a 3s-re, a 3p-re és a 3d-re. A hidrogénben a három gyakorlatilag egybeesik."
+    }
+   },
+   {
+    "q": {
+     "en": "Chlorine is [Ne] 3s² 3p⁵. How many electrons does it have, and how many of them are outer ones?",
+     "hu": "A klór elektronszerkezete [Ne] 3s² 3p⁵. Hány elektronja van, és ebből hány külső?"
+    },
+    "a": {
+     "en": "17: ten as in neon, two on 3s and five on 3p. Seven are outer ones, those of the third shell.",
+     "hu": "17: tíz, mint a neonnak, kettő a 3s-en és öt a 3p-n. Hét külső van, a harmadik héjon lévők."
     }
    }
   ]
@@ -2312,6 +2359,15 @@ window.TOURS=[
     ]
    },
    {
+    "h": "#carbon&view=ox&level=core",
+    "fig": "oxchange",
+    "en": "What are these numbers good for? They show who gives and who takes in a reaction. If the oxidation state of an atom rises, it is oxidised; if it falls, it is reduced.[1] When magnesium burns, 2 Mg + O₂ → 2 MgO, magnesium goes from 0 to +2 and oxygen from 0 to −2: here electrons really are handed over. When carbon burns, C + O₂ → CO₂, no ions form, only shared pairs, and yet the numbers tell: carbon rises from 0 to +4, oxygen falls to −2. When an acid and a base neutralise each other, no number changes: that is not a redox reaction.",
+    "hu": "Mire jók ezek a számok? Megmutatják, ki ad és ki vesz fel egy reakcióban. Ha egy atom oxidációs száma nő, az atom oxidálódik; ha csökken, redukálódik.[1] Amikor a magnézium ég, 2 Mg + O₂ → 2 MgO, a magnézium 0-ról +2-re, az oxigén 0-ról −2-re kerül: itt valóban elektronok kerülnek át. Amikor a szén ég, C + O₂ → CO₂, nem lesznek ionok, csak közös elektronpárok, a számok mégis eligazítanak: a szén 0-ról +4-re nő, az oxigén −2-re csökken. Ha egy sav és egy bázis közömbösíti egymást, egyik szám sem változik: ez nem redoxireakció.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
+   },
+   {
     "h": "#view=scat&level=core&question=13",
     "en": "Valence electrons are the ones an atom can use for bonding; here they are counted from the group. Can the oxidation number reach their full number? Up to group 8 or 9 often yes, and the dots sit on the dashed line. This is bookkeeping: such an atom has not really lost all these electrons, it shares them. Further right the highest number stays below the line.",
     "hu": "A vegyértékelektronok azok, amelyeket egy atom kötésre használhat; itt a csoport alapján számoljuk őket. Elérheti-e az oxidációs szám a teljes számukat? A 8. vagy 9. csoportig gyakran igen, a pontok a szaggatott vonalon ülnek. Ez könyvelés: az ilyen atom valójában nem veszítette el ezeket az elektronokat, hanem osztozik rajtuk. Tovább jobbra a legnagyobb szám a vonal alatt marad."
@@ -2382,6 +2438,16 @@ window.TOURS=[
      "en": "Nitric acid, HNO₃.",
      "hu": "A salétromsavban, a HNO₃-ban."
     }
+   },
+   {
+    "q": {
+     "en": "In N₂ + 3 H₂ → 2 NH₃, which element is oxidised and which is reduced?",
+     "hu": "Az N₂ + 3 H₂ → 2 NH₃ reakcióban melyik elem oxidálódik, és melyik redukálódik?"
+    },
+    "a": {
+     "en": "Hydrogen is oxidised, from 0 to +1. Nitrogen is reduced, from 0 to −3.",
+     "hu": "A hidrogén oxidálódik, 0-ról +1-re. A nitrogén redukálódik, 0-ról −3-ra."
+    }
    }
   ]
  },
@@ -2413,6 +2479,15 @@ window.TOURS=[
      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
     ],
     "fig": "phscale"
+   },
+   {
+    "h": "#chlorine&view=oxa&level=core",
+    "fig": "acidstr",
+    "en": "“Strong” and “weak” say how large a part of an acid gives its H⁺ away in water. In a strong acid it is practically all: hydrochloric acid and nitric acid are such. In a weak acid it is only a small part at any moment, because the reaction also runs back.[1] Take the same number of molecules in a litre, 0.1 mol. Of hydrogen chloride all react, and the pH is 1. Of acetic acid, the acid of vinegar, about one in 75 does, and the pH is 2.9.[1] With bases it is the same: sodium hydroxide is strong,[1] ammonia is weak. Weak does not mean dilute: a dilute acid is one with little of it in the water.",
+    "hu": "Az „erős” és a „gyenge” azt mondja meg, hogy a sav mekkora része adja le vízben a H⁺-t. Az erős savnál gyakorlatilag mind: ilyen a sósav és a salétromsav. A gyenge savnál egyszerre csak kis része, mert a folyamat visszafelé is megy.[1] Vegyünk mindkettőből literenként ugyanannyi molekulát, 0,1 mólt. A hidrogén-klorid mind reagál, és a pH 1. Az ecetsavból nagyjából minden 75. molekula, és a pH 2,9.[1] A bázisoknál ugyanez a helyzet: a nátrium-hidroxid erős,[1] az ammónia gyenge. A gyenge nem azt jelenti, hogy híg: híg az a sav, amelyből kevés van a vízben.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+    ]
    },
    {
     "h": "#view=oxa&level=core",
@@ -2519,6 +2594,16 @@ window.TOURS=[
      "en": "Carbon monoxide (or nitrogen monoxide, or laughing gas).",
      "hu": "A szén-monoxid (vagy a nitrogén-monoxid, vagy a kéjgáz)."
     }
+   },
+   {
+    "q": {
+     "en": "Can a dilute solution of a strong acid be less acidic than a concentrated solution of a weak one?",
+     "hu": "Lehet-e egy erős sav híg oldata kevésbé savas, mint egy gyenge sav tömény oldata?"
+    },
+    "a": {
+     "en": "Yes. In hydrochloric acid of 0.0001 mol/dm³ the pH is 4; in acetic acid of 0.1 mol/dm³ it is 2.9. Strong and weak tell which part of the molecules gives H⁺, not how many molecules there are.",
+     "hu": "Igen. A 0,0001 mol/dm³-es sósav pH-ja 4, a 0,1 mol/dm³-es ecetsavé 2,9. Az erős és a gyenge azt mondja meg, a molekulák mekkora része ad le H⁺-t, nem azt, hogy hány molekula van."
+    }
    }
   ]
  },
@@ -2529,13 +2614,14 @@ window.TOURS=[
   "hu": "Redoxpotenciál és galvánelem",
   "pre": [
    "Ions: atoms with a charge",
-   "Who gives, who takes: the activity series"
+   "Who gives, who takes: the activity series",
+   "How much is a mole?"
   ],
   "steps": [
    {
     "h": "#zinc&view=redox&level=core",
-    "en": "Zinc in copper(II) sulfate solution, now as an equation: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. The copper ion takes them up: this is reduction.[1] One never happens without the other; together they are a redox reaction. Zinc, which gives the electrons, is the reducing agent; the copper ion, which takes them, is the oxidising agent.[1]",
-    "hu": "Cink a réz(II)-szulfát oldatában, most már egyenlettel: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézion felveszi őket: ez a redukció.[1] Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció. A cink, amely az elektronokat adja, a redukálószer; a rézion, amely felveszi őket, az oxidálószer.[1]",
+    "en": "Zinc in copper(II) sulfate solution, now as an equation: Zn + Cu²⁺ → Zn²⁺ + Cu. Zinc gives two electrons away: this is oxidation. The copper ion takes them up: this is reduction.[1] The oxidation state, in a simple ion the same as the charge, rises in oxidation (zinc: 0 → +2) and falls in reduction (copper: +2 → 0). One never happens without the other; together they are a redox reaction. Zinc, which gives the electrons, is the reducing agent; the copper ion, which takes them, is the oxidising agent.[1]",
+    "hu": "Cink a réz(II)-szulfát oldatában, most már egyenlettel: Zn + Cu²⁺ → Zn²⁺ + Cu. A cink két elektront ad le: ez az oxidáció. A rézion felveszi őket: ez a redukció.[1] Az oxidációs szám, amely egyszerű ionnál maga a töltés, oxidációkor nő (cink: 0 → +2), redukciókor csökken (réz: +2 → 0). Az egyik soha nem megy végbe a másik nélkül; a kettő együtt a redoxireakció. A cink, amely az elektronokat adja, a redukálószer; a rézion, amely felveszi őket, az oxidálószer.[1]",
     "sec": "redox",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
@@ -2931,7 +3017,7 @@ window.TOURS=[
    {
     "h": "#hydrogen&view=ie&level=core",
     "en": "Let the numbers speak. It takes 1312 kJ/mol to remove the electron of hydrogen,[1] two and a half times as much as for lithium. The electron sits in the first shell, close to the nucleus, and no inner electrons shield it. Fluorine holds its electrons even more tightly. In electronegativity hydrogen stands between the two: a reactive metal can give it an electron, while fluorine or oxygen pulls the shared electrons away from it. And as a substance? Lithium is a metal that boils far above 1000 °C, hydrogen and fluorine are gases. Try the three buttons: each gives a different answer.",
-    "hu": "Beszéljenek a számok. A hidrogén elektronjának leszakításához 1312 kJ/mol energia kell,[1] két és félszer annyi, mint a lítiuméhoz. Ez az elektron az első héjon van, közel a maghoz, és nincsenek belső elektronok, amelyek árnyékolnák. A fluor még erősebben tartja az elektronjait. A hidrogén elektronegativitása a kettőé közé esik: egy reakcióképes fém elektront adhat neki, a fluor vagy az oxigén viszont magához húzza tőle a közös elektronokat. És anyagként? A lítium jóval 1000 °C fölött forró fém, a hidrogén és a fluor gáz. Próbáld ki a három gombot: mindegyik más választ ad.",
+    "hu": "Beszéljenek a számok. A hidrogén elektronjának leszakításához 1312 kJ/mol energia kell,[1] két és félszer annyi, mint a lítiuméhoz. Ez az elektron az első héjon van, közel a maghoz, és nincsenek belső elektronok, amelyek árnyékolnák. A fluor még erősebben tartja az elektronjait. A hidrogén elektronegativitása a kettőé közé esik: egy reakcióképes fém elektront adhat neki, a fluor vagy az oxigén viszont magához húzza tőle a közös elektronokat. És anyagként? A lítium fém, és jóval 1000 °C fölött forr; a hidrogén és a fluor gáz. Próbáld ki a három gombot: mindegyik más választ ad.",
     "fig": "hplace",
     "src": [
      "https://periodic-table.rsc.org/element/1/hydrogen"
@@ -2958,11 +3044,12 @@ window.TOURS=[
    },
    {
     "h": "#oxygen&view=en&level=core",
-    "en": "In water oxygen pulls the shared electrons towards itself. Hydrogen has no other electrons, so the outer side of its nucleus is left poorly covered and slightly positive. It attracts a lone pair of the next water molecule. This is the hydrogen bond, typical where hydrogen is bound to nitrogen, oxygen or fluorine.[1] One such bond has only 5 to 10% of the strength of a covalent bond, but there are many. Without them, water would boil at about −80 °C if it followed the trend of its relatives.[1] Hydrogen bonds also hold the two strands of DNA together.",
-    "hu": "A vízben az oxigén magához húzza a közös elektronokat. A hidrogénnek nincs más elektronja, ezért a magja a külső oldalon alig van fedve, és kissé pozitív. Vonzza a szomszédos vízmolekula egyik nemkötő elektronpárját. Ez a hidrogénkötés, amely ott jellemző, ahol a hidrogén nitrogénhez, oxigénhez vagy fluorhoz kapcsolódik.[1] Egy ilyen kötés csak 5–10%-a egy kovalens kötés erősségének, de sok van belőle. Nélkülük a víz körülbelül −80 °C-on forrna, ha követné a rokonai trendjét.[1] A DNS két szálát is hidrogénkötések tartják össze.",
+    "en": "In water oxygen pulls the shared electrons towards itself. Hydrogen has no other electrons, so the outer side of its nucleus is left poorly covered and slightly positive. It attracts a lone pair of the next water molecule. This is the hydrogen bond, typical where hydrogen is bound to nitrogen, oxygen or fluorine.[1] In water one such bond has only about a twentieth of the strength of the O–H bond within the molecule,[2] but there are many. Without them, water would boil at about −80 °C if it followed the trend of its relatives.[1] Hydrogen bonds also hold the two strands of DNA together.",
+    "hu": "A vízben az oxigén magához húzza a közös elektronokat. A hidrogénnek nincs más elektronja, ezért a magja a külső oldalon alig van fedve, és kissé pozitív. Vonzza a szomszédos vízmolekula egyik nemkötő elektronpárját. Ez a hidrogénkötés, amely ott jellemző, ahol a hidrogén nitrogénhez, oxigénhez vagy fluorhoz kapcsolódik.[1] A vízben egy ilyen kötés csak nagyjából huszadannyira erős, mint a molekulán belüli O–H kötés,[2] de sok van belőle. Nélkülük a víz körülbelül −80 °C-on forrna, ha követné a rokonai trendjét.[1] A DNS két szálát is hidrogénkötések tartják össze.",
     "fig": "hydrides",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+     "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+     "https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_8A%3A_Organic_Chemistry_-_Brief_Course_(Franz)/02%3A_Electronic_Structure_and_Covalent_Bonding/2.11%3A_The_Bonds_in_Water"
     ]
    },
    {
@@ -3730,9 +3817,9 @@ window.TOURS=[
   "en": "The boron group: from +3 to +1",
   "hu": "A bórcsoport: a +3-tól a +1-ig",
   "pre": [
-   "How much is a mole?",
    "Acids, bases and the amphoteric staircase",
-   "Who gives, who takes: the activity series"
+   "Who gives, who takes: the activity series",
+   "Shells and subshells: how do we know?"
   ],
   "steps": [
    {
@@ -5203,11 +5290,12 @@ window.TOURS=[
   "steps": [
    {
     "h": "#chromium&view=spin&level=higher",
-    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals.[1] In a half-filled subshell every electron has its own place with parallel spin, and electrons with parallel spins avoid each other, which lowers their energy (the exchange energy).",
-    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van.[1] Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel, és a párhuzamos spinű elektronok kerülik egymást, ami csökkenti az energiájukat (kicserélődési energia).",
+    "en": "The 3d and 4s subshells are close in energy. Usually 4s fills before 3d, but in chromium the arrangement with the lowest total energy is [Ar] 3d⁵ 4s¹, not 3d⁴ 4s², with one electron in each of the five 3d orbitals.[1] In a half-filled subshell every electron has its own place, with parallel spins. As with Hund’s rule, such electrons keep out of each other’s way, screen the nucleus less from one another and are held more tightly.[2] This gain is counted as exchange energy, and it grows with the number of parallel pairs. Between two levels as close as these it can tip the balance.",
+    "hu": "A 3d- és a 4s-alhéj energiája közel van egymáshoz. Általában a 4s töltődik be a 3d előtt, de a krómatom összenergiája az [Ar] 3d⁵ 4s¹ elrendezésben a legkisebb, nem a 3d⁴ 4s²-ben: így mind az öt 3d-pályán egy-egy elektron van.[1] Félig telt alhéjon minden elektronnak saját helye van, párhuzamos spinnel. Ahogy a Hund-szabálynál, az ilyen elektronok kitérnek egymás elől, kevésbé árnyékolják le egymás elől a magot, és az erősebben köti őket.[2] Ezt a nyereséget kicserélődési energiaként tartják számon, és a párhuzamos párok számával nő. Két ilyen közeli szint között ez eldöntheti a sorrendet.",
     "sec": "quantum",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+     "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+     "https://doi.org/10.1038/310480a0"
     ]
    },
    {
@@ -5658,8 +5746,8 @@ window.TOURS=[
    },
    {
     "h": "#nitrogen&view=en&level=higher",
-    "en": "It is the hydrogen bond. It usually forms when a hydrogen bound to nitrogen, oxygen or fluorine comes close to a lone pair of another such atom.[1] It is far weaker than a covalent bond:[2] in water about 20 kJ/mol, while the O–H bond inside the molecule takes about 460. But there are many of them. They keep water liquid, hold the molecules of ice in an open lattice, so that ice floats,[3] and join the two strands of DNA.[1]",
-    "hu": "Ez a hidrogénkötés. Rendszerint akkor jön létre, ha egy nitrogénhez, oxigénhez vagy fluorhoz kötött hidrogén egy másik ilyen atom nemkötő elektronpárjának közelébe kerül.[1] Sokkal gyengébb a kovalens kötésnél:[2] vízben nagyjából 20 kJ/mol, míg a molekulán belüli O–H kötés felszakításához kb. 460 kell. De nagyon sok van belőle. Ettől folyékony a víz, ez tartja a jég molekuláit laza rácsban, ezért úszik a jég,[3] és ez köti össze a DNS két szálát.[1]",
+    "en": "It is the hydrogen bond. It usually forms when a hydrogen bound to nitrogen, oxygen or fluorine comes close to a lone pair of another such atom.[1] It is far weaker than a covalent bond:[2] in water about 23 kJ/mol, while breaking an O–H bond of the molecule takes about 490, some twenty times as much. But there are many of them. They keep water liquid, hold the molecules of ice in an open lattice, so that ice floats,[3] and join the two strands of DNA.[1]",
+    "hu": "Ez a hidrogénkötés. Rendszerint akkor jön létre, ha egy nitrogénhez, oxigénhez vagy fluorhoz kötött hidrogén egy másik ilyen atom nemkötő elektronpárjának közelébe kerül.[1] Sokkal gyengébb a kovalens kötésnél:[2] vízben nagyjából 23 kJ/mol, míg a molekula egyik O–H kötésének felszakításához kb. 490 kell, vagyis hússzor annyi. De nagyon sok van belőle. Ettől folyékony a víz, ez tartja a jég molekuláit laza rácsban, ezért úszik a jég,[3] és ez köti össze a DNS két szálát.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
      "https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_8A%3A_Organic_Chemistry_-_Brief_Course_(Franz)/02%3A_Electronic_Structure_and_Covalent_Bonding/2.11%3A_The_Bonds_in_Water",
@@ -5856,7 +5944,8 @@ window.TOURS=[
   "en": "Conductors and semiconductors",
   "hu": "Vezetők és félvezetők",
   "pre": [
-   "How are the atoms of a crystal arranged?"
+   "How are the atoms of a crystal arranged?",
+   "Shells and subshells: how do we know?"
   ],
   "steps": [
    {

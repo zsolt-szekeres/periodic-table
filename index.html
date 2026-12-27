@@ -414,10 +414,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=9df8557d"></script>
+<script src="data.js?v=ad8ba77e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=526cb9ff"></script>
-<script src="about.js?v=d9ac03cc"></script>
+<script src="hu.js?v=78d4473f"></script>
+<script src="about.js?v=598d6872"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -437,10 +437,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="toursearch.js?v=543a875a"></script>
+<script src="toursearch.js?v=8e875a08"></script>
 <script src="tourmap.js?v=0065c381"></script>
-<script src="tours.js?v=6edfd9f6"></script>
-<script src="tourfigs.js?v=6eed0ef1"></script>
+<script src="tours.js?v=716e4f55"></script>
+<script src="tourfigs.js?v=d59d726f"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -1004,7 +1004,7 @@ const MODES={
   rad:H({t:'Covalent radius, pm',get:e=>e.rad,f:v=>(v-28)/232,lo:'28 helium',hi:'260 francium',note:'Atoms shrink across a period as nuclear charge grows, and swell down a group.',fmt:v=>Math.round(v)}),
   ...Object.fromEntries(['scat','bond','sim','nuc'].map(m=>[m,{key:()=>AN.key(m),tile:e=>AN.tile(m,e),val:e=>AN.val(m,e),dim:e=>AN.dim(m,e)}])),
   mass:{...H({t:'Relative atomic mass',get:e=>parseFloat(String(e.mass).replace('[','')),f:v=>v/300,lo:'1.008 hydrogen',hi:'295 oganesson',get note(){return level>1?'Compared with one twelfth of a carbon-12 atom. It is the average over the natural isotopes, so it is usually not a whole number; for elements with a single natural isotope, such as fluorine or gold, it is the mass of that isotope, close to a whole number. It does not always rise with atomic number: argon is heavier than potassium, tellurium than iodine. In brackets: elements with no standard atomic weight, shown by the mass number of their longest-lived isotope.':'How heavy one atom is. Hydrogen weighs about 1, so gold, at 197, is about 197 times as heavy. In brackets: elements that are all radioactive, shown by their longest-lived isotope.'},fmt:v=>v}),val:e=>dec(e.mass)},
-  mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.05)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?`${dec(.5)}–10`:b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',get note(){return level<2?'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: a gas or liquid, or no reliable value.':'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.'},fmt:v=>dec(v)})),
+  mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.15)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?'1–10':b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',get note(){return level<2?'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: a gas or liquid, or no reliable value.':'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.'},fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
   dens:withAir(twoDens(H({get t(){return level<2?'Density, g/cm³':'Density, g/cm³ (log scale)'},get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',get note(){return level<2?'How many grams one cubic centimetre weighs. Water weighs 1 gram: what has less floats on it, what has more sinks. A split tile shows two forms, such as graphite and diamond. Equal steps on the colour scale mean equal multiples.':'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.'},fmt:v=>v<0.01?tr('gas'):fmt(v,2)}))),
@@ -1653,7 +1653,7 @@ function latWire(e){
 window.addEventListener('resize',()=>latDraw());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>latDraw());
 // grams in a tonne of rock (the same number as parts per million)
-const mohsS=e=>e.s==='C'?`${dec(.5)} (${tr('graphite')}), 10 (${tr('diamond')})`:dec(e.mohs)+(e.z===80?` (${tr('frozen')})`:'');
+const mohsS=e=>e.s==='C'?`1–2 (${tr('graphite')}), 10 (${tr('diamond')})`:dec(e.mohs)+(e.z===80?` (${tr('frozen')})`:'');
 const rockS=g=>g>=1?tr('{0} grams in a tonne of rock',fmt(+g.toPrecision(2),g<10?1:0)):g>=1e-3?tr('{0} milligrams in a tonne of rock',dec(+(g*1000).toPrecision(2))):tr('only traces');
 // what the outer electrons usually do, in the words of the tour on why atoms join
 const outW=e=>e.z===2?'its only shell is full, so it stays alone':e.cat==='g'?'a very stable arrangement, so it hardly reacts':e.z>103?'too few atoms have been made to know its reactions well':'aetplc'.includes(e.cat)?'it tends to give them away':e.z===1?'it usually shares it with another atom':e.grp===14||e.cat==='m'?'it usually shares them with other atoms':'it tends to take or share what is missing to eight';

@@ -1303,5 +1303,46 @@ function qgrid(){
   {note:tr('Every box is one orbital. Rows: the shell n. Columns: the type ℓ, which stops at n − 1. The third number tells the boxes of one group apart; it runs from −ℓ to +ℓ. So the shells have 1, 4, 9 and 16 orbitals.'),
    alt:tr('The orbitals of the first four shells: 1s; 2s and three 2p; 3s, three 3p and five 3d; 4s, three 4p, five 4d and seven 4f.')});
 }
-return{qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- how an electron configuration is written: [symbol, [subshell, electrons] …, noble gas of the core, its electrons]
+let ecs='O',dil='1',ast='s',oxr='Mg';
+const ECF=Object.fromEntries(Object.entries({O:'1s2 2s2 2p4',Na:'1s2 2s2 2p6 3s1',Cl:'1s2 2s2 2p6 3s2 3p5',Fe:'1s2 2s2 2p6 3s2 3p6 3d6 4s2'}).map(([k,v])=>[k,v.split(' ').map(x=>[x.slice(0,2),+x.slice(2)])])),ECN={O:['He',2],Na:['Ne',10],Cl:['Ne',10],Fe:['Ar',18]},UP=n=>[...String(n)].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+function econf(){
+  const L=ECF[ecs],[g,gn]=ECN[ecs],T=L.map(([k,n])=>k+UP(n)),ps=k=>'spdf'.indexOf(k[1]),cap=[2,6,10],X=[62,122,218];let c=0;const core=L.map(([,n])=>(c+=n)<=gn),rows=+L[L.length-1][0][0],Y=r=>8+(r-1)*36,H=Y(rows)+36,sh=`[${g}] `+T.filter((_,i)=>!core[i]).join(' '),Z=L.reduce((a,[,n])=>a+n,0);
+  return out(`viewBox="0 0 354 ${H+58}" aria-hidden="true" focusable="false">${Array.from({length:rows},(_,i)=>`<text x="4" y="${Y(i+1)+20}" class="k">${tr('shell {0}',i+1)}</text>`).join('')}${L.map(([k,n],i)=>{const p=ps(k),x=X[p],y=Y(+k[0]),w=[54,90,130][p];return`<g${core[i]?' opacity=".5"':''}><rect x="${x}" y="${y}" width="${w}" height="30" rx="5" fill="${A.bc[k[1]]}" fill-opacity=".28" stroke="${A.bc[k[1]]}" stroke-width="1.5"/><text x="${x+7}" y="${y+20}" class="k" style="${wt};font-size:13.5px">${T[i]}</text>${Array.from({length:cap[p]},(_,j)=>`<circle cx="${x+w-7-(cap[p]-1-j)*8.6}" cy="${y+15}" r="3.4" fill="${j<n?EA:'none'}" stroke="${j<n?'#0007':'var(--mute)'}"/>`).join('')}</g>`}).join('')}
+  ${ttl(177,H+18,`${ecs}: ${T.join(' ')}`,14)}${ttl(177,H+44,`= ${sh}`,16)}`,
+  {opts:Object.keys(ECF).map(k=>[k,k,'',k===ecs]),set:k=>{ecs=k},
+   note:tr('Each dot is an electron, an empty ring a free place. The pale part is the core, arranged as in {0}: the symbol in brackets stands for it.',`${g} (${gn})`)+(ecs==='Fe'?' '+tr('4s is filled before 3d, but it is written after it.'):''),
+   alt:`${ecs}, ${Z}: ${T.join(' ')} = ${sh}`});
+}
+// the same salt in more and more water: 20 dots, 0.005 mol each
+const DIL={1:.5,2:1,10:5};
+function dilute(){
+  const f=+dil,h=20*f,x0=22,w=130,y1=222,V=DIL[dil],n=v=>A.num(String(v)),cols=f===1?10:f===2?10:4,rows=20/cols;
+  return out(`viewBox="0 0 354 234" aria-hidden="true" focusable="false"><rect x="${x0}" y="${y1-h}" width="${w}" height="${h}" fill="#9fd0f5"/><path d="M${x0-1.5} 10V${y1-8}a10 10 0 0 0 10 10h${w-17}a10 10 0 0 0 10 -10V10" fill="none" stroke="var(--mute)" stroke-width="3"/>
+  ${Array.from({length:20},(_,i)=>{const c=i%cols,r=Math.floor(i/cols),jx=f===10?((i*7)%5-2)*4:0,jy=f===10?((i*3)%5-2)*5:0;return`<circle cx="${f1(x0+(c+.5)*w/cols+jx)}" cy="${f1(y1-h+(r+.5)*h/rows+jy)}" r="3.6" fill="#fff" stroke="#111" stroke-width="1.2"/>`}).join('')}
+  ${sub(256,40,tr('salt'))}${ttl(256,62,n(.1)+' mol',17)}${sub(256,100,tr('volume of the solution'))}${ttl(256,122,n(V)+' dm³',17)}${sub(256,160,tr('concentration'))}${ttl(256,184,n(.1/V)+' mol/dm³',19)}${sub(256,206,`${n(.1)} ÷ ${n(V)}`)}`,
+  {opts:[['1',tr('at the start'),'',f===1],['2',tr('twice the volume'),'',f===2],['10',tr('ten times the volume'),'',f===10]],set:k=>{dil=k},
+   note:tr('The 20 dots stand for the same 0.1 mol of salt in every picture. Water is added, no salt is lost: there is only less of it in each litre.'),
+   alt:`${n(.1)} mol, ${n(V)} dm³: ${n(.1/V)} mol/dm³`});
+}
+// 75 molecules of an acid; the red dot is the H⁺ it can give. 1 in 75 for acetic acid at 0.1 mol/dm³ (1.3%)
+function acidstr(){
+  const s=ast==='s',on=i=>s||i===37;
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${Array.from({length:75},(_,i)=>{const x=16+i%15*22.6,y=16+Math.floor(i/15)*24,g=on(i);return`<circle cx="${f1(x)}" cy="${y}" r="8" fill="${g?'#8bd3a0':'#cfd5dc'}" stroke="${g?'#111':'#0006'}" stroke-width="${g&&!s?2.4:.8}"/>${g?`<text x="${f1(x)}" y="${y+4.5}" text-anchor="middle" style="${wt};font-size:13px;fill:#111">−</text>`:`<circle cx="${f1(x+7)}" cy="${y-6}" r="4.2" fill="#ff6b6b" stroke="#0007" stroke-width=".7"/>`}`}).join('')}
+  ${ttl(177,146,s?'HCl + H₂O → H₃O⁺ + Cl⁻':'CH₃COOH + H₂O ⇌ H₃O⁺ + CH₃COO⁻',14)}${ttl(177,172,`pH ${s?1:A.num('2.9')}`,18)}${sub(177,194,tr(s?'all have given their H⁺ away':'about 1 in 75 has given its H⁺ away'))}`,
+  {opts:[['s',tr('strong: hydrochloric acid'),'',s],['w',tr('weak: acetic acid'),'',!s]],set:k=>{ast=k},
+   note:tr(s?'Grey with a red dot: a molecule that still has its H⁺. Green: one that has given it to water. In a strong acid practically no whole molecule is left. The water is not drawn.':'The same number of molecules in the same volume, 0.1 mol in a litre. H⁺ ions keep going over and coming back; at any moment only about one molecule in 75 is without its own.'),
+   alt:tr(s?'Strong acid: all 75 molecules have given their H⁺ away.':'Weak acid: one molecule of 75 has given its H⁺ away.')});
+}
+// oxidation states before and after a reaction
+const OXC={Mg:['2 Mg + O₂ → 2 MgO',[['Mg',0,2],['O',0,-2]]],C:['C + O₂ → CO₂',[['C',0,4],['O',0,-2]]],Na:['HCl + NaOH → NaCl + H₂O',[['H',1,1],['Cl',-1,-1],['Na',1,1],['O',-2,-2]]]};
+function oxchange(){
+  const[q,L]=OXC[oxr],Y=v=>112-v*17,D=354/L.length,cl=(a,b)=>b>a?'#dc2626':b<a?'#2563eb':'var(--mute)',w=(a,b)=>tr(b>a?'oxidised':b<a?'reduced':'unchanged');
+  return out(`viewBox="0 0 354 224" aria-hidden="true" focusable="false"><defs>${['#dc2626','#2563eb'].map((c,i)=>`<marker id="oxM${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('')}</defs>${ttl(177,16,q,15)}<path d="M8 112H346" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="352" y="107" text-anchor="end" class="k">0</text>
+  ${L.map(([s,a,b],i)=>{const x=D*(i+.5),g=L.length>2?16:34;return`${a!==b?`<path d="M${f1(x-g+13)} ${Y(a)}L${f1(x+g-13)} ${Y(b)+(b>a?12:-12)}" stroke="${cl(a,b)}" stroke-width="3" fill="none" marker-end="url(#oxM${b>a?0:1})"/>`:`<path d="M${f1(x-g+10)} ${Y(a)}H${f1(x+g-10)}" stroke="var(--mute)" stroke-width="3"/>`}${[[x-g,a],[x+g,b]].map(([u,v])=>`<circle cx="${f1(u)}" cy="${Y(v)}" r="14" fill="${ATC[s]||'#d6dbe1'}" stroke="#0007"/><text x="${f1(u)}" y="${Y(v)+4.5}" text-anchor="middle" style="${wt};font-size:12.5px;fill:#111">${ox(v)}</text>`).join('')}${ttl(x,188,s,16)}<text x="${f1(x)}" y="208" text-anchor="middle" class="k" style="${wt};fill:${a===b?'':cl(a,b)}">${w(a,b)}</text>`}).join('')}`,
+  {opts:[['Mg',tr('magnesium burns'),'',oxr==='Mg'],['C',tr('carbon burns'),'',oxr==='C'],['Na',tr('acid and base'),'',oxr==='Na']],set:k=>{oxr=k},
+   note:tr({Mg:'Up means oxidised, down means reduced. Magnesium hands its electrons over: the numbers are also the charges of the ions in MgO.',C:'In CO₂ the electrons are shared, but oxygen pulls harder and they are counted for it. The numbers are bookkeeping, not charges.',Na:'H⁺ only changes its partner. All the numbers stay as they were, so this is not a redox reaction.'}[oxr]),
+   alt:q+': '+L.map(([s,a,b])=>`${s} ${ox(a)} → ${ox(b)}, ${w(a,b)}`).join('; ')});
+}
+return{econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
