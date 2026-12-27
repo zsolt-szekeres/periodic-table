@@ -2795,8 +2795,8 @@ window.TOURS=[
    },
    {
     "h": "#nitrogen&view=ox&level=core",
-    "en": "Must a reaction run to the end? Often it does not. In a closed kiln the carbon dioxide cannot escape, and some of it joins the quicklime again: CaCO₃ ⇌ CaO + CO₂. After a while both directions run equally fast. Nothing seems to happen any more, though both go on. This is equilibrium.[1] In an open kiln the gas escapes, and all of the stone turns into lime. The same is true of ammonia, N₂ + 3 H₂ ⇌ 2 NH₃. Heat drives it back, while cold makes it far too slow. So factories choose a middle way, with a catalyst and high pressure, and take the ammonia out as it forms.",
-    "hu": "Végig kell mennie egy reakciónak? Sokszor nem megy végig. Zárt kemencéből a szén-dioxid nem tud elszökni, és egy része újra egyesül az égetett mésszel: CaCO₃ ⇌ CaO + CO₂. Egy idő után a két irány egyforma gyors lesz. Úgy tűnik, már semmi sem történik, pedig mindkettő zajlik. Ez az egyensúly.[1] Nyitott kemencéből a gáz elszáll, és az összes kőből mész lesz. Ugyanez áll az ammóniára: N₂ + 3 H₂ ⇌ 2 NH₃. A meleg visszafelé hajtja, hidegben viszont túlságosan lassú. A gyárak ezért középutat választanak, katalizátorral és nagy nyomással, és folyamatosan elvezetik a keletkező ammóniát.",
+    "en": "Must a reaction run to the end? Often it does not. In a closed kiln the carbon dioxide cannot escape, and some of it joins the quicklime again: CaCO₃ ⇌ CaO + CO₂. After a while both directions run equally fast. Nothing seems to happen any more, though both go on. This is equilibrium.[1] In an open kiln the gas escapes, and all of the stone turns into lime. The same is true of ammonia, N₂ + 3 H₂ ⇌ 2 NH₃. Heat drives it back, while cold makes it far too slow. So factories choose a middle way, with a catalyst and high pressure, and take the ammonia out as it forms. The tour “How fast, and how far? Rates and equilibrium” goes on from here.",
+    "hu": "Végig kell mennie egy reakciónak? Sokszor nem megy végig. Zárt kemencéből a szén-dioxid nem tud elszökni, és egy része újra egyesül az égetett mésszel: CaCO₃ ⇌ CaO + CO₂. Egy idő után a két irány egyforma gyors lesz. Úgy tűnik, már semmi sem történik, pedig mindkettő zajlik. Ez az egyensúly.[1] Nyitott kemencéből a gáz elszáll, és az összes kőből mész lesz. Ugyanez áll az ammóniára: N₂ + 3 H₂ ⇌ 2 NH₃. A meleg visszafelé hajtja, hidegben viszont túlságosan lassú. A gyárak ezért középutat választanak, katalizátorral és nagy nyomással, és folyamatosan elvezetik a keletkező ammóniát. Innen a „Milyen gyorsan, és meddig? Reakciósebesség és egyensúly” túra folytatja.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
     ]
@@ -2859,6 +2859,265 @@ window.TOURS=[
     "a": {
      "en": "The entropy that the surroundings lose. The same heat counts for less when they are hot, so above roughly 840 °C the gain from the gas that forms is greater.",
      "hu": "Azon az entrópián, amelyet a környezet veszít. Ugyanannyi hő kevesebbet számít, ha a környezet forró, ezért nagyjából 840 °C fölött a keletkező gáz nyeresége nagyobb."
+    }
+   }
+  ]
+ },
+ {
+  "id": "rates",
+  "lv": 2,
+  "th": "Reactions",
+  "en": "How fast, and how far? Rates and equilibrium",
+  "hu": "Milyen gyorsan, és meddig? Reakciósebesség és egyensúly",
+  "pre": [
+   "Why do reactions happen?"
+  ],
+  "steps": [
+   {
+    "h": "#zinc&view=redox&level=core",
+    "en": "Zinc fizzes in hydrochloric acid: Zn + 2 HCl → ZnCl₂ + H₂. How fast is that? Collect the gas and read its volume every ten seconds. The rate of a reaction tells how much is used up or formed in a given time.[1] At first the curve is steep. Then it flattens, because less and less zinc and acid are left to meet, and at the end it is level: the zinc is gone. Change one thing at a time and compare two features of the curve: how steeply it starts, and how high it ends.",
+    "hu": "A cink pezseg a sósavban: Zn + 2 HCl → ZnCl₂ + H₂. Milyen gyors ez? Fogd fel a gázt, és tízmásodpercenként olvasd le a térfogatát. A reakciósebesség azt mondja meg, mennyi anyag fogy el vagy keletkezik adott idő alatt.[1] A görbe eleinte meredek. Aztán ellaposodik, mert egyre kevesebb cink és sav találkozhat, a végén pedig vízszintes: elfogyott a cink. Egyszerre csak egy dolgot változtass, és két dolgot hasonlíts össze: milyen meredeken indul a görbe, és milyen magasra jut.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/12-1-chemical-reaction-rates"
+    ],
+    "fig": "gasrate"
+   },
+   {
+    "h": "#iron&view=look&t=298&level=core",
+    "en": "Molecules can react only where they meet. More of them in the same space means more collisions, so a more concentrated solution usually reacts faster.[1] In a solid only the surface takes part. An iron nail glows in a flame, but fine iron powder burns with sparks: cut into ever smaller pieces, the same mass of iron has ever more surface.[1] That is why a cloud of flour or coal dust can explode, although a sack of flour hardly burns. In both cases the substance is the same. Only the number of meetings per second has changed.",
+    "hu": "A molekulák csak ott reagálhatnak, ahol találkoznak. Ha ugyanakkora helyen több van belőlük, több az ütközés, ezért a töményebb oldat általában gyorsabban reagál.[1] A szilárd anyagnak csak a felülete vesz részt. A vasszög a lángban csak izzik, a finom vaspor viszont szikrázva ég: minél apróbbra darabolod, annál nagyobb ugyanannyi vas felülete.[1] Ezért robbanhat fel a liszt- vagy a szénporfelhő, pedig egy zsák liszt alig ég. Az anyag mindkét esetben ugyanaz. Csak az változott, hány találkozás van másodpercenként.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"
+    ]
+   },
+   {
+    "h": "#carbon&view=cat&level=core",
+    "en": "Why does milk keep for days in the fridge and turn sour quickly on the table? Many reactions run about twice as fast when it is 10 °C warmer.[1] It is not that the molecules meet so much more often: they move less than 2% faster. But most collisions are too weak to get over the hill, the activation energy.[2] Only the fastest molecules can do it, and their number grows steeply with temperature. The figure shows the energies of the molecules in a gas. Heat it and watch the coloured part, to the right of the hill.",
+    "hu": "Miért áll el a tej napokig a hűtőben, és miért savanyodik meg gyorsan az asztalon? Sok reakció nagyjából kétszer olyan gyors, ha 10 °C-kal melegebb van.[1] Nem azért, mert a molekulák ennyivel többször találkoznának: 2%-kal sem mozognak gyorsabban. Csakhogy a legtöbb ütközés túl gyenge ahhoz, hogy átjusson a dombon, vagyis az aktiválási energián.[2] Erre csak a leggyorsabb molekulák képesek, és az ő számuk meredeken nő a hőmérséklettel. Az ábra egy gáz molekuláinak energiáját mutatja. Melegítsd fel, és figyeld a színes részt a dombtól jobbra.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates",
+     "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+    ],
+    "fig": "boltz"
+   },
+   {
+    "h": "#platinum&view=ox&level=core",
+    "en": "A catalyst makes a reaction faster and is not used up. It opens another path, with a lower hill.[1] Hydrogen peroxide falls apart into water and oxygen, but so slowly that you hardly notice. A pinch of manganese(IV) oxide makes it foam up at once, and so does a piece of liver, because an enzyme in it does the same work.[2] Enzymes are the catalysts of living things. In the exhaust of a car, platinum and rhodium turn carbon monoxide and nitrogen oxide into carbon dioxide and nitrogen.[1] At the end the catalyst is still there, ready for the next molecules.",
+    "hu": "A katalizátor felgyorsít egy reakciót, és közben nem fogy el. Másik utat nyit, alacsonyabb dombbal.[1] A hidrogén-peroxid vízre és oxigénre bomlik, de olyan lassan, hogy alig vesszük észre. Egy csipet mangán(IV)-oxidtól azonnal felhabzik, és egy darab májtól is, mert abban egy enzim ugyanezt a munkát végzi.[2] Az enzimek az élőlények katalizátorai. Az autó kipufogójában a platina és a ródium a szén-monoxidból és a nitrogén-monoxidból szén-dioxidot és nitrogént csinál.[1] A végén a katalizátor még mindig megvan, készen a következő molekulákra.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis",
+     "https://edu.rsc.org/resources/hydrogen-peroxide-decomposition/831.article"
+    ]
+   },
+   {
+    "h": "#iodine&view=look&t=716&level=core",
+    "en": "So much for how fast. Now: how far? In the 1890s Max Bodenstein sealed hydrogen iodide in glass bulbs and heated them until nothing changed any more. At 443 °C 22% of it had fallen apart into hydrogen and iodine, and 78% was left.[1] Hydrogen and iodine heated together also come to the same mixture, from the other side.[2] Neither run goes to the end. Both reactions, 2 HI → H₂ + I₂ and back, go on all the time, but equally fast: this is equilibrium. We write H₂ + I₂ ⇌ 2 HI. Start from either side.",
+    "hu": "Ennyit arról, hogy milyen gyorsan. De meddig? Az 1890-es években Max Bodenstein hidrogén-jodidot zárt üveggömbökbe, és addig hevítette, amíg már semmi sem változott. 443 °C-on 22%-a esett szét hidrogénre és jódra, 78% megmaradt.[1] A hidrogén és a jód együtt hevítve is ugyanehhez a keverékhez jut el, a másik oldalról.[2] Egyik sem megy végig. Mindkét reakció, a 2 HI → H₂ + I₂ és a visszafelé vezető is, folyton zajlik, de egyforma gyorsan: ez az egyensúly. Így írjuk: H₂ + I₂ ⇌ 2 HI. Indulj bármelyik oldalról.",
+    "src": [
+     "https://web.lemoyne.edu/GIUNTA/classicalcs/bodeneq.html",
+     "https://www2.chem.wisc.edu/deptfiles/genchem/sstutorial/Text13/Tx134/tx134.html"
+    ],
+    "fig": "hieq"
+   },
+   {
+    "h": "#hydrogen&view=bond&with=iodine&level=core",
+    "en": "One number tells how far a reaction goes, the equilibrium constant K. Multiply the concentrations of the products, divide by those of the starting substances, and raise each to the power of its number in the equation:[1] here K = [HI]² ÷ ([H₂] × [I₂]). Square brackets mean concentration. With 78 HI, 11 H₂ and 11 I₂, K = 78² ÷ (11 × 11) ≈ 50. However much of each you start with, at 443 °C the mixture ends at this value. A large K means mostly products, a small one mostly starting substances. Of acetic acid in water only a little reacts: its K is about 0.00002.[2]",
+    "hu": "Egyetlen szám megmondja, meddig jut egy reakció: ez a K egyensúlyi állandó. Szorozd össze a termékek koncentrációját, oszd el a kiindulási anyagokéval, és mindegyiket emeld arra a hatványra, amennyi az együtthatója az egyenletben:[1] itt K = [HI]² ÷ ([H₂] × [I₂]). A szögletes zárójel koncentrációt jelent. Ha 78 HI, 11 H₂ és 11 I₂ van, K = 78² ÷ (11 × 11) ≈ 50. Bármennyiből is indulsz, 443 °C-on a keverék ehhez az értékhez jut. Ha K nagy, főleg termék van, ha kicsi, főleg kiindulási anyag. Az ecetsavnak vízben csak kis része reagál: a K értéke kb. 0,00002.[2]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+     "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=ox&level=core",
+    "en": "An equilibrium can be moved. Disturb it, and it shifts so as to weaken the disturbance: this is Le Chatelier’s principle.[1] Brown nitrogen dioxide pairs up into colourless N₂O₄ and gives off heat: 2 NO₂ ⇌ N₂O₄. Heat it, and the side that takes up heat grows: the gas turns darker.[2] Squeeze it, and after a moment it gets paler, because the side with fewer molecules needs less room.[3] Add a starting substance or take a product away, and the reaction goes further. Only temperature changes K itself. A catalyst shifts nothing: equilibrium just comes sooner.[1] (Nitrogen dioxide is poisonous.)",
+    "hu": "Az egyensúly eltolható. Ha megzavarod, úgy mozdul el, hogy a zavart gyengítse: ez a Le Chatelier-elv.[1] A barna nitrogén-dioxid molekulái színtelen N₂O₄-dá állnak párba, és közben hőt adnak le: 2 NO₂ ⇌ N₂O₄. Ha melegíted, az az oldal nő, amelyik hőt vesz fel: a gáz sötétebb lesz.[2] Ha összenyomod, egy pillanat múlva kivilágosodik, mert a kevesebb molekulából álló oldalnak kisebb hely kell.[3] Ha kiindulási anyagot adsz hozzá, vagy terméket veszel el, a reakció tovább megy. Magát a K-t csak a hőmérséklet változtatja meg. A katalizátor semmit sem tol el: az egyensúly csak hamarabb áll be.[1] (A nitrogén-dioxid mérgező.)",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+     "https://chemed.chem.purdue.edu/demos/demosheets/21.1.html",
+     "https://edu.rsc.org/experiments/1739.article"
+    ],
+    "fig": "no2eq"
+   },
+   {
+    "h": "#nitrogen&view=bond&with=hydrogen&level=core",
+    "en": "Now both questions meet in one factory. N₂ + 3 H₂ ⇌ 2 NH₃ gives off heat, so cold favours ammonia, but in the cold the reaction hardly moves. Four molecules turn into two, so high pressure helps. The answer is a compromise: 400–450 °C, about 200 atmospheres and iron as a catalyst. Even so, only about 15% turns into ammonia on each pass; the ammonia is cooled out and the rest goes round again.[1] When you meet a reaction, ask both questions: how high is the hill, and where does it come to rest? The one tells how fast, the other how far.",
+    "hu": "Most egyetlen gyárban találkozik a két kérdés. Az N₂ + 3 H₂ ⇌ 2 NH₃ reakció hőt ad le, ezért a hideg kedvez az ammóniának, hidegben viszont alig halad. Négy molekulából kettő lesz, ezért segít a nagy nyomás. A válasz kompromisszum: 400–450 °C, kb. 200 atmoszféra, és vas a katalizátor. Még így is csak nagyjából 15% alakul ammóniává egy-egy körben; az ammóniát lehűtve kivonják, a többi újra körbemegy.[1] Ha egy reakcióval találkozol, tedd fel mindkét kérdést: milyen magas a domb, és hol áll meg a folyamat? Az egyik azt mondja meg, milyen gyors, a másik azt, meddig jut.",
+    "src": [
+     "https://www.chemguide.co.uk/physical/equilibria/haber.html"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "The same mass of zinc reacts once as a lump and once as a powder, with plenty of acid. What is the same and what differs?",
+     "hu": "Ugyanannyi cink egyszer egy darabban, egyszer porként reagál, bőséges savval. Mi ugyanaz, és mi más?"
+    },
+    "a": {
+     "en": "The powder starts faster, because it has more surface. In the end both give the same amount of hydrogen, because there is as much zinc in both.",
+     "hu": "A por gyorsabban indul, mert nagyobb a felülete. A végén mindkettő ugyanannyi hidrogént ad, mert ugyanannyi a cink."
+    }
+   },
+   {
+    "q": {
+     "en": "At equilibrium the amounts no longer change. Has the reaction stopped?",
+     "hu": "Egyensúlyban a mennyiségek már nem változnak. Megállt a reakció?"
+    },
+    "a": {
+     "en": "No. Both directions go on, equally fast, so nothing changes to the eye.",
+     "hu": "Nem. Mindkét irány zajlik, egyforma gyorsan, ezért szemre semmi sem változik."
+    }
+   },
+   {
+    "q": {
+     "en": "Can a catalyst raise the yield at equilibrium?",
+     "hu": "Növelheti-e a katalizátor az egyensúlyban elérhető termék mennyiségét?"
+    },
+    "a": {
+     "en": "No. It speeds up both directions alike, so equilibrium comes sooner, but it stays where it was.",
+     "hu": "Nem. Mindkét irányt egyformán gyorsítja, így az egyensúly hamarabb beáll, de ott marad, ahol volt."
+    }
+   },
+   {
+    "q": {
+     "en": "You open a bottle of mineral water and it fizzes. Which way does CO₂(gas) ⇌ CO₂(dissolved) shift, and why?",
+     "hu": "Kinyitsz egy üveg szénsavas vizet, és pezsegni kezd. Merre tolódik el a CO₂(gáz) ⇌ CO₂(oldott) egyensúly, és miért?"
+    },
+    "a": {
+     "en": "To the left. The pressure of the gas falls, and dissolved gas comes out to make up for a part of it.",
+     "hu": "Balra. A gáz nyomása csökken, és az oldott gáz kilép, hogy ennek egy részét pótolja."
+    }
+   },
+   {
+    "q": {
+     "en": "H₂ + I₂ ⇌ 2 HI: does squeezing the gas shift this equilibrium?",
+     "hu": "H₂ + I₂ ⇌ 2 HI: eltolja-e ezt az egyensúlyt, ha összenyomjuk a gázt?"
+    },
+    "a": {
+     "en": "No. There are two molecules on each side, so neither side needs less room.",
+     "hu": "Nem. Mindkét oldalon két molekula van, így egyik oldalnak sem kell kisebb hely."
+    }
+   }
+  ]
+ },
+ {
+  "id": "electrolysis",
+  "lv": 2,
+  "th": "Reactions",
+  "en": "Electrolysis: when the current does the chemistry",
+  "hu": "Elektrolízis: amikor az áram végzi a kémiát",
+  "pre": [
+   "Redox potentials and the galvanic cell"
+  ],
+  "steps": [
+   {
+    "h": "#sodium&view=redox&level=core",
+    "en": "In a galvanic cell a reaction that runs by itself drives a current. Can it be done the other way round? Yes: a current can drive a reaction that would not run by itself. This is electrolysis.[1] The power supply works like a pump for electrons. It pulls them out of one electrode and pushes them into the other. The names stay as they were: at the anode something is always oxidised, at the cathode reduced. Only the signs change places. Here the anode is joined to the positive pole and the cathode to the negative.[1]",
+    "hu": "A galvánelemben egy magától végbemenő reakció áramot hajt. Megy ez fordítva is? Igen: az áram olyan reakciót is végbevihet, amely magától nem menne. Ez az elektrolízis.[1] Az áramforrás úgy működik, mint egy elektronpumpa: az egyik elektródból kiszívja az elektronokat, a másikba belenyomja. Az elnevezések maradnak: az anódon mindig oxidálódik valami, a katódon redukálódik. Csak az előjelek cserélnek helyet. Itt az anód a pozitív pólushoz kapcsolódik, a katód a negatívhoz.[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ]
+   },
+   {
+    "h": "#sodium&view=ion&charge=1&level=core",
+    "en": "Solid salt does not conduct, because its ions are held in place. Melt it, at about 800 °C, and they can move. Dip in two electrodes: the positive Na⁺ ions move to the cathode, take up an electron each and become liquid sodium. The negative Cl⁻ ions move to the anode, give an electron each and leave as chlorine gas: 2 NaCl → 2 Na + Cl₂. This is how sodium is made.[1] The two products must be kept apart, or they would turn back into salt at once. Choose the melt first, then the other two cells; we shall come to them.",
+    "hu": "A szilárd só nem vezet, mert az ionjai a helyükhöz vannak kötve. Olvaszd meg nagyjából 800 °C-on, és mozogni tudnak. Meríts bele két elektródot: a pozitív Na⁺-ionok a katódhoz mennek, felvesznek egy-egy elektront, és folyékony nátrium lesz belőlük. A negatív Cl⁻-ionok az anódhoz mennek, leadnak egy-egy elektront, és klórgázként távoznak: 2 NaCl → 2 Na + Cl₂. Így gyártják a nátriumot.[1] A két terméket távol kell tartani egymástól, különben azonnal sóvá alakulnának vissza. Előbb az olvadékot válaszd, aztán a másik két cellát; ezekre még visszatérünk.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ],
+    "fig": "ecell"
+   },
+   {
+    "h": "#hydrogen&view=redox&level=core",
+    "en": "Water can be split too: 2 H₂O → 2 H₂ + O₂. Pure water hardly conducts, so a little sulfuric acid is added; it is not used up. Hydrogen bubbles up at the cathode, oxygen at the anode, and there is twice as much hydrogen by volume.[1] The gases show the formula of water. Splitting it takes at least 1.23 V.[1] You know this number: it is the difference between the potentials of oxygen, +1.23 V, and of hydrogen, 0 V. In practice more is needed, because the gases form slowly on the electrodes.",
+    "hu": "A víz is felbontható: 2 H₂O → 2 H₂ + O₂. A tiszta víz alig vezet, ezért egy kevés kénsavat adnak hozzá; ez nem fogy el. A katódon hidrogén buborékol, az anódon oxigén, és a hidrogén térfogata kétszer akkora.[1] A gázok a víz képletét mutatják meg. A bontáshoz legalább 1,23 V kell.[1] Ez a szám az oxigén (+1,23 V) és a hidrogén (0 V) potenciáljának különbsége. A gyakorlatban több kell, mert a gázok lassan képződnek az elektródokon.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ]
+   },
+   {
+    "h": "#chlorine&view=redox&level=core",
+    "en": "What if salt is dissolved instead of melted? Now water competes with the ions. At the cathode water wins: sodium holds on to its loss far too firmly (−2.71 V), so hydrogen forms, and OH⁻ is left. At the anode chlorine comes off, although by the numbers alone oxygen should win: +1.23 V against +1.36 V. Oxygen forms very slowly there.[1] So brine gives three things at once: chlorine, hydrogen and sodium hydroxide. Industry makes them this way, for water treatment, plastics and soap. Remember: the potential tells what is easier, not what is faster.",
+    "hu": "Mi történik, ha a sót nem megolvasztjuk, hanem feloldjuk? Most a víz versenyez az ionokkal. A katódon a víz nyer: a Na⁺ túl nehezen vesz fel elektront (−2,71 V), ezért hidrogén keletkezik, és OH⁻ marad vissza. Az anódon klór fejlődik, pedig pusztán a számok szerint az oxigénnek kellene nyernie: +1,23 V áll szemben +1,36 V-tal. Csakhogy az oxigén ott nagyon lassan képződik.[1] A sós víz tehát három dolgot ad egyszerre: klórt, hidrogént és nátrium-hidroxidot. Az ipar így állítja elő őket, vízkezeléshez, műanyaghoz, szappanhoz. Jegyezd meg: a potenciál azt mondja meg, mi könnyebb, nem azt, hogy mi gyorsabb.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ]
+   },
+   {
+    "h": "#silver&view=redox&level=core",
+    "en": "How much metal does a current bring out? Count the electrons. One mole of electrons carries 96 485 coulombs, and one ampere is one coulomb per second.[1] So 10 A for an hour is 36 000 C, or 0.373 mol of electrons. An Ag⁺ ion needs one electron: 0.373 mol of silver, 40 grams. A Cu²⁺ ion needs two, an Al³⁺ ion three. The same current therefore brings out half as many moles of copper and a third as many of aluminium. Michael Faraday found this law in the 1830s, long before anyone knew of electrons.",
+    "hu": "Mennyi fémet választ ki egy áram? Számold meg az elektronokat. Egy mól elektron töltése 96 485 coulomb, egy amper pedig másodpercenként egy coulomb.[1] 10 A tehát egy óra alatt 36 000 C, vagyis 0,373 mol elektron. Az Ag⁺-ionnak egy elektron kell: ez 0,373 mol, 40 gramm ezüst. A Cu²⁺-ionnak kettő, az Al³⁺-ionnak három. Ugyanaz az áram ezért rézből feleannyi, alumíniumból harmadannyi mólt választ ki. Michael Faraday az 1830-as években találta meg ezt a törvényt, jóval azelőtt, hogy bárki tudott volna az elektronokról.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ],
+    "fig": "coulomb"
+   },
+   {
+    "h": "#aluminium&view=redox&level=core",
+    "en": "Aluminium holds its oxygen so firmly that carbon does not free it at any practical temperature. From a solution in water it cannot be won either, because hydrogen would come off instead. So aluminium oxide is dissolved in a melt, cryolite, and electrolysed there.[1] The metal collects as a liquid at the cathode. The oxygen burns the carbon anodes away, and carbon dioxide leaves. Three electrons for each light atom: that is why aluminium needs so much electricity, and why smelters are often built near cheap power. Melting old cans takes about 95% less energy.[1]",
+    "hu": "Az alumínium olyan erősen köti az oxigént, hogy szénnel a gyakorlatban elérhető hőmérsékleten nem szabadítható ki. Vizes oldatból sem nyerhető ki, mert helyette hidrogén fejlődne. Ezért az alumínium-oxidot egy olvadékban, kriolitban oldják fel, és ott elektrolizálják.[1] A fém folyékonyan gyűlik össze a katódon. Az oxigén elégeti a szénanódokat, és szén-dioxid távozik. Egy-egy könnyű atomhoz három elektron kell: ezért igényel az alumínium annyi áramot, és ezért épülnek a kohók gyakran olcsó áram közelébe. A régi dobozok beolvasztása kb. 95%-kal kevesebb energiát kíván.[1]",
+    "src": [
+     "https://periodic-table.rsc.org/element/13/aluminium"
+    ]
+   },
+   {
+    "h": "#copper&view=cond&level=core",
+    "en": "Copper for wires has to be very pure, because foreign atoms get in the way of the electrons. Current does the cleaning. A slab of raw copper, about 99% pure, is the anode; it dissolves as Cu²⁺, and the ions settle on the cathode as pure copper. Metals that oxidise more easily than copper stay in the solution. Silver and gold do not dissolve at all: they fall to the bottom as a sludge, from which they are won.[1] In the same way a spoon hung up as the cathode gets a thin coat of silver: this is electroplating.[2]",
+    "hu": "A vezetékekhez nagyon tiszta réz kell, mert az idegen atomok útban vannak az elektronoknak. A tisztítást az áram végzi. A nyers, kb. 99%-os réztömb az anód; Cu²⁺-ként feloldódik, és az ionok tiszta rézként kiválnak a katódon. A réznél könnyebben oxidálódó fémek az oldatban maradnak. Az ezüst és az arany nem is oldódik fel: iszapként a cella aljára hullik, és onnan kinyerik.[1] Ugyanígy kap vékony ezüstbevonatot a kanál, ha katódként lógatják be: ez a galvanizálás.[2]",
+    "src": [
+     "https://core.ac.uk/download/429667775.pdf",
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ]
+   },
+   {
+    "h": "#lithium&view=redox&level=core",
+    "en": "You do electrolysis every evening. While your phone runs, its battery is a galvanic cell. On the charger the current drives the reaction back.[1] The same idea could store the power of sunny and windy days: split water, keep the hydrogen and use it later. Every step loses some energy, so it pays only where a battery will not do. Put the two cells side by side. In the galvanic cell the reaction pays with its energy and electrons flow; in electrolysis we pay, and get substances that would never form by themselves: sodium, aluminium, fluorine.",
+    "hu": "Minden este elektrolizálsz. Amíg a telefonod működik, az akkumulátora galvánelem. A töltőn az áram visszafelé hajtja a reakciót.[1] Ugyanez az ötlet eltárolhatná a napos és szeles napok áramát: bontsuk a vizet, tegyük el a hidrogént, és használjuk fel később. Minden lépésben elvész valamennyi energia, ezért csak ott éri meg, ahol az akkumulátor nem elég. Tedd egymás mellé a két cellát. A galvánelemben a reakció fizet az energiájával, és elektronok áramlanak; az elektrolízisben mi fizetünk, és olyan anyagokat kapunk, amelyek maguktól nem jönnének létre: nátriumot, alumíniumot, fluort.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Where is sodium formed when molten salt is electrolysed, and is that oxidation or reduction?",
+     "hu": "Hol keletkezik a nátrium az olvadt só elektrolízisekor, és oxidáció vagy redukció ez?"
+    },
+    "a": {
+     "en": "At the cathode. Na⁺ takes up an electron there: reduction.",
+     "hu": "A katódon. A Na⁺ ott elektront vesz fel: ez redukció."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does electrolysis of salt water give no sodium?",
+     "hu": "Miért nem ad nátriumot a sós víz elektrolízise?"
+    },
+    "a": {
+     "en": "Water takes up electrons far more easily than Na⁺, so hydrogen forms at the cathode instead.",
+     "hu": "A víz sokkal könnyebben vesz fel elektront, mint a Na⁺, ezért a katódon helyette hidrogén keletkezik."
+    }
+   },
+   {
+    "q": {
+     "en": "10 A flow for an hour, 0.373 mol of electrons. How many grams of copper (63.5 g/mol) settle from Cu²⁺?",
+     "hu": "Egy órán át 10 A folyik, ez 0,373 mol elektron. Hány gramm réz (63,5 g/mol) válik ki Cu²⁺-ból?"
+    },
+    "a": {
+     "en": "Each ion needs two electrons: 0.373 ÷ 2 = 0.187 mol, about 11.9 g.",
+     "hu": "Minden ionhoz két elektron kell: 0,373 ÷ 2 = 0,187 mol, kb. 11,9 g."
+    }
+   },
+   {
+    "q": {
+     "en": "In a galvanic cell the anode is negative, in electrolysis positive. What do the two anodes have in common?",
+     "hu": "A galvánelemben az anód negatív, az elektrolízisben pozitív. Mi a közös a két anódban?"
+    },
+    "a": {
+     "en": "At both something is oxidised and gives electrons to the electrode.",
+     "hu": "Mindkettőn oxidálódik valami, és elektronokat ad át az elektródnak."
     }
    }
   ]
@@ -5939,6 +6198,136 @@ window.TOURS=[
   ]
  },
  {
+  "id": "mos",
+  "lv": 3,
+  "en": "Molecular orbitals: electrons of the whole molecule",
+  "hu": "Molekulapályák: az egész molekula elektronjai",
+  "pre": [
+   "Chemical bonds",
+   "Orbitals: the quantum atom"
+  ],
+  "steps": [
+   {
+    "h": "#oxygen&view=mag&t=298&level=higher",
+    "en": "Pour liquid oxygen between the poles of a strong magnet, and it stays hanging there. So its molecules must have unpaired electrons.[1] But draw the Lewis formula, O=O, and every electron stands in a pair. One of the most familiar molecules does not fit the most familiar picture. The way out is to stop placing electrons between two atoms or on one of them. In a molecule, too, electrons are waves, and a wave may spread over the whole of it. Such an orbital is called a molecular orbital. Let us build some, starting with the simplest molecule.",
+    "hu": "Önts folyékony oxigént egy erős mágnes pólusai közé, és ott marad lógva. A molekuláiban tehát párosítatlan elektronoknak kell lenniük.[1] De ha felrajzolod az O=O Lewis-képletet, minden elektron párban áll. Az egyik legismertebb molekula nem fér bele a legismertebb képbe. A kiút: ne tegyük az elektronokat két atom közé vagy valamelyik atomra. Az elektronok a molekulában is hullámok, és egy hullám az egész molekulára kiterjedhet. Az ilyen pálya neve molekulapálya. Építsünk néhányat, a legegyszerűbb molekulával kezdve.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=blk&orbital=1s&level=higher",
+    "en": "Bring two hydrogen atoms together, and their 1s waves overlap. Waves can do this in two ways. If they have the same sign, they add up: the electron is found more often between the nuclei, and there it attracts both. This orbital lies lower than the 1s of the single atoms, and it is called bonding. If the signs are opposite, the waves cancel in the middle: there is a node, and the nuclei are poorly shielded from each other. This orbital lies higher, and it is called antibonding, marked with a star.[1] Two atomic orbitals always give two molecular ones.",
+    "hu": "Hozz közel egymáshoz két hidrogénatomot, és az 1s hullámaik átfednek. Ez kétféleképpen történhet. Ha az előjelük azonos, összeadódnak: az elektron gyakrabban van a két mag között, és ott mindkettőt vonzza. Ez a pálya mélyebben van, mint a különálló atomok 1s pályája, és kötő pályának hívjuk. Ha az előjelek ellentétesek, a hullámok középen kioltják egymást: ott csomófelület van, és a magokat alig árnyékolja valami egymástól. Ez a pálya magasabban van, a neve lazító pálya, a jele csillag.[1] Két atompályából mindig két molekulapálya lesz.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ],
+    "fig": "moh2"
+   },
+   {
+    "h": "#helium&view=spin&level=higher",
+    "en": "Fill these orbitals as in an atom: from below, two electrons in each, and Hund’s rule for equal levels. Then count. Bond order = (bonding − antibonding electrons) ÷ 2.[1] In H₂ both electrons are in the bonding orbital: (2 − 0) ÷ 2 = 1, a single bond. Helium would bring four: two bonding, two antibonding, (2 − 2) ÷ 2 = 0. The one pair undoes what the other gains, and He₂ does not form a bond.[1] Lewis would say: helium has a full shell. Molecular orbitals tell why a full shell brings nothing.",
+    "hu": "Töltsd fel ezeket a pályákat úgy, mint az atomban: alulról fölfelé, mindegyikre két elektront, egyforma szinteknél a Hund-szabály szerint. Aztán számolj. Kötésrend = (kötő − lazító elektronok) ÷ 2.[1] A H₂-ben mindkét elektron a kötő pályán van: (2 − 0) ÷ 2 = 1, ez egyszeres kötés. A hélium négyet hozna: kettő kötő, kettő lazító, (2 − 2) ÷ 2 = 0. Az egyik pár elrontja, amit a másik nyer, így a He₂-ben nem jön létre kötés.[1] Lewis azt mondaná: a hélium héja teli. A molekulapályák azt is megmondják, miért nem hoz semmit a teli héj.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=blk&orbital=2p&level=higher",
+    "en": "The p orbitals have a direction, so they can meet in two ways. One pair points along the line of the atoms and overlaps head-on: this gives a σ orbital, with its electrons on the axis between the nuclei. The other two pairs stand side by side and overlap above and below that line: these are π orbitals, two of them with equal energy.[1] Each kind has a bonding and an antibonding version, σ and σ*, π and π*. A single bond is usually a σ bond; a double or triple bond adds one or two π bonds.",
+    "hu": "A p-pályáknak irányuk van, ezért kétféleképpen találkozhatnak. Az egyik pár az atomokat összekötő egyenesen fekszik, és szemből fed át: ebből σ-pálya lesz, az elektronjai a két mag közötti tengely körül vannak. A másik két pár egymás mellett áll, és az egyenes fölött és alatt fed át: ezek a π-pályák, kettő van belőlük, azonos energiával.[1] Mindegyiknek van kötő és lazító változata: σ és σ*, π és π*. Az egyszeres kötés általában σ-kötés; a kettős és a hármas kötésben egy, illetve két π-kötés is van.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ],
+    "fig": "mopi"
+   },
+   {
+    "h": "#oxygen&view=spin&level=higher",
+    "en": "Now fill in the electrons of the second period. In N₂ all the bonding orbitals are full and the antibonding p orbitals empty: bond order 3. O₂ has two electrons more. They must go into π*, and there two places of equal energy are waiting. By Hund’s rule each takes one, with parallel spins. There they are, the two unpaired electrons, and the bond order is 2, just as in O=O.[1] F₂ fills π* and falls to 1. Step through the molecules. (Up to nitrogen σ lies above π, because the 2s and 2p orbitals mix; from oxygen on it lies below.)[1]",
+    "hu": "Most töltsük be a második periódus elektronjait. Az N₂-ben minden kötő pálya teli, a lazító p-pályák üresek: a kötésrend 3. Az O₂-ben kettővel több elektron van. Ezek csak a π*-ra kerülhetnek, ahol két azonos energiájú hely várja őket. A Hund-szabály szerint egy-egy elektron jut mindegyikre, párhuzamos spinnel. Itt van tehát a két párosítatlan elektron, a kötésrend pedig 2, éppen úgy, mint az O=O-ban.[1] Az F₂-ben a π* megtelik, és a kötésrend 1-re csökken. Lépkedj végig a molekulákon. (A nitrogénig a σ a π fölött van, mert a 2s- és a 2p-pályák keverednek; az oxigéntől kezdve alatta.)[1]",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ],
+    "fig": "modiag"
+   },
+   {
+    "h": "#oxygen&view=ox&level=higher",
+    "en": "The picture makes a daring claim: take an electron away from O₂, and the bond should become stronger, because the electron comes from an antibonding orbital. Measurements agree. In O₂⁺, with bond order 2½, the atoms are 112 pm apart; in O₂ 121; in the superoxide ion O₂⁻ (1½) 128; and in the peroxide ion O₂²⁻ (1) 149 pm.[1] Each electron in π* pushes the atoms further apart. You have met these ions: burning potassium forms the superoxide KO₂, and sodium the peroxide Na₂O₂. In N₂ it is the other way round: there an electron taken away is a bonding one, and N₂⁺ is held more weakly.",
+    "hu": "A kép merész állítást tesz: ha egy elektront elveszünk az O₂-től, a kötésnek erősödnie kell, mert az elektron lazító pályáról távozik. A mérések ezt igazolják. Az O₂⁺-ban, ahol a kötésrend 2½, az atomok 112 pm-re vannak egymástól; az O₂-ben 121-re; a szuperoxidionban, O₂⁻ (1½), 128-ra; a peroxidionban, O₂²⁻ (1), 149 pm-re.[1] Minden π*-ra kerülő elektron távolabb tolja egymástól az atomokat. Ezekkel az ionokkal már találkozhattál: a kálium égésekor a KO₂ szuperoxid, a nátriuméban a Na₂O₂ peroxid keletkezik. Az N₂-nél fordítva van: ott kötő elektront veszünk el, és az N₂⁺ kötése gyengébb.",
+    "src": [
+     "https://antoine.frostburg.edu/chem/senese/101/bonds/faq/print-oxygen-mo-and-bond-length.shtml"
+    ]
+   },
+   {
+    "h": "#carbon&view=bond&with=oxygen&level=higher",
+    "en": "If the two atoms differ, their orbitals start from different heights. Those of the more electronegative atom lie lower, and the bonding orbital resembles them more: its electrons spend more time there.[1] This is the polar bond, seen from inside. Carbon monoxide has ten outer electrons, exactly as many as N₂, and also a triple bond. But its highest filled orbital sits mainly on the carbon, so CO holds on to metals with its carbon end.[2] That is how it blocks the iron of haemoglobin. The empty π* orbitals can take back electrons from the metal; the expert tour on complexes comes back to this.",
+    "hu": "Ha a két atom különbözik, a pályáik más-más magasságból indulnak. Az elektronegatívabb atoméi mélyebben vannak, és a kötő pálya ezekhez hasonlít jobban: az elektronjai több időt töltenek ott.[1] Ez a poláris kötés, belülről nézve. A szén-monoxidnak tíz külső elektronja van, pontosan annyi, mint az N₂-nek, és szintén hármas kötése. A legmagasabb betöltött pályája azonban főleg a szénen ül, ezért a CO a szén felőli végével kapcsolódik a fémekhez.[2] Így foglalja el a hemoglobin vasát. Az üres π*-pályák elektront vehetnek vissza a fémtől; erre a profi szintű „Komplexek” túra tér vissza.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/03%3A_Covalent_Bonding_Models_and_Molecular_Orbital_Theory/3.04%3A_Molecular_Orbital_Theory/3.4.08%3A_Molecular_Orbitals_of_Heteronuclear_Diatomic_Molecules",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_(LibreTexts)/13%3A_Organometallic_Chemistry/13.04%3A_Survey_of_Organometallic_Ligands/13.4.01%3A_Carbon_Monoxide_(Carbonyl_Complexes)"
+    ]
+   },
+   {
+    "h": "#iodine&view=look&t=298&level=higher",
+    "en": "Light can lift an electron from the highest filled molecular orbital to the lowest empty one. In the halogens this gap shrinks down the group: F₂ > Cl₂ > Br₂ > I₂.[1] Fluorine absorbs violet and looks pale yellow; iodine vapour absorbs in the yellow and green and looks violet. In H₂ or N₂ the gap is far too wide for visible light, and the gases are colourless. The same gap tells much about reactions: a molecule gives electrons from its highest filled orbital and takes them into its lowest empty one.",
+    "hu": "A fény a legmagasabb betöltött molekulapályáról a legalacsonyabb üresre emelhet egy elektront. A halogéneknél ez a rés a csoportban lefelé szűkül: F₂ > Cl₂ > Br₂ > I₂.[1] A fluor az ibolyát nyeli el, és halványsárgának látszik; a jódgőz a sárgát és a zöldet, ezért ibolyaszínű. A H₂-ben vagy az N₂-ben a rés túl széles a látható fényhez, ezek a gázok színtelenek. Ugyanez a rés a reakciókról is sokat elárul: a molekula a legmagasabb betöltött pályájáról ad elektront, és a legalacsonyabb üresre vesz fel.",
+    "src": [
+     "https://chem.libretexts.org/Courses/Westminster_College/CHE_180_-_Inorganic_Chemistry/14%3A_Chapter_14_-_p-Block_Elements/14.5%3A_Group_17/Physical_Properties_of_the_Halogens"
+    ]
+   },
+   {
+    "h": "#lithium&view=cond&level=higher",
+    "en": "What if not two atoms meet but a crystal full of them? Two orbitals give two levels, a hundred give a hundred, and in a piece of metal they lie so close that they merge into a band. Bands are molecular orbitals of a whole crystal:[1] the tour on conductors builds on them. Does this make Lewis’s dashes wrong? No. For most molecules they give the right number of bonds in seconds. Molecular orbitals are a finer model, for the cases where the dashes fail: magnetism, colour, bonds of order 2½. A model is not true or false, but good enough for a question or not.",
+    "hu": "Mi van, ha nem két atom találkozik, hanem egy kristálynyi? Két pályából két szint lesz, százból száz, egy darab fémben pedig olyan sűrűn vannak, hogy sávvá olvadnak össze. A sávok az egész kristály molekulapályái:[1] ezekre épül a vezetőkről szóló túra. Rosszak akkor Lewis vonalkái? Nem. A legtöbb molekulánál másodpercek alatt megadják a kötések helyes számát. A molekulapálya finomabb modell azokra az esetekre, ahol a vonalkák csődöt mondanak: mágnesség, szín, 2½-es kötésrend. Egy modell nem igaz vagy hamis, hanem egy adott kérdéshez elég jó, vagy nem az.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "What is the bond order in He₂⁺, which has three electrons?",
+     "hu": "Mennyi a kötésrend a He₂⁺-ban, amelynek három elektronja van?"
+    },
+    "a": {
+     "en": "(2 − 1) ÷ 2 = ½: a weak bond. This ion does exist, unlike a bound He₂ molecule of this kind.",
+     "hu": "(2 − 1) ÷ 2 = ½: gyenge kötés. Ez az ion létezik, ilyen kötésű He₂-molekula viszont nincs."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is O₂ paramagnetic, while N₂ is not?",
+     "hu": "Miért paramágneses az O₂, és miért nem az N₂?"
+    },
+    "a": {
+     "en": "The last two electrons of O₂ sit singly in two π* orbitals of equal energy. In N₂ every electron is paired.",
+     "hu": "Az O₂ utolsó két elektronja egyesével ül két azonos energiájú π*-pályán. Az N₂-ben minden elektron párban van."
+    }
+   },
+   {
+    "q": {
+     "en": "Which is the longer bond, the one in O₂ or the one in the peroxide ion O₂²⁻?",
+     "hu": "Melyik kötés hosszabb, az O₂-é vagy a peroxidioné, O₂²⁻?"
+    },
+    "a": {
+     "en": "That of the peroxide ion: two more antibonding electrons lower the bond order from 2 to 1.",
+     "hu": "A peroxidioné: két újabb lazító elektron 2-ről 1-re csökkenti a kötésrendet."
+    }
+   },
+   {
+    "q": {
+     "en": "What is the difference between a σ and a π orbital?",
+     "hu": "Mi a különbség a σ- és a π-pálya között?"
+    },
+    "a": {
+     "en": "In a σ orbital the electrons are around the line joining the nuclei; in a π orbital above and below it, and on the line itself there is a node.",
+     "hu": "A σ-pályán az elektronok a magokat összekötő egyenes körül vannak; a π-pályán fölötte és alatta, magán az egyenesen pedig csomó van."
+    }
+   }
+  ]
+ },
+ {
   "id": "conductors",
   "lv": 3,
   "en": "Conductors and semiconductors",
@@ -6136,8 +6525,8 @@ window.TOURS=[
    },
    {
     "h": "#oxygen&view=mag&level=higher&t=298",
-    "en": "Molecules count too. An oxygen molecule, O₂, has two unpaired electrons, so it is paramagnetic: liquid oxygen visibly sticks between the poles of a strong magnet.[1] The Lewis formula O=O shows every electron in a pair, so here that simple picture fails; the orbitals of the whole molecule explain it. In the nitrogen molecule all electrons are paired, and it is diamagnetic.[1]",
-    "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között.[1] Az O=O Lewis-képletben minden elektron párban áll, itt tehát ez az egyszerű kép csődöt mond; az egész molekula pályái adnak magyarázatot. A nitrogénmolekulában minden elektron párban van, ezért diamágneses.[1]",
+    "en": "Molecules count too. An oxygen molecule, O₂, has two unpaired electrons, so it is paramagnetic: liquid oxygen visibly sticks between the poles of a strong magnet.[1] The Lewis formula O=O shows every electron in a pair, so here that simple picture fails; the orbitals of the whole molecule explain it, as the tour “Molecular orbitals: electrons of the whole molecule” shows. In the nitrogen molecule all electrons are paired, and it is diamagnetic.[1]",
+    "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között.[1] Az O=O Lewis-képletben minden elektron párban áll, itt tehát ez az egyszerű kép csődöt mond; az egész molekula pályái adnak magyarázatot, ahogy a „Molekulapályák: az egész molekula elektronjai” túra megmutatja. A nitrogénmolekulában minden elektron párban van, ezért diamágneses.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
     ]

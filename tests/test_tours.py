@@ -218,7 +218,7 @@ def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,(h.nextElementSibling.matches('p')?h.nextElementSibling:h).nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 4], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 6], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
     assert 'Tetszőleges sorrendben' in page.evaluate("[...document.querySelectorAll('#tour h4')].find(h=>h.textContent==='Elemcsaládok').nextElementSibling.textContent")
 
 
@@ -233,7 +233,7 @@ def test_every_step_opens_at_the_level_of_its_tour(open_page):
 
 def test_core_tours_keep_volts_to_the_redox_tour_and_leave_orbitals_to_the_advanced_level(open_page):
     page = open_page('')
-    for t in page.evaluate('window.TOURS.filter(t=>t.lv===2&&t.id!=="redox")'):
+    for t in page.evaluate('window.TOURS.filter(t=>t.lv===2&&!["redox","electrolysis"].includes(t.id))'):
         text = ' '.join(x['en'] for x in t['steps'] + [y[k] for y in t['qs'] for k in 'qa'])
         for word in (' V)', ' V ', 'E°', ' volt', '18-electron', 'charge transfer', 'spin'):
             assert word not in text, (t['en'], word)
@@ -288,7 +288,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 27, 13, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 29, 14, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 415
+    assert seen == 440
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1129,7 +1129,7 @@ def test_the_map_on_a_phone_is_a_list(open_page):
     page.click('#tourB')
     page.click('#tourMap')
     page.click('[data-th=react]')
-    assert not page.query_selector('.tkw') and page.locator('.tkn').count() == 7
+    assert not page.query_selector('.tkw') and page.locator('.tkn').count() == 9
     page.click('.tkn[data-n=redox]')
     page.click('.tkf .tkc[data-n=ions]')
     assert page.get_attribute('[data-th=bond]', 'aria-pressed') == 'true' and page.get_attribute('.tkn[data-n=ions]', 'aria-pressed') == 'true'
@@ -1556,3 +1556,35 @@ def test_graphite_has_one_hardness_everywhere(open_page):
     tile = page.locator('#pt .tile').nth(5)
     assert '1–10' in tile.inner_text() and 'graphite 1–2, diamond 10' in tile.get_attribute('aria-label')
     assert page.evaluate('TEST.E[5].mohs') == 1.5
+
+
+def test_the_tours_on_rates_electrolysis_and_molecular_orbitals(open_page):
+    import math
+    page = open_page('')
+
+    def show(tour, fig, key):
+        label = _fig(page, tour, fig)
+        page.click(f'[data-fk="{key}"]')
+        page.wait_for_timeout(150)
+        return label()
+    # equilibrium: 21.98% of HI decomposed at 443 °C (Bodenstein) gives K = 50, and the shares of the figure
+    a = 0.2198
+    assert abs(4 * (1 - a) ** 2 / a ** 2 - 78 ** 2 / 11 ** 2) < 0.3
+    assert '78 HI, 11 H₂, 11 I₂' in show('rates', 'hieq', 'a') and '78 HI, 11 H₂, 11 I₂' in show('rates', 'hieq', 'b')
+    # the share beyond the hill, exact formula against the sum drawn in the figure
+    for t, want in ((300, '0.7%'), (400, '2.9%'), (600, '11%')):
+        x = 15 / (8.314e-3 * t)
+        p = 100 * (math.erfc(math.sqrt(x)) + 2 * math.sqrt(x / math.pi) * math.exp(-x))
+        assert want in show('rates', 'boltz', str(t)) and abs(p - float(want[:-1])) < 0.2, (t, p)
+    # 2 NO₂ ⇌ N₂O₄ at 0 and 100 °C: the constants of the demonstration are 58 and 0.066
+    for t, k in ((0, 58), (100, 0.066)):
+        x = int(re.search(r'NO₂ (\d+)%', show('rates', 'no2eq', str(t)))[1]) / 100
+        assert abs((1 - x) / x ** 2 / k - 1) < 0.2, (t, x)
+    # Faraday: 10 A for an hour, with the atomic masses of the page
+    for s, z in (('Ag', 1), ('Cu', 2), ('Al', 3)):
+        m = float(page.evaluate('s=>TEST.E.find(e=>e.s===s).mass', s))
+        assert f'{36000 / 96485 / z * m:.1f} g' in show('electrolysis', 'coulomb', s)
+    assert '2 H₂O + 2 e⁻ → H₂ + 2 OH⁻' in show('electrolysis', 'ecell', 'brine')
+    # molecular orbitals: order and unpaired electrons
+    for s, order, lone in (('B2', 1, 2), ('C2', 2, 0), ('N2', 3, 0), ('O2', 2, 2), ('F2', 1, 0)):
+        assert show('mos', 'modiag', s).startswith(s.replace('2', '₂')) and f'bond order {order}, unpaired electrons {lone}' in page.get_attribute('#tourF', 'aria-label')
