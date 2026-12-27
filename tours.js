@@ -2795,8 +2795,8 @@ window.TOURS=[
    },
    {
     "h": "#nitrogen&view=ox&level=core",
-    "en": "Must a reaction run to the end? Often it does not. In a closed kiln the carbon dioxide cannot escape, and some of it joins the quicklime again: CaCO₃ ⇌ CaO + CO₂. After a while both directions run equally fast. Nothing seems to happen any more, though both go on. This is equilibrium.[1] In an open kiln the gas escapes, and all of the stone turns into lime. The same is true of ammonia, N₂ + 3 H₂ ⇌ 2 NH₃. Heat drives it back, while cold makes it far too slow. So factories choose a middle way, with a catalyst and high pressure, and take the ammonia out as it forms. The tour “How fast, and how far? Rates and equilibrium” goes on from here.",
-    "hu": "Végig kell mennie egy reakciónak? Sokszor nem megy végig. Zárt kemencéből a szén-dioxid nem tud elszökni, és egy része újra egyesül az égetett mésszel: CaCO₃ ⇌ CaO + CO₂. Egy idő után a két irány egyforma gyors lesz. Úgy tűnik, már semmi sem történik, pedig mindkettő zajlik. Ez az egyensúly.[1] Nyitott kemencéből a gáz elszáll, és az összes kőből mész lesz. Ugyanez áll az ammóniára: N₂ + 3 H₂ ⇌ 2 NH₃. A meleg visszafelé hajtja, hidegben viszont túlságosan lassú. A gyárak ezért középutat választanak, katalizátorral és nagy nyomással, és folyamatosan elvezetik a keletkező ammóniát. Innen a „Milyen gyorsan, és meddig? Reakciósebesség és egyensúly” túra folytatja.",
+    "en": "Must a reaction run to the end? Often it does not. In a closed kiln the carbon dioxide cannot escape, and some of it joins the quicklime again: CaCO₃ ⇌ CaO + CO₂. After a while both directions run equally fast. Nothing seems to happen any more, though both go on. This is equilibrium.[1] In an open kiln the gas escapes, and all of the stone turns into lime. The same is true of ammonia, N₂ + 3 H₂ ⇌ 2 NH₃. Heat drives it back, while cold makes it far too slow. So factories choose a middle way, with a catalyst and high pressure, and take the ammonia out as it forms. The tour “Fast and slow elements: rates and equilibrium” goes on from here.",
+    "hu": "Végig kell mennie egy reakciónak? Sokszor nem megy végig. Zárt kemencéből a szén-dioxid nem tud elszökni, és egy része újra egyesül az égetett mésszel: CaCO₃ ⇌ CaO + CO₂. Egy idő után a két irány egyforma gyors lesz. Úgy tűnik, már semmi sem történik, pedig mindkettő zajlik. Ez az egyensúly.[1] Nyitott kemencéből a gáz elszáll, és az összes kőből mész lesz. Ugyanez áll az ammóniára: N₂ + 3 H₂ ⇌ 2 NH₃. A meleg visszafelé hajtja, hidegben viszont túlságosan lassú. A gyárak ezért középutat választanak, katalizátorral és nagy nyomással, és folyamatosan elvezetik a keletkező ammóniát. Innen a „Gyors és lassú elemek: reakciósebesség és egyensúly” túra folytatja.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
     ]
@@ -2867,16 +2867,24 @@ window.TOURS=[
   "id": "rates",
   "lv": 2,
   "th": "Reactions",
-  "en": "How fast, and how far? Rates and equilibrium",
-  "hu": "Milyen gyorsan, és meddig? Reakciósebesség és egyensúly",
+  "en": "Fast and slow elements: rates and equilibrium",
+  "hu": "Gyors és lassú elemek: reakciósebesség és egyensúly",
   "pre": [
    "Why do reactions happen?"
   ],
   "steps": [
    {
+    "h": "#potassium&view=ie&level=core",
+    "en": "Three neighbours in one column, one and the same reaction: lithium, sodium and potassium all turn water into hydrogen and a hydroxide. Lithium fizzes quietly. Sodium melts and darts about. With potassium the hydrogen catches fire at once.[1] In this view you see one reason: further down, the outer electron comes off more easily, 520, 496 and 419 kJ/mol. This tour asks two questions about the elements. Why does one react in a flash and another hardly at all? And why does a third stop halfway? (These experiments are for trained people behind a screen.)",
+    "hu": "Három szomszéd egy oszlopban, ugyanazzal a reakcióval: a lítium, a nátrium és a kálium is hidrogént és hidroxidot ad a vízzel. A lítium nyugodtan pezseg. A nátrium megolvad, és ide-oda cikázik. A káliumnál a hidrogén azonnal lángra lobban.[1] Ebben a nézetben az egyik okot látod: lefelé haladva egyre könnyebben válik le a külső elektron, 520, 496 és 419 kJ/mol kell hozzá. Ez a túra két kérdést tesz fel az elemekről. Miért reagál az egyik egy pillanat alatt, a másik meg alig? És miért áll meg félúton a harmadik? (Ezek a kísérletek képzett emberek kezébe valók, védőfal mögé.)",
+    "src": [
+     "https://edu.rsc.org/resources/alkali-metals/731.article"
+    ]
+   },
+   {
     "h": "#zinc&view=redox&level=core",
-    "en": "Zinc fizzes in hydrochloric acid: Zn + 2 HCl → ZnCl₂ + H₂. How fast is that? Collect the gas and read its volume every ten seconds. The rate of a reaction tells how much is used up or formed in a given time.[1] At first the curve is steep. Then it flattens, because less and less zinc and acid are left to meet, and at the end it is level: the zinc is gone. Change one thing at a time and compare two features of the curve: how steeply it starts, and how high it ends.",
-    "hu": "A cink pezseg a sósavban: Zn + 2 HCl → ZnCl₂ + H₂. Milyen gyors ez? Fogd fel a gázt, és tízmásodpercenként olvasd le a térfogatát. A reakciósebesség azt mondja meg, mennyi anyag fogy el vagy keletkezik adott idő alatt.[1] A görbe eleinte meredek. Aztán ellaposodik, mert egyre kevesebb cink és sav találkozhat, a végén pedig vízszintes: elfogyott a cink. Egyszerre csak egy dolgot változtass, és két dolgot hasonlíts össze: milyen meredeken indul a görbe, és milyen magasra jut.",
+    "en": "“In a flash” and “hardly” are not measurements. Take a slower metal, zinc, in hydrochloric acid: Zn + 2 HCl → ZnCl₂ + H₂. Collect the gas and read its volume every ten seconds. The rate of a reaction tells how much is used up or formed in a given time.[1] At first the curve is steep. Then it flattens, because less and less zinc and acid are left to meet, and at the end it is level: the zinc is gone. Change one thing at a time and compare two features of the curve: how steeply it starts, and how high it ends.",
+    "hu": "Az „egy pillanat alatt” és az „alig” nem mérés. Vegyünk egy lassabb fémet, a cinket, sósavban: Zn + 2 HCl → ZnCl₂ + H₂. Fogd fel a gázt, és tízmásodpercenként olvasd le a térfogatát. A reakciósebesség azt mondja meg, mennyi anyag fogy el vagy keletkezik adott idő alatt.[1] A görbe eleinte meredek. Aztán ellaposodik, mert egyre kevesebb cink és sav találkozhat, a végén pedig vízszintes: elfogyott a cink. Egyszerre csak egy dolgot változtass, és két dolgot hasonlíts össze: milyen meredeken indul a görbe, és milyen magasra jut.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/12-1-chemical-reaction-rates"
     ],
@@ -2891,28 +2899,40 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#carbon&view=cat&level=core",
-    "en": "Why does milk keep for days in the fridge and turn sour quickly on the table? Many reactions run about twice as fast when it is 10 °C warmer.[1] It is not that the molecules meet so much more often: they move less than 2% faster. But most collisions are too weak to get over the hill, the activation energy.[2] Only the fastest molecules can do it, and their number grows steeply with temperature. The figure shows the energies of the molecules in a gas. Heat it and watch the coloured part, to the right of the hill.",
-    "hu": "Miért áll el a tej napokig a hűtőben, és miért savanyodik meg gyorsan az asztalon? Sok reakció nagyjából kétszer olyan gyors, ha 10 °C-kal melegebb van.[1] Nem azért, mert a molekulák ennyivel többször találkoznának: 2%-kal sem mozognak gyorsabban. Csakhogy a legtöbb ütközés túl gyenge ahhoz, hogy átjusson a dombon, vagyis az aktiválási energián.[2] Erre csak a leggyorsabb molekulák képesek, és az ő számuk meredeken nő a hőmérséklettel. Az ábra egy gáz molekuláinak energiáját mutatja. Melegítsd fel, és figyeld a színes részt a dombtól jobbra.",
+    "h": "#phosphorus&view=look&t=298&level=core",
+    "en": "One element, two speeds. White phosphorus can catch fire by itself in air; red phosphorus does not, and is far safer.[1] Both would give off heat as they burn. What differs is the hill in front of them, the activation energy:[2] low for the strained P₄ molecules, high for the linked network. Only molecules that collide hard enough get over it. Warm things by 10 °C and they move less than 2% faster, yet many reactions run about twice as fast,[3] because the number of the very fast ones grows steeply. That is also why milk keeps in the fridge. Heat the gas in the figure and watch the coloured part beyond the hill.",
+    "hu": "Egy elem, két sebesség. A fehérfoszfor levegőn magától is meggyulladhat, a vörösfoszfor nem, az sokkal biztonságosabb.[1] Az égés mindkettőnél hőt adna. Az előttük álló domb különbözik, vagyis az aktiválási energia:[2] alacsony a feszült P₄-molekuláknál, magas az összekapcsolt hálózatnál. Csak az a molekula jut át rajta, amelyik elég erősen ütközik. Ha 10 °C-kal melegebb van, a molekulák 2%-kal sem mozognak gyorsabban, sok reakció mégis nagyjából kétszer olyan gyors,[3] mert a nagyon gyorsak száma meredeken nő. Ezért áll el a tej is a hűtőben. Melegítsd fel az ábrán a gázt, és figyeld a dombon túli színes részt.",
     "src": [
-     "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates",
-     "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+     "https://periodic-table.rsc.org/element/15/Phosphorus",
+     "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+     "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"
     ],
     "fig": "boltz"
    },
    {
     "h": "#platinum&view=ox&level=core",
-    "en": "A catalyst makes a reaction faster and is not used up. It opens another path, with a lower hill.[1] Hydrogen peroxide falls apart into water and oxygen, but so slowly that you hardly notice. A pinch of manganese(IV) oxide makes it foam up at once, and so does a piece of liver, because an enzyme in it does the same work.[2] Enzymes are the catalysts of living things. In the exhaust of a car, platinum and rhodium turn carbon monoxide and nitrogen oxide into carbon dioxide and nitrogen.[1] At the end the catalyst is still there, ready for the next molecules.",
-    "hu": "A katalizátor felgyorsít egy reakciót, és közben nem fogy el. Másik utat nyit, alacsonyabb dombbal.[1] A hidrogén-peroxid vízre és oxigénre bomlik, de olyan lassan, hogy alig vesszük észre. Egy csipet mangán(IV)-oxidtól azonnal felhabzik, és egy darab májtól is, mert abban egy enzim ugyanezt a munkát végzi.[2] Az enzimek az élőlények katalizátorai. Az autó kipufogójában a platina és a ródium a szén-monoxidból és a nitrogén-monoxidból szén-dioxidot és nitrogént csinál.[1] A végén a katalizátor még mindig megvan, készen a következő molekulákra.",
+    "en": "Look at the middle of the table. Many of the best-known catalysts come from there: iron for ammonia, vanadium for sulfuric acid, nickel for hardening oils, platinum and rhodium in the exhaust of a car, where they turn carbon monoxide and nitrogen oxide into carbon dioxide and nitrogen. A catalyst opens another path with a lower hill, and is not used up.[1] Why these metals? The colours give a hint: most have several oxidation states and can change between them, taking electrons in one step and giving them back in the next.[2] Others hold molecules on their surface. Manganese(IV) oxide makes hydrogen peroxide foam up into water and oxygen; so does a piece of liver.[3] An enzyme in it does the work, with iron at its centre: enzymes are the catalysts of living things.",
+    "hu": "Nézd a táblázat közepét. Sok jól ismert katalizátor innen való: a vas az ammóniához, a vanádium a kénsavhoz, a nikkel az olajok keményítéséhez, a platina és a ródium az autó kipufogójában, ahol a szén-monoxidból és a nitrogén-monoxidból szén-dioxid és nitrogén lesz. A katalizátor másik utat nyit, alacsonyabb dombbal, és nem fogy el.[1] Miért éppen ezek a fémek? A színek árulkodnak: a legtöbbnek több oxidációs száma van, és váltani tud közöttük. Az egyik lépésben elektront vesz fel, a következőben visszaadja.[2] Mások a felületükön kötik meg a molekulákat. A mangán(IV)-oxidtól a hidrogén-peroxid felhabzik, víz és oxigén lesz belőle; egy darab májtól is.[3] Abban egy enzim végzi a munkát, a közepén vassal: az enzimek az élőlények katalizátorai.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis",
+     "https://edu.rsc.org/feature/catalytic-metals-and-their-uses/3007558.article",
      "https://edu.rsc.org/resources/hydrogen-peroxide-decomposition/831.article"
     ]
    },
    {
+    "h": "#fluorine&view=en&level=core",
+    "en": "Now go down one column with the same partner, hydrogen. Fluorine can explode with it even in the cold and dark.[1] Chlorine needs light, bromine needs heat, and with iodine the reaction is slow even when hot.[2] So the speed falls down the group. Something else changes too. Hydrogen fluoride and hydrogen chloride hardly fall apart when heated, while hydrogen iodide does so easily: the bond from hydrogen to the halogen gets longer and weaker.[3] The way back opens. With iodine we therefore meet the second question: how far does a reaction go?",
+    "hu": "Most menj végig lefelé egy oszlopon, ugyanazzal a partnerrel, a hidrogénnel. A fluor vele hidegben, sötétben is robbanhat.[1] A klórhoz fény kell, a brómhoz melegítés, a jóddal pedig forrón is lassú a reakció.[2] A sebesség tehát lefelé csökken a csoportban. És még valami változik. A hidrogén-fluorid és a hidrogén-klorid hevítve alig esik szét, a hidrogén-jodid viszont könnyen: a hidrogén és a halogén közötti kötés egyre hosszabb és gyengébb.[3] Megnyílik a visszaút. A jódnál ezért jön elő a második kérdés: meddig megy végbe egy reakció?",
+    "src": [
+     "https://chemguide.co.uk/inorganic/group7/otherreactions.html",
+     "https://chemguide.co.uk/14to16/pt/group7.html",
+     "https://www.savemyexams.com/as/chemistry/cie/25/revision-notes/11-group-17/11-2-the-chemical-properties-of-the-halogen-elements-and-the-hydrogen-halides/chemical-properties-of-the-halogens-and-hydrogen-halides/"
+    ]
+   },
+   {
     "h": "#iodine&view=look&t=716&level=core",
-    "en": "So much for how fast. Now: how far? In the 1890s Max Bodenstein sealed hydrogen iodide in glass bulbs and heated them until nothing changed any more. At 443 °C 22% of it had fallen apart into hydrogen and iodine, and 78% was left.[1] Hydrogen and iodine heated together also come to the same mixture, from the other side.[2] Neither run goes to the end. Both reactions, 2 HI → H₂ + I₂ and back, go on all the time, but equally fast: this is equilibrium. We write H₂ + I₂ ⇌ 2 HI. Start from either side.",
-    "hu": "Ennyit arról, hogy milyen gyorsan. De meddig? Az 1890-es években Max Bodenstein hidrogén-jodidot zárt üveggömbökbe, és addig hevítette, amíg már semmi sem változott. 443 °C-on 22%-a esett szét hidrogénre és jódra, 78% megmaradt.[1] A hidrogén és a jód együtt hevítve is ugyanehhez a keverékhez jut el, a másik oldalról.[2] Egyik sem megy végig. Mindkét reakció, a 2 HI → H₂ + I₂ és a visszafelé vezető is, folyton zajlik, de egyforma gyorsan: ez az egyensúly. Így írjuk: H₂ + I₂ ⇌ 2 HI. Indulj bármelyik oldalról.",
+    "en": "In the 1890s Max Bodenstein sealed hydrogen iodide in glass bulbs and heated them until nothing changed any more. At 443 °C 22% of it had fallen apart into hydrogen and iodine, and 78% was left.[1] Hydrogen and iodine heated together also come to the same mixture, from the other side.[2] Neither run goes to the end. Both reactions, 2 HI → H₂ + I₂ and back, go on all the time, but equally fast: this is equilibrium. We write H₂ + I₂ ⇌ 2 HI. Start from either side.",
+    "hu": "Az 1890-es években Max Bodenstein hidrogén-jodidot zárt üveggömbökbe, és addig hevítette, amíg már semmi sem változott. 443 °C-on 22%-a esett szét hidrogénre és jódra, 78% megmaradt.[1] A hidrogén és a jód együtt hevítve is ugyanehhez a keverékhez jut el, a másik oldalról.[2] Egyik sem megy végig. Mindkét reakció, a 2 HI → H₂ + I₂ és a visszafelé vezető is, folyton zajlik, de egyforma gyorsan: ez az egyensúly. Így írjuk: H₂ + I₂ ⇌ 2 HI. Indulj bármelyik oldalról.",
     "src": [
      "https://web.lemoyne.edu/GIUNTA/classicalcs/bodeneq.html",
      "https://www2.chem.wisc.edu/deptfiles/genchem/sstutorial/Text13/Tx134/tx134.html"
@@ -2930,8 +2950,8 @@ window.TOURS=[
    },
    {
     "h": "#nitrogen&view=ox&level=core",
-    "en": "An equilibrium can be moved. Disturb it, and it shifts so as to weaken the disturbance: this is Le Chatelier’s principle.[1] Brown nitrogen dioxide pairs up into colourless N₂O₄ and gives off heat: 2 NO₂ ⇌ N₂O₄. Heat it, and the side that takes up heat grows: the gas turns darker.[2] Squeeze it, and after a moment it gets paler, because the side with fewer molecules needs less room.[3] Add a starting substance or take a product away, and the reaction goes further. Only temperature changes K itself. A catalyst shifts nothing: equilibrium just comes sooner.[1] (Nitrogen dioxide is poisonous.)",
-    "hu": "Az egyensúly eltolható. Ha megzavarod, úgy mozdul el, hogy a zavart gyengítse: ez a Le Chatelier-elv.[1] A barna nitrogén-dioxid molekulái színtelen N₂O₄-dá állnak párba, és közben hőt adnak le: 2 NO₂ ⇌ N₂O₄. Ha melegíted, az az oldal nő, amelyik hőt vesz fel: a gáz sötétebb lesz.[2] Ha összenyomod, egy pillanat múlva kivilágosodik, mert a kevesebb molekulából álló oldalnak kisebb hely kell.[3] Ha kiindulási anyagot adsz hozzá, vagy terméket veszel el, a reakció tovább megy. Magát a K-t csak a hőmérséklet változtatja meg. A katalizátor semmit sem tol el: az egyensúly csak hamarabb áll be.[1] (A nitrogén-dioxid mérgező.)",
+    "en": "Two oxides of nitrogen show that an equilibrium can be moved. Disturb it, and it shifts so as to weaken the disturbance: this is Le Chatelier’s principle.[1] Brown nitrogen dioxide pairs up into colourless N₂O₄ and gives off heat: 2 NO₂ ⇌ N₂O₄. Heat it, and the side that takes up heat grows: the gas turns darker.[2] Squeeze it, and after a moment it gets paler, because the side with fewer molecules needs less room.[3] Add a starting substance or take a product away, and the reaction goes further. Only temperature changes K itself. A catalyst shifts nothing: equilibrium just comes sooner.[1] (Nitrogen dioxide is poisonous.)",
+    "hu": "A nitrogén két oxidja megmutatja, hogy az egyensúly eltolható. Ha megzavarod, úgy mozdul el, hogy a zavart gyengítse: ez a Le Chatelier-elv.[1] A barna nitrogén-dioxid molekulái színtelen N₂O₄-dá állnak párba, és közben hőt adnak le: 2 NO₂ ⇌ N₂O₄. Ha melegíted, az az oldal nő, amelyik hőt vesz fel: a gáz sötétebb lesz.[2] Ha összenyomod, egy pillanat múlva kivilágosodik, mert a kevesebb molekulából álló oldalnak kisebb hely kell.[3] Ha kiindulási anyagot adsz hozzá, vagy terméket veszel el, a reakció tovább megy. Magát a K-t csak a hőmérséklet változtatja meg. A katalizátor semmit sem tol el: az egyensúly csak hamarabb áll be.[1] (A nitrogén-dioxid mérgező.)",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
      "https://chemed.chem.purdue.edu/demos/demosheets/21.1.html",
@@ -2941,14 +2961,24 @@ window.TOURS=[
    },
    {
     "h": "#nitrogen&view=bond&with=hydrogen&level=core",
-    "en": "Now both questions meet in one factory. N₂ + 3 H₂ ⇌ 2 NH₃ gives off heat, so cold favours ammonia, but in the cold the reaction hardly moves. Four molecules turn into two, so high pressure helps. The answer is a compromise: 400–450 °C, about 200 atmospheres and iron as a catalyst. Even so, only about 15% turns into ammonia on each pass; the ammonia is cooled out and the rest goes round again.[1] When you meet a reaction, ask both questions: how high is the hill, and where does it come to rest? The one tells how fast, the other how far.",
-    "hu": "Most egyetlen gyárban találkozik a két kérdés. Az N₂ + 3 H₂ ⇌ 2 NH₃ reakció hőt ad le, ezért a hideg kedvez az ammóniának, hidegben viszont alig halad. Négy molekulából kettő lesz, ezért segít a nagy nyomás. A válasz kompromisszum: 400–450 °C, kb. 200 atmoszféra, és vas a katalizátor. Még így is csak nagyjából 15% alakul ammóniává egy-egy körben; az ammóniát lehűtve kivonják, a többi újra körbemegy.[1] Ha egy reakcióval találkozol, tedd fel mindkét kérdést: milyen magas a domb, és hol áll meg a folyamat? Az egyik azt mondja meg, milyen gyors, a másik azt, meddig jut.",
+    "en": "Nitrogen brings both questions together. It is slow, because its triple bond is one of the strongest. And it stops halfway: N₂ + 3 H₂ ⇌ 2 NH₃ gives off heat, so cold favours ammonia, just where the reaction hardly moves. Four molecules turn into two, so high pressure helps. The answer is a compromise: 400–450 °C, about 200 atmospheres and iron as a catalyst. Even so, only about 15% turns into ammonia on each pass; the ammonia is cooled out and the rest goes round again.[1] So when you look at an element, ask both: how high is the hill in front of it, and where does its reaction come to rest?",
+    "hu": "A nitrogénnél a két kérdés összeér. Lassú, mert a hármas kötése az egyik legerősebb. És félúton megáll: az N₂ + 3 H₂ ⇌ 2 NH₃ reakció hőt ad le, ezért éppen a hideg kedvez az ammóniának, ahol alig halad. Négy molekulából kettő lesz, ezért segít a nagy nyomás. A válasz kompromisszum: 400–450 °C, kb. 200 atmoszféra, és vas a katalizátor. Még így is csak nagyjából 15% alakul ammóniává egy-egy körben; az ammóniát lehűtve kivonják, a többi újra körbemegy.[1] Ha tehát ránézel egy elemre, kérdezd meg mindkettőt: milyen magas domb áll előtte, és hol áll meg a reakciója?",
     "src": [
      "https://www.chemguide.co.uk/physical/equilibria/haber.html"
     ]
    }
   ],
   "qs": [
+   {
+    "q": {
+     "en": "White and red phosphorus are the same element. Why does only the white one have to be kept under water?",
+     "hu": "A fehér- és a vörösfoszfor ugyanaz az elem. Miért csak a fehéret kell víz alatt tartani?"
+    },
+    "a": {
+     "en": "Its activation energy with oxygen is low, so it can catch fire at little above room temperature. The network of red phosphorus has a higher hill in front of it.",
+     "hu": "Az oxigénnel való reakciójának alacsony az aktiválási energiája, ezért már alig szobahőmérséklet fölött meggyulladhat. A vörösfoszfor hálózata előtt magasabb domb áll."
+    }
+   },
    {
     "q": {
      "en": "The same mass of zinc reacts once as a lump and once as a powder, with plenty of acid. What is the same and what differs?",

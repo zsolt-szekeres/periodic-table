@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 440
+    assert seen == 442
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1580,6 +1580,9 @@ def test_the_tours_on_rates_electrolysis_and_molecular_orbitals(open_page):
     for t, k in ((0, 58), (100, 0.066)):
         x = int(re.search(r'NO₂ (\d+)%', show('rates', 'no2eq', str(t)))[1]) / 100
         assert abs((1 - x) / x ** 2 / k - 1) < 0.2, (t, x)
+    # the energies of the first step are those of the tiles
+    first = page.evaluate("TOURS.find(t=>t.id==='rates').steps[0].en")
+    assert '520, 496 and 419 kJ/mol' in first and [round(page.evaluate('s=>TEST.E.find(e=>e.s===s).ie', x)) for x in ('Li', 'Na', 'K')] == [520, 496, 419]
     # Faraday: 10 A for an hour, with the atomic masses of the page
     for s, z in (('Ag', 1), ('Cu', 2), ('Al', 3)):
         m = float(page.evaluate('s=>TEST.E.find(e=>e.s===s).mass', s))
