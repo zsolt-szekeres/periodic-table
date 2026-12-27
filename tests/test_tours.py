@@ -1549,3 +1549,10 @@ def test_the_notation_dilution_strength_and_redox_steps(open_page):
     ids = lambda i: {T[p]['id'] for p in up(next(t for t in T.values() if t['id'] == i))}
     assert 'shells' in ids('borons') & ids('conductors') & ids('halffull') & ids('dmetals')
     assert 'mole' in ids('redox') & ids('potential')
+
+
+def test_graphite_has_one_hardness_everywhere(open_page):
+    page = open_page('#carbon&view=mohs&level=core')
+    tile = page.locator('#pt .tile').nth(5)
+    assert '1–10' in tile.inner_text() and 'graphite 1–2, diamond 10' in tile.get_attribute('aria-label')
+    assert page.evaluate('TEST.E[5].mohs') == 1.5
