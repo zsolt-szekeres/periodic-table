@@ -1594,8 +1594,6 @@ def test_the_tours_on_rates_electrolysis_and_molecular_orbitals(open_page):
         assert show('mos', 'modiag', s).startswith(s.replace('2', '₂')) and f'bond order {order}, unpaired electrons {lone}' in page.get_attribute('#tourF', 'aria-label')
 
 
-def test_reworked_tours_cite_no_wikipedia(open_page):
+def test_tours_cite_no_wikipedia(open_page):
     T = open_page('', 'en').evaluate('window.TOURS')
-    done = {'atomhist', 'octet', 'bonds', 'forms', 'mole', 'sizes', 'acids'}
-    assert done <= {t['id'] for t in T}
-    assert not [(t['id'], k) for t in T if t['lv'] == 3 or t['id'] in done for k, s in enumerate(t['steps'], 1) for u in s.get('src', []) if 'wikipedia' in u]
+    assert not [(t['id'], k) for t in T for k, s in enumerate(t['steps'], 1) for u in s.get('src', []) if 'wikipedia' in u]

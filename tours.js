@@ -92,12 +92,12 @@ window.TOURS=[
    },
    {
     "h": "#view=state&t=303",
-    "en": "Warm the table by just five degrees, to 30 °C, and caesium and gallium melt too,[1,2] and francium perhaps does: nobody has ever had enough of it to measure.[3] On a hot summer day these metals would be liquid.",
-    "hu": "Melegítsd a táblázatot mindössze öt fokkal, 30 °C-ra, és a cézium meg a gallium is megolvad,[1,2] talán a francium is: ebből még soha senkinek nem volt annyi, hogy megmérhette volna.[3] Egy forró nyári napon ezek a fémek folyékonyak lennének.",
+    "en": "Warm the table by just five degrees, to 30 °C, and caesium and gallium melt too,[1,2] and francium perhaps does: half of it decays in 22 minutes,[3] so nobody has ever had enough to measure. On a hot summer day these metals would be liquid.",
+    "hu": "Melegítsd a táblázatot mindössze öt fokkal, 30 °C-ra, és a cézium meg a gallium is megolvad,[1,2] talán a francium is: a fele 22 perc alatt elbomlik,[3] ezért még senkinek nem volt annyi, hogy megmérhette volna. Egy forró nyári napon ezek a fémek folyékonyak lennének.",
     "src": [
      "https://periodic-table.rsc.org/element/55/caesium",
      "https://periodic-table.rsc.org/element/31/gallium",
-     "https://en.wikipedia.org/wiki/Francium"
+     "https://periodic-table.rsc.org/element/87/francium"
     ]
    },
    {
@@ -122,7 +122,7 @@ window.TOURS=[
     "en": "The melting point is the temperature at which a solid turns into a liquid. Tungsten, in the middle of the table, has the highest of all metals: its atoms hold together most strongly. Carbon does not melt at all at ordinary pressure; it turns straight from solid into gas, which is called sublimation.[1] The lowest melting point belongs to hydrogen at the top left, just −259 °C; the gases on the right follow.",
     "hu": "Az olvadáspont az a hőmérséklet, amelyen a szilárd anyag folyadékká válik. A fémek közül a táblázat közepén álló volfrámé a legmagasabb: az atomjai tartják egymást a legerősebben. A szén normál nyomáson nem is olvad meg: szilárdból egyenesen gázzá válik, ezt szublimációnak hívjuk.[1] A legalacsonyabb olvadáspont a bal felső sarokban álló hidrogéné, mindössze −259 °C; utána a jobb oldali gázok következnek.",
     "src": [
-     "https://en.wikipedia.org/wiki/Melting_point"
+     "https://periodic-table.rsc.org/element/6/carbon"
     ]
    },
    {
@@ -132,7 +132,7 @@ window.TOURS=[
     "src": [
      "https://periodic-table.rsc.org/element/31/gallium",
      "https://periodic-table.rsc.org/element/2/helium",
-     "https://en.wikipedia.org/wiki/Melting_point"
+     "https://openstax.org/books/chemistry-2e/pages/18-12-occurrence-preparation-and-properties-of-the-noble-gases"
     ]
    }
   ],
@@ -220,7 +220,7 @@ window.TOURS=[
     "hu": "Az elektronok héjakban helyezkednek el a mag körül. Az első héjon 2, a másodikon 8 fér el.[1] A nátriumnak 11 elektronja van, belülről kifelé 2, 8 és 1. A panel nyilaival lépkedj az elemeken, és figyeld, hogyan telnek meg a héjak. A gyűrűk csak rajzok: az elektronok valójában nem köröznek rajtuk.",
     "sec": "atom",
     "src": [
-     "https://en.wikipedia.org/wiki/Electron_shell"
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter"
     ]
    },
    {
@@ -237,7 +237,7 @@ window.TOURS=[
     "en": "One gold atom has 79 protons and 79 electrons, but it is neither yellow nor shiny, and it has no melting point. Being yellow and shiny, conducting electricity and melting at 1064 °C are properties of gold as a substance, in which a huge number of atoms sit together.[1] That is why the legend of many views says whether it shows a property of one atom or of the element as a substance.",
     "hu": "Egy aranyatomban 79 proton és 79 elektron van, de se nem sárga, se nem fényes, és nincs olvadáspontja. A sárga szín, a fémes fény, az elektromos vezetés és az, hogy 1064 °C-on olvad, az aranynak mint anyagnak a tulajdonságai, amelyben rengeteg atom van együtt.[1] Ezért írja ki sok nézet jelmagyarázata, hogy egy atom tulajdonságát mutatja, vagy az elemét mint anyagét.",
     "src": [
-     "https://en.wikipedia.org/wiki/Gold"
+     "https://periodic-table.rsc.org/element/79/gold"
     ]
    }
   ],
@@ -422,7 +422,7 @@ window.TOURS=[
     "hu": "Nincs. Minden négyzet egy elem, vagyis olyan anyag, amely csak egyféle atomból áll, a vízben pedig kétféle van. Az oxigénnek van négyzete. A levegőben az atomjai párosával járnak, O₂.[1] Az ózonban hármasával, O₃.[2] Az ózon másik anyag, de ugyanaz az elem.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
-     "https://en.wikipedia.org/wiki/Ozone"
+     "https://webarchive.library.unt.edu/eot2008/20081102145842/http://www.nasa.gov/worldbook/ozone_worldbook.html"
     ]
    },
    {
@@ -751,22 +751,25 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat",
-    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself.[1] Silicon is a metalloid: shiny like a metal but brittle. It conducts electricity poorly, yet better when it is warmed or lit.[2,3] Chips are made from it.[4]",
-    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek.[1] A szilícium félfém: fémesen csillog, de rideg. Az áramot rosszul vezeti, melegítve vagy megvilágítva viszont jobban.[2,3] Ebből készülnek a csipek.[4]",
+    "en": "Most elements are metals: everything to the left of the staircase that runs from boron down to tellurium, apart from hydrogen. Nonmetals sit to the right of it, and the metalloids, which are a little of both, sit along the staircase itself.[1] Silicon is a metalloid: shiny like a metal but brittle.[2] It conducts electricity poorly, yet better when it is warmed or lit.[3,4] Chips are made from it.[5]",
+    "hu": "Az elemek többsége fém: minden, ami a bórtól a tellúrig lefutó lépcsőtől balra áll, a hidrogént kivéve. A nemfémek tőle jobbra vannak, a félfémek pedig, amelyek egy kicsit mindkettőre hasonlítanak, magán a lépcsőn ülnek.[1] A szilícium félfém: fémesen csillog, de rideg.[2] Az áramot rosszul vezeti, melegítve vagy megvilágítva viszont jobban.[3,4] Ebből készülnek a csipek.[5]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
-     "https://en.wikipedia.org/wiki/Semiconductor",
-     "https://en.wikipedia.org/wiki/Photoconductivity",
+     "https://chem.libretexts.org/Courses/Madera_Community_College/Concepts_of_Physical_Science/10%3A_Elements_Are_Made_of_Atoms/10.05%3A_Understanding_the_Periodic_Table/10.5.01%3A_Metals_Nonmetals_and_Metalloids.",
+     "https://www.ebsco.com/research-starters/geology/metalloids/",
+     "https://www.pveducation.org/pvcdrom/pn-junctions/absorption-of-light",
      "https://periodic-table.rsc.org/element/14/silicon"
     ]
    },
    {
     "h": "#view=look&t=298",
-    "en": "Appearance at room temperature: metals are shiny and mostly grey or silvery; only a few, such as copper and gold, have a colour of their own.[1] Nonmetals vary: many are gases or dull solids, often coloured, like yellow sulfur or yellow-green chlorine; bromine is a red-brown liquid, and solid iodine even has a dark shine.[2]",
-    "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak.[1] A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén vagy a sárgászöld klór; a bróm vörösbarna folyadék, a szilárd jódnak pedig még sötét fénye is van.[2]",
+    "en": "Appearance at room temperature: metals are shiny and mostly grey or silvery; only a few, such as copper and gold, have a colour of their own.[1] Nonmetals vary: many are gases or dull solids, often coloured, like yellow sulfur[2] or yellow-green chlorine; bromine is a red-brown liquid,[3] and solid iodine even has a dark shine.[4]",
+    "hu": "Kinézet szobahőmérsékleten: a fémek fényesek, többnyire szürkék vagy ezüstösek; saját színe csak keveseknek van, például a réznek és az aranynak.[1] A nemfémek sokfélék: sok közülük gáz vagy fénytelen szilárd anyag, gyakran színes, mint a sárga kén[2] vagy a sárgászöld klór; a bróm vörösbarna folyadék,[3] a szilárd jódnak pedig még sötét fénye is van.[4]",
     "src": [
      "https://www.webexhibits.org/causesofcolor/9.html",
-     "https://en.wikipedia.org/wiki/Nonmetal"
+     "https://www.chm.bris.ac.uk/motm/S8/s8h.htm",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens",
+     "https://winter.group.shef.ac.uk/webelements/iodine/"
     ]
    },
    {
@@ -782,18 +785,18 @@ window.TOURS=[
     "en": "Nonmetals, apart from graphite, hardly conduct electricity (diamond, though, conducts heat superbly)[1], and the solid ones are brittle.[2] In reactions metals tend to give away electrons and nonmetals to take them:[3] in table salt, sodium gave one to chlorine. The tour “Why do atoms join together?” shows how.",
     "hu": "A nemfémek a grafit kivételével alig vezetik az áramot (a gyémánt viszont kiválóan vezeti a hőt)[1], a szilárdak pedig ridegek.[2] Kémiai reakcióban a fémek inkább leadják, a nemfémek inkább felveszik az elektronokat:[3] a konyhasóban a nátrium egy elektront adott át a klórnak. Hogy hogyan, azt a „Miért kapcsolódnak össze az atomok?” túra mutatja meg.",
     "src": [
-     "https://en.wikipedia.org/wiki/List_of_thermal_conductivities",
-     "https://en.wikipedia.org/wiki/Nonmetal",
+     "https://hyperphysics.gsu.edu/hbase/Tables/thrcn.html",
+     "https://chem.libretexts.org/Courses/Madera_Community_College/Concepts_of_Physical_Science/10%3A_Elements_Are_Made_of_Atoms/10.05%3A_Understanding_the_Periodic_Table/10.5.01%3A_Metals_Nonmetals_and_Metalloids.",
      "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
     ]
    },
    {
     "h": "#view=dens",
-    "en": "Density is mass per volume. Metals are usually dense: osmium and iridium are the densest elements, at about 22.6 g/cm³, twice as heavy as a piece of lead of the same size.[1] Yet lithium, the lightest metal, would float on water, while reacting with it.[2]",
-    "hu": "A sűrűség a térfogategységre jutó tömeg. A fémek többnyire sűrűk: az ozmium és az irídium a legsűrűbb elem, nagyjából 22,6 g/cm³, kétszer olyan nehéz, mint egy ugyanakkora ólomdarab.[1] A lítium, a legkönnyebb fém, viszont úszna a vízen, és közben reagálna vele.[2]",
+    "en": "Density is mass per volume. Metals are usually dense: osmium and iridium are the densest elements, at about 22.6 g/cm³, twice as heavy as a piece of lead of the same size.[1] Yet lithium, the lightest metal, would float on water,[2] while reacting with it.",
+    "hu": "A sűrűség a térfogategységre jutó tömeg. A fémek többnyire sűrűk: az ozmium és az irídium a legsűrűbb elem, nagyjából 22,6 g/cm³, kétszer olyan nehéz, mint egy ugyanakkora ólomdarab.[1] A lítium, a legkönnyebb fém, viszont úszna a vízen,[2] és közben reagálna vele.",
     "src": [
-     "https://en.wikipedia.org/wiki/Osmium",
-     "https://en.wikipedia.org/wiki/Lithium"
+     "https://periodic-table.rsc.org/element/76/osmium",
+     "https://periodic-table.rsc.org/element/3/lithium"
     ]
    }
   ],
@@ -854,12 +857,11 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=mohs",
-    "en": "The third clue is the hardness: the harder material scratches the softer. The Mohs scale runs from 1, talc, to 10, diamond.[1] Some elements are even softer, such as potassium, 0.4. Graphite lies between 1 and 2;[2] diamond, made of the same atoms, scratches everything here. A steel knife, about 5.5,[3] scratches copper and iron, not chromium. You need not try it.",
-    "hu": "A harmadik nyom a keménység: a keményebb anyag megkarcolja a puhábbat. A Mohs-skála az 1-estől, a zsírkőtől a 10-esig, a gyémántig tart.[1] A kálium ennél is puhább, 0,4-es. A grafit 1 és 2 közé esik,[2] az ugyanilyen atomokból álló gyémánt itt mindent megkarcol. Az acélkés, kb. 5,5-del,[3] megkarcolja a rezet és a vasat, a krómot nem. Nem kell kipróbálnod.",
+    "en": "The third clue is the hardness: the harder material scratches the softer. The Mohs scale runs from 1, talc, to 10, diamond.[1] Some elements are even softer, such as potassium, 0.4. Graphite lies between 1 and 2;[2] diamond, made of the same atoms, scratches everything here. A steel knife, about 5.5,[1] scratches copper and iron, not chromium. You need not try it.",
+    "hu": "A harmadik nyom a keménység: a keményebb anyag megkarcolja a puhábbat. A Mohs-skála az 1-estől, a zsírkőtől a 10-esig, a gyémántig tart.[1] A kálium ennél is puhább, 0,4-es. A grafit 1 és 2 közé esik,[2] az ugyanilyen atomokból álló gyémánt itt mindent megkarcol. Az acélkés, kb. 5,5-del,[1] megkarcolja a rezet és a vasat, a krómot nem. Nem kell kipróbálnod.",
     "src": [
-     "https://en.wikipedia.org/wiki/Mohs_scale",
-     "https://commonminerals.esci.umn.edu/minerals-g-m/graphite",
-     "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20276&section=3.6"
+     "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20276&section=3.6",
+     "https://commonminerals.esci.umn.edu/minerals-g-m/graphite"
     ]
    },
    {
@@ -951,24 +953,25 @@ window.TOURS=[
     "en": "Most of you is four elements: oxygen, carbon, hydrogen and nitrogen make up about 96% of your body mass. Oxygen alone is about 65%, because more than half of you is water, H₂O.[1] Carbon, about 18%, is the backbone of the rest: proteins, fats, sugars.",
     "hu": "A tested nagy része négy elem: az oxigén, a szén, a hidrogén és a nitrogén a tömeged kb. 96%-a. Az oxigén egymaga nagyjából 65%, mert több mint a feled víz, H₂O.[1] A szén, nagyjából 18%, a többi anyag váza: a fehérjéké, a zsíroké, a cukroké.",
     "src": [
-     "https://en.wikipedia.org/wiki/Composition_of_the_human_body"
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter"
     ]
    },
    {
     "h": "#hydrogen&view=life",
-    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 63 of every 100 atoms in you are hydrogen, although it is only about a tenth of your mass.[1] Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
-    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 63 hidrogén, pedig a tömegednek csak kb. a tizede.[1] A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog.",
+    "en": "Count atoms instead of weighing them, and the order changes. Now hydrogen leads: about 63 of every 100 atoms in you are hydrogen,[1] although it is only about a tenth of your mass.[2] Hydrogen atoms are the lightest of all. A share by mass and a share by number are two different things.",
+    "hu": "Ha az atomokat nem mérjük, hanem megszámoljuk, más lesz a sorrend. Most a hidrogén vezet: minden 100 atomodból nagyjából 63 hidrogén,[1] pedig a tömegednek csak kb. a tizede.[2] A hidrogénatom a legkönnyebb. A tömeg szerinti és a darabszám szerinti arány két különböző dolog.",
     "src": [
-     "https://en.wikipedia.org/wiki/Composition_of_the_human_body"
+     "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105403",
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter"
     ],
     "fig": "hundred"
    },
    {
     "h": "#calcium&view=life",
-    "en": "Next come the minerals. An adult carries about one kilogram of calcium, nearly all of it in the bones and teeth,[1,2] together with phosphorus. Sodium, potassium and chlorine are in the body as ions, charged atoms. They help to carry the signals of your nerves.[3]",
-    "hu": "Ezután jönnek az ásványi anyagok. Egy felnőttben nagyjából egy kilogramm kalcium van, szinte mind a csontokban és a fogakban,[1,2] a foszforral együtt. A nátrium, a kálium és a klór ionként, vagyis töltéssel rendelkező atomként van a testben. Segítenek továbbítani az idegek jeleit.[3]",
+    "en": "Next come the minerals. An adult carries about one kilogram of calcium,[1] nearly all of it in the bones and teeth,[2] together with phosphorus. Sodium, potassium and chlorine are in the body as ions, charged atoms. They help to carry the signals of your nerves.[3]",
+    "hu": "Ezután jönnek az ásványi anyagok. Egy felnőttben nagyjából egy kilogramm kalcium van,[1] szinte mind a csontokban és a fogakban,[2] a foszforral együtt. A nátrium, a kálium és a klór ionként, vagyis töltéssel rendelkező atomként van a testben. Segítenek továbbítani az idegek jeleit.[3]",
     "src": [
-     "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter",
      "https://lpi.oregonstate.edu/mic/minerals/calcium",
      "https://www.ncbi.nlm.nih.gov/books/NBK10857/"
     ]
@@ -987,7 +990,7 @@ window.TOURS=[
     "en": "Now look under your feet. In the Earth's crust oxygen leads again, with 46%, but its partner is silicon, 28%. Joined together they make up quartz, sand and most rocks. Aluminium (8%) and iron (almost 6%) follow.[1] So the oxygen in a stone is not a gas: it is bound in a compound.",
     "hu": "Most nézz a lábad alá. A földkéregben is az oxigén vezet, 46%-kal, de a társa a szilícium, 28%-kal. Együtt adják a kvarcot, a homokot és a legtöbb kőzetet. Az alumínium (8%) és a vas (majdnem 6%) következik.[1] A kőben tehát az oxigén nem gáz: vegyületben van megkötve.",
     "src": [
-     "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust"
+     "https://education.jlab.org/glossary/abund_ele.html"
     ]
    },
    {
@@ -995,7 +998,7 @@ window.TOURS=[
     "en": "Compare the two. Carbon is about 18% of you, but only 200 grams in every tonne of the crust.[1] Living things collect it: plants take carbon dioxide from the air and build it in, and animals eat the plants.[2] Nearly all the carbon in you was once carbon dioxide in the air or in water.",
     "hu": "Hasonlítsd össze a kettőt. A szén a tömeged nagyjából 18%-a, a földkéregnek viszont minden tonnájában csak 200 gramm van belőle.[1] Az élőlények összegyűjtik: a növények a levegő szén-dioxidjából veszik fel, és beépítik magukba, az állatok pedig megeszik a növényeket.[2] A benned lévő szén szinte mind szén-dioxid volt egykor, a levegőben vagy a vízben.",
     "src": [
-     "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust",
+     "https://www.worldatlas.com/science/the-most-abundant-elements-in-the-earth-s-crust.html",
      "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/"
     ]
    },
@@ -1004,7 +1007,7 @@ window.TOURS=[
     "en": "The crust is only the Earth's thin skin. For the whole Earth the leader is iron, about a third of its mass.[1] When the young Earth was molten, much of the heavy iron sank to the middle and formed the core.[2] Nobody has been there: we know it from earthquake waves, from the Earth's mass and from meteorites.[3]",
     "hu": "A kéreg csak a Föld vékony héja. Az egész Földben a vas vezet, a tömegének nagyjából harmada.[1] Amikor a fiatal Föld olvadt volt, a nehéz vas nagy része középre süllyedt, és létrejött a mag.[2] Oda még senki nem jutott el: a földrengéshullámokból, a Föld tömegéből és a meteoritokból tudjuk.[3]",
     "src": [
-     "https://en.wikipedia.org/wiki/Earth",
+     "https://www.knowledgedoor.com/2/elements_handbook/element_abundances_in_the_bulk_earth.html",
      "https://www.usgs.gov/media/audio/what-do-we-know-about-interior-earth",
      "https://www.astronomy.com/science/how-do-we-know-whats-deep-inside-earth/"
     ]
@@ -1014,7 +1017,7 @@ window.TOURS=[
     "en": "Rare elements are worth a search. A tonne of average rock holds only about 4 milligrams of gold.[1] Mines work where nature has collected it, and even there a few grams in a tonne are often enough. A tonne of old mobile phones can hold more gold than a tonne of ore,[2] so recycling pays.",
     "hu": "A ritka elemeket érdemes keresni. Egy tonna átlagos kőzetben csak nagyjából 4 milligramm arany van.[1] Bányát ott nyitnak, ahol a természet összegyűjtötte, és sokszor ott is elég tonnánként néhány gramm. Egy tonna régi mobiltelefonban több arany lehet, mint egy tonna ércben,[2] ezért megéri újrahasznosítani.",
     "src": [
-     "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust",
+     "https://www.worldatlas.com/science/the-most-abundant-elements-in-the-earth-s-crust.html",
      "https://www.eurekalert.org/multimedia/803382"
     ]
    }
@@ -1076,7 +1079,7 @@ window.TOURS=[
     "en": "Coloured by where the elements of our Solar System came from. Nearly all the hydrogen, most of the helium and a little lithium date from the Big Bang, the birth of the universe 13.8 billion years ago. Most other elements up to iron were made later in stars, by joining light atomic nuclei into heavier ones.[1] This is called fusion. The elements heavier than iron mostly came about in another way, as you will see.",
     "hu": "A színek azt mutatják, honnan származnak a Naprendszer elemei. Szinte az összes hidrogén, a hélium nagy része és egy kevés lítium az ősrobbanásból, a világegyetem 13,8 milliárd évvel ezelőtti születéséből való. A vasig terjedő többi elem nagy része később, csillagokban készült, könnyű atommagok egyesítésével nehezebbekké.[1] Ezt magfúziónak hívjuk. A vasnál nehezebb elemek többnyire másképp jöttek létre, erről is lesz szó.",
     "src": [
-     "https://en.wikipedia.org/wiki/Nucleosynthesis"
+     "https://astronomy.com/science/cosmic-ingredients-how-the-universe-forges-elements"
     ]
    },
    {
@@ -1097,7 +1100,7 @@ window.TOURS=[
     "en": "Heavier elements are built by capturing neutrons, the particles without electric charge in atomic nuclei: slowly in ageing stars, or quickly in rare events such as neutron star mergers.[1] Most of our gold, by one estimate about 94%, comes from the quick kind.[2]",
     "hu": "A nehezebb elemek neutronok, az atommag elektromos töltés nélküli részecskéi befogásával épülnek fel: lassan öregedő csillagokban, vagy gyorsan ritka eseményekben, például neutroncsillagok összeolvadásakor.[1] Aranyunk nagy része, egy becslés szerint mintegy 94%-a a gyors fajtából származik.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Nucleosynthesis",
+     "https://www.astronomy.com/?p=167003",
      "https://arxiv.org/pdf/1911.02545"
     ]
    },
@@ -1106,7 +1109,7 @@ window.TOURS=[
     "en": "Look at the right end of the bottom row and the end of row 7: there the colour for elements made by people takes over. They come from reactors and particle accelerators.[1]",
     "hu": "Nézd meg az alsó sor jobb végét és a 7. sor végét: ott az ember által előállított elemek színe veszi át a helyet. Ezek reaktorokból és részecskegyorsítókból származnak.[1]",
     "src": [
-     "https://en.wikipedia.org/wiki/Synthetic_element"
+     "https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy"
     ]
    }
   ],
@@ -1159,18 +1162,20 @@ window.TOURS=[
    },
    {
     "h": "#view=year&year=1800",
-    "en": "By 1800 there were 33. Chemistry had become an experimental science: oxygen, hydrogen and nitrogen were found in the 1700s,[1] and many metals were separated from their ores.",
-    "hu": "1800-ra már 33 volt. A kémia kísérleti tudománnyá vált: az oxigént, a hidrogént és a nitrogént az 1700-as években fedezték fel,[1] és sok fémet választottak le az ércéből.",
+    "en": "By 1800 there were 33. Chemistry had become an experimental science: oxygen, hydrogen and nitrogen were found in the 1700s,[1,2,3] and many metals were separated from their ores.",
+    "hu": "1800-ra már 33 volt. A kémia kísérleti tudománnyá vált: az oxigént, a hidrogént és a nitrogént az 1700-as években fedezték fel,[1,2,3] és sok fémet választottak le az ércéből.",
     "src": [
-     "https://en.wikipedia.org/wiki/Discovery_of_chemical_elements"
+     "https://ciaaw.org/oxygen.htm",
+     "https://ciaaw.org/hydrogen.htm",
+     "https://ciaaw.org/nitrogen.htm"
     ]
    },
    {
     "h": "#view=year&year=1869",
-    "en": "In 1869, when Dmitri Mendeleev arranged the known elements into a table, there were 63.[1] He left gaps where the pattern said an element should be, and predicted its properties. Gallium (1875) and germanium (1886) filled two of them.[1]",
-    "hu": "1869-ben, amikor Dmitrij Mengyelejev táblázatba rendezte az ismert elemeket, 63 volt belőlük.[1] Ahol a minta szerint egy elemnek kellett volna lennie, ott hézagot hagyott, és megjósolta a tulajdonságait. Ezek közül kettőt a gallium (1875) és a germánium (1886) töltött ki.[1]",
+    "en": "In 1869, when Dmitri Mendeleev arranged the known elements into a table, there were 63. He left gaps where the pattern said an element should be, and predicted its properties.[1] Gallium (1875) and germanium (1886) filled two of them.[1]",
+    "hu": "1869-ben, amikor Dmitrij Mengyelejev táblázatba rendezte az ismert elemeket, 63 volt belőlük. Ahol a minta szerint egy elemnek kellett volna lennie, ott hézagot hagyott, és megjósolta a tulajdonságait.[1] Ezek közül kettőt a gallium (1875) és a germánium (1886) töltött ki.[1]",
     "src": [
-     "https://en.wikipedia.org/wiki/History_of_the_periodic_table"
+     "https://periodic-table.rsc.org/about"
     ]
    },
    {
@@ -1178,7 +1183,7 @@ window.TOURS=[
     "en": "By 1950 there were 98. Nuclear physics made it possible to create elements that hardly occur in nature, from technetium to californium.[1]",
     "hu": "1950-re 98 lett. A magfizika lehetővé tette olyan elemek előállítását, amelyek a természetben alig fordulnak elő, a technéciumtól a kaliforniumig.[1]",
     "src": [
-     "https://en.wikipedia.org/wiki/Discovery_of_chemical_elements"
+     "https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy"
     ]
    },
    {
@@ -1186,7 +1191,7 @@ window.TOURS=[
     "en": "Two elements have Hungarian links. Tellurium was found in 1782 by Franz-Joseph Müller von Reichenstein (Müller Ferenc) in an ore from Transylvania, and independently by Pál Kitaibel in 1789.[1] Hafnium was announced in 1923 by Dirk Coster and George de Hevesy (Hevesy György).[2] In the story, scroll to the chapter Through history.",
     "hu": "Két elemnek magyar vonatkozása van. A tellúrt 1782-ben Müller Ferenc (Franz-Joseph Müller von Reichenstein) találta meg egy erdélyi ércben, tőle függetlenül pedig Kitaibel Pál 1789-ben.[1] A hafnium felfedezését 1923-ban Dirk Coster és Hevesy György jelentette be.[2] A sztoriban görgess „A történelemben” fejezethez.",
     "src": [
-     "https://en.wikipedia.org/wiki/Tellurium",
+     "https://ciaaw.org/tellurium.htm",
      "https://periodic-table.rsc.org/element/72/hafnium"
     ]
    },
@@ -1210,10 +1215,9 @@ window.TOURS=[
    },
    {
     "h": "#oganesson&view=year&year=2026",
-    "en": "Why is it so hard? The calcium beam that made the last elements would need targets that cannot be made in usable amounts.[1] With heavier beams, two nuclei very rarely join and stay together, so one atom can take years.[2] Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
-    "hu": "Miért ilyen nehéz? A legutóbbi elemeket előállító kalciumnyalábhoz olyan céltárgy kellene, amilyet használható mennyiségben nem lehet előállítani.[1] Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak.[2] A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni.",
+    "en": "Why is it so hard? The calcium beam that made the last elements would need targets heavier than californium, and those decay too quickly to be of use.[1] With heavier beams, two nuclei very rarely join and stay together, so one atom can take years.[1] Scientists also want to learn where the table ends: at some point a nucleus with too many protons can no longer hold together.",
+    "hu": "Miért ilyen nehéz? A legutóbbi elemeket előállító kalciumnyalábhoz a kaliforniumnál nehezebb céltárgy kellene, az pedig túl gyorsan elbomlik.[1] Nehezebb nyalábokkal nagyon ritka, hogy a két atommag egyesül és együtt is marad, így egyetlen atomra évekig várhatnak.[1] A kutatók azt is szeretnék megtudni, hol ér véget a táblázat: egy ponton túl a túl sok protont tartalmazó atommag már nem tud egyben maradni.",
     "src": [
-     "https://en.wikipedia.org/wiki/Ununennium",
      "https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/"
     ]
    }
@@ -3575,7 +3579,7 @@ window.TOURS=[
      "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
      "https://ods.od.nih.gov/factsheets/Fluoride-Consumer/",
      "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch10/group7.php",
-     "https://en.wikipedia.org/wiki/Superheavy_element"
+     "https://arxiv.org/abs/2503.14746"
     ]
    }
   ],
@@ -3641,7 +3645,7 @@ window.TOURS=[
     "hu": "A 16. csoport az oxigénnel kezdődik; alatta a kén, a szelén, a tellúr és a polónium áll. Mindnek hat külső elektronja van, kettővel kevesebb nyolcnál, ezért a kettes szám gyakran előkerül a kémiájukban: hajlamosak két elektront felvenni vagy két kötést kialakítani. De nézd meg az oszlop színeit. Ez a család átlépi a lépcsőt, a nemfémektől egy félfémen át egy fémig.[1] A csoport görög eredetű nevét, a kalkogént, általában „ércképzőnek” fordítják.[2]",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)",
-     "https://en.wikipedia.org/wiki/Chalcogen"
+     "https://homepages.uc.edu/~jensenwb/reprints/072.%20Chalcogen.pdf"
     ]
    },
    {
@@ -3668,7 +3672,7 @@ window.TOURS=[
     "hu": "A fémekkel oxidokat és szulfidokat képeznek, O²⁻- és S²⁻-ionokkal vagy ehhez közeli kötésekkel. Két elektron kell hozzájuk, ezért a jellemző képletek: Na₂O, MgO és Al₂O₃, és ugyanígy Na₂S, MgS és Al₂S₃. A vas és a kén hevített keveréke felizzik, és fekete vas-szulfid, FeS lesz belőle.[1] A csoport neve találó: sok fémet oxidként vagy szulfidként bányásznak.[2] A vas főleg a hematitból, Fe₂O₃, és a magnetitből, Fe₃O₄, a cink a szfaleritből, ZnS, az ólom a galenitből, PbS, származik.",
     "src": [
      "https://edu.rsc.org/experiment/iron-and-sulfur-reaction/713.article",
-     "https://en.wikipedia.org/wiki/Chalcogen"
+     "https://homepages.uc.edu/~jensenwb/reprints/072.%20Chalcogen.pdf"
     ]
    },
    {
@@ -3679,7 +3683,7 @@ window.TOURS=[
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Chemistry_of_the_Main_Group_Elements_(Barron)/09%3A_Group_16/9.07%3A_Chalconide_Hydrides",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_22%3A_The_p-Block_Elements/Chapter_22.4%3A_The_Elements_of_Group_16_(The_Chalcogens)",
-     "https://en.wikipedia.org/wiki/Hydrogen_chalcogenide"
+     "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
     ]
    },
    {
@@ -3734,15 +3738,16 @@ window.TOURS=[
    },
    {
     "h": "#selenium&view=life&level=core",
-    "en": "What are they to us? Oxygen makes up about 65% of the body’s mass,[1] mostly in water. Sulfur is in proteins: it helps to cross-link the keratin of hair,[2] and one of its compounds gives crushed garlic its smell.[3] We need selenium only in traces, and too much of it is harmful.[4] Tellurium has no known task in us; with cadmium it is used in solar cells.[5] Polonium, found by Marie and Pierre Curie in 1898, is an alpha emitter and highly toxic because of its radioactivity.[6] Livermorium has been made only in laboratories, and its atoms decay within a fraction of a second.[1]",
-    "hu": "Mit jelentenek nekünk? A test tömegének kb. 65%-a oxigén,[1] főleg a vízben. A kén a fehérjékben van: segít összekötni a haj keratinjának szálait,[2] és egyik vegyülete adja a zúzott fokhagyma szagát.[3] Szelénből csak nyomnyi kell, a túl sok pedig árt.[4] A tellúrnak nem ismerjük szerepét bennünk; kadmiummal napelemekben használják.[5] A polónium, amelyet Marie és Pierre Curie fedezett fel 1898-ban, alfa-sugárzó, és a radioaktivitása miatt erősen mérgező.[6] Livermóriumot csak laboratóriumban állítottak elő, és atomjai a másodperc törtrésze alatt elbomlanak.[1]",
+    "en": "What are they to us? Oxygen makes up about 65% of the body’s mass,[1] mostly in water. Sulfur is in proteins: it helps to cross-link the keratin of hair,[2] and one of its compounds gives crushed garlic its smell.[3] We need selenium only in traces, and too much of it is harmful.[4] Tellurium has no known task in us; with cadmium it is used in solar cells.[5] Polonium, found by Marie and Pierre Curie in 1898, is an alpha emitter and highly toxic because of its radioactivity.[6] Livermorium has been made only in laboratories, and its atoms decay within a fraction of a second.[7]",
+    "hu": "Mit jelentenek nekünk? A test tömegének kb. 65%-a oxigén,[1] főleg a vízben. A kén a fehérjékben van: segít összekötni a haj keratinjának szálait,[2] és egyik vegyülete adja a zúzott fokhagyma szagát.[3] Szelénből csak nyomnyi kell, a túl sok pedig árt.[4] A tellúrnak nem ismerjük szerepét bennünk; kadmiummal napelemekben használják.[5] A polónium, amelyet Marie és Pierre Curie fedezett fel 1898-ban, alfa-sugárzó, és a radioaktivitása miatt erősen mérgező.[6] Livermóriumot csak laboratóriumban állítottak elő, és atomjai a másodperc törtrésze alatt elbomlanak.[7]",
     "src": [
-     "https://en.wikipedia.org/wiki/Chalcogen",
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247342",
      "https://pubmed.ncbi.nlm.nih.gov/33801955/",
      "https://ods.od.nih.gov/factsheets/Selenium-Consumer/",
      "https://periodic-table.rsc.org/element/52/tellurium",
-     "https://periodic-table.rsc.org/element/84/polonium"
+     "https://periodic-table.rsc.org/element/84/polonium",
+     "https://ciaaw.org/radioactive-elements.htm"
     ]
    }
   ],
@@ -3958,10 +3963,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#view=cat&only=e&level=core",
-    "en": "The second column is group 2: beryllium, magnesium, calcium, strontium, barium and radium. Each has two electrons more than a noble gas, and in most of their compounds both have been given away: Mg²⁺, Ca²⁺, Ba²⁺.[1] The name is old. Early chemists called a solid an earth if water did not dissolve it and fire did not change it. Lime and its relatives were earths, but they made water alkaline.[1] Only later did it turn out that these earths are oxides, and that each hides a metal.",
-    "hu": "A második oszlop a 2. csoport: a berillium, a magnézium, a kalcium, a stroncium, a bárium és a rádium. Mindegyiknek két elektronnal több van, mint egy nemesgáznak, és a legtöbb vegyületükben mindkettőt leadták: Mg²⁺, Ca²⁺, Ba²⁺.[1] A név régi. A korai kémikusok földnek hívták az olyan szilárd anyagot, amelyet a víz nem oldott fel, és a tűz nem változtatott meg. A mész és rokonai ilyen földek voltak, de lúgossá, vagyis alkálivá tették a vizet.[1] Csak később derült ki, hogy ezek a földek oxidok, és mindegyikben egy fém rejtőzik.",
+    "en": "The second column is group 2: beryllium, magnesium, calcium, strontium, barium and radium. Each has two electrons more than a noble gas, and in most of their compounds both have been given away: Mg²⁺, Ca²⁺, Ba²⁺.[1] The name is old. Early chemists called a solid an earth if water did not dissolve it and fire did not change it. Lime and its relatives were earths, but they made water alkaline.[2] Only later did it turn out that these earths are oxides, and that each hides a metal.",
+    "hu": "A második oszlop a 2. csoport: a berillium, a magnézium, a kalcium, a stroncium, a bárium és a rádium. Mindegyiknek két elektronnal több van, mint egy nemesgáznak, és a legtöbb vegyületükben mindkettőt leadták: Mg²⁺, Ca²⁺, Ba²⁺.[1] A név régi. A korai kémikusok földnek hívták az olyan szilárd anyagot, amelyet a víz nem oldott fel, és a tűz nem változtatott meg. A mész és rokonai ilyen földek voltak, de lúgossá, vagyis alkálivá tették a vizet.[2] Csak később derült ki, hogy ezek a földek oxidok, és mindegyikben egy fém rejtőzik.",
     "src": [
-     "https://en.wikipedia.org/wiki/Alkaline_earth_metal"
+     "https://www.ebsco.com/research-starters/earth-and-atmospheric-sciences/alkaline-earth-metals",
+     "https://westportlibrary.libguides.com/Elements/AlkalineEarthMetals"
     ]
    },
    {
@@ -4139,12 +4145,13 @@ window.TOURS=[
    },
    {
     "h": "#view=mp&level=core",
-    "en": "Compare the five. Boron melts above 2000 °C, because covalent bonds run through its whole crystal. Gallium melts at 30 °C, in a warm hand.[1] In solid gallium the atoms stand in pairs, and this is thought to be one reason why it melts so easily.[2] The ionisation energy is odd too: after aluminium it hardly falls. Before gallium come ten elements that fill d electrons, and before thallium also those that fill f electrons. These inner electrons screen the growing charge of the nucleus poorly, so the outer ones are held more firmly than you would expect.[3]",
-    "hu": "Hasonlítsd össze az ötöt. A bór 2000 °C fölött olvad, mert egész kristályát kovalens kötések járják át. A gallium 30 °C-on olvad, akár egy meleg kézben is.[1] A szilárd galliumban az atomok párokban állnak, és valószínűleg ez az egyik oka, hogy ilyen könnyen olvad.[2] Az ionizációs energia is furcsa: az alumínium után alig csökken. A gallium előtt tíz olyan elem áll, amelyben d-elektronok töltődnek be, a tallium előtt f-elektronok is. Ezek a belső elektronok rosszul árnyékolják az atommag növekvő töltését, ezért a mag a külsőket a vártnál erősebben tartja.[3]",
+    "en": "Compare the five. Boron melts above 2000 °C, because covalent bonds run through its whole crystal. Gallium melts at 30 °C, in a warm hand.[1] In solid gallium the atoms stand in pairs, and this has long been given as a reason why it melts so easily;[2] a study of 2024 calls for a new explanation.[3] The ionisation energy is odd too: after aluminium it hardly falls. Before gallium come ten elements that fill d electrons, and before thallium also those that fill f electrons. These inner electrons screen the growing charge of the nucleus poorly, so the outer ones are held more firmly than you would expect.[4]",
+    "hu": "Hasonlítsd össze az ötöt. A bór 2000 °C fölött olvad, mert egész kristályát kovalens kötések járják át. A gallium 30 °C-on olvad, akár egy meleg kézben is.[1] A szilárd galliumban az atomok párokban állnak, és sokáig ezt tartották az egyik okának, hogy ilyen könnyen olvad;[2] egy 2024-es kutatás szerint új magyarázat kell.[3] Az ionizációs energia is furcsa: az alumínium után alig csökken. A gallium előtt tíz olyan elem áll, amelyben d-elektronok töltődnek be, a tallium előtt f-elektronok is. Ezek a belső elektronok rosszul árnyékolják az atommag növekvő töltését, ezért a mag a külsőket a vártnál erősebben tartja.[4]",
     "fig": "borontrend",
     "src": [
      "https://periodic-table.rsc.org/element/31/gallium",
-     "https://en.wikipedia.org/wiki/Gallium",
+     "https://pubs.rsc.org/en/content/articlehtml/2014/cp/c4cp03643c",
+     "https://www.auckland.ac.nz/en/news/2024/07/01/strange-metal-gallium-s-quirk-revealed-by-research-.html",
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13"
     ],
     "vid": [
@@ -4857,12 +4864,12 @@ window.TOURS=[
    },
    {
     "h": "#zinc&view=blk&level=core",
-    "en": "Back to the label. The IUPAC Gold Book calls an element a transition element if its atom, or one of its positive ions, has an incomplete d subshell.[1] Test it in the figure. Scandium passes because of its atom, 3d¹. Copper passes because of its ion: the atom has 3d¹⁰, but Cu²⁺ has 3d⁹. Zinc has ten in both, so it does not pass. By this rule there are nine. But a later IUPAC guide, of 2011, counts all elements of groups 3 to 12,[2] and this page also gives zinc the colour of the transition metals. So the answer depends on the definition. What will your label say?",
-    "hu": "Vissza a felirathoz. Az IUPAC Arany Könyve szerint átmeneti elem az, amelynek az atomjában vagy valamelyik pozitív ionjában nem teljes a d alhéj.[1] Próbáld ki az ábrán. A szkandium az atomja miatt felel meg: 3d¹. A réz az ionja miatt: az atomja 3d¹⁰, de a Cu²⁺ 3d⁹. A cinkben mindkettőben tíz van, tehát nem felel meg. E szerint kilencen vannak. Egy későbbi, 2011-es IUPAC-útmutató viszont a 3–12. csoport minden elemét ide számítja,[2] és ez az oldal is az átmenetifémek színét adja a cinknek. A válasz tehát a definíción múlik. Mi áll majd a te feliratodon?",
+    "en": "Back to the label. The IUPAC Gold Book calls an element a transition element if its atom, or one of its positive ions, has an incomplete d subshell.[1] Test it in the figure. Scandium passes because of its atom, 3d¹. Copper passes because of its ion: the atom has 3d¹⁰, but Cu²⁺ has 3d⁹. Zinc has ten in both, so it does not pass. By this rule there are nine. But the word is used more widely too: often all elements of groups 3 to 12 are called transition elements,[2] and this page also gives zinc the colour of the transition metals. So the answer depends on the definition. What will your label say?",
+    "hu": "Vissza a felirathoz. Az IUPAC Arany Könyve szerint átmeneti elem az, amelynek az atomjában vagy valamelyik pozitív ionjában nem teljes a d alhéj.[1] Próbáld ki az ábrán. A szkandium az atomja miatt felel meg: 3d¹. A réz az ionja miatt: az atomja 3d¹⁰, de a Cu²⁺ 3d⁹. A cinkben mindkettőben tíz van, tehát nem felel meg. E szerint kilencen vannak. A szót viszont tágabban is használják: gyakran a 3–12. csoport minden elemét átmeneti elemnek nevezik,[2] és ez az oldal is az átmenetifémek színét adja a cinknek. A válasz tehát a definíción múlik. Mi áll majd a te feliratodon?",
     "fig": "dcount",
     "src": [
      "https://old.goldbook.iupac.org/pdf/T06456.pdf",
-     "https://en.wikipedia.org/wiki/Transition_metal"
+     "https://pubs.rsc.org/en/content/articlepdf/2019/dt/c9dt00765b"
     ]
    }
   ],
@@ -4932,11 +4939,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#copper&view=look&t=298&level=core",
-    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow.[1] Caesium is pale gold for a similar reason. Osmium is the opposite case: it reflects less red and orange light than blue, so it has a bluish tint.[2] Gold's colour is fully explained only at the expert level, in the tour on heavy atoms.",
-    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga.[1] A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből, ezért kékes árnyalatú.[2] Az arany színét teljesen csak a profi szinten, a nehéz atomokról szóló túrában magyarázzuk meg.",
+    "en": "Colour starts with light. White light is a mix of all colours; a substance looks coloured when it absorbs part of that light, and we see what is left. In metals the free electrons reflect almost all visible light about equally, so most metals look silvery grey. Copper and gold are the exceptions: they absorb part of the blue and green light, so the light they reflect is reddish or yellow.[1] Caesium is pale gold for a similar reason. Osmium is the opposite case: it has a bluish tint,[2] because it reflects less red and orange light than blue. Gold's colour is fully explained only at the expert level, in the tour on heavy atoms.",
+    "hu": "A szín a fénnyel kezdődik. A fehér fény az összes szín keveréke; egy anyag akkor színes, ha ennek egy részét elnyeli, és mi a maradékot látjuk. A fémekben a szabad elektronok a látható fény szinte minden színét egyformán visszaverik, ezért a legtöbb fém ezüstösszürke. Kivétel a réz és az arany: a kék és a zöld fény egy részét elnyelik, így a visszavert fény vöröses, illetve sárga.[1] A cézium hasonló okból halvány aranyszínű. Az ozmium fordított eset: kékes árnyalatú,[2] mert a vörös és a narancs fényből kevesebbet ver vissza, mint a kékből. Az arany színét teljesen csak a profi szinten, a nehéz atomokról szóló túrában magyarázzuk meg.",
     "src": [
      "https://www.webexhibits.org/causesofcolor/9.html",
-     "https://en.wikipedia.org/wiki/Osmium"
+     "https://winter.group.shef.ac.uk/webelements/osmium/"
     ]
    },
    {
@@ -4945,7 +4952,7 @@ window.TOURS=[
     "hu": "A nemfémekben az elektronok kötésekben vannak, és a fény elnyelésekor egyikük magasabb energiaszintre lép. A halogének csoportjában lefelé haladva a molekulák nagyobbak, és ehhez a lépéshez kevesebb energia kell,[1] ezért az elnyelt fény az ibolya végtől a zöld felé tolódik, a látott szín pedig mélyül: a fluor halványsárga, a klór sárgászöld, a bróm vörösbarna folyadék, a jód ibolyásfekete kristály, amelyből ibolyaszínű gőz száll fel. A kén, egy másik nemfém, élénksárga.[2]",
     "src": [
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_17%3A_The_Halogens/0Group_17%3A_Physical_Properties_of_the_Halogens",
-     "https://en.wikipedia.org/wiki/Sulfur"
+     "https://www.chm.bris.ac.uk/motm/S8/s8h.htm"
     ]
    },
    {
@@ -4958,10 +4965,10 @@ window.TOURS=[
    },
    {
     "h": "#sulfur&view=look&t=480&level=core",
-    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows thousands of times thicker and turns dark red.[1] Drag the temperature slider between 390 and 540 K to watch it.",
-    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék sok ezerszer sűrűbben folyó lesz, és sötétvörösre színeződik.[1] Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld.",
+    "en": "The colour can change inside one phase when the structure changes. Sulfur melts at about 115 °C into a runny pale yellow liquid of S₈ rings. Above 159 °C the rings open and join into long chains: the melt grows about two thousand times thicker and turns dark red.[1] Drag the temperature slider between 390 and 540 K to watch it.",
+    "hu": "A szín egy halmazállapoton belül is változhat, ha a szerkezet megváltozik. A kén kb. 115 °C-on híg, halványsárga folyadékká olvad, amely S₈-gyűrűkből áll. 159 °C fölött a gyűrűk felnyílnak, és hosszú láncokká kapcsolódnak: az olvadék nagyjából kétezerszer sűrűbben folyó lesz, és sötétvörösre színeződik.[1] Húzd a hőmérséklet-csúszkát 390 és 540 K között, és figyeld.",
     "src": [
-     "https://en.wikipedia.org/wiki/Sulfur"
+     "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch10/group6.php"
     ]
    },
    {
@@ -4970,7 +4977,7 @@ window.TOURS=[
     "hu": "A lángban fordítva történik: az atomok nem elnyelik, hanem kibocsátják a fényt. A hő egy elektront magasabb energiaszintre emel; amikor visszaesik, az atom pontosan meghatározott energiájú, vagyis pontosan meghatározott színű fényt sugároz ki. Minden elemnek megvannak a saját vonalai, ezért a láng színe elárulja, melyik fém van a mintában.[1] A nátrium 589 nm-es sárga fénye olyan erős, hogy már nyomnyi nátrium is elnyomja a többi színt.[2]",
     "src": [
      "https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article",
-     "https://en.wikipedia.org/wiki/Flame_test"
+     "https://www.soinc.org/sites/default/files/uploaded_files/flametest.pdf"
     ],
     "fig": "spectrum"
    },
@@ -4979,7 +4986,7 @@ window.TOURS=[
     "en": "Potassium colours the flame lilac; through cobalt-blue glass, which holds back sodium's yellow, it can be seen even beside sodium.[1] Lithium and strontium give crimson, calcium brick red, barium pale green, and copper green, or blue with chloride.[2] Some of these colours come from small molecules formed in the flame, such as CaOH or CuCl, not from free atoms. Fireworks use the same chemistry: strontium for red, barium for green, sodium for yellow and copper for blue.",
     "hu": "A kálium fakóibolyára festi a lángot; kobaltkék üvegen át, amely visszatartja a nátrium sárgáját, nátrium mellett is látható.[1] A lítium és a stroncium kárminvörös, a kalcium téglavörös, a bárium fakózöld, a réz zöld, kloriddal kék lángot ad.[2] E színek egy részét nem szabad atomok, hanem a lángban képződő kis molekulák, például a CaOH vagy a CuCl adják. A tűzijáték ugyanezt használja: vöröshöz stronciumot, zöldhöz báriumot, sárgához nátriumot, kékhez rezet.",
     "src": [
-     "https://en.wikipedia.org/wiki/Flame_test",
+     "https://chem.libretexts.org/Courses/Hope_College/General_Chemistry_Labs/Pre-Lab_Materials/Flame_Test",
      "https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article"
     ]
    },
@@ -5066,10 +5073,10 @@ window.TOURS=[
   "steps": [
    {
     "h": "#carbon&view=iso&level=core",
-    "en": "All atoms of one element have the same number of protons, but the number of neutrons can differ. These versions are called isotopes, and they are named by their mass number, protons plus neutrons. Carbon has two stable isotopes, carbon-12 and carbon-13, and many radioactive ones.[1]",
-    "hu": "Egy elem minden atomjában ugyanannyi proton van, a neutronok száma viszont eltérhet. Ezeket a változatokat izotópoknak hívjuk, és a tömegszámukkal, a protonok és neutronok összegével nevezzük meg őket. A szénnek két stabil izotópja van, a szén-12 és a szén-13, és sok radioaktív.[1]",
+    "en": "All atoms of one element have the same number of protons, but the number of neutrons can differ. These versions are called isotopes, and they are named by their mass number, protons plus neutrons. Carbon has two stable isotopes, carbon-12 and carbon-13,[1] and many radioactive ones, such as carbon-14.",
+    "hu": "Egy elem minden atomjában ugyanannyi proton van, a neutronok száma viszont eltérhet. Ezeket a változatokat izotópoknak hívjuk, és a tömegszámukkal, a protonok és neutronok összegével nevezzük meg őket. A szénnek két stabil izotópja van, a szén-12 és a szén-13,[1] és sok radioaktív is, például a szén-14.",
     "src": [
-     "https://en.wikipedia.org/wiki/Isotopes_of_carbon"
+     "https://ciaaw.org/carbon.htm"
     ]
    },
    {
@@ -5077,7 +5084,7 @@ window.TOURS=[
     "en": "Coloured by the number of stable isotopes. Tin has the most, ten.[1] Elements with an even atomic number tend to have far more than their odd neighbours, because protons and neutrons are most stable in pairs.[2]",
     "hu": "A stabil izotópok száma szerint színezve. Az ónnak van a legtöbb, tíz.[1] A páros rendszámú elemeknek általában sokkal több van, mint páratlan szomszédaiknak, mert a protonok és a neutronok párban a legstabilabbak.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Stable_nuclide",
+     "https://ciaaw.org/tin.htm",
      "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
     ]
    },
@@ -5087,8 +5094,8 @@ window.TOURS=[
     "hu": "A radioaktív atommag magától átalakul, gyakran egy másik elem atommagjává. A felezési idő az az idő, amely alatt egy nagy minta atommagjainak fele elbomlik.[1] 80 elemnek van legalább egy stabil izotópja, közülük az ólom a legnehezebb.[2] A technéciumnak és a prométiumnak nincs: a technécium leghosszabb életű izotópjának felezési ideje is csak nagyjából 4 millió év.[3]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
-     "https://en.wikipedia.org/wiki/Stable_nuclide",
-     "https://en.wikipedia.org/wiki/Technetium"
+     "https://www.sciencenews.org/article/not-even-bismuth-209-lasts-forever",
+     "https://ciaaw.org/radioactive-elements.htm"
     ],
     "fig": "hundredn"
    },
@@ -5108,7 +5115,7 @@ window.TOURS=[
     "sec": "iso",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay",
-     "https://en.wikipedia.org/wiki/Beta_decay"
+     "https://education.jlab.org/glossary/betadecay.html"
     ],
     "fig": "decays"
    },
@@ -5180,7 +5187,7 @@ window.TOURS=[
     "en": "Long before Mendeleev, chemists noticed patterns. In 1817 Johann Döbereiner compared calcium, strontium and barium (as their oxides) and found that the middle one has about the average weight of the other two. By 1829 he had described several such groups of three similar elements, triads: one was chlorine, bromine and iodine, where bromine's atomic weight is close to the mean of the other two.[1] The slider shows how few elements were known then.",
     "hu": "Jóval Mengyelejev előtt is észrevettek mintázatokat a vegyészek. Johann Döbereiner 1817-ben a kalcium, a stroncium és a bárium oxidjait összehasonlítva figyelt fel arra, hogy a középső tömege nagyjából a másik kettő átlaga. 1829-re több ilyen, három hasonló elemből álló csoportot, triádot írt le: az egyiket a klór, a bróm és a jód alkotta, ahol a bróm relatív atomtömege közel van a másik kettő átlagához.[1] A csúszka mutatja, milyen kevés elemet ismertek akkor.",
     "src": [
-     "https://en.wikipedia.org/wiki/D%C3%B6bereiner%27s_triads"
+     "https://web.lemoyne.edu/giunta/dobereiner.html"
     ]
    },
    {
@@ -5188,17 +5195,16 @@ window.TOURS=[
     "en": "But what were the atomic weights? Chemists then could not weigh individual atoms, so they compared the masses that combine. That only works if you know the formula: is water HO or H₂O? In 1811 Amedeo Avogadro proposed that equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. Two volumes of hydrogen react with one of oxygen to give two of steam; with H₂ and O₂ molecules this means H₂O. Avogadro was mostly ignored, until Stanislao Cannizzaro's pamphlet, handed out at the first international chemistry congress in Karlsruhe in 1860, showed how his idea gives a consistent set of atomic weights;[1] for metals, the heat needed to warm them (the rule of Dulong and Petit) helped. Both Lothar Meyer and Mendeleev were there.[2]",
     "hu": "De mekkorák voltak az atomtömegek? Akkoriban a vegyészek egyes atomokat még nem tudtak lemérni, ezért a kapcsolódó tömegeket hasonlították össze. Ez csak akkor működik, ha ismerjük a képletet: HO vagy H₂O a víz? Amedeo Avogadro 1811-ben azt javasolta, hogy azonos hőmérsékleten és nyomáson azonos térfogatú gázokban ugyanannyi molekula van. Két térfogatnyi hidrogén és egy térfogatnyi oxigén reakciójából két térfogatnyi vízgőz keletkezik; H₂- és O₂-molekulákkal ebből a víz képlete H₂O. Avogadróra alig figyeltek, amíg Stanislao Cannizzaro írása, amelyet az első nemzetközi kémiai kongresszuson, Karlsruhéban osztottak szét 1860-ban, meg nem mutatta, hogyan ad ez az ötlet egységes atomtömegeket;[1] a fémeknél a melegítésükhöz szükséges hő (Dulong és Petit szabálya) segített. Lothar Meyer és Mengyelejev is ott volt.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Karlsruhe_Congress",
+     "https://web.lemoyne.edu/GIUNTA/EA/CLASSIFICATION.HTML",
      "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
     ],
     "fig": "avogadro"
    },
    {
     "h": "#view=year&year=1865&level=core",
-    "en": "With reliable atomic weights the repetition became visible. In 1862 Alexandre-Émile Béguyer de Chancourtois wrote the elements in order on a spiral round a cylinder, his telluric screw, and similar elements lined up one above the other.[1] In 1865 John Newlands noted that every eighth element often resembles the first, like the octaves in music. When he presented the idea in London in 1866, one listener asked whether he had tried alphabetical order, and the Chemical Society declined to publish his paper.[2]",
-    "hu": "Megbízható atomtömegekkel láthatóvá vált az ismétlődés. 1862-ben Alexandre-Émile Béguyer de Chancourtois sorban egy henger köré tekeredő spirálra írta az elemeket, ez volt a „tellurikus csavar”, és a hasonló elemek egymás fölé kerültek.[1] 1865-ben John Newlands észrevette, hogy a sorban minden nyolcadik elem gyakran hasonlít az elsőre, mint a zenei oktávok. Amikor 1866-ban Londonban előadta az ötletét, valaki megkérdezte, próbálkozott-e már az ábécérenddel, és a Kémiai Társaság nem közölte a dolgozatát.[2]",
+    "en": "With reliable atomic weights the repetition became visible. In 1862 Alexandre-Émile Béguyer de Chancourtois wrote the elements in order on a spiral round a cylinder, his telluric screw, and similar elements lined up one above the other.[1] In 1865 John Newlands noted that every eighth element often resembles the first, like the octaves in music. When he presented the idea in London in 1866, one listener asked whether he had tried alphabetical order, and the Chemical Society declined to publish his paper.[1]",
+    "hu": "Megbízható atomtömegekkel láthatóvá vált az ismétlődés. 1862-ben Alexandre-Émile Béguyer de Chancourtois sorban egy henger köré tekeredő spirálra írta az elemeket, ez volt a „tellurikus csavar”, és a hasonló elemek egymás fölé kerültek.[1] 1865-ben John Newlands észrevette, hogy a sorban minden nyolcadik elem gyakran hasonlít az elsőre, mint a zenei oktávok. Amikor 1866-ban Londonban előadta az ötletét, valaki megkérdezte, próbálkozott-e már az ábécérenddel, és a Kémiai Társaság nem közölte a dolgozatát.[1]",
     "src": [
-     "https://en.wikipedia.org/wiki/History_of_the_periodic_table",
      "https://periodic-table.rsc.org/about"
     ]
    },
@@ -5207,15 +5213,17 @@ window.TOURS=[
     "en": "In 1869 Dmitri Mendeleev put the elements in order of atomic weight and cut the list into pieces so that similar elements lined up (in his first table they ran across the page, with iodine next to bromine). He trusted the chemistry more than the numbers: he put tellurium before iodine although it seemed heavier,[1] because iodine clearly belongs with chlorine and bromine. And where nothing fitted, he left a gap.",
     "hu": "1869-ben Dmitrij Mengyelejev atomtömeg szerint sorba rendezte az elemeket, és úgy tördelte a listát, hogy a hasonló elemek egy vonalba kerüljenek (első táblázatában egy sorba, egymás mellé: a jód például a bróm mellé). Jobban bízott a kémiában, mint a számokban: a tellúrt a jód elé tette, pedig nehezebbnek látszott,[1] mert a jód egyértelműen a klórhoz és a brómhoz tartozik. Ahol pedig semmi sem illett a helyre, ott üresen hagyta.",
     "src": [
-     "https://en.wikipedia.org/wiki/History_of_the_periodic_table"
+     "https://periodic-table.rsc.org/about"
     ]
    },
    {
     "h": "#germanium&view=year&year=1886&level=core",
-    "en": "The gaps were predictions. Mendeleev described the missing elements eka-aluminium, eka-boron and eka-silicon, with their weights, densities and compounds. Gallium was found in 1875, scandium in 1879 and germanium in 1886,[1] and they matched his descriptions closely.[2] That convinced the chemists. Lothar Meyer had found the same order independently; his curve of atomic volumes, from 1870,[3] is in the tour Atoms large and small.",
-    "hu": "Az üres helyek jóslatok voltak. Mengyelejev leírta a hiányzó eka-alumíniumot, eka-bórt és eka-szilíciumot, a tömegükkel, sűrűségükkel és vegyületeikkel együtt. A galliumot 1875-ben, a szkandiumot 1879-ben, a germániumot 1886-ban fedezték fel,[1] és szorosan egyeztek a leírásaival.[2] Ez győzte meg a vegyészeket. Lothar Meyer tőle függetlenül ugyanerre a sorrendre jutott; 1870-es atomtérfogat-görbéje[3] a „Nagy és kicsi atomok” túrában szerepel.",
+    "en": "The gaps were predictions. Mendeleev described the missing elements eka-aluminium, eka-boron and eka-silicon, with their weights, densities and compounds. Gallium was found in 1875,[1] scandium in 1879[2] and germanium in 1886,[3] and they matched his descriptions closely.[4] That convinced the chemists. Lothar Meyer had found the same order independently; his curve of atomic volumes, from 1870,[5] is in the tour Atoms large and small.",
+    "hu": "Az üres helyek jóslatok voltak. Mengyelejev leírta a hiányzó eka-alumíniumot, eka-bórt és eka-szilíciumot, a tömegükkel, sűrűségükkel és vegyületeikkel együtt. A galliumot 1875-ben,[1] a szkandiumot 1879-ben,[2] a germániumot 1886-ban fedezték fel,[3] és szorosan egyeztek a leírásaival.[4] Ez győzte meg a vegyészeket. Lothar Meyer tőle függetlenül ugyanerre a sorrendre jutott; 1870-es atomtérfogat-görbéje[5] a „Nagy és kicsi atomok” túrában szerepel.",
     "src": [
-     "https://en.wikipedia.org/wiki/History_of_the_periodic_table",
+     "https://periodic-table.rsc.org/about",
+     "https://ciaaw.org/scandium.htm",
+     "https://ciaaw.org/germanium.htm",
      "https://chemed.chem.purdue.edu/genchem/history/mendeleeff.html",
      "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
     ],
@@ -5223,11 +5231,14 @@ window.TOURS=[
    },
    {
     "h": "#argon&view=year&year=1898&level=core",
-    "en": "Some surprises did not fit any gap at all. In 1894 Lord Rayleigh and William Ramsay found argon in air.[1] Helium had already been seen in sunlight in 1868; in 1895 Ramsay isolated it on Earth, and neon, krypton and xenon followed in 1898.[2] They formed a whole new column, the noble gases, which slotted in neatly at the end of each row.",
-    "hu": "Néhány meglepetés egyik üres helyre sem illett. 1894-ben Lord Rayleigh és William Ramsay argont talált a levegőben.[1] A héliumot már 1868-ban kimutatták a Nap színképében; Ramsay 1895-ben földi mintából is elkülönítette, a neont, a kriptont és a xenont pedig 1898-ban fedezték fel.[2] Egy egész új oszlopot alkottak, a nemesgázokét, amely szépen beillett minden sor végére.",
+    "en": "Some surprises did not fit any gap at all. In 1894 Lord Rayleigh and William Ramsay found argon in air.[1] Helium had already been seen in sunlight in 1868; in 1895 Ramsay isolated it on Earth,[2] and neon, krypton and xenon followed in 1898.[3,4,5] They formed a whole new column, the noble gases, which slotted in neatly at the end of each row.",
+    "hu": "Néhány meglepetés egyik üres helyre sem illett. 1894-ben Lord Rayleigh és William Ramsay argont talált a levegőben.[1] A héliumot már 1868-ban kimutatták a Nap színképében; Ramsay 1895-ben földi mintából is elkülönítette,[2] a neont, a kriptont és a xenont pedig 1898-ban fedezték fel.[3,4,5] Egy egész új oszlopot alkottak, a nemesgázokét, amely szépen beillett minden sor végére.",
     "src": [
      "https://www.nobelprize.org/prizes/chemistry/1904/ramsay/facts/",
-     "https://en.wikipedia.org/wiki/Noble_gas"
+     "https://ciaaw.org/helium.htm",
+     "https://ciaaw.org/neon.htm",
+     "https://ciaaw.org/krypton.htm",
+     "https://ciaaw.org/xenon.htm"
     ]
    },
    {
@@ -5235,9 +5246,9 @@ window.TOURS=[
     "en": "What does the order really count? In 1913–14 Henry Moseley compared the characteristic X-rays that different elements give off when hit by electrons. For the same kind of line, the square root of the frequency rose in nearly equal steps from element to element: the place in the table, the atomic number Z, is a real physical quantity.[1] Today we know that Z counts the protons; the nucleus carries Z times the charge of one proton. It settled the swapped pairs (cobalt before nickel, argon before potassium, tellurium before iodine)[2] and showed exactly which elements were still missing.[3]",
     "hu": "Mit számol valójában a sorrend? Henry Moseley 1913–14-ben különböző elemek jellegzetes röntgensugárzását hasonlította össze, amelyet elektronokkal bombázva bocsátanak ki. Az azonos típusú vonalak frekvenciájának négyzetgyöke elemről elemre közel egyenletes lépésekben nőtt: a táblázatbeli hely, a Z rendszám valódi fizikai mennyiség.[1] Ma már tudjuk, hogy Z a protonok száma; az atommag töltése egy proton töltésének Z-szerese. Ez rendezte a felcserélt párokat (kobalt a nikkel előtt, argon a kálium előtt, tellúr a jód előtt),[2] és pontosan megmutatta, mely elemek hiányoznak még.[3]",
     "src": [
-     "https://en.wikipedia.org/wiki/Moseley%27s_law",
+     "https://archwww.physics.ox.ac.uk/history/Moseley.html",
      "https://www.nist.gov/news-events/news/2024/02/henry-moseley-and-periodic-table-elements",
-     "https://en.wikipedia.org/wiki/Henry_Moseley"
+     "https://www.aps.org/apsnews/2012/08/henry-moseley-killed-action-1915"
     ]
    },
    {
@@ -5245,7 +5256,7 @@ window.TOURS=[
     "en": "The last big change came in 1944–45. Glenn Seaborg proposed that actinium and the elements after it, from thorium and uranium to (as we now know) lawrencium, form a second series like the lanthanides, instead of sitting under hafnium and tungsten.[1] That is why two rows stand below the table today. Since then new elements have filled the seventh row; its last four unnamed elements, numbers 113, 115, 117 and 118, got their names in 2016.[2]",
     "hu": "Az utolsó nagy változás 1944–45-ben jött. Glenn Seaborg azt javasolta, hogy az aktínium és az utána következő elemek, a tóriumtól és az urántól (mai tudásunk szerint) a laurenciumig, a lantanoidákhoz hasonló második sorozatot alkotnak, és nem a hafnium és a volfrám alatt a helyük.[1] Ezért áll ma két sor a táblázat alatt. Azóta az új elemek feltöltötték a hetedik sort; utolsó négy, addig névtelen eleme, a 113-as, a 115-ös, a 117-es és a 118-as 2016-ban kapott nevet.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Actinide_concept",
+     "https://www.lanl.gov/media/publications/actinide-research-quarterly/0521-source-of-the-actinide-concept",
      "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
     ]
    }
@@ -7190,7 +7201,7 @@ window.TOURS=[
     "hu": "A lantanoidaionokban a fény egy elektront 4f-pályák között mozgat. Ezek mélyen az atom belsejében vannak, a betöltött 5s- és 5p-alhéj árnyékolja őket, így a ligandumok alig hatnak rájuk: a sávok keskenyek, gyengék, és szinte minden vegyületben ugyanazok.[1] Néhány szín mintha tükrözné egymást a Gd³⁺ körül, amelynek hét 4f-elektronja félig tölti be az alhéjat: a Pr³⁺ (4f²) és a Tm³⁺ (4f¹²) zöld,[2] a Nd³⁺ (4f³) és az Er³⁺ (4f¹¹) lila, illetve rózsaszín. Van is mögötte valami, mert n elektron és n hiányzó elektron (lyuk) ugyanazokat a termeket adja. A szintjeik viszont más sorrendben és más távolságra vannak, a Pr³⁺-ban a ³H₄, a Tm³⁺-ban a ³H₆ a legalsó,[3] ezért a sávok nem egyeznek, és a hasonlóság részben véletlen. Az üvegfúvók neodímium–prazeodímium (didímium) szemüveget hordanak, mert egy keskeny sávja elnyeli a nátrium vakító sárgáját.[4]",
     "src": [
      "https://chem.libretexts.org/Courses/Providence_College/CHM_331_Advanced_Analytical_Chemistry_1/09%3A_Applications_of_Ultraviolet-Visable_Molecular_Absorption_Spectrometry/9.02%3A_Absorbing_Species/9.2.04%3A_Electronic_Spectra_-_Ultraviolet_and_Visible_Spectroscopy_-_Lanthanides_and_Actinides",
-     "https://en.wikipedia.org/wiki/Lanthanide",
+     "https://mycourses.aalto.fi/mod/resource/view.php?id=956839",
      "https://srd.nist.gov/jpcrdreprint/1.3253147.pdf",
      "https://www.chemistryworld.com/opinion/weiderts-and-tillyers-glasses-the-didymium-lens-story-part-2/4024037.article"
     ]
