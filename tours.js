@@ -1303,7 +1303,7 @@ window.TOURS=[
     "hu": "1909 körül Ernest Rutherford laboratóriumában Hans Geiger és Ernest Marsden gyors alfa-részecskéket, vagyis pozitív töltésű héliumatommagokat lőtt egy nagyon vékony aranyfóliára. Majdnem mind egyenesen átment, de néhány visszapattant, mintha valami parányi és nehéz dologba ütközött volna.[1] Rutherford 1911-ben megadta a magyarázatot: szinte az egész tömeg és az összes pozitív töltés egy parányi atommagban van, az elektronok pedig a körülötte lévő üres térben mozognak. Ma már tudjuk, hogy az atommag tízezerszer–százezerszer kisebb átmérőjű az atomnál.[2] A mag pozitív részecskéi a protonok; mellettük a neutronokat 1932-ben James Chadwick fedezte fel.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory",
-     "https://en.wikipedia.org/wiki/Atomic_nucleus"
+     "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/01%3A_Structure_and_Bonding/1.01%3A_Atomic_Structure_-_The_Nucleus"
     ],
     "fig": "foil"
    },
@@ -1314,7 +1314,7 @@ window.TOURS=[
     "sec": "atom",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
-     "https://en.wikipedia.org/wiki/Balmer_series"
+     "https://chemed.chem.purdue.edu/genchem/history/balmer.html"
     ]
    },
    {
@@ -1500,10 +1500,11 @@ window.TOURS=[
   "steps": [
    {
     "h": "#neon&view=lewis&level=core",
-    "en": "The familiar noble gases hardly react, and all of them have eight electrons in their outer shell (helium has two, because its only shell holds no more). In 1916 Walther Kossel explained bonding by electron transfer and Gilbert N. Lewis by shared electron pairs: both ways, atoms reach such an arrangement. Irving Langmuir called this the octet rule in 1919.[1] It is a rule of thumb, not a law. This view draws the outer electrons as dots around the symbol: these are Lewis symbols.",
-    "hu": "A jól ismert nemesgázok alig reagálnak, és mindegyiknek nyolc elektron van a külső héján (a héliumnak kettő, mert az egyetlen héján több nem fér el). 1916-ban Walther Kossel elektronátadással, Gilbert N. Lewis közös elektronpárokkal magyarázta a kötést: az atomok mindkét úton ilyen elrendeződést érnek el. Irving Langmuir 1919-ben ezt oktettszabálynak nevezte.[1] Ökölszabály, nem törvény. Ez a nézet a külső elektronokat pontokkal rajzolja a vegyjel köré: ezek a Lewis-jelek.",
+    "en": "The familiar noble gases hardly react, and all of them have eight electrons in their outer shell (helium has two, because its only shell holds no more). In 1916 Walther Kossel explained bonding by electron transfer and Gilbert N. Lewis by shared electron pairs: both ways, atoms reach such an arrangement.[1] Irving Langmuir called this the octet rule in 1919.[2] It is a rule of thumb, not a law. This view draws the outer electrons as dots around the symbol: these are Lewis symbols.",
+    "hu": "A jól ismert nemesgázok alig reagálnak, és mindegyiknek nyolc elektron van a külső héján (a héliumnak kettő, mert az egyetlen héján több nem fér el). 1916-ban Walther Kossel elektronátadással, Gilbert N. Lewis közös elektronpárokkal magyarázta a kötést: az atomok mindkét úton ilyen elrendeződést érnek el.[1] Irving Langmuir 1919-ben ezt oktettszabálynak nevezte.[2] Ökölszabály, nem törvény. Ez a nézet a külső elektronokat pontokkal rajzolja a vegyjel köré: ezek a Lewis-jelek.",
     "src": [
-     "https://en.wikipedia.org/wiki/Octet_rule"
+     "https://www.chemistryworld.com/feature/the-bonds-that-bind/9277.article",
+     "https://homepages.uc.edu/~jensenwb/reprints/025.%20Octet%20Rule.pdf"
     ]
    },
    {
@@ -1651,7 +1652,7 @@ window.TOURS=[
     "hu": "A fémek között harmadik út van: a fémes kötés. A külső elektronok nem tartoznak egyetlen atomhoz sem, hanem az egész darabban mozognak. Ezért vezetik a fémek az áramot, és ezért hajlítható és kalapálható sok közülük:[1] ha az atomok elcsúsznak egymáson, a közös elektronok továbbra is összetartják őket. A legjobban az ezüst, a réz és az arany vezet.[2]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
-     "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity"
+     "https://pressbooks.online.ucf.edu/phy2054jr/?p=3128"
     ],
     "fig": "slip"
    },
@@ -1665,11 +1666,11 @@ window.TOURS=[
    },
    {
     "h": "#fluorine&view=bond&level=core&with=hydrogen",
-    "en": "How far can you trust the map? It is a rule of thumb.[1] Hydrogen and fluorine differ by 1.78, more than sodium and iodine (1.73), which form a salt, and yet hydrogen fluoride is made of separate HF molecules.[2] There is no sharp border between polar covalent and ionic: most bonds have a share of both. The dots are real substances, coloured by how they really behave.",
-    "hu": "Mennyire bízhatsz a térképben? Ez ökölszabály.[1] A hidrogén és a fluor különbsége 1,78, nagyobb, mint a sót alkotó nátriumé és jódé (1,73), a hidrogén-fluorid mégis különálló HF-molekulákból áll.[2] A poláris kovalens és az ionos kötés között nincs éles határ: a legtöbb kötésben mindkettőből van valamennyi. A pontok valódi anyagok, aszerint színezve, ahogyan valójában viselkednek.",
+    "en": "How far can you trust the map? It is a rule of thumb.[1] Hydrogen and fluorine differ by 1.78, more than sodium and iodine (1.73), which form a salt,[2] and yet hydrogen fluoride is made of separate HF molecules.[1] There is no sharp border between polar covalent and ionic: most bonds have a share of both. The dots are real substances, coloured by how they really behave.",
+    "hu": "Mennyire bízhatsz a térképben? Ez ökölszabály.[1] A hidrogén és a fluor különbsége 1,78, nagyobb, mint a sót alkotó nátriumé és jódé (1,73),[2] a hidrogén-fluorid mégis különálló HF-molekulákból áll.[1] A poláris kovalens és az ionos kötés között nincs éles határ: a legtöbb kötésben mindkettőből van valamennyi. A pontok valódi anyagok, aszerint színezve, ahogyan valójában viselkednek.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
-     "https://en.wikipedia.org/wiki/Hydrogen_fluoride"
+     "https://employees.csbsju.edu/cschaller/Principles%20Chem/molecules/ionicorcovalent.htm"
     ]
    }
   ],
@@ -1747,28 +1748,33 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=dens&level=core",
-    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³,[1] because its atoms are packed more tightly. Point at a split tile to see what each part shows. Carbon has still more forms: fullerenes, hollow cages of carbon atoms, such as C₆₀ and C₇₀ (solid C₆₀: 1.65 g/cm³); graphene, a single layer of graphite; nanotubes, graphene rolled into tubes; and glassy carbon, about 1.4–1.5 g/cm³, used for electrodes and crucibles.[2]",
-    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³,[1] mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent. A szénnek ennél is több formája van: a fullerének szénatomokból álló üreges kalitkák, például a C₆₀ és a C₇₀ (a szilárd C₆₀ sűrűsége 1,65 g/cm³); a grafén egyetlen grafitréteg; a nanocsövek csővé tekert grafénből állnak; az üvegszén sűrűsége kb. 1,4–1,5 g/cm³, elektródokat és tégelyeket készítenek belőle.[2]",
+    "en": "The density tile of carbon is split: graphite in the large part, about 2.27 g/cm³, and diamond in the corner, 3.51 g/cm³,[1] because its atoms are packed more tightly. Point at a split tile to see what each part shows. Carbon has still more forms: fullerenes, hollow cages of carbon atoms, such as C₆₀ and C₇₀ (solid C₆₀: about 1.7 g/cm³);[2] graphene, a single layer of graphite;[3] nanotubes, graphene rolled into tubes; and glassy carbon, about 1.4–1.5 g/cm³, used for electrodes and crucibles.[4]",
+    "hu": "A szén sűrűségcsempéje osztott: a nagy részen a grafit, nagyjából 2,27 g/cm³, a sarokban a gyémánt, 3,51 g/cm³,[1] mert abban szorosabban állnak az atomok. Vidd az egeret egy osztott csempére, és megmutatja, melyik rész mit jelent. A szénnek ennél is több formája van: a fullerének szénatomokból álló üreges kalitkák, például a C₆₀ és a C₇₀ (a szilárd C₆₀ sűrűsége nagyjából 1,7 g/cm³);[2] a grafén egyetlen grafitréteg;[3] a nanocsövek csővé tekert grafénből állnak; az üvegszén sűrűsége kb. 1,4–1,5 g/cm³, elektródokat és tégelyeket készítenek belőle.[4]",
     "src": [
      "https://hyperphysics.gsu.edu/hbase/pertab/C.html",
-     "https://en.wikipedia.org/wiki/Allotropes_of_carbon"
+     "https://www.sesres.com/physical-properties/",
+     "https://edu.rsc.org/download?ac=510375",
+     "https://www.2spi.com/catalog/documents/Glassy-Vitreous-Carbon-Info.pdf"
     ]
    },
    {
     "h": "#oxygen&view=ltype&level=core",
-    "en": "Oxygen has two forms too. The oxygen we breathe is O₂. Ozone, O₃, is a pale blue gas with a sharp smell that forms in lightning and around high-voltage equipment.[1] Near the ground it irritates the lungs, but high in the atmosphere the ozone layer absorbs much of the Sun's harmful ultraviolet light.[1]",
-    "hu": "Az oxigénnek is két formája van. Amit belélegzünk, az az O₂. Az ózon, O₃, szúrós szagú, halványkék gáz, amely villámláskor és nagyfeszültségű berendezések körül keletkezik.[1] A talaj közelében izgatja a tüdőt, magasan a légkörben viszont az ózonréteg elnyeli a Nap káros ultraibolya sugárzásának nagy részét.[1]",
+    "en": "Oxygen has two forms too. The oxygen we breathe is O₂. Ozone, O₃, is a pale blue gas with a sharp smell that forms in lightning and around high-voltage equipment.[1] Near the ground it irritates the lungs, but high in the atmosphere the ozone layer absorbs much of the Sun's harmful ultraviolet light.[2]",
+    "hu": "Az oxigénnek is két formája van. Amit belélegzünk, az az O₂. Az ózon, O₃, szúrós szagú, halványkék gáz, amely villámláskor és nagyfeszültségű berendezések körül keletkezik.[1] A talaj közelében izgatja a tüdőt, magasan a légkörben viszont az ózonréteg elnyeli a Nap káros ultraibolya sugárzásának nagy részét.[2]",
     "src": [
-     "https://en.wikipedia.org/wiki/Ozone"
+     "https://webarchive.library.unt.edu/eot2008/20081102145842/http://www.nasa.gov/worldbook/ozone_worldbook.html",
+     "https://ww2.arb.ca.gov/node/9904"
     ]
    },
    {
     "h": "#phosphorus&view=ltype&level=core",
-    "en": "Phosphorus shows how much the arrangement matters. White phosphorus is made of separate P₄ molecules: it is soft and waxy, glows in the dark and can catch fire in air at little above room temperature, so it is kept under water. Red phosphorus is a network of linked atoms, far more stable.[1] In 1836 the Hungarian student János Irinyi made quiet matches with white phosphorus and lead dioxide; safety matches today keep red phosphorus on the striking strip of the box.[2]",
-    "hu": "A foszfor jól mutatja, mennyit számít az elrendeződés. A fehérfoszfor különálló P₄-molekulákból áll: puha, viaszszerű, sötétben világít, és levegőn már alig szobahőmérséklet fölött meggyulladhat, ezért víz alatt tárolják. A vörösfoszfor egymáshoz kapcsolódó atomok hálózata, sokkal stabilabb.[1] 1836-ban a magyar Irinyi János, még diákként, fehérfoszforból és ólom-dioxidból zajtalan gyufát készített; a mai biztonsági gyufáknál a vörösfoszfor a doboz oldalán, a dörzsfelületen van.[2]",
+    "en": "Phosphorus shows how much the arrangement matters. White phosphorus is made of separate P₄ molecules: it is soft and waxy, glows in the dark and can catch fire in air at little above room temperature, so it is kept under water.[1,2] Red phosphorus is a network of linked atoms, far more stable.[1] In 1836 the Hungarian student János Irinyi made quiet matches with white phosphorus and lead dioxide;[3] safety matches today keep red phosphorus on the striking strip of the box.[4]",
+    "hu": "A foszfor jól mutatja, mennyit számít az elrendeződés. A fehérfoszfor különálló P₄-molekulákból áll: puha, viaszszerű, sötétben világít, és levegőn már alig szobahőmérséklet fölött meggyulladhat, ezért víz alatt tárolják.[1,2] A vörösfoszfor egymáshoz kapcsolódó atomok hálózata, sokkal stabilabb.[1] 1836-ban a magyar Irinyi János, még diákként, fehérfoszforból és ólom-dioxidból zajtalan gyufát készített;[3] a mai biztonsági gyufáknál a vörösfoszfor a doboz oldalán, a dörzsfelületen van.[4]",
     "src": [
-     "https://en.wikipedia.org/wiki/Allotropes_of_phosphorus",
-     "https://en.wikipedia.org/wiki/Match"
+     "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_(Zumdahl_and_Decoste)/19%3A_The_Representative_Elements/18.09%3A_The_Chemistry_of_Phosphorus",
+     "https://web.stanford.edu/dept/EHS/cgi-bin/lcst/lcss/lcss72.html",
+     "https://hipo.gov.hu/hu/node/17950",
+     "https://www.rsc.org/globalassets/14-campaigns/m/c19/iypt-elements/pdf/015-phosphorus.pdf"
     ]
    },
    {
@@ -1776,7 +1782,7 @@ window.TOURS=[
     "en": "Sulfur is made of crown-shaped S₈ rings. At room temperature they pack into rhombic crystals; above about 95 °C they rearrange into monoclinic crystals, which melt near 120 °C.[1] Tables usually give about 115 °C for sulfur, the value on the tile. The hatched corner marks the rhombic form, which usually changes before it melts: point at it to read the details.",
     "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin kristályokká alakulnak, és ezek kb. 120 °C-on olvadnak meg.[1] A táblázatok a kénre általában kb. 115 °C-ot adnak meg, ez áll a csempén. A sraffozott sarok a rombos ként jelöli, amely olvadás előtt általában átalakul: vidd rá az egeret a részletekért.",
     "src": [
-     "https://en.wikipedia.org/wiki/Sulfur"
+     "https://www.chm.bris.ac.uk/motm/S8/s8h.htm"
     ]
    },
    {
@@ -1888,7 +1894,7 @@ window.TOURS=[
     "en": "How much room does one mole take up? Divide the molar mass by the density. For sodium 22.99 g/mol ÷ 0.968 g/cm³ ≈ 23.8 cm³/mol: a cube with edges of almost 3 cm. This is the atomic volume shown on the tiles. Gases need far more room: one mole of the particles of a gas fills about 24 litres at room temperature and normal pressure, whichever gas it is.[1] The particles are molecules, such as O₂, or in a noble gas single atoms.",
     "hu": "Mennyi helyet foglal el egy mól? Oszd el a moláris tömeget a sűrűséggel. A nátriumnál 22,99 g/mol ÷ 0,968 g/cm³ ≈ 23,8 cm³/mol: ez egy majdnem 3 cm élű kocka. Ez a csempéken látható atomtérfogat. A gázok sokkal több helyet kérnek: egy mól gázrészecske szobahőmérsékleten, normál nyomáson nagyjából 24 litert tölt ki, bármelyik gáz legyen is.[1] A részecske itt molekula, például O₂, a nemesgázoknál pedig egyetlen atom.",
     "src": [
-     "https://en.wikipedia.org/wiki/Molar_volume"
+     "https://edu.rsc.org/cpd/how-to-teach-gases-at-14-16/4017514.article"
     ],
     "fig": "molvol"
    },
@@ -2262,7 +2268,7 @@ window.TOURS=[
     "en": "One step to the right makes atoms smaller and more electronegative, one step down larger and less so. Going diagonally, the two roughly cancel, so some diagonal neighbours resemble each other in some respects:[1] lithium and magnesium, beryllium and aluminium, boron and silicon. Their electronegativities are close (0.98 and 1.31, 1.57 and 1.61, 2.04 and 1.90). Lithium and magnesium both form nitrides when they burn in air; the oxides of beryllium and aluminium both react with acids and with strong bases, which is called amphoteric behaviour;[2] boron and silicon both form acidic oxides[1] and glassy networks, as in borosilicate glass.",
     "hu": "Egy lépés jobbra kisebbé és elektronegatívabbá teszi az atomokat, egy lépés lefelé nagyobbá és kevésbé elektronegatívvá. Átlósan haladva a kettő nagyjából kiegyenlíti egymást, ezért egyes átlós szomszédok bizonyos tekintetben hasonlítanak egymásra:[1] a lítium és a magnézium, a berillium és az alumínium, a bór és a szilícium. Elektronegativitásuk közeli (0,98 és 1,31; 1,57 és 1,61; 2,04 és 1,90). A lítium és a magnézium levegőn égve nitridet is képez; a berillium és az alumínium oxidja savakkal és erős bázisokkal is reagál, ezt nevezzük amfoter viselkedésnek;[2] a bór és a szilícium savas oxidot[1] és üvegszerű hálózatot alkot, például a boroszilikát üvegben.",
     "src": [
-     "https://en.wikipedia.org/wiki/Diagonal_relationship",
+     "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/12%3A_Goup_2-_Alkaline_Earth_Metals/12.10%3A_Diagonal_Relationships_between_Li_and_Mg_and_between_Be_and_Al",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
     ]
    }
@@ -2525,21 +2531,21 @@ window.TOURS=[
    },
    {
     "h": "#chromium&view=oxa&level=core",
-    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic;[1] with water CrO₃ gives chromic acid.[2] Manganese goes the same way, up to Mn₂O₇ (+7).[3] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
-    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas,[1] vízzel krómsavat ad.[2] A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[3] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
+    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic;[1] with water CrO₃ gives chromic acid.[1] Manganese goes the same way, up to Mn₂O₇ (+7).[2] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
+    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas,[1] vízzel krómsavat ad.[1] A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[2] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
     "src": [
-     "https://en.wikipedia.org/wiki/Chromium(II)_oxide",
      "https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
     ]
    },
    {
     "h": "#carbon&view=oxa&level=core",
-    "en": "A few oxides, such as carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O), normally show neither acidic nor basic behaviour in water. Water itself can do both: it gives H⁺ to ammonia and takes it from hydrogen chloride.[1] Of the noble gases, xenon forms several oxides, including the explosive XeO₃ and XeO₄;[2] the lighter noble gases form none under ordinary conditions.",
-    "hu": "Néhány oxid, például a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O) vízben általában sem savas, sem bázikus jelleget nem mutat. Maga a víz mindkettőre képes: az ammóniának H⁺-t ad, a hidrogén-kloridtól átveszi.[1] A nemesgázok közül a xenonnak több oxidja is van, köztük a robbanékony XeO₃ és XeO₄;[2] a könnyebb nemesgázok szokásos körülmények között nem képeznek oxidot.",
+    "en": "A few oxides, such as carbon monoxide (CO), nitrogen monoxide (NO) and laughing gas (N₂O), normally show neither acidic nor basic behaviour in water. Water itself can do both: it gives H⁺ to ammonia and takes it from hydrogen chloride.[1] Of the noble gases, xenon forms several oxides, including the explosive XeO₃[2] and XeO₄, which is unstable at room temperature;[3] the lighter noble gases form none under ordinary conditions.",
+    "hu": "Néhány oxid, például a szén-monoxid (CO), a nitrogén-monoxid (NO) és a kéjgáz (N₂O) vízben általában sem savas, sem bázikus jelleget nem mutat. Maga a víz mindkettőre képes: az ammóniának H⁺-t ad, a hidrogén-kloridtól átveszi.[1] A nemesgázok közül a xenonnak több oxidja is van, köztük a robbanékony XeO₃[2] és a szobahőmérsékleten bomlékony XeO₄;[3] a könnyebb nemesgázok szokásos körülmények között nem képeznek oxidot.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases",
-     "https://en.wikipedia.org/wiki/Xenon_compounds"
+     "https://openstax.org/books/chemistry-2e/pages/18-12-occurrence-preparation-and-properties-of-the-noble-gases",
+     "https://doi.org/10.1126/science.143.3612.1322"
     ]
    }
   ],
