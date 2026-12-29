@@ -1,5 +1,6 @@
 """Every guided tour can be walked to the end, each step opens the view it names, and every question has an answer."""
 import re
+from pathlib import Path
 
 import pytest
 
@@ -893,13 +894,19 @@ def test_the_figures_of_the_outliers(open_page):
     label = lambda: page.get_attribute('#tourF', 'aria-label').replace(',', '')
     E = {e['s']: e for e in page.evaluate("TEST.E.map(e=>({s:e.s,m:parseFloat(String(e.mass).replace('[','')),d:e.d,vol:e.vol,mp:e.mp,bp:e.bp,tc:e.tc,rho:e.rho}))")}
     view = lambda: page.get_attribute('#modes button[data-m][aria-pressed=true]', 'data-m')
+    # the room of an atom comes from the cell edges, never from the density: otherwise the explanation runs in a circle
+    cells = (Path(__file__).parent.parent / 'lattice.js').read_text(encoding='utf8')
+    edge = lambda s: [float(x) for x in re.search(rf'\b{s}:(\d\.\d+(?::\d\.\d+)?)', cells)[1].split(':')]
+    room = {s: edge(s)[0] ** 3 / n for s, n in dict(Li=2, Na=2, K=2, Rb=2, Cs=2, Ca=4, Sr=4, Ba=2).items()}
+    room.update({s: 3 ** .5 / 4 * edge(s)[0] ** 2 * edge(s)[1] for s in ('Be', 'Mg')})
     for fig, col in (('kjump', 'Li Na K Rb Cs'), ('cajump', 'Be Mg Ca Sr Ba')):
         page.evaluate('f=>go(f)', fig)
         page.wait_for_timeout(300)
-        got = re.findall(r'(\w+) → (\w+): mass ×([\d.]+) volume ×([\d.]+) density (\d+\.\d+) → (\d+\.\d+)', label())
+        got = re.findall(r'(\w+) → (\w+): mass ×([\d.]+) room ×([\d.]+) density (\d+\.\d+) → (\d+\.\d+) calc\. (\d+\.\d+) → (\d+\.\d+)', label())
         assert [g[0] for g in got] + [got[-1][1]] == col.split()
-        for a, b, m, v, d1, d2 in got:
-            assert abs(float(m) - E[b]['m'] / E[a]['m']) < .006 and abs(float(v) - E[b]['vol'] / E[a]['vol']) < .006, (a, b)
+        for a, b, m, v, d1, d2, c1, c2 in got:
+            assert abs(float(m) - E[b]['m'] / E[a]['m']) < .006 and abs(float(v) - room[b] / room[a]) < .006, (a, b)
+            assert abs(float(c1) / float(d1) - 1) < .03 and abs(float(c2) / float(d2) - 1) < .03, (a, b)
             assert abs(float(d1) - E[a]['d']) < .006 and abs(float(d2) - E[b]['d']) < .006
             assert (float(v) > float(m)) == (float(d2) < float(d1)) == ((a, b) in (('Na', 'K'), ('Be', 'Mg'), ('Mg', 'Ca')))
     for fig, n in (('lnout', 15), ('mnrow', 7), ('mncol', 21)):

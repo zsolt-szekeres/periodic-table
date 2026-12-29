@@ -416,8 +416,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=ad8ba77e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=aa281387"></script>
-<script src="about.js?v=26ac587e"></script>
+<script src="hu.js?v=18546198"></script>
+<script src="about.js?v=c5fbe07b"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -439,8 +439,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=ed48f79f"></script>
 <script src="tourmap.js?v=a96a5134"></script>
-<script src="tours.js?v=6158ae35"></script>
-<script src="tourfigs.js?v=71c1e27a"></script>
+<script src="tours.js?v=446253fc"></script>
+<script src="tourfigs.js?v=0a2268d4"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=512d319d"></script>
@@ -997,7 +997,7 @@ const MODES={
   en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
-  vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'The room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
+  vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'The room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. Because it comes from the density, it cannot be used to explain the density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
   met:H({t:'Metallic radius, pm',get:e=>e.met,f:v=>(v-110)/157,lo:'111 beryllium',hi:'266 caesium',note:'Half the distance between neighbouring atoms in the metal’s own crystal, calculated from the lattices on this page. Grey: not a metal, or a lattice that was never measured. In gallium, manganese, tin, bismuth, uranium, neptunium and plutonium some neighbours sit unusually close, so their values are smaller than in most tables.',fmt:v=>Math.round(v)}),
   ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Positive ions are usually smaller and negative ions larger than the atom, but the covalent and ionic radii are measured in different ways, so the comparison shows a tendency, not one size measured twice. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
   vdw:H({t:'Van der Waals radius, pm',get:e=>e.vdw,f:v=>(v-115)/235,lo:'120 hydrogen',hi:'348 caesium',note:'How close atoms come when they do not bond to each other, for instance between two neighbouring molecules. Usually larger than the covalent radius; the radius of a negative ion can be larger still (selenium, bromine, tellurium, iodine).',fmt:v=>Math.round(v)}),

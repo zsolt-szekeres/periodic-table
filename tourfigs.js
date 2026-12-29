@@ -1428,15 +1428,15 @@ function modiag(){
   {opts:Object.keys(MDG).map(k=>[k,k.replace('2','₂'),'',k===mdg]),set:k=>{mdg=k},note:tr('Green: bonding, red: antibonding. Only the outer electrons are drawn; the heights are a sketch.'),alt:`${nm}: ${L.map(([l,,,e])=>`${l} ${e}`).join(', ')}; ${tr('bond order')} ${o}, ${tr('unpaired electrons')} ${u}`});
 }
 // ----- outliers: mass against volume down a column, europium and ytterbium, mercury, manganese in three rows, the test with the boiling point, the causes side by side
-// symbol, relative atomic mass, volume of one mole in cm³, density in g/cm³
-const OJ={1:[['Li',6.94,13,.534],['Na',22.99,23.75,.968],['K',39.098,45.36,.862],['Rb',85.468,55.79,1.532],['Cs',132.905,70.73,1.879]],2:[['Be',9.012,4.87,1.85],['Mg',24.305,13.98,1.738],['Ca',40.078,25.86,1.55],['Sr',87.62,33.19,2.64],['Ba',137.327,39.13,3.51]]};
+// symbol, relative atomic mass, room of one atom in Å³ from the cell edges in lattice.js (not from the density, or the argument would run in a circle), measured density in g/cm³
+const OJ={1:[['Li',6.94,21.62,0.534],['Na',22.99,39.50,0.968],['K',39.098,75.62,0.862],['Rb',85.468,92.74,1.532],['Cs',132.905,115.79,1.879]],2:[['Be',9.012,8.11,1.85],['Mg',24.305,23.24,1.738],['Ca',40.078,43.62,1.55],['Sr',87.62,56.30,2.64],['Ba',137.327,63.56,3.51]]};
 let olv='vol',oro='mp',orr='mp',ote='13';
 function ojump(g){
-  const D=OJ[g],Y=v=>150-v*36,J=D.slice(1).map((r,i)=>[D[i],r,r[1]/D[i][1],r[2]/D[i][2]]),bar=(x,v,c)=>`<rect x="${x}" y="${f1(Y(v))}" width="27" height="${f1(150-Y(v))}" rx="2" fill="${c}"/><text x="${x+13.5}" y="${f1(Y(v)-4)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${A.num(v.toFixed(2))}</text>`;
-  return out(`viewBox="0 0 354 208" aria-hidden="true" focusable="false">${[1,2,3].map(t=>`<path d="M28 ${Y(t)}H352" class="g"/><text x="23" y="${Y(t)+4}" text-anchor="end" class="k">×${t}</text>`).join('')}
-  ${J.map(([a,b,m,v],i)=>{const x=44+i*80,dn=b[3]<a[3];return bar(x,m,'#8fc1ff')+bar(x+30,v,'#ffb45e')+ttl(x+28,168,`${a[0]} → ${b[0]}`)+`<text x="${x+28}" y="185" text-anchor="middle" class="k" style="font-size:11px">${A.num(a[3].toFixed(2))} → ${A.num(b[3].toFixed(2))}</text><path d="M${x+28} ${dn?202:190}l-6 ${dn?-11:11}h12Z" fill="${dn?'#dc2626':'#15803d'}"/>`}).join('')}`,
-  {grp:D.map(r=>r[0]),note:tr('Blue: how many times heavier an atom gets at each step down. Orange: how many times more space it takes up. Below: the density in g/cm³. Where orange is higher, the density falls.'),
-   alt:J.map(([a,b,m,v])=>`${a[0]} → ${b[0]}: ${tr('mass')} ×${m.toFixed(2)}, ${tr('volume')} ×${v.toFixed(2)}, ${tr('density')} ${a[3].toFixed(2)} → ${b[3].toFixed(2)}`).join('; ')+'.'});
+  const D=OJ[g],Y=v=>150-v*36,J=D.slice(1).map((r,i)=>[D[i],r,r[1]/D[i][1],r[2]/D[i][2]]),cd=r=>(r[1]/r[2]/.60221).toFixed(2),bar=(x,v,c)=>`<rect x="${x}" y="${f1(Y(v))}" width="27" height="${f1(150-Y(v))}" rx="2" fill="${c}"/><text x="${x+13.5}" y="${f1(Y(v)-4)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${A.num(v.toFixed(2))}</text>`;
+  return out(`viewBox="0 0 354 222" aria-hidden="true" focusable="false"><text x="2" y="185" class="k" style="font-size:10.5px">${tr('calc.')}</text><text x="2" y="201" class="k" style="font-size:10.5px">${tr('measured')}</text>${[1,2,3].map(t=>`<path d="M28 ${Y(t)}H352" class="g"/><text x="23" y="${Y(t)+4}" text-anchor="end" class="k">×${t}</text>`).join('')}
+  ${J.map(([a,b,m,v],i)=>{const x=60+i*76,dn=b[3]<a[3];return bar(x,m,'#8fc1ff')+bar(x+30,v,'#ffb45e')+ttl(x+28,168,`${a[0]} → ${b[0]}`)+`<text x="${x+28}" y="185" text-anchor="middle" class="k" style="font-size:10.5px">${A.num(cd(a))} → ${A.num(cd(b))}</text><text x="${x+28}" y="201" text-anchor="middle" class="k" style="${wt};font-size:10.5px">${A.num(a[3].toFixed(2))} → ${A.num(b[3].toFixed(2))}</text><path d="M${x+28} ${dn?218:207}l-6 ${dn?-11:11}h12Z" fill="${dn?'#dc2626':'#15803d'}"/>`}).join('')}`,
+  {grp:D.map(r=>r[0]),note:tr('Blue: how many times heavier an atom gets at each step down. Orange: how many times more room it takes up in the crystal, measured with X-rays. Below: the density in g/cm³, first worked out from these two, then measured. Where orange is higher, the density falls.'),
+   alt:J.map(([a,b,m,v])=>`${a[0]} → ${b[0]}: ${tr('mass')} ×${m.toFixed(2)}, ${tr('room')} ×${v.toFixed(2)}, ${tr('density')} ${a[3].toFixed(2)} → ${b[3].toFixed(2)}, ${tr('calc.')} ${cd(a)} → ${cd(b)}`).join('; ')+'.'});
 }
 const kjump=()=>ojump(1),cajump=()=>ojump(2);
 // melting and boiling points in K, the fifteen lanthanides in order

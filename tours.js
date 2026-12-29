@@ -6662,18 +6662,19 @@ window.TOURS=[
    {
     "h": "#potassium&view=dens&level=higher",
     "on": "Li Na K Rb Cs",
-    "en": "The alkali metals get denser down the column, except for potassium: 0.86 g/cm³ after 0.97 for sodium. All five have the same crystal structure, so only two things count: how heavy an atom is and how much room it takes.[1] Both grow at every step, and they pull the density in opposite directions. From sodium to potassium the mass grows 1.70-fold, but the volume 1.91-fold. The volume wins, and the density falls. At every other step the mass wins. So there is nothing strange inside potassium: two ordinary effects compete, and here the balance tips the other way.",
-    "hu": "Az alkálifémek lefelé egyre sűrűbbek, kivéve a káliumot: 0,86 g/cm³ a nátrium 0,97-e után. Mind az ötnek ugyanolyan a kristályszerkezete, ezért csak két dolog számít: milyen nehéz egy atom, és mennyi helyet foglal el.[1] Lépésenként mindkettő nő, és ellentétes irányba húzzák a sűrűséget. A nátriumtól a káliumig a tömeg 1,70-szeresére nő, a térfogat viszont 1,91-szeresére. A térfogat nyer, a sűrűség csökken. Minden más lépésnél a tömeg nyer. A káliumban tehát nincs semmi különös: két közönséges hatás verseng, és itt a mérleg a másik oldalra billen.",
+    "en": "The alkali metals get denser down the column, except for potassium: 0.86 g/cm³ after 0.97 for sodium. Do its atoms take up more room? That explains nothing if the room was worked out from the density, as the atomic volume is: it only says the same thing twice. The room has to come from another measurement. X-rays give it. In both metals a cube of the crystal holds two atoms; its edge is 429 pm in sodium[1] and 533 pm in potassium.[2] So a potassium atom takes up 1.91 times the room but is only 1.70 times as heavy, and the metal is less dense. Why just here? The first two steps, 8 elements long, each add 16 units of mass and nearly double the room. Added to lithium's 7, those 16 are a lot; added to sodium's 23, much less.",
+    "hu": "Az alkálifémek lefelé egyre sűrűbbek, kivéve a káliumot: 0,86 g/cm³ a nátrium 0,97-e után. Több helyet foglalnak el az atomjai? Ez semmit sem magyaráz, ha a helyet a sűrűségből számoltuk, ahogy az atomtérfogatot: csak kétszer mondja ugyanazt. A helyet egy másik mérésből kell venni. A röntgensugárzás megadja. Mindkét fémben egy kockányi kristályban két atom van; a kocka éle a nátriumban 429 pm,[1] a káliumban 533 pm.[2] Egy káliumatom tehát 1,91-szer annyi helyet foglal el, de csak 1,70-szer olyan nehéz, ezért kisebb a fém sűrűsége. Miért éppen itt? Az első két lépés 8-8 elem hosszú, mindkettő 16 egységnyi tömeget ad hozzá, és majdnem megduplázza a helyet. A lítium 7-éhez képest ez a 16 sok, a nátrium 23-ához képest jóval kevesebb.",
     "fig": "kjump",
     "src": [
-     "https://chemguide.co.uk/inorganic/group1/properties.html"
+     "https://webelements.co.uk/sodium/crystal_structure.html",
+     "https://winter.group.shef.ac.uk/webelements/potassium/crystal_structure.html"
     ]
    },
    {
     "h": "#calcium&view=dens&level=higher",
     "on": "Be Mg Ca Sr Ba",
-    "en": "Now test the idea next door. In group 2 the lightest metal is again the one in period 4: calcium, with 1.55 g/cm³. (Here magnesium is already less dense than beryllium.) Below it the density leaps in both columns. The reason is the length of the rows. From magnesium to calcium the table moves on by 8 elements, from calcium to strontium by 18, because ten d-block elements come in between. The mass more than doubles. The volume grows only 1.28-fold, partly because the added d electrons screen the nucleus poorly, so the outer electrons are held more tightly.[1] So potassium is not an oddity on its own. It marks a place where the table itself changes step. An outlier with a partner in the next column usually has a common cause with it.",
-    "hu": "Próbáld ki az ötletet a szomszédban. A 2. csoportban is a 4. periódus féme a legkisebb sűrűségű: a kalcium, 1,55 g/cm³-rel. (Itt már a magnézium sűrűsége is kisebb a berilliuménál.) Alatta mindkét oszlopban megugrik a sűrűség. Az ok a sorok hossza. A magnéziumtól a kalciumig 8 elemet lépünk a táblázatban, a kalciumtól a stronciumig 18-at, mert közéjük kerül tíz d-mezőbeli elem. A tömeg több mint kétszeresére nő. A térfogat csak 1,28-szorosára, részben azért, mert a hozzáadott d-elektronok rosszul árnyékolják az atommagot, így az erősebben tartja a külső elektronokat.[1] A kálium tehát nem magányos különc. Olyan helyet jelöl, ahol maga a táblázat vált lépést. Ha egy kilógó elemnek a szomszéd oszlopban is van párja, annak rendszerint közös oka van.",
+    "en": "Now test the idea next door. In group 2 calcium is the least dense, with 1.55 g/cm³. Again the step to it adds 16 units of mass, which makes the atom 1.65 times as heavy, while X-rays show 1.88 times the room. (Here magnesium is already less dense than beryllium.) Below calcium the density leaps, as it does below potassium, because the step gets longer. From magnesium to calcium the table moves on by 8 elements, from calcium to strontium by 18: ten d-block elements come in between. The mass more than doubles. The room grows only 1.29-fold, partly because the added d electrons screen the nucleus poorly, so the outer electrons are held more tightly.[1] So potassium is not an oddity on its own. It stands where the rows of the table change length. An outlier with a partner in the next column usually shares a cause with it.",
+    "hu": "Próbáld ki az ötletet a szomszédban. A 2. csoportban a kalcium a legkisebb sűrűségű, 1,55 g/cm³-rel. A hozzá vezető lépés itt is 16 egységnyi tömeget ad, ettől az atom 1,65-szor olyan nehéz, a röntgenmérés szerint viszont 1,88-szor annyi helyet foglal el. (Itt már a magnézium sűrűsége is kisebb a berilliuménál.) A kalcium alatt megugrik a sűrűség, akárcsak a kálium alatt, mert hosszabb lesz a lépés. A magnéziumtól a kalciumig 8 elemet lépünk a táblázatban, a kalciumtól a stronciumig 18-at: közéjük kerül tíz d-mezőbeli elem. A tömeg több mint kétszeresére nő. A hely csak 1,29-szorosára, részben azért, mert a hozzáadott d-elektronok rosszul árnyékolják az atommagot, így az erősebben tartja a külső elektronokat.[1] A kálium tehát nem magányos különc. Ott áll, ahol a táblázat sorainak hossza megváltozik. Ha egy kilógó elemnek a szomszéd oszlopban is van párja, annak rendszerint közös oka van.",
     "fig": "cajump",
     "src": [
      "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13"
@@ -6738,8 +6739,8 @@ window.TOURS=[
    },
    {
     "h": "#bismuth&view=tc&level=higher",
-    "en": "Look at the cases side by side. Potassium: two ordinary effects compete. Europium and ytterbium: one cause, several symptoms. Mercury: the whole column is odd, and relativity adds to it. Manganese: several causes, tied to each other. Gallium and magnesium: open. The questions were always the same. Is the number right, and the rule? Does the neighbouring column show the same? Do other properties of the element stand out too? What happens in the liquid, where the crystal is gone? Now go hunting yourself. The table shows thermal conductivity now: compare bismuth with lead beside it. Other good trails are the melting point of plutonium and the electron affinity of fluorine beside chlorine. The Patterns view, which plots one property against another, helps in the search.",
-    "hu": "Nézd egymás mellett az eseteket. Kálium: két közönséges hatás verseng. Európium és itterbium: egy ok, több tünet. Higany: az egész oszlop különös, és a relativitás még rátesz egy lapáttal. Mangán: több, egymással is összefüggő ok. Gallium és magnézium: nyitott kérdés. A kérdések mindig ugyanazok voltak. Jó-e a szám, és jó-e a szabály? Ugyanez látszik-e a szomszéd oszlopban? Kilóg-e az elem más tulajdonságaiban is? Mi történik a folyadékban, ahol már nincs kristály? Most indulj vadászni te. A táblázat most a hővezetést mutatja: hasonlítsd össze a bizmutot a mellette álló ólommal. Jó nyom még a plutónium olvadáspontja és a fluor elektronaffinitása a klóré mellett. A keresésben segít az Összefüggések nézet, amely egy tulajdonságot egy másik függvényében ábrázol.",
+    "en": "Look at the cases side by side. Potassium: two ordinary effects compete. Europium and ytterbium: one cause, several symptoms. Mercury: the whole column is odd, and relativity adds to it. Manganese: several causes, tied to each other. Gallium and magnesium: open. The questions were always the same. Is the number right, and the rule? Does the neighbouring column show the same? Do other properties of the element stand out too? What happens in the liquid, where the crystal is gone? And does the explanation rest on another measurement than the one it is to explain? Now go hunting yourself. The table shows thermal conductivity now: compare bismuth with lead beside it. Other good trails are the melting point of plutonium and the electron affinity of fluorine beside chlorine. The Patterns view, which plots one property against another, helps in the search.",
+    "hu": "Nézd egymás mellett az eseteket. Kálium: két közönséges hatás verseng. Európium és itterbium: egy ok, több tünet. Higany: az egész oszlop különös, és a relativitás még rátesz egy lapáttal. Mangán: több, egymással is összefüggő ok. Gallium és magnézium: nyitott kérdés. A kérdések mindig ugyanazok voltak. Jó-e a szám, és jó-e a szabály? Ugyanez látszik-e a szomszéd oszlopban? Kilóg-e az elem más tulajdonságaiban is? Mi történik a folyadékban, ahol már nincs kristály? És más mérésre épül-e a magyarázat, mint amit meg akar magyarázni? Most indulj vadászni te. A táblázat most a hővezetést mutatja: hasonlítsd össze a bizmutot a mellette álló ólommal. Jó nyom még a plutónium olvadáspontja és a fluor elektronaffinitása a klóré mellett. A keresésben segít az Összefüggések nézet, amely egy tulajdonságot egy másik függvényében ábrázol.",
     "fig": "outcause"
    }
   ],
@@ -6750,8 +6751,8 @@ window.TOURS=[
      "hu": "A rubídium majdnem kétszer olyan sűrű, mint a fölötte álló kálium. Miért, ha egyszer nagyobbak az atomjai?"
     },
     "a": {
-     "en": "Between them lie 18 elements, ten of them in the d block. The mass grows 2.19-fold, the volume only 1.23-fold, so this time the mass wins.",
-     "hu": "Mert 18 elemmel van odébb, és ebből tíz a d-mezőben áll. A tömege 2,19-szeres, a térfogata csak 1,23-szoros, így ezúttal a tömeg nyer."
+     "en": "It comes 18 elements later, ten of them in the d block. The atom is 2.19 times as heavy, but by X-ray measurement takes up only 1.23 times the room, so this time the mass wins.",
+     "hu": "Mert 18 elemmel később jön, és ebből tíz a d-mezőben áll. Az atomja 2,19-szer olyan nehéz, de a röntgenmérés szerint csak 1,23-szor annyi helyet foglal el, így ezúttal a tömeg nyer."
     }
    },
    {
@@ -6782,6 +6783,16 @@ window.TOURS=[
     "a": {
      "en": "First the number: its source, the temperature, the form of the element, another table. Then the neighbours: the next column, the next row, and the other properties of the same element.",
      "hu": "Először a számot: a forrását, a hőmérsékletet, az elem módosulatát, egy másik táblázatot. Aztán a környezetet: a szomszéd oszlopot és sort, meg ugyanennek az elemnek a többi tulajdonságát."
+    }
+   },
+   {
+    "q": {
+     "en": "Someone says: potassium has a low density because its atomic volume is large. What is wrong with this, if the atomic volume was taken from this page?",
+     "hu": "Valaki azt mondja: a kálium sűrűsége azért kicsi, mert nagy az atomtérfogata. Mi a baj ezzel, ha az atomtérfogatot erről az oldalról vette?"
+    },
+    "a": {
+     "en": "It runs in a circle: the atomic volume was itself worked out from the density. The distance between the atoms, measured with X-rays, breaks the circle.",
+     "hu": "Körbejár: az atomtérfogatot magát is a sűrűségből számoltuk. A körből az atomok röntgennel mért távolsága vezet ki."
     }
    }
   ]
