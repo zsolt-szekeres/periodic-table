@@ -135,8 +135,8 @@ def test_questions_open_at_two_levels(open_page):
     other.click('#level [data-lv="2"]')
     assert shows(other) == ('1', True)
     page = open_page('#view=scat&level=higher')
-    assert page.locator('#anq option').count() == 18
-    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 8]]
+    assert page.locator('#anq option').count() == 19
+    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 9]]
 
 
 def test_a_link_to_an_advanced_question_opens_that_level(open_page):
@@ -197,3 +197,23 @@ def test_the_levels_have_their_new_names_and_old_links_work(open_page):
     page.click('#level [data-lv="3"]')
     page.click('#level [data-lv="4"]')
     page.wait_for_url('**level=expert*')
+
+
+@pytest.mark.parametrize('lang, title', [('en', 'the same atomic volume'), ('hu', 'Ugyanakkora atomtérfogatot')])
+def test_two_ways_to_the_atomic_volume(open_page, lang, title):
+    """From the density and from the crystal cell: independent numbers, compared under Patterns and shown together in the panel."""
+    page = open_page('#bromine&view=scat&question=19&level=higher', lang)
+    assert title in page.locator('#anq option:checked').inner_text() and page.locator('#ana svg path.fit').count() == 1
+    e = {s: (v, x) for s, v, x in page.evaluate('TEST.E.map(e=>[e.s,e.vol,e.xvol])')}
+    assert sum(x is not None for v, x in e.values()) == 96
+    both = {s: x / v - 1 for s, (v, x) in e.items() if v and x}
+    assert page.locator('#ana svg g[data-z]').count() == len(both) == 86
+    assert {s for s, d in both.items() if abs(d) > .025} == {'B', 'Br', 'Hg', 'P'} and -.22 < both['Br'] < -.19
+    assert .89 < sum(abs(d) <= .02 for d in both.values()) / len(both) < .93
+    assert 'question=19' in open_page('#iron&view=lat&level=higher', lang).get_attribute('.ql a', 'href')
+    label = {'en': 'Atomic volume from the crystal', 'hu': 'Atomtérfogat a kristályból'}[lang]
+    row = lambda p: p.locator('.props dt', has_text=label)
+    page = open_page('#neon&view=vol&level=higher', lang)
+    assert '13' in row(page).locator('xpath=following-sibling::dd[1]').inner_text()
+    assert '—' in row(open_page('#radon&view=vol&level=higher', lang)).locator('xpath=following-sibling::dd[1]').inner_text()
+    assert row(open_page('#neon&view=vol&level=core', lang)).count() == 0

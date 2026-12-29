@@ -416,8 +416,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=ad8ba77e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=18546198"></script>
-<script src="about.js?v=c5fbe07b"></script>
+<script src="hu.js?v=f12bff40"></script>
+<script src="about.js?v=db7f4763"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -429,7 +429,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="biology.js?v=0bc6b842"></script>
 <script src="stories-hu.js?v=3e19bea4"></script>
 <script src="cells.js?v=3b541360"></script>
-<script src="lattice.js?v=7a96e40f"></script>
+<script src="lattice.js?v=1d88161d"></script>
 <script src="quantum-data.js?v=91b7e1ba"></script>
 <script src="quantum.js?v=ed4871e1"></script>
 <script src="radii.js?v=72f41f6e"></script>
@@ -443,7 +443,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="tourfigs.js?v=0a2268d4"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
-<script src="analysis.js?v=512d319d"></script>
+<script src="analysis.js?v=1a159cd6"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -694,7 +694,7 @@ const degC=v=>String(Math.round(v-273.15)).replace('-','−');
 const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:'a',eta:'a',pol:'a',rel:'a',exc:'a',iso:'a',hl:'a',nuc:'a',mass:'a',
   look:'b',state:'b',mp:'b',bp:'b',dens:'b',ltype:'b',lat:'b',vol:'b',met:'b',cond:'b',tc:'b',mag:'b',mohs:'b',cp:'b',redox:'b'};
 const lensLine=()=>!LENS[mode]?'':`<p class="lens lens-${LENS[mode]}">${tr(LENS[mode]==='a'?'A property of a single atom':'A property of the element as a substance, made of very many atoms')}</p>`;
-const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:2,iso:17,cond:18,tc:18};
+const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:2,iso:17,cond:18,tc:18,lat:19};
 const lvNote=l=>l>level?` <small>${tr('(opens at the {0} level)',tr(LVN[l-1]).toLowerCase())}</small>`:'';
 const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1]||Q[n-1].lv>level+1||(mode==='redox'&&level<2))return'';const l=Math.max(level,Q[n-1].lv);return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a>${lvNote(l)}</p>`};
 // level on the planned four-level scale (1 starter … 4 expert); until then beginner = 1, intermediate = 3, advanced = 4
@@ -932,7 +932,10 @@ const RD=window.RADII,IONS=e=>(RD.ion[e.s]||'').split(' ').filter(Boolean).map(t
 const ionT=(e,q)=>e.s+(Math.abs(q)>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[Math.abs(q)]:'')+(q>0?'⁺':'⁻');
 // half the distance between nearest atoms in the metal's own crystal (lattice.js); no value where the lattice is only predicted or too irregular
 const metR=e=>{const l=lat0(e);if(!l||l.pred||!'aetplc'.includes(e.cat)||e.z>98)return null;try{const n=LT.facts(l).nn;return n>1&&isFinite(n)?Math.round(n*50):null}catch(x){return null}};
-E.forEach(e=>{e.vdw=RD.vdw[e.s]??null;e.vdwF=RD.few.includes(e.s);const i=IONS(e);e.ion=i.length?i[0][1]:null;e.ionQ=i.length?i[0][0]:null;e.met=metR(e);e.vol=e.d>.02?parseFloat(String(e.mass).replace('[',''))/e.d:null});
+E.forEach(e=>{e.vdw=RD.vdw[e.s]??null;e.vdwF=RD.few.includes(e.s);const i=IONS(e);e.ion=i.length?i[0][1]:null;e.ionQ=i.length?i[0][0]:null;e.met=metR(e);e.vol=e.d>.02?parseFloat(String(e.mass).replace('[',''))/e.d:null;const w=LT.room(e.s);e.xvol=w?w*.602214:null});
+// what the crystal of the atomic volume was, where it is not the ordinary form at room temperature
+const XVN={B:'α-boron; the density is that of the ordinary form',C:'graphite',P:'white phosphorus; the number of atoms in the cell is only a proposal',S:'rhombic sulfur',Se:'grey selenium',Sn:'white tin',Es:'electron diffraction on a thin film; the density was most likely worked out from the same cell',He:'measured on the frozen element, under about 25 atmospheres'};
+const xvN=e=>e.xvol==null?'no measured crystal structure':XVN[e.s]||(['H','N','O','F','Ne','Cl','Ar','Br','Kr','Xe','Hg'].includes(e.s)?'measured on the frozen element':'');
 // electronegativity depends on the oxidation state: state of the value shown, another state, its value
 const ENX={Sn:['+4','+2','1.80'],Tl:['+1','+3','2.04'],Pb:['+2','+4','2.33']};
 // positive charges that only describe how bond lengths are shared out
@@ -1722,7 +1725,8 @@ function show(){
     <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[magAt(e)][0]).toLowerCase()+' '+tr('at {0} K',dec(Math.round(T))):'—'}${magN(e)}</dd>
     <dt>${tr('Electrical conductivity')}</dt><dd>${condT(e)}${condN(e)}</dd>
     <dt>${tr('Thermal conductivity')}</dt><dd>${tcT(e)}${small(tcRows(e).join('<br>'))}</dd>
-    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}</dd>
+    <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}${level>2?`<small>${tr('atomic mass divided by density')}</small>`:''}</dd>
+    ${level>2?`<dt>${tr('Atomic volume from the crystal')}</dt><dd>${e.xvol==null?'—':dec(e.xvol.toFixed(1))+' cm³/mol'}${small(xvN(e)&&tr(xvN(e)))}</dd>`:''}
     ${level>2?`<dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>`:''}`],
    ['The atom',`<dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
     <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}${ENX[e.s]?`<small>${tr('for the {0} state; for {1}: {2}',ENX[e.s][0],ENX[e.s][1],dec(ENX[e.s][2]))}</small>`:''}</dd>

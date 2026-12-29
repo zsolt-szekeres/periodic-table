@@ -9,7 +9,7 @@ from conftest import ROOT
 FIELD = {
     'relative atomic mass': 'mass', 'electronegativity': 'en', 'melting point': 'mp', 'boiling point': 'bp', 'density': 'd',
     'first ionisation energy': 'ie', 'covalent radius': 'rad', 'metallic radius': 'met', 'van der Waals radius': 'vdw',
-    'atomic volume': 'vol', 'crustal abundance': 'crust', 'electron affinity': 'ea', 'year of discovery': 'yr',
+    'atomic volume': 'vol', 'atomic volume from the crystal': 'xvol', 'crustal abundance': 'crust', 'electron affinity': 'ea', 'year of discovery': 'yr',
     'standard reduction potential': 'E0',
 }
 

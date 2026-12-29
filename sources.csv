@@ -7,6 +7,7 @@ Z,symbol,property,value,unit,status,source,note
 1,H,first ionisation energy,1312,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 1,H,covalent radius,31,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 1,H,van der Waals radius,120,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+1,H,atomic volume from the crystal,11.50,cm3/mol,,"hcp lattice, a = 3.78 Å, https://arxiv.org/abs/2105.05276",frozen; c/a taken as 1.633
 1,H,crustal abundance,1400,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 1,H,electron affinity,72.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 1,H,thermal conductivity,0.1815,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -19,6 +20,7 @@ Z,symbol,property,value,unit,status,source,note
 2,He,first ionisation energy,2372.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 2,He,covalent radius,28,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 2,He,van der Waals radius,143,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+2,He,atomic volume from the crystal,19.38,cm3/mol,,"cell volume / atoms in the cell, from lattice.js","frozen, about 25 atm"
 2,He,crustal abundance,0.008,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 2,He,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 2,He,thermal conductivity,0.152,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -34,6 +36,7 @@ Z,symbol,property,value,unit,status,source,note
 3,Li,ionic radius +1,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 3,Li,van der Waals radius,212,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 3,Li,atomic volume,13.0,cm3/mol,calculated,relative atomic mass / density,
+3,Li,atomic volume from the crystal,13.02,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 3,Li,crustal abundance,20,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 3,Li,electron affinity,59.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 3,Li,thermal conductivity,84.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -51,6 +54,7 @@ Z,symbol,property,value,unit,status,source,note
 4,Be,ionic radius +2,45,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 4,Be,van der Waals radius,198,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 4,Be,atomic volume,4.87,cm3/mol,calculated,relative atomic mass / density,
+4,Be,atomic volume from the crystal,4.88,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 4,Be,crustal abundance,2.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 4,Be,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 4,Be,thermal conductivity,200,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -67,6 +71,7 @@ Z,symbol,property,value,unit,status,source,note
 5,B,ionic radius +3,27,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 5,B,van der Waals radius,191,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 5,B,atomic volume,4.62,cm3/mol,calculated,relative atomic mass / density,
+5,B,atomic volume from the crystal,4.29,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",α-boron
 5,B,crustal abundance,10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 5,B,electron affinity,27.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 5,B,thermal conductivity,27.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -82,6 +87,7 @@ Z,symbol,property,value,unit,status,source,note
 6,C,ionic radius +4,16,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 6,C,van der Waals radius,177,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 6,C,atomic volume,5.3,cm3/mol,calculated,relative atomic mass / density,
+6,C,atomic volume from the crystal,5.30,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",graphite
 6,C,crustal abundance,200,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 6,C,electron affinity,121.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 6,C,thermal conductivity,134,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","graphite (Acheson), our average over the directions (165 and twice 119)"
@@ -96,6 +102,7 @@ Z,symbol,property,value,unit,status,source,note
 7,N,covalent radius,71,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 7,N,ionic radius -3,146,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",four neighbours
 7,N,van der Waals radius,166,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+7,N,atomic volume from the crystal,13.58,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 7,N,crustal abundance,19,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 7,N,electron affinity,-6.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",below zero: no stable negative ion; listed without an uncertainty
 7,N,thermal conductivity,0.02598,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -110,6 +117,7 @@ Z,symbol,property,value,unit,status,source,note
 8,O,covalent radius,66,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 8,O,ionic radius -2,140,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 8,O,van der Waals radius,150,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+8,O,atomic volume from the crystal,10.49,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 8,O,crustal abundance,461000,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 8,O,electron affinity,141.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 8,O,thermal conductivity,0.02674,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -126,6 +134,7 @@ Z,symbol,property,value,unit,status,source,note
 9,F,covalent radius,57,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 9,F,ionic radius -1,133,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 9,F,van der Waals radius,146,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+9,F,atomic volume from the crystal,9.58,cm3/mol,,"Ivlev et al. 2019, https://doi.org/10.1002/chem.201805298","frozen, 10 K, neutrons"
 9,F,crustal abundance,585,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 9,F,electron affinity,328.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 9,F,thermal conductivity,0.0279,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -139,6 +148,7 @@ Z,symbol,property,value,unit,status,source,note
 10,Ne,first ionisation energy,2080.7,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 10,Ne,covalent radius,58,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 10,Ne,van der Waals radius,158,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
+10,Ne,atomic volume from the crystal,13.36,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 10,Ne,crustal abundance,0.005,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 10,Ne,electron affinity,-116,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 10,Ne,thermal conductivity,0.0493,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -154,6 +164,7 @@ Z,symbol,property,value,unit,status,source,note
 11,Na,ionic radius +1,102,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 11,Na,van der Waals radius,250,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 11,Na,atomic volume,23.75,cm3/mol,calculated,relative atomic mass / density,
+11,Na,atomic volume from the crystal,23.79,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 11,Na,crustal abundance,23600,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 11,Na,electron affinity,52.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 11,Na,thermal conductivity,141,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -171,6 +182,7 @@ Z,symbol,property,value,unit,status,source,note
 12,Mg,ionic radius +2,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 12,Mg,van der Waals radius,251,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 12,Mg,atomic volume,13.98,cm3/mol,calculated,relative atomic mass / density,
+12,Mg,atomic volume from the crystal,13.99,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 12,Mg,crustal abundance,23300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 12,Mg,electron affinity,-40,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 12,Mg,thermal conductivity,156,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -188,6 +200,7 @@ Z,symbol,property,value,unit,status,source,note
 13,Al,ionic radius +3,53.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 13,Al,van der Waals radius,225,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 13,Al,atomic volume,9.99,cm3/mol,calculated,relative atomic mass / density,
+13,Al,atomic volume from the crystal,10.00,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 13,Al,crustal abundance,82300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 13,Al,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 13,Al,thermal conductivity,237,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -204,6 +217,7 @@ Z,symbol,property,value,unit,status,source,note
 14,Si,ionic radius +4,40,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 14,Si,van der Waals radius,219,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 14,Si,atomic volume,12.06,cm3/mol,calculated,relative atomic mass / density,
+14,Si,atomic volume from the crystal,12.06,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 14,Si,crustal abundance,282000,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 14,Si,electron affinity,134.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 14,Si,thermal conductivity,148,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -220,6 +234,7 @@ Z,symbol,property,value,unit,status,source,note
 15,P,ionic radius +3,44,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 15,P,van der Waals radius,190,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 15,P,atomic volume,16.99,cm3/mol,calculated,relative atomic mass / density,
+15,P,atomic volume from the crystal,16.46,cm3/mol,estimate,"IUCrJ 2023, 10, 766, https://doi.org/10.1107/S2052252523009247",white phosphorus; proposed structure with 58 P₄ molecules in the cell
 15,P,crustal abundance,1050,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 15,P,electron affinity,72.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 15,P,thermal conductivity,0.235,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",white
@@ -238,6 +253,7 @@ Z,symbol,property,value,unit,status,source,note
 16,S,ionic radius +6,29,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 16,S,van der Waals radius,189,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 16,S,atomic volume,15.49,cm3/mol,calculated,relative atomic mass / density,
+16,S,atomic volume from the crystal,15.51,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",rhombic
 16,S,crustal abundance,350,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 16,S,electron affinity,200.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 16,S,thermal conductivity,0.269,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","rhombic, polycrystalline"
@@ -253,6 +269,7 @@ Z,symbol,property,value,unit,status,source,note
 17,Cl,covalent radius,102,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 17,Cl,ionic radius -1,181,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 17,Cl,van der Waals radius,182,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+17,Cl,atomic volume from the crystal,17.07,cm3/mol,,"Powell et al. 1984, as listed by WebElements, https://webelements.co.uk/chlorine/crystal_structure.html",frozen
 17,Cl,crustal abundance,145,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 17,Cl,electron affinity,348.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 17,Cl,thermal conductivity,0.0089,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -266,6 +283,7 @@ Z,symbol,property,value,unit,status,source,note
 18,Ar,first ionisation energy,1520.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 18,Ar,covalent radius,106,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 18,Ar,van der Waals radius,183,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+18,Ar,atomic volume from the crystal,22.54,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 18,Ar,crustal abundance,3.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 18,Ar,electron affinity,-96,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 18,Ar,thermal conductivity,0.01772,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -281,6 +299,7 @@ Z,symbol,property,value,unit,status,source,note
 19,K,ionic radius +1,138,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 19,K,van der Waals radius,273,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 19,K,atomic volume,45.36,cm3/mol,calculated,relative atomic mass / density,
+19,K,atomic volume from the crystal,45.54,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 19,K,crustal abundance,20900,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 19,K,electron affinity,48.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 19,K,thermal conductivity,102.4,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -298,6 +317,7 @@ Z,symbol,property,value,unit,status,source,note
 20,Ca,ionic radius +2,100,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 20,Ca,van der Waals radius,262,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 20,Ca,atomic volume,25.86,cm3/mol,calculated,relative atomic mass / density,
+20,Ca,atomic volume from the crystal,26.27,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 20,Ca,crustal abundance,41500,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 20,Ca,electron affinity,2.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 20,Ca,thermal conductivity,201,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -315,6 +335,7 @@ Z,symbol,property,value,unit,status,source,note
 21,Sc,ionic radius +3,74.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 21,Sc,van der Waals radius,258,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 21,Sc,atomic volume,15.06,cm3/mol,calculated,relative atomic mass / density,
+21,Sc,atomic volume from the crystal,15.04,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 21,Sc,crustal abundance,22,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 21,Sc,electron affinity,17.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 21,Sc,thermal conductivity,15.8,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -333,6 +354,7 @@ Z,symbol,property,value,unit,status,source,note
 22,Ti,ionic radius +3,67,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 22,Ti,van der Waals radius,246,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 22,Ti,atomic volume,10.62,cm3/mol,calculated,relative atomic mass / density,
+22,Ti,atomic volume from the crystal,10.64,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 22,Ti,crustal abundance,5650,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 22,Ti,electron affinity,7.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 22,Ti,thermal conductivity,21.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -352,6 +374,7 @@ Z,symbol,property,value,unit,status,source,note
 23,V,ionic radius +5,54,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 23,V,van der Waals radius,242,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 23,V,atomic volume,8.34,cm3/mol,calculated,relative atomic mass / density,
+23,V,atomic volume from the crystal,8.33,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 23,V,crustal abundance,120,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 23,V,electron affinity,50.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 23,V,thermal conductivity,30.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -373,6 +396,7 @@ Z,symbol,property,value,unit,status,source,note
 24,Cr,ionic radius +6,44,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 24,Cr,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 24,Cr,atomic volume,7.23,cm3/mol,calculated,relative atomic mass / density,
+24,Cr,atomic volume from the crystal,7.23,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 24,Cr,crustal abundance,102,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 24,Cr,electron affinity,65.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 24,Cr,thermal conductivity,93.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -393,6 +417,7 @@ Z,symbol,property,value,unit,status,source,note
 25,Mn,ionic radius +7,46,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 25,Mn,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 25,Mn,atomic volume,7.35,cm3/mol,calculated,relative atomic mass / density,
+25,Mn,atomic volume from the crystal,7.35,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 25,Mn,crustal abundance,950,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 25,Mn,electron affinity,-50,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 25,Mn,thermal conductivity,7.82,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -412,6 +437,7 @@ Z,symbol,property,value,unit,status,source,note
 26,Fe,ionic radius +4,58.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 26,Fe,van der Waals radius,244,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 26,Fe,atomic volume,7.09,cm3/mol,calculated,relative atomic mass / density,
+26,Fe,atomic volume from the crystal,7.09,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 26,Fe,crustal abundance,56300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 26,Fe,electron affinity,14.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 26,Fe,thermal conductivity,80.2,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -431,6 +457,7 @@ Z,symbol,property,value,unit,status,source,note
 27,Co,ionic radius +4,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 27,Co,van der Waals radius,240,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 27,Co,atomic volume,6.62,cm3/mol,calculated,relative atomic mass / density,
+27,Co,atomic volume from the crystal,6.67,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 27,Co,crustal abundance,25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 27,Co,electron affinity,63.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 27,Co,thermal conductivity,100,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -451,6 +478,7 @@ Z,symbol,property,value,unit,status,source,note
 28,Ni,ionic radius +4,48,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 28,Ni,van der Waals radius,240,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 28,Ni,atomic volume,6.59,cm3/mol,calculated,relative atomic mass / density,
+28,Ni,atomic volume from the crystal,6.59,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 28,Ni,crustal abundance,84,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 28,Ni,electron affinity,111.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 28,Ni,thermal conductivity,90.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -470,6 +498,7 @@ Z,symbol,property,value,unit,status,source,note
 29,Cu,ionic radius +3,54,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 29,Cu,van der Waals radius,238,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 29,Cu,atomic volume,7.09,cm3/mol,calculated,relative atomic mass / density,
+29,Cu,atomic volume from the crystal,7.11,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 29,Cu,crustal abundance,60,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 29,Cu,electron affinity,119.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 29,Cu,thermal conductivity,401,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -487,6 +516,7 @@ Z,symbol,property,value,unit,status,source,note
 30,Zn,ionic radius +2,74,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 30,Zn,van der Waals radius,239,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 30,Zn,atomic volume,9.16,cm3/mol,calculated,relative atomic mass / density,
+30,Zn,atomic volume from the crystal,9.16,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 30,Zn,crustal abundance,70,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 30,Zn,electron affinity,-58,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 30,Zn,thermal conductivity,116,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -504,6 +534,7 @@ Z,symbol,property,value,unit,status,source,note
 31,Ga,ionic radius +3,62,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 31,Ga,van der Waals radius,232,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 31,Ga,atomic volume,11.8,cm3/mol,calculated,relative atomic mass / density,
+31,Ga,atomic volume from the crystal,11.79,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 31,Ga,crustal abundance,19,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 31,Ga,electron affinity,29.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 31,Ga,thermal conductivity,48.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","our average over the three axes (40.6, 88.3, 15.9)"
@@ -520,6 +551,7 @@ Z,symbol,property,value,unit,status,source,note
 32,Ge,ionic radius +2,73,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 32,Ge,van der Waals radius,229,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 32,Ge,atomic volume,13.64,cm3/mol,calculated,relative atomic mass / density,
+32,Ge,atomic volume from the crystal,13.63,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 32,Ge,crustal abundance,1.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 32,Ge,electron affinity,118.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 32,Ge,thermal conductivity,59.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -536,6 +568,7 @@ Z,symbol,property,value,unit,status,source,note
 33,As,ionic radius +5,46,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 33,As,van der Waals radius,188,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 33,As,atomic volume,13.08,cm3/mol,calculated,relative atomic mass / density,
+33,As,atomic volume from the crystal,12.96,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 33,As,crustal abundance,1.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 33,As,electron affinity,77.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 33,As,thermal conductivity,50.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",grey
@@ -554,6 +587,7 @@ Z,symbol,property,value,unit,status,source,note
 34,Se,ionic radius +6,42,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 34,Se,van der Waals radius,182,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 34,Se,atomic volume,16.42,cm3/mol,calculated,relative atomic mass / density,
+34,Se,atomic volume from the crystal,16.42,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",grey
 34,Se,crustal abundance,0.05,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 34,Se,electron affinity,195.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 34,Se,thermal conductivity,2.37,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","grey, our average over the directions (4.52 and twice 1.30)"
@@ -570,6 +604,7 @@ Z,symbol,property,value,unit,status,source,note
 35,Br,ionic radius -1,196,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 35,Br,van der Waals radius,186,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 35,Br,atomic volume,25.75,cm3/mol,calculated,relative atomic mass / density,
+35,Br,atomic volume from the crystal,20.47,cm3/mol,,"Powell et al. 1984, as listed by WebElements, https://webelements.co.uk/bromine/crystal_structure.html",frozen
 35,Br,crustal abundance,2.4,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 35,Br,electron affinity,324.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 35,Br,thermal conductivity,0.122,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -584,6 +619,7 @@ Z,symbol,property,value,unit,status,source,note
 36,Kr,first ionisation energy,1350.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 36,Kr,covalent radius,116,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 36,Kr,van der Waals radius,225,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+36,Kr,atomic volume from the crystal,27.15,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 36,Kr,crustal abundance,0.0001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 36,Kr,electron affinity,-96,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 36,Kr,thermal conductivity,0.00949,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -599,6 +635,7 @@ Z,symbol,property,value,unit,status,source,note
 37,Rb,ionic radius +1,152,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 37,Rb,van der Waals radius,321,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 37,Rb,atomic volume,55.79,cm3/mol,calculated,relative atomic mass / density,
+37,Rb,atomic volume from the crystal,55.85,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 37,Rb,crustal abundance,90,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 37,Rb,electron affinity,46.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 37,Rb,thermal conductivity,58.2,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -616,6 +653,7 @@ Z,symbol,property,value,unit,status,source,note
 38,Sr,ionic radius +2,118,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 38,Sr,van der Waals radius,284,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 38,Sr,atomic volume,33.19,cm3/mol,calculated,relative atomic mass / density,
+38,Sr,atomic volume from the crystal,33.90,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 38,Sr,crustal abundance,370,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 38,Sr,electron affinity,5.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 38,Sr,thermal conductivity,35.3,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -633,6 +671,7 @@ Z,symbol,property,value,unit,status,source,note
 39,Y,ionic radius +3,90,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 39,Y,van der Waals radius,275,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 39,Y,atomic volume,19.88,cm3/mol,calculated,relative atomic mass / density,
+39,Y,atomic volume from the crystal,19.89,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 39,Y,crustal abundance,33,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 39,Y,electron affinity,30.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 39,Y,thermal conductivity,17.2,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -649,6 +688,7 @@ Z,symbol,property,value,unit,status,source,note
 40,Zr,ionic radius +4,72,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 40,Zr,van der Waals radius,252,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 40,Zr,atomic volume,13.99,cm3/mol,calculated,relative atomic mass / density,
+40,Zr,atomic volume from the crystal,14.02,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 40,Zr,crustal abundance,165,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 40,Zr,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 40,Zr,thermal conductivity,22.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -668,6 +708,7 @@ Z,symbol,property,value,unit,status,source,note
 41,Nb,ionic radius +4,68,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 41,Nb,van der Waals radius,256,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 41,Nb,atomic volume,10.84,cm3/mol,calculated,relative atomic mass / density,
+41,Nb,atomic volume from the crystal,10.83,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 41,Nb,crustal abundance,20,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 41,Nb,electron affinity,88.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 41,Nb,thermal conductivity,53.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -687,6 +728,7 @@ Z,symbol,property,value,unit,status,source,note
 42,Mo,ionic radius +5,61,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 42,Mo,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 42,Mo,atomic volume,9.33,cm3/mol,calculated,relative atomic mass / density,
+42,Mo,atomic volume from the crystal,9.38,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 42,Mo,crustal abundance,1.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 42,Mo,electron affinity,72.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 42,Mo,thermal conductivity,138,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -705,6 +747,7 @@ Z,symbol,property,value,unit,status,source,note
 43,Tc,ionic radius +7,56,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 43,Tc,van der Waals radius,244,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 43,Tc,atomic volume,8.43,cm3/mol,calculated,relative atomic mass / density,
+43,Tc,atomic volume from the crystal,8.59,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 43,Tc,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 43,Tc,thermal conductivity,50.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 43,Tc,year of discovery,1937,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -723,6 +766,7 @@ Z,symbol,property,value,unit,status,source,note
 44,Ru,ionic radius +5,56.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 44,Ru,van der Waals radius,246,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 44,Ru,atomic volume,8.17,cm3/mol,calculated,relative atomic mass / density,
+44,Ru,atomic volume from the crystal,8.18,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 44,Ru,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 44,Ru,electron affinity,101.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 44,Ru,thermal conductivity,117,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -741,6 +785,7 @@ Z,symbol,property,value,unit,status,source,note
 45,Rh,ionic radius +5,55,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 45,Rh,van der Waals radius,244,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 45,Rh,atomic volume,8.29,cm3/mol,calculated,relative atomic mass / density,
+45,Rh,atomic volume from the crystal,8.28,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 45,Rh,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 45,Rh,electron affinity,110.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 45,Rh,thermal conductivity,150,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -759,6 +804,7 @@ Z,symbol,property,value,unit,status,source,note
 46,Pd,ionic radius +4,61.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 46,Pd,van der Waals radius,215,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 46,Pd,atomic volume,8.85,cm3/mol,calculated,relative atomic mass / density,
+46,Pd,atomic volume from the crystal,8.87,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 46,Pd,crustal abundance,0.015,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 46,Pd,electron affinity,54.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 46,Pd,thermal conductivity,71.8,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -777,6 +823,7 @@ Z,symbol,property,value,unit,status,source,note
 47,Ag,ionic radius +3,75,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 47,Ag,van der Waals radius,253,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 47,Ag,atomic volume,10.28,cm3/mol,calculated,relative atomic mass / density,
+47,Ag,atomic volume from the crystal,10.27,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 47,Ag,crustal abundance,0.075,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 47,Ag,electron affinity,125.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 47,Ag,thermal conductivity,429,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -794,6 +841,7 @@ Z,symbol,property,value,unit,status,source,note
 48,Cd,ionic radius +2,95,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 48,Cd,van der Waals radius,249,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 48,Cd,atomic volume,13.0,cm3/mol,calculated,relative atomic mass / density,
+48,Cd,atomic volume from the crystal,13.00,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 48,Cd,crustal abundance,0.15,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 48,Cd,electron affinity,-68,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 48,Cd,thermal conductivity,96.8,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -811,6 +859,7 @@ Z,symbol,property,value,unit,status,source,note
 49,In,ionic radius +3,80,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 49,In,van der Waals radius,243,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 49,In,atomic volume,15.71,cm3/mol,calculated,relative atomic mass / density,
+49,In,atomic volume from the crystal,15.76,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 49,In,crustal abundance,0.25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 49,In,electron affinity,37.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 49,In,thermal conductivity,81.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -827,6 +876,7 @@ Z,symbol,property,value,unit,status,source,note
 50,Sn,ionic radius +4,69,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 50,Sn,van der Waals radius,242,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 50,Sn,atomic volume,16.29,cm3/mol,calculated,relative atomic mass / density,
+50,Sn,atomic volume from the crystal,16.29,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",white tin
 50,Sn,crustal abundance,2.3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 50,Sn,electron affinity,107.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 50,Sn,thermal conductivity,66.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",white (β)
@@ -844,6 +894,7 @@ Z,symbol,property,value,unit,status,source,note
 51,Sb,ionic radius +5,60,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 51,Sb,van der Waals radius,247,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 51,Sb,atomic volume,18.18,cm3/mol,calculated,relative atomic mass / density,
+51,Sb,atomic volume from the crystal,18.18,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 51,Sb,crustal abundance,0.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 51,Sb,electron affinity,101.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 51,Sb,thermal conductivity,24.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -862,9 +913,10 @@ Z,symbol,property,value,unit,status,source,note
 52,Te,ionic radius +6,56,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 52,Te,van der Waals radius,199,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 52,Te,atomic volume,20.45,cm3/mol,calculated,relative atomic mass / density,
+52,Te,atomic volume from the crystal,20.48,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 52,Te,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 52,Te,electron affinity,190.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-52,Te,thermal conductivity,2.43,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","our average over the directions (3.37 and twice 1.96)"
+52,Te,thermal conductivity,2.43,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",our average over the directions (3.37 and twice 1.96)
 52,Te,year of discovery,1782,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
 52,Te,standard reduction potential,-0.79,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Te + 2H⁺ + 2e⁻ → H₂Te
 52,Te,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H360 H362
@@ -880,6 +932,7 @@ Z,symbol,property,value,unit,status,source,note
 53,I,ionic radius +7,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 53,I,van der Waals radius,204,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 53,I,atomic volume,25.72,cm3/mol,calculated,relative atomic mass / density,
+53,I,atomic volume from the crystal,25.63,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 53,I,crustal abundance,0.45,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 53,I,electron affinity,295.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 53,I,thermal conductivity,0.449,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -894,6 +947,7 @@ Z,symbol,property,value,unit,status,source,note
 54,Xe,first ionisation energy,1170.4,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 54,Xe,covalent radius,140,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 54,Xe,van der Waals radius,206,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
+54,Xe,atomic volume from the crystal,34.68,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 54,Xe,crustal abundance,0.00003,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 54,Xe,electron affinity,-77,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 54,Xe,thermal conductivity,0.00569,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
@@ -909,6 +963,7 @@ Z,symbol,property,value,unit,status,source,note
 55,Cs,ionic radius +1,167,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 55,Cs,van der Waals radius,348,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 55,Cs,atomic volume,70.73,cm3/mol,calculated,relative atomic mass / density,
+55,Cs,atomic volume from the crystal,69.73,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 55,Cs,crustal abundance,3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 55,Cs,electron affinity,45.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 55,Cs,thermal conductivity,35.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -926,6 +981,7 @@ Z,symbol,property,value,unit,status,source,note
 56,Ba,ionic radius +2,135,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 56,Ba,van der Waals radius,303,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 56,Ba,atomic volume,39.13,cm3/mol,calculated,relative atomic mass / density,
+56,Ba,atomic volume from the crystal,38.27,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 56,Ba,crustal abundance,425,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 56,Ba,electron affinity,14.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 56,Ba,thermal conductivity,18.4,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 295 K
@@ -943,6 +999,7 @@ Z,symbol,property,value,unit,status,source,note
 57,La,ionic radius +3,103.2,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 57,La,van der Waals radius,298,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 57,La,atomic volume,22.54,cm3/mol,calculated,relative atomic mass / density,
+57,La,atomic volume from the crystal,22.60,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 57,La,crustal abundance,39,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 57,La,electron affinity,53.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 57,La,thermal conductivity,13.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -960,6 +1017,7 @@ Z,symbol,property,value,unit,status,source,note
 58,Ce,ionic radius +4,87,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 58,Ce,van der Waals radius,288,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 58,Ce,atomic volume,20.7,cm3/mol,calculated,relative atomic mass / density,
+58,Ce,atomic volume from the crystal,20.70,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 58,Ce,crustal abundance,66.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 58,Ce,electron affinity,57.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 58,Ce,thermal conductivity,11.4,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -978,6 +1036,7 @@ Z,symbol,property,value,unit,status,source,note
 59,Pr,ionic radius +4,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 59,Pr,van der Waals radius,292,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 59,Pr,atomic volume,20.81,cm3/mol,calculated,relative atomic mass / density,
+59,Pr,atomic volume from the crystal,20.80,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 59,Pr,crustal abundance,9.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 59,Pr,electron affinity,10.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 59,Pr,thermal conductivity,12.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -994,6 +1053,7 @@ Z,symbol,property,value,unit,status,source,note
 60,Nd,ionic radius +3,98.3,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 60,Nd,van der Waals radius,295,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 60,Nd,atomic volume,20.58,cm3/mol,calculated,relative atomic mass / density,
+60,Nd,atomic volume from the crystal,20.58,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 60,Nd,crustal abundance,41.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 60,Nd,electron affinity,9.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 60,Nd,thermal conductivity,16.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1009,6 +1069,7 @@ Z,symbol,property,value,unit,status,source,note
 61,Pm,metallic radius,180,pm,calculated,half the nearest-neighbour distance in lattice.js,
 61,Pm,ionic radius +3,97,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 61,Pm,atomic volume,19.97,cm3/mol,calculated,relative atomic mass / density,
+61,Pm,atomic volume from the crystal,20.24,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 61,Pm,electron affinity,12.5,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 61,Pm,thermal conductivity,17.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 61,Pm,year of discovery,1945,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1025,6 +1086,7 @@ Z,symbol,property,value,unit,status,source,note
 62,Sm,ionic radius +3,95.8,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 62,Sm,van der Waals radius,290,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 62,Sm,atomic volume,19.99,cm3/mol,calculated,relative atomic mass / density,
+62,Sm,atomic volume from the crystal,20.00,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 62,Sm,crustal abundance,7.05,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 62,Sm,electron affinity,15.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 62,Sm,thermal conductivity,13.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1042,6 +1104,7 @@ Z,symbol,property,value,unit,status,source,note
 63,Eu,ionic radius +2,117,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 63,Eu,van der Waals radius,287,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 63,Eu,atomic volume,28.98,cm3/mol,calculated,relative atomic mass / density,
+63,Eu,atomic volume from the crystal,28.98,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 63,Eu,crustal abundance,2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 63,Eu,electron affinity,11.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 63,Eu,thermal conductivity,13.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1060,6 +1123,7 @@ Z,symbol,property,value,unit,status,source,note
 64,Gd,ionic radius +3,93.8,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 64,Gd,van der Waals radius,283,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 64,Gd,atomic volume,19.91,cm3/mol,calculated,relative atomic mass / density,
+64,Gd,atomic volume from the crystal,19.91,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 64,Gd,crustal abundance,6.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 64,Gd,electron affinity,20.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 64,Gd,thermal conductivity,10.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1077,6 +1141,7 @@ Z,symbol,property,value,unit,status,source,note
 65,Tb,ionic radius +4,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 65,Tb,van der Waals radius,279,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 65,Tb,atomic volume,19.31,cm3/mol,calculated,relative atomic mass / density,
+65,Tb,atomic volume from the crystal,19.32,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 65,Tb,crustal abundance,1.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 65,Tb,electron affinity,12.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 65,Tb,thermal conductivity,11.1,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1094,6 +1159,7 @@ Z,symbol,property,value,unit,status,source,note
 66,Dy,ionic radius +2,107,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 66,Dy,van der Waals radius,287,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 66,Dy,atomic volume,19.03,cm3/mol,calculated,relative atomic mass / density,
+66,Dy,atomic volume from the crystal,19.01,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 66,Dy,crustal abundance,5.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 66,Dy,electron affinity,1.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 66,Dy,thermal conductivity,10.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1110,6 +1176,7 @@ Z,symbol,property,value,unit,status,source,note
 67,Ho,ionic radius +3,90.1,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 67,Ho,van der Waals radius,281,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 67,Ho,atomic volume,18.76,cm3/mol,calculated,relative atomic mass / density,
+67,Ho,atomic volume from the crystal,18.75,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 67,Ho,crustal abundance,1.3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 67,Ho,electron affinity,32.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 67,Ho,thermal conductivity,16.2,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1126,6 +1193,7 @@ Z,symbol,property,value,unit,status,source,note
 68,Er,ionic radius +3,89,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 68,Er,van der Waals radius,283,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 68,Er,atomic volume,18.45,cm3/mol,calculated,relative atomic mass / density,
+68,Er,atomic volume from the crystal,18.45,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 68,Er,crustal abundance,3.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 68,Er,electron affinity,30.1,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 68,Er,thermal conductivity,14.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1143,6 +1211,7 @@ Z,symbol,property,value,unit,status,source,note
 69,Tm,ionic radius +2,103,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 69,Tm,van der Waals radius,279,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 69,Tm,atomic volume,18.13,cm3/mol,calculated,relative atomic mass / density,
+69,Tm,atomic volume from the crystal,18.13,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 69,Tm,crustal abundance,0.52,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 69,Tm,electron affinity,99,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 69,Tm,thermal conductivity,16.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1160,6 +1229,7 @@ Z,symbol,property,value,unit,status,source,note
 70,Yb,ionic radius +2,102,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 70,Yb,van der Waals radius,280,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 70,Yb,atomic volume,25.08,cm3/mol,calculated,relative atomic mass / density,
+70,Yb,atomic volume from the crystal,24.84,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 70,Yb,crustal abundance,3.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 70,Yb,electron affinity,-1.9,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 70,Yb,thermal conductivity,34.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",CRC: 38.5
@@ -1176,6 +1246,7 @@ Z,symbol,property,value,unit,status,source,note
 71,Lu,ionic radius +3,86.1,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 71,Lu,van der Waals radius,274,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 71,Lu,atomic volume,17.78,cm3/mol,calculated,relative atomic mass / density,
+71,Lu,atomic volume from the crystal,17.78,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 71,Lu,crustal abundance,0.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 71,Lu,electron affinity,23.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 71,Lu,thermal conductivity,16.4,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1192,6 +1263,7 @@ Z,symbol,property,value,unit,status,source,note
 72,Hf,ionic radius +4,71,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 72,Hf,van der Waals radius,263,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 72,Hf,atomic volume,13.41,cm3/mol,calculated,relative atomic mass / density,
+72,Hf,atomic volume from the crystal,13.45,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 72,Hf,crustal abundance,3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 72,Hf,electron affinity,17.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 72,Hf,thermal conductivity,23.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1210,6 +1282,7 @@ Z,symbol,property,value,unit,status,source,note
 73,Ta,ionic radius +4,68,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 73,Ta,van der Waals radius,253,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 73,Ta,atomic volume,10.87,cm3/mol,calculated,relative atomic mass / density,
+73,Ta,atomic volume from the crystal,10.85,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 73,Ta,crustal abundance,2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 73,Ta,electron affinity,31.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 73,Ta,thermal conductivity,57.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1228,6 +1301,7 @@ Z,symbol,property,value,unit,status,source,note
 74,W,ionic radius +5,62,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 74,W,van der Waals radius,257,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 74,W,atomic volume,9.55,cm3/mol,calculated,relative atomic mass / density,
+74,W,atomic volume from the crystal,9.55,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 74,W,crustal abundance,1.25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 74,W,electron affinity,78.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 74,W,thermal conductivity,174,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1247,6 +1321,7 @@ Z,symbol,property,value,unit,status,source,note
 75,Re,ionic radius +7,53,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 75,Re,van der Waals radius,249,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 75,Re,atomic volume,8.86,cm3/mol,calculated,relative atomic mass / density,
+75,Re,atomic volume from the crystal,8.86,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 75,Re,crustal abundance,0.0007,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 75,Re,electron affinity,5.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 75,Re,thermal conductivity,47.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1266,6 +1341,7 @@ Z,symbol,property,value,unit,status,source,note
 76,Os,ionic radius +7,52.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 76,Os,van der Waals radius,248,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 76,Os,atomic volume,8.42,cm3/mol,calculated,relative atomic mass / density,
+76,Os,atomic volume from the crystal,8.42,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 76,Os,crustal abundance,0.0015,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 76,Os,electron affinity,104.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 76,Os,thermal conductivity,87.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1285,6 +1361,7 @@ Z,symbol,property,value,unit,status,source,note
 77,Ir,ionic radius +5,57,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 77,Ir,van der Waals radius,241,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 77,Ir,atomic volume,8.52,cm3/mol,calculated,relative atomic mass / density,
+77,Ir,atomic volume from the crystal,8.52,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 77,Ir,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 77,Ir,electron affinity,150.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 77,Ir,thermal conductivity,147,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1303,6 +1380,7 @@ Z,symbol,property,value,unit,status,source,note
 78,Pt,ionic radius +5,57,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 78,Pt,van der Waals radius,229,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 78,Pt,atomic volume,9.09,cm3/mol,calculated,relative atomic mass / density,
+78,Pt,atomic volume from the crystal,9.10,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 78,Pt,crustal abundance,0.005,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 78,Pt,electron affinity,205.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 78,Pt,thermal conductivity,71.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1321,6 +1399,7 @@ Z,symbol,property,value,unit,status,source,note
 79,Au,ionic radius +5,57,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 79,Au,van der Waals radius,232,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 79,Au,atomic volume,10.21,cm3/mol,calculated,relative atomic mass / density,
+79,Au,atomic volume from the crystal,10.21,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 79,Au,crustal abundance,0.004,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 79,Au,electron affinity,222.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 79,Au,thermal conductivity,317,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1339,6 +1418,7 @@ Z,symbol,property,value,unit,status,source,note
 80,Hg,ionic radius +1,119,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 80,Hg,van der Waals radius,245,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 80,Hg,atomic volume,14.82,cm3/mol,calculated,relative atomic mass / density,
+80,Hg,atomic volume from the crystal,13.93,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",frozen
 80,Hg,crustal abundance,0.085,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 80,Hg,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 80,Hg,thermal conductivity,8.34,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1358,6 +1438,7 @@ Z,symbol,property,value,unit,status,source,note
 81,Tl,ionic radius +3,88.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 81,Tl,van der Waals radius,247,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 81,Tl,atomic volume,17.25,cm3/mol,calculated,relative atomic mass / density,
+81,Tl,atomic volume from the crystal,17.22,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 81,Tl,crustal abundance,0.85,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 81,Tl,electron affinity,30.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 81,Tl,thermal conductivity,46.1,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1377,6 +1458,7 @@ Z,symbol,property,value,unit,status,source,note
 82,Pb,ionic radius +4,77.5,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 82,Pb,van der Waals radius,260,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 82,Pb,atomic volume,18.27,cm3/mol,calculated,relative atomic mass / density,
+82,Pb,atomic volume from the crystal,18.27,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 82,Pb,crustal abundance,14,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 82,Pb,electron affinity,34.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 82,Pb,thermal conductivity,35.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1396,6 +1478,7 @@ Z,symbol,property,value,unit,status,source,note
 83,Bi,ionic radius +5,76,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 83,Bi,van der Waals radius,254,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 83,Bi,atomic volume,21.37,cm3/mol,calculated,relative atomic mass / density,
+83,Bi,atomic volume from the crystal,21.31,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 83,Bi,crustal abundance,0.0085,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 83,Bi,electron affinity,90.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 83,Bi,thermal conductivity,7.86,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1412,6 +1495,7 @@ Z,symbol,property,value,unit,status,source,note
 84,Po,ionic radius +4,94,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 84,Po,ionic radius +6,67,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 84,Po,atomic volume,22.73,cm3/mol,calculated,relative atomic mass / density,
+84,Po,atomic volume from the crystal,22.82,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 84,Po,crustal abundance,2e-10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 84,Po,electron affinity,136,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 84,Po,thermal conductivity,20,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1461,6 +1545,7 @@ Z,symbol,property,value,unit,status,source,note
 88,Ra,covalent radius,221,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 88,Ra,metallic radius,223,pm,calculated,half the nearest-neighbour distance in lattice.js,
 88,Ra,atomic volume,41.09,cm3/mol,calculated,relative atomic mass / density,
+88,Ra,atomic volume from the crystal,41.08,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 88,Ra,crustal abundance,9e-07,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 88,Ra,electron affinity,9.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 88,Ra,thermal conductivity,18.6,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 293 K
@@ -1478,6 +1563,7 @@ Z,symbol,property,value,unit,status,source,note
 89,Ac,ionic radius +3,112,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 89,Ac,van der Waals radius,280,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 89,Ac,atomic volume,22.7,cm3/mol,calculated,relative atomic mass / density,
+89,Ac,atomic volume from the crystal,22.60,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 89,Ac,crustal abundance,5.5e-10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 89,Ac,electron affinity,33.8,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 89,Ac,thermal conductivity,12,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1495,6 +1581,7 @@ Z,symbol,property,value,unit,status,source,note
 90,Th,ionic radius +4,94,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 90,Th,van der Waals radius,293,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 90,Th,atomic volume,19.83,cm3/mol,calculated,relative atomic mass / density,
+90,Th,atomic volume from the crystal,19.78,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 90,Th,crustal abundance,9.6,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 90,Th,electron affinity,58.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 90,Th,thermal conductivity,54.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1514,6 +1601,7 @@ Z,symbol,property,value,unit,status,source,note
 91,Pa,ionic radius +4,90,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 91,Pa,van der Waals radius,288,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 91,Pa,atomic volume,15.03,cm3/mol,calculated,relative atomic mass / density,
+91,Pa,atomic volume from the crystal,15.02,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 91,Pa,crustal abundance,0.0000014,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 91,Pa,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 91,Pa,thermal conductivity,47,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1533,6 +1621,7 @@ Z,symbol,property,value,unit,status,source,note
 92,U,ionic radius +6,73,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 92,U,van der Waals radius,271,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 92,U,atomic volume,12.46,cm3/mol,calculated,relative atomic mass / density,
+92,U,atomic volume from the crystal,12.50,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 92,U,crustal abundance,2.7,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 92,U,electron affinity,30.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 92,U,thermal conductivity,27.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1555,6 +1644,7 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,ionic radius +7,71,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 93,Np,van der Waals radius,282,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 93,Np,atomic volume,11.59,cm3/mol,calculated,relative atomic mass / density,
+93,Np,atomic volume from the crystal,11.58,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 93,Np,crustal abundance,3e-12,mg/kg,estimate,NOT CONFIRMED in a primary source,
 93,Np,electron affinity,46,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 93,Np,thermal conductivity,6.3,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1575,6 +1665,7 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,ionic radius +6,71,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 94,Pu,van der Waals radius,281,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 94,Pu,atomic volume,12.31,cm3/mol,calculated,relative atomic mass / density,
+94,Pu,atomic volume from the crystal,12.04,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 94,Pu,crustal abundance,3e-11,mg/kg,estimate,NOT CONFIRMED in a primary source,
 94,Pu,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 94,Pu,thermal conductivity,6.74,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
@@ -1593,6 +1684,7 @@ Z,symbol,property,value,unit,status,source,note
 95,Am,ionic radius +4,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 95,Am,van der Waals radius,283,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 95,Am,atomic volume,17.78,cm3/mol,calculated,relative atomic mass / density,
+95,Am,atomic volume from the crystal,17.63,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 95,Am,electron affinity,10,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 95,Am,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 95,Am,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1610,6 +1702,7 @@ Z,symbol,property,value,unit,status,source,note
 96,Cm,ionic radius +4,85,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 96,Cm,van der Waals radius,305,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 96,Cm,atomic volume,18.28,cm3/mol,calculated,relative atomic mass / density,
+96,Cm,atomic volume from the crystal,18.06,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 96,Cm,electron affinity,27,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 96,Cm,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 96,Cm,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
@@ -1630,6 +1723,7 @@ Z,symbol,property,value,unit,status,source,note
 97,Bk,ionic radius +4,83,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 97,Bk,van der Waals radius,340,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 97,Bk,atomic volume,16.71,cm3/mol,calculated,relative atomic mass / density,
+97,Bk,atomic volume from the crystal,16.84,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 98,Cf,relative atomic mass,[251],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 98,Cf,electronegativity,1.3,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 98,Cf,melting point,1173.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1645,6 +1739,7 @@ Z,symbol,property,value,unit,status,source,note
 98,Cf,ionic radius +4,82.1,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 98,Cf,van der Waals radius,305,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 98,Cf,atomic volume,16.62,cm3/mol,calculated,relative atomic mass / density,
+98,Cf,atomic volume from the crystal,16.50,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 99,Es,relative atomic mass,[252],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 99,Es,electronegativity,1.3,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 99,Es,melting point,1133.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1655,6 +1750,7 @@ Z,symbol,property,value,unit,status,source,note
 99,Es,hazard class,radioactive,,,no stable isotope,
 99,Es,van der Waals radius,270,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 99,Es,atomic volume,28.51,cm3/mol,calculated,relative atomic mass / density,
+99,Es,atomic volume from the crystal,28.62,cm3/mol,,"cell volume / atoms in the cell, from lattice.js","thin film, electron diffraction, https://www.osti.gov/biblio/6582609"
 100,Fm,relative atomic mass,[257],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 100,Fm,electronegativity,1.3,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 100,Fm,melting point,1800.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",

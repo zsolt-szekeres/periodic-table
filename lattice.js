@@ -128,5 +128,10 @@ function draw(cv,m,view,fill,col,ink){
     x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],R,0,7);x.fill()}]));
   items.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
 }
-return{KIND,TYPE,D,kind,facts,model,molecule,draw};
+// measured cells of elements drawn here only as single molecules: volume in Å³, atoms in the cell
+// H: hcp, a = 3.78 Å (arXiv 2105.05276), c/a taken as 1.633; F: Ivlev 2019, 10 K; Cl, Br: Powell 1984 as listed by WebElements; P: white, 58 P₄ in a cube of 18.51 Å, a proposed structure (IUCrJ 2023, 10, 766)
+const ROOM={H:[76.38,4],F:[127.26,8],Cl:[226.81,8],Br:[271.91,8],P:[6342.1,232]};
+// the room of one atom in Å³, from the measured cell alone; none where the lattice is only calculated
+function room(s){const o=D[s]&&D[s][0];if(!o||o.pred)return null;const r=ROOM[s];if(r)return r[0]/r[1];const f=facts(o);return f&&f.vol/f.n}
+return{KIND,TYPE,D,kind,facts,room,model,molecule,draw};
 })();
