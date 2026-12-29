@@ -146,7 +146,7 @@ function road(){
 }
 // ----- the alkali metals. Melting point in °C, density in g/cm³, first ionisation energy in kJ/mol: the values of the page
 // the view of the table that shows what a button of a trend figure names
-const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',rad:'rad',cond:'cond',dens:'dens',gap:'cond'};
+const VIEW={mp:'mp',bp:'bp',d:'dens',ie:'ie',en:'en',rad:'rad',cond:'cond',dens:'dens',gap:'cond',vol:'vol',tc:'tc'};
 const AK=[['Li',180.5,.534,520,'#d9465a'],['Na',97.8,.968,496,'#f0a818'],['K',63.5,.862,419,'#a479d8'],['Rb',39.3,1.532,403,'#b23272'],['Cs',28.5,1.88,376,'#6a5fd0']];
 const AT3={mp:[1,200,[0,100,200],'Melting point','°C','One electron per atom holds these metals together only weakly, and the larger the atoms, the weaker. Caesium melts in a warm hand, but it must never be touched.'],
  d:[2,2,[0,1,2],'Density','g/cm³','Below the dashed line a metal floats on water: lithium, sodium and potassium do.'],
@@ -1427,5 +1427,69 @@ function modiag(){
   ${ttl(268,44,nm,24)}${sub(268,76,tr('bond order'))}${ttl(268,100,String(o),22)}${sub(268,134,tr('unpaired electrons'))}${ttl(268,158,String(u),22)}${sub(268,184,u?tr('drawn in by a magnet'):tr('all electrons in pairs'))}`,
   {opts:Object.keys(MDG).map(k=>[k,k.replace('2','₂'),'',k===mdg]),set:k=>{mdg=k},note:tr('Green: bonding, red: antibonding. Only the outer electrons are drawn; the heights are a sketch.'),alt:`${nm}: ${L.map(([l,,,e])=>`${l} ${e}`).join(', ')}; ${tr('bond order')} ${o}, ${tr('unpaired electrons')} ${u}`});
 }
-return{gasrate,boltz,hieq,no2eq,ecell,coulomb,moh2,mopi,modiag,econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- outliers: mass against volume down a column, europium and ytterbium, mercury, manganese in three rows, the test with the boiling point, the causes side by side
+// symbol, relative atomic mass, volume of one mole in cm³, density in g/cm³
+const OJ={1:[['Li',6.94,13,.534],['Na',22.99,23.75,.968],['K',39.098,45.36,.862],['Rb',85.468,55.79,1.532],['Cs',132.905,70.73,1.879]],2:[['Be',9.012,4.87,1.85],['Mg',24.305,13.98,1.738],['Ca',40.078,25.86,1.55],['Sr',87.62,33.19,2.64],['Ba',137.327,39.13,3.51]]};
+let olv='vol',oro='mp',orr='mp',ote='13';
+function ojump(g){
+  const D=OJ[g],Y=v=>150-v*36,J=D.slice(1).map((r,i)=>[D[i],r,r[1]/D[i][1],r[2]/D[i][2]]),bar=(x,v,c)=>`<rect x="${x}" y="${f1(Y(v))}" width="27" height="${f1(150-Y(v))}" rx="2" fill="${c}"/><text x="${x+13.5}" y="${f1(Y(v)-4)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${A.num(v.toFixed(2))}</text>`;
+  return out(`viewBox="0 0 354 208" aria-hidden="true" focusable="false">${[1,2,3].map(t=>`<path d="M28 ${Y(t)}H352" class="g"/><text x="23" y="${Y(t)+4}" text-anchor="end" class="k">×${t}</text>`).join('')}
+  ${J.map(([a,b,m,v],i)=>{const x=44+i*80,dn=b[3]<a[3];return bar(x,m,'#8fc1ff')+bar(x+30,v,'#ffb45e')+ttl(x+28,168,`${a[0]} → ${b[0]}`)+`<text x="${x+28}" y="185" text-anchor="middle" class="k" style="font-size:11px">${A.num(a[3].toFixed(2))} → ${A.num(b[3].toFixed(2))}</text><path d="M${x+28} ${dn?202:190}l-6 ${dn?-11:11}h12Z" fill="${dn?'#dc2626':'#15803d'}"/>`}).join('')}`,
+  {grp:D.map(r=>r[0]),note:tr('Blue: how many times heavier an atom gets at each step down. Orange: how many times more space it takes up. Below: the density in g/cm³. Where orange is higher, the density falls.'),
+   alt:J.map(([a,b,m,v])=>`${a[0]} → ${b[0]}: ${tr('mass')} ×${m.toFixed(2)}, ${tr('volume')} ×${v.toFixed(2)}, ${tr('density')} ${a[3].toFixed(2)} → ${b[3].toFixed(2)}`).join('; ')+'.'});
+}
+const kjump=()=>ojump(1),cajump=()=>ojump(2);
+// melting and boiling points in K, the fifteen lanthanides in order
+const OL={vol:[7,30,[0,10,20,30],'Atomic volume','cm³/mol','Two metals take up far more space than their neighbours.'],
+ mp:[0,2000,[0,1000,2000],'Melting point','K','From lanthanum to lutetium the melting point tends to rise. Europium and ytterbium fall far below the line; cerium is a little low too.'],
+ bp:[1,4000,[0,2000,4000],'Boiling point','K','The boiling points are more ragged. Europium and ytterbium are the lowest here too, but samarium and thulium are also low: more than this one cause is at work.']};
+const OLT={La:[1193,3737],Ce:[1072,3716],Pr:[1204,3403],Nd:[1289,3347],Pm:[1315,3273],Sm:[1345,2173],Eu:[1095,1802],Gd:[1586,3546],Tb:[1632,3396],Dy:[1685,2840],Ho:[1745,2873],Er:[1802,3141],Tm:[1818,2223],Yb:[1097,1469],Lu:[1936,3675]};
+function lnout(){
+  const[i,m,ts,,u,note]=OL[olv],Y=v=>146-v/m*118,val=r=>olv==='vol'?r[6]:OLT[r[0]][i],v=r=>A.num(olv==='vol'?val(r).toFixed(1):val(r));
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M38 ${f1(Y(t))}H352" class="g"/><text x="34" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">${u}</text>
+  ${FB.L.map((r,k)=>{const x=49+k*20.8,o=/^(Eu|Yb)$/.test(r[0]);return`<rect x="${f1(x-8)}" y="${f1(Y(val(r)))}" width="16" height="${f1(146-Y(val(r)))}" rx="2" fill="${o?'#dc2626':FC.L}"/>${o?`<text x="${f1(x)}" y="${f1(Y(val(r))-5)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${v(r)}</text>`:''}<text x="${f1(x)}" y="163" text-anchor="middle" class="k" style="${wt};font-size:11px">${r[0]}</text>`}).join('')}`,
+  {grp:FB.L.map(r=>r[0]),opts:Object.entries(OL).map(([k,a])=>[k,tr(a[3]),'',k===olv,VIEW[k]]),set:k=>{olv=k},note:tr(note),alt:tr(OL[olv][3])+', '+u+': '+FB.L.map(r=>r[0]+' '+v(r)).join('; ')+'.'});
+}
+// melting points in K; the hatched part is what two calculations say mercury would gain without relativity (105 and 160 degrees)
+const OH=[['Cu',1358],['Zn',693],['Ag',1235],['Cd',594],['Au',1337],['Hg',234]];
+function hgcause(){
+  const Y=v=>146-v*.082,X=k=>62+k*46+(k>>1)*14;
+  return out(`viewBox="0 0 354 170" aria-hidden="true" focusable="false"><defs><pattern id="ohg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M0 0V6" stroke="#dc2626" stroke-width="5"/></pattern></defs>${[0,500,1000].map(t=>`<path d="M40 ${f1(Y(t))}H350" class="g"/><text x="35" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">K</text>
+  ${OH.map(([s,v],k)=>{const h=s==='Hg',t=h?394:v;return`${h?`<rect x="${X(k)-17}" y="${f1(Y(394))}" width="34" height="${f1(Y(v)-Y(394))}" fill="url(#ohg)" stroke="#dc2626"/>`:''}<rect x="${X(k)-17}" y="${f1(Y(v))}" width="34" height="${f1(146-Y(v))}" rx="2" fill="${k%2?'#c9ccd4':'#f4cf63'}"/><text x="${X(k)}" y="${f1(h?Y(v)+14:Y(t)-5)}" text-anchor="middle" class="k" style="${wt}${h?';fill:#111':''}">${A.num(v)}</text>${ttl(X(k),163,s)}`}).join('')}`,
+  {grp:OH.map(r=>r[0]),note:tr('Melting points in pairs: a metal of group 11 and its right-hand neighbour in group 12. Hatched: by how much mercury would melt higher without the effect of relativity, by the larger of two calculations (105 and 160 degrees).'),
+   alt:tr('Melting point')+', K: '+OH.map(r=>r.join(' ')).join('; ')+'. '+tr('Melting points in pairs: a metal of group 11 and its right-hand neighbour in group 12. Hatched: by how much mercury would melt higher without the effect of relativity, by the larger of two calculations (105 and 160 degrees).')});
+}
+// groups 4 to 10 of the three rows: melting point, boiling point (K), thermal conductivity (W/(m·K))
+const OR=[['#c2410c',[['Ti',1943,3560,21.9],['V',2183,3680,30.7],['Cr',2180,2944,93.7],['Mn',1519,2334,7.82],['Fe',1811,3134,80.2],['Co',1768,3200,100],['Ni',1728,3003,90.7]]],
+ ['#15803d',[['Zr',2127,4650,22.7],['Nb',2750,5014,53.7],['Mo',2895,4912,138],['Tc',2430,4535,50.6],['Ru',2606,4420,117],['Rh',2236,3968,150],['Pd',1828,3236,71.8]]],
+ ['#1d4ed8',[['Hf',2506,4873,23],['Ta',3290,5728,57.5],['W',3687,6203,174],['Re',3458,5863,47.9],['Os',3306,5281,87.6],['Ir',2719,4403,147],['Pt',2041,4098,71.6]]]];
+const OP={mp:[1,[1000,4000],[1000,2000,3000,4000],'Melting point','K',['Manganese melts lower than both its neighbours.','A dip at manganese, a smaller one at technetium, none at rhenium.']],
+ bp:[2,[2000,6500],[2000,4000,6000],'Boiling point','K',['Manganese also boils lower than both its neighbours.','A dip only at manganese. Technetium and rhenium lie on the line of their neighbours.']],
+ tc:[3,[0,180],[0,60,120,180],'Thermal conductivity','W/(m·K)',['Manganese conducts heat about ten times worse than its neighbours.','A dip in all three rows: this belongs to the column, and manganese is its extreme case.']]};
+function orow(n,k0,set){
+  const[i,[lo,hi],ts,,u,note]=OP[k0],hh=n>1?176:136,Y=v=>20+(hi-v)/(hi-lo)*(hh-26),X=k=>66+k*44,R=OR.slice(0,n),q=n>1?0:1,L=q?{mp:[1000,2400],bp:[1500,4000],tc:[-25,120]}[k0]:[lo,hi],T=q?{mp:[1000,1500,2000],bp:[2000,3000,4000],tc:[0,50,100]}[k0]:ts,y=v=>20+(L[1]-v)/(L[1]-L[0])*(hh-26),z=v=>A.num(+v>=1000?v:+v>=100?Math.round(v):(+v).toFixed(+v<10?1:0));
+  return out(`viewBox="0 0 354 ${hh+(n>1?52:22)}" aria-hidden="true" focusable="false"><rect x="${X(3)-21}" y="14" width="42" height="${hh+(n>1?34:8)-10}" rx="6" fill="var(--mute)" opacity=".16"/>${T.map(t=>`<path d="M42 ${f1(y(t))}H350" class="g"/><text x="37" y="${f1(y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="11" class="k">${u}</text>
+  ${R.map(([c,D],r)=>`<path d="${D.map((e,k)=>(k?'L':'M')+X(k)+' '+f1(y(e[i]))).join('')}" fill="none" stroke="${c}" stroke-width="2.4"/>${D.map((e,k)=>`<circle cx="${X(k)}" cy="${f1(y(e[i]))}" r="${k===3?6.5:4.5}" fill="${c}" stroke="#fff"/>${q?`<text x="${X(k)}" y="${f1(k===3?y(e[i])+20:y(e[i])-9)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${z(e[i])}</text>`:''}<text x="${X(k)}" y="${hh+14+r*16}" text-anchor="middle" style="${wt};font-size:13px;fill:${n>1?c:'var(--ink)'}">${e[0]}</text>`).join('')}`).join('')}`,
+  {grp:R.flatMap(r=>r[1].map(e=>e[0])),opts:Object.entries(OP).map(([k,a])=>[k,tr(a[3]),'',k===k0,VIEW[k]]),set,note:tr(note[q?0:1]),alt:tr(OP[k0][3])+', '+u+': '+R.flatMap(r=>r[1].map(e=>e[0]+' '+z(e[i]))).join('; ')+'. '+tr(note[q?0:1])});
+}
+const mnrow=()=>orow(1,oro,k=>{oro=k}),mncol=()=>orow(3,orr,k=>{orr=k});
+// melting and boiling points in K
+const OT={13:[[['Al',933,2743],['Ga',303,2502],['In',430,2300],['Tl',577,1746]],'Ga','Gallium melts lowest of all, yet its boiling point fits between its neighbours. Only the solid is odd.'],
+ 2:[[['Be',1560,2741],['Mg',923,1363],['Ca',1115,1757],['Sr',1050,1650],['Ba',1000,2118]],'Mg','Magnesium both melts and boils lower than all the others here. The cause cannot lie in the crystal alone.']};
+function boiltest(){
+  const[D,o,note]=OT[ote],Y=v=>146-v*.041,x0=354/2+20-(D.length-1)*31,X=k=>x0+k*62;
+  return out(`viewBox="0 0 354 170" aria-hidden="true" focusable="false">${[0,1000,2000,3000].map(t=>`<path d="M42 ${f1(Y(t))}H350" class="g"/><text x="37" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">K</text>
+  ${D.map(([s,m,b],k)=>`<rect x="${X(k)-13}" y="${f1(Y(b))}" width="26" height="${f1(Y(m)-Y(b))}" rx="3" fill="${s===o?'#f87171':'#ffd0a8'}" stroke="#0005"/><text x="${X(k)}" y="${f1(Y(b)-5)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${A.num(b)}</text><text x="${X(k)}" y="${f1(Y(m)+13)}" text-anchor="middle" class="k" style="${wt};font-size:11px">${A.num(m)}</text>${ttl(X(k),165,s)}`).join('')}`,
+  {grp:D.map(r=>r[0]),opts:[['13',tr('group 13'),'',ote==='13'],['2',tr('group 2'),'',ote==='2']],set:k=>{ote=k},note:tr('The bar runs from the melting point up to the boiling point: here the metal is liquid.')+' '+tr(note),
+   alt:tr('Melting point')+' – '+tr('Boiling point')+', K: '+D.map(r=>`${r[0]} ${r[1]} – ${r[2]}`).join('; ')+'. '+tr(note)});
+}
+// which cause plays a part in which case
+const OC=[['K, Ca',[0],'#8fc1ff'],['Eu, Yb',[1],'#8fc1ff'],['Hg',[1,4],'#ffb45e'],['Mn',[1,2,3],'#ffb45e'],['Ga, Mg',[5],'#c9ccd4']],OCN=['mass against size','bonding electrons','crystal','magnetism','relativity','still open'];
+function outcause(){
+  const X=k=>90+k*49,Y=k=>62+k*28;
+  return out(`viewBox="0 0 354 196" aria-hidden="true" focusable="false">${OCN.map((n,k)=>{const w=tr(n).split(' '),h=Math.ceil(w.length/2),l=w.length>2?[w.slice(0,-1).join(' '),w[w.length-1]]:w;return l.map((t,j)=>`<text x="${X(k)}" y="${(l.length>1?16:24)+j*14}" text-anchor="middle" class="k" style="font-size:9.5px">${t}</text>`).join('')}).join('')}
+  ${OC.map(([s,c,col],r)=>`<path d="M4 ${Y(r)+14}H352" class="g"/><text x="6" y="${Y(r)+5}" class="k" style="${wt};font-size:13px">${s}</text>${OCN.map((_,k)=>c.includes(k)?k===5?ttl(X(k),Y(r)+6,'?',18):`<circle cx="${X(k)}" cy="${Y(r)}" r="8.5" fill="${col}" stroke="#0007"/>`:`<circle cx="${X(k)}" cy="${Y(r)}" r="1.6" fill="var(--mute)"/>`).join('')}`).join('')}`,
+  {note:tr('Blue: one main cause. Orange: several causes together. The dots say only that a cause plays a part, not how much.'),alt:OC.map(([s,c])=>s+': '+c.map(k=>tr(OCN[k])).join(', ')).join('; ')+'.'});
+}
+return{kjump,cajump,lnout,hgcause,mnrow,mncol,boiltest,outcause,gasrate,boltz,hieq,no2eq,ecell,coulomb,moh2,mopi,modiag,econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

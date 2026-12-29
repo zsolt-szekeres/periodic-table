@@ -6642,6 +6642,151 @@ window.TOURS=[
   ]
  },
  {
+  "id": "outliers",
+  "lv": 3,
+  "en": "Outliers: one cause or several?",
+  "hu": "Kilógó elemek: egy ok vagy több?",
+  "pre": [
+   "Half-filled and filled subshells",
+   "How are the atoms of a crystal arranged?"
+  ],
+  "steps": [
+   {
+    "h": "#potassium&view=dens&level=higher",
+    "en": "The table is full of trends: down a column the density rises, along a row the melting point climbs and falls. And here and there a value refuses to fit. Such an outlier is a clue. First ask whether the number is right. Then ask whether the rule is. By atomic weight tellurium should come after iodine; the chemistry said the opposite, and it was right. What orders the elements is not the weight but the charge of the nucleus, as Henry Moseley showed by X-rays.[1] If number and rule both hold, a cause is at work that you had left out. Sometimes it is one, sometimes there are several at once. This tour looks for them.",
+    "hu": "A táblázat tele van trendekkel: egy oszlopban lefelé nő a sűrűség, egy sorban emelkedik, majd csökken az olvadáspont. Itt-ott pedig egy érték nem hajlandó beilleszkedni. Az ilyen kilógó adat nyom. Előbb kérdezd meg, jó-e a szám. Aztán azt, jó-e a szabály. Az atomsúly szerint a tellúrnak a jód után kellene állnia; a kémiája az ellenkezőjét mutatta, és annak lett igaza. Az elemeket nem a súly rakja sorba, hanem az atommag töltése, ahogy Henry Moseley röntgensugárzással kimutatta.[1] Ha a szám is, a szabály is rendben van, akkor olyan ok működik, amelyet kihagytál. Néha egy, néha egyszerre több. Ez a túra ezeket keresi.",
+    "src": [
+     "https://periodic-table.rsc.org/about"
+    ]
+   },
+   {
+    "h": "#potassium&view=dens&level=higher",
+    "on": "Li Na K Rb Cs",
+    "en": "The alkali metals get denser down the column, except for potassium: 0.86 g/cm³ after 0.97 for sodium. All five have the same crystal structure, so only two things count: how heavy an atom is and how much room it takes.[1] Both grow at every step, and they pull the density in opposite directions. From sodium to potassium the mass grows 1.70-fold, but the volume 1.91-fold. The volume wins, and the density falls. At every other step the mass wins. So there is nothing strange inside potassium: two ordinary effects compete, and here the balance tips the other way.",
+    "hu": "Az alkálifémek lefelé egyre sűrűbbek, kivéve a káliumot: 0,86 g/cm³ a nátrium 0,97-e után. Mind az ötnek ugyanolyan a kristályszerkezete, ezért csak két dolog számít: milyen nehéz egy atom, és mennyi helyet foglal el.[1] Lépésenként mindkettő nő, és ellentétes irányba húzzák a sűrűséget. A nátriumtól a káliumig a tömeg 1,70-szeresére nő, a térfogat viszont 1,91-szeresére. A térfogat nyer, a sűrűség csökken. Minden más lépésnél a tömeg nyer. A káliumban tehát nincs semmi különös: két közönséges hatás verseng, és itt a mérleg a másik oldalra billen.",
+    "fig": "kjump",
+    "src": [
+     "https://chemguide.co.uk/inorganic/group1/properties.html"
+    ]
+   },
+   {
+    "h": "#calcium&view=dens&level=higher",
+    "on": "Be Mg Ca Sr Ba",
+    "en": "Now test the idea next door. In group 2 the lightest metal is again the one in period 4: calcium, with 1.55 g/cm³. (Here magnesium is already less dense than beryllium.) Below it the density leaps in both columns. The reason is the length of the rows. From magnesium to calcium the table moves on by 8 elements, from calcium to strontium by 18, because ten d-block elements come in between. The mass more than doubles. The volume grows only 1.28-fold, partly because the added d electrons screen the nucleus poorly, so the outer electrons are held more tightly.[1] So potassium is not an oddity on its own. It marks a place where the table itself changes step. An outlier with a partner in the next column usually has a common cause with it.",
+    "hu": "Próbáld ki az ötletet a szomszédban. A 2. csoportban is a 4. periódus féme a legkisebb sűrűségű: a kalcium, 1,55 g/cm³-rel. (Itt már a magnézium sűrűsége is kisebb a berilliuménál.) Alatta mindkét oszlopban megugrik a sűrűség. Az ok a sorok hossza. A magnéziumtól a kalciumig 8 elemet lépünk a táblázatban, a kalciumtól a stronciumig 18-at, mert közéjük kerül tíz d-mezőbeli elem. A tömeg több mint kétszeresére nő. A térfogat csak 1,28-szorosára, részben azért, mert a hozzáadott d-elektronok rosszul árnyékolják az atommagot, így az erősebben tartja a külső elektronokat.[1] A kálium tehát nem magányos különc. Olyan helyet jelöl, ahol maga a táblázat vált lépést. Ha egy kilógó elemnek a szomszéd oszlopban is van párja, annak rendszerint közös oka van.",
+    "fig": "cajump",
+    "src": [
+     "https://chem.libretexts.org/Courses/Howard_University/General_Chemistry:_An_Atoms_First_Approach/Unit_8:__Materials/Chapter_22:_The_p-Block_Elements/Chapter_22.1:_The_Elements_of_Group_13"
+    ]
+   },
+   {
+    "h": "#europium&view=vol&level=higher",
+    "on": "La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu",
+    "en": "The lanthanides are the most uniform row of the table, so an outlier is easy to see. There are two: europium and ytterbium. They take up more room than their neighbours, and they melt and boil lower. Are these three puzzles? No, one. Each metal keeps its half-filled or full 4f subshell, and so gives only two electrons per atom to the metallic bond, where most of the others give three.[1] Weaker bonding means looser packing, easier melting and easier boiling. When one element stands out in several properties at once, look for one cause behind them all. Do check it, though. The third button shows that boiling is not explained by this alone.",
+    "hu": "A lantanoidák sora a táblázat legegyformább sora, ezért könnyű észrevenni benne, ami kilóg. Kettő van: az európium és az itterbium. Több helyet foglalnak el a szomszédaiknál, és alacsonyabb hőmérsékleten olvadnak és forrnak. Három rejtély volna ez? Nem, egy. Mindkét fém megtartja félig, illetve teljesen telt 4f-alhéját, ezért atomonként csak két elektront ad a fémes kötésbe, a többiek zöme hármat.[1] A gyengébb kötés lazább illeszkedést, könnyebb olvadást és könnyebb forrást jelent. Ha egy elem egyszerre több tulajdonságban lóg ki, keress egyetlen okot mögöttük. De ellenőrizd is. A harmadik gomb megmutatja, hogy a forrást ez egymagában nem magyarázza.",
+    "fig": "lnout",
+    "src": [
+     "https://arxiv.org/html/0903.1808v1"
+    ]
+   },
+   {
+    "h": "#mercury&view=mp&level=higher",
+    "on": "Cu Zn Ag Cd Au Hg",
+    "en": "Mercury melts at 234 K (−39 °C), its neighbour gold at 1337 K. Here it pays to split the question in two. First: does the column share the oddity? Yes. Zinc and cadmium also melt far lower than copper and silver beside them. In group 12 the d and the s subshell are both full, and such atoms bind each other weakly. But that does not explain why mercury is so much lower than cadmium. The second cause belongs to heavy atoms: relativity pulls the 6s electrons inward, and they are shared even less. Computer models can switch this effect off. In two such studies mercury then melts about 105 and 160 degrees higher.[1,2] Even so it would stay below cadmium. Two causes, and one of them can be measured, at least in a model.",
+    "hu": "A higany 234 K-en (−39 °C) olvad, a szomszédja, az arany 1337 K-en. Itt érdemes kettébontani a kérdést. Először: az egész oszlop különös? Igen. A cink és a kadmium is jóval alacsonyabb hőmérsékleten olvad, mint mellettük a réz és az ezüst. A 12. csoportban a d- és az s-alhéj is tele van, és az ilyen atomok gyengén kötik egymást. Ez azonban nem magyarázza, miért van a higany ennyivel a kadmium alatt. A második ok a nehéz atomoké: a relativitás befelé húzza a 6s-elektronokat, és azok még kevésbé vesznek részt a kötésben. A számítógépes modellekben ez a hatás kikapcsolható. Két ilyen vizsgálatban a higany így nagyjából 105, illetve 160 fokkal magasabban olvad.[1,2] Még így is a kadmium alatt maradna. Két ok, és az egyik meg is mérhető, legalább egy modellben.",
+    "fig": "hgcause",
+    "src": [
+     "https://doi.org/10.1002/anie.201302742",
+     "https://doi.org/10.1021/acs.jpclett.7b00354"
+    ]
+   },
+   {
+    "h": "#manganese&view=mp&level=higher",
+    "on": "Ti V Cr Mn Fe Co Ni",
+    "en": "Manganese stands between chromium and iron and resembles neither. It melts some 300 degrees below iron and 660 below chromium, and it boils lower too. It conducts heat about ten times worse than either, and electricity worse than any other metal of its row. The metal is hard but brittle.[1] Is there one cause here, as with europium? Collect the facts first. In its free atom five 3d electrons stand alone with parallel spins, beside a full 4s. The solid is odd as well: other metals of this row are built from simple cells with a few atoms, but the repeating unit of manganese holds 58.[2] And its atoms are magnetic, some strongly, some hardly at all.[2] That makes three suspects.",
+    "hu": "A mangán a króm és a vas között áll, és egyikre sem hasonlít. Nagyjából 300 fokkal a vas és 660 fokkal a króm alatt olvad, és alacsonyabb hőmérsékleten is forr. A hőt nagyjából tízszer rosszabbul vezeti bármelyiküknél, az áramot pedig rosszabbul, mint a sorának bármelyik másik féme. A fém kemény, de rideg.[1] Egy ok van emögött, mint az európiumnál? Előbb gyűjtsük össze a tényeket. Szabad atomjában öt 3d-elektron áll egyedül, párhuzamos spinnel, a telt 4s mellett. A szilárd fém is különös: a sor többi féme néhány atomos, egyszerű cellákból épül fel, a mangán ismétlődő egységében viszont 58 atom van.[2] Az atomjai ráadásul mágnesesek, egyesek erősen, mások alig.[2] Ez három gyanúsított.",
+    "fig": "mnrow",
+    "src": [
+     "https://webelements.com/manganese/",
+     "https://lup.lub.lu.se/record/47a04b7e-1bf3-4b27-b780-1be19b8b7eba"
+    ]
+   },
+   {
+    "h": "#technetium&view=mp&level=higher",
+    "on": "Ti V Cr Mn Fe Co Ni Zr Nb Mo Tc Ru Rh Pd Hf Ta W Re Os Ir Pt",
+    "en": "Now question them. The five parallel electrons are especially stable in the single atom, so it gains less by joining a metal: the bond is weaker, and melting and boiling points are low.[1] Could the odd crystal be to blame instead? Not for boiling: in the liquid the crystal is long gone. For the poor conduction of heat, though, the big, irregular cell is thought to be the cause,[2] and for electricity the magnetic atoms too, which point in disordered directions and deflect the electrons.[3] The figure adds a surprise: technetium and rhenium below also conduct heat worse than their neighbours, without being magnetic or having such a crystal. The causes are not independent either. Magnetism and the 58-atom cell are both traced to one conflict, between strong bonds and parallel spins.[4] How much each one counts, our sources do not say.",
+    "hu": "Most hallgassuk ki őket. Az öt párhuzamos elektron a magányos atomban különösen stabil, ezért az kevesebbet nyer azzal, ha fémmé áll össze: gyengébb a kötés, alacsony az olvadás- és a forráspont.[1] Nem a különös kristály a hibás? A forrásért nem: a folyadékban a kristály már rég nincs meg. A rossz hővezetés okának viszont a nagy, szabálytalan cellát tartják,[2] az áraménál pedig a mágneses atomokat is, amelyek rendezetlenül állnak, és eltérítik az elektronokat.[3] Az ábra meglepetést is tartogat: lejjebb a technécium és a rénium is rosszabbul vezeti a hőt a szomszédainál, pedig se nem mágneses, se ilyen kristálya nincs. Az okok nem is függetlenek. A mágnességet és az 58 atomos cellát egyaránt egyetlen ellentétre vezetik vissza: az erős kötés és a párhuzamos spinek nem férnek össze.[4] Hogy melyik mennyit számít, azt a forrásaink nem mondják meg.",
+    "fig": "mncol",
+    "src": [
+     "https://connectsci.au/ch/article/72/6/407/100663/Element-25-Manganese",
+     "https://search.isc.ac/Inventory/49/2214983.htm",
+     "https://aj.tubitak.gov.tr/physics/issues/fiz-00-24-6/fiz-24-6-1-97059.pdf",
+     "https://lup.lub.lu.se/record/47a04b7e-1bf3-4b27-b780-1be19b8b7eba"
+    ]
+   },
+   {
+    "h": "#gallium&view=mp&level=higher",
+    "on": "Be Mg Ca Sr Ba Al Ga In Tl",
+    "en": "Not every outlier has been explained. Gallium melts at 303 K, in a warm hand,[1] though it stands between aluminium (933 K) and indium (430 K). Put it to the test used for manganese: look at the boiling point. That fits perfectly between its neighbours. So the atoms hold together well enough, and only the solid is odd. In it they stand in pairs, long given as the reason, but a study of 2024 calls for a new explanation.[2] Magnesium fails the same test: it melts and also boils lower than calcium below it. Here a well-known teaching site warns that any simple explanation is likely to be wrong.[3] “We do not know yet” is an answer too, and a better one than a neat story that is not true.",
+    "hu": "Nem minden kilógó értéknek van magyarázata. A gallium 303 K-en olvad, akár egy meleg kézben is,[1] pedig az alumínium (933 K) és az indium (430 K) között áll. Vesd alá a próbának, amelyet a mangánnál használtunk: nézd meg a forráspontját. Az tökéletesen beleillik a szomszédai közé. Az atomok tehát elég jól összetartanak, csak a szilárd anyag különös. Abban párokban állnak, és sokáig ezt tartották az oknak, egy 2024-es kutatás szerint azonban új magyarázat kell.[2] A magnézium másképp felel a próbára: az olvadáspontja és a forráspontja is alacsonyabb az alatta álló kalciuménál. Itt egy ismert tananyagoldal arra figyelmeztet, hogy bármilyen egyszerű magyarázat valószínűleg hibás.[3] A „még nem tudjuk” is válasz, és jobb, mint egy kerek történet, amely nem igaz.",
+    "fig": "boiltest",
+    "src": [
+     "https://periodic-table.rsc.org/element/31/gallium",
+     "https://www.auckland.ac.nz/en/news/2024/07/01/strange-metal-gallium-s-quirk-revealed-by-research-.html",
+     "https://chemguide.co.uk/inorganic/group2/properties.html"
+    ]
+   },
+   {
+    "h": "#bismuth&view=tc&level=higher",
+    "en": "Look at the cases side by side. Potassium: two ordinary effects compete. Europium and ytterbium: one cause, several symptoms. Mercury: the whole column is odd, and relativity adds to it. Manganese: several causes, tied to each other. Gallium and magnesium: open. The questions were always the same. Is the number right, and the rule? Does the neighbouring column show the same? Do other properties of the element stand out too? What happens in the liquid, where the crystal is gone? Now go hunting yourself. The table shows thermal conductivity now: compare bismuth with lead beside it. Other good trails are the melting point of plutonium and the electron affinity of fluorine beside chlorine. The Patterns view, which plots one property against another, helps in the search.",
+    "hu": "Nézd egymás mellett az eseteket. Kálium: két közönséges hatás verseng. Európium és itterbium: egy ok, több tünet. Higany: az egész oszlop különös, és a relativitás még rátesz egy lapáttal. Mangán: több, egymással is összefüggő ok. Gallium és magnézium: nyitott kérdés. A kérdések mindig ugyanazok voltak. Jó-e a szám, és jó-e a szabály? Ugyanez látszik-e a szomszéd oszlopban? Kilóg-e az elem más tulajdonságaiban is? Mi történik a folyadékban, ahol már nincs kristály? Most indulj vadászni te. A táblázat most a hővezetést mutatja: hasonlítsd össze a bizmutot a mellette álló ólommal. Jó nyom még a plutónium olvadáspontja és a fluor elektronaffinitása a klóré mellett. A keresésben segít az Összefüggések nézet, amely egy tulajdonságot egy másik függvényében ábrázol.",
+    "fig": "outcause"
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Rubidium is almost twice as dense as potassium above it. Why, although its atoms are larger?",
+     "hu": "A rubídium majdnem kétszer olyan sűrű, mint a fölötte álló kálium. Miért, ha egyszer nagyobbak az atomjai?"
+    },
+    "a": {
+     "en": "Between them lie 18 elements, ten of them in the d block. The mass grows 2.19-fold, the volume only 1.23-fold, so this time the mass wins.",
+     "hu": "Mert 18 elemmel van odébb, és ebből tíz a d-mezőben áll. A tömege 2,19-szeres, a térfogata csak 1,23-szoros, így ezúttal a tömeg nyer."
+    }
+   },
+   {
+    "q": {
+     "en": "Manganese boils lower than chromium and iron. What does this tell you about the role of its 58-atom crystal cell?",
+     "hu": "A mangán alacsonyabb hőmérsékleten forr, mint a króm és a vas. Mit árul ez el az 58 atomos kristálycella szerepéről?"
+    },
+    "a": {
+     "en": "That the cell cannot be the cause of this. A boiling metal is liquid, it has no crystal. The atoms must be bound more weakly.",
+     "hu": "Azt, hogy ennek nem a cella az oka. A forrásban lévő fém folyékony, nincs kristálya. Az atomoknak kell gyengébben kötődniük."
+    }
+   },
+   {
+    "q": {
+     "en": "Zinc, cadmium and mercury all melt much lower than the metals to their left. What would you miss if you explained mercury by relativity alone?",
+     "hu": "A cink, a kadmium és a higany is jóval alacsonyabb hőmérsékleten olvad a tőle balra álló fémnél. Mit hagynál ki, ha a higanyt csak a relativitással magyaráznád?"
+    },
+    "a": {
+     "en": "The cause that the whole column shares: full d and s subshells bind weakly. In zinc relativity hardly counts, and yet it melts low.",
+     "hu": "Az egész oszlop közös okát: a telt d- és s-alhéj gyengén köt. A cinkben a relativitás alig számít, mégis alacsony az olvadáspontja."
+    }
+   },
+   {
+    "q": {
+     "en": "You find a value in a table that breaks a trend. What do you check first, and what next?",
+     "hu": "Egy táblázatban olyan értéket találsz, amely megtöri a trendet. Mit ellenőrzöl először, és mit utána?"
+    },
+    "a": {
+     "en": "First the number: its source, the temperature, the form of the element, another table. Then the neighbours: the next column, the next row, and the other properties of the same element.",
+     "hu": "Először a számot: a forrását, a hőmérsékletet, az elem módosulatát, egy másik táblázatot. Aztán a környezetet: a szomszéd oszlopot és sort, meg ugyanennek az elemnek a többi tulajdonságát."
+    }
+   }
+  ]
+ },
+ {
   "id": "potential",
   "lv": 3,
   "en": "What does a redox potential depend on?",

@@ -288,7 +288,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 29, 14, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 29, 15, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -519,7 +519,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 442
+    assert seen == 450
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -884,6 +884,53 @@ def test_the_figures_of_the_nitrogen_group(open_page):
     for k, w in enumerate(('iron', 'platinum', 'by itself', 'nitric acid. The')):
         page.click(f'[data-fk="{k}"]')
         assert w in label()
+
+
+def test_the_figures_of_the_outliers(open_page):
+    """The numbers are those of the page, and what the text says of the outliers follows from them."""
+    page = open_page('', width=1440, height=950)
+    page.evaluate("()=>{window.go=f=>{const i=TOURS.findIndex(t=>t.id==='outliers');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}}")
+    label = lambda: page.get_attribute('#tourF', 'aria-label').replace(',', '')
+    E = {e['s']: e for e in page.evaluate("TEST.E.map(e=>({s:e.s,m:parseFloat(String(e.mass).replace('[','')),d:e.d,vol:e.vol,mp:e.mp,bp:e.bp,tc:e.tc,rho:e.rho}))")}
+    view = lambda: page.get_attribute('#modes button[data-m][aria-pressed=true]', 'data-m')
+    for fig, col in (('kjump', 'Li Na K Rb Cs'), ('cajump', 'Be Mg Ca Sr Ba')):
+        page.evaluate('f=>go(f)', fig)
+        page.wait_for_timeout(300)
+        got = re.findall(r'(\w+) → (\w+): mass ×([\d.]+) volume ×([\d.]+) density (\d+\.\d+) → (\d+\.\d+)', label())
+        assert [g[0] for g in got] + [got[-1][1]] == col.split()
+        for a, b, m, v, d1, d2 in got:
+            assert abs(float(m) - E[b]['m'] / E[a]['m']) < .006 and abs(float(v) - E[b]['vol'] / E[a]['vol']) < .006, (a, b)
+            assert abs(float(d1) - E[a]['d']) < .006 and abs(float(d2) - E[b]['d']) < .006
+            assert (float(v) > float(m)) == (float(d2) < float(d1)) == ((a, b) in (('Na', 'K'), ('Be', 'Mg'), ('Mg', 'Ca')))
+    for fig, n in (('lnout', 15), ('mnrow', 7), ('mncol', 21)):
+        page.evaluate('f=>go(f)', fig)
+        page.wait_for_timeout(300)
+        for k in ('mp', 'bp', 'vol' if fig == 'lnout' else 'tc'):
+            page.click(f'[data-fk={k}]')
+            assert view() == k
+            got = re.findall(r'\b([A-Z][a-z]?) (\d+(?:\.\d+)?)(?=[;.])', label())
+            assert len(got) == n, (fig, k)
+            for s, v in got:
+                assert abs(float(v) - E[s][k]) <= (.06 if k == 'vol' else .6), (fig, k, s)
+    dip = lambda k, a, b, c: E[b][k] < min(E[a][k], E[c][k])
+    rows = (('Cr', 'Mn', 'Fe'), ('Mo', 'Tc', 'Ru'), ('W', 'Re', 'Os'))
+    assert [dip('mp', *r) for r in rows] == [True, True, False] and [dip('bp', *r) for r in rows] == [True, False, False]
+    assert all(dip('tc', *r) for r in rows)
+    assert E['Mn']['rho'] == max(E[s]['rho'] for s in 'Sc Ti V Cr Mn Fe Co Ni Cu Zn'.split())
+    page.evaluate("go('hgcause')")
+    page.wait_for_timeout(300)
+    for s in 'Cu Zn Ag Cd Au Hg'.split():
+        assert abs(float(re.search(rf'\b{s} (\d+)', label())[1]) - E[s]['mp']) <= .6
+    assert E['Hg']['mp'] + 160 < E['Cd']['mp']
+    page.evaluate("go('boiltest')")
+    page.wait_for_timeout(300)
+    for k in ('13', '2'):
+        page.click(f'[data-fk="{k}"]')
+        got = re.findall(r'([A-Z][a-z]?) (\d+) – (\d+)', label())
+        assert len(got) == (4 if k == '13' else 5)
+        for s, m, b in got:
+            assert abs(int(m) - E[s]['mp']) <= .6 and abs(int(b) - E[s]['bp']) <= .6, s
+    assert E['Al']['bp'] > E['Ga']['bp'] > E['In']['bp']
 
 
 def test_the_table_follows_the_buttons_of_a_trend_figure(open_page):
