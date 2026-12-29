@@ -967,7 +967,7 @@ function avogadro(){
    alt:tr(T?'Two boxes of H₂ and one box of O₂ give two boxes of H₂O.':'Two boxes of single H atoms and one box of single O atoms give only one box of H₂O; the second stays empty.')});
 }
 // predictions of 1871 and today's values: source in about.js
-const EKA={Si:['Ge',['Si','Sn'],'Prediction for eka-silicon',[['atomic weight','72',72.63],['density','5.5',5.32],['density of its oxide','4.7',4.23],['boiling point of its chloride','<100','86.5'],['density of its chloride','1.9',1.88]]],
+const EKA={Si:['Ge',['Si','Sn'],'Prediction for eka-silicon',[['atomic weight','72',72.63],['density','5.5',5.32],['density of its oxide','4.7',4.23],['boiling point of its chloride','<100','87'],['density of its chloride','1.9',1.88]]],
   Al:['Ga',['Al','In'],'Prediction for eka-aluminium',[['atomic weight','68',69.72],['density','6.0',5.91],['melting point','low','29.8'],['formula of its oxide','Ea₂O₃','Ga₂O₃'],['density of its oxide','5.5',5.88]]]};
 function ekasil(){
   const[s,nb,,R]=EKA[eka],deg=n=>/point/.test(n)?' °C':'',v=(x,n)=>x==='low'?tr('low'):x[0]==='E'||x[0]==='G'?x:(x[0]==='<'?tr('below {0}',x.slice(1)):A.num(x))+deg(n),row=R.map(([n,p,m])=>[tr(n),v(p,n),v(String(m),n)]);
