@@ -139,8 +139,8 @@ def test_questions_open_at_two_levels(open_page):
     other.click('#level [data-lv="2"]')
     assert shows(other) == ('1', True)
     page = open_page('#view=scat&level=higher')
-    assert page.locator('#anq option').count() == 19
-    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 9]]
+    assert page.locator('#anq option').count() == 20
+    assert page.evaluate("[...document.querySelectorAll('#anq optgroup')].map(g=>[g.label,g.children.length])") == [['Core', 10], ['Advanced', 10]]
 
 
 def test_a_link_to_an_advanced_question_opens_that_level(open_page):
@@ -261,3 +261,36 @@ def test_the_plot_can_be_exported(open_page, tmp_path, lang):
         assert pdf[int(off):].startswith(b'%d 0 obj' % k)
     page.click('.chip[data-cl="1"]')
     assert len(save('csv').decode('utf-8-sig').strip().split('\r\n')) == 3  # only the two liquids that were picked out
+
+
+@pytest.mark.parametrize('lang, title', [('en', 'Electronegativity ('), ('hu', 'Elektronegativitás (')])
+def test_six_scales_of_electronegativity(open_page, lang, title):
+    """The view switches between the scales from the Advanced level; Pauling stays the default, and the data keep their estimates marked."""
+    page = open_page('#oxygen&view=en&level=higher', lang)
+    box = page.locator('#key [data-ens]')
+    tile = lambda s: page.evaluate("s=>[...document.querySelectorAll('#pt .tile')].find(t=>t.querySelector('.s')?.textContent===s).querySelector('.v').textContent", s).replace(',', '.')
+    assert box.input_value() == 'pauling' and tile('O') == '3.44' and 'scale=' not in page.url
+    page.click('#key h2')  # the address follows only after a real click
+    seen = {}
+    for k in ('mulliken', 'allred', 'allen', 'rahm', 'oganov'):
+        box.select_option(k)
+        page.wait_for_url(f'**scale={k}*')
+        seen[k] = tile('O')
+        assert title in page.locator('#key h2').inner_text()
+    assert seen == {'mulliken': '7.54', 'allred': '3.5', 'allen': '3.61', 'rahm': '18.6', 'oganov': '3.78'}
+    n = page.evaluate("Object.fromEntries(['en','enM','enAR','enAL','enRA','enTO'].map(k=>[k,TEST.E.filter(e=>e[k]!=null).length]))")
+    assert n == {'en': 100, 'enM': 103, 'enAR': 102, 'enAL': 72, 'enRA': 96, 'enTO': 118}
+    label = {'en': 'On other scales', 'hu': 'Más skálákon'}[lang]
+    assert page.locator('.props dt', has_text=label).count() == 1
+    core = open_page('#oxygen&view=en&level=core', lang)
+    assert core.locator('[data-ens]').count() == 0 and core.locator('.props dt', has_text=label).count() == 0
+    link = open_page('#zinc&view=en&level=higher&scale=rahm', lang)
+    assert link.locator('[data-ens]').input_value() == 'rahm' and 'question=20' in link.get_attribute('.ql a', 'href')
+
+
+def test_pauling_against_allen(open_page):
+    page = open_page('#gold&view=scat&question=20&level=higher')
+    d = page.evaluate("TEST.E.filter(e=>e.en!=null&&e.enAL!=null).map(e=>[e.s,e.enAL-e.en])")
+    assert len(d) == 69 == page.locator('#ana svg g[data-z]').count()
+    assert .48 < sum(abs(x) <= .1001 for s, x in d) / 69 < .53 and .73 < sum(abs(x) <= .2001 for s, x in d) / 69 < .79
+    assert {s for s, x in d if x < -.5} == set('W Rh Mo Ru Au Pd Pt Os Ir'.split())

@@ -28,6 +28,8 @@ header .made{font-size:14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #modes{padding-left:0;overflow:hidden}.mg{display:grid;padding:2px 10px 0 7px;border-left:1px solid var(--line);margin-left:-1px}
 .mg>span{font-size:12px;line-height:1.2;color:var(--mute);padding:2px 8px 0}.mg>div{display:flex;flex-wrap:wrap;gap:2px}
+.ens{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}.ens select{flex:1;min-width:0;font:500 14px Figtree,sans-serif;min-height:36px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.ensl>span{display:block;text-wrap:balance}
+@media(pointer:coarse){.ens select{min-height:44px;font-size:16px}}
 #modepick{display:none;align-items:center;gap:10px;font-weight:500}
 #modepick select{flex:1;font:500 16px Figtree,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 @media(max-width:700px){#modes{display:none}#modepick{display:flex}#nores{order:3}}
@@ -416,8 +418,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=ad8ba77e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=0ecbbffc"></script>
-<script src="about.js?v=44847661"></script>
+<script src="hu.js?v=28897617"></script>
+<script src="about.js?v=384e8d22"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -432,6 +434,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="lattice.js?v=1d88161d"></script>
 <script src="quantum-data.js?v=91b7e1ba"></script>
 <script src="quantum.js?v=ed4871e1"></script>
+<script src="enscales.js?v=a9b7e0af"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=f9a7ed4d"></script>
 <script src="room.js?v=3782e9be"></script>
@@ -443,7 +446,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="tourfigs.js?v=0a2268d4"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
-<script src="analysis.js?v=6679a2bf"></script>
+<script src="analysis.js?v=fc9259f1"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -696,7 +699,7 @@ const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:
 const lensLine=()=>!LENS[mode]?'':`<p class="lens lens-${LENS[mode]}">${tr(LENS[mode]==='a'?'A property of a single atom':'A property of the element as a substance, made of very many atoms')}</p>`;
 const QLINK={price:1,crust:1,en:3,redox:3,mp:5,ion:9,ie:11,bp:14,ox:15,vol:2,iso:17,cond:18,tc:18,lat:19};
 const lvNote=l=>l>level?` <small>${tr('(opens at the {0} level)',tr(LVN[l-1]).toLowerCase())}</small>`:'';
-const qLink=()=>{const n=QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1]||Q[n-1].lv>level+1||(mode==='redox'&&level<2))return'';const l=Math.max(level,Q[n-1].lv);return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a>${lvNote(l)}</p>`};
+const qLink=()=>{const n=mode==='en'&&enS()!=='pauling'?20:QLINK[mode],Q=window.ANALYSIS_QS;if(!n||!Q||!Q[n-1]||Q[n-1].lv>level+1||(mode==='redox'&&level<2))return'';const l=Math.max(level,Q[n-1].lv);return`<p class="ql"><a href="#view=scat&question=${n}${l>1?'&level='+LEVELS[l-1]:''}">${esc(lang==='hu'?Q[n-1].hu:Q[n-1].en)} →</a>${lvNote(l)}</p>`};
 // level on the planned four-level scale (1 starter … 4 expert); until then beginner = 1, intermediate = 3, advanced = 4
 const L4=()=>level;
 const modeBtns=[...$('modes').querySelectorAll('button')],EN_MODE=Object.fromEntries(modeBtns.map(b=>[b.dataset.m,b.textContent]));
@@ -871,6 +874,20 @@ const twoForms=(L,_,b)=>{const S=L.match(/[A-Z][a-z]?/g),cut=(a,c)=>`linear-grad
   return{...b,dot:b.col,col:e=>e.s==='P'?cut(b.col(e),heat(RED_P/(_?4098:6203))):S.includes(e.s)?`${cut(b.col(e),'transparent')},repeating-linear-gradient(45deg,var(--line) 0 3px,var(--panel) 3px 6px)`:b.col(e),val:e=>e.s==='P'?`${b.val(e)}/${level<2?degC(RED_P):RED_P}`:b.val(e)}};
 
 // density of a second form, g/cm³; the colours are close on the log scale, so a thin line parts them
+// electronegativity on six scales; everything but this view (bond map, tours, puzzles) uses Pauling's
+const ENS=window.ENSC,ENT=Object.fromEntries(Object.entries(ENS.D).map(([k,t])=>[k,Object.fromEntries(t.split(' ').map(x=>x.split(':')).map(([s,v])=>[s,+v]))]));
+E.forEach(e=>{e.enM=e.ie==null||e.ea==null?null:(e.ie+Math.max(0,e.ea))/2/96.48533;for(const[k,f]of[['ar','enAR'],['al','enAL'],['ra','enRA'],['to','enTO']])e[f]=ENT[k][e.s]??null});
+const ENK={ // name in links: [field, name, unit, decimals, low end and high end of the colours, their labels, note]
+ pauling:['en','Pauling','',2,.7,4,'0.79 caesium','3.98 fluorine','From the energies of bonds: a bond between two different atoms is usually stronger than the average of the bonds between like atoms, and the surplus gives the difference of the two electronegativities. This is the scale of most textbooks (Pauling 1932, revised by Allred in 1961). Grey means no value.'],
+ mulliken:['enM','Mulliken',' eV',2,2,12.4,'2.18 caesium','12.29 helium','The average of the ionisation energy and the electron affinity: how firmly an atom holds its own electron and how gladly it takes another (Mulliken 1934). The unit is the electronvolt, so these numbers cannot be compared directly with those of Pauling. Calculated here from the two values on this page, for single atoms in their ground state; an electron affinity below zero counts as 0.'],
+ allred:['enAR','Allred–Rochow','',2,.7,4.9,'0.86 caesium','5.50 helium','The pull of the nucleus on an outer electron at the distance of the covalent radius, weakened by the other electrons (Allred and Rochow 1958). The numbers were fitted to the range of the Pauling scale. No bond energy is needed, so helium, neon and argon have values too.'],
+ allen:['enAL','Allen','',2,.65,4.8,'0.66 caesium','4.79 neon','The average energy that holds the valence electrons in a free atom, measured from its spectrum (Allen 1989; Mann, Meek and Allen 2000). The numbers were fitted to the range of the Pauling scale. Neon stands highest, before fluorine. Of the lanthanides only lutetium has a value, and the actinides have none.'],
+ rahm:['enRA','Rahm–Zeng–Hoffmann',' eV',1,3.9,28.3,'3.9 caesium','28.3 neon','Like the Allen scale, the average binding energy of the valence electrons, but for the atom in its lowest state (Rahm, Zeng and Hoffmann 2019), in electronvolts per electron. Zinc, cadmium and mercury come out high because their filled d subshell is counted too; without it they would have 9.4, 9.0 and 10.4. For technetium, osmium, polonium to radon, most lanthanides and many actinides the authors relied partly on calculations: these are marked as estimates.'],
+ oganov:['enTO','Tantardini–Oganov','',2,1.75,4.45,'1.78 ytterbium','4.44 neon','From the energies of bonds, as Pauling did, but here the surplus multiplies the average bond energy instead of being added to it (Tantardini and Oganov 2021). The numbers have no unit and run closer together, so they should not be mixed with those of Pauling: hydrogen has 3.04 here, not 2.20. The values of the noble gases, Pm, Po, At, Ra and the elements from 104 on do not come from bond energies: these are marked as estimates.']};
+const ENC={mulliken:0,allred:'ar',rahm:'ra',oganov:'to'};
+let enK='pauling';const enS=()=>level>2?enK:'pauling',enV=e=>e[ENK[enS()][0]],enEst=(e,k=enS())=>e[ENK[k][0]]!=null&&(k==='pauling'?estV('en',e):k==='mulliken'?!!e.eaEst:!!(ENC[k]&&ENS.EST[ENC[k]].test(e.s)));
+const enNum=(e,k)=>{const o=ENK[k],v=e[o[0]];return v==null?'—':fmt(v,o[3])};
+const withScales=b=>({...b,key:()=>level<3?b.key():b.key().replace('</h2>',`</h2><label class="ens"><span>${tr('Scale')}</span><select data-ens>${Object.keys(ENK).map(k=>`<option value="${k}"${k===enS()?' selected':''}>${ENK[k][1]} (${E.filter(e=>e[ENK[k][0]]!=null).length})</option>`).join('')}</select></label>`)});
 let densS=false; // the density view shows only the elements that are solid at 25 °C, on a scale of their own
 const solidE=e=>e.d!=null&&state(e,298)==='solid',densF=v=>densS?(Math.log10(v)+.28)/1.64:(Math.log10(v)+4.05)/5.4;
 const DENS2={C:3.51,P:2.69,S:1.96,As:1.97,Se:4.39,Sn:5.77};
@@ -951,7 +968,7 @@ function sizeFig(e){
   const k=.115,W=340,Hh=118,tot=L.reduce((s,x)=>s+2*x[1]*k,0),g=(W-tot)/(L.length+1);let x=g;
   return`<figure class="szf"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L.map(([n,r])=>`${tr(n)}: ${r} pm`).join(', ')}">${L.map(([n,r,c,t])=>{const R=r*k,X=x+R;x+=2*R+g;return`<circle cx="${X.toFixed(1)}" cy="${(82-R).toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/>${t?`<text x="${X.toFixed(1)}" y="${(86-R).toFixed(1)}" text-anchor="middle" class="t">${t}</text>`:''}<text x="${X.toFixed(1)}" y="97" text-anchor="middle">${tr(n)}</text><text x="${X.toFixed(1)}" y="112" text-anchor="middle" class="v">${dec(r)} pm</text>`}).join('')}</svg><figcaption class="note">${tr('One atom, several sizes, drawn to the same scale. An atom has no sharp edge, so its size depends on what it touches.')}</figcaption></figure>`}
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
-const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nucOf(e.z,i.a)[0]},NC:window.NUCLIDES({E,tr,ISO,DEC,dec,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),nuc:(z,a)=>nucOf(z,a),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
+const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nucOf(e.z,i.a)[0]},NC:window.NUCLIDES({E,tr,ISO,DEC,dec,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),nuc:(z,a)=>nucOf(z,a),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),enEst:(e,k)=>enEst(e,k),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
   price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),save:(n,d,t)=>saveFile(n,d,t),url:()=>SITE+(lang==='hu'?'?lang=hu':'')+toHash(),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
@@ -1001,7 +1018,7 @@ const MODES={
     val:e=>{const c=[...e.oxC].sort((a,b)=>a-b),l=c.map(oxs),r=oxRare(e).length?'*':'';return!c.length?(e.oxA.length?`(${e.oxA.map(oxs).join(' ')})`:'—'):(c.length<4?l.join(' '):`${l[0]}…${l[l.length-1]}`)+r},
     dim:e=>oxF!=null&&!e.oxC.includes(oxF)&&!e.oxA.includes(oxF)},
   redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: hardly gives them away':'+2.87 fluorine: grabs them'},get note(){return level<2?'The bluer the metal, the more easily it gives its electrons away. Hydrogen is there for comparison. Grey: not in the series of school books.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
-  en:H({t:'Electronegativity (Pauling)',get:e=>e.en,f:v=>(v-0.7)/3.3,lo:'0.79 caesium',hi:'3.98 fluorine',get note(){return level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v)}),
+  en:withScales(H({get t(){return'Electronegativity ('+ENK[enS()][1]+')'},get:e=>enV(e),f:v=>{const o=ENK[enS()];return Math.min(1,(v-o[4])/(o[5]-o[4]))},get lo(){return ENK[enS()][6]},get hi(){return ENK[enS()][7]},get note(){return level>2?ENK[enS()][8]:level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v,ENK[enS()][3])})),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
   ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
   vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'Despite its name, this is not the size of a single atom. It is the room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. It also depends on how the atoms are packed: a mole of carbon atoms fills 5.3 cm³ in graphite but only 3.4 cm³ in diamond. Because it comes from the density, it cannot be used to explain the density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
@@ -1055,7 +1072,7 @@ function rank(e,qs){
   return own.includes(qs)?1:0;
 }
 // the value shown on a tile, spelled out with its unit, for the hover card and screen readers
-const UNIT={vol:' cm³/mol',met:' pm',ion:' pm',vdw:' pm',price:' USD/kg',eta:' eV',exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',get mp(){return level<2?' °C':' K'},get bp(){return level<2?' °C':' K'},redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
+const UNIT={get en(){return ENK[enS()][2]},vol:' cm³/mol',met:' pm',ion:' pm',vdw:' pm',price:' USD/kg',eta:' eV',exc:' eV',rel:'%',pol:' a.u.',ie:' kJ/mol',ea:' kJ/mol',rad:' pm',get mp(){return level<2?' °C':' K'},get bp(){return level<2?' °C':' K'},redox:' V',dens:' g/cm³',cp:' J/(g·K)'};
 // thermal conductivity: position on the log scale, the second form in the corner (0: hatched, no value) and every form's value
 const tcP=v=>(Math.log10(v)+2.45)/5.82,TC2={C:2300,P:12.1,Se:.528,Sn:0};
 const TCF={C:[['graphite','119 to 165 in an ordinary grade, depending on the direction; in very well ordered graphite 1950 along the layers and only 5.7 across them'],['diamond','895 to 2300, highest in the purest crystals'],['glassy carbon','about 5 to 6 (maker’s data)'],['amorphous carbon','1.6'],['fullerene C₆₀','about 0.4']],
@@ -1085,7 +1102,7 @@ function fact(e){
   if(v==='—')return mode==='crust'?crustS(null,e):tr('no data');
   if(mode==='state'&&stateEst(e,T))return tr(state(e,T))+` (${tr('estimate')})`;
   if((mode==='mp'||mode==='bp')&&(e.s==='C'||e.s==='As'))return v+(UNIT[mode]||'')+` (${tr('sublimes')})`;
-  if(estV(mode,e)||(mode==='vdw'&&e.vdwF)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+(UNIT[mode]||'')+` (${tr('estimate')})`;
+  if((mode==='en'?enEst(e):estV(mode,e))||(mode==='vdw'&&e.vdwF)||((mode==='ea'||mode==='eta')&&e.eaEst))return v+(UNIT[mode]||'')+` (${tr('estimate')})`;
   return v+(UNIT[mode]||'');
 }
 const modeName=()=>tr(EN_MODE[mode]);
@@ -1140,7 +1157,7 @@ function econFig(e){
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
 // values that are estimates, besides everything from fermium on
 const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
-const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en,0,e=>estV('en',e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>densS&&!solidE(e)?null:e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
+const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[enV,0,e=>enEst(e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>densS&&!solidE(e)?null:e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
  crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
@@ -1284,6 +1301,7 @@ function drawKey(){
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   const qa=$('aqAll');if(qa)qa.onchange=()=>{aqAll=qa.checked;drawKey();paint();sync()};
   const fa=$('flAll');if(fa)fa.onchange=()=>{flameAll=fa.checked;drawKey();paint();sync()};
+  key.querySelectorAll('[data-ens]').forEach(b=>b.onchange=()=>{enK=b.value;drawKey();paint();sync();const n=key.querySelector('[data-ens]');if(n)n.focus({preventScroll:true})});
   key.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{densS=b.dataset.ds==='1';drawKey();paint();sync();const n=key.querySelector('[data-ds][aria-pressed=true]');if(n)n.focus({preventScroll:true})});
   key.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{crustA=b.dataset.ca==='1';drawKey();paint();sync()});
   key.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{catFam=b.dataset.cf==='1';catF=null;drawKey();paint();sync()});
@@ -1733,6 +1751,7 @@ function show(){
     ${level>2?`<dt>${tr('Specific heat')}</dt><dd>${e.cp==null?'—':sig3(e.cp)+' J/(g·K)'}${small(FORM2.cp[e.s]&&tr(FORM2.cp[e.s]))}</dd>`:''}`],
    ['The atom',`<dt>${tr('Relative atomic mass')}</dt><dd>${dec(e.mass)}${String(e.mass)[0]==='['?`<small>${tr('mass number of the longest-lived isotope')}</small>`:''}</dd>
     <dt>${tr("Electronegativity")}</dt><dd>${fmt(e.en)}${e.en!=null?estT('en'):''}${ENX[e.s]?`<small>${tr('for the {0} state; for {1}: {2}',ENX[e.s][0],ENX[e.s][1],dec(ENX[e.s][2]))}</small>`:''}</dd>
+    ${level>2&&Object.keys(ENK).some(k=>k!=='pauling'&&e[ENK[k][0]]!=null)?`<dt>${tr('On other scales')}</dt><dd class="ensl">${Object.keys(ENK).slice(1).filter(k=>e[ENK[k][0]]!=null).map(k=>`<span>${ENK[k][1]}: ${enNum(e,k)}${ENK[k][2]}${enEst(e,k)?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</span>`).join('')}</dd>`:''}
     <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}${['Mn','Fe','Co'].includes(e.s)?`<small>${tr('low spin')}</small>`:''}</dd>
     ${level<3||e.met==null?'':`<dt>${tr("Metallic radius")}</dt><dd>${e.met} pm${METN.includes(e.s)?`<small>${tr('some neighbours sit unusually close, so this is smaller than in most tables')}</small>`:''}</dd>`}
     ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>{const l=(RD.low[e.s]||{})[q];return`${ionT(e,q)} ${dec(r)} pm${l?`<small>${tr(e.s==='Co'&&q===3?'high spin; low spin, its usual state: {0} pm':'high spin; low spin: {0} pm',dec(l))}</small>`:FORMAL.includes(e.s)&&q>0?`<small>${tr('formal value: no bare ion like this exists in compounds')}</small>`:'<br>'}`}).join('').replace(/<br>$/,'')}</dd>`}
@@ -1908,6 +1927,7 @@ function toHash(){
   if(mode==='cat'&&level<2&&catFam&&!catF)o.push('families=1');
   if(mode==='crust'&&crustA)o.push('by=atoms');
   if(mode==='dens'&&densS)o.push('solids=1');
+  if(mode==='en'&&enS()!=='pauling')o.push('scale='+enS());
   if(mode==='flame'&&flameAll)o.push('tests=all');
   if(mode==='aq'&&aqAll)o.push('ions=all');
   if(f!=null)o.push('only='+f);
@@ -1946,7 +1966,7 @@ function fromHash(){
     }
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
-  crustA=P.by==='atoms';densS=P.solids==='1';flameAll=P.tests==='all';aqAll=P.ions==='all';
+  crustA=P.by==='atoms';densS=P.solids==='1';enK=Object.hasOwn(ENK,P.scale||'')?P.scale:'pauling';if(P.view==='en'&&enK!=='pauling')level=Math.max(level,3);flameAll=P.tests==='all';aqAll=P.ions==='all';
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
   shape=['32','janet','short'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
@@ -1955,7 +1975,7 @@ function fromHash(){
 // a reload or the title brings back the starting view at the beginner level; the language stays
 const noHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}};
 function goHome(){
-  mode='cat';sel=0;level=1;AN.fitLevel(1);levelUI();T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;catFam=false;densS=false;stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
+  mode='cat';sel=0;level=1;AN.fitLevel(1);levelUI();T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;catFam=false;densS=false;enK='pauling';stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
   drawKey();paint();show();panelTop();clearTimeout(syncT);noHash();scrollTo(0,0);
 }
 $('home').addEventListener('click',goHome);
