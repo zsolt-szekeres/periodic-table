@@ -289,7 +289,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 29, 15, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 29, 16, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -520,7 +520,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 450
+    assert seen == 460
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1651,3 +1651,41 @@ def test_the_tours_on_rates_electrolysis_and_molecular_orbitals(open_page):
 def test_tours_cite_no_wikipedia(open_page):
     T = open_page('', 'en').evaluate('window.TOURS')
     assert not [(t['id'], k) for t in T for k, s in enumerate(t['steps'], 1) for u in s.get('src', []) if 'wikipedia' in u]
+
+def test_the_figures_of_electronegativity(open_page):
+    """The figures use the values of the page, and the text says what follows from them."""
+    page = open_page('', width=1440, height=950)
+    page.evaluate("()=>{window.go=f=>{const i=TOURS.findIndex(t=>t.id==='electroneg');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}}")
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    F = ['en', 'enM', 'enAR', 'enAL', 'enRA', 'enTO']
+    E = {e[0]: e[1:] for e in page.evaluate("f=>TEST.E.map(e=>[e.s,...f.map(k=>e[k])])", F)}
+    names = ['Pauling', 'Mulliken', 'Allred–Rochow', 'Allen', 'Rahm–Zeng–Hoffmann', 'Tantardini–Oganov']
+    for fig in ('enrow', 'enmetals'):
+        page.evaluate('f=>go(f)', fig)
+        page.wait_for_timeout(300)
+        for k, n in enumerate(names):
+            order = re.search(re.escape(n) + r': ([\w <]+)[;.]', label())[1].split(' < ')
+            assert [E[s][k] for s in order] == sorted(E[s][k] for s in order), (fig, n)
+            if fig == 'enrow':
+                assert order == ('Li B Be C N O F' if n == 'Mulliken' else 'Li Be B C N O F').split()
+            else:
+                assert all((E[s][k] > E['H'][k]) == (k == 0) for s in ('W', 'Pt', 'Au'))
+                assert k in (0, 1) or all(E[s][k] < E['B'][k] for s in ('W', 'Mo', 'Pt', 'Au'))
+    assert [E['S'][k] > E['C'][k] for k in range(6)] == [True, False, False, True, False, True]
+    page.evaluate("go('enmull')")
+    page.wait_for_timeout(300)
+    got = re.findall(r'\b([A-Z][a-z]?) (\d+\.\d+)', label())
+    assert len(got) == 8 and all(abs(float(v) - E[s][1]) < .006 for s, v in got)
+    page.evaluate("go('ensurplus')")
+    page.wait_for_timeout(300)
+    for s, near in (('F', .11), ('Cl', .03), ('Br', .04), ('I', .25)):
+        page.click(f'[data-fk={s}]')
+        a, b = map(float, re.search(r'√ (\d+\.\d+), difference in the table (\d+\.\d+)', label()).groups())
+        assert abs(b - (E[s][0] - E['H'][0])) < .006 and abs(a - b) < near, s
+    page.evaluate("go('enpull')")
+    page.wait_for_timeout(300)
+    got = re.findall(r'(\w+): \+(\d+\.\d+), (\d+) pm, (\d+\.\d+)', label())
+    assert len(got) == 4
+    for s, z, r, v in got:
+        assert abs(.359 * float(z) / (float(r) / 100) ** 2 + .744 - float(v)) < .03 and abs(float(v) - E[s][2]) < .006
+    assert abs(.359 * 4.85 / .57 ** 2 + .744 - 6.1) < .02

@@ -6017,6 +6017,156 @@ window.TOURS=[
   ]
  },
  {
+  "id": "electroneg",
+  "lv": 3,
+  "en": "Electronegativity: one idea, six scales",
+  "hu": "Elektronegativitás: egy fogalom, hat skála",
+  "pre": [
+   "Chemical bonds",
+   "Shells and subshells: how do we know?"
+  ],
+  "steps": [
+   {
+    "h": "#fluorine&view=en&level=higher",
+    "en": "Electronegativity is the power of an atom to attract electrons to itself; that is how the dictionary of IUPAC, the international union of chemists, puts it. The same entry adds that the quantity has several definitions.[1] This is unusual. A melting point is read off a thermometer, and every laboratory finds the same. Nobody has ever measured an electronegativity directly: it is always worked out from something else, and there are several candidates for that something. So this page has six scales, not one. The numbers you see now are Pauling's, the ones most textbooks print. This tour asks where the idea comes from, what each method looks at, why the scales mostly agree, and what it means when they do not.",
+    "hu": "Az elektronegativitás az atomnak az a képessége, hogy elektronokat vonz magához; így írja a IUPAC, a kémikusok nemzetközi szövetségének szótára. Ugyanez a szócikk hozzáteszi, hogy a mennyiségnek többféle meghatározása van.[1] Ez szokatlan. Az olvadáspontot hőmérőről olvassuk le, és minden laboratórium ugyanazt kapja. Elektronegativitást viszont még senki sem mért közvetlenül: mindig valami másból számolják ki, és erre a másra több jelölt is van. Ezért van ezen az oldalon hat skála, nem egy. A most látható számok Paulingéi, a legtöbb tankönyv ezeket közli. Ez a túra annak jár utána, honnan jön a fogalom, mit néz az egyes módszer, miért egyeznek többnyire a skálák, és mit jelent, ha nem.",
+    "src": [
+     "https://old.goldbook.iupac.org/html/E/E01990.html"
+    ]
+   },
+   {
+    "h": "#oxygen&view=en&level=higher",
+    "en": "The idea is older than the electron. Around 1800 the first batteries split compounds with electric current, and some elements gathered at one pole, some at the other. Amedeo Avogadro drew up an order of the elements from such signs in 1809. In 1811 Jöns Jacob Berzelius gave it the word electronegativity.[1] He held that every compound is kept together by the attraction of a positive and a negative part. That worked for salts and simple oxides, but not for the growing number of organic compounds, and by the middle of the century the theory was given up.[2] The word outlived it. Chemists went on using the order of the elements, without numbers: it told them which reactions would be vigorous and which compounds stable. What they lacked was a way to calculate it.",
+    "hu": "A fogalom régebbi az elektronnál. 1800 körül az első elemek (galvánelemek) áramával vegyületeket bontottak, és egyes elemek az egyik, mások a másik póluson gyűltek össze. Amedeo Avogadro 1809-ben ilyen jelekből állította sorba az elemeket. Jöns Jacob Berzelius 1811-ben adta hozzá az elektronegativitás szót.[1] Szerinte minden vegyületet egy pozitív és egy negatív rész vonzása tart össze. Ez a sóknál és az egyszerű oxidoknál bevált, az egyre több szerves vegyületnél nem, és a század közepére feladták az elméletet.[2] A szó túlélte. A kémikusok továbbra is használták az elemek sorrendjét, számok nélkül: megmutatta, melyik reakció lesz heves, és melyik vegyület stabil. Az hiányzott, hogy ki is lehessen számolni.",
+    "fig": "entime",
+    "src": [
+     "https://arxiv.org/pdf/1004.0186",
+     "https://homepages.uc.edu/~jensenwb/reprints/090.%20EN%20(II).pdf"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=en&level=higher",
+    "on": "H F Cl Br I",
+    "en": "In 1932 Linus Pauling found a way in: the strength of bonds. If two different atoms shared their electrons equally, their bond should be about as strong as the average of the bonds that each forms with its own kind. The figure shows that it is stronger. Pauling put the surplus down to the unequal sharing: the bond is partly ionic, and the opposite charges add to it.[1] So a surplus of energy tells how unequal the two atoms are. For H–Cl it is 92 kJ/mol, or 0.96 electronvolts. Its square root is 0.98, and the difference of the two values in the table is 0.96. Fluorine and bromine come out nearly as well, iodine less so: the table rests on many bonds, not on this one.",
+    "hu": "Linus Pauling 1932-ben talált rá utat: a kötések erősségét. Ha két különböző atom egyenlően osztozna az elektronokon, a kötésük nagyjából olyan erős lenne, mint annak a két kötésnek az átlaga, amelyet ki-ki a saját fajtájával alkot. Az ábra szerint erősebb. Pauling a többletet az egyenlőtlen osztozkodásnak tulajdonította: a kötés részben ionos, és az ellentétes töltések vonzása hozzáadódik.[1] Az energiatöbblet tehát megmondja, mennyire egyenlőtlen a két atom. A H–Cl kötésnél ez 92 kJ/mol, vagyis 0,96 elektronvolt. Ennek négyzetgyöke 0,98, a táblázatban a két érték különbsége pedig 0,96. A fluor és a bróm is majdnem ilyen jól kijön, a jód kevésbé: a táblázat sok kötésen alapul, nem csak ezen az egyen.",
+    "fig": "ensurplus",
+    "src": [
+     "https://web.chemteam.info/Chem-History/Pauling-1932/Pauling-electroneg-1932.html"
+    ]
+   },
+   {
+    "h": "#lead&view=en&level=higher",
+    "en": "Why the square root? Because then the numbers add up. Pauling saw that the root of the surplus for H–C plus that for C–F gives about the same as for H–N plus N–F.[1] So the atoms can be placed along one line, as towns along a road. But the method gives only distances. Someone has to say where the road begins, and that is a choice: in 1932 hydrogen stood at 0 and fluorine at 2.00;[1] later hydrogen was set at 2.1,[2] and since Allred's revision of 1961 it is 2.20.[3] The method has two limits. Where there are no bonds, there is no number: helium, neon and argon are empty here. And the same element pulls differently in different states: lead has 1.87 as +2, but 2.33 as +4. The table can show only one of the two.",
+    "hu": "Miért négyzetgyök? Mert így összeadhatók a számok. Pauling észrevette, hogy a H–C és a C–F kötés többletének gyöke együtt nagyjából annyi, mint a H–N és az N–F kötésé.[1] Az atomok tehát elhelyezhetők egyetlen vonal mentén, mint városok egy út mellett. A módszer azonban csak távolságokat ad. Valakinek meg kell mondania, hol kezdődik az út, és ez választás kérdése: 1932-ben a hidrogén állt a 0-nál, a fluor pedig 2,00-nál;[1] később a hidrogént 2,1-re tették,[2] Allred 1961-es átdolgozása óta pedig 2,20.[3] A módszernek két korlátja van. Ahol nincs kötés, ott szám sincs: a hélium, a neon és az argon itt üres. És ugyanaz az elem más állapotban másképp vonz: az ólom értéke +2-esként 1,87, +4-esként 2,33. A táblázat csak az egyiket mutathatja.",
+    "src": [
+     "https://web.chemteam.info/Chem-History/Pauling-1932/Pauling-electroneg-1932.html",
+     "https://old.goldbook.iupac.org/html/E/E01990.html",
+     "https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html"
+    ]
+   },
+   {
+    "h": "#chlorine&view=en&level=higher&scale=mulliken",
+    "on": "H Li C N O F Na Cl",
+    "en": "Robert Mulliken asked the single atom instead, in 1934. Let two atoms, A and B, compete for one electron. If A gives and B takes, this costs the ionisation energy of A and returns the electron affinity of B. The other way round it costs that of B and returns that of A. When the two ways cost the same, neither atom pulls harder. Put the equation in order, and for both atoms the same sum stands on its side: ionisation energy plus electron affinity. Half of it is Mulliken's electronegativity:[1] how hard an atom holds its own electron and how gladly it takes another. The result has a unit, the electronvolt. The weakness is that a lone atom is not an atom in a bond, and for many elements the electron affinity is known only as an estimate.",
+    "hu": "Robert Mulliken 1934-ben inkább a magányos atomot kérdezte. Versengjen két atom, A és B egyetlen elektronért! Ha A adja le és B veszi fel, az A ionizációs energiájába kerül, és B elektronaffinitása térül meg belőle. A fordított út B ionizációs energiájába kerül, és A elektronaffinitása térül meg. Ha a két út ugyanannyiba kerül, egyik atom sem vonz erősebben. Rendezd az egyenletet, és mindkét atomnál ugyanaz az összeg marad a maga oldalán: ionizációs energia plusz elektronaffinitás. Ennek a fele Mulliken elektronegativitása:[1] milyen erősen tartja az atom a saját elektronját, és mennyire szívesen fogad még egyet. Az eredménynek mértékegysége is van, az elektronvolt. A gyengéje az, hogy a magányos atom nem kötésben lévő atom, és sok elem elektronaffinitása csak becslésként ismert.",
+    "fig": "enmull",
+    "src": [
+     "https://arxiv.org/pdf/1004.0186"
+    ]
+   },
+   {
+    "h": "#iodine&view=en&level=higher&scale=allred",
+    "on": "F Cl Br I",
+    "en": "A. L. Allred and Eugene Rochow thought as physicists do, in 1958: if an atom pulls, let us calculate the force. The nucleus attracts, the other electrons screen part of its charge, and the pull weakens with the square of the distance. So they divided the effective charge by the square of the covalent radius. A multiplier and a constant then turn the result into numbers of Pauling's size.[1] The figure does this for the halogens. By this count an outer electron feels the same charge in bromine and in iodine, yet the pull drops, because the atom is larger. The method needs no bond energies, so every element with a known radius can have a value. But it is only as good as the radius: with the 57 pm that this page gives for fluorine, instead of the older 72 pm, the same formula would yield 6.1, not 4.1.",
+    "hu": "A. L. Allred és Eugene Rochow 1958-ban úgy gondolkodott, mint a fizikusok: ha az atom vonz, számoljuk ki az erőt! Az atommag vonz, a többi elektron a töltésének egy részét leárnyékolja, és a vonzás a távolság négyzetével gyengül. Elosztották hát az effektív magtöltést a kovalens sugár négyzetével. Egy szorzó és egy állandó aztán Pauling értékeihez hasonló nagyságú számokká alakítja az eredményt.[1] Az ábra a halogéneknél végzi ezt el. Eszerint egy külső elektron a brómban és a jódban ugyanakkora töltést érez, a vonzás mégis csökken, mert nagyobb az atom. A módszerhez nem kellenek kötési energiák, így minden ismert sugarú elemnek lehet értéke. De csak annyira jó, amennyire a sugár: ha a fluornál a régebbi 72 pm helyett az ezen az oldalon szereplő 57 pm-rel számolnánk, ugyanez a képlet 6,1-et adna, nem 4,1-et.",
+    "fig": "enpull",
+    "src": [
+     "https://winter.group.shef.ac.uk/webelements/periodicity/eneg_allred_rochow/circles.html"
+    ]
+   },
+   {
+    "h": "#neon&view=en&level=higher&scale=allen",
+    "en": "Leland Allen looked at the light of atoms. Their spectra tell how much energy holds each electron. Take the average for the valence electrons, s and p together: that is Allen's scale of 1989.[1] It uses measured data of free atoms, so the noble gases get a place too, and neon stands at the very top. It holds its own electrons most tightly, but it hardly ever shares any. So this scale answers a slightly different question. Even here someone has to choose. In 2019 Martin Rahm, Tao Zeng and Roald Hoffmann took the lowest state of the atom instead of an average over its states, and oxygen fell from 21.4 to 18.6 eV. In zinc they counted the full d subshell as valence and got 15.9; without it they get 9.4.[2] The atom is the same. The question has changed.",
+    "hu": "Leland Allen az atomok fényét nézte. A színképükből kiderül, mekkora energia tartja az egyes elektronokat. Vedd ennek az átlagát a vegyértékelektronokra, az s- és a p-elektronokra együtt: ez Allen 1989-es skálája.[1] Szabad atomok mért adataira épül, így a nemesgázok is helyet kapnak, és a neon kerül a legtetejére. Ez tartja a legerősebben a saját elektronjait, csakhogy szinte soha nem osztozik rajtuk. Ez a skála tehát kissé más kérdésre felel. Választani itt is kell. 2019-ben Martin Rahm, Tao Zeng és Roald Hoffmann az atom állapotainak átlaga helyett a legalacsonyabb energiájú állapotot vette, és az oxigén értéke 21,4-ről 18,6 eV-ra csökkent. A cinknél a telt d-alhéjat is vegyértékhéjnak számolták, és 15,9-et kaptak; nélküle 9,4 jön ki.[2] Az atom ugyanaz. A kérdés változott.",
+    "src": [
+     "https://winter.group.shef.ac.uk/webelements/periodicity/eneg_allen/balls.html",
+     "https://doi.org/10.1021/jacs.8b10246"
+    ]
+   },
+   {
+    "h": "#carbon&view=en&level=higher&scale=oganov",
+    "on": "Li Be B C N O F",
+    "en": "Now put the six side by side. To compare them, the figure stretches each scale so that caesium stands at the bottom and fluorine at the top. From lithium to fluorine the order is the same on all of them, with one swap: on Mulliken's scale beryllium stands above boron. This is worth a thought. One method starts from bond energies, another from spectra, a third from a force. They are not even the same kind of quantity: Pauling's is the square root of an energy.[1] Yet they agree, because behind each stands largely the same thing: how much of the nuclear charge the outer electrons feel, and from how far. But take care. The numbers of Allred–Rochow and Allen were fitted to Pauling's range, so their similar size proves nothing. The common order does: it was not put in by hand.",
+    "hu": "Most tedd egymás mellé a hatot. Az összevetéshez az ábra mindegyik skálát úgy nyújtja meg, hogy a cézium legyen alul, a fluor felül. A lítiumtól a fluorig mindegyiken ugyanaz a sorrend, egyetlen cserével: Mulliken skáláján a berillium a bór fölött áll. Ezen érdemes elgondolkodni. Az egyik módszer kötési energiákból indul, a másik színképekből, a harmadik egy erőből. Még csak nem is ugyanolyan fajta mennyiségek: Paulingé egy energia négyzetgyöke.[1] Mégis egyeznek, mert mindegyik mögött nagyrészt ugyanaz áll: mennyit éreznek a külső elektronok a mag töltéséből, és milyen messziről. De vigyázz! Az Allred–Rochow- és az Allen-skála számait Pauling tartományához igazították, ezért a hasonló nagyságuk semmit sem bizonyít. A közös sorrend viszont igen: azt senki sem tette bele kézzel.",
+    "fig": "enrow",
+    "src": [
+     "https://mdpi.com/1420-3049/27/23/8215"
+    ]
+   },
+   {
+    "h": "#tungsten&view=en&level=higher",
+    "on": "H B W Mo Pt Au",
+    "en": "A few elements jump out of line. Pauling's scale puts tungsten, platinum and gold above hydrogen; all the others put them below. Who is right? Look for a consequence that can be checked. If tungsten really pulled harder than boron, the metal in tungsten boride would be negative. Quantum chemical calculations find the opposite: about +0.7 on tungsten and −0.7 on boron. This was one reason why Christian Tantardini and Artem Oganov changed Pauling's formula in 2021: in theirs the surplus multiplies the bond energy instead of being added to it, and all metals come out below boron and hydrogen.[1] Still, their numbers cannot be mixed with the old ones. A large gap between scales is therefore a warning sign: it shows where a method is stretched beyond what it was made for. Here this means the heavy transition metals.",
+    "hu": "Néhány elem kiugrik a sorból. Pauling skálája a volfrámot, a platinát és az aranyat a hidrogén fölé teszi, az összes többi alá. Kinek van igaza? Keress olyan következményt, amely ellenőrizhető! Ha a volfrám tényleg erősebben vonzana, mint a bór, a volfrám-boridban a fém lenne negatív. A kvantumkémiai számítások szerint fordítva van: a volfrámon kb. +0,7, a bóron −0,7 a töltés. Részben ezért változtatta meg Pauling képletét 2021-ben Christian Tantardini és Artem Oganov: náluk a többlet szorozza a kötési energiát, nem hozzáadódik, és minden fém a bór és a hidrogén alá kerül.[1] Az ő számaik azonban nem keverhetők a régiekkel. A skálák közti nagy eltérés tehát figyelmeztető jel: megmutatja, hol feszítik túl a módszert azon, amire készült. Itt ezek a nehéz átmenetifémek.",
+    "fig": "enmetals",
+    "src": [
+     "https://www.nature.com/articles/s41467-021-22429-0"
+    ]
+   },
+   {
+    "h": "#sulfur&view=en&level=higher",
+    "on": "C S",
+    "en": "So how should you read these numbers? First: compare only within one scale. Second: trust large differences, not small ones. Does sulfur pull harder than carbon? Pauling, Allen and Tantardini–Oganov say yes, by a little; Mulliken, Allred–Rochow and Rahm say no. Three against three: for this pair the word itself gives no firm answer, and you have to look at the molecule. Third: the atom is not alone. By one estimate carbon has 2.5 when it holds four neighbours, but 3.2 in a straight chain with a triple bond.[1] Electronegativity is a model, an outline of many details in one number. It tells well which way the electrons lean and roughly how far. It does not tell the exact charge, or whether a bond is “ionic”. Try the scale switch above the table, or set two scales against each other under Patterns.",
+    "hu": "Hogyan olvasd hát ezeket a számokat? Először: csak egy skálán belül hasonlíts. Másodszor: a nagy különbségekben bízz, a kicsikben ne. Erősebben vonz-e a kén, mint a szén? Pauling, Allen és Tantardini–Oganov szerint igen, egy kicsivel; Mulliken, Allred–Rochow és Rahm szerint nem. Három a három ellen: ennél a párnál maga a fogalom nem ad biztos választ, a molekulát kell megnézni. Harmadszor: az atom nincs egyedül. Egy becslés szerint a szén értéke 2,5, ha négy szomszédja van, de 3,2 egy egyenes láncban, hármas kötéssel.[1] Az elektronegativitás modell: sok részlet vázlata egyetlen számban. Jól megmondja, merre tolódnak el az elektronok, és nagyjából azt is, mennyire. Nem mondja meg a pontos töltést, sem azt, hogy egy kötés „ionos”-e. Próbáld ki a skálaválasztót a táblázat fölött, vagy vess össze két skálát az Összefüggésekben.",
+    "src": [
+     "https://mdpi.com/1420-3049/27/23/8215"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Neon has no value on the Pauling scale but the highest one on the Allen scale. Is one of them wrong?",
+     "hu": "A neonnak a Pauling-skálán nincs értéke, az Allen-skálán viszont az övé a legnagyobb. Hibás valamelyik?"
+    },
+    "a": {
+     "en": "No. Pauling needs bond energies, and neon forms no ordinary bonds. Allen asks how tightly a free atom holds its electrons, and neon does so most of all. Two questions, two answers.",
+     "hu": "Nem. Paulinghoz kötési energia kell, a neon pedig nem alkot szokásos kötést. Allen azt kérdezi, milyen erősen tartja a szabad atom az elektronjait, és ebben a neon az első. Két kérdés, két válasz."
+    }
+   },
+   {
+    "q": {
+     "en": "Why is it not enough to measure the energy of the H–F bond to know how unequal its two atoms are?",
+     "hu": "Miért nem elég a H–F kötés energiáját megmérni ahhoz, hogy tudjuk, mennyire egyenlőtlen a két atomja?"
+    },
+    "a": {
+     "en": "You need something to compare it with: the H–H and F–F bonds. Only the surplus over their average counts.",
+     "hu": "Kell hozzá viszonyítási alap: a H–H és az F–F kötés. Csak az átlaguk feletti többlet számít."
+    }
+   },
+   {
+    "q": {
+     "en": "Hydrogen is 2.20 on one scale and 3.04 on another. Has it become more electronegative?",
+     "hu": "A hidrogén értéke az egyik skálán 2,20, a másikon 3,04. Erősebben vonz a másodikon?"
+    },
+    "a": {
+     "en": "No, only the yardstick has changed. On the second scale (Tantardini–Oganov) carbon has 3.15 instead of 2.55. The order of the two is the same.",
+     "hu": "Nem, csak a mérce más. A második skálán (Tantardini–Oganov) a szén értéke is 3,15 a 2,55 helyett. A kettő sorrendje ugyanaz."
+    }
+   },
+   {
+    "q": {
+     "en": "On two scales chlorine has almost the same number. Does this prove that both methods are right?",
+     "hu": "Két skálán majdnem ugyanaz a szám áll a klórnál. Bizonyítja ez, hogy mindkét módszer jó?"
+    },
+    "a": {
+     "en": "Not by itself. Allred–Rochow and Allen were both fitted to Pauling’s range. The order of many elements is a better test, or a prediction that can be checked.",
+     "hu": "Önmagában nem. Az Allred–Rochow- és az Allen-skálát is Pauling tartományához igazították. Jobb próba sok elem sorrendje, vagy egy ellenőrizhető jóslat."
+    }
+   }
+  ]
+ },
+ {
   "id": "forces",
   "lv": 3,
   "en": "Forces between molecules",
