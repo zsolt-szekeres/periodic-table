@@ -759,7 +759,7 @@ Z,symbol,property,value,unit,status,source,note
 33,As,electronegativity (Rahm-Zeng-Hoffmann),12.5,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 33,As,electronegativity (Tantardini-Oganov),3.15,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 33,As,specific heat,0.329,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
-33,As,electrical resistivity,333,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+33,As,electrical resistivity,333,nΩ·m,,Lange's Handbook,"grey, at 20 °C; second hand, not checked against the book"
 34,Se,relative atomic mass,78.971,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 34,Se,electronegativity,2.55,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 34,Se,melting point,493.95,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
