@@ -416,10 +416,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=ad8ba77e"></script>
+<script src="data.js?v=61c270bc"></script>
 <script src="photos.js?v=2071dfa2"></script>
 <script src="hu.js?v=b1e19cb2"></script>
-<script src="about.js?v=2b88c0f7"></script>
+<script src="about.js?v=e9a9af89"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -443,7 +443,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="toursearch.js?v=80ef5cd7"></script>
 <script src="tourmap.js?v=a3f9127c"></script>
 <script src="tours.js?v=1632592c"></script>
-<script src="tourfigs.js?v=eb65c2f5"></script>
+<script src="tourfigs.js?v=ed2ab9ee"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=fc9259f1"></script>
@@ -451,7 +451,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
 He,Helium,4.0026,g,,,4.22,0.0001785,1868
-Li,Lithium,6.94,a,0.98,453.65,1603,0.534,1817
+Li,Lithium,6.94,a,0.98,453.65,1617,0.534,1817
 Be,Beryllium,9.0122,e,1.57,1560.15,2741.15,1.85,1798
 B,Boron,10.81,m,2.04,2350.15,4203,2.34,1808
 C,Carbon,12.011,n,2.55,4098.15,4098.15,2.267,0
@@ -535,15 +535,15 @@ Bi,Bismuth,208.98,p,2.02,544.55,1837.15,9.78,1753
 Po,Polonium,[209],p,2.0,527.15,1235.15,9.196,1898
 At,Astatine,[210],h,2.2,575.15,610,,1940
 Rn,Radon,[222],g,2.2,202.15,211.45,0.00973,1899
-Fr,Francium,[223],a,0.79,300,950,,1939
+Fr,Francium,[223],a,0.79,300,936,,1939
 Ra,Radium,[226],e,0.9,969.15,2010,5.5,1898
 Ac,Actinium,[227],c,1.1,1323.15,3473.15,10,1899
 Th,Thorium,232.04,c,1.3,2023.15,5058.15,11.7,1829
 Pa,Protactinium,231.04,c,1.5,1845.15,4300,15.37,1913
 U,Uranium,238.03,c,1.38,1408.15,4404.15,19.1,1789
-Np,Neptunium,[237],c,1.36,917.15,4273,20.45,1940
+Np,Neptunium,[237],c,1.36,917.15,4173,20.45,1940
 Pu,Plutonium,[244],c,1.28,913.15,3501.15,19.816,1940
-Am,Americium,[243],c,1.3,1449.15,2880,13.67,1944
+Am,Americium,[243],c,1.3,1449.15,2284,13.67,1944
 Cm,Curium,[247],c,1.3,1618.15,3383,13.51,1944
 Bk,Berkelium,[247],c,1.3,1259.15,2900,14.78,1949
 Cf,Californium,[251],c,1.3,1173.15,1743,15.1,1950
@@ -663,7 +663,7 @@ const E=RAW.split('\n').map((r,i)=>{
   const block=z===71||z===103?'d':y>7?'f':(x<=2||z===2)?'s':x>=13?'p':'d';
   const f=(X[i]||'').split('|');
   return{z,s,name,nameEn:name,mass,cat,en:num(en),mp:num(mp),bp:num(bp),d:num(d),yr:+yr,x,y,per,grp:y>7?null:x,block,
-    ie:num(f[1]),ea:/\d/.test(EA[i]||'')?+EA[i].replace('~',''):null,eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,mohs:parseFloat((window.PTMOHS||'').split(',')[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',tc:parseFloat(TCS[i])||null,tcF:/[~!]$/.test(TCS[i]||'')?TCS[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
+    ie:num(f[1]),/* '<0': no stable negative ion, kept as -1; '<0.5': an upper limit, kept as 0; '~': calculated */ea:/\d/.test(EA[i]||'')?EA[i].includes('<0.')?0:EA[i].includes('<')?-1:+EA[i].replace('~',''):null,eaT:(EA[i]||'').replace(/^-$/,''),eaEst:(EA[i]||'')[0]==='~',cp:parseFloat(CPS[i])||null,mohs:parseFloat((window.PTMOHS||'').split(',')[i])||null,rho:parseFloat(RHO[i])||null,rhoF:/[*~si]$/.test(RHO[i]||'')?RHO[i].slice(-1):'',tc:parseFloat(TCS[i])||null,tcF:/[~!]$/.test(TCS[i]||'')?TCS[i].slice(-1):'',mag:/[FAPD]/.test((window.PTMAG||'')[i]||'')?window.PTMAG[i]:null,rad:num(f[2]),crust:num(f[3]),hl:null,oxC:f[5]?f[5].split(', ').map(v=>+v.replace('−','-')).sort((a,b)=>a-b):[],oxA:OXA[i]?OXA[i].split(' ').map(Number).filter(v=>oxEx(s,v).length):[],org:(f[6]||'').split(' ').filter(Boolean),
     couple:f[7]||'',E0:num(f[8]),more:f[9]?f[9].split(';').map(c=>{const j=c.lastIndexOf(':');return[c.slice(0,j),+c.slice(j+1)]}):[],
     cs:f[10]||'?',cl:f[11]||f[10]||'?',cg:f[12]||'',metal:f[13]==='1', /* metallic lustre, for drawing; not the metal category */look:f[14]||'',use:f[15]||'Research only'};
 });
@@ -1020,7 +1020,7 @@ const MODES={
   redox:(b=>({...b,val:e=>level<2?(inSer(e)?tr(rxW(e)[0]):'—'):b.val(e)}))(H({get t(){return level<2?'Which metals give their electrons away easily?':'Standard reduction potential, volts'},S:DIV,get:e=>level<2&&!inSer(e)?null:e.E0,f:v=>(v+3.1)/6,get lo(){return level<2?'potassium: gives them away':'−3.04 lithium: gives electrons away'},get hi(){return level<2?'gold: hardly gives them away':'+2.87 fluorine: grabs them'},get note(){return level<2?'The bluer the metal, the more easily it gives its electrons away. Hydrogen is there for comparison. Grey: not in the series of school books.':level<3?'Measured in water, against hydrogen at 0 V. Blue: gives electrons away easily; red: takes them. The lower one of two metals gives its electrons to the ions of the higher one. Each tile shows one reaction of the element; whether it is quick is another question. Grey: no simple value.':'Each tile shows one chosen couple. Under standard conditions, the reduced form of a couple can reduce the oxidised form of any couple with a higher E°; whether it happens quickly is another question. Blue: strong reducing agents; red: strong oxidising agents. Grey: no simple couple.'},fmt:sgn})),
   en:withScales(H({get t(){return'Electronegativity ('+ENK[enS()][1]+')'},get:e=>enV(e),f:v=>{const o=ENK[enS()];return Math.min(1,(v-o[4])/(o[5]-o[4]))},get lo(){return ENK[enS()][6]},get hi(){return ENK[enS()][7]},get note(){return level>2?ENK[enS()][8]:level>1?'Rises to the upper right; grey means no value.':'How strongly an atom pulls shared electrons to itself in a bond. Dark atoms pull hard, pale ones let go easily. A pale and a dark atom together often make a salt, like sodium and chlorine in table salt.'},fmt:v=>fmt(v,ENK[enS()][3])})),
   ie:H({t:'First ionisation energy, kJ/mol',get:e=>e.ie,f:v=>(v-370)/2000,lo:'376 caesium',hi:'2372 helium',note:'The energy to pull off the outermost electron. Each period ends with a noble-gas peak.',fmt:v=>Math.round(v)}),
-  ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':Math.round(v)}),
+  ea:H({t:'Electron affinity, kJ/mol',get:e=>e.ea,f:v=>v/349,lo:'0 or below: no stable negative ion',hi:'349 chlorine',note:'The energy released when a lone atom takes up an extra electron. The halogens release the most. A full outer subshell often means a small or negative value: helium to radon release nothing, but calcium, strontium and barium still release a little.',fmt:v=>v<0?'< 0':v===0?'< '+fmt(.5,1):Math.round(v)}),
   vol:H({t:'Atomic volume, cm³/mol',get:e=>e.vol,f:v=>Math.sqrt((v-4)/68),lo:'4.6 boron',hi:'71 caesium',note:'Despite its name, this is not the size of a single atom. It is the room taken up by the same number of atoms (one mole) of each element: atomic mass divided by density. It also depends on how the atoms are packed: a mole of carbon atoms fills 5.3 cm³ in graphite but only 3.4 cm³ in diamond. Because it comes from the density, it cannot be used to explain the density. The Trend chart below the table shows it rising and falling in waves: Lothar Meyer drew this curve in 1870, with the alkali metals on its peaks. Gases are left out: their atoms fill a thousand times more room.',fmt:v=>dec(v.toFixed(1))}),
   met:H({t:'Metallic radius, pm',get:e=>e.met,f:v=>(v-110)/157,lo:'111 beryllium',hi:'266 caesium',note:'Half the distance between neighbouring atoms in the metal’s own crystal, calculated from the lattices on this page. Grey: not a metal, or a lattice that was never measured. In gallium, manganese, tin, bismuth, uranium, neptunium and plutonium some neighbours sit unusually close, so their values are smaller than in most tables.',fmt:v=>Math.round(v)}),
   ion:H({t:'Ionic radius, pm',get:e=>e.ion,f:v=>(v-12)/210,lo:'16 carbon 4+',hi:'221 tellurium 2−',note:'For the charge named in the panel, with six neighbours in a crystal (nitrogen: four). Positive ions are usually smaller and negative ions larger than the atom, but the covalent and ionic radii are measured in different ways, so the comparison shows a tendency, not one size measured twice. Boron, carbon, silicon and phosphorus never really exist as bare positive ions; their numbers only describe how bond lengths are shared out.',fmt:v=>Math.round(v)}),
@@ -1759,7 +1759,7 @@ function show(){
     <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}${level>2?`<small>${tr('atomic mass divided by density')}</small>`:''}</dd>
     ${level>2?`<dt>${tr('Atomic volume from the crystal')}</dt><dd>${e.xvol==null?'—':dec(e.xvol.toFixed(1))+' cm³/mol'}${small(xvN(e)&&tr(xvN(e)))}</dd>`:''}`],
    ['Electrons',`<dt>${tr("Ionisation energy")}</dt><dd>${e.ie==null?'—':Math.round(e.ie)+' kJ/mol'}</dd>
-    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):fmt(e.ea,1)+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}`],
+    ${level>2?`<dt>${tr('Electron affinity')}</dt><dd>${e.ea==null?'—':(e.ea<0?tr('below zero, no stable negative ion'):(e.ea===0?'< '+fmt(.5,1):fmt(e.ea,1))+' kJ/mol')+(e.eaEst?` <span style="color:var(--mute)">${tr('estimate')}</span>`:'')}</dd>`:''}`],
    ['Bonding and structure',`${ltRow(e)?`<dt>${tr('Lattice type')}</dt><dd>${ltRow(e)}</dd>`:''}`],
    ['Reactions',`${DAILY[e.s]?`<dt>${tr('Some of its compounds')}</dt><dd>${daily(e)}</dd>`:''}
     ${oxaTxt(e)?`<dt>${tr('Oxide')}</dt><dd>${oxaTxt(e)}</dd>`:''}

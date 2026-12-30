@@ -42,8 +42,9 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Tour `outliers`, step 7: that the low boiling point of manganese does not come from its 58-atom crystal cell (the liquid has no crystal) is our own inference. The poor heat conduction of technetium and rhenium is stated as a fact, with no cause.
 - Tour `outliers`, step 5: the low melting points of zinc and cadmium are explained by the weak bonds of full d and s subshells, without a source of its own.
 - Data: the boiling point of GeCl₄ (sources give 83–87 °C), the chromium oxides, the densities of C₆₀ and glassy carbon, the sentences on gallium and on what a transition element is.
+- Data: the electron affinity of thulium (two measurements, 0.032 and 1.029 eV; the page follows the review of 2023 with the smaller one) and the boiling point of americium (2284 K instead of 2880 K).
 - Tours: electrolysis step 4, the NO₂ step of the rates tour and its step 6, the σ/π order in the molecular orbital tour, the reason given for Hund's rule, the "2" of t₂g, Δ against the pairing energy, the energy steps of MgO, the iron–pH figure, the numbers of the Nernst tour, the conflicting sources on the colour of copper.
-- Wikipedia is still a source of these data (see `about.js` and `sources.csv`): electron affinity, boiling points, some densities (S, As, Se), redox potentials, oxidation states, heat capacity, resistivity, Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view, thermal conductivity.
+- Wikipedia is still a source of these data (see `about.js` and `sources.csv`): some densities (S, As, Se), redox potentials, oxidation states, heat capacity, resistivity, Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view, thermal conductivity.
 
 ## Style of the texts
 

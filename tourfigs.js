@@ -507,7 +507,7 @@ function hundred(){
    alt:BH.map(([t,L])=>tr(t)+': '+L.map(([k,n])=>nm(k)+' '+n).join(', ')).join('; ')+'.'});
 }
 // ----- hydrogen: beside lithium and fluorine (first ionisation energy in kJ/mol, electronegativity, boiling point in K: the values of the page), giving and taking a proton, its isotopes
-const HQ=[['Li',520.2,.98,1603],['H',1312,2.2,20.27],['F',1681,3.98,85.04]];
+const HQ=[['Li',520.2,.98,1617],['H',1312,2.2,20.27],['F',1681,3.98,85.04]];
 const HOP={ie:[1,1800,[0,600,1200,1800],'Ionisation energy','kJ/mol','Hydrogen holds its electron far more tightly than lithium: here it is nearer to fluorine.'],
  en:[2,4,[0,1,2,3,4],'Electronegativity','','Hydrogen stands between the two: it can take an electron from some elements and lose its hold on one to others.'],
  bp:[3,1700,[0,500,1000,1500],'Boiling point','K','As a substance hydrogen is a gas made of molecules, like fluorine, and not a metal. 273 K is 0 °C.']};

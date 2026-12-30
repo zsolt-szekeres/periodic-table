@@ -10,7 +10,7 @@ FIELD = {
     'relative atomic mass': 'mass', 'electronegativity': 'en', 'electronegativity (Allred-Rochow)': 'enAR', 'electronegativity (Allen)': 'enAL',
     'electronegativity (Rahm-Zeng-Hoffmann)': 'enRA', 'electronegativity (Tantardini-Oganov)': 'enTO', 'melting point': 'mp', 'boiling point': 'bp', 'density': 'd',
     'first ionisation energy': 'ie', 'covalent radius': 'rad', 'metallic radius': 'met', 'van der Waals radius': 'vdw',
-    'atomic volume': 'vol', 'atomic volume from the crystal': 'xvol', 'crustal abundance': 'crust', 'electron affinity': 'ea', 'year of discovery': 'yr',
+    'atomic volume': 'vol', 'atomic volume from the crystal': 'xvol', 'crustal abundance': 'crust', 'electron affinity': 'eaT', 'year of discovery': 'yr',
     'standard reduction potential': 'E0',
 }
 
@@ -22,7 +22,7 @@ def rows():
 
 
 def number(x):
-    return None if x in (None, '') else float(re.sub(r'[\[\]~]', '', str(x)))
+    return None if x in (None, '') else float(re.sub(r'[\[\]~<]', '', str(x)))
 
 
 def test_values_match_source_table(open_page, rows):
@@ -108,3 +108,14 @@ def test_visible_spectra_hold_the_main_lines(open_page):
         assert all(380 <= w <= 780.1 and 0 < a <= 1 for w, a in L), s
     # the strongest visible line of these is the one people know
     assert {s: round(max(S[s], key=lambda x: x[1])[0]) for s in ('H', 'Li', 'Na', 'In', 'Tl')} == {'H': 656, 'Li': 671, 'Na': 589, 'In': 451, 'Tl': 535}
+
+
+def test_electron_affinities_below_zero_and_limits(open_page):
+    """An atom without a stable negative ion shows no number, a limit shows as a limit, and neither spoils hardness."""
+    page = open_page('#view=ea&level=higher', 'hu')
+    tile = lambda s: page.evaluate("s=>[...document.querySelectorAll('#pt .tile')].find(t=>t.querySelector('.s')?.textContent===s).querySelector('.v').textContent", s)
+    assert [tile(s) for s in ('N', 'Be', 'Zn', 'Ho', 'Yb', 'Tm', 'Cl')] == ['< 0', '< 0', '< 0', '< 0,5', '< 0,5', '3', '349']
+    E = {e['s']: e for e in page.evaluate('TEST.E.map(e=>({s:e.s,ea:e.ea,est:e.eaEst,en:e.enM,ie:e.ie,mp:e.mp,bp:e.bp}))')}
+    assert {s for s, e in E.items() if e['ea'] is not None and e['ea'] < 0} == set('He Be N Ne Mg Ar Mn Zn Kr Cd Xe Hg Rn Fm No'.split())
+    assert abs(E['Be']['en'] - E['Be']['ie'] / 2 / 96.48533) < 1e-9 and not E['Be']['est'] and E['No']['est']
+    assert all(e['bp'] is None or e['mp'] is None or e['bp'] > e['mp'] or s in 'As C' for s, e in E.items())
