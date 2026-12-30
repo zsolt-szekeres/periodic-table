@@ -118,6 +118,7 @@ def test_frost_diagram_at_advanced_level(open_page):
     f = page.locator('#info .frost')
     assert f.count() == 1 and 'disproportionates' in f.inner_text()
     assert f.locator('path.fd').count() == 1  # Cu⁺ above the Cu–Cu²⁺ line
+    assert 'The vertical axis is N·E°' in f.inner_text() and 'free energy' in f.locator('svg').text_content()
     page = open_page('#copper&view=ox&level=intermediate')
     assert page.locator('#info .frost').count() == 0
 
