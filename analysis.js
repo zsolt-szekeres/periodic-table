@@ -136,7 +136,7 @@ function scatCtl(){
    +(own?field('anx','Across',props(S.x,S.y))+field('any','Up',props(S.y,S.x)):'')
    +field('anc2','Colour',Object.keys(CB).map(k=>opt(k,tr(CB[k][0]),S.c)).join(''))
    +(own?field('ans','Size',opt('',tr('all the same'),S.s)+props(S.s)):'')
-   +`<div class="row">${own?`<button class="sm" data-a="swap">${tr('Swap axes')}</button><button class="sm" data-a="lx" aria-pressed="${!!S.lx}"${canLog(S.x)?'':' disabled'}>${tr('Log scale across')}</button><button class="sm" data-a="ly" aria-pressed="${!!S.ly}"${canLog(S.y)?'':' disabled'}>${tr('Log scale up')}</button><button class="sm" data-a="fit" aria-pressed="${!!S.fit}">${tr('Trend line')}</button>`:''}<button class="sm" data-a="brush" aria-pressed="${brush}">${tr('Select an area')}</button></div>`;
+   +`<div class="row">${own?`<button class="sm" data-a="swap">${tr('Swap axes')}</button><button class="sm" data-a="lx" aria-pressed="${!!S.lx}"${canLog(S.x)?'':' disabled'}>${tr('Log scale across')}</button><button class="sm" data-a="ly" aria-pressed="${!!S.ly}"${canLog(S.y)?'':' disabled'}>${tr('Log scale up')}</button><button class="sm" data-a="fit" aria-pressed="${!!S.fit}">${tr('Trend line')}</button>`:''}<button class="sm" data-a="brush" aria-pressed="${brush}">${tr('Select an area')}</button>${xBox()}</div>`;
 }
 function scatInfo(R){
   const q=S.q!=null&&QS[S.q],adv=A.level()>2,leg=CB[S.c][2](),cnt=leg.map((_,i)=>R.P.filter(e=>CB[S.c][1](e)===i).length);
@@ -150,6 +150,63 @@ function scatInfo(R){
   ${q&&!adv?`<p class="note">${tr(q.line?'How to read it: every dot is one element, in the order of atomic number, and its height gives the value named on the upright axis. The line joins neighbours, so you can follow the ups and downs.':'How to read it: every dot is one element. Its place across and its height give the two values named on the axes. If the dots run along a slope, the two belong together; a dot far from the others is an exception worth a closer look.')}</p>`:''}
   <p class="note">${q&&(q.line||q.ref)?'':Number.isNaN(R.rho)?tr('Too few elements to compare.'):`${tr('Overall: {0} (rank correlation {1}, {2} elements).',strength(R.rho),dec(R.rho.toFixed(2)).replace('-','−'),R.P.length)}`+(Math.abs(R.rho)<.5?' '+tr('This number only measures a steady rise or fall: a repeating pattern can hide behind a value near zero.'):'')} ${builtNote()} ${[S.x,S.y].includes('dens')?tr('Density: solids and liquids at room temperature, gases at 0 °C, all at 1 atm.')+' ':''}${[S.x,S.y].some(k=>k==='mp'||k==='bp')?tr('Carbon and arsenic sublime at normal pressure: their point is the sublimation temperature.')+' ':''}${[S.x,S.y].some(k=>k==='mass'||k==='vol'||k==='cm')?tr('For elements with no standard atomic weight the mass number of the longest-lived isotope stands in for the atomic mass.')+' ':''}${[S.x,S.y].includes('cm')?tr('The rule of Dulong and Petit is for solids well above very low temperatures; liquids and gases are shown too.')+' ':''}${est?tr('Hollow circles are estimates or older prices.')+' ':''}${R.ns?tr('Small diamonds: {0} elements with no value for the chosen size.',R.ns)+' ':''}${adv&&!(q&&q.ref)?tr('A link alone does not show which one causes the other.')+' ':''}${q&&q.y==='hbp'?tr('Only the simple hydrides of groups 14 to 17 are shown; period 6 is left out, because those hydrides are too unstable to measure well.'):[miss.length?tr('{0} elements are missing because a value is not known.',miss.length)+(adv&&miss.length<45?' ('+miss.map(e=>e.s).join(', ')+')':''):'',defd.length?tr('{0} are left out because the quantity is not defined for them here.',defd.length)+(adv&&defd.length<45?' ('+defd.map(e=>e.s).join(', ')+')':''):'',cut.length?tr('{0} fall outside the range shown.',cut.length)+(adv?' ('+cut.map(e=>e.s).join(', ')+')':''):''].filter(Boolean).join(' ')}</p>`;
 }
+/* ---------- export of the scatter plot ---------- */
+// data as csv or xlsx, the picture as svg, png or pdf; written here so that no library is needed
+const XF={xlsx:'Data for Excel (.xlsx)',csv:'Data as text (.csv)',png:'Picture (.png)',svg:'Drawing that can be edited (.svg)',pdf:'One page (.pdf)'},xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const xTitle=()=>S.q!=null?L2(QS[S.q].en,QS[S.q].hu):`${nm(S.x)} – ${nm(S.y)}`;
+function xRows(){
+  const K=[...new Set([S.x,S.y,S.s].filter(k=>k&&k!=='z'))],leg=CB[S.c][2](),n=v=>+(+v).toPrecision(7),est=e=>K.filter(k=>PR[k][4]&&PR[k][4](e)).map(nm).join(', '),any=E.some(e=>ok(e)&&est(e));
+  const head=[tr('Atomic number'),tr('Symbol'),tr('Name'),...K.map(k=>nm(k)+(PR[k][1]?` (${PR[k][1]})`:'')),tr(CB[S.c][0]),...(any?[tr('Estimate')]:[])];
+  return[head,...E.filter(e=>!off(e)).map(e=>{const l=leg[CB[S.c][1](e)];return[e.z,e.s,e.name,...K.map(k=>{const v=val(k,e);return v==null?'':n(v)}),l?(l[0].length===1?l[0]:tr(l[0])):'',...(any?[est(e)]:[])]})]}
+const xInfo=()=>[[xTitle()],[tr('Source of each value')+': https://elementography.pages.dev/sources.csv'],[A.url()],['Elementography, '+new Date().toISOString().slice(0,10)]];
+function xCsv(){const h=hu(),d=h?';':',',c=v=>typeof v==='number'?String(v).replace('.',h?',':'.'):/[";,\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;return'\ufeff'+xRows().map(r=>r.map(c).join(d)).join('\r\n')+'\r\n'}
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^c>>>1:c>>>1;t[n]=c>>>0}return b=>{let c=~0;for(const x of b)c=t[(c^x)&255]^c>>>8;return~c>>>0}})();
+// a zip archive without compression
+function zip(F){
+  const T=new TextEncoder(),out=[],dir=[];let at=0,dl=0;const put=(L,...p)=>{const b=new Uint8Array(p.reduce((s,[w])=>s+w,0)),v=new DataView(b.buffer);let o=0;for(const[w,x]of p){w===2?v.setUint16(o,x,true):v.setUint32(o,x,true);o+=w}L.push(b);return b.length};
+  for(const[name,text]of F){const n=T.encode(name),b=T.encode(text),c=CRC(b),m=[[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,c],[4,b.length],[4,b.length],[2,n.length],[2,0]];
+    dl+=put(dir,[4,0x02014b50],[2,20],...m,[2,0],[2,0],[2,0],[4,0],[4,at])+n.length;dir.push(n);at+=put(out,[4,0x04034b50],...m)+n.length+b.length;out.push(n,b)}
+  put(dir,[4,0x06054b50],[2,0],[2,0],[2,F.length],[2,F.length],[4,dl],[4,at],[2,0]);return[...out,...dir]}
+function xXlsx(){
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/',O=M+'officeDocument/2006/relationships',ss=M+'spreadsheetml/2006/main',col=i=>String.fromCharCode(65+i);
+  const sheet=(R,W,h)=>`${X}<worksheet xmlns="${ss}">${h?'<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>':''}<cols>${W.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${R.map((r,i)=>`<row r="${i+1}">${r.map((v,k)=>v===''?'':typeof v==='number'?`<c r="${col(k)}${i+1}"><v>${v}</v></c>`:`<c r="${col(k)}${i+1}" t="inlineStr"${h&&!i?' s="1"':''}><is><t xml:space="preserve">${xe(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData>${h?`<autoFilter ref="A1:${col(R[0].length-1)}${R.length}"/>`:''}</worksheet>`;
+  const R=xRows(),rel=(i,t,u)=>`<Relationship Id="rId${i}" Type="${O}/${t}" Target="${u}"/>`,rels=r=>`${X}<Relationships xmlns="${M}package/2006/relationships">${r}</Relationships>`,ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  return zip([['[Content_Types].xml',`${X}<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
+   ['_rels/.rels',rels(rel(1,'officeDocument','xl/workbook.xml'))],
+   ['xl/workbook.xml',`${X}<workbook xmlns="${ss}" xmlns:r="${O}"><sheets><sheet name="${xe(tr('Data'))}" sheetId="1" r:id="rId1"/><sheet name="Info" sheetId="2" r:id="rId2"/></sheets></workbook>`],
+   ['xl/_rels/workbook.xml.rels',rels(rel(1,'worksheet','worksheets/sheet1.xml')+rel(2,'worksheet','worksheets/sheet2.xml')+rel(3,'styles','styles.xml'))],
+   ['xl/styles.xml',`${X}<styleSheet xmlns="${ss}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+   ['xl/worksheets/sheet1.xml',sheet(R,R[0].map(h=>Math.min(46,Math.max(12,h.length+4))),1)],['xl/worksheets/sheet2.xml',sheet(xInfo(),[100],0)]])}
+// the chart drawn anew, always in the same size and in light colours, with title, legend and address; every style is written into the elements
+function xSvg(){
+  const h=document.createElement('div'),keep=geo,W=1000;h.className='av';h.style.cssText='position:absolute;left:-9999px;top:0;width:1000px;--bg:#fff;--ink:#16181d;--mute:#5b6270;--line:#dfe2e8;--panel:#f2f4f7;--tink:#16181d';document.body.append(h);
+  scat({clientWidth:W,set innerHTML(v){h.innerHTML=v}});geo=keep;
+  const s=h.querySelector('svg'),Hh=+s.getAttribute('height'),A1=['fill','stroke','stroke-width','stroke-dasharray','opacity','font-size','font-weight','text-anchor'];s.querySelectorAll('#anr').forEach(n=>n.remove());
+  s.querySelectorAll('rect,path,circle,text,g').forEach(n=>{const c=getComputedStyle(n);if(c.display==='none')return void n.remove();if(n.closest('clipPath'))return;
+    for(const a of n.tagName==='g'?['opacity']:n.tagName==='text'?A1:A1.slice(0,5)){const v=c.getPropertyValue(a);if(v&&v!=='none'||a==='fill'||a==='stroke')n.setAttribute(a,a==='font-size'?parseFloat(v):v.replace(/px/g,''))}});
+  s.querySelectorAll('*').forEach(n=>{n.removeAttribute('class');n.removeAttribute('style');n.removeAttribute('data-z')});
+  const m=document.createElement('canvas').getContext('2d'),tw=(t,f)=>{m.font=f+' Arial';return m.measureText(t).width},cv=c=>{const n=document.createElement('i');n.style.color=c;h.append(n);return getComputedStyle(n).color};
+  let y=30,o='';const words=xTitle().split(' ');let l='';const L=[];for(const w of words){if(l&&tw(l+' '+w,'700 22px')>W-40){L.push(l);l=w}else l+=(l?' ':'')+w}L.push(l);
+  L.forEach(t=>{o+=`<text x="20" y="${y}" font-size="22" font-weight="700" fill="#16181d">${xe(t)}</text>`;y+=28});
+  const top=y-14;let x=20;y=top+Hh+26;const leg=CB[S.c][2](),sh=E.filter(e=>!off(e));
+  leg.forEach(([n,c],i)=>{const k=sh.filter(e=>CB[S.c][1](e)===i).length;if(!k)return;const t=`${n.length===1?n:tr(n)} ${k}`,w=tw(t,'600 13px')+34;if(x+w>W-20){x=20;y+=24}o+=`<circle cx="${x+7}" cy="${y-4}" r="7" fill="${cv(c)}"/><text x="${x+19}" y="${y}" font-size="13" fill="#16181d">${xe(t)}</text>`;x+=w});
+  if(sh.some(e=>[S.x,S.y].some(k=>PR[k][4]&&PR[k][4](e)))){const t=tr('Hollow: estimate');if(x+tw(t,'600 13px')+34>W-20){x=20;y+=24}o+=`<circle cx="${x+7}" cy="${y-4}" r="6" fill="#fff" stroke="#8a909c" stroke-width="2"/><text x="${x+19}" y="${y}" font-size="13" fill="#16181d">${xe(t)}</text>`}
+  y+=28;const f=`Elementography · elementography.pages.dev · ${new Date().toISOString().slice(0,10)}`;o+=`<text x="20" y="${y}" font-size="12" fill="#5b6270">${f}</text>`;
+  const H=y+16,out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Figtree, Arial, Helvetica, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${o}<g transform="translate(0 ${top})">${s.innerHTML}</g></svg>`;
+  h.remove();return[out,W,H]}
+async function xBmp(type,q){const[s,W,H]=xSvg(),i=new Image(),u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));try{await new Promise((a,b)=>{i.onload=a;i.onerror=b;i.src=u});const c=document.createElement('canvas');c.width=W*3;c.height=H*3;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return[await new Promise(r=>c.toBlob(r,type,q)),c.width,c.height]}finally{URL.revokeObjectURL(u)}}
+// one A4 page, landscape, with the picture of the chart
+async function xPdf(){
+  const[b,w,h]=await xBmp('image/jpeg',.94),J=new Uint8Array(await b.arrayBuffer()),T=new TextEncoder(),PW=842,PH=595,k=Math.min((PW-56)/w,(PH-56)/h),x=(PW-w*k)/2,y=PH-28-h*k,hex=s=>'<FEFF'+[...Array(s.length)].map((_,i)=>s.charCodeAt(i).toString(16).padStart(4,'0')).join('')+'>',c=`q ${(w*k).toFixed(2)} 0 0 ${(h*k).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /I Do Q`;
+  const out=[],pos=[];let n=0;const add=p=>{const d=typeof p==='string'?T.encode(p):p;out.push(d);n+=d.length},obj=(...p)=>{pos.push(n);add(`${pos.length} 0 obj\n`);p.forEach(add);add('\nendobj\n')};
+  add('%PDF-1.4\n');obj(`<</Type/Catalog/Pages 2 0 R/Lang(${A.lang()})>>`);obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>`);obj(`<</Length ${c.length}>>stream\n${c}\nendstream`);
+  obj(`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${J.length}>>stream\n`,J,'\nendstream');obj(`<</Title ${hex(xTitle())}/Creator(Elementography)>>`);
+  const at=n;add(`xref\n0 ${pos.length+1}\n0000000000 65535 f \n${pos.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer<</Size ${pos.length+1}/Root 1 0 R/Info 6 0 R>>\nstartxref\n${at}\n%%EOF\n`);return out}
+async function xSave(k){
+  const MT={csv:'text/csv;charset=utf-8',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',svg:'image/svg+xml',png:'image/png',pdf:'application/pdf'}[k];
+  const d=k==='csv'?xCsv():k==='xlsx'?xXlsx():k==='svg'?xSvg()[0]:k==='png'?(await xBmp('image/png'))[0]:await xPdf();
+  A.save(`elementography-${S.x}-${S.y}.${k}`,typeof d==='string'?d:new Blob(Array.isArray(d)?d:[d],{type:MT}),MT)}
+const xBox=()=>`<details class="xp"><summary class="sm">${tr('Export')} ▾</summary><div>${Object.entries(XF).map(([k,n])=>`<button class="sm" data-xp="${k}">${tr(n)}</button>`).join('')}<span class="note">${tr('If you have picked out elements, only those are in the data.')}</span></div></details>`;
 /* ---------- bond map ---------- */
 // formula | two elements | kind (i ionic, m molecules, n covalent network, a metal or alloy, b in between) | English | Hungarian | remark EN | remark HU
 const BD=`Cs|Cs Cs|a|caesium|cézium
@@ -292,6 +349,8 @@ function wire(m){
   on('anx',v=>{S.x=v;S.lx=+!!PR[v][3];S.q=pickSet=null});on('any',v=>{S.y=v;S.ly=+!!PR[v][3];S.q=pickSet=null});
   on('anc2',v=>{S.c=v;cls=null});on('ans',v=>{S.s=v});
   on('ana1',v=>A.pick(+v));on('ana2',v=>{pb=+v});
+  $('ana').querySelectorAll('[data-xp]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await xSave(b.dataset.xp)}finally{b.disabled=false;const d=b.closest('details');d.open=false;d.querySelector('summary').focus()}});
+  $('ana').querySelectorAll('.xp').forEach(d=>{d.onkeydown=e=>{if(e.key==='Escape'&&d.open){e.stopPropagation();d.open=false;d.querySelector('summary').focus()}};d.onfocusout=e=>{if(e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false}});
   $('ana').querySelectorAll('.ac [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='swap'){[S.x,S.y,S.lx,S.ly]=[S.y,S.x,S.ly,S.lx];S.q=null}else if(a==='brush'){brush=!brush}else if(a==='lx'||a==='ly'||a==='fit'){S[a]=+!S[a]}A.redraw()});
 }
 function near(v,svg){const r=svg.getBoundingClientRect(),x=(v.clientX-r.left)*geo.W/r.width,y=(v.clientY-r.top)*geo.Hh/r.height;let b=null,d=22;geo.pts.forEach((p,i)=>{const k=Math.hypot(p[0]-x,p[1]-y);if(k<d){d=k;b=i}});return{i:b,x,y}}

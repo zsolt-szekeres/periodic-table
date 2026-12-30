@@ -303,7 +303,7 @@ aside section{scroll-margin-top:60px}
 #about{max-width:1640px;margin:0 auto;padding:0 max(16px,3vw) 12px;font-size:15px;line-height:1.55;scroll-margin-top:12px}
 #about summary{cursor:pointer;min-height:32px;font-weight:700}#abt{max-width:760px;padding-bottom:16px}#abt h3{margin:20px 0 4px}#abt p,#abt ul,#abt dl{margin:0}#abt p+p{margin-top:10px}#abt ul{padding-left:20px}#abt a,.srcl a{color:inherit}.cw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #0004;margin-right:5px;vertical-align:-1px}.srcl .lk{font-size:inherit;font-weight:500}#abt dt{scroll-margin:80px}
 #abt dt,#abt dd{margin:0;padding:3px 0;line-height:1.5}#abt dt{font-weight:700}#abt dd{font-weight:400}.made .lk{font-size:inherit;font-weight:500;min-height:24px}
-#ana{display:grid;gap:10px;margin-bottom:16px}.ac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.af{display:grid;gap:2px;font-size:13px;color:var(--mute)}.af select{font-size:15px;min-width:130px}#anx,#any,#ans{max-width:235px}.ac .row{align-items:center}
+#ana{display:grid;gap:10px;margin-bottom:16px}.ac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.xp{position:relative}.xp summary{list-style:none;display:inline-flex;align-items:center}.xp summary::-webkit-details-marker{display:none}.xp>div{position:absolute;z-index:8;top:calc(100% + 4px);right:0;display:grid;gap:4px;min-width:210px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 10px 30px #0005}.xp>div .sm{text-align:left;min-height:38px}.af{display:grid;gap:2px;font-size:13px;color:var(--mute)}.af select{font-size:15px;min-width:130px}#anx,#any,#ans{max-width:235px}.ac .row{align-items:center}
 .av svg{display:block;max-width:100%;height:auto;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.av.on svg{touch-action:none;cursor:crosshair}
 .av text{font:500 12px Figtree,sans-serif;fill:var(--mute);pointer-events:none}.av .at{font-size:13px;fill:var(--ink)}.av .g{stroke:var(--line);fill:none}.av .bgr{fill:var(--panel);opacity:.55}.av .ln{fill:none;stroke:var(--mute);opacity:.55}.av .fit{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;opacity:.65}.av .rf{fill:var(--ink)}
 .av circle{stroke:var(--bg);stroke-width:1.2}.av g[data-z] text{text-anchor:middle;font-weight:700;font-size:10.5px;fill:var(--tink)}.av g[data-z] text.h{fill:var(--ink)}.av .nl text{display:none}.av .nl.hv text{display:inline}.av .nl circle{opacity:.85}.av .ns path{stroke:var(--mute);stroke-width:1.2}.av .ns.sel path,.av .ns.hv path{stroke:var(--ink)!important;stroke-width:2!important}.av .ns.hv text{transform:translate(0,-12px);fill:var(--ink)}.av .dim{opacity:.16}.av g.sel circle{stroke:var(--ink)!important;stroke-width:2.6!important}.av g.hv circle{stroke:var(--ink)!important;stroke-width:2!important}.av .br{fill:#4b7bff22;stroke:#4b7bff;stroke-width:1.5}
@@ -416,7 +416,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=ad8ba77e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=5ec28af8"></script>
+<script src="hu.js?v=0ecbbffc"></script>
 <script src="about.js?v=44847661"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -443,7 +443,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="tourfigs.js?v=0a2268d4"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
-<script src="analysis.js?v=1a159cd6"></script>
+<script src="analysis.js?v=6679a2bf"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -871,11 +871,15 @@ const twoForms=(L,_,b)=>{const S=L.match(/[A-Z][a-z]?/g),cut=(a,c)=>`linear-grad
   return{...b,dot:b.col,col:e=>e.s==='P'?cut(b.col(e),heat(RED_P/(_?4098:6203))):S.includes(e.s)?`${cut(b.col(e),'transparent')},repeating-linear-gradient(45deg,var(--line) 0 3px,var(--panel) 3px 6px)`:b.col(e),val:e=>e.s==='P'?`${b.val(e)}/${level<2?degC(RED_P):RED_P}`:b.val(e)}};
 
 // density of a second form, g/cm³; the colours are close on the log scale, so a thin line parts them
+let densS=false; // the density view shows only the elements that are solid at 25 °C, on a scale of their own
+const solidE=e=>e.d!=null&&state(e,298)==='solid',densF=v=>densS?(Math.log10(v)+.28)/1.64:(Math.log10(v)+4.05)/5.4;
 const DENS2={C:3.51,P:2.69,S:1.96,As:1.97,Se:4.39,Sn:5.77};
-const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gradient(to top right,${b.col(e)} 64%,#0007 64.5% 66.5%,${heat((Math.log10(d)+4.05)/5.4)} 67%)`:b.col(e)},val:e=>DENS2[e.s]?dec((e.d+1e-6).toFixed(1))+'/'+dec(DENS2[e.s].toFixed(1)):b.val(e)});
+const twoDens=b=>({...b,dot:b.col,col:e=>{const d=DENS2[e.s];return d?`linear-gradient(to top right,${b.col(e)} 64%,#0007 64.5% 66.5%,${heat(densF(d))} 67%)`:b.col(e)},val:e=>DENS2[e.s]?dec((e.d+1e-6).toFixed(1))+'/'+dec(DENS2[e.s].toFixed(1)):b.val(e)});
 
 // air for comparison: 1.29 g/L at 0 °C and 1 atm, the same conditions as the gases on the density scale
-const AIR=0.001293,withAir=b=>({...b,key:()=>b.key().replace('<div class="bar" style="background:',`<div class="bar air" style="--air:${((Math.log10(AIR)+4.05)/5.4*100).toFixed(1)}%;background:`).replace(/(<div class="scale">.*?<\/div>)/,`$1<p class="note">${tr(level<2?'The black tick marks air: gases to its left tend to rise in it, gases to its right to sink.':'The black tick marks dry air, 1.29 g/L at 0 °C and 1 atm. In still air, gases to its left tend to rise and gases to its right to sink, though every gas also mixes with air.')}</p>`)});
+const AIR=0.001293,withAir=b=>({...b,col:e=>densS&&!solidE(e)?null:b.col(e),dot:e=>densS&&!solidE(e)?null:b.dot(e),dim:e=>densS&&!solidE(e),key:()=>{
+  const seg=`<div class="seg" role="group" aria-label="${tr('Which elements')}"><button data-ds="0" aria-pressed="${!densS}">${tr('All')}</button><button data-ds="1" aria-pressed="${densS}">${tr('Only solids')} (${E.filter(solidE).length})</button></div>`,k=b.key().replace('</h2>','</h2>'+seg);if(densS)return k; // no air among the solids
+  return k.replace('<div class="bar" style="background:',`<div class="bar air" style="--air:${((Math.log10(AIR)+4.05)/5.4*100).toFixed(1)}%;background:`).replace(/(<div class="scale">.*?<\/div>)/,`$1<p class="note">${tr(level<2?'The black tick marks air: gases to its left tend to rise in it, gases to its right to sink.':'The black tick marks dry air, 1.29 g/L at 0 °C and 1 atm. In still air, gases to its left tend to rise and gases to its right to sink, though every gas also mixes with air.')}</p>`)}});
 const airTxt=e=>e.d!=null&&e.d<0.01?tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it hardly rises or sinks, and mixes in':e.d<AIR?'Lighter than air (1.29 g/L): in still air it tends to rise':'Heavier than air (1.29 g/L): in still air it tends to sink'):'',airRow=e=>airTxt(e)?`<small>${airTxt(e)}</small>`:'';
 const airTip=e=>mode==='dens'&&e.d!=null&&e.d<0.01?`<span>${tr(Math.abs(e.d/AIR-1)<.05?'About as heavy as air (1.29 g/L): it hardly rises or sinks, and mixes in':e.d<AIR?'Lighter than air (1.29 g/L): in still air it tends to rise':'Heavier than air (1.29 g/L): in still air it tends to sink')}</span>`:'';
 // lattice type as taught at school, for the form stable at room temperature: M metallic, N covalent network, L molecules, A single atoms
@@ -948,7 +952,7 @@ function sizeFig(e){
   return`<figure class="szf"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L.map(([n,r])=>`${tr(n)}: ${r} pm`).join(', ')}">${L.map(([n,r,c,t])=>{const R=r*k,X=x+R;x+=2*R+g;return`<circle cx="${X.toFixed(1)}" cy="${(82-R).toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/>${t?`<text x="${X.toFixed(1)}" y="${(86-R).toFixed(1)}" text-anchor="middle" class="t">${t}</text>`:''}<text x="${X.toFixed(1)}" y="97" text-anchor="middle">${tr(n)}</text><text x="${X.toFixed(1)}" y="112" text-anchor="middle" class="v">${dec(r)} pm</text>`}).join('')}</svg><figcaption class="note">${tr('One atom, several sizes, drawn to the same scale. An atom has no sharp edge, so its size depends on what it touches.')}</figcaption></figure>`}
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
 const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nucOf(e.z,i.a)[0]},NC:window.NUCLIDES({E,tr,ISO,DEC,dec,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),nuc:(z,a)=>nucOf(z,a),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,est:(k,e)=>estV(k,e),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
-  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),redraw:()=>{drawKey();paint()}});
+  price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),save:(n,d,t)=>saveFile(n,d,t),url:()=>SITE+(lang==='hu'?'?lang=hu':'')+toHash(),redraw:()=>{drawKey();paint()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
   spin:{key:()=>`<h2>${tr('Unpaired electrons')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>0</span><span>${tr('8 gadolinium, curium')}</span></div><p class="note">${tr('Electrons that sit alone in an orbital of the single atom. They make atoms magnetic and ready to bond. Half-filled subshells have the most. In flerovium and moscovium two of the 7p electrons are calculated to pair up, because spin–orbit coupling is so strong there.')}</p>`,
@@ -1010,7 +1014,7 @@ const MODES={
   mohs:(b=>({...b,dot:b.col,col:e=>e.s==='C'?`linear-gradient(to top right,${heat(.15)} 66%,${heat(1)} 66.5%)`:b.col(e),val:e=>e.s==='C'?'1–10':b.val(e)}))(H({t:'Mohs hardness',get:e=>e.mohs,f:v=>v/10,lo:'0.2 caesium',hi:'10 diamond',get note(){return level<2?'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: a gas or liquid, or no reliable value.':'What scratches what: the harder one leaves a mark on the softer. A fingernail is about 2.5, window glass about 5.5. Carbon holds both ends: graphite is among the softest, diamond is the hardest. Grey: no reliable value, or a gas or liquid. Mercury is measured frozen.'},fmt:v=>dec(v)})),
   eta:H({t:'Chemical hardness, eV',get:e=>QU.eta(e),f:v=>Math.sqrt(Math.max(0,v-1.6)/10.8),lo:'1.7 caesium',hi:'12.3 helium',note:'Half of ionisation energy minus electron affinity (Parr and Pearson). Hard atoms hold on to their electron cloud; soft ones give, take and share easily. It has nothing to do with how hard the material is. Hard partners prefer hard ones, soft prefer soft. Where the electron affinity is below zero, zero is used.',fmt:v=>dec(v.toFixed(v<10?2:1))}),
   price:H({t:'Price in December 2026, US dollars per kilogram (log scale)',get:e=>pr(e)?pr(e)[0]:null,f:v=>(Math.log10(v)+1.4)/6.95,lo:'0.045 oxygen',hi:'314,000 iridium',note:'December 2026 prices. The sign ~ marks older ones, from November 2026 or earlier, often the 2025 average. Many elements are sold as a compound or alloy; the panel names the form, the source and the day. k means thousand. Grey: no public price found.',fmt:v=>priceS(v)}),
-  dens:withAir(twoDens(H({get t(){return level<2?'Density, g/cm³':'Density, g/cm³ (log scale)'},get:e=>e.d,f:v=>(Math.log10(v)+4.05)/5.4,lo:'hydrogen 0.00009',hi:'osmium 22.6',get note(){return level<2?'How many grams one cubic centimetre weighs. Water weighs 1 gram: what has less floats on it, what has more sinks. A split tile shows two forms, such as graphite and diamond. Equal steps on the colour scale mean equal multiples.':'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.'},fmt:v=>v<0.01?tr('gas'):fmt(v,2)}))),
+  dens:withAir(twoDens(H({get t(){return level<2?'Density, g/cm³':'Density, g/cm³ (log scale)'},get:e=>e.d,f:v=>densF(v),get lo(){return densS?'lithium 0.53':'hydrogen 0.00009'},hi:'osmium 22.6',get note(){return densS?(level<2?'How many grams one cubic centimetre weighs, for the elements that are solid at room temperature. Water weighs 1 gram: only lithium, sodium and potassium are lighter. The colours are spread over the solids alone.':'Only the elements that are solid at 25 °C and whose density is known. The colours are spread over their range alone, so the differences between metals show better. Bromine, mercury and the gases are left out. Equal steps on the colour scale mean equal multiples.'):level<2?'How many grams one cubic centimetre weighs. Water weighs 1 gram: what has less floats on it, what has more sinks. A split tile shows two forms, such as graphite and diamond. Equal steps on the colour scale mean equal multiples.':'Solids and liquids at room temperature, gases at 0 °C, all at 1 atm. The densest metals cluster around osmium and iridium. Split tiles show two forms of the same element, the second in the corner: graphite and diamond, white and black phosphorus, rhombic and monoclinic sulfur, grey and yellow arsenic, grey and red selenium, white and grey tin.'},fmt:v=>v<0.01?tr('gas'):fmt(v,2)}))),
   mp:twoForms('CSSeSn',1,H({get t(){return level<2?'Melting point, °C':'Melting point, K'},get:e=>e.mp,f:v=>v/4098,get lo(){return level<2?'−259 hydrogen':'14 hydrogen'},get hi(){return level<2?'3825 carbon (turns into gas)':'4098 carbon (sublimes)'},get note(){return level<2?'The temperature at which the solid turns into a liquid. Tungsten is the hardest metal to melt. Carbon and arsenic do not melt at normal air pressure: they turn straight into gas. Split tiles show two forms of the same element.':'Split tiles: phosphorus shows white phosphorus and, in the corner, the red form, which sublimes (as carbon and arsenic do: their value is a sublimation point). A hatched corner marks a form that usually changes before it melts: diamond into graphite (heated without air), rhombic sulfur into monoclinic sulfur, red selenium into grey and grey tin into white. The value refers to the resulting form.'},fmt:v=>level<2?degC(v):Math.round(v)})),
   bp:twoForms('C',0,H({get t(){return level<2?'Boiling point, °C':'Boiling point, K'},get:e=>e.bp,f:v=>v/6203,get lo(){return level<2?'−269 helium':'4 helium'},get hi(){return level<2?'5930 tungsten':'6203 tungsten'},get note(){return level<2?'The temperature at which the liquid boils and turns into gas, at normal air pressure. Helium boils at the lowest temperature of all. Carbon and arsenic turn straight from solid into gas. Split tiles show two forms of the same element.':'At normal pressure. Carbon (graphite) and grey arsenic sublime; their sublimation point is used. Split tiles: phosphorus shows the white form and, in the corner, the red one, which sublimes. The hatched corner of carbon stands for diamond, which turns into graphite first. Elsewhere all forms melt into the same liquid.'},fmt:v=>level<2?degC(v):Math.round(v)})),
   cp:H({t:'Specific heat, J/(g·K) (log scale)',get:e=>e.cp,f:v=>(Math.log10(v)+1.03)/2.19,lo:'0.09 radon',hi:'14.3 hydrogen',note:'Energy that warms 1 gram by 1 degree, at 25 °C. A gram holds more of the light atoms, so they need more. Liquid water: 4.18. Forms: graphite, white phosphorus, rhombic sulfur, white tin.',fmt:sig3}),
@@ -1136,7 +1140,7 @@ function econFig(e){
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
 // values that are estimates, besides everything from fermium on
 const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
-const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en,0,e=>estV('en',e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
+const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[e=>e.en,0,e=>estV('en',e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>densS&&!solidE(e)?null:e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
  crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
@@ -1280,6 +1284,7 @@ function drawKey(){
   key.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{latF=latF===b.dataset.k?null:b.dataset.k;drawKey();paint()});
   const qa=$('aqAll');if(qa)qa.onchange=()=>{aqAll=qa.checked;drawKey();paint();sync()};
   const fa=$('flAll');if(fa)fa.onchange=()=>{flameAll=fa.checked;drawKey();paint();sync()};
+  key.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{densS=b.dataset.ds==='1';drawKey();paint();sync();const n=key.querySelector('[data-ds][aria-pressed=true]');if(n)n.focus({preventScroll:true})});
   key.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{crustA=b.dataset.ca==='1';drawKey();paint();sync()});
   key.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{catFam=b.dataset.cf==='1';catF=null;drawKey();paint();sync()});
   key.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{catF=catF===b.dataset.c?null:b.dataset.c;catFam=true;drawKey();paint()});
@@ -1902,6 +1907,7 @@ function toHash(){
   if(mode==='year')o.push('year='+YEAR);
   if(mode==='cat'&&level<2&&catFam&&!catF)o.push('families=1');
   if(mode==='crust'&&crustA)o.push('by=atoms');
+  if(mode==='dens'&&densS)o.push('solids=1');
   if(mode==='flame'&&flameAll)o.push('tests=all');
   if(mode==='aq'&&aqAll)o.push('ions=all');
   if(f!=null)o.push('only='+f);
@@ -1940,7 +1946,7 @@ function fromHash(){
     }
   }
   QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
-  crustA=P.by==='atoms';flameAll=P.tests==='all';aqAll=P.ions==='all';
+  crustA=P.by==='atoms';densS=P.solids==='1';flameAll=P.tests==='all';aqAll=P.ions==='all';
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
   shape=['32','janet','short'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
@@ -1949,7 +1955,7 @@ function fromHash(){
 // a reload or the title brings back the starting view at the beginner level; the language stays
 const noHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}};
 function goHome(){
-  mode='cat';sel=0;level=1;AN.fitLevel(1);levelUI();T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;catFam=false;stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
+  mode='cat';sel=0;level=1;AN.fitLevel(1);levelUI();T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;catFam=false;densS=false;stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});
   drawKey();paint();show();panelTop();clearTimeout(syncT);noHash();scrollTo(0,0);
 }
 $('home').addEventListener('click',goHome);

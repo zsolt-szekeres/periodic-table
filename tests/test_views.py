@@ -523,3 +523,20 @@ def test_a_sample_tile_shows_what_the_tiles_of_the_view_show(open_page):
     page = open_page('#view=ie&level=expert&shape=32', width=1300, height=900)
     seen = page.evaluate("getComputedStyle(document.querySelector('#pt .tile[data-z=\"26\"] .v')).display!=='none'")
     assert (page.locator('#smp .lv').count() == 1) == seen
+
+
+def test_the_density_view_can_show_the_solids_alone(open_page):
+    page = open_page('#gold&view=dens&level=core')
+    lit = lambda: set(page.evaluate("[...document.querySelectorAll('#pt .tile:not(.dim)')].map(t=>TEST.E[t.dataset.z-1].s)"))
+    assert {'H', 'Hg', 'Br', 'Fe'} <= lit()
+    page.click('[data-ds="1"]')
+    solid = set(page.evaluate("TEST.E.filter(e=>e.d!=null&&TEST.state(e,298)==='solid').map(e=>e.s)"))
+    assert lit() == solid and not {'H', 'Hg', 'Br'} & solid and f'({len(solid)})' in page.inner_text('[data-ds="1"]')
+    assert 'lithium' in page.inner_text('#key .scale') and page.locator('#key .bar.air').count() == 0
+    page.wait_for_url('**solids=1*')
+    d = page.evaluate("TEST.E.filter(e=>e.d!=null&&TEST.state(e,298)==='solid').map(e=>[e.s,e.d])")
+    assert {s for s, x in d if x < 1} == {'Li', 'Na', 'K'}
+    page = open_page('#gold&view=dens&level=core&solids=1', 'hu')
+    assert page.get_attribute('[data-ds="1"]', 'aria-pressed') == 'true' and 'Csak a szilárdak' in page.inner_text('[data-ds="1"]')
+    page.click('[data-ds="0"]')
+    assert page.locator('#key .bar.air').count() == 1

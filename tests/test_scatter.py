@@ -1,4 +1,8 @@
 """The scatter plot draws exactly the elements it counts."""
+import re
+import zipfile
+from xml.etree import ElementTree
+
 import pytest
 
 DRAWN = '''()=>{const n=document.querySelectorAll('#ana svg g[data-z]').length,t=[...document.querySelectorAll('#ana .note')].map(x=>x.textContent).join(' '),m=t.match(/(\\d+) elements\\)/);
@@ -217,3 +221,43 @@ def test_two_ways_to_the_atomic_volume(open_page, lang, title):
     assert '13' in row(page).locator('xpath=following-sibling::dd[1]').inner_text()
     assert '—' in row(open_page('#radon&view=vol&level=higher', lang)).locator('xpath=following-sibling::dd[1]').inner_text()
     assert row(open_page('#neon&view=vol&level=core', lang)).count() == 0
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_the_plot_can_be_exported(open_page, tmp_path, lang):
+    """The data as csv and xlsx, the picture as svg, png and pdf: every element of the plot, with the numbers shown."""
+    page = open_page('#bromine&view=scat&question=19&level=higher', lang)
+    vals = {s: (v, x) for s, v, x in page.evaluate('TEST.E.filter(e=>e.vol&&e.xvol).map(e=>[e.s,e.vol,e.xvol])')}
+
+    def save(kind):
+        page.click('.xp summary')
+        with page.expect_download() as d:
+            page.click(f'[data-xp={kind}]')
+        assert d.value.suggested_filename == f'elementography-vol-xvol.{kind}'
+        d.value.save_as(tmp_path / f'x.{kind}')
+        return (tmp_path / f'x.{kind}').read_bytes()
+
+    text = save('csv').decode('utf-8-sig')
+    rows = [r.split(';' if lang == 'hu' else ',') for r in text.strip().split('\r\n')]
+    num = (lambda x: float(x.replace(',', '.'))) if lang == 'hu' else float
+    assert {r[1] for r in rows[1:]} == set(vals)
+    assert all(abs(num(r[3]) - vals[r[1]][0]) < 1e-3 and abs(num(r[4]) - vals[r[1]][1]) < 1e-3 for r in rows[1:])
+    save('xlsx')
+    with zipfile.ZipFile(tmp_path / 'x.xlsx') as z:
+        assert z.testzip() is None
+        for n in z.namelist():
+            ElementTree.fromstring(z.read(n))
+        assert len(ElementTree.fromstring(z.read('xl/worksheets/sheet1.xml')).findall('.//{*}row')) == len(vals) + 1
+    svg = save('svg').decode('utf-8')
+    ElementTree.fromstring(svg)
+    assert 'var(' not in svg and 'class=' not in svg and '>Br<' in svg and ('Ugyanakkora' if lang == 'hu' else 'the same atomic volume') in svg
+    png = save('png')
+    assert png[:8] == b'\x89PNG\r\n\x1a\n' and int.from_bytes(png[16:20], 'big') == 3000
+    pdf = save('pdf')
+    assert pdf.startswith(b'%PDF-1.4') and pdf.rstrip().endswith(b'%%EOF')
+    at = int(re.search(rb'startxref\n(\d+)', pdf)[1])
+    assert pdf[at:at + 4] == b'xref'
+    for k, off in enumerate(re.findall(rb'(\d{10}) 00000 n', pdf[at:]), 1):
+        assert pdf[int(off):].startswith(b'%d 0 obj' % k)
+    page.click('.chip[data-cl="1"]')
+    assert len(save('csv').decode('utf-8-sig').strip().split('\r\n')) == 3  # only the two liquids that were picked out
