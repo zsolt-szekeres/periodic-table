@@ -32,7 +32,7 @@ window.TOURS=[
    {
     "h": "#view=look&t=298",
     "en": "The Appearance view shows roughly what the elements look like at room temperature. A dotted tile is a gas. Nobody has ever seen a visible piece of the hatched ones: the heaviest elements have only ever been made a few atoms at a time, far too few to see.[1]",
-    "hu": "A Megjelenés nézet nagyjából azt mutatja, milyenek az elemek szobahőmérsékleten. A pöttyös mező gáz. A sraffozott elemekből még senki sem látott szemmel látható darabot: a legnehezebbekből egyszerre csak néhány atomot állítottak elő, ennyit nem lehet látni.[1]",
+    "hu": "A Megjelenés nézet nagyjából azt mutatja, milyenek az elemek szobahőmérsékleten. A pöttyös mező gáz. A csíkos elemekből még senki sem látott szemmel látható darabot: a legnehezebbekből egyszerre csak néhány atomot állítottak elő, ennyit nem lehet látni.[1]",
     "src": [
      "https://chemistryworld.com/3010921.article"
     ]
@@ -1784,7 +1784,7 @@ window.TOURS=[
    {
     "h": "#sulfur&view=mp&level=core",
     "en": "Sulfur is made of crown-shaped S₈ rings. At room temperature they pack into rhombic crystals; above about 95 °C they rearrange into monoclinic crystals, which melt near 120 °C.[1] Tables usually give about 115 °C for sulfur, the value on the tile. The hatched corner marks the rhombic form, which usually changes before it melts: point at it to read the details.",
-    "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin kristályokká alakulnak, és ezek kb. 120 °C-on olvadnak meg.[1] A táblázatok a kénre általában kb. 115 °C-ot adnak meg, ez áll a csempén. A sraffozott sarok a rombos ként jelöli, amely olvadás előtt általában átalakul: vidd rá az egeret a részletekért.",
+    "hu": "A kén korona alakú S₈-gyűrűkből áll. Szobahőmérsékleten rombos kristályokba rendeződnek, kb. 95 °C fölött monoklin kristályokká alakulnak, és ezek kb. 120 °C-on olvadnak meg.[1] A táblázatok a kénre általában kb. 115 °C-ot adnak meg, ez áll a csempén. A csíkos sarok a rombos ként jelöli, amely olvadás előtt általában átalakul: vidd rá az egeret a részletekért.",
     "src": [
      "https://www.chm.bris.ac.uk/motm/S8/s8h.htm"
     ]

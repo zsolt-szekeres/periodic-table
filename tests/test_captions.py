@@ -1,4 +1,5 @@
 """The caption of every view at every level: it explains the view, and its tour exists, is not above the level and visits the view."""
+from conftest import ROOT
 import re
 
 import pytest
@@ -45,3 +46,27 @@ def test_what_a_value_belongs_to(open_page):
 def test_hafnium_is_no_larger_than_zirconium(open_page):
     r = open_page().evaluate('[TEST.E[39].rad,TEST.E[71].rad]')
     assert r[1] <= r[0]
+
+
+def test_the_units_of_the_crust_view_are_the_ones_explained(open_page):
+    for level, unit, other in (('starter', 'g/t', 'ppm'), ('core', 'ppm', 'g/t')):
+        page = open_page(f'#view=crust&level={level}')
+        note = ' '.join(page.locator('#key .note, #key2 .note').all_inner_texts())
+        tiles = page.inner_text('#pt .tile[data-z="29"]')
+        assert unit in note and unit in tiles and other not in note + tiles
+
+
+def test_the_half_life_of_bismuth_has_a_raised_exponent(open_page):
+    assert '10¹⁹' in open_page('#view=hl&level=core').text_content('#pt .tile[data-z="83"] .v')
+
+
+def test_no_rare_word_for_striped_in_hungarian():
+    assert not [f.name for f in [*ROOT.glob('*.js'), ROOT / 'index.html'] if 'sraffoz' in f.read_text(encoding='utf-8').lower()]
+
+
+def test_the_mark_of_air_is_described_without_a_colour(open_page):
+    for level in ('starter', 'core'):
+        note = open_page(f'#view=dens&level={level}').locator('#key .note, #key2 .note').first.inner_text().lower()
+        assert 'line across the scale marks' in note and 'black' not in note and 'white' not in note
+    text = (ROOT / 'hu.js').read_text(encoding='utf-8')
+    assert 'A fekete vonás' not in text and text.count('A skálát keresztező vonal a') == 2
