@@ -11,7 +11,7 @@ Z,symbol,property,value,unit,status,source,note
 1,H,crustal abundance,1400,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 1,H,electron affinity,72.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 1,H,thermal conductivity,0.1815,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-1,H,year of discovery,1766,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+1,H,year of discovery,1766,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 1,H,standard reduction potential,0,V,,definition,2H⁺ + 2e⁻ → H₂
 1,H,hazard class,fire hazard only,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H220
 2,He,relative atomic mass,4.0026,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -24,7 +24,7 @@ Z,symbol,property,value,unit,status,source,note
 2,He,crustal abundance,0.008,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 2,He,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 2,He,thermal conductivity,0.152,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-2,He,year of discovery,1868,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+2,He,year of discovery,1868,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 3,Li,relative atomic mass,6.94,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 3,Li,electronegativity,0.98,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 3,Li,melting point,453.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -40,7 +40,7 @@ Z,symbol,property,value,unit,status,source,note
 3,Li,crustal abundance,20,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 3,Li,electron affinity,59.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 3,Li,thermal conductivity,84.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-3,Li,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+3,Li,year of discovery,1817,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1818
 3,Li,standard reduction potential,-3.04,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Li⁺ + e⁻ → Li
 3,Li,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H260 H314
 4,Be,relative atomic mass,9.0122,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -58,7 +58,7 @@ Z,symbol,property,value,unit,status,source,note
 4,Be,crustal abundance,2.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 4,Be,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 4,Be,thermal conductivity,200,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-4,Be,year of discovery,1798,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+4,Be,year of discovery,1798,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1797 or 1828
 4,Be,standard reduction potential,-1.85,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Be²⁺ + 2e⁻ → Be
 4,Be,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H301 H350 H372 H319 H335 H315 H317
 5,B,relative atomic mass,10.81,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -75,7 +75,7 @@ Z,symbol,property,value,unit,status,source,note
 5,B,crustal abundance,10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 5,B,electron affinity,27.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 5,B,thermal conductivity,27.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-5,B,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+5,B,year of discovery,1808,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 5,B,standard reduction potential,-0.87,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₃BO₃ + 3H⁺ + 3e⁻ → B + 3H₂O
 6,C,relative atomic mass,12.011,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 6,C,electronegativity,2.55,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -91,7 +91,7 @@ Z,symbol,property,value,unit,status,source,note
 6,C,crustal abundance,200,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 6,C,electron affinity,121.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 6,C,thermal conductivity,134,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","graphite (Acheson), our average over the directions (165 and twice 119)"
-6,C,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+6,C,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 6,C,standard reduction potential,0.21,V,,calculated from standard Gibbs energies of formation,CO₂ + 4H⁺ + 4e⁻ → C + 2H₂O
 7,N,relative atomic mass,14.007,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 7,N,electronegativity,3.04,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -106,7 +106,7 @@ Z,symbol,property,value,unit,status,source,note
 7,N,crustal abundance,19,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 7,N,electron affinity,-6.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",below zero: no stable negative ion; listed without an uncertainty
 7,N,thermal conductivity,0.02598,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-7,N,year of discovery,1772,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+7,N,year of discovery,1772,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 7,N,standard reduction potential,0.96,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O
 8,O,relative atomic mass,15.999,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 8,O,electronegativity,3.44,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -121,7 +121,7 @@ Z,symbol,property,value,unit,status,source,note
 8,O,crustal abundance,461000,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 8,O,electron affinity,141.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 8,O,thermal conductivity,0.02674,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-8,O,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+8,O,year of discovery,1774,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 8,O,standard reduction potential,1.23,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",O₂ + 4H⁺ + 4e⁻ → 2H₂O
 8,O,standard reduction potential,1.78,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O
 8,O,hazard class,fire hazard only,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H270
@@ -138,7 +138,7 @@ Z,symbol,property,value,unit,status,source,note
 9,F,crustal abundance,585,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 9,F,electron affinity,328.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 9,F,thermal conductivity,0.0279,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-9,F,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+9,F,year of discovery,1886,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 9,F,standard reduction potential,2.87,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",F₂ + 2e⁻ → 2F⁻
 9,F,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314 H270
 10,Ne,relative atomic mass,20.180,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -152,7 +152,7 @@ Z,symbol,property,value,unit,status,source,note
 10,Ne,crustal abundance,0.005,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 10,Ne,electron affinity,-116,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 10,Ne,thermal conductivity,0.0493,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-10,Ne,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+10,Ne,year of discovery,1898,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1896
 11,Na,relative atomic mass,22.990,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 11,Na,electronegativity,0.93,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 11,Na,melting point,370.94,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -168,7 +168,7 @@ Z,symbol,property,value,unit,status,source,note
 11,Na,crustal abundance,23600,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 11,Na,electron affinity,52.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 11,Na,thermal conductivity,141,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-11,Na,year of discovery,1807,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+11,Na,year of discovery,1807,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 11,Na,standard reduction potential,-2.71,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Na⁺ + e⁻ → Na
 11,Na,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H260 H314
 12,Mg,relative atomic mass,24.305,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -186,7 +186,7 @@ Z,symbol,property,value,unit,status,source,note
 12,Mg,crustal abundance,23300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 12,Mg,electron affinity,-40,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 12,Mg,thermal conductivity,156,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-12,Mg,year of discovery,1755,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+12,Mg,year of discovery,1755,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",recognised by Black; isolated by Davy in 1808; Jefferson Lab: 1808
 12,Mg,standard reduction potential,-2.37,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Mg²⁺ + 2e⁻ → Mg
 12,Mg,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H228 H261 (powder only)
 13,Al,relative atomic mass,26.982,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -204,7 +204,7 @@ Z,symbol,property,value,unit,status,source,note
 13,Al,crustal abundance,82300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 13,Al,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 13,Al,thermal conductivity,237,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-13,Al,year of discovery,1825,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+13,Al,year of discovery,1825,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 13,Al,standard reduction potential,-1.66,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Al³⁺ + 3e⁻ → Al
 13,Al,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H228 H261 (powder only)
 14,Si,relative atomic mass,28.085,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -221,7 +221,7 @@ Z,symbol,property,value,unit,status,source,note
 14,Si,crustal abundance,282000,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 14,Si,electron affinity,134.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 14,Si,thermal conductivity,148,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-14,Si,year of discovery,1824,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+14,Si,year of discovery,1824,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 14,Si,standard reduction potential,-0.86,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",SiO₂ + 4H⁺ + 4e⁻ → Si + 2H₂O
 15,P,relative atomic mass,30.974,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 15,P,electronegativity,2.19,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -238,7 +238,7 @@ Z,symbol,property,value,unit,status,source,note
 15,P,crustal abundance,1050,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 15,P,electron affinity,72.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 15,P,thermal conductivity,0.235,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",white
-15,P,year of discovery,1669,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+15,P,year of discovery,1669,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 15,P,standard reduction potential,-0.06,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",P + 3H⁺ + 3e⁻ → PH₃
 15,P,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H314 H250
 16,S,relative atomic mass,32.06,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -257,7 +257,7 @@ Z,symbol,property,value,unit,status,source,note
 16,S,crustal abundance,350,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 16,S,electron affinity,200.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 16,S,thermal conductivity,0.269,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","rhombic, polycrystalline"
-16,S,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+16,S,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 16,S,standard reduction potential,0.14,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",S + 2H⁺ + 2e⁻ → H₂S
 16,S,hazard class,harmful or irritating,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H315
 17,Cl,relative atomic mass,35.45,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -273,7 +273,7 @@ Z,symbol,property,value,unit,status,source,note
 17,Cl,crustal abundance,145,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 17,Cl,electron affinity,348.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 17,Cl,thermal conductivity,0.0089,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-17,Cl,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+17,Cl,year of discovery,1774,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 17,Cl,standard reduction potential,1.36,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cl₂ + 2e⁻ → 2Cl⁻
 17,Cl,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H331 H319 H335 H315 H270
 18,Ar,relative atomic mass,39.95,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -287,7 +287,7 @@ Z,symbol,property,value,unit,status,source,note
 18,Ar,crustal abundance,3.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 18,Ar,electron affinity,-96,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 18,Ar,thermal conductivity,0.01772,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-18,Ar,year of discovery,1894,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+18,Ar,year of discovery,1894,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1895
 19,K,relative atomic mass,39.098,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 19,K,electronegativity,0.82,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 19,K,melting point,336.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -303,7 +303,7 @@ Z,symbol,property,value,unit,status,source,note
 19,K,crustal abundance,20900,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 19,K,electron affinity,48.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 19,K,thermal conductivity,102.4,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-19,K,year of discovery,1807,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+19,K,year of discovery,1807,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 19,K,standard reduction potential,-2.93,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",K⁺ + e⁻ → K
 19,K,hazard class,burns the skin,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H260 H314
 20,Ca,relative atomic mass,40.078,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -321,7 +321,7 @@ Z,symbol,property,value,unit,status,source,note
 20,Ca,crustal abundance,41500,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 20,Ca,electron affinity,2.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 20,Ca,thermal conductivity,201,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-20,Ca,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+20,Ca,year of discovery,1808,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 20,Ca,standard reduction potential,-2.87,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ca²⁺ + 2e⁻ → Ca
 20,Ca,hazard class,fire hazard only,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H261
 21,Sc,relative atomic mass,44.956,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -339,7 +339,7 @@ Z,symbol,property,value,unit,status,source,note
 21,Sc,crustal abundance,22,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 21,Sc,electron affinity,17.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 21,Sc,thermal conductivity,15.8,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-21,Sc,year of discovery,1879,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+21,Sc,year of discovery,1879,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 21,Sc,standard reduction potential,-2.08,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sc³⁺ + 3e⁻ → Sc
 22,Ti,relative atomic mass,47.867,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 22,Ti,electronegativity,1.54,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -358,7 +358,7 @@ Z,symbol,property,value,unit,status,source,note
 22,Ti,crustal abundance,5650,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 22,Ti,electron affinity,7.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 22,Ti,thermal conductivity,21.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-22,Ti,year of discovery,1791,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+22,Ti,year of discovery,1791,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 22,Ti,standard reduction potential,-1.63,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ti²⁺ + 2e⁻ → Ti
 23,V,relative atomic mass,50.942,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 23,V,electronegativity,1.63,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -378,7 +378,7 @@ Z,symbol,property,value,unit,status,source,note
 23,V,crustal abundance,120,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 23,V,electron affinity,50.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 23,V,thermal conductivity,30.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-23,V,year of discovery,1801,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+23,V,year of discovery,1801,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 23,V,standard reduction potential,-1.13,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",V²⁺ + 2e⁻ → V
 23,V,standard reduction potential,1.00,V,,"Wikipedia, Standard electrode potential (data page)",VO₂⁺ + 2H⁺ + e⁻ → VO²⁺ + H₂O
 24,Cr,relative atomic mass,51.996,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -400,7 +400,7 @@ Z,symbol,property,value,unit,status,source,note
 24,Cr,crustal abundance,102,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 24,Cr,electron affinity,65.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 24,Cr,thermal conductivity,93.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-24,Cr,year of discovery,1797,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+24,Cr,year of discovery,1797,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 24,Cr,standard reduction potential,-0.74,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cr³⁺ + 3e⁻ → Cr
 24,Cr,standard reduction potential,1.33,V,,"Greenwood & Earnshaw, Chemistry of the Elements, as quoted by Wikipedia data page",Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O
 25,Mn,relative atomic mass,54.938,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -421,7 +421,7 @@ Z,symbol,property,value,unit,status,source,note
 25,Mn,crustal abundance,950,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 25,Mn,electron affinity,-50,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 25,Mn,thermal conductivity,7.82,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-25,Mn,year of discovery,1774,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+25,Mn,year of discovery,1774,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 25,Mn,standard reduction potential,-1.19,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Mn²⁺ + 2e⁻ → Mn
 25,Mn,standard reduction potential,1.51,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O
 26,Fe,relative atomic mass,55.845,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -441,7 +441,7 @@ Z,symbol,property,value,unit,status,source,note
 26,Fe,crustal abundance,56300,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 26,Fe,electron affinity,14.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 26,Fe,thermal conductivity,80.2,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-26,Fe,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+26,Fe,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 26,Fe,standard reduction potential,-0.44,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Fe²⁺ + 2e⁻ → Fe
 26,Fe,standard reduction potential,0.77,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Fe³⁺ + e⁻ → Fe²⁺
 27,Co,relative atomic mass,58.933,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -461,7 +461,7 @@ Z,symbol,property,value,unit,status,source,note
 27,Co,crustal abundance,25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 27,Co,electron affinity,63.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 27,Co,thermal conductivity,100,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-27,Co,year of discovery,1735,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+27,Co,year of discovery,1735,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1739
 27,Co,standard reduction potential,-0.28,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Co²⁺ + 2e⁻ → Co
 27,Co,standard reduction potential,1.92,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Co³⁺ + e⁻ → Co²⁺
 27,Co,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H350 H341 H360 H334 H317
@@ -482,7 +482,7 @@ Z,symbol,property,value,unit,status,source,note
 28,Ni,crustal abundance,84,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 28,Ni,electron affinity,111.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 28,Ni,thermal conductivity,90.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-28,Ni,year of discovery,1751,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+28,Ni,year of discovery,1751,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 28,Ni,standard reduction potential,-0.26,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ni²⁺ + 2e⁻ → Ni
 28,Ni,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H351 H372 H317
 29,Cu,relative atomic mass,63.546,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -502,7 +502,7 @@ Z,symbol,property,value,unit,status,source,note
 29,Cu,crustal abundance,60,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 29,Cu,electron affinity,119.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 29,Cu,thermal conductivity,401,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-29,Cu,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+29,Cu,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 29,Cu,standard reduction potential,0.34,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cu²⁺ + 2e⁻ → Cu
 29,Cu,standard reduction potential,0.52,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cu⁺ + e⁻ → Cu
 30,Zn,relative atomic mass,65.38,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -520,7 +520,7 @@ Z,symbol,property,value,unit,status,source,note
 30,Zn,crustal abundance,70,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 30,Zn,electron affinity,-58,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 30,Zn,thermal conductivity,116,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-30,Zn,year of discovery,1746,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+30,Zn,year of discovery,1746,,,"WebElements, https://webelements.com/zinc/history.html",isolated and described by Marggraf; the metal was in use long before
 30,Zn,standard reduction potential,-0.76,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Zn²⁺ + 2e⁻ → Zn
 30,Zn,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H250 H260 (powder only)
 31,Ga,relative atomic mass,69.723,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -538,7 +538,7 @@ Z,symbol,property,value,unit,status,source,note
 31,Ga,crustal abundance,19,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 31,Ga,electron affinity,29.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 31,Ga,thermal conductivity,48.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","our average over the three axes (40.6, 88.3, 15.9)"
-31,Ga,year of discovery,1875,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+31,Ga,year of discovery,1875,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 31,Ga,standard reduction potential,-0.55,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ga³⁺ + 3e⁻ → Ga
 32,Ge,relative atomic mass,72.630,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 32,Ge,electronegativity,2.01,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -555,7 +555,7 @@ Z,symbol,property,value,unit,status,source,note
 32,Ge,crustal abundance,1.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 32,Ge,electron affinity,118.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 32,Ge,thermal conductivity,59.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-32,Ge,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+32,Ge,year of discovery,1886,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 32,Ge,standard reduction potential,0.24,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ge²⁺ + 2e⁻ → Ge
 33,As,relative atomic mass,74.922,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 33,As,electronegativity,2.18,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -572,7 +572,7 @@ Z,symbol,property,value,unit,status,source,note
 33,As,crustal abundance,1.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 33,As,electron affinity,77.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 33,As,thermal conductivity,50.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",grey
-33,As,year of discovery,1250,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",traditional date
+33,As,year of discovery,1250,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419","traditional date, uncertain"
 33,As,standard reduction potential,0.24,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O
 33,As,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H301 H331
 34,Se,relative atomic mass,78.971,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -591,7 +591,7 @@ Z,symbol,property,value,unit,status,source,note
 34,Se,crustal abundance,0.05,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 34,Se,electron affinity,195.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 34,Se,thermal conductivity,2.37,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","grey, our average over the directions (4.52 and twice 1.30)"
-34,Se,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+34,Se,year of discovery,1817,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 34,Se,standard reduction potential,-0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Se + 2H⁺ + 2e⁻ → H₂Se
 34,Se,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H301 H331 H373
 35,Br,relative atomic mass,79.904,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -608,7 +608,7 @@ Z,symbol,property,value,unit,status,source,note
 35,Br,crustal abundance,2.4,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 35,Br,electron affinity,324.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 35,Br,thermal conductivity,0.122,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-35,Br,year of discovery,1826,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+35,Br,year of discovery,1826,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 35,Br,standard reduction potential,1.07,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Br₂ + 2e⁻ → 2Br⁻
 35,Br,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H314
 36,Kr,relative atomic mass,83.798,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -623,7 +623,7 @@ Z,symbol,property,value,unit,status,source,note
 36,Kr,crustal abundance,0.0001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 36,Kr,electron affinity,-96,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 36,Kr,thermal conductivity,0.00949,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-36,Kr,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+36,Kr,year of discovery,1898,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 37,Rb,relative atomic mass,85.468,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 37,Rb,electronegativity,0.82,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 37,Rb,melting point,312.45,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -639,7 +639,7 @@ Z,symbol,property,value,unit,status,source,note
 37,Rb,crustal abundance,90,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 37,Rb,electron affinity,46.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 37,Rb,thermal conductivity,58.2,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-37,Rb,year of discovery,1861,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+37,Rb,year of discovery,1861,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 37,Rb,standard reduction potential,-2.98,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Rb⁺ + e⁻ → Rb
 37,Rb,hazard class,burns the skin,,own judgement,,
 38,Sr,relative atomic mass,87.62,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -657,7 +657,7 @@ Z,symbol,property,value,unit,status,source,note
 38,Sr,crustal abundance,370,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 38,Sr,electron affinity,5.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 38,Sr,thermal conductivity,35.3,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-38,Sr,year of discovery,1790,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+38,Sr,year of discovery,1790,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 38,Sr,standard reduction potential,-2.90,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sr²⁺ + 2e⁻ → Sr
 38,Sr,hazard class,fire hazard only,,own judgement,,
 39,Y,relative atomic mass,88.906,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -675,7 +675,7 @@ Z,symbol,property,value,unit,status,source,note
 39,Y,crustal abundance,33,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 39,Y,electron affinity,30.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 39,Y,thermal conductivity,17.2,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-39,Y,year of discovery,1794,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+39,Y,year of discovery,1794,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1789
 39,Y,standard reduction potential,-2.37,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Y³⁺ + 3e⁻ → Y
 40,Zr,relative atomic mass,91.222,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 40,Zr,electronegativity,1.33,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -692,7 +692,7 @@ Z,symbol,property,value,unit,status,source,note
 40,Zr,crustal abundance,165,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 40,Zr,electron affinity,41.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 40,Zr,thermal conductivity,22.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-40,Zr,year of discovery,1789,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+40,Zr,year of discovery,1789,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 40,Zr,standard reduction potential,-1.45,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Zr⁴⁺ + 4e⁻ → Zr
 40,Zr,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H250 H260 (powder only)
 41,Nb,relative atomic mass,92.906,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -712,7 +712,7 @@ Z,symbol,property,value,unit,status,source,note
 41,Nb,crustal abundance,20,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 41,Nb,electron affinity,88.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 41,Nb,thermal conductivity,53.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-41,Nb,year of discovery,1801,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+41,Nb,year of discovery,1801,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 41,Nb,standard reduction potential,-1.10,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Nb³⁺ + 3e⁻ → Nb
 42,Mo,relative atomic mass,95.95,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 42,Mo,electronegativity,2.16,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -732,7 +732,7 @@ Z,symbol,property,value,unit,status,source,note
 42,Mo,crustal abundance,1.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 42,Mo,electron affinity,72.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 42,Mo,thermal conductivity,138,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-42,Mo,year of discovery,1778,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+42,Mo,year of discovery,1778,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 42,Mo,standard reduction potential,-0.20,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Mo³⁺ + 3e⁻ → Mo
 43,Tc,relative atomic mass,[97],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 43,Tc,electronegativity,1.9,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",CRC Handbook: 2.10
@@ -750,7 +750,7 @@ Z,symbol,property,value,unit,status,source,note
 43,Tc,atomic volume from the crystal,8.59,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 43,Tc,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 43,Tc,thermal conductivity,50.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-43,Tc,year of discovery,1937,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+43,Tc,year of discovery,1937,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 43,Tc,standard reduction potential,0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tc²⁺ + 2e⁻ → Tc
 43,Tc,hazard class,radioactive,,,no stable isotope,
 44,Ru,relative atomic mass,101.07,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -770,7 +770,7 @@ Z,symbol,property,value,unit,status,source,note
 44,Ru,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 44,Ru,electron affinity,101.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 44,Ru,thermal conductivity,117,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-44,Ru,year of discovery,1844,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+44,Ru,year of discovery,1844,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 44,Ru,standard reduction potential,0.46,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ru²⁺ + 2e⁻ → Ru
 45,Rh,relative atomic mass,102.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 45,Rh,electronegativity,2.28,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -789,7 +789,7 @@ Z,symbol,property,value,unit,status,source,note
 45,Rh,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 45,Rh,electron affinity,110.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 45,Rh,thermal conductivity,150,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-45,Rh,year of discovery,1804,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+45,Rh,year of discovery,1804,,,"Linda Hall Library, https://www.lindahall.org/william-hyde-wollaston/",paper of 1804; found in 1803
 45,Rh,standard reduction potential,0.76,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Rh³⁺ + 3e⁻ → Rh
 46,Pd,relative atomic mass,106.42,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 46,Pd,electronegativity,2.2,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -808,7 +808,7 @@ Z,symbol,property,value,unit,status,source,note
 46,Pd,crustal abundance,0.015,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 46,Pd,electron affinity,54.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 46,Pd,thermal conductivity,71.8,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-46,Pd,year of discovery,1802,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+46,Pd,year of discovery,1802,,,"RSC, Chemistry in its element, https://periodic-table.rsc.org/podcast/46/palladium","isolated in 1802, offered for sale anonymously in 1803, published in 1805"
 46,Pd,standard reduction potential,0.95,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pd²⁺ + 2e⁻ → Pd
 47,Ag,relative atomic mass,107.87,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 47,Ag,electronegativity,1.93,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -827,7 +827,7 @@ Z,symbol,property,value,unit,status,source,note
 47,Ag,crustal abundance,0.075,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 47,Ag,electron affinity,125.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 47,Ag,thermal conductivity,429,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-47,Ag,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+47,Ag,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 47,Ag,standard reduction potential,0.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ag⁺ + e⁻ → Ag
 47,Ag,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H361 H373
 48,Cd,relative atomic mass,112.41,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -845,7 +845,7 @@ Z,symbol,property,value,unit,status,source,note
 48,Cd,crustal abundance,0.15,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 48,Cd,electron affinity,-68,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 48,Cd,thermal conductivity,96.8,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-48,Cd,year of discovery,1817,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+48,Cd,year of discovery,1817,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 48,Cd,standard reduction potential,-0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cd²⁺ + 2e⁻ → Cd
 48,Cd,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H350 H341 H361 H372
 49,In,relative atomic mass,114.82,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -863,7 +863,7 @@ Z,symbol,property,value,unit,status,source,note
 49,In,crustal abundance,0.25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 49,In,electron affinity,37.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 49,In,thermal conductivity,81.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-49,In,year of discovery,1863,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+49,In,year of discovery,1863,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 49,In,standard reduction potential,-0.34,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",In³⁺ + 3e⁻ → In
 50,Sn,relative atomic mass,118.71,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 50,Sn,electronegativity,1.96,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",value for oxidation state +4; 1.80 for +2
@@ -880,7 +880,7 @@ Z,symbol,property,value,unit,status,source,note
 50,Sn,crustal abundance,2.3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 50,Sn,electron affinity,107.3,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 50,Sn,thermal conductivity,66.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",white (β)
-50,Sn,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+50,Sn,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 50,Sn,standard reduction potential,-0.14,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sn²⁺ + 2e⁻ → Sn
 50,Sn,standard reduction potential,0.15,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sn⁴⁺ + 2e⁻ → Sn²⁺
 51,Sb,relative atomic mass,121.76,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -898,7 +898,7 @@ Z,symbol,property,value,unit,status,source,note
 51,Sb,crustal abundance,0.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 51,Sb,electron affinity,101.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 51,Sb,thermal conductivity,24.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-51,Sb,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+51,Sb,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 51,Sb,standard reduction potential,0.15,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sb₂O₃ + 6H⁺ + 6e⁻ → 2Sb + 3H₂O
 51,Sb,hazard class,harmful or irritating,,own judgement,,
 52,Te,relative atomic mass,127.60,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -917,7 +917,7 @@ Z,symbol,property,value,unit,status,source,note
 52,Te,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 52,Te,electron affinity,190.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 52,Te,thermal conductivity,2.43,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",our average over the directions (3.37 and twice 1.96)
-52,Te,year of discovery,1782,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+52,Te,year of discovery,1782,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 52,Te,standard reduction potential,-0.79,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Te + 2H⁺ + 2e⁻ → H₂Te
 52,Te,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H360 H362
 53,I,relative atomic mass,126.90,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -936,7 +936,7 @@ Z,symbol,property,value,unit,status,source,note
 53,I,crustal abundance,0.45,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 53,I,electron affinity,295.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 53,I,thermal conductivity,0.449,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-53,I,year of discovery,1811,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+53,I,year of discovery,1811,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 53,I,standard reduction potential,0.54,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",I₂ + 2e⁻ → 2I⁻
 53,I,hazard class,harmful or irritating,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H312 H332
 54,Xe,relative atomic mass,131.29,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -951,7 +951,7 @@ Z,symbol,property,value,unit,status,source,note
 54,Xe,crustal abundance,0.00003,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 54,Xe,electron affinity,-77,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 54,Xe,thermal conductivity,0.00569,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-54,Xe,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+54,Xe,year of discovery,1898,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 55,Cs,relative atomic mass,132.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 55,Cs,electronegativity,0.79,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 55,Cs,melting point,301.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -967,7 +967,7 @@ Z,symbol,property,value,unit,status,source,note
 55,Cs,crustal abundance,3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 55,Cs,electron affinity,45.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 55,Cs,thermal conductivity,35.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-55,Cs,year of discovery,1860,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+55,Cs,year of discovery,1860,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 55,Cs,standard reduction potential,-3.03,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cs⁺ + e⁻ → Cs
 55,Cs,hazard class,burns the skin,,own judgement,,
 56,Ba,relative atomic mass,137.33,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -985,7 +985,7 @@ Z,symbol,property,value,unit,status,source,note
 56,Ba,crustal abundance,425,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 56,Ba,electron affinity,14.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 56,Ba,thermal conductivity,18.4,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 295 K
-56,Ba,year of discovery,1808,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+56,Ba,year of discovery,1808,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 56,Ba,standard reduction potential,-2.91,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ba²⁺ + 2e⁻ → Ba
 56,Ba,hazard class,harmful or irritating,,own judgement,,
 57,La,relative atomic mass,138.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1003,7 +1003,7 @@ Z,symbol,property,value,unit,status,source,note
 57,La,crustal abundance,39,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 57,La,electron affinity,53.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 57,La,thermal conductivity,13.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-57,La,year of discovery,1839,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+57,La,year of discovery,1839,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 57,La,standard reduction potential,-2.38,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",La³⁺ + 3e⁻ → La
 58,Ce,relative atomic mass,140.12,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 58,Ce,electronegativity,1.12,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1021,7 +1021,7 @@ Z,symbol,property,value,unit,status,source,note
 58,Ce,crustal abundance,66.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 58,Ce,electron affinity,57.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 58,Ce,thermal conductivity,11.4,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-58,Ce,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+58,Ce,year of discovery,1803,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 58,Ce,standard reduction potential,-2.34,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ce³⁺ + 3e⁻ → Ce
 58,Ce,standard reduction potential,1.72,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ce⁴⁺ + e⁻ → Ce³⁺
 59,Pr,relative atomic mass,140.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1040,7 +1040,7 @@ Z,symbol,property,value,unit,status,source,note
 59,Pr,crustal abundance,9.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 59,Pr,electron affinity,10.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 59,Pr,thermal conductivity,12.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-59,Pr,year of discovery,1885,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+59,Pr,year of discovery,1885,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 59,Pr,standard reduction potential,-2.35,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pr³⁺ + 3e⁻ → Pr
 60,Nd,relative atomic mass,144.24,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 60,Nd,electronegativity,1.14,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1057,7 +1057,7 @@ Z,symbol,property,value,unit,status,source,note
 60,Nd,crustal abundance,41.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 60,Nd,electron affinity,9.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 60,Nd,thermal conductivity,16.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-60,Nd,year of discovery,1885,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements","WP: splitting of didymium, 1885, reported with praseodymium"
+60,Nd,year of discovery,1885,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",split from didymium together with praseodymium
 60,Nd,standard reduction potential,-2.32,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Nd³⁺ + 3e⁻ → Nd
 61,Pm,relative atomic mass,[145],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 61,Pm,electronegativity,1.13,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1072,7 +1072,7 @@ Z,symbol,property,value,unit,status,source,note
 61,Pm,atomic volume from the crystal,20.24,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 61,Pm,electron affinity,12.5,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 61,Pm,thermal conductivity,17.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-61,Pm,year of discovery,1945,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+61,Pm,year of discovery,1945,,,"RSC, https://periodic-table.rsc.org/element/61/promethium",Holden: 1947; Jefferson Lab: 1944
 61,Pm,standard reduction potential,-2.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pm³⁺ + 3e⁻ → Pm
 61,Pm,hazard class,radioactive,,,no stable isotope,
 62,Sm,relative atomic mass,150.36,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1090,7 +1090,7 @@ Z,symbol,property,value,unit,status,source,note
 62,Sm,crustal abundance,7.05,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 62,Sm,electron affinity,15.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 62,Sm,thermal conductivity,13.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-62,Sm,year of discovery,1879,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+62,Sm,year of discovery,1879,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1853
 62,Sm,standard reduction potential,-2.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Sm³⁺ + 3e⁻ → Sm
 63,Eu,relative atomic mass,151.96,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 63,Eu,electronegativity,1.2,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1108,7 +1108,7 @@ Z,symbol,property,value,unit,status,source,note
 63,Eu,crustal abundance,2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 63,Eu,electron affinity,11.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 63,Eu,thermal conductivity,13.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-63,Eu,year of discovery,1901,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+63,Eu,year of discovery,1901,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419","identified in 1896, separated in 1901; Jefferson Lab: 1896"
 63,Eu,standard reduction potential,-1.99,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Eu³⁺ + 3e⁻ → Eu
 63,Eu,standard reduction potential,-0.36,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Eu³⁺ + e⁻ → Eu²⁺
 63,Eu,hazard class,fire hazard only,,own judgement,,
@@ -1127,7 +1127,7 @@ Z,symbol,property,value,unit,status,source,note
 64,Gd,crustal abundance,6.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 64,Gd,electron affinity,20.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 64,Gd,thermal conductivity,10.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-64,Gd,year of discovery,1880,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+64,Gd,year of discovery,1880,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1886
 64,Gd,standard reduction potential,-2.28,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Gd³⁺ + 3e⁻ → Gd
 65,Tb,relative atomic mass,158.93,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 65,Tb,electronegativity,1.1,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1145,7 +1145,7 @@ Z,symbol,property,value,unit,status,source,note
 65,Tb,crustal abundance,1.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 65,Tb,electron affinity,12.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 65,Tb,thermal conductivity,11.1,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-65,Tb,year of discovery,1843,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+65,Tb,year of discovery,1843,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 65,Tb,standard reduction potential,-2.28,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tb³⁺ + 3e⁻ → Tb
 66,Dy,relative atomic mass,162.50,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 66,Dy,electronegativity,1.22,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1163,7 +1163,7 @@ Z,symbol,property,value,unit,status,source,note
 66,Dy,crustal abundance,5.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 66,Dy,electron affinity,1.5,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 66,Dy,thermal conductivity,10.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-66,Dy,year of discovery,1886,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+66,Dy,year of discovery,1886,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 66,Dy,standard reduction potential,-2.29,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Dy³⁺ + 3e⁻ → Dy
 67,Ho,relative atomic mass,164.93,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 67,Ho,electronegativity,1.23,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1180,7 +1180,7 @@ Z,symbol,property,value,unit,status,source,note
 67,Ho,crustal abundance,1.3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 67,Ho,electron affinity,32.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 67,Ho,thermal conductivity,16.2,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-67,Ho,year of discovery,1878,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+67,Ho,year of discovery,1878,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1879
 67,Ho,standard reduction potential,-2.33,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ho³⁺ + 3e⁻ → Ho
 68,Er,relative atomic mass,167.26,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 68,Er,electronegativity,1.24,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1197,7 +1197,7 @@ Z,symbol,property,value,unit,status,source,note
 68,Er,crustal abundance,3.5,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 68,Er,electron affinity,30.1,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 68,Er,thermal conductivity,14.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-68,Er,year of discovery,1843,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+68,Er,year of discovery,1843,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 68,Er,standard reduction potential,-2.33,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Er³⁺ + 3e⁻ → Er
 69,Tm,relative atomic mass,168.93,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 69,Tm,electronegativity,1.25,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1215,7 +1215,7 @@ Z,symbol,property,value,unit,status,source,note
 69,Tm,crustal abundance,0.52,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 69,Tm,electron affinity,99,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 69,Tm,thermal conductivity,16.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-69,Tm,year of discovery,1879,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+69,Tm,year of discovery,1879,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 69,Tm,standard reduction potential,-2.32,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tm³⁺ + 3e⁻ → Tm
 70,Yb,relative atomic mass,173.05,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 70,Yb,electronegativity,1.1,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1233,7 +1233,7 @@ Z,symbol,property,value,unit,status,source,note
 70,Yb,crustal abundance,3.2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 70,Yb,electron affinity,-1.9,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 70,Yb,thermal conductivity,34.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",CRC: 38.5
-70,Yb,year of discovery,1878,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+70,Yb,year of discovery,1878,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 70,Yb,standard reduction potential,-2.19,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Yb³⁺ + 3e⁻ → Yb
 71,Lu,relative atomic mass,174.97,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 71,Lu,electronegativity,1.27,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1250,7 +1250,7 @@ Z,symbol,property,value,unit,status,source,note
 71,Lu,crustal abundance,0.8,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 71,Lu,electron affinity,23.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 71,Lu,thermal conductivity,16.4,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-71,Lu,year of discovery,1907,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+71,Lu,year of discovery,1907,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 71,Lu,standard reduction potential,-2.28,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Lu³⁺ + 3e⁻ → Lu
 72,Hf,relative atomic mass,178.49,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 72,Hf,electronegativity,1.3,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1267,7 +1267,7 @@ Z,symbol,property,value,unit,status,source,note
 72,Hf,crustal abundance,3,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 72,Hf,electron affinity,17.2,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 72,Hf,thermal conductivity,23.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-72,Hf,year of discovery,1923,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+72,Hf,year of discovery,1923,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 72,Hf,standard reduction potential,-1.55,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Hf⁴⁺ + 4e⁻ → Hf
 73,Ta,relative atomic mass,180.95,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 73,Ta,electronegativity,1.5,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1286,7 +1286,7 @@ Z,symbol,property,value,unit,status,source,note
 73,Ta,crustal abundance,2,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 73,Ta,electron affinity,31.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 73,Ta,thermal conductivity,57.5,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-73,Ta,year of discovery,1802,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+73,Ta,year of discovery,1802,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 73,Ta,standard reduction potential,-0.75,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ta₂O₅ + 10H⁺ + 10e⁻ → 2Ta + 5H₂O
 74,W,relative atomic mass,183.84,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 74,W,electronegativity,2.36,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1305,7 +1305,7 @@ Z,symbol,property,value,unit,status,source,note
 74,W,crustal abundance,1.25,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 74,W,electron affinity,78.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 74,W,thermal conductivity,174,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-74,W,year of discovery,1783,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+74,W,year of discovery,1783,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 74,W,standard reduction potential,-0.12,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",WO₂ + 4H⁺ + 4e⁻ → W + 2H₂O
 75,Re,relative atomic mass,186.21,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 75,Re,electronegativity,1.9,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1325,7 +1325,7 @@ Z,symbol,property,value,unit,status,source,note
 75,Re,crustal abundance,0.0007,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 75,Re,electron affinity,5.8,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 75,Re,thermal conductivity,47.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-75,Re,year of discovery,1925,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+75,Re,year of discovery,1925,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 75,Re,standard reduction potential,0.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Re³⁺ + 3e⁻ → Re
 76,Os,relative atomic mass,190.23,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 76,Os,electronegativity,2.2,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1345,7 +1345,7 @@ Z,symbol,property,value,unit,status,source,note
 76,Os,crustal abundance,0.0015,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 76,Os,electron affinity,104.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 76,Os,thermal conductivity,87.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-76,Os,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+76,Os,year of discovery,1803,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 76,Os,standard reduction potential,0.84,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",OsO₄ + 8H⁺ + 8e⁻ → Os + 4H₂O
 76,Os,hazard class,poisonous,,own judgement,,
 77,Ir,relative atomic mass,192.22,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1365,7 +1365,7 @@ Z,symbol,property,value,unit,status,source,note
 77,Ir,crustal abundance,0.001,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 77,Ir,electron affinity,150.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 77,Ir,thermal conductivity,147,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-77,Ir,year of discovery,1803,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+77,Ir,year of discovery,1803,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 77,Ir,standard reduction potential,1.16,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ir³⁺ + 3e⁻ → Ir
 78,Pt,relative atomic mass,195.08,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 78,Pt,electronegativity,2.28,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1384,7 +1384,7 @@ Z,symbol,property,value,unit,status,source,note
 78,Pt,crustal abundance,0.005,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 78,Pt,electron affinity,205.0,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 78,Pt,thermal conductivity,71.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-78,Pt,year of discovery,1735,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+78,Pt,year of discovery,1735,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 78,Pt,standard reduction potential,1.18,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pt²⁺ + 2e⁻ → Pt
 79,Au,relative atomic mass,196.97,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 79,Au,electronegativity,2.54,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1403,7 +1403,7 @@ Z,symbol,property,value,unit,status,source,note
 79,Au,crustal abundance,0.004,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 79,Au,electron affinity,222.7,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 79,Au,thermal conductivity,317,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-79,Au,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+79,Au,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 79,Au,standard reduction potential,1.50,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Au³⁺ + 3e⁻ → Au
 79,Au,standard reduction potential,1.69,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Au⁺ + e⁻ → Au
 80,Hg,relative atomic mass,200.59,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1422,7 +1422,7 @@ Z,symbol,property,value,unit,status,source,note
 80,Hg,crustal abundance,0.085,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 80,Hg,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 80,Hg,thermal conductivity,8.34,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-80,Hg,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+80,Hg,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 80,Hg,standard reduction potential,0.85,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Hg²⁺ + 2e⁻ → Hg
 80,Hg,standard reduction potential,0.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Hg₂²⁺ + 2e⁻ → 2Hg
 80,Hg,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H360 H372
@@ -1442,7 +1442,7 @@ Z,symbol,property,value,unit,status,source,note
 81,Tl,crustal abundance,0.85,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 81,Tl,electron affinity,30.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 81,Tl,thermal conductivity,46.1,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-81,Tl,year of discovery,1861,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+81,Tl,year of discovery,1861,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 81,Tl,standard reduction potential,-0.34,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tl⁺ + e⁻ → Tl
 81,Tl,standard reduction potential,1.25,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tl³⁺ + 2e⁻ → Tl⁺
 81,Tl,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H373
@@ -1462,7 +1462,7 @@ Z,symbol,property,value,unit,status,source,note
 82,Pb,crustal abundance,14,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 82,Pb,electron affinity,34.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 82,Pb,thermal conductivity,35.3,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-82,Pb,year of discovery,0,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",known since ancient times
+82,Pb,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
 82,Pb,standard reduction potential,-0.13,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pb²⁺ + 2e⁻ → Pb
 82,Pb,standard reduction potential,1.69,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O
 82,Pb,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H360 H362
@@ -1482,7 +1482,7 @@ Z,symbol,property,value,unit,status,source,note
 83,Bi,crustal abundance,0.0085,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 83,Bi,electron affinity,90.9,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 83,Bi,thermal conductivity,7.86,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-83,Bi,year of discovery,1753,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+83,Bi,year of discovery,1753,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 83,Bi,standard reduction potential,0.31,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Bi³⁺ + 3e⁻ → Bi
 84,Po,relative atomic mass,[209],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 84,Po,electronegativity,2,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1499,7 +1499,7 @@ Z,symbol,property,value,unit,status,source,note
 84,Po,crustal abundance,2e-10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 84,Po,electron affinity,136,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 84,Po,thermal conductivity,20,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-84,Po,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+84,Po,year of discovery,1898,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 84,Po,standard reduction potential,0.76,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Po⁴⁺ + 4e⁻ → Po
 84,Po,hazard class,radioactive,,,no stable isotope,
 85,At,relative atomic mass,[210],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1510,7 +1510,7 @@ Z,symbol,property,value,unit,status,source,note
 85,At,covalent radius,150,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
 85,At,crustal abundance,3e-20,mg/kg,estimate,NOT CONFIRMED in a primary source,
 85,At,electron affinity,233.1,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-85,At,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+85,At,year of discovery,1940,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 85,At,hazard class,radioactive,,,no stable isotope,
 86,Rn,relative atomic mass,[222],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 86,Rn,electronegativity,2.2,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1522,7 +1522,7 @@ Z,symbol,property,value,unit,status,source,note
 86,Rn,crustal abundance,4e-13,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 86,Rn,electron affinity,-68,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 86,Rn,thermal conductivity,0.00364,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","at 300 K, gas at 1 atm"
-86,Rn,year of discovery,1899,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+86,Rn,year of discovery,1899,,,"Thornton & Burdette, Recalling radon's recognition, https://typeset.io/pdf/recalling-radon-s-recognition-lb9vvs0ooc.pdf","thorium emanation, Rutherford and Owens; many lists give Dorn, 1900"
 86,Rn,hazard class,radioactive,,,no stable isotope,
 87,Fr,relative atomic mass,[223],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 87,Fr,electronegativity,0.79,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1533,7 +1533,7 @@ Z,symbol,property,value,unit,status,source,note
 87,Fr,ionic radius +1,180,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 87,Fr,crustal abundance,1e-18,mg/kg,estimate,NOT CONFIRMED in a primary source,
 87,Fr,electron affinity,46.9,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-87,Fr,year of discovery,1939,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+87,Fr,year of discovery,1939,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 87,Fr,standard reduction potential,-2.9,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Fr⁺ + e⁻ → Fr
 87,Fr,hazard class,radioactive,,,no stable isotope,
 88,Ra,relative atomic mass,[226],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1549,7 +1549,7 @@ Z,symbol,property,value,unit,status,source,note
 88,Ra,crustal abundance,9e-07,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 88,Ra,electron affinity,9.6,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 88,Ra,thermal conductivity,18.6,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 293 K
-88,Ra,year of discovery,1898,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+88,Ra,year of discovery,1898,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 88,Ra,standard reduction potential,-2.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ra²⁺ + 2e⁻ → Ra
 88,Ra,hazard class,radioactive,,,no stable isotope,
 89,Ac,relative atomic mass,[227],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1567,7 +1567,7 @@ Z,symbol,property,value,unit,status,source,note
 89,Ac,crustal abundance,5.5e-10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 89,Ac,electron affinity,33.8,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 89,Ac,thermal conductivity,12,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-89,Ac,year of discovery,1899,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+89,Ac,year of discovery,1899,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 89,Ac,standard reduction potential,-2.20,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ac³⁺ + 3e⁻ → Ac
 89,Ac,hazard class,radioactive,,,no stable isotope,
 90,Th,relative atomic mass,232.04,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1585,7 +1585,7 @@ Z,symbol,property,value,unit,status,source,note
 90,Th,crustal abundance,9.6,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 90,Th,electron affinity,58.6,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 90,Th,thermal conductivity,54.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-90,Th,year of discovery,1829,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+90,Th,year of discovery,1829,,,"WebElements, https://winter.group.shef.ac.uk/webelements/thorium/history.html","found in 1828, published in 1829"
 90,Th,standard reduction potential,-1.90,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Th⁴⁺ + 4e⁻ → Th
 90,Th,hazard class,radioactive,,,no stable isotope,
 91,Pa,relative atomic mass,231.04,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
@@ -1605,7 +1605,7 @@ Z,symbol,property,value,unit,status,source,note
 91,Pa,crustal abundance,0.0000014,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 91,Pa,electron affinity,53,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 91,Pa,thermal conductivity,47,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-91,Pa,year of discovery,1913,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+91,Pa,year of discovery,1913,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 91,Pa,hazard class,radioactive,,,no stable isotope,
 92,U,relative atomic mass,238.03,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 92,U,electronegativity,1.38,Pauling,,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
@@ -1625,7 +1625,7 @@ Z,symbol,property,value,unit,status,source,note
 92,U,crustal abundance,2.7,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 92,U,electron affinity,30.4,kJ/mol,,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 92,U,thermal conductivity,27.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-92,U,year of discovery,1789,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+92,U,year of discovery,1789,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 92,U,standard reduction potential,-1.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",U³⁺ + 3e⁻ → U
 92,U,hazard class,radioactive,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H373
 93,Np,relative atomic mass,[237],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1648,7 +1648,7 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,crustal abundance,3e-12,mg/kg,estimate,NOT CONFIRMED in a primary source,
 93,Np,electron affinity,46,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 93,Np,thermal conductivity,6.3,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-93,Np,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+93,Np,year of discovery,1940,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 93,Np,standard reduction potential,-1.86,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Np³⁺ + 3e⁻ → Np
 93,Np,hazard class,radioactive,,,no stable isotope,
 94,Pu,relative atomic mass,[244],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1669,7 +1669,7 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,crustal abundance,3e-11,mg/kg,estimate,NOT CONFIRMED in a primary source,
 94,Pu,electron affinity,-48,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 94,Pu,thermal conductivity,6.74,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-94,Pu,year of discovery,1940,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+94,Pu,year of discovery,1940,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1941
 94,Pu,standard reduction potential,-2.03,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pu³⁺ + 3e⁻ → Pu
 94,Pu,hazard class,radioactive,,,no stable isotope,
 95,Am,relative atomic mass,[243],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1687,7 +1687,7 @@ Z,symbol,property,value,unit,status,source,note
 95,Am,atomic volume from the crystal,17.63,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 95,Am,electron affinity,10,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 95,Am,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-95,Am,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+95,Am,year of discovery,1944,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 95,Am,standard reduction potential,-2.05,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Am³⁺ + 3e⁻ → Am
 95,Am,hazard class,radioactive,,,no stable isotope,
 96,Cm,relative atomic mass,[247],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1705,7 +1705,7 @@ Z,symbol,property,value,unit,status,source,note
 96,Cm,atomic volume from the crystal,18.06,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 96,Cm,electron affinity,27,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 96,Cm,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-96,Cm,year of discovery,1944,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+96,Cm,year of discovery,1944,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 96,Cm,standard reduction potential,-2.04,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cm³⁺ + 3e⁻ → Cm
 96,Cm,hazard class,radioactive,,,no stable isotope,
 97,Bk,relative atomic mass,[247],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
@@ -1716,7 +1716,7 @@ Z,symbol,property,value,unit,status,source,note
 97,Bk,first ionisation energy,598,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 97,Bk,electron affinity,-165,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 97,Bk,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-97,Bk,year of discovery,1949,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+97,Bk,year of discovery,1949,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 97,Bk,hazard class,radioactive,,,no stable isotope,
 97,Bk,metallic radius,170,pm,calculated,half the nearest-neighbour distance in lattice.js,
 97,Bk,ionic radius +3,96,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
@@ -1732,7 +1732,7 @@ Z,symbol,property,value,unit,status,source,note
 98,Cf,first ionisation energy,606.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 98,Cf,electron affinity,-97,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
 98,Cf,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
-98,Cf,year of discovery,1950,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+98,Cf,year of discovery,1950,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 98,Cf,hazard class,radioactive,,,no stable isotope,
 98,Cf,metallic radius,169,pm,calculated,half the nearest-neighbour distance in lattice.js,
 98,Cf,ionic radius +3,95,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
@@ -1746,7 +1746,7 @@ Z,symbol,property,value,unit,status,source,note
 99,Es,density,8.84,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 99,Es,first ionisation energy,614.46,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 99,Es,electron affinity,-29,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-99,Es,year of discovery,1952,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+99,Es,year of discovery,1952,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 99,Es,hazard class,radioactive,,,no stable isotope,
 99,Es,van der Waals radius,270,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
 99,Es,atomic volume,28.51,cm3/mol,calculated,relative atomic mass / density,
@@ -1756,59 +1756,59 @@ Z,symbol,property,value,unit,status,source,note
 100,Fm,melting point,1800.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 100,Fm,first ionisation energy,627.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 100,Fm,electron affinity,34,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-100,Fm,year of discovery,1953,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+100,Fm,year of discovery,1952,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",made in the test of 1 November 1952
 101,Md,relative atomic mass,[258],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 101,Md,electronegativity,1.3,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 101,Md,melting point,1100.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 101,Md,first ionisation energy,634.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 101,Md,electron affinity,94,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-101,Md,year of discovery,1955,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+101,Md,year of discovery,1955,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1958
 102,No,relative atomic mass,[259],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 102,No,electronegativity,1.3,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 102,No,melting point,1100.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 102,No,first ionisation energy,639.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 102,No,electron affinity,-223,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-102,No,year of discovery,1965,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+102,No,year of discovery,1965,,,"IUPAC/IUPAP Transfermium Working Group 1993, https://joomla.iupac.org/publications/pac/1993/pdf/6508x1757.pdf","Dubna papers submitted in 1965, published in 1966; earlier claims judged unconvincing"
 102,No,ionic radius +2,110,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 103,Lr,relative atomic mass,[266],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 103,Lr,electronegativity,1.3,Pauling,estimate,"Pauling scale as listed by WebElements and Wikipedia, https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page); mostly after Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5",
 103,Lr,melting point,1900.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 103,Lr,first ionisation energy,478.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 103,Lr,electron affinity,-30,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-103,Lr,year of discovery,1961,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+103,Lr,year of discovery,1961,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1971
 104,Rf,relative atomic mass,[267],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-104,Rf,year of discovery,1969,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+104,Rf,year of discovery,1969,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 105,Db,relative atomic mass,[268],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-105,Db,year of discovery,1970,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+105,Db,year of discovery,1970,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 106,Sg,relative atomic mass,[269],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-106,Sg,year of discovery,1974,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+106,Sg,year of discovery,1974,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 107,Bh,relative atomic mass,[270],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-107,Bh,year of discovery,1981,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+107,Bh,year of discovery,1981,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1976
 108,Hs,relative atomic mass,[271],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-108,Hs,year of discovery,1984,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+108,Hs,year of discovery,1984,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 109,Mt,relative atomic mass,[276],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-109,Mt,year of discovery,1982,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+109,Mt,year of discovery,1982,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 110,Ds,relative atomic mass,[282],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-110,Ds,year of discovery,1994,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+110,Ds,year of discovery,1994,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 111,Rg,relative atomic mass,[282],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 111,Rg,electron affinity,151,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-111,Rg,year of discovery,1994,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+111,Rg,year of discovery,1994,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 112,Cn,relative atomic mass,[286],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-112,Cn,year of discovery,1996,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+112,Cn,year of discovery,1996,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 113,Nh,relative atomic mass,[286],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 113,Nh,electron affinity,67,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-113,Nh,year of discovery,2004,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+113,Nh,year of discovery,2004,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 114,Fl,relative atomic mass,[291],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
-114,Fl,year of discovery,1999,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+114,Fl,year of discovery,1998,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html","first synthesis in December 1998, https://flerovlab.jinr.ru/?p=819"
 115,Mc,relative atomic mass,[290],,,"NUBASE2020, https://doi.org/10.1088/1674-1137/abddae, via mendeleev 1.4.0","mass number of the longest-lived isotope; CIAAW lists only Mc-286, with 80(60) s, but its measured half-life is about 20 ms (Oganessian et al. 2022, https://doi.org/10.1103/PhysRevC.106.064306)"
 115,Mc,electron affinity,35,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-115,Mc,year of discovery,2003,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+115,Mc,year of discovery,2003,,,"Lawrence Livermore National Laboratory, https://www.eurekalert.org/news-releases/684370","experiment of July and August 2003, published in 2004"
 116,Lv,relative atomic mass,[293],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 116,Lv,electron affinity,75,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-116,Lv,year of discovery,2000,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+116,Lv,year of discovery,2000,,,"JINR Dubna, https://flerovlab.jinr.ru/?p=3002",first atom on 19 July 2000
 117,Ts,relative atomic mass,[294],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 117,Ts,electron affinity,166,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-117,Ts,year of discovery,2010,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+117,Ts,year of discovery,2010,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 118,Og,relative atomic mass,[295],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 118,Og,electron affinity,8,kJ/mol,calculated or estimated,"Ning & Lu 2022, https://doi.org/10.1063/5.0080243, and Wikipedia data page",
-118,Og,year of discovery,2002,,,"Discovery or first isolation: mendeleev 1.4.0 and Wikipedia, https://en.wikipedia.org/wiki/Discovery_of_chemical_elements",
+118,Og,year of discovery,2002,,,"Physics Today 2006, https://physicstoday.aip.org/news/element-118-is-discovered","first atom in 2002, published in 2006"
