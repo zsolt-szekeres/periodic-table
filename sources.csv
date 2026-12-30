@@ -71,7 +71,7 @@ Z,symbol,property,value,unit,status,source,note
 4,Be,electron affinity,<0,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",no stable negative ion
 4,Be,thermal conductivity,200,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 4,Be,year of discovery,1798,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1797 or 1828
-4,Be,standard reduction potential,-1.85,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Be²⁺ + 2e⁻ → Be
+4,Be,standard reduction potential,-1.97,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Be²⁺ + 2e⁻ → Be
 4,Be,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H330 H301 H350 H372 H319 H335 H315 H317
 4,Be,electronegativity (Allred-Rochow),1.47,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 4,Be,electronegativity (Allen),1.576,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -274,7 +274,7 @@ Z,symbol,property,value,unit,status,source,note
 14,Si,electron affinity,134.1,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 14,Si,thermal conductivity,148,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 14,Si,year of discovery,1824,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-14,Si,standard reduction potential,-0.86,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",SiO₂ + 4H⁺ + 4e⁻ → Si + 2H₂O
+14,Si,standard reduction potential,-0.99,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",SiO₂ + 4H⁺ + 4e⁻ → Si + 2H₂O
 14,Si,electronegativity (Allred-Rochow),1.74,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 14,Si,electronegativity (Allen),1.916,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 14,Si,electronegativity (Rahm-Zeng-Hoffmann),10.8,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -295,7 +295,7 @@ Z,symbol,property,value,unit,status,source,note
 15,P,electron affinity,72.0,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 15,P,thermal conductivity,0.235,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",white
 15,P,year of discovery,1669,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-15,P,standard reduction potential,-0.06,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",P + 3H⁺ + 3e⁻ → PH₃
+15,P,standard reduction potential,-0.05,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",P (white) + 3H⁺ + 3e⁻ → PH₃
 15,P,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H314 H250
 15,P,electronegativity (Allred-Rochow),2.06,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 15,P,electronegativity (Allen),2.253,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -443,7 +443,7 @@ Z,symbol,property,value,unit,status,source,note
 22,Ti,electron affinity,7.3,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 22,Ti,thermal conductivity,21.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 22,Ti,year of discovery,1791,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-22,Ti,standard reduction potential,-1.63,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ti²⁺ + 2e⁻ → Ti
+22,Ti,standard reduction potential,-1.63,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Ti²⁺ + 2e⁻ → Ti
 22,Ti,electronegativity (Allred-Rochow),1.32,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 22,Ti,electronegativity (Allen),1.38,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 22,Ti,electronegativity (Rahm-Zeng-Hoffmann),8.4,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -467,8 +467,8 @@ Z,symbol,property,value,unit,status,source,note
 23,V,electron affinity,50.9,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 23,V,thermal conductivity,30.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 23,V,year of discovery,1801,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-23,V,standard reduction potential,-1.13,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",V²⁺ + 2e⁻ → V
-23,V,standard reduction potential,1.00,V,,"Wikipedia, Standard electrode potential (data page)",VO₂⁺ + 2H⁺ + e⁻ → VO²⁺ + H₂O
+23,V,standard reduction potential,-1.13,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",V²⁺ + 2e⁻ → V
+23,V,standard reduction potential,1.00,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",VO₂⁺ + 2H⁺ + e⁻ → VO²⁺ + H₂O
 23,V,electronegativity (Allred-Rochow),1.45,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 23,V,electronegativity (Allen),1.53,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 23,V,electronegativity (Rahm-Zeng-Hoffmann),9.7,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -494,7 +494,7 @@ Z,symbol,property,value,unit,status,source,note
 24,Cr,thermal conductivity,93.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 24,Cr,year of discovery,1797,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 24,Cr,standard reduction potential,-0.74,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Cr³⁺ + 3e⁻ → Cr
-24,Cr,standard reduction potential,1.33,V,,"Greenwood & Earnshaw, Chemistry of the Elements, as quoted by Wikipedia data page",Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O
+24,Cr,standard reduction potential,1.36,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O
 24,Cr,electronegativity (Allred-Rochow),1.56,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 24,Cr,electronegativity (Allen),1.65,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 24,Cr,electronegativity (Rahm-Zeng-Hoffmann),8.0,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -680,7 +680,7 @@ Z,symbol,property,value,unit,status,source,note
 32,Ge,electron affinity,118.9,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 32,Ge,thermal conductivity,59.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 32,Ge,year of discovery,1886,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-32,Ge,standard reduction potential,0.24,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ge²⁺ + 2e⁻ → Ge
+32,Ge,standard reduction potential,0.24,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Ge²⁺ + 2e⁻ → Ge
 32,Ge,electronegativity (Allred-Rochow),2.02,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 32,Ge,electronegativity (Allen),1.994,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 32,Ge,electronegativity (Rahm-Zeng-Hoffmann),11.1,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -701,7 +701,7 @@ Z,symbol,property,value,unit,status,source,note
 33,As,electron affinity,77.6,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 33,As,thermal conductivity,50.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",grey
 33,As,year of discovery,1250,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419","traditional date, uncertain"
-33,As,standard reduction potential,0.24,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O
+33,As,standard reduction potential,0.25,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",H₃AsO₃ + 3H⁺ + 3e⁻ → As + 3H₂O
 33,As,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H301 H331
 33,As,electronegativity (Allred-Rochow),2.20,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 33,As,electronegativity (Allen),2.211,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -724,7 +724,7 @@ Z,symbol,property,value,unit,status,source,note
 34,Se,electron affinity,195.0,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 34,Se,thermal conductivity,2.37,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100","grey, our average over the directions (4.52 and twice 1.30)"
 34,Se,year of discovery,1817,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-34,Se,standard reduction potential,-0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Se + 2H⁺ + 2e⁻ → H₂Se
+34,Se,standard reduction potential,-0.11,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Se + 2H⁺ + 2e⁻ → H₂Se
 34,Se,hazard class,poisonous,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H301 H331 H373
 34,Se,electronegativity (Allred-Rochow),2.48,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 34,Se,electronegativity (Allen),2.424,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -873,7 +873,7 @@ Z,symbol,property,value,unit,status,source,note
 41,Nb,electron affinity,88.5,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 41,Nb,thermal conductivity,53.7,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 41,Nb,year of discovery,1801,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-41,Nb,standard reduction potential,-1.10,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Nb³⁺ + 3e⁻ → Nb
+41,Nb,standard reduction potential,-0.60,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Nb₂O₅ + 10H⁺ + 10e⁻ → 2Nb + 5H₂O
 41,Nb,electronegativity (Allred-Rochow),1.23,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 41,Nb,electronegativity (Allen),1.41,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 41,Nb,electronegativity (Rahm-Zeng-Hoffmann),7.0,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -897,7 +897,7 @@ Z,symbol,property,value,unit,status,source,note
 42,Mo,electron affinity,72.1,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 42,Mo,thermal conductivity,138,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 42,Mo,year of discovery,1778,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-42,Mo,standard reduction potential,-0.20,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Mo³⁺ + 3e⁻ → Mo
+42,Mo,standard reduction potential,-0.20,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Mo³⁺ + 3e⁻ → Mo
 42,Mo,electronegativity (Allred-Rochow),1.30,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 42,Mo,electronegativity (Allen),1.47,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 42,Mo,electronegativity (Rahm-Zeng-Hoffmann),8.3,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -919,7 +919,7 @@ Z,symbol,property,value,unit,status,source,note
 43,Tc,electron affinity,61.4,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 43,Tc,thermal conductivity,50.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 43,Tc,year of discovery,1937,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-43,Tc,standard reduction potential,0.40,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Tc²⁺ + 2e⁻ → Tc
+43,Tc,standard reduction potential,0.27,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",TcO₂ + 4H⁺ + 4e⁻ → Tc + 2H₂O
 43,Tc,hazard class,radioactive,,,no stable isotope,
 43,Tc,electronegativity (Allred-Rochow),1.36,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 43,Tc,electronegativity (Allen),1.51,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -943,7 +943,7 @@ Z,symbol,property,value,unit,status,source,note
 44,Ru,electron affinity,100.9,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 44,Ru,thermal conductivity,117,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 44,Ru,year of discovery,1844,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-44,Ru,standard reduction potential,0.46,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ru²⁺ + 2e⁻ → Ru
+44,Ru,standard reduction potential,0.46,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Ru²⁺ + 2e⁻ → Ru
 44,Ru,electronegativity (Allred-Rochow),1.42,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 44,Ru,electronegativity (Allen),1.54,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 44,Ru,electronegativity (Rahm-Zeng-Hoffmann),8.4,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1122,7 +1122,7 @@ Z,symbol,property,value,unit,status,source,note
 52,Te,electron affinity,190.2,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 52,Te,thermal conductivity,2.43,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",our average over the directions (3.37 and twice 1.96)
 52,Te,year of discovery,1782,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-52,Te,standard reduction potential,-0.79,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Te + 2H⁺ + 2e⁻ → H₂Te
+52,Te,standard reduction potential,-0.46,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Te + 2H⁺ + 2e⁻ → H₂Te
 52,Te,hazard class,harmful in the long run,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H360 H362
 52,Te,electronegativity (Allred-Rochow),2.01,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 52,Te,electronegativity (Allen),2.158,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -1309,7 +1309,7 @@ Z,symbol,property,value,unit,status,source,note
 61,Pm,electron affinity,14.9,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 61,Pm,thermal conductivity,17.9,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 61,Pm,year of discovery,1945,,,"RSC, https://periodic-table.rsc.org/element/61/promethium",Holden: 1947; Jefferson Lab: 1944
-61,Pm,standard reduction potential,-2.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pm³⁺ + 3e⁻ → Pm
+61,Pm,standard reduction potential,-2.30,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Pm³⁺ + 3e⁻ → Pm
 61,Pm,hazard class,radioactive,,,no stable isotope,
 61,Pm,electronegativity (Allred-Rochow),1.07,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 61,Pm,electronegativity (Rahm-Zeng-Hoffmann),7.4,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1608,7 +1608,7 @@ Z,symbol,property,value,unit,status,source,note
 75,Re,electron affinity,5.8,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 75,Re,thermal conductivity,47.9,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 75,Re,year of discovery,1925,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-75,Re,standard reduction potential,0.30,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Re³⁺ + 3e⁻ → Re
+75,Re,standard reduction potential,0.30,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Re³⁺ + 3e⁻ → Re
 75,Re,electronegativity (Allred-Rochow),1.46,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 75,Re,electronegativity (Allen),1.60,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 75,Re,electronegativity (Rahm-Zeng-Hoffmann),9.1,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1656,7 +1656,7 @@ Z,symbol,property,value,unit,status,source,note
 77,Ir,electron affinity,150.9,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 77,Ir,thermal conductivity,147,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 77,Ir,year of discovery,1803,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-77,Ir,standard reduction potential,1.16,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ir³⁺ + 3e⁻ → Ir
+77,Ir,standard reduction potential,1.16,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Ir³⁺ + 3e⁻ → Ir
 77,Ir,electronegativity (Allred-Rochow),1.55,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 77,Ir,electronegativity (Allen),1.68,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 77,Ir,electronegativity (Rahm-Zeng-Hoffmann),10.8,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1702,7 +1702,7 @@ Z,symbol,property,value,unit,status,source,note
 79,Au,electron affinity,222.7,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 79,Au,thermal conductivity,317,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 79,Au,year of discovery,0,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",known since ancient times
-79,Au,standard reduction potential,1.50,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Au³⁺ + 3e⁻ → Au
+79,Au,standard reduction potential,1.50,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Au³⁺ + 3e⁻ → Au
 79,Au,standard reduction potential,1.69,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Au⁺ + e⁻ → Au
 79,Au,electronegativity (Allred-Rochow),1.42,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 79,Au,electronegativity (Allen),1.92,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
@@ -1864,7 +1864,7 @@ Z,symbol,property,value,unit,status,source,note
 87,Fr,crustal abundance,1e-18,mg/kg,estimate,NOT CONFIRMED in a primary source,
 87,Fr,electron affinity,47.4,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 87,Fr,year of discovery,1939,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-87,Fr,standard reduction potential,-2.9,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Fr⁺ + e⁻ → Fr
+87,Fr,standard reduction potential,-2.9,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Fr⁺ + e⁻ → Fr
 87,Fr,hazard class,radioactive,,,no stable isotope,
 87,Fr,electronegativity (Allred-Rochow),0.86,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 87,Fr,electronegativity (Rahm-Zeng-Hoffmann),4.1,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1883,7 +1883,7 @@ Z,symbol,property,value,unit,status,source,note
 88,Ra,electron affinity,16.4,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",not marked as calculated in the figure; we know of no measurement
 88,Ra,thermal conductivity,18.6,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 293 K
 88,Ra,year of discovery,1898,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-88,Ra,standard reduction potential,-2.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ra²⁺ + 2e⁻ → Ra
+88,Ra,standard reduction potential,-2.80,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Ra²⁺ + 2e⁻ → Ra
 88,Ra,hazard class,radioactive,,,no stable isotope,
 88,Ra,electronegativity (Allred-Rochow),0.97,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 88,Ra,electronegativity (Rahm-Zeng-Hoffmann),5.3,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1904,7 +1904,7 @@ Z,symbol,property,value,unit,status,source,note
 89,Ac,electron affinity,47.4,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 89,Ac,thermal conductivity,12,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 89,Ac,year of discovery,1899,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-89,Ac,standard reduction potential,-2.20,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ac³⁺ + 3e⁻ → Ac
+89,Ac,standard reduction potential,-2.20,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Ac³⁺ + 3e⁻ → Ac
 89,Ac,hazard class,radioactive,,,no stable isotope,
 89,Ac,electronegativity (Allred-Rochow),1.00,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 89,Ac,electronegativity (Rahm-Zeng-Hoffmann),5.8,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1925,7 +1925,7 @@ Z,symbol,property,value,unit,status,source,note
 90,Th,electron affinity,58.6,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 90,Th,thermal conductivity,54.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 90,Th,year of discovery,1829,,,"WebElements, https://winter.group.shef.ac.uk/webelements/thorium/history.html","found in 1828, published in 1829"
-90,Th,standard reduction potential,-1.90,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Th⁴⁺ + 4e⁻ → Th
+90,Th,standard reduction potential,-1.83,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Th⁴⁺ + 4e⁻ → Th
 90,Th,hazard class,radioactive,,,no stable isotope,
 90,Th,electronegativity (Allred-Rochow),1.11,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 90,Th,electronegativity (Rahm-Zeng-Hoffmann),6.4,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1971,7 +1971,7 @@ Z,symbol,property,value,unit,status,source,note
 92,U,electron affinity,30.4,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 92,U,thermal conductivity,27.6,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 92,U,year of discovery,1789,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-92,U,standard reduction potential,-1.80,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",U³⁺ + 3e⁻ → U
+92,U,standard reduction potential,-1.64,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",U³⁺ + 3e⁻ → U
 92,U,hazard class,radioactive,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H300 H330 H373
 92,U,electronegativity (Allred-Rochow),1.22,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 92,U,electronegativity (Rahm-Zeng-Hoffmann),7.5,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -1997,7 +1997,7 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,electron affinity,30.2,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 93,Np,thermal conductivity,6.3,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 93,Np,year of discovery,1940,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
-93,Np,standard reduction potential,-1.86,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Np³⁺ + 3e⁻ → Np
+93,Np,standard reduction potential,-1.77,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Np³⁺ + 3e⁻ → Np
 93,Np,hazard class,radioactive,,,no stable isotope,
 93,Np,electronegativity (Allred-Rochow),1.22,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 93,Np,electronegativity (Rahm-Zeng-Hoffmann),8.2,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -2021,7 +2021,7 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,electron affinity,8.2,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 94,Pu,thermal conductivity,6.74,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 94,Pu,year of discovery,1940,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1941
-94,Pu,standard reduction potential,-2.03,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Pu³⁺ + 3e⁻ → Pu
+94,Pu,standard reduction potential,-1.98,V,,"Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1",Pu³⁺ + 3e⁻ → Pu
 94,Pu,hazard class,radioactive,,,no stable isotope,
 94,Pu,electronegativity (Allred-Rochow),1.22,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 94,Pu,electronegativity (Rahm-Zeng-Hoffmann),7.3,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",

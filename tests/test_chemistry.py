@@ -122,6 +122,16 @@ def test_frost_diagram_at_advanced_level(open_page):
     assert page.locator('#info .frost').count() == 0
 
 
+def test_redox_estimates_and_ferrate(open_page):
+    page = open_page('#germanium&view=redox&level=advanced')
+    assert 'estimate' in page.locator('#info .redox .ev').inner_text()
+    page = open_page('#selenium&view=redox&level=advanced')
+    assert page.locator('#info .redox .ev').inner_text().strip() == '−0.11 V'
+    page = open_page('#iron&view=ox&level=expert')
+    f = page.locator('#info .frost')
+    assert f.locator('circle[style]').count() == 1 and 'estimate' in f.inner_text()  # ferrate: a hollow dot
+
+
 def test_review5_ion_fixes(open_page):
     page = open_page('#nickel&view=spin&level=intermediate&charge=1')
     page.wait_for_selector('#qim')

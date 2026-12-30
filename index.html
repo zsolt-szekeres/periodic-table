@@ -416,10 +416,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=61c270bc"></script>
+<script src="data.js?v=559c24db"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=b1e19cb2"></script>
-<script src="about.js?v=e9a9af89"></script>
+<script src="hu.js?v=6f2b6444"></script>
+<script src="about.js?v=258a5488"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -446,7 +446,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="tourfigs.js?v=ed2ab9ee"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
-<script src="analysis.js?v=fc9259f1"></script>
+<script src="analysis.js?v=f8d54bd6"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -1156,8 +1156,8 @@ function econFig(e){
 }
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
 // values that are estimates, besides everything from fermium on
-const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
-const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0],en:[enV,0,e=>enEst(e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>densS&&!solidE(e)?null:e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
+const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,redox:/^(Ti|Ge|Mo|Ru|Pm|Re|Ir|Au|Fr|Ra|Ac)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
+const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0,0,e=>estV('redox',e)],en:[enV,0,e=>enEst(e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>densS&&!solidE(e)?null:e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
  crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const tLabel=(v,k,log)=>mode==='year'?String(v):log&&(v<.01||v>=1e4)?pow10(k):dec(+v.toPrecision(3)).replace('-','−');
@@ -1371,7 +1371,7 @@ function redox(e){
     return`<section><h3>${tr('Redox')}</h3><p class="note">${tr('No standard reduction potential listed: {0}.',why)}</p></section>`;
   }
   const head=`<section class="full redox"><h3>${tr('Redox')} <small>${tr('standard reduction potential')}</small></h3>
-  <p class="ev">${sgn(e.E0)} V</p><p class="cpl">${e.couple}</p>`;
+  <p class="ev">${sgn(e.E0)} V${estV('redox',e)?` <small>${tr('estimate')}</small>`:''}</p><p class="cpl">${e.couple}</p>`;
   if(pair===e.z||E[pair-1].E0==null)pair=e.z===29?30:29;
   const p=E[pair-1],[cat,an]=e.E0>=p.E0?[e,p]:[p,e],v=cat.E0-an.E0;
   const opts=E.filter(x=>x.E0!=null&&x.z!==e.z).sort((a,b)=>a.E0-b.E0).map(x=>`<option value="${x.z}"${x.z===pair?' selected':''}>${x.name} (${sgn(x.E0)} V)</option>`).join('');
@@ -1411,18 +1411,19 @@ function alloFig(e){
   return`<h3>${tr('Allotropes')}</h3><div id="allo">${A.map(([n,f],i)=>`<button id="al${i}" data-a="${i}" aria-pressed="${al===i}"><img src="${esc(f)}" alt="">${tr(n)}</button>`).join('')}</div>`;
 }
 // Frost diagrams, acidic solution: volt-equivalent N·E° of each oxidation state against the element (per atom),
-// built from the standard potentials of Wikipedia's data page (Mn²⁺/Mn −1.185, MnO₂/Mn²⁺ 1.224, MnO₄⁻/Mn²⁺ 1.51; Cr²⁺/Cr −0.9, Cr³⁺/Cr −0.74, Cr₂O₇²⁻/Cr³⁺ 1.33;
-// Cu⁺/Cu 0.52, Cu²⁺/Cu 0.337; Fe²⁺/Fe −0.44, Fe³⁺/Fe²⁺ 0.771, FeO₄²⁻/Fe³⁺ 2.2; N₂/NH₄⁺ 0.27, N₂/N₂H₅⁺ −0.23, N₂O/N₂ 1.77, NO/N₂O 1.59, HNO₂/NO 0.996, N₂O₄/HNO₂ 1.07, NO₃⁻/N₂O₄ 0.803)
-const FROST={Mn:[[0,0,'Mn'],[2,-2.37,'Mn^2+'],[4,0.08,'MnO2'],[7,5.18,'MnO4^-']],Cr:[[0,0,'Cr'],[2,-1.8,'Cr^2+'],[3,-2.22,'Cr^3+'],[6,1.77,'Cr2O7^2-']],
- Cu:[[0,0,'Cu'],[1,0.52,'Cu^+'],[2,0.67,'Cu^2+']],Fe:[[0,0,'Fe'],[2,-0.88,'Fe^2+'],[3,-0.11,'Fe^3+'],[6,6.49,'FeO4^2-']],
- N:[[-3,-0.81,'NH4^+'],[-2,0.46,'N2H5^+'],[0,0,'N2'],[1,1.77,'N2O'],[2,3.36,'NO'],[3,4.36,'HNO2'],[4,5.43,'N2O4'],[5,6.23,'NO3^-']]};
-const FROSTN={Mn:'Mn²⁺ sits lowest. The steep line up to MnO₄⁻ means permanganate is readily reduced: a strong oxidising agent.',Cr:'Cr³⁺ sits lowest. The steep line up to dichromate makes it an oxidising agent; Cr²⁺, above Cr³⁺, is easily oxidised.',Cu:'Cu⁺ lies above the line from Cu to Cu²⁺, so in water it disproportionates: 2 Cu⁺ → Cu + Cu²⁺.',Fe:'Fe²⁺ sits lowest; the very steep line up to ferrate, FeO₄²⁻, makes it one of the strongest oxidising agents.',N:'NH₄⁺ and N₂ sit low; the oxygen-containing forms lie higher on steep lines, so nitric acid and its relatives are oxidising agents. N₂, held together by a triple bond, reacts only slowly.'};
+// built from the standard potentials at pH 0 in Bratsch 1989, J. Phys. Chem. Ref. Data 18, 1 (Mn²⁺/Mn −1.182, MnO₂/Mn²⁺ 1.230, MnO₄⁻/Mn²⁺ 1.507; Cr²⁺/Cr −0.89, Cr³⁺/Cr −0.74, Cr₂O₇²⁻/Cr³⁺ 1.36;
+// Cu⁺/Cu 0.518, Cu²⁺/Cu 0.339; Fe²⁺/Fe −0.44, Fe³⁺/Fe²⁺ 0.771, HFeO₄⁻/Fe³⁺ 2.07, his estimate; against N₂: NH₄⁺ 0.274, N₂H₅⁺ −0.214, N₂O 1.769, NO 1.678, HNO₂ 1.447, NO₃⁻ 1.244; N₂O₄/HNO₂ 1.083)
+// a fourth item, 1: an estimate, drawn as a hollow dot
+const FROST={Mn:[[0,0,'Mn'],[2,-2.36,'Mn^2+'],[4,0.10,'MnO2'],[7,5.17,'MnO4^-']],Cr:[[0,0,'Cr'],[2,-1.78,'Cr^2+'],[3,-2.22,'Cr^3+'],[6,1.86,'Cr2O7^2-']],
+ Cu:[[0,0,'Cu'],[1,0.52,'Cu^+'],[2,0.68,'Cu^2+']],Fe:[[0,0,'Fe'],[2,-0.88,'Fe^2+'],[3,-0.11,'Fe^3+'],[6,6.10,'HFeO4^-',1]],
+ N:[[-3,-0.82,'NH4^+'],[-2,0.43,'N2H5^+'],[0,0,'N2'],[1,1.77,'N2O'],[2,3.36,'NO'],[3,4.34,'HNO2'],[4,5.42,'N2O4'],[5,6.22,'NO3^-']]};
+const FROSTN={Mn:'Mn²⁺ sits lowest. The steep line up to MnO₄⁻ means permanganate is readily reduced: a strong oxidising agent.',Cr:'Cr³⁺ sits lowest. The steep line up to dichromate makes it an oxidising agent; Cr²⁺, above Cr³⁺, is easily oxidised.',Cu:'Cu⁺ lies above the line from Cu to Cu²⁺, so in water it disproportionates: 2 Cu⁺ → Cu + Cu²⁺.',Fe:'Fe²⁺ sits lowest; the very steep line up to ferrate, HFeO₄⁻ in acid, makes it one of the strongest oxidising agents. The hollow point of ferrate is an estimate.',N:'NH₄⁺ and N₂ sit low; the oxygen-containing forms lie higher on steep lines, so nitric acid and its relatives are oxidising agents. N₂, held together by a triple bond, reacts only slowly.'};
 const chemU=f=>f.replace(/([A-Za-z)\]])(\d+)/g,(m,a,n)=>a+[...n].map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')).replace(/\^(\d*)([+-])/g,(m,n,q)=>[...n].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')+(q==='-'?'⁻':'⁺'));
 function frostFig(e){
   const D=FROST[e.s];if(!D||level<4)return'';
   const W=300,H=180,l=38,r=12,t=12,b=30,xs=D.map(d=>d[0]),ys=D.map(d=>d[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,...ys)-.5,y1=Math.max(...ys)+.6,X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>H-b-(v-y0)/(y1-y0)*(H-t-b);
   const tick=[];for(let v=Math.ceil(y0);v<=y1;v+=y1-y0>5?2:1)tick.push(v);
-  return`<div class="frost"><h4>${tr('Frost diagram')}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Frost diagram of {0}',e.name)}: ${D.map(d=>`${oxs(d[0])} ${dec(d[1].toFixed(2))} V`).join(', ')}">${tick.map(v=>`<path d="M${l} ${Y(v).toFixed(1)}H${W-r}" class="fg"/><text x="${l-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}${xs.map(v=>`<text x="${X(v).toFixed(1)}" y="${H-b+13}" text-anchor="middle">${oxs(v)}</text>`).join('')}<path d="${D.map((d,i)=>(i?'L':'M')+X(d[0]).toFixed(1)+' '+Y(d[1]).toFixed(1)).join('')}" class="fl"/>${D.map(d=>`<circle cx="${X(d[0]).toFixed(1)}" cy="${Y(d[1]).toFixed(1)}" r="3.5"/><text x="${X(d[0]).toFixed(1)}" y="${(Y(d[1])-7).toFixed(1)}" text-anchor="middle" class="fs">${chemU(d[2])}</text>`).join('')}${D.slice(1,-1).map((d,i)=>{const p=D[i],n=D[i+2],yl=p[1]+(n[1]-p[1])*(d[0]-p[0])/(n[0]-p[0]);return d[1]>yl+.05?`<path d="M${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}L${X(n[0]).toFixed(1)} ${Y(n[1]).toFixed(1)}" class="fd"/>`:''}).join('')}<text x="${(l+W-r)/2}" y="${H-2}" text-anchor="middle">${tr('oxidation state')}</text><text x="10" y="${(t+H-b)/2}" transform="rotate(-90 10 ${(t+H-b)/2})" text-anchor="middle">N·E°, V</text></svg><p class="note">${tr('Standard conditions in acidic water. The slope of the line between two points is the reduction potential of that couple: a steep positive slope means the higher state is readily reduced, by a partner of lower potential. A point above the line joining its neighbours tends to break up into them. Low points are thermodynamically favoured, though reactions can be slow.')} ${tr(FROSTN[e.s])}</p></div>`;
+  return`<div class="frost"><h4>${tr('Frost diagram')}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Frost diagram of {0}',e.name)}: ${D.map(d=>`${oxs(d[0])} ${dec(d[1].toFixed(2))} V`).join(', ')}">${tick.map(v=>`<path d="M${l} ${Y(v).toFixed(1)}H${W-r}" class="fg"/><text x="${l-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}${xs.map(v=>`<text x="${X(v).toFixed(1)}" y="${H-b+13}" text-anchor="middle">${oxs(v)}</text>`).join('')}<path d="${D.map((d,i)=>(i?'L':'M')+X(d[0]).toFixed(1)+' '+Y(d[1]).toFixed(1)).join('')}" class="fl"/>${D.map(d=>`<circle cx="${X(d[0]).toFixed(1)}" cy="${Y(d[1]).toFixed(1)}" r="3.5"${d[3]?' style="fill:var(--panel);stroke:currentColor;stroke-width:1.5"':''}/><text x="${X(d[0]).toFixed(1)}" y="${(Y(d[1])-7).toFixed(1)}" text-anchor="middle" class="fs">${chemU(d[2])}</text>`).join('')}${D.slice(1,-1).map((d,i)=>{const p=D[i],n=D[i+2],yl=p[1]+(n[1]-p[1])*(d[0]-p[0])/(n[0]-p[0]);return d[1]>yl+.05?`<path d="M${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}L${X(n[0]).toFixed(1)} ${Y(n[1]).toFixed(1)}" class="fd"/>`:''}).join('')}<text x="${(l+W-r)/2}" y="${H-2}" text-anchor="middle">${tr('oxidation state')}</text><text x="10" y="${(t+H-b)/2}" transform="rotate(-90 10 ${(t+H-b)/2})" text-anchor="middle">N·E°, V</text></svg><p class="note">${tr('Standard conditions in acidic water. The slope of the line between two points is the reduction potential of that couple: a steep positive slope means the higher state is readily reduced, by a partner of lower potential. A point above the line joining its neighbours tends to break up into them. Low points are thermodynamically favoured, though reactions can be slow.')} ${tr(FROSTN[e.s])}</p></div>`;
 }
 function oxFig(e){
   const none=!e.oxC.length&&!e.oxA.length;

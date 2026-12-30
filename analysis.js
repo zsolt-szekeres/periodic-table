@@ -20,7 +20,7 @@ const PR={
  ie:['Ionisation energy','kJ/mol',e=>e.ie],
  ea:['Electron affinity, negatives as 0','kJ/mol',e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],
  eta:['Chemical hardness','eV',e=>A.eta(e),0,e=>e.eaEst,['ie','ea']],
- redox:['Redox potential','V',e=>e.E0],
+ redox:['Redox potential','V',e=>e.E0,0,e=>A.est('redox',e)],
  rad:['Covalent radius','pm',e=>e.rad],
  met:['Metallic radius','pm',e=>e.met],
  ion:['Ionic radius','pm',e=>e.ion],
