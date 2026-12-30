@@ -416,10 +416,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=559c24db"></script>
+<script src="data.js?v=613bc8d8"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=6f2b6444"></script>
-<script src="about.js?v=258a5488"></script>
+<script src="hu.js?v=ec04e8a4"></script>
+<script src="about.js?v=7ad01bf0"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -1542,7 +1542,7 @@ function formsTable(e){
 // the same for specific heat, conductivity and magnetism
 const FORM2={
  cp:{C:'graphite; diamond is 0.509',P:'white; red is 0.684',S:'rhombic; monoclinic is 0.724',Sn:'white (β); grey is 0.217'},
- cond:{C:'graphite, varies with grade; diamond is an insulator',P:'white; black phosphorus is a semiconductor',As:'grey; yellow arsenic, made of As₄ molecules like white phosphorus, does not conduct',Se:'grey, depends strongly on purity; glassy selenium is an insulator in the dark but conducts in light, which made it the drum of early photocopiers',Sn:'white (β), measured at 0 °C; grey tin is a semiconductor'},
+ cond:{C:'graphite, varies with grade; diamond is an insulator',P:'white; black phosphorus is a semiconductor',As:'grey; yellow arsenic, made of As₄ molecules like white phosphorus, does not conduct',Se:'grey, depends strongly on purity; glassy selenium is an insulator in the dark but conducts in light, which made it the drum of early photocopiers',Sn:'white (β); grey tin is a semiconductor'},
  mag:{O:'O₂; liquid oxygen visibly sticks to a magnet. Solid α-oxygen at ordinary pressure, long-range order:',Ce:'for β-cerium; α-cerium stays paramagnetic',Ho:'below about 20 K the moments form a cone with a net moment, above it a helix',Er:'below about 20 K a net moment; other ordered patterns up to about 85 K',Tm:'below about 32 K ferrimagnetic: opposing moments do not quite cancel',Sm:'order appears at some sites in the crystal near 106 K and at the rest near 14 K',Sn:'white (β); grey tin is diamagnetic'}};
 const small=t=>t?`<small>${t}</small>`:'';
 // how each form of an element conducts, for the tooltip
@@ -1552,8 +1552,8 @@ const CONDF={C:[['graphite','conducts; much better along the layers than across 
   S:[['rhombic and monoclinic sulfur','insulators']],
   As:[['grey arsenic','conducts like a metal'],['yellow arsenic','insulator: made of As₄ molecules, like white phosphorus']],
   Se:[['grey selenium','semiconductor, depends strongly on purity; conducts better in light'],['red selenium','hardly conducts'],['glassy selenium','insulator in the dark but conducts in light: the drum of early photocopiers']],
-  Sn:[['white tin (β)','metal; the value is measured at 0 °C'],['grey tin (α)','semiconductor with an almost zero band gap']]};
-const condN=e=>CONDF[e.s]?small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho))+' ('+tr(CONDF[e.s][0][0])+')':'',...CONDF[e.s].map(([n,w])=>`${tr(n)}: ${tr(w)}`)].filter(Boolean).join('<br>')):small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='*'?tr('measured at 0 °C'):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
+  Sn:[['white tin (β)','metal'],['grey tin (α)','semiconductor with an almost zero band gap']]};
+const condN=e=>CONDF[e.s]?small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho))+' ('+tr(CONDF[e.s][0][0])+')':'',...CONDF[e.s].map(([n,w])=>`${tr(n)}: ${tr(w)}`)].filter(Boolean).join('<br>')):small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho)):e.rhoF==='s'?tr('depends strongly on purity'):'',FORM2.cond[e.s]?tr(FORM2.cond[e.s]):e.rhoF==='~'?tr('estimate'):''].filter(Boolean).join('; '));
 const magN=e=>{const s=MAGS[e.s],f=FORM2.mag[e.s],kc=t=>`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`,L=s?s.map(([t,k],i)=>{const n={F:'ferromagnetic',A:'antiferromagnetic',I:'ferrimagnetic'}[k];return i?tr(n+' from {0} to {1}',kc(s[i-1][0]),kc(t)):tr(n+' below about {0}',kc(t))}).join(', ')+', '+tr('paramagnetic above'):'';return small([f&&tr(f),L].filter(Boolean).join(f&&f.endsWith(':')?' ':'; '))};
 // conditions a density belongs to
 const densAt=e=>e.d<.02?dec('0 °C, 1 atm'):'20–25 °C, 1 atm';

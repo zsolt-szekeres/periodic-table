@@ -44,8 +44,9 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Data: the boiling point of GeCl₄ (sources give 83–87 °C), the chromium oxides, the densities of C₆₀ and glassy carbon, the sentences on gallium and on what a transition element is.
 - Data: the electron affinity of thulium (two measurements, 0.032 and 1.029 eV; the page follows the review of 2023 with the smaller one) and the boiling point of americium (2284 K instead of 2880 K).
 - Data: redox potentials of 13 elements that follow Bratsch 1989 against the CRC Handbook (Be, Si, P, V, Nb, Tc, Se, Te, Th, U, Np, Pu, dichromate); niobium and technetium now show the oxide couple, because Bratsch only estimates Nb³⁺ and calls Tc²⁺ a doubtful species.
+- Data: the electrical resistivity of 21 metals follows Kittel at 295 K (before: mixed tables, some at 0 °C); niobium and uranium there are lower than the CRC values at 0 °C, technetium is uncertain, radium is an extrapolation (±80%).
 - Tours: electrolysis step 4, the NO₂ step of the rates tour and its step 6, the σ/π order in the molecular orbital tour, the reason given for Hund's rule, the "2" of t₂g, Δ against the pairing energy, the energy steps of MgO, the iron–pH figure, the numbers of the Nernst tour, the conflicting sources on the colour of copper.
-- Wikipedia is still a source of these data (see `about.js` and `sources.csv`): some densities (S, As, Se), oxidation states, heat capacity, resistivity, Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view, thermal conductivity.
+- Wikipedia is still a source of these data (see `about.js` and `sources.csv`): some densities (S, As, Se), oxidation states, Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view.
 
 ## Style of the texts
 

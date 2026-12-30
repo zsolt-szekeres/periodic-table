@@ -11,7 +11,7 @@ FIELD = {
     'electronegativity (Rahm-Zeng-Hoffmann)': 'enRA', 'electronegativity (Tantardini-Oganov)': 'enTO', 'melting point': 'mp', 'boiling point': 'bp', 'density': 'd',
     'first ionisation energy': 'ie', 'covalent radius': 'rad', 'metallic radius': 'met', 'van der Waals radius': 'vdw',
     'atomic volume': 'vol', 'atomic volume from the crystal': 'xvol', 'crustal abundance': 'crust', 'electron affinity': 'eaT', 'year of discovery': 'yr',
-    'standard reduction potential': 'E0',
+    'standard reduction potential': 'E0', 'specific heat': 'cp', 'electrical resistivity': 'rho',
 }
 
 
