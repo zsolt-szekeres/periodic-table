@@ -130,6 +130,9 @@ def test_redox_estimates_and_ferrate(open_page):
     page = open_page('#iron&view=ox&level=expert')
     f = page.locator('#info .frost')
     assert f.locator('circle[style]').count() == 1 and 'estimate' in f.inner_text()  # ferrate: a hollow dot
+    for el in ('iron', 'manganese', 'chromium', 'copper', 'nitrogen'):  # no label runs off the figure
+        page = open_page(f'#{el}&view=ox&level=expert')
+        assert page.evaluate("(()=>{const s=document.querySelector('#info .frost svg'),b=s.getBoundingClientRect();return [...s.querySelectorAll('.fs')].every(t=>{const r=t.getBoundingClientRect();return r.left>=b.left-.5&&r.right<=b.right+.5&&r.top>=b.top-.5})})()"), el
 
 
 def test_review5_ion_fixes(open_page):
