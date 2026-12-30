@@ -202,8 +202,9 @@ def test_flame_tiers_and_emitters(open_page):
     assert 'ions of the salt' not in page.text_content('main')
     page = open_page('#view=flame&level=core')
     assert v(49) == 'indigo blue' and v(81) == 'pure green' and v(82) == ''
-    assert 'neutral atoms' in page.text_content('main')
+    assert 'atoms and small molecules' in page.text_content('main') and 'neutral atoms' not in page.text_content('main')
     page = open_page('#view=flame&level=higher')
+    assert 'neutral atoms' in page.text_content('main')
     page.check('#flAll')
     page.wait_for_timeout(400)
     assert v(82) == 'pale green' and 'tests=all' in page.url

@@ -34,6 +34,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 - What an element is like at 25 °C, one sentence per form (panel and box of the Appearance view): `room.js`, both languages.
 - Element data: `data.js`; every number's source: `sources.csv`; the About text with all sources: `about.js` (English and Hungarian). When data or a method changes, update the source note there too.
 - Four levels: Starter, Core, Advanced, Expert, in Hungarian Alap, Közép, Haladó, Profi (`level=starter|core|higher|expert` in links; the older `beginner`, `intermediate`, `advanced` and `university` still open 1, 3, 4 and 4). Keep each level's text at its level.
+- Captions: every view explains itself at every level (`byLv`, `pre`/`post` in `H`: definition first, more from the Advanced level on), says what its value belongs to (`LENS`: atom, substance, nucleus, reaction) and names the tour that fits it best (`TOURV`, one id per level). A new view needs all three; `tests/test_captions.py` checks them.
 - The sample tile beside the legend (`drawSmp` in `index.html`) is copied from a real tile, so it shows what the tiles of the view show; a view whose third line is not the property named in the menu gets its label in `smpLabel`.
 - Mark estimates as estimates (hatching, "?", hollow dots) and say which source a value comes from.
 
