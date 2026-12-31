@@ -1876,3 +1876,22 @@ def test_the_tour_on_avogadros_number(open_page):
             page.click(f'[data-fk="{k}"]')
             seen.add(label())
         assert len(seen) == 2
+
+
+def test_the_progress_can_be_cleared_with_a_tour_chosen(open_page):
+    """The button stands under the map on every screen, also when the map was opened from a tour; the first tap only asks."""
+    for w, h in ((1440, 950), (1180, 820), (820, 1180), (390, 844)):
+        page = open_page('', 'en', w, h)
+        page.evaluate("localStorage.setItem('pt-tours','[\"read\",\"atom\"]')")
+        page.reload()
+        page.evaluate('tourGo(2,TOURS[2].steps.length)')
+        page.click('#tourMap')
+        page.wait_for_selector('#tmR')
+        b = page.locator('#tmR').bounding_box()
+        assert b['y'] >= 0 and b['y'] + b['height'] <= h and b['x'] + b['width'] <= w
+        page.locator('.tkn').first.click()
+        page.click('#tmR')
+        assert 'Tap again' in page.inner_text('#tmR') and page.evaluate("localStorage.getItem('pt-tours')")
+        page.screenshot(path=f'/tmp/map{w}.png')
+        page.click('#tmR')
+        assert not page.query_selector('#tmR') and page.evaluate("localStorage.getItem('pt-tours')") is None

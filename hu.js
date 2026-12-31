@@ -181,6 +181,7 @@ window.HU_UI={
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',
 'Hide text':'Szöveg elrejtése',
+"Really clear? Tap again":"Biztosan törlöd? Koppints még egyszer",
 "X-ray tube":"röntgencső",
 "copper powder":"rézpor",
 "detector":"detektor",

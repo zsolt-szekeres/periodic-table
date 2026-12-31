@@ -62,8 +62,10 @@ function canvas(){
   ${ID.map(k=>{const p=pos(k);return node(k,`left:${p[0]}px;top:${p[1]}px`)}).join('')}</div></div>`;
 }
 const list=()=>`<div class="tkt" role="group" aria-label="${tr('Threads')}">${M.threads.map(([k,en,hu,c])=>`<button type="button" data-th="${k}" aria-pressed="${k===thr}" style="--c:${c}">${A.lang()==='hu'?hu:en}</button>`).join('')}</div><div class="tkv">${A.LV.map((n,i)=>{const K=ID.filter(k=>M.at[k][0]===thr&&N[k].lv===i+1);return K.length?`<h3>${tr(n)}</h3>${K.map(k=>node(k)).join('')}`:''}).join('')}</div>`;
+// how far the reader is: always under the map, whether or not a tour is chosen
+const prog=()=>`<p class="tn tkg"><span>${tr('{0} of {1} tours done',[...D].length,T.length)} · ${tr('Kept only in this browser.')}</span>${D.size?`<button type="button" class="sm" id="tmR">${tr('Clear my progress')}</button>`:''}</p>`;
 function info(){
-  if(!sel)return`<p>${tr('Choose a tour to see what it builds on and where it leads. Nothing is locked: you can start any tour.')}</p><p class="tn">${tr('{0} of {1} tours done',[...D].length,T.length)}${D.size?` · <button type="button" class="lk" id="tmR">${tr('Clear my progress')}</button>`:''} · ${tr('Kept only in this browser.')}</p>`;
+  if(!sel)return`<p>${tr('Choose a tour to see what it builds on and where it leads. Nothing is locked: you can start any tour.')}</p>`;
   const n=N[sel],m=miss(sel),row=(t,K)=>K.length?`<div class="tkr"><span class="tn">${tr(t)}</span> ${K.map(chip).join('')}</div>`:'',st=T.filter(t=>m.includes(t.id)).reduce((s,t)=>s+t.steps.length,0),first=m.find(open_);
   return`<div class="tki"><div><h3>${esc(name(sel))}</h3><p class="tn">${tr(A.LV[n.lv-1])}${n.i<0?` · ${tr('planned')}`:` · ${n.n} ${tr('steps')}${D.has(sel)?` · ✓ ${tr('done')}`:''}`}</p>
   ${m.length&&n.i>=0?`<p>${m.length===1?tr('Better after one other tour.'):tr('Better after {0} other tours, {1} steps in all.',m.length,st)}${first&&m.length>1?' '+tr('Begin with:')+' '+chip(first):''}</p>`:''}</div>
@@ -87,7 +89,6 @@ function wire(root){
   const on=(id,f)=>{const b=root.querySelector(id);if(b)b.onclick=f};
   on('#tmG',()=>{const i=N[sel].i;dlg.close('go');A.go(i)});
   on('#tmD',()=>{D.has(sel)?D.delete(sel):D.add(sel);save();draw();$$('#tmD').focus()});
-  on('#tmR',()=>{D.clear();save();draw()});
 }
 // the search above the map: the list opens under the field, a choice closes it and shows the tour on the map
 function hits(){
@@ -116,8 +117,10 @@ function fit(){const v=$$('.tkv'),w=$$('.tkw');if(w)w.style.zoom=all?Math.min(1,
 function draw(){
   const v0=$$('.tkv'),at=v0?[v0.scrollLeft,v0.scrollTop]:null,s=small();
   dlg.innerHTML=`<div class="tkx"><h2>${tr('Map of the tours')}</h2><div class="tks" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" enterkeyhint="search" placeholder="${tr('Search the tours')}" aria-label="${tr('Search the tours')}" autocomplete="off" maxlength="80"><button type="button" class="cl" aria-label="${tr('Clear the search')}" hidden>✕</button><ul hidden></ul><p role="status" class="sr"></p></div>${s?'':`<button type="button" class="sm" id="tmZ" aria-pressed="${all}">${tr('Whole map')}</button>`}<button type="button" class="sm" id="tmX" aria-label="${tr('Close')}">✕</button></div>
-  ${s?list():canvas()}<div class="tkf" aria-live="polite">${info()}</div>
+  ${s?list():canvas()}<div class="tkf" aria-live="polite">${info()}</div>${prog()}
   ${s?'':`<p class="tkk tn"><span class="k ready"></span>${tr('you can start it')} <span class="k done">✓</span>${tr('done')} <span class="k later"></span>${tr('better after some others')}${dev&&M.plan.length?` <span class="k plan"></span>${tr('planned')}`:''} <span class="k ln"></span>${tr('builds on')} <span class="k lw"></span>${tr('related, shown for the chosen tour')}</p>`}`;
+  // clearing takes two taps: the first only asks
+  const r=$$('#tmR');if(r)r.onclick=()=>{if(r.dataset.sure){D.clear();save();draw();$$('#tmX').focus()}else{r.dataset.sure=1;r.textContent=tr('Really clear? Tap again')}};
   seek();$$('#tmX').onclick=()=>dlg.close();
   const z=$$('#tmZ');if(z)z.onclick=()=>{all=!all;z.setAttribute('aria-pressed',all);fit()};
   dlg.querySelectorAll('.tkn').forEach(b=>b.onclick=()=>choose(sel===b.dataset.n?null:b.dataset.n));
