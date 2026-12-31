@@ -1306,12 +1306,19 @@ window.TOURS=[
    },
    {
     "h": "#view=mass&level=core",
-    "en": "In the early 1800s John Dalton turned the idea into chemistry. He thought that every element is made of its own kind of atom, all alike, and that atoms join in simple whole-number ratios to make compounds.[1] He could not weigh a single atom, so he compared the masses in which elements combine and, with guessed formulas, worked out how heavy their atoms are compared with hydrogen.[2] Today we know that atoms of one element can differ in mass (these are isotopes),[3] and the scale is fixed by carbon-12 = 12. This view colours the elements by that relative atomic mass.",
-    "hu": "Az 1800-as évek elején John Dalton kémiai mérésekre alapozott atomelméletet alkotott ebből a gondolatból. Úgy vélte, hogy minden elem a saját fajta atomjaiból áll, ezek egyformák, és a vegyületekben egyszerű egész számú arányban kapcsolódnak.[1] Egyetlen atomot nem tudott lemérni, ezért összehasonlította, milyen tömegarányban egyesülnek az elemek, és feltételezett képletek segítségével megbecsülte, hányszor nehezebbek az atomjaik a hidrogénénél.[2] Ma már tudjuk, hogy egy elem atomjai eltérő tömegűek is lehetnek (ezek az izotópok),[3] a skálát pedig a szén-12 = 12 rögzíti. Ez a nézet a relatív atomtömeg szerint színezi az elemeket.",
+    "en": "In the early 1800s John Dalton turned the idea into chemistry. He thought that every element is made of its own kind of atom, all alike, and that atoms join in simple whole-number ratios to make compounds.[1] He could not weigh a single atom, so he compared the masses in which elements combine and, with guessed formulas, worked out how heavy their atoms are compared with hydrogen.[2] Today we know that atoms of one element can differ in mass (these are isotopes),[3] and the scale is fixed by carbon-12 = 12. This view colours the elements by that relative atomic mass. How the right formulas were found is told in the tour “Atoms on the scales: how do we know water is H₂O?”.",
+    "hu": "Az 1800-as évek elején John Dalton kémiai mérésekre alapozott atomelméletet alkotott ebből a gondolatból. Úgy vélte, hogy minden elem a saját fajta atomjaiból áll, ezek egyformák, és a vegyületekben egyszerű egész számú arányban kapcsolódnak.[1] Egyetlen atomot nem tudott lemérni, ezért összehasonlította, milyen tömegarányban egyesülnek az elemek, és feltételezett képletek segítségével megbecsülte, hányszor nehezebbek az atomjaik a hidrogénénél.[2] Ma már tudjuk, hogy egy elem atomjai eltérő tömegűek is lehetnek (ezek az izotópok),[3] a skálát pedig a szén-12 = 12 rögzíti. Ez a nézet a relatív atomtömeg szerint színezi az elemeket. Hogy a helyes képleteket hogyan találták meg, azt az „Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?” túra meséli el.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory",
      "https://web.lemoyne.edu/Giunta/classicalcs/daltonnote.html",
      "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory"
+    ],
+    "go": [
+     [
+      "weights",
+      "Atoms on the scales: how do we know water is H₂O?",
+      "Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?"
+     ]
     ]
    },
    {
@@ -5289,6 +5296,158 @@ window.TOURS=[
   ]
  },
  {
+  "id": "weights",
+  "lv": 2,
+  "th": "Light, nucleus, history",
+  "en": "Atoms on the scales: how do we know water is H₂O?",
+  "hu": "Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?",
+  "pre": [
+   "What happens in a chemical reaction?"
+  ],
+  "steps": [
+   {
+    "h": "#oxygen&view=mass&level=core",
+    "en": "Split 9 grams of water into its elements, and you always get 8 grams of oxygen and 1 gram of hydrogen (rounded).[1] That is a measurement. But it does not yet tell how heavy an oxygen atom is. If water is HO, it is 8 times as heavy as a hydrogen atom. If it is H₂O, 16 times, because the 1 gram of hydrogen then holds twice as many atoms as the 8 grams of oxygen. One measurement, two unknowns: the weight of the atom and the formula. This tour tells how chemists found both.",
+    "hu": "Ha 9 gramm vizet elemeire bontasz, mindig 8 gramm oxigént és 1 gramm hidrogént kapsz (kerekítve).[1] Ez mérés. De ebből még nem tudod, milyen nehéz egy oxigénatom. Ha a víz HO, akkor 8-szor olyan nehéz, mint egy hidrogénatom. Ha H₂O, akkor 16-szor, mert az 1 gramm hidrogénben kétszer annyi atom van, mint a 8 gramm oxigénben. Egy mérés, két ismeretlen: az atomtömeg és a képlet. Ez a túra azt meséli el, hogyan találták meg a vegyészek mind a kettőt.",
+    "src": [
+     "https://hydrogen.atomistry.com/history_weight_of_hydrogen.html"
+    ],
+    "fig": "hform"
+   },
+   {
+    "h": "#copper&view=mass&level=core",
+    "en": "How were these 8 grams and 1 gram measured? Hydrogen is so light that it is hard to weigh, so in 1819 Jöns Jacob Berzelius and Pierre Louis Dulong went round it. They weighed black copper oxide, heated it red-hot and led hydrogen over it. The hydrogen took the oxygen away as water, and copper was left. What the oxide had lost was the oxygen. They weighed the water too: what it weighed beyond the oxygen was the hydrogen.[1] More hydrogen may flow through than is needed, because only the part that turned into water is counted.",
+    "hu": "Hogyan mérték meg ezt a 8 grammot és 1 grammot? A hidrogén olyan könnyű, hogy nehéz lemérni, ezért Jöns Jacob Berzelius és Pierre Louis Dulong 1819-ben kikerülte ezt. Lemértek egy adag fekete réz-oxidot, vörösizzásig hevítették, és hidrogént vezettek át rajta. A hidrogén víz alakjában elvitte az oxigént, és réz maradt. Amennyivel az oxid könnyebb lett, annyi volt az oxigén. A vizet is lemérték: ami az oxigénen felül volt benne, az a hidrogén.[1] Nem baj, ha a kelleténél több hidrogén áramlik át, mert csak az számít, amelyikből víz lett.",
+    "src": [
+     "https://hydrogen.atomistry.com/history_weight_of_hydrogen.html"
+    ],
+    "fig": "cuox"
+   },
+   {
+    "h": "#nitrogen&view=mass&level=core",
+    "en": "For the formula John Dalton chose a rule in the early 1800s: if only one compound of two elements is known, count one atom of each.[1] So water became HO and ammonia NH. This made the atomic weights wrong as well. Ammonia holds 14 grams of nitrogen for every 3 grams of hydrogen. If it were NH, a nitrogen atom would weigh 14 ÷ 3 ≈ 4.7 times as much as a hydrogen atom. Today we know it is 14 times, because the formula is NH₃. Better scales do not help here. Something was needed that counts particles instead of weighing them.",
+    "hu": "A képlethez John Dalton az 1800-as évek elején egy szabályt választott: ha két elemnek csak egy vegyülete ismert, mindegyikből egy atomot számolunk.[1] A víz így HO lett, az ammónia NH. Ettől az atomtömegek is rosszak lettek. Az ammóniában 14 gramm nitrogénre 3 gramm hidrogén jut. Ha NH volna, a nitrogénatom 14 ÷ 3 ≈ 4,7-szer lenne olyan nehéz, mint a hidrogénatom. Ma tudjuk, hogy 14-szer, mert a képlet NH₃. Ezen pontosabb mérleg sem segít. Olyasmi kellett, ami nem méri, hanem számolja a részecskéket.",
+    "src": [
+     "https://chimia.ch/chimia/article/download/2021_1052/37/10594"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=state&level=core",
+    "en": "The clue was the volume of gases. But how do you hit the exact ratio, so that no hydrogen or oxygen is left over? You do not have to. In 1805 Alexander von Humboldt and Joseph Louis Gay-Lussac took too much of one gas on purpose. A spark exploded the mixture, the water condensed and took up hardly any room, and they measured the gas that was left. From 100 parts of oxygen and 300 of hydrogen, 101.3 parts remained, hydrogen. From 200 and 200, 101.7 remained, oxygen.[1] From both sides the answer is the same: 100 parts of oxygen use up 200 of hydrogen, once a trace of nitrogen in the gases is allowed for. (This mixture explodes violently: never try it!)",
+    "hu": "A nyom a gázok térfogata volt. De hogyan találod el a pontos arányt, hogy se hidrogén, se oxigén ne maradjon? Nem kell eltalálni. Alexander von Humboldt és Joseph Louis Gay-Lussac 1805-ben szándékosan vett túl sokat az egyik gázból. Az elegyet szikra robbantotta fel, a víz lecsapódott, és alig foglalt helyet, a megmaradt gázt pedig megmérték. 100 rész oxigénből és 300 rész hidrogénből 101,3 rész maradt, hidrogén. 200 és 200 részből 101,7 maradt, oxigén.[1] Mindkét oldalról ugyanaz jön ki: 100 rész oxigén 200 rész hidrogént fogyaszt el, ha a gázokban lévő kevés nitrogént is beszámítjuk. (Ez az elegy hevesen robban: soha ne próbáld ki!)",
+    "src": [
+     "https://humboldt.unibe.ch/text/1805-Experiences_sur_les-4-neu/text?norm"
+    ],
+    "fig": "eudio"
+   },
+   {
+    "h": "#nitrogen&view=state&level=core",
+    "en": "Is only water so tidy? In 1809 Gay-Lussac published the numbers for other gases. Ammonia was split into its elements by electric sparks, which nearly doubled its volume;[1] the mixture held 3 parts of hydrogen for 1 of nitrogen.[2] Carbon monoxide burns with half its volume of oxygen, and the carbon dioxide takes up as much room as the carbon monoxide did.[2] Two parts of nitrogen monoxide hold one part of nitrogen and one of oxygen.[2] Always small whole numbers. In the masses, 8 to 1 or 14 to 3, no such simple rule can be seen.",
+    "hu": "Csak a víz ilyen szabályos? Gay-Lussac 1809-ben más gázok számait is közölte. Az ammóniát elektromos szikrákkal bontották elemeire, és a térfogata ettől majdnem a kétszeresére nőtt;[1] az elegyben 1 rész nitrogénre 3 rész hidrogén jutott.[2] A szén-monoxid fele annyi térfogatú oxigénnel ég el, és a szén-dioxid ugyanakkora helyet foglal el, mint előtte a szén-monoxid.[2] Két rész nitrogén-monoxidban egy rész nitrogén és egy rész oxigén van.[2] Mindig kis egész számok. A tömegeknél, a 8 : 1-nél vagy a 14 : 3-nál, ilyen egyszerű szabály nem látszik.",
+    "src": [
+     "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-107275/",
+     "https://web.lemoyne.edu/Giunta/EA/GAYLUSSACann.HTML"
+    ]
+   },
+   {
+    "h": "#chlorine&view=state&level=core",
+    "en": "In 1811 Amedeo Avogadro linked volumes to particles: at the same temperature and pressure, equal volumes of gases hold equal numbers of molecules.[1] Then the ratio of the volumes is the ratio of the molecules. One volume of nitrogen gives two volumes of ammonia, so every nitrogen molecule must split in two:[1] it consists of at least two atoms, N₂. In the same way we get H₂, O₂ and Cl₂. Now the formulas can be read off the volumes: H₂O, NH₃, HCl, CO₂. Try each of them with the buttons and count the atoms.",
+    "hu": "Amedeo Avogadro 1811-ben kötötte össze a térfogatot a részecskékkel: azonos hőmérsékleten és nyomáson egyforma térfogatú gázokban ugyanannyi molekula van.[1] Akkor a térfogatok aránya egyben a molekulák aránya. Egy térfogat nitrogénből két térfogat ammónia lesz, tehát minden nitrogénmolekulának ketté kell válnia:[1] legalább két atomból áll, N₂. Ugyanígy adódik a H₂, az O₂ és a Cl₂. A térfogatokból most már leolvasható a képlet: H₂O, NH₃, HCl, CO₂. Nézd végig őket a gombokkal, és számold meg az atomokat.",
+    "src": [
+     "https://web.lemoyne.edu/GIUNTA/avogadro.html"
+    ],
+    "fig": "gvol"
+   },
+   {
+    "h": "#carbon&view=mass&level=core",
+    "en": "But why not H₄ instead of H₂? In 1858 Stanislao Cannizzaro answered by comparing many compounds. If equal volumes hold equal numbers of molecules, weigh the same glass bulb filled with one gas after another: the masses compare the molecules. Liquids are turned into vapour in the bulb first, as Jean-Baptiste Dumas did from 1826.[1] Analysis then tells how much of this is carbon. With the hydrogen atom as 1, it is 12, 24, 36 or 48: never less than 12, and always a whole multiple of it.[2] This smallest portion is the atom. For hydrogen the smallest portion is half of the H₂ molecule.",
+    "hu": "De miért H₂ és nem H₄? Stanislao Cannizzaro 1858-ban sok vegyület összehasonlításával felelt. Ha egyforma térfogatban ugyanannyi molekula van, mérd le ugyanazt az üveggömböt sorra más-más gázzal töltve: a tömegek a molekulákat hasonlítják össze. A folyadékot előbb gőzzé kell alakítani a gömbben, ahogy Jean-Baptiste Dumas tette 1826-tól.[1] Az elemzésből kiderül, mennyi ebből a szén. Ha a hidrogénatom 1, akkor 12, 24, 36 vagy 48: sosem kevesebb 12-nél, és mindig annak egész számú többszöröse.[2] Ez a legkisebb adag az atom. A hidrogénnél a legkisebb adag a H₂-molekula fele.",
+    "src": [
+     "https://www.chemistryworld.com/opinion/classic-kit-victor-meyers-apparatus/3004947.article",
+     "https://www.chemteam.info/Chem-History/Cannizzaro.html"
+    ],
+    "fig": "cshare"
+   },
+   {
+    "h": "#copper&view=mass&level=core",
+    "en": "Metals are harder: copper oxide does not turn into a gas. In the black oxide, 4 grams of copper go with 1 gram of oxygen (rounded). If it is CuO, copper weighs 64; if it is CuO₂, about 127. In 1819 Pierre Louis Dulong and Alexis Petit found a handhold: take the heat that warms 1 gram of a solid element by 1 °C and multiply it by the atomic weight, and nearly the same number comes out for most metals.[1] With 64 copper fits in, with 127 it would be twice as much. So it is CuO, and the red oxide, with 8 grams of copper for 1 gram of oxygen, is Cu₂O. This is a rule of thumb; carbon, for one, does not obey it.",
+    "hu": "A fémekkel nehezebb: a réz-oxidból nem lesz gáz. A fekete oxidban 4 gramm rézre 1 gramm oxigén jut (kerekítve). Ha CuO, a réz atomtömege 64; ha CuO₂, akkor nagyjából 127. Pierre Louis Dulong és Alexis Petit 1819-ben talált egy fogódzót: vedd azt a hőt, amely egy szilárd elem 1 grammját 1 °C-kal melegíti, szorozd meg az atomtömeggel, és a legtöbb fémnél majdnem ugyanaz a szám jön ki.[1] A réz 64-gyel beleillik a sorba, 127-tel kétszer akkora volna. Tehát CuO, a vörös oxid pedig, amelyben 8 gramm réz jut 1 gramm oxigénre, Cu₂O. Ez ökölszabály; a szén például nem követi.",
+    "src": [
+     "https://web.lemoyne.edu/Giunta/petit.html"
+    ],
+    "fig": "heatm"
+   },
+   {
+    "h": "#view=mass&level=core",
+    "en": "No single measurement was proof. What convinced the chemists was that masses, gas volumes, vapour densities and the heat of metals all led to the same atomic weights. Cannizzaro’s paper was handed out at a congress in Karlsruhe in 1860, and it opened the way to the table of the elements:[1] the tour “How the periodic table was found” goes on from here. Today a mass spectrometer compares charged molecules directly. For water the strongest signal is at 18,[2] just as 2 × 1 + 16 says.",
+    "hu": "Egyetlen mérés önmagában nem volt bizonyíték. Az győzte meg a vegyészeket, hogy a tömegek, a gázok térfogata, a gőzök sűrűsége és a fémek hője mind ugyanazokra az atomtömegekre vezetett. Cannizzaro írását 1860-ban egy karlsruhei kongresszuson osztották szét, és ez nyitotta meg az utat az elemek táblázatához:[1] innen a „Hogyan találták meg a periódusos rendszert?” túra folytatja. Ma a tömegspektrométer közvetlenül hasonlítja össze az elektromosan töltött molekulákat. A víznél a legerősebb jel 18-nál van,[2] ahogy a 2 × 1 + 16 mondja.",
+    "src": [
+     "https://web.lemoyne.edu/GIUNTA/EA/CLASSIFICATION.HTML",
+     "https://webbook.nist.gov/cgi/cbook.cgi?Name=H2O&cMS=on"
+    ],
+    "go": [
+     [
+      "tablehist",
+      "How the periodic table was found",
+      "Hogyan találták meg a periódusos rendszert?"
+     ]
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Water is 8 parts oxygen and 1 part hydrogen by mass. Why is this not enough to say how heavy an oxygen atom is?",
+     "hu": "A víz tömege szerint 8 rész oxigén és 1 rész hidrogén. Miért nem elég ez ahhoz, hogy megmondjuk, milyen nehéz egy oxigénatom?"
+    },
+    "a": {
+     "en": "Because the formula is needed too: with HO it would be 8 times as heavy as a hydrogen atom, with H₂O 16 times.",
+     "hu": "Mert a képlet is kell hozzá: HO esetén 8-szor, H₂O esetén 16-szor lenne olyan nehéz, mint egy hidrogénatom."
+    }
+   },
+   {
+    "q": {
+     "en": "50 cm³ of oxygen and 120 cm³ of hydrogen are exploded and cooled down. Which gas is left, and how much?",
+     "hu": "Felrobbantanak 50 cm³ oxigént és 120 cm³ hidrogént, majd lehűtik. Melyik gáz marad, és mennyi?"
+    },
+    "a": {
+     "en": "20 cm³ of hydrogen: 50 cm³ of oxygen use up 100 cm³ of hydrogen.",
+     "hu": "20 cm³ hidrogén: 50 cm³ oxigén 100 cm³ hidrogént fogyaszt el."
+    }
+   },
+   {
+    "q": {
+     "en": "One volume of chlorine and one volume of hydrogen give two volumes of hydrogen chloride. What does this say about the chlorine molecule?",
+     "hu": "Egy térfogat klórból és egy térfogat hidrogénből két térfogat hidrogén-klorid lesz. Mit árul el ez a klórmolekuláról?"
+    },
+    "a": {
+     "en": "That it splits in two: every molecule of chlorine supplies two molecules of HCl. So it holds at least two atoms, Cl₂.",
+     "hu": "Azt, hogy kettéválik: minden klórmolekulából két HCl-molekula lesz. Tehát legalább két atomból áll, Cl₂."
+    }
+   },
+   {
+    "q": {
+     "en": "With the hydrogen atom as 1, a molecule of methane weighs 16, and 12 of this is carbon. What is the formula?",
+     "hu": "Ha a hidrogénatom 1, egy metánmolekula 16, és ebből 12 a szén. Mi a képlete?"
+    },
+    "a": {
+     "en": "CH₄: 12 is one carbon atom, and the other 4 are four hydrogen atoms.",
+     "hu": "CH₄: a 12 egy szénatom, a maradék 4 pedig négy hidrogénatom."
+    }
+   },
+   {
+    "q": {
+     "en": "What would have happened to the atomic weight of carbon if someone had found a gas with only 6 parts of carbon in its molecule?",
+     "hu": "Mi történt volna a szén atomtömegével, ha valaki olyan gázt talál, amelynek a molekulájában csak 6 rész szén van?"
+    },
+    "a": {
+     "en": "It would have been halved to 6. Cannizzaro’s smallest portion is only an upper limit; but no such gas has ever been found.",
+     "hu": "A felére, 6-ra csökkent volna. Cannizzaro legkisebb adagja csak felső határ; ilyen gázt azonban azóta sem találtak."
+    }
+   }
+  ]
+ },
+ {
   "id": "tablehist",
   "lv": 2,
   "th": "Light, nucleus, history",
@@ -5309,13 +5468,20 @@ window.TOURS=[
    },
    {
     "h": "#view=mass&level=core",
-    "en": "But what were the atomic weights? Chemists then could not weigh individual atoms, so they compared the masses that combine. That only works if you know the formula: is water HO or H₂O? In 1811 Amedeo Avogadro proposed that equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. Two volumes of hydrogen react with one of oxygen to give two of steam; with H₂ and O₂ molecules this means H₂O. Avogadro was mostly ignored, until Stanislao Cannizzaro's pamphlet, handed out at the first international chemistry congress in Karlsruhe in 1860, showed how his idea gives a consistent set of atomic weights;[1] for metals, the heat needed to warm them (the rule of Dulong and Petit) helped. Both Lothar Meyer and Mendeleev were there.[2]",
-    "hu": "De mekkorák voltak az atomtömegek? Akkoriban a vegyészek egyes atomokat még nem tudtak lemérni, ezért a kapcsolódó tömegeket hasonlították össze. Ez csak akkor működik, ha ismerjük a képletet: HO vagy H₂O a víz? Amedeo Avogadro 1811-ben azt javasolta, hogy azonos hőmérsékleten és nyomáson azonos térfogatú gázokban ugyanannyi molekula van. Két térfogatnyi hidrogén és egy térfogatnyi oxigén reakciójából két térfogatnyi vízgőz keletkezik; H₂- és O₂-molekulákkal ebből a víz képlete H₂O. Avogadróra alig figyeltek, amíg Stanislao Cannizzaro írása, amelyet az első nemzetközi kémiai kongresszuson, Karlsruhéban osztottak szét 1860-ban, meg nem mutatta, hogyan ad ez az ötlet egységes atomtömegeket;[1] a fémeknél a melegítésükhöz szükséges hő (Dulong és Petit szabálya) segített. Lothar Meyer és Mengyelejev is ott volt.[2]",
+    "en": "But what were the atomic weights? Chemists then could not weigh individual atoms, so they compared the masses that combine. That only works if you know the formula: is water HO or H₂O? In 1811 Amedeo Avogadro proposed that equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. Two volumes of hydrogen react with one of oxygen to give two of steam; with H₂ and O₂ molecules this means H₂O. Avogadro was mostly ignored, until Stanislao Cannizzaro's pamphlet, handed out at the first international chemistry congress in Karlsruhe in 1860, showed how his idea gives a consistent set of atomic weights;[1] for metals, the heat needed to warm them (the rule of Dulong and Petit) helped. Both Lothar Meyer and Mendeleev were there.[2] What was measured for this, and how, is told in the tour “Atoms on the scales: how do we know water is H₂O?”.",
+    "hu": "De mekkorák voltak az atomtömegek? Akkoriban a vegyészek egyes atomokat még nem tudtak lemérni, ezért a kapcsolódó tömegeket hasonlították össze. Ez csak akkor működik, ha ismerjük a képletet: HO vagy H₂O a víz? Amedeo Avogadro 1811-ben azt javasolta, hogy azonos hőmérsékleten és nyomáson azonos térfogatú gázokban ugyanannyi molekula van. Két térfogatnyi hidrogén és egy térfogatnyi oxigén reakciójából két térfogatnyi vízgőz keletkezik; H₂- és O₂-molekulákkal ebből a víz képlete H₂O. Avogadróra alig figyeltek, amíg Stanislao Cannizzaro írása, amelyet az első nemzetközi kémiai kongresszuson, Karlsruhéban osztottak szét 1860-ban, meg nem mutatta, hogyan ad ez az ötlet egységes atomtömegeket;[1] a fémeknél a melegítésükhöz szükséges hő (Dulong és Petit szabálya) segített. Lothar Meyer és Mengyelejev is ott volt.[2] Hogy ehhez mit és hogyan mértek, azt az „Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?” túra meséli el.",
     "src": [
      "https://web.lemoyne.edu/GIUNTA/EA/CLASSIFICATION.HTML",
      "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
     ],
-    "fig": "avogadro"
+    "fig": "avogadro",
+    "go": [
+     [
+      "weights",
+      "Atoms on the scales: how do we know water is H₂O?",
+      "Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?"
+     ]
+    ]
    },
    {
     "h": "#view=year&year=1865&level=core",
@@ -8419,11 +8585,18 @@ window.TOURS=[
    },
    {
     "h": "#oxygen&view=mass&level=expert",
-    "en": "John Dalton could measure how much oxygen joins with how much hydrogen, but not how many atoms. So he took the simplest rule: if only one compound of two elements is known, count one atom of each. Water became HO, and oxygen got the atomic weight 7, later 8, instead of 16.[1] The rule was honest, because there was nothing better, but simplicity is not evidence. The volumes of gases were: two of hydrogen use up one of oxygen. It still took about half a century until H₂O and a consistent set of atomic weights were accepted.[1,2] What was left is the main thing: atoms with definite weights.",
-    "hu": "John Dalton meg tudta mérni, mennyi oxigén mennyi hidrogénnel egyesül, de azt nem, hogy hány atom. Ezért a legegyszerűbb szabályt választotta: ha két elemnek csak egy vegyülete ismert, mindegyikből egy atomot számolunk. A víz így HO lett, az oxigén atomtömege pedig 7, később 8, a 16 helyett.[1] A szabály becsületes volt, mert jobb nem akadt, de az egyszerűség nem bizonyíték. A gázok térfogata már az: két térfogat hidrogénhez egy térfogat oxigén kell. Mégis nagyjából fél évszázadba telt, mire a H₂O-t és az egységes atomtömegeket elfogadták.[1,2] Megmaradt a lényeg: az atomoknak meghatározott tömegük van.",
+    "en": "John Dalton could measure how much oxygen joins with how much hydrogen, but not how many atoms. So he took the simplest rule: if only one compound of two elements is known, count one atom of each. Water became HO, and oxygen got the atomic weight 7, later 8, instead of 16.[1] The rule was honest, because there was nothing better, but simplicity is not evidence. The volumes of gases were: two of hydrogen use up one of oxygen. It still took about half a century until H₂O and a consistent set of atomic weights were accepted.[1,2] What was left is the main thing: atoms with definite weights. The measurements are in the tour “Atoms on the scales: how do we know water is H₂O?”.",
+    "hu": "John Dalton meg tudta mérni, mennyi oxigén mennyi hidrogénnel egyesül, de azt nem, hogy hány atom. Ezért a legegyszerűbb szabályt választotta: ha két elemnek csak egy vegyülete ismert, mindegyikből egy atomot számolunk. A víz így HO lett, az oxigén atomtömege pedig 7, később 8, a 16 helyett.[1] A szabály becsületes volt, mert jobb nem akadt, de az egyszerűség nem bizonyíték. A gázok térfogata már az: két térfogat hidrogénhez egy térfogat oxigén kell. Mégis nagyjából fél évszázadba telt, mire a H₂O-t és az egységes atomtömegeket elfogadták.[1,2] Megmaradt a lényeg: az atomoknak meghatározott tömegük van. A mérések az „Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?” túrában vannak.",
     "src": [
      "https://chimia.ch/chimia/article/download/2021_1052/37/10594",
      "https://sites.pitt.edu/~jdnorton/papers/material_large/11_Atomic_weights.pdf"
+    ],
+    "go": [
+     [
+      "weights",
+      "Atoms on the scales: how do we know water is H₂O?",
+      "Atomok mérlegen: honnan tudjuk, hogy a víz H₂O?"
+     ]
     ]
    },
    {

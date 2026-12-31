@@ -1,5 +1,9 @@
 {
 "hu": [
+ ["Avogadro","weights"],
+ ["atomtömeg meghatározása","weights"],
+ ["miért H2O a víz","weights join"],
+ ["Gay-Lussac","weights"],
  ["mágnesség","magnets"],
  ["áramvezetés","conductors"],
  ["kvantumszámok","orbitals spdf"],
@@ -75,7 +79,7 @@
  ["katalizátor","whyreact dmetals"],
  ["magneses","magnets"],
  ["periodus","read period3 shape"],
- ["H2O","join mix"],
+ ["H2O","join mix weights"],
  ["szupravezető","conductors"],
  ["radioaktiv","isotopes"]],
 "en": [

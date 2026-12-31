@@ -1539,5 +1539,74 @@ function enlines(K,note,hi=1){
 }
 const enrow=()=>enlines([['Li','#dc2626'],['Be','#ea7317'],['B','#b58900'],['C','#15803d'],['N','#0e8a9c'],['O','#3b6fe0'],['F','#8b45d6']],'Every scale is stretched so that caesium stands at the bottom and fluorine at the top. Where two lines cross, two scales disagree about the order.');
 const enmetals=()=>enlines([['H','#3b6fe0'],['B','#0e8a9c'],['W','#dc2626'],['Mo','#ea7317'],['Pt','#c026a0'],['Au','#b58900']],'The same stretching, but only the lower part of the scales is drawn. On the left four heavy metals stand among hydrogen and boron; on most other scales they fall below both.',.7);
-return{entime,ensurplus,enmull,enpull,enrow,enmetals,kjump,cajump,lnout,hgcause,mnrow,mncol,boiltest,outcause,gasrate,boltz,hieq,no2eq,ecell,coulomb,moh2,mopi,modiag,econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- how atoms were weighed and formulas found
+let hfo='HO',cuw='b',eud='h',gvo='NH3',csh='C',dpt='1';
+// 9 g of water hold 8 g of oxygen and 1 g of hydrogen (rounded): what an oxygen atom weighs depends on the formula
+const HFO={HO:[1,1],H2O:[2,1],HO2:[1,2]},HFN={HO:'HO',H2O:'H₂O',HO2:'HO₂'};
+function hform(){
+  const[h,o]=HFO[hfo],r=8/o*h,O=(x,y)=>atm(x,y,20,'O'),H=(x,y)=>atm(x,y,12,'H');
+  const mol=h>1?H(150,96)+H(204,96)+O(177,82):o>1?O(158,86)+O(196,86)+H(228,86):O(168,86)+H(199,86);
+  return out(`viewBox="0 0 354 176" aria-hidden="true" focusable="false"><rect x="8" y="6" width="300" height="26" rx="3" fill="#ff9d8f" stroke="#0005"/><rect x="308" y="6" width="38" height="26" rx="3" fill="#e9edf2" stroke="#0005"/><text x="158" y="24" text-anchor="middle" style="${wt};font-size:13px;fill:#111">${tr('oxygen')} 8 g</text><text x="327" y="24" text-anchor="middle" style="${wt};font-size:12px;fill:#111">1 g</text><text x="346" y="47" text-anchor="end" class="k">${tr('hydrogen')}</text>${mol}
+  ${sub(177,130,tr('oxygen atom : hydrogen atom'))}${ttl(177,162,r+' : 1',26)}`,
+  {opts:Object.keys(HFO).map(k=>[k,HFN[k],'',k===hfo]),set:k=>{hfo=k},note:tr('The masses are measured, the formula is only assumed. Each formula gives another weight for the oxygen atom, and the balance cannot tell which is right.'),
+   alt:`8 g ${tr('oxygen')} : 1 g ${tr('hydrogen')}. `+Object.keys(HFO).map(k=>`${HFN[k]}: ${8/HFO[k][1]*HFO[k][0]}`).join('; ')+'.'});
+}
+// hydrogen over hot copper oxide; round numbers worked out from today's atomic masses
+function cuox(){
+  const a=cuw==='a',g=v=>A.num(v.toFixed(1))+' g',tag=(x,t,c)=>`<rect x="${x-42}" y="112" width="84" height="26" rx="6" fill="#1b212b"/><text x="${x}" y="130" text-anchor="middle" style="${wt};font-size:14px;fill:#fff">${t}</text>${sub(x,154,c)}`;
+  return out(`viewBox="0 0 354 212" aria-hidden="true" focusable="false"><path d="M4 50H46" stroke="var(--ink)" stroke-width="2.4"/><path d="M54 50l-11 -6v12Z" fill="var(--ink)"/>${sub(24,38,'H₂')}
+  <rect x="58" y="34" width="124" height="32" rx="14" fill="#dbe9f5" fill-opacity=".5" stroke="var(--ink)" stroke-width="1.6"/><path d="M84 64Q90 52 120 52Q150 52 156 64Z" fill="${a?'#c2683c':'#23262b'}"/><path d="M106 104C98 92 106 86 108 76C112 82 114 84 116 86C116 78 119 74 122 68C125 78 128 80 129 87C131 85 132 82 133 79C139 88 142 96 134 104Z" fill="#fb923c"/><path d="M113 104C109 97 116 93 120 85C124 93 131 97 127 104Z" fill="#ffe27a"/>
+  <path d="M182 50H232V84Q232 98 250 98Q268 98 268 84V50H292" fill="none" stroke="var(--ink)" stroke-width="13"/><path d="M182 50H232V84Q232 98 250 98Q268 98 268 84V50H292" fill="none" stroke="#dbe9f5" stroke-width="10"/><path d="M232 66V84Q232 98 250 98Q268 98 268 84V66" fill="none" stroke="${a?'#7fb8e6':'#f4f6f8'}" stroke-width="9"/><path d="M296 50H326" stroke="var(--mute)" stroke-width="2"/><path d="M334 50l-10 -5v10Z" fill="var(--mute)"/>${sub(312,34,tr('left-over H₂'))}
+  ${tag(120,g(a?32:40),tr(a?'copper':'black copper oxide'))}${tag(250,(a?'+':'')+g(a?9:0),tr(a?'water caught':'drying agent'))}
+  ${a?`${ttl(177,182,`${tr('oxygen')}: 40 − 32 = 8 g`,13.5)}${ttl(177,203,`${tr('hydrogen')}: 9 − 8 = 1 g`,13.5)}`:''}`,
+  {opts:[['b',tr('before'),'',!a],['a',tr('after'),'',a]],set:k=>{cuw=k},note:tr('The hydrogen itself is never weighed, and it does not matter that more of it flows through than is needed: what does not turn into water leaves at the end of the tube. Round numbers, worked out from today’s atomic masses.'),
+   alt:tr(a?'After: the black copper oxide has turned into copper and lost 8 g, the drying agent has gained 9 g of water. So the water holds 8 g of oxygen and 1 g of hydrogen.':'Before: hydrogen flows over 40 g of hot black copper oxide, then through a tube with a drying agent.')});
+}
+// Humboldt and Gay-Lussac 1805: oxygen, hydrogen, what was left (mean of 12 runs) and which gas it was
+const EUD={h:[100,300,101.3,'H'],o:[200,200,101.7,'O'],e:[100,200,0,'']};
+function eudio(){
+  const[o,h,l,w]=EUD[eud],k=.36,T=(x,t)=>`<path d="M${x} 176V26Q${x} 10 ${x+22} 10Q${x+44} 10 ${x+44} 26V176" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="${x-12}" y="168" width="68" height="14" rx="3" fill="#8cc8f2" stroke="#0004"/>${sub(x+22,200,t)}`,B=(x,y,v,c)=>`<rect x="${x+1.5}" y="${f1(y)}" width="41" height="${f1(v*k)}" fill="${c}"/>`,W=(x,y,v)=>`<rect x="${x+1.5}" y="${f1(y)}" width="41" height="${f1(168-y)}" fill="#8cc8f2" fill-opacity=".55"/>`;
+  const top=16,n=v=>A.num(String(v)),cH='#dfe5ec',cO='#ff9d8f',used=w==='H'?[100,+(h-l).toFixed(1)]:w==='O'?[+(o-l).toFixed(1),200]:[100,200];
+  return out(`viewBox="0 0 354 234" aria-hidden="true" focusable="false">${W(74,top+(o+h)*k)}${B(74,top,h,cH)}${B(74,top+h*k,o,cO)}<text x="66" y="${f1(top+h*k/2+4)}" text-anchor="end" class="k"><tspan style="${wt}">${h}</tspan> H₂</text><text x="66" y="${f1(top+h*k+o*k/2+4)}" text-anchor="end" class="k"><tspan style="${wt}">${o}</tspan> O₂</text>${T(74,tr('before'))}
+  <path d="M138 90h44" stroke="var(--ink)" stroke-width="2.6"/><path d="M194 90l-13 -7v14Z" fill="var(--ink)"/><path d="M168 44l-13 18h10l-6 16l15 -20h-10Z" fill="#f4cf63" stroke="#0006"/>
+  ${W(206,top+l*k)}${l?B(206,top,l,w==='H'?cH:cO):''}<text x="260" y="${f1(top+l*k/2+5)}" class="k">${l?`<tspan style="${wt}">${n(l)}</tspan> ${w}₂`:tr('nothing')}</text>${T(206,tr('after'))}
+  ${ttl(177,226,tr('used up: {0} O₂ and {1} H₂',n(used[0]),n(used[1])),13.5)}`,
+  {opts:[['h',tr('too much hydrogen'),'',eud==='h'],['o',tr('too much oxygen'),'',eud==='o'],['e',tr('exactly enough'),'',eud==='e']],set:k=>{eud=k},
+   note:tr(l?'Mean of 12 runs, in parts by volume. The test of the left-over gas: hydrogen can be exploded again with fresh oxygen, oxygen can be soaked up by a solution. The gases held a little nitrogen; allowing for it, both series agree on 199.89 parts of hydrogen for 100 of oxygen.':'The ideal case, calculated: nothing would be left. Nobody has to hit it, because any excess simply stays behind and can be measured.'),
+   alt:`${tr('before')}: ${h} H₂ + ${o} O₂. ${tr('after')}: ${l?n(l)+' '+w+'₂':tr('nothing')}. ${tr('used up: {0} O₂ and {1} H₂',n(used[0]),n(used[1]))}.`});
+}
+// measured volumes read as molecules: every box is one volume and holds two molecules
+const GVO={H2O:[[['H2',2],['O2',1]],['H2O',2],'2 H₂ + O₂ → 2 H₂O','water'],NH3:[[['N2',1],['H2',3]],['NH3',2],'N₂ + 3 H₂ → 2 NH₃','ammonia'],HCl:[[['H2',1],['Cl2',1]],['HCl',2],'H₂ + Cl₂ → 2 HCl','hydrogen chloride'],CO2:[[['CO',2],['O2',1]],['CO2',2],'2 CO + O₂ → 2 CO₂','carbon dioxide']};
+const GN={H2:'hydrogen',O2:'oxygen',N2:'nitrogen',Cl2:'chlorine',CO:'carbon monoxide',H2O:'steam',NH3:'ammonia',HCl:'hydrogen chloride',CO2:'carbon dioxide'},CGY='#b8bec7';
+const GM={H2:(x,y)=>atm(x-5.5,y,6.5,'H')+atm(x+5.5,y,6.5,'H'),O2:(x,y)=>atm(x-7,y,8,'O')+atm(x+7,y,8,'O'),N2:(x,y)=>atm(x-7,y,8,'N')+atm(x+7,y,8,'N'),Cl2:(x,y)=>atm(x-8.5,y,9.5,'Cl')+atm(x+8.5,y,9.5,'Cl'),CO:(x,y)=>atm(x-7,y,8,'C',CGY)+atm(x+7,y,8,'O'),
+  H2O:(x,y)=>atm(x-9,y+6,6,'H')+atm(x+9,y+6,6,'H')+atm(x,y-2,8.5,'O'),NH3:(x,y)=>atm(x-10,y+5,5.8,'H')+atm(x+10,y+5,5.8,'H')+atm(x,y-11,5.8,'H')+atm(x,y,8,'N'),HCl:(x,y)=>atm(x+10,y,6,'H')+atm(x-4,y,9.5,'Cl'),CO2:(x,y)=>atm(x-12,y,7,'O')+atm(x+12,y,7,'O')+atm(x,y,7,'C',CGY)};
+function gvol(){
+  const[L,[p,pn],eq]=GVO[gvo],w=43,s=24,n=L[0][1]+L[1][1]+pn;let x=(354-n*(w+3)-2*s)/2;const col={H2:'#dfe5ec',O2:'#ff9d8f',N2:'#a9c6ff',Cl2:'#a8e6a1',CO:CGY};
+  const grp=(m,k,c)=>{const X=x,g=Array.from({length:k},(_,i)=>`<rect x="${f1(X+i*(w+3))}" y="26" width="${w}" height="80" rx="5" fill="${c}" fill-opacity=".25" stroke="var(--ink)" stroke-width="1.3"/>${GM[m](X+i*(w+3)+w/2,47)}${GM[m](X+i*(w+3)+w/2,86)}`).join('');x+=k*(w+3);return g+sub(f1((X+x-3)/2),123,tr(k===1?'{0} volume':'{0} volumes',k))+ttl(f1((X+x-3)/2),17,tr(GN[m]),k===1&&n>4?10.5:12)};
+  const sg=t=>{const r=ttl(f1(x+s/2-1.5),72,t,17);x+=s;return r};
+  const body=grp(L[0][0],L[0][1],col[L[0][0]])+sg('+')+grp(L[1][0],L[1][1],col[L[1][0]])+sg('→')+grp(p,pn,'#f4cf63');
+  return out(`viewBox="0 0 354 156" aria-hidden="true" focusable="false">${body}${ttl(177,150,eq,15)}`,
+  {opts:Object.entries(GVO).map(([k,v])=>[k,tr(v[3]),'',k===gvo]),set:k=>{gvo=k},note:tr('The volumes are measured. Every box holds equally many molecules, here two. Count the atoms: they add up only if the molecules of hydrogen, oxygen, nitrogen and chlorine are pairs.'),
+   alt:L.map(([m,k])=>`${tr(k===1?'{0} volume':'{0} volumes',k)} ${tr(GN[m])}`).join(' + ')+` → ${tr('{0} volumes',pn)} ${tr(GN[p])}. ${eq}.`});
+}
+// Cannizzaro 1858: weight of the molecule and the share of one element in it, hydrogen atom = 1
+const CSH={C:[12,'#b8bec7',[['methane',16,12],['carbon monoxide',28,12],['carbon dioxide',44,12],['ethylene',28,24],['alcohol',46,24],['ether',74,48]]],H:[1,'#8fc1ff',[['hydrogen chloride',36.5,1],['hydrogen',2,2],['water',18,2],['ammonia',17,3],['methane',16,4],['alcohol',46,6]]],
+  O:[16,'#ff9d8f',[['water',18,16],['carbon monoxide',28,16],['alcohol',46,16],['oxygen',32,32],['carbon dioxide',44,32],['acetic acid',60,32]]],Cl:[35.5,'#a8e6a1',[['hydrogen chloride',36.5,35.5],['ethyl chloride',64.5,35.5],['chlorine',71,71],['ethylene chloride',99,71]]]};
+function cshare(){
+  const[u,c,R]=CSH[csh],k=1.38,X=136,n=v=>A.num(String(v));
+  return out(`viewBox="0 0 354 ${R.length*28+30}" aria-hidden="true" focusable="false">${sub(204,12,tr('weight of the molecule'))}<text x="350" y="12" text-anchor="end" class="k" style="${wt}">${csh}</text>
+  ${R.map(([m,t,p],i)=>{const y=20+i*28,q=Math.round(p/u);return`<text x="130" y="${y+15}" text-anchor="end" class="k">${tr(m)}</text><rect x="${X}" y="${y}" width="${f1(t*k)}" height="21" fill="none" stroke="var(--mute)" stroke-width="1.4"/>${Array.from({length:q},(_,j)=>`<rect x="${f1(X+j*u*k)}" y="${y}" width="${f1(u*k)}" height="21" fill="${c}" stroke="#0008" stroke-width="${u<2?.5:1}"/>`).join('')}<text x="${f1(X+t*k+5)}" y="${y+15}" class="k" style="font-size:10.5px">${n(t)}</text><text x="350" y="${y+15}" text-anchor="end" class="k" style="${wt};font-size:13px">${q} × ${n(u)}</text>`}).join('')}`,
+  {opts:Object.keys(CSH).map(e=>[e,tr({C:'carbon',H:'hydrogen',O:'oxygen',Cl:'chlorine'}[e]),'',e===csh]),set:e=>{csh=e},note:tr('The box is the weight of the molecule, found by weighing equal volumes of the gases; the coloured part is the share of the chosen element, found by analysis. Hydrogen atom = 1. No smaller share was ever found, so it is the atom.'),
+   alt:R.map(([m,t,p])=>`${tr(m)}: ${n(t)}, ${csh} ${n(p)} = ${Math.round(p/u)} × ${n(u)}`).join('; ')+'.'});
+}
+// heat for 1 g and 1 °C in J (CRC Handbook) times the atomic weight
+const DPT=[['Fe',.449,55.85],['Zn',.388,65.38],['Ag',.235,107.87],['Sn',.228,118.71],['Au',.129,196.97],['Pb',.129,207.2]];
+function heatm(){
+  const M=dpt==='1'?63.5:127,R=[['Cu',.385,M],...DPT],k=3.4,X=150,n=(v,d)=>A.num(v.toFixed(d));
+  return out(`viewBox="0 0 354 ${R.length*25+30}" aria-hidden="true" focusable="false"><path d="M${X+25*k} 18V${R.length*25+20}" stroke="var(--ink)" stroke-dasharray="4 4"/>${sub(X+25*k,12,'25 J')}
+  ${R.map(([s,c,m],i)=>{const y=20+i*25,v=c*m,b=i===0;return`${ttl(16,y+15,s,14)}<text x="${X-8}" y="${y+15}" text-anchor="end" class="k" style="font-size:11.5px">${n(c,3)} × ${n(m,m<200&&m!==127?1:0)}</text><rect x="${X}" y="${y}" width="${f1(v*k)}" height="19" rx="3" fill="${b?(M<100?'#2f9e44':'#e8590c'):'#8fc1ff'}"/><text x="${f1(X+v*k+5)}" y="${y+15}" class="k" style="${wt}">${n(v,0)}</text>`}).join('')}`,
+  {opts:[['1','CuO: Cu = 64','',M<100],['2','CuO₂: Cu = 127','',M>100]],set:e=>{dpt=e},note:tr(M<100?'With CuO, copper falls in line with the other metals.':'With CuO₂, copper would need twice as much as every other metal.')+' '+tr('The heat that warms 1 gram by 1 °C, in joules, times the atomic weight. Today’s values.'),
+   alt:R.map(([s,c,m])=>`${s}: ${n(c*m,0)} J`).join('; ')+'.'});
+}
+return{hform,cuox,eudio,gvol,cshare,heatm,entime,ensurplus,enmull,enpull,enrow,enmetals,kjump,cajump,lnout,hgcause,mnrow,mncol,boiltest,outcause,gasrate,boltz,hieq,no2eq,ecell,coulomb,moh2,mopi,modiag,econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };

@@ -1,4 +1,5 @@
 """Every guided tour can be walked to the end, each step opens the view it names, and every question has an answer."""
+import collections
 import re
 from pathlib import Path
 
@@ -219,7 +220,7 @@ def test_the_core_tours_stand_in_threads(open_page):
     page = open_page('#view=cat&level=core', 'hu')
     page.click('#tourB')
     seen = page.evaluate("[...document.querySelectorAll('#tour h4')].map(h=>[h.textContent,(h.nextElementSibling.matches('p')?h.nextElementSibling:h).nextElementSibling.children.length])")
-    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 6], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 3]]
+    assert seen == [['Atom és kötés', 5], ['A táblázat rendje', 5], ['Reakciók', 6], ['Elemcsaládok', 10], ['Fény, atommag, történelem', 4]]
     assert 'Tetszőleges sorrendben' in page.evaluate("[...document.querySelectorAll('#tour h4')].find(h=>h.textContent==='Elemcsaládok').nextElementSibling.textContent")
 
 
@@ -289,7 +290,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 29, 16, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 16, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -520,7 +521,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 460
+    assert seen == 469
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1723,3 +1724,51 @@ def test_a_tour_named_in_a_text_is_a_link_there_and_back(open_page):
     assert 'How we came to know the atom · Step 6 of' in page.inner_text('#tour') and page.locator('#tourR').count() == 0
     page.evaluate("tourGo(TOURS.findIndex(t=>t.id==='mole'),0)")
     assert page.locator('#tourR').count() == 0
+
+
+def test_the_tour_on_weighing_atoms(open_page):
+    page = open_page('')
+    i = page.evaluate("TOURS.findIndex(t=>t.id==='weights')")
+    fig = lambda n: (page.evaluate(f'tourGo({i},{n - 1})'), page.wait_for_timeout(200))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    pick = lambda k: page.click(f'[data-fk="{k}"]')
+    # 8 g of oxygen, 1 g of hydrogen: the formula decides
+    fig(1)
+    assert 'HO: 8' in label() and 'H₂O: 16' in label() and 'HO₂: 4' in label()
+    # Humboldt and Gay-Lussac 1805: what was put in is what was used up and what was left
+    fig(4)
+    pick('h')
+    assert '300 H₂ + 100 O₂' in label() and '101.3 H₂' in label() and '100 O₂ and 198.7 H₂' in label()
+    pick('o')
+    assert '200 H₂ + 200 O₂' in label() and '101.7 O₂' in label() and '98.3 O₂ and 200 H₂' in label()
+    # the atoms add up on both sides of every reaction
+    fig(6)
+    for k in ('H2O', 'NH3', 'HCl', 'CO2'):
+        pick(k)
+        sides = [collections.Counter() for _ in 'ab']
+        for side, half in zip(sides, re.search(r'\. ([^.]*?→[^.]*)\.', label()).group(1).split('→')):
+            for term in half.split('+'):
+                n, f = re.match(r'\s*(\d*)\s*(\S+)', term).groups()
+                for el, q in re.findall(r'(Cl|[A-Z])([₀-₉]*)', f):
+                    side[el] += int(n or 1) * int(q.translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')) or 1)
+        assert sides[0] == sides[1] and sides[0], k
+    # Cannizzaro: the weights agree with the formulas we use today
+    today = {'methane': 'C1H4', 'carbon monoxide': 'C1O1', 'carbon dioxide': 'C1O2', 'ethylene': 'C2H4', 'alcohol': 'C2H6O1', 'ether': 'C4H10O1', 'hydrogen chloride': 'H1Cl1', 'hydrogen': 'H2', 'water': 'H2O1', 'ammonia': 'N1H3',
+             'oxygen': 'O2', 'acetic acid': 'C2H4O2', 'ethyl chloride': 'C2H5Cl1', 'chlorine': 'Cl2', 'ethylene chloride': 'C2H4Cl2'}
+    unit = {'C': 12, 'H': 1, 'O': 16, 'N': 14, 'Cl': 35.5}
+    fig(7)
+    for el in ('C', 'H', 'O', 'Cl'):
+        pick(el)
+        rows = re.findall(r'([a-z ]+): ([\d.]+), (\w+) ([\d.]+) = (\d+) × (\d+(?:\.\d)?)', label())
+        assert len(rows) >= 4
+        for name, total, e, part, n, u in rows:
+            f = {a: int(b) for a, b in re.findall(r'(Cl|[CHON])(\d+)', today[name.strip()])}
+            assert float(total) == sum(unit[a] * b for a, b in f.items()) and int(n) == f[e] and float(part) == int(n) * float(u) == f[e] * unit[e], name
+    # copper: with CuO in line with the other metals, with CuO₂ twice as much
+    fig(8)
+    pick('1')
+    v = [int(x) for x in re.findall(r': (\d+) J', label())]
+    assert max(v) - min(v) <= 3
+    pick('2')
+    v = [int(x) for x in re.findall(r': (\d+) J', label())]
+    assert v[0] > 1.7 * max(v[1:])
