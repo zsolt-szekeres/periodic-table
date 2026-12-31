@@ -433,7 +433,7 @@ def test_starter_legends_are_short(open_page):
 GROUPS = ['Overview', 'The substance', 'The atom', 'Electrons', 'Bonding and structure', 'Reactions', 'Nucleus', 'Nature and people']
 
 
-@pytest.mark.parametrize('level, groups, views', [('starter', 5, 19), ('core', 8, 34), ('higher', 8, 43), ('expert', 8, 47)])
+@pytest.mark.parametrize('level, groups, views', [('starter', 5, 21), ('core', 8, 36), ('higher', 8, 45), ('expert', 8, 49)])
 def test_eight_groups_in_the_same_order(open_page, level, groups, views):
     page = open_page(f'#view=cat&level={level}')
     seen = page.evaluate("[...document.querySelectorAll('#modes>.mg')].filter(g=>!g.hidden).map(g=>[g.querySelector('span').textContent,[...g.querySelectorAll('button')].filter(b=>!b.hidden).length])")

@@ -13,6 +13,12 @@ old = quantum.read_text(encoding='utf-8')
 new = re.sub(r"orbitals\.js\?v=\w+", 'orbitals.js?v=' + hashlib.sha1((root / 'orbitals.js').read_bytes()).hexdigest()[:8], old)
 if new != old:
     quantum.write_text(new, encoding='utf-8')
+# reactions.js loads reactdata.js in the same way
+react = root / 'reactions.js'
+old = react.read_text(encoding='utf-8')
+new = re.sub(r"reactdata\.js\?v=\w+", 'reactdata.js?v=' + hashlib.sha1((root / 'reactdata.js').read_bytes()).hexdigest()[:8], old)
+if new != old:
+    react.write_text(new, encoding='utf-8')
 text = page.read_text(encoding='utf-8')
 new = tag.sub(stamp, text)
 if new != text:

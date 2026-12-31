@@ -6,7 +6,8 @@ import pytest
 
 LV = ['starter', 'core', 'higher', 'expert']
 # the tour is the nearest one, though none of its steps opens this view
-NEAR = {('state', 3), ('state', 4), ('mass', 3), ('ltype', 3), ('ltype', 4), ('flame', 4)}
+NEAR = {('state', 3), ('state', 4), ('mass', 3), ('ltype', 3), ('ltype', 4), ('flame', 4),
+        ('rx', 1), ('rx', 2), ('rx', 3), ('rx', 4), ('make', 1), ('make', 2), ('make', 3), ('make', 4)}
 
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])
