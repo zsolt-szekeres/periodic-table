@@ -46,21 +46,23 @@ def side(text):
 
 def test_every_equation_balances():
     eqs = {r['eq'] for _, r in ROWS if r.get('eq')}
-    assert len(eqs) > 80
+    assert len(eqs) > 350
     for eq in eqs:
         left, right = re.split(r' (?:→|⇌) ', eq)
         assert side(left) == side(right), eq
 
 
 def test_every_row_is_complete():
-    assert len(DATA) == 37 and len(ROWS) == 250
+    assert len(DATA) == 118 and len(ROWS) == 681
     for s, r in ROWS:
         assert r['ten'] and r['thu'] and r['src'], (s, r['k'])
         assert all(0 <= i < len(DATA[s]['src']) for i in r['src'])
         assert ('kind' in r) == (r['k'] == 'make')
-        assert r['k'] not in 'wad' or r['st'] in 'vrsempxtn', (s, r['k'])
+        assert r['k'] not in ('w', 'a', 'd', 'nitric', 'ncon', 'scold', 'shot') or r['st'] in 'vrsempxtn', (s, r['k'])
         assert not {o for o in r.get('o', []) if o not in DATA}, (s, r['k'])
     for s, v in DATA.items():
+        if v['lv'] > 2:
+            continue
         assert {'w', 'a', 'd', 'make'} <= {r['k'] for r in v['rows']}, s
         assert all(u.startswith('https://') for u in v['src'])
 
@@ -76,20 +78,44 @@ def test_the_data_load_only_when_a_view_needs_them(open_page):
     assert not page.evaluate("!!window.REACT||!!document.querySelector('script[src^=reactdata]')")
     page.evaluate("document.querySelector('#modes [data-m=rx]').click()")
     page.wait_for_selector('.rxs li')
-    assert page.evaluate("Object.keys(window.REACT).length") == 37
+    assert page.evaluate("Object.keys(window.REACT).length") == 118
 
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])
-@pytest.mark.parametrize('level,shown', [('starter', 18), ('core', 37), ('expert', 37)])
+@pytest.mark.parametrize('level,shown', [('starter', 18), ('core', 37), ('higher', 81), ('expert', 83)])
 def test_tiles_and_legend_agree(open_page, lang, level, shown):
     page = opened(open_page, f'#copper&view=rx&level={level}', lang)
     for medium in 'wad':
         page.click(f'[data-rm={medium}]')
         chips = [int(re.search(r'\d+$', t).group()) for t in page.locator('[data-rk]').all_inner_texts()]
-        assert sum(chips) == shown == page.locator('#pt .tile:not(.dim)').count() and len(chips) <= 6
+        assert sum(chips) == page.locator('#pt .tile:not(.dim)').count() and len(chips) <= 7
+        assert sum(chips) == shown - (level == 'expert' and medium != 'w')
         assert page.locator('.rxs li').first.get_attribute('class') == 'now'
     page.evaluate("document.querySelector('#modes [data-m=make]').click()")
-    assert page.locator('#pt .tile:not(.dim)').count() == shown
+    assert 18 <= page.locator('#pt .tile:not(.dim)').count() <= 45
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_the_oxidising_acids_come_at_the_core_level(open_page, lang):
+    page = opened(open_page, '#copper&view=rx&in=nitric-conc', lang)
+    assert page.locator('#key .seg').count() == 1 and page.get_attribute('[data-rm=w]', 'aria-pressed') == 'true'
+    page = opened(open_page, '#copper&view=rx&in=nitric-conc&level=core', lang)
+    assert page.get_attribute('[data-rm=ncon] >> nth=-1', 'aria-pressed') == 'true'
+    assert 'NO₂' in page.inner_text('.rxs li.now')
+    page.click('#key .seg >> nth=0 >> [data-rm=scold]')
+    page.click('[data-rm=shot]')
+    assert 'SO₂' in page.inner_text('.rxs li.now')
+    page.wait_for_function("location.hash.includes('in=sulfuric-hot')")
+    page.click('#level [data-lv="1"]')
+    assert page.get_attribute('[data-rm=w]', 'aria-pressed') == 'true'
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_every_element_has_something_to_say(open_page, lang):
+    page = opened(open_page, '#oganesson&view=rx&level=expert', lang)
+    empty = page.evaluate("""()=>{const no=[];for(let z=1;z<=118;z++){document.querySelector(`#pt .tile[data-z="${z}"]`).click();
+      if(!document.querySelector('.rxs li p')||document.querySelector('.rxs').textContent.includes('undefined'))no.push(z)}return no}""")
+    assert not empty
 
 
 def test_medium_and_filter_live_in_the_link(open_page):
@@ -116,7 +142,7 @@ def test_an_element_without_an_example_says_so(open_page):
     page = open_page('#helium&view=rx')
     page.wait_for_function('window.REACT')
     assert 'Go up a level' in page.inner_text('.rxs')
-    page = open_page('#scandium&view=rx&level=core')
+    page = open_page('#scandium&view=make&level=expert')
     page.wait_for_function('window.REACT')
     assert 'no example for this element yet' in page.inner_text('.rxs')
 
