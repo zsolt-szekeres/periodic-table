@@ -1,4 +1,8 @@
 """Oxide character, the ion stepper, the hydride question and the newer puzzles."""
+import re
+
+import pytest
+
 from conftest import pick_kind
 
 
@@ -123,6 +127,31 @@ def test_frost_diagram_at_advanced_level(open_page):
     assert page.locator('#info .frost').count() == 0
 
 
+# Bratsch 1989, potentials at pH 0: state: volt-equivalent worked out from his couples; the state(s) above the line of their neighbours
+FROST_NEW = {
+    'oxygen': ({-2: -2 * 1.2291, -1: -0.695, 0: 0}, 1),
+    'phosphorus': ({-3: 3 * 0.046, 0: 0, 1: -0.45, 3: 3 * -0.47, 5: 5 * -0.402}, 1),
+    'sulfur': ({-2: -2 * 0.144, 0: 0, 4: 4 * 0.450, 6: 6 * 0.333}, 1),
+    'chlorine': ({-1: -1.3604, 0: 0, 1: 1.630, 3: 1.630 + 2 * 1.674, 4: 1.630 + 2 * 1.674 + 1.184, 5: 5 * 1.458, 7: 7 * 1.392}, 1),
+    'bromine': ({-1: -1.078, 0: 0, 1: 1.604, 5: 5 * 1.513, 7: 5 * 1.513 + 2 * 1.745}, 1),
+    'iodine': ({-1: -0.535, 0: 0, 1: 1.430, 5: 5 * 1.200, 7: 5 * 1.200 + 2 * 1.567}, 1),
+    'titanium': ({0: 0, 2: 2 * -1.60, 3: 3 * -1.37, 4: 4 * -1.00}, 0),
+    'vanadium': ({0: 0, 2: 2 * -1.125, 3: 2 * -1.125 - 0.255, 4: 2 * -1.125 - 0.255 + 0.337, 5: 5 * -0.233}, 0),
+    'cobalt': ({0: 0, 2: 2 * -0.282, 3: 2 * -0.282 + 1.92}, 0),
+}
+
+
+@pytest.mark.parametrize('el', FROST_NEW)
+def test_frost_points_follow_bratsch(open_page, el):
+    want, above = FROST_NEW[el]
+    f = open_page(f'#{el}&view=ox&level=expert').locator('#info .frost')
+    label = f.locator('svg').get_attribute('aria-label').split(':', 1)[1].replace('−', '-')
+    got = {int(a): float(b) for a, b in re.findall(r'([+-]?\d+) (-?[\d.]+) V', label)}
+    assert got.keys() == want.keys()
+    assert all(abs(got[k] - want[k]) < .0101 for k in want), (got, want)
+    assert f.locator('path.fd').count() == above
+
+
 def test_redox_estimates_and_ferrate(open_page):
     page = open_page('#germanium&view=redox&level=advanced')
     assert 'estimate' in page.locator('#info .redox .ev').inner_text()
@@ -131,9 +160,11 @@ def test_redox_estimates_and_ferrate(open_page):
     page = open_page('#iron&view=ox&level=expert')
     f = page.locator('#info .frost')
     assert f.locator('circle[style]').count() == 1 and 'estimate' in f.inner_text()  # ferrate: a hollow dot
-    for el in ('iron', 'manganese', 'chromium', 'copper', 'nitrogen'):  # no label runs off the figure
+    for el in ('iron', 'manganese', 'chromium', 'copper', 'nitrogen', *FROST_NEW):  # no label runs off the figure
         page = open_page(f'#{el}&view=ox&level=expert')
         assert page.evaluate("(()=>{const s=document.querySelector('#info .frost svg'),b=s.getBoundingClientRect();return [...s.querySelectorAll('.fs')].every(t=>{const r=t.getBoundingClientRect();return r.left>=b.left-.5&&r.right<=b.right+.5&&r.top>=b.top-.5})})()"), el
+        # nor do two texts of the figure cover each other
+        assert page.evaluate("(()=>{const r=[...document.querySelectorAll('#info .frost svg text:not([transform])')].map(t=>t.getBoundingClientRect());return r.every((a,i)=>r.every((b,j)=>j<=i||a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+4||b.bottom<=a.top+4))})()"), el
 
 
 def test_review5_ion_fixes(open_page):
