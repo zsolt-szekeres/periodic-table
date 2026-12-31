@@ -181,6 +181,7 @@ window.HU_UI={
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',
 'Hide text':'Szöveg elrejtése',
+"Which tour builds on which, and which ones you have done":"Melyik túra mire épül, és melyiket végezted már el",
 "Filter":"Szűrő",
 "all elements":"minden elem",
 "Show only":"Csak ezek",
