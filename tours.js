@@ -1932,11 +1932,18 @@ window.TOURS=[
    },
    {
     "h": "#view=mass&level=core",
-    "en": "This number is about 602 000 000 000 000 000 000 000, or 6.02 × 10²³, and that many particles are one mole (mol). It is a counting word, like a dozen, only enormous: counting one per second, you would need over a million times the age of the Universe. Since 2019 the mole has been defined by a fixed number, 6.022 140 76 × 10²³.[1,2]",
-    "hu": "Ez a szám nagyjából 602 000 000 000 000 000 000 000, vagyis 6,02 × 10²³, és ennyi részecske egy mól (jele: mol). Számnév, mint a tucat, csak óriási: ha másodpercenként egyet számolnál, a Világegyetem koránál több mint egymilliószor hosszabb időre volna szükséged. 2019 óta a mólt egy rögzített szám határozza meg: 6,022 140 76 × 10²³.[1,2]",
+    "en": "This number is about 602 000 000 000 000 000 000 000, or 6.02 × 10²³, and that many particles are one mole (mol). It is a counting word, like a dozen, only enormous: counting one per second, you would need over a million times the age of the Universe. Since 2019 the mole has been defined by a fixed number, 6.022 140 76 × 10²³.[1,2] Another tour tells how the atoms were counted.",
+    "hu": "Ez a szám nagyjából 602 000 000 000 000 000 000 000, vagyis 6,02 × 10²³, és ennyi részecske egy mól (jele: mol). Számnév, mint a tucat, csak óriási: ha másodpercenként egyet számolnál, a Világegyetem koránál több mint egymilliószor hosszabb időre volna szükséged. 2019 óta a mólt egy rögzített szám határozza meg: 6,022 140 76 × 10²³.[1,2] Arról, hogyan számolták meg az atomokat, egy másik túra mesél.",
     "src": [
      "https://www.bipm.org/en/si-base-units/mole",
      "https://www.bipm.org/documents/20126/52505189/SI-statement.pdf/a42e1340-2a8f-7cf4-e5c6-ee090d908200"
+    ],
+    "go": [
+     [
+      "avogadro",
+      "how the atoms were counted",
+      "hogyan számolták meg az atomokat"
+     ]
     ]
    },
    {
@@ -6663,12 +6670,19 @@ window.TOURS=[
    },
    {
     "h": "#carbon&view=lat&level=higher",
-    "en": "How do we know where the atoms are? In 1912 Max von Laue and his colleagues sent X-rays through a crystal.[1] Its rows of atoms spread the rays into a pattern of spots, much as the grooves of a CD split light into colours. In 1913 William Henry Bragg and his son Lawrence worked back from such patterns to the positions of the atoms, in table salt and in diamond.[2] The same method later helped to find the shape of DNA.",
-    "hu": "Honnan tudjuk, hol vannak az atomok? 1912-ben Max von Laue és munkatársai röntgensugarat bocsátottak át egy kristályon.[1] Az atomsorok foltok mintázatává térítették el a sugarat, ahogy egy CD barázdái színekre bontják a fényt. 1913-ban William Henry Bragg és fia, Lawrence az ilyen mintázatokból visszaszámolta az atomok helyét a konyhasóban és a gyémántban.[2] Később ugyanez a módszer segített megtalálni a DNS alakját is.",
+    "en": "How do we know where the atoms are? In 1912 Max von Laue and his colleagues sent X-rays through a crystal.[1] Its rows of atoms spread the rays into a pattern of spots, much as the grooves of a CD split light into colours. In 1913 William Henry Bragg and his son Lawrence worked back from such patterns to the positions of the atoms, in table salt and in diamond.[2] The same method later helped to find the shape of DNA. Another tour goes through such an experiment step by step.",
+    "hu": "Honnan tudjuk, hol vannak az atomok? 1912-ben Max von Laue és munkatársai röntgensugarat bocsátottak át egy kristályon.[1] Az atomsorok foltok mintázatává térítették el a sugarat, ahogy egy CD barázdái színekre bontják a fényt. 1913-ban William Henry Bragg és fia, Lawrence az ilyen mintázatokból visszaszámolta az atomok helyét a konyhasóban és a gyémántban.[2] Később ugyanez a módszer segített megtalálni a DNS alakját is. Egy ilyen kísérletet egy másik túra lépésről lépésre végigvezet.",
     "sec": "lattice",
     "src": [
      "https://nobelprize.org/laureate/19",
      "https://blog.oup.com/2013/08/100th-anniversary-first-crystal-structure-determinations-bragg/"
+    ],
+    "go": [
+     [
+      "xray",
+      "such an experiment step by step",
+      "Egy ilyen kísérletet"
+     ]
     ]
    }
   ],
@@ -6767,53 +6781,18 @@ window.TOURS=[
    },
    {
     "h": "#copper&view=vol&level=higher",
-    "en": "There is a way to avoid the question of the edge: ask how much room an atom takes up, together with its share of the gaps. Weigh a piece of the element, measure its volume, and you have the density. The atomic weight divided by the density is the atomic volume; Lothar Meyer plotted it as early as 1870.[1] For copper 63.55 ÷ 8.96 = 7.09 cm³ per mole. Divided by Avogadro’s number this is 0.0118 nm³ for one atom. It assumes that the piece is pure and has no pores or bubbles. It says nothing of how the atoms are arranged.",
-    "hu": "Van út, amely elkerüli a szélek kérdését: azt nézzük meg, mekkora hely jut egy atomra, a rá eső hézagokkal együtt. Mérd le az elem egy darabját, mérd meg a térfogatát, és megvan a sűrűség. Az atomtömeg osztva a sűrűséggel az atomtérfogat; Lothar Meyer már 1870-ben ábrázolta.[1] A réznél 63,55 ÷ 8,96 = 7,09 cm³ jut egy mólra. Az Avogadro-számmal osztva ez egy atomra 0,0118 nm³. Ez feltételezi, hogy a darab tiszta, és nincsenek benne pórusok vagy buborékok. Arról, hogyan rendeződnek el az atomok, semmit sem mond.",
+    "en": "There is a way to avoid the question of the edge: ask how much room an atom takes up, together with its share of the gaps. Weigh a piece of the element, measure its volume, and you have the density. The atomic weight divided by the density is the atomic volume; Lothar Meyer plotted it as early as 1870.[1] For copper 63.55 ÷ 8.96 = 7.09 cm³ per mole. Divided by Avogadro’s number this is 0.0118 nm³ for one atom. The same volume can also be found without weighing anything, from an X-ray experiment, and the two results agree.",
+    "hu": "Van út, amely elkerüli a szélek kérdését: azt nézzük meg, mekkora hely jut egy atomra, a rá eső hézagokkal együtt. Mérd le az elem egy darabját, mérd meg a térfogatát, és megvan a sűrűség. Az atomtömeg osztva a sűrűséggel az atomtérfogat; Lothar Meyer már 1870-ben ábrázolta.[1] A réznél 63,55 ÷ 8,96 = 7,09 cm³ jut egy mólra. Az Avogadro-számmal osztva ez egy atomra 0,0118 nm³. Ugyanez a térfogat mérleg nélkül is kijön, egy röntgenkísérletből, és a két eredmény egyezik.",
     "src": [
      "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
+    ],
+    "go": [
+     [
+      "xray",
+      "an X-ray experiment",
+      "egy röntgenkísérletből"
+     ]
     ]
-   },
-   {
-    "h": "#copper&view=lat&level=higher",
-    "en": "The second way looks inside. When a wave meets regularly spaced obstacles, the scattered waves strengthen each other in a few directions and cancel in the rest: this is diffraction. X-rays suit crystals because their wavelength is about as long as the distance of the atoms. William Lawrence Bragg saw it as reflection from layers of atoms: there is a strong beam only if the wave from the next layer lags by a whole number of wavelengths, 2d·sin θ = nλ.[1] So an angle, read off exactly, gives the distance d of the layers. Try the two angles of the figure.",
-    "hu": "A második út belülre néz. Ha egy hullám szabályos távolságban álló akadályokba ütközik, a szórt hullámok néhány irányban erősítik, a többiben kioltják egymást: ez a diffrakció (elhajlás). A röntgensugár azért illik a kristályokhoz, mert a hullámhossza nagyjából akkora, mint az atomok távolsága. William Lawrence Bragg atomrétegekről való visszaverődésnek látta: csak akkor van erős sugár, ha a következő rétegről jövő hullám egész számú hullámhosszal marad le, 2d·sin θ = nλ.[1] Egy pontosan leolvasott szög így megadja a rétegek d távolságát. Próbáld ki az ábra két szögét.",
-    "src": [
-     "https://www.iucr.org/__data/assets/pdf_file/0011/722/chap5.pdf"
-    ],
-    "fig": "bragg"
-   },
-   {
-    "h": "#copper&view=lat&level=higher",
-    "en": "From the layers comes the cell: in copper a cube with an edge of 361.5 pm.[1] Its volume is 0.0472 nm³. It holds four atoms, so 0.0118 nm³ falls to each, the same as before, and no density was needed. What does this assume? That the same cell repeats all through the crystal. That the wavelength is known. And that the atoms in the cell have been counted correctly; in 1913 Bragg still needed the density for this,[2] today the brightness of the beams tells it. Diffraction sees the average cell. If here and there an atom is missing, the edge hardly changes. No assumption is made about the shape or the edge of the atoms.",
-    "hu": "A rétegekből adódik a cella: a réznél 361,5 pm élű kocka.[1] A térfogata 0,0472 nm³. Négy atom van benne, tehát egyre 0,0118 nm³ jut, ugyanannyi, mint az előbb, pedig a sűrűség nem is kellett. Mit tételez fel ez az út? Azt, hogy ugyanaz a cella ismétlődik az egész kristályban. Hogy ismerjük a hullámhosszat. És hogy jól számoltuk meg a cella atomjait; 1913-ban Braggnek ehhez még kellett a sűrűség,[2] ma a sugarak erőssége árulja el. A diffrakció az átlagos cellát látja. Ha itt-ott hiányzik egy atom, a cella éle alig változik. Az atomok alakjáról és széléről viszont nem kell semmit feltételezni.",
-    "src": [
-     "https://winter.group.shef.ac.uk/webelements/copper/crystal_structure.html",
-     "https://www.iucr.org/__data/assets/pdf_file/0011/722/chap5.pdf"
-    ]
-   },
-   {
-    "h": "#view=scat&level=higher&question=19",
-    "en": "One way starts from a scale and a lump you can hold, the other from an angle and a cell a million times smaller than a grain of sand. Here the two are set against each other. For 67 of the 86 elements they agree within half a percent, for 79 within two percent. This tells us two things. The lump is made of the same cell all the way through, with hardly any hidden holes. And Avogadro’s number, which connects the two scales, is right: if it were wrong, every point would lie on the same side of the line, by the same percentage.",
-    "hu": "Az egyik út egy mérlegről és egy kézbe vehető darabról indul, a másik egy szögről és egy olyan celláról, amely egy homokszemnél milliószor kisebb. Itt a kettőt egymással szemben látod. A 86 elemből 67-nél fél százalékon belül egyeznek, 79-nél két százalékon belül. Ez két dolgot üzen. A darab végig ugyanabból a cellából épül fel, alig van benne rejtett üreg. És helyes az Avogadro-szám is, amely a két léptéket összeköti: ha rossz volna, minden pont a vonal azonos oldalára esne, ugyanannyi százalékkal."
-   },
-   {
-    "h": "#silicon&view=lat&level=higher",
-    "en": "How good the agreement is matters as well. In the 1930s the crystal method gave a charge of the electron 0.6% larger than Robert Millikan’s famous oil drops. Such a gap looks small, but it was far beyond the errors of both. The fault lay in Millikan’s value for the viscosity of air; with the right one the two agreed.[1] Later the method was turned round. In nearly perfect spheres of silicon the atoms were counted from the cell and the density, eight to a cell, and Avogadro’s number was found to two parts in a hundred million.[2] This helped to redefine the kilogram and the mole in 2019.",
-    "hu": "Az is számít, mennyire jó az egyezés. Az 1930-as években a kristályos módszer 0,6%-kal nagyobb elektrontöltést adott, mint Robert Millikan híres olajcseppjei. Ez a rés kicsinek látszik, de jóval túl volt mindkét mérés hibáján. A hiba Millikannek a levegő viszkozitására használt értékében volt; a helyessel a kettő egyezett.[1] Később megfordították a módszert. Szinte tökéletes szilíciumgömbökben a cellából és a sűrűségből megszámolták az atomokat, cellánként nyolcat, és az Avogadro-számot két százmilliomod résznyi pontossággal kapták meg.[2] Ez is kellett ahhoz, hogy 2019-ben újradefiniálják a kilogrammot és a mólt.",
-    "src": [
-     "https://pml.nist.gov/cuu/Constants/historical1.html",
-     "https://arxiv.org/pdf/1512.05642"
-    ],
-    "fig": "volagree"
-   },
-   {
-    "h": "#iron&view=lat&level=higher",
-    "en": "And if the two do not agree, that is news too. Sometimes we compare different things: bromine was weighed as a liquid, but its crystal was measured frozen, and it takes up a fifth less room. Sometimes atoms are missing. In iron(II) oxide there are 5.8% more oxygen atoms than iron atoms. Are there extra oxygen atoms between the others, or are iron atoms missing? The cell alone cannot tell. The density can: the first would give 6.08 g/cm³, the second 5.74, and 5.73 was measured.[1] About one iron place in eighteen is empty.",
-    "hu": "Ha pedig a kettő nem egyezik, az is hír. Néha nem ugyanazt hasonlítjuk össze: a brómot folyadékként mérték le, a kristályát viszont fagyott állapotban, és az egyötöddel kevesebb helyet foglal el. Néha atomok hiányoznak. A vas(II)-oxidban 5,8%-kal több az oxigénatom, mint a vasatom. Plusz oxigénatomok ültek be a többi közé, vagy vasatomok hiányoznak? A cella egymaga nem árulja el. A sűrűség igen: az első 6,08 g/cm³-t adna, a második 5,74-ot, a mért érték pedig 5,73.[1] Nagyjából minden tizennyolcadik vashely üres.",
-    "src": [
-     "https://catalogimages.wiley.com/images/db/pdf/9780470077948.excerpt.pdf"
-    ],
-    "fig": "feo"
    },
    {
     "h": "#sodium&view=met&level=higher",
@@ -6844,6 +6823,144 @@ window.TOURS=[
    },
    {
     "q": {
+     "en": "Why does the atomic volume need no decision about the edge of the atom?",
+     "hu": "Miért nem kell az atomtérfogathoz eldönteni, hol van az atom széle?"
+    },
+    "a": {
+     "en": "Because the volume of the whole piece is divided by the number of atoms. The gaps between the atoms are shared out too.",
+     "hu": "Mert az egész darab térfogatát osztjuk el az atomok számával. Az atomok közti hézagokat is szétosztjuk."
+    }
+   }
+  ]
+ },
+ {
+  "id": "xray",
+  "lv": 3,
+  "en": "How far apart are the atoms? An X-ray experiment step by step",
+  "hu": "Milyen messze vannak egymástól az atomok? Egy röntgenkísérlet lépésről lépésre",
+  "pre": [
+   "How are the atoms of a crystal arranged?"
+  ],
+  "steps": [
+   {
+    "h": "#copper&view=vol&level=higher",
+    "en": "How much room does one copper atom take up? A pair of scales can answer. One cubic centimetre of copper weighs 8.96 g, and one mole weighs 63.55 g. So one mole fills 63.55 ÷ 8.96 = 7.09 cm³. Divided by Avogadro’s number this is 0.0118 nm³ for one atom, together with its share of the gaps. The piece must be pure and must have no pores or bubbles. But the scales say nothing of how the atoms are arranged. For that we have to look inside, and the result will show whether 0.0118 is right.",
+    "hu": "Mekkora hely jut egyetlen rézatomra? Egy mérleg is felel rá. Egy köbcentiméter réz 8,96 g, egy mól réz 63,55 g. Egy mól tehát 63,55 ÷ 8,96 = 7,09 cm³-t tölt ki. Az Avogadro-számmal osztva ez egy atomra 0,0118 nm³, a rá eső hézagokkal együtt. A darabnak tisztának kell lennie, pórusok és buborékok nélkül. Arról viszont, hogyan rendeződnek el az atomok, a mérleg semmit sem mond. Ehhez bele kell nézni a fémbe, és az is kiderül majd, helyes-e a 0,0118."
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "Visible light cannot show atoms: its waves are about two thousand times longer than the distance of two atoms. X-rays have waves about as long as that distance. When they pass through a crystal, every atom scatters a little of them in all directions. In most directions these small waves cancel each other. In a few directions they all arrive in step, crest on crest, and add up to a strong beam. This is diffraction. We do not see the atoms; we measure in which directions the strong beams leave, and work back from there.",
+    "hu": "Látható fénnyel nem lehet atomokat látni: a hullámai nagyjából kétezerszer hosszabbak két atom távolságánál. A röntgensugár hullámai körülbelül akkorák, mint ez a távolság. Amikor áthalad egy kristályon, minden atom szétszór belőle egy keveset, minden irányba. A legtöbb irányban ezek a kis hullámok kioltják egymást. Néhány irányban viszont mind egyszerre érkeznek, hullámhegy a hullámhegyre, és erős sugárrá adódnak össze. Ez a diffrakció, magyarul elhajlás. Az atomokat tehát nem látjuk. Azt mérjük meg, merre indulnak az erős sugarak, és abból számolunk vissza."
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "The experiment: a tube gives X-rays of a single known wavelength, here 154.2 pm. The beam hits copper powder. The powder is made of countless tiny crystals that lie in every possible direction, so some of them always lie just right. A detector moves round the sample on an arc and counts the radiation. We choose the angle at which the detector stands: how far it has turned from the straight line of the beam. This angle is called 2θ. At most angles hardly anything arrives. In one measurement on copper there were strong beams at 43.2°, 50.5°, 74.1° and 89.9°.[1] Try them.",
+    "hu": "A kísérlet: egy röntgencső egyetlen, ismert hullámhosszú sugárzást ad, itt 154,2 pm-eset. A sugár rézporra esik. A por rengeteg apró kristályból áll, és ezek mindenféle irányban fekszenek, így mindig akad köztük olyan, amelyik éppen jó helyzetben van. Egy detektor körív mentén jár a minta körül, és számolja a beérkező sugárzást. Mi azt a szöget állítjuk be, amelynél a detektor áll: mennyire fordult el a sugár egyenes irányától. Ezt a szöget jelöli 2θ. A legtöbb szögnél alig érkezik valami. Egy rézen végzett mérésben 43,2°, 50,5°, 74,1° és 89,9° volt az a négy szög, ahol erős sugár jött.[1] Próbáld ki őket.",
+    "src": [
+     "https://www.eng.hokudai.ac.jp/labo/lmsm/jikken/text/Cu-Ti/peak.pdf"
+    ],
+    "fig": "xrdscan"
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "Why just there? William Lawrence Bragg pictured the crystal as a stack of atomic layers that reflect the beam like weak mirrors.[1] The beam meets the layer at an angle θ and leaves it at the same θ, so it turns by 2θ in all. That is why half of the measured angle is used: 43.2° gives 21.6°. The wave from the second layer travels farther, by 2d·sin θ, where d is the distance of the two layers. If this extra path is exactly one wavelength, the two waves are in step again. In the figure you can see this at 21.6°; at 10.6° it is half a wavelength, and nothing is left.",
+    "hu": "Miért éppen ott? William Lawrence Bragg úgy képzelte el a kristályt, mint egymáson fekvő atomrétegeket, amelyek gyenge tükrökként verik vissza a sugarat.[1] A sugár θ szögben éri a réteget, és ugyanakkora θ szögben hagyja el, összesen tehát 2θ-val fordul el. Ezért kell a mért szög felével számolni: a 43,2°-ból 21,6° lesz. A második rétegről visszavert hullám hosszabb utat tesz meg, mégpedig 2d·sin θ-val, ahol d a két réteg távolsága. Ha ez a többlet éppen egy hullámhossz, a két hullám megint egyszerre lép. Az ábrán ezt 21,6°-nál látod. 10,6°-nál a többlet csak fél hullámhossz, és a két hullám kioltja egymást.",
+    "src": [
+     "https://www.iucr.org/__data/assets/pdf_file/0011/722/chap5.pdf"
+    ],
+    "fig": "bragg"
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "Now we can calculate. The extra path is one wavelength: 2d·sin θ = 154.2 pm. With θ = 21.6° this gives d = 154.2 ÷ (2 × 0.368) = 209 pm. The textbook formula is 2d·sin θ = nλ, where n may be 1, 2, 3 and so on, because the waves are also in step if the extra path is two or three wavelengths. How do we know n? We need not know it. A lag of two wavelengths between layers 209 pm apart gives the same angle as a lag of one between layers half as far apart. So by agreement n is always taken as 1, and every strong beam gets its own distance: 209, 181, 128 and 109 pm. Which layers these are comes next.",
+    "hu": "Most már számolhatunk. Az úttöbblet egy hullámhossz: 2d·sin θ = 154,2 pm. Ha θ = 21,6°, akkor d = 154,2 ÷ (2 × 0,368) = 209 pm. A tankönyvi képlet 2d·sin θ = nλ, ahol n lehet 1, 2, 3 és így tovább, mert a hullámok akkor is egyszerre lépnek, ha a többlet két vagy három hullámhossz. Honnan tudjuk, mennyi az n? Nem is kell tudnunk. Ha a 209 pm-re lévő rétegek között két hullámhossz a különbség, az ugyanazt a szöget adja, mint ha feleakkora távolságra lévő rétegek között egy volna. Ezért megállapodás szerint n mindig 1, és minden erős sugárhoz saját távolság tartozik: 209, 181, 128 és 109 pm. Hogy ezek milyen rétegek, az a következő lépés."
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "One cube explains all four distances. A crystal can be sliced into layers in many directions, and each direction has its own distance. Look at the layers of 209 pm: they cut the cube at a slant, at right angles to its body diagonal. From one corner to the opposite one the diagonal crosses three gaps, so it is 3 × 209 = 627 pm long. The diagonal of a cube is √3 = 1.732 times its edge, so the edge is 627 ÷ 1.732 = 362 pm. The layers of 181 pm lie parallel to a face, two gaps to an edge: 2 × 181 = 362 pm again. The four beams agree on the same cube. That is the proof that it is a cube. More exact measurements give 361.5 pm.[1]",
+    "hu": "Mind a négy távolságot egyetlen kocka magyarázza. Egy kristályt sokféle irányban fel lehet szeletelni rétegekre, és minden irányban más a rétegek távolsága. Nézd a 209 pm-es rétegeket: ferdén vágják a kockát, a testátlójára merőlegesen. Az egyik csúcstól az átellenesig a testátló három rétegközt ível át, a hossza tehát 3 × 209 = 627 pm. Egy kocka testátlója az élének √3 = 1,732-szerese, az él így 627 ÷ 1,732 = 362 pm. A 181 pm-es rétegek a kocka lapjával párhuzamosak, és egy élre két rétegköz jut: 2 × 181, megint 362 pm. A négy sugár ugyanazt a kockát adja, ebből tudjuk, hogy valóban kocka. A pontosabb mérések szerint az éle 361,5 pm.[1]",
+    "src": [
+     "https://winter.group.shef.ac.uk/webelements/copper/crystal_structure.html"
+    ],
+    "fig": "cubecut"
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "How many atoms belong to this cube? The beams tell it by their strength, and most of all by which of them are missing. Suppose there were atoms only at the corners. Then there would be a strong beam at 24.6°, from layers one edge apart. In copper there is none. Something wipes it out: another layer halfway between, with just as many atoms.[1] An atom in the middle of the cube would do this too, but it would also wipe out the beam at 43.2°, and that one is strong. Atoms in the middle of the faces fit every beam. So count: 8 corners, each shared by 8 cubes, make 1 atom; 6 faces, each shared by 2 cubes, make 3. Together 4.",
+    "hu": "Hány atom tartozik ehhez a kockához? A sugarak erőssége árulja el, leginkább pedig az, hogy melyik sugár hiányzik. Tegyük fel, hogy csak a csúcsokon ülnek atomok. Akkor 24,6°-nál erős sugarat kellene látnunk, az egy élnyire lévő rétegekről. A réznél ott nincs semmi. Valami kioltja: félúton van még egy réteg, ugyanannyi atommal.[1] Egy atom a kocka közepén is kioltaná, de az a 43,2°-os sugarat is eltüntetné, az pedig nagyon is erős. A lapok közepén ülő atomok viszont minden sugárral összeférnek. Számoljunk: a 8 csúcs mindegyikén 8 kocka osztozik, ez 1 atom; a 6 lap mindegyikén 2 kocka, ez 3 atom. Összesen 4.",
+    "src": [
+     "https://macxray.chem.upenn.edu/cells/nacl4.html"
+    ],
+    "fig": "halfway"
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "Now the volume of one atom follows. The cube is 0.3615³ = 0.0472 nm³, and a quarter of it is 0.0118 nm³. The scales gave the same. In 1913 Bragg still used the density to find how many atoms a cell holds.[1] That is less of a circle than it seems, because this number must be whole: the density of copper gives 4.01, so it can only be 4. With 3 or 5 the volume would be off by a fifth or more. What does this way assume? That the same cube repeats all through the crystal, and that the wavelength is known. It assumes nothing about the shape or the edge of the atoms.",
+    "hu": "Ebből már kijön egy atom térfogata. A kocka 0,3615³ = 0,0472 nm³, a negyede 0,0118 nm³. Ugyanennyit adott a mérleg is. 1913-ban Bragg még a sűrűségből állapította meg, hány atom van egy cellában.[1] Ez kevésbé körbenforgó, mint amilyennek látszik, mert ennek a számnak egésznek kell lennie: a réz sűrűségéből 4,01 adódik, ez csak 4 lehet. Ha 3 vagy 5 volna, a térfogat legalább egyötödével eltérne. Mit tételez fel ez az út? Azt, hogy ugyanaz a kocka ismétlődik az egész kristályban, és hogy ismerjük a hullámhosszat. Az atomok alakjáról és széléről semmit sem kell feltennie.",
+    "src": [
+     "https://www.iucr.org/__data/assets/pdf_file/0011/722/chap5.pdf"
+    ]
+   },
+   {
+    "h": "#view=scat&level=higher&question=19",
+    "en": "One way starts from a scale and a lump you can hold, the other from an angle and a cell a million times smaller than a grain of sand. Here the two are set against each other. For 67 of the 86 elements they agree within half a percent, for 79 within two percent. This tells us two things. The lump is made of the same cell all the way through, with hardly any hidden holes. And Avogadro’s number, which connects the two scales, is right: if it were wrong, every point would lie on the same side of the line, by the same percentage.",
+    "hu": "Az egyik út egy mérlegről és egy kézbe vehető darabról indul, a másik egy szögről és egy olyan celláról, amely egy homokszemnél milliószor kisebb. Itt a kettőt egymással szemben látod. A 86 elemből 67-nél fél százalékon belül egyeznek, 79-nél két százalékon belül. Ez két dolgot üzen. A darab végig ugyanabból a cellából épül fel, alig van benne rejtett üreg. És helyes az Avogadro-szám is, amely a két léptéket összeköti: ha rossz volna, minden pont a vonal azonos oldalára esne, ugyanannyi százalékkal.",
+    "go": [
+     [
+      "avogadro",
+      "Avogadro’s number, which connects the two scales, is right",
+      "helyes az Avogadro-szám is"
+     ]
+    ]
+   },
+   {
+    "h": "#iron&view=lat&level=higher",
+    "en": "And if the two do not agree, that is news too. Sometimes we compare different things: bromine was weighed as a liquid, but its crystal was measured frozen, and it takes up a fifth less room. Sometimes atoms are missing. Iron(II) oxide is written FeO, as if there were one oxygen for every iron. In one sample, however, the analysis found 5.8% more oxygen atoms than iron atoms.[1] Either extra oxygen atoms have squeezed in, or iron atoms are missing. The size of the cell does not tell which. The density does: extra oxygen would make the crystal heavier, 6.08 g/cm³, missing iron lighter, 5.74. The measured value is 5.73.[1] So iron is missing.",
+    "hu": "Ha pedig a kettő nem egyezik, az is hír. Néha nem ugyanazt hasonlítjuk össze: a brómot folyadékként mérték le, a kristályát viszont fagyott állapotban, és az egyötöddel kevesebb helyet foglal el. Néha atomok hiányoznak. A vas(II)-oxidot FeO-nak írjuk, mintha minden vasatomra egy oxigénatom jutna. Az egyik mintában azonban az elemzés 5,8%-kal több oxigénatomot talált, mint vasatomot.[1] Vagy plusz oxigénatomok préselődtek a többi közé, vagy vasatomok hiányoznak. A cella méretéből ez nem derül ki. A sűrűségből igen: a plusz oxigéntől nehezebb lenne a kristály, 6,08 g/cm³, a hiányzó vastól könnyebb, 5,74. A mért érték 5,73.[1] Tehát vas hiányzik.",
+    "src": [
+     "https://catalogimages.wiley.com/images/db/pdf/9780470077948.excerpt.pdf"
+    ],
+    "fig": "feo"
+   },
+   {
+    "h": "#iron&view=ox&level=higher",
+    "en": "So is the formula not FeO? Strictly speaking it is not. For 200 oxygen atoms there are only 189 iron atoms, and 11 iron places are empty, about one in eighteen. The exact formula is Fe₀.₉₄₅O; FeO is a rounded one. But then how do the charges work out? The 200 O²⁻ ions carry 400 negative charges. If all 189 iron ions were Fe²⁺, there would be only 378 positive ones, 22 too few. The crystal is neutral, so 22 of the iron ions have given up one more electron: they are Fe³⁺. For each empty place there are two of them. The oxidation state of oxygen is still −2; that of iron is +2 or +3, on average 400 ÷ 189 = 2.12.",
+    "hu": "Akkor a képlet nem is FeO? Szigorúan véve nem. 200 oxigénatomra csak 189 vasatom jut, 11 vashely üres, nagyjából minden tizennyolcadik. A pontos képlet Fe₀.₉₄₅O, az FeO kerekítés. De hogyan jön ki akkor a töltések összege? A 200 O²⁻-ion 400 negatív töltést hordoz. Ha mind a 189 vasion Fe²⁺ volna, csak 378 pozitív töltés jutna rájuk, 22-vel kevesebb a kelleténél. A kristály semleges, ezért 22 vasion még egy elektront leadott: ezek Fe³⁺-ionok. Minden üres helyre kettő jut belőlük. Az oxigén oxidációs száma továbbra is −2, a vasé +2 vagy +3, átlagosan 400 ÷ 189 = 2,12.",
+    "fig": "feocharge"
+   },
+   {
+    "h": "#iron&view=ie&level=higher",
+    "en": "Why is it like this? Because iron can do it at a bearable price. Taking the third electron costs about 2960 kJ/mol for iron, but 7730 for magnesium, and magnesium oxide is MgO, very nearly one to one. A few empty places also mean more disorder, which a hot crystal favours. So the lowest free energy does not lie at one to one. Where it lies depends on the temperature and on how much oxygen there is around: from about 4% missing iron to well over 10%.[1] Every sample is therefore a little different. Below about 570 °C this oxide is not stable at all: cooled slowly, it breaks up into iron and Fe₃O₄.[1] What we can hold at room temperature was cooled quickly. The exact FeO has been made only at very high pressure.[2]",
+    "hu": "És miért van ez így? Mert a vas elviselhető áron megteheti. A harmadik elektron elvétele a vasnál nagyjából 2960 kJ/mol, a magnéziumnál 7730, és a magnézium-oxid valóban MgO, szinte pontosan egy az egyhez. Néhány üres hely ráadásul nagyobb rendezetlenséget jelent, ez pedig kedvez a forró kristálynak. A szabadenergia minimuma ezért nem az egy az egyhez aránynál van. Hogy hol, az a hőmérséklettől függ, és attól, mennyi oxigén van a környezetben: a hiányzó vas nagyjából 4%-tól jóval 10% fölé terjedhet.[1] Ezért minden minta kicsit más. Körülbelül 570 °C alatt ez az oxid nem is stabil: lassan hűtve vasra és Fe₃O₄-ra esik szét.[1] Amit szobahőmérsékleten kézbe vehetünk, azt gyorsan hűtötték le. Pontosan FeO összetételűt csak igen nagy nyomáson kaptak.[2]",
+    "src": [
+     "https://arxiv.org/pdf/1712.03741",
+     "https://iopscience.iop.org/article/10.3847/1538-4357/aa7deb"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "The detector stands at 2θ = 50.5°. Which angle goes into Bragg’s formula?",
+     "hu": "A detektor 2θ = 50,5°-nál áll. Melyik szög kerül a Bragg-képletbe?"
+    },
+    "a": {
+     "en": "Half of it, 25.25°. The beam meets the layer and leaves it at the same angle, so it turns by twice that.",
+     "hu": "A fele, 25,25°. A sugár ugyanakkora szögben éri és hagyja el a réteget, ezért összesen a kétszeresével fordul el."
+    }
+   },
+   {
+    "q": {
+     "en": "Why powder, and not one large crystal?",
+     "hu": "Miért por, és nem egyetlen nagy kristály?"
+    },
+    "a": {
+     "en": "In powder some of the tiny crystals always lie at the right angle. A single crystal would have to be turned as well.",
+     "hu": "A porban mindig van néhány apró kristály, amelyik jó szögben áll. Egyetlen kristályt forgatni is kellene."
+    }
+   },
+   {
+    "q": {
      "en": "What does diffraction measure, and what must you know to get the volume of one atom?",
      "hu": "Mit mér a diffrakció, és mit kell még tudni, hogy egy atom térfogata kijöjjön?"
     },
@@ -6864,12 +6981,180 @@ window.TOURS=[
    },
    {
     "q": {
+     "en": "In a sample of iron(II) oxide 10 of 100 iron places are empty. How many Fe³⁺ ions are there?",
+     "hu": "Egy vas(II)-oxid-mintában 100 vashelyből 10 üres. Hány Fe³⁺-ion van benne?"
+    },
+    "a": {
+     "en": "Twenty: each missing Fe²⁺ leaves two charges to be made up. The other 70 iron ions are Fe²⁺; 70 × 2 + 20 × 3 = 200.",
+     "hu": "Húsz: minden hiányzó Fe²⁺ helyett két töltést kell pótolni. A többi 70 vasion Fe²⁺; 70 × 2 + 20 × 3 = 200."
+    }
+   }
+  ]
+ },
+ {
+  "id": "avogadro",
+  "lv": 3,
+  "en": "How were atoms counted? The story of Avogadro’s number",
+  "hu": "Hogyan számolták meg az atomokat? Az Avogadro-szám története",
+  "pre": [
+   "How far apart are the atoms? An X-ray experiment step by step"
+  ],
+  "steps": [
+   {
+    "h": "#hydrogen&view=mass&level=higher",
+    "en": "One gram of hydrogen, 16 grams of oxygen, 63.5 grams of copper: each holds the same number of atoms, about 6 × 10²³. It is the bridge between the scales and a single atom. If you know it, you know how heavy an atom is and how much room it has. It carries the name of Amedeo Avogadro, who in 1811 claimed that equal volumes of gases hold the same number of molecules. But he had no idea how many.[1] For his claim this did not matter: it was enough that the number was the same. To find it, somebody had to measure something so small that it still showed the single particles.",
+    "hu": "Egy gramm hidrogén, 16 gramm oxigén, 63,5 gramm réz: mindegyikben ugyanannyi atom van, nagyjából 6 × 10²³. Ez a szám köti össze a mérleget az egyetlen atommal. Aki ismeri, az tudja, milyen nehéz egy atom, és mekkora hely jut neki. Amedeo Avogadro nevét viseli, aki 1811-ben azt állította, hogy egyforma térfogatú gázokban ugyanannyi molekula van. De hogy mennyi, arról fogalma sem volt.[1] Az állításához nem is kellett: elég volt, hogy a szám ugyanaz. Ahhoz, hogy valaki megtalálja, olyan apró dolgot kellett mérnie, amelyen már meglátszanak az egyes részecskék.",
+    "src": [
+     "https://www.scientificamerican.com/article/how-was-avogadros-number/"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=state&level=higher",
+    "en": "The first estimate came in 1865 from Josef Loschmidt, a teacher in Vienna. He joined two facts about air. How far does a molecule fly before it hits another? This was known from the friction of gases. And how much does air shrink when it becomes a liquid, with the molecules side by side? He had to estimate this, since nobody had yet made liquid air. Large molecules collide often even if they are few; small ones only if they are many. The two facts together give both the size and the number. He found 0.97 nm for the size, about three times too much,[1] and so far too few molecules. But for the first time there was a number.",
+    "hu": "Az első becslés 1865-ben született, Josef Loschmidt bécsi tanártól. A levegő két tulajdonságát kapcsolta össze. Milyen messzire repül egy molekula, mielőtt egy másikba ütközik? Ezt a gázok belső súrlódásából már tudták. És mennyire húzódik össze a levegő, ha cseppfolyós lesz, és a molekulái egymás mellé kerülnek? Ezt becsülnie kellett, mert cseppfolyós levegőt még senki sem állított elő. A nagy molekulák akkor is gyakran ütköznek, ha kevesen vannak, a kicsik csak akkor, ha sokan. A két adat együtt kiadja a méretet és a darabszámot is. A méretre 0,97 nm-t kapott, a valódinak nagyjából háromszorosát,[1] a molekulák számára pedig túl keveset. De először volt rá szám.",
+    "src": [
+     "https://physicstoday.aip.org/features/joseph-loschmidt-physicist-and-chemist"
+    ]
+   },
+   {
+    "h": "#oxygen&view=state&level=higher",
+    "en": "Why does the air not fall to the ground? Because its molecules never stop moving. High up there are fewer of them: for oxygen the number halves about every 5 km. Jean Perrin thought that grains floating in water must behave in the same way, only their column is much lower, because they are much heavier. He made equal tiny balls of gamboge, a yellow resin, less than a thousandth of a millimetre across, and counted them under the microscope layer by layer. Their number halved every 6 µm.[1] He could weigh a grain. So he could tell how many times lighter an oxygen molecule is, and from this how many of them make 32 grams.",
+    "hu": "Miért nem hullik le a levegő a földre? Mert a molekulái sosem állnak meg. Magasabban kevesebb van belőlük: az oxigéné nagyjából 5 km-enként feleződik meg. Jean Perrin úgy gondolta, hogy a vízben lebegő szemcséknek ugyanígy kell viselkedniük, csak az ő oszlopuk sokkal alacsonyabb, mert sokkal nehezebbek. Egy sárga gyantából, a gumiguttiból egyforma, ezredmilliméternél is kisebb golyócskákat készített, és mikroszkóp alatt rétegről rétegre megszámolta őket. A számuk 6 µm-enként feleződött.[1] Egy szemcse tömegét meg tudta határozni. Ebből kiszámolta, hányszor könnyebb nála egy oxigénmolekula, abból pedig azt, hány molekula tesz ki 32 grammot.",
+    "src": [
+     "https://nobelprize.org/prizes/physics/1926/perrin/lecture"
+    ],
+    "fig": "perrin"
+   },
+   {
+    "h": "#carbon&view=mass&level=higher",
+    "en": "One method can be wrong. So Perrin collected every way that leads to this number: the jittering of grains in water, the blue of the sky, the light of glowing bodies, radioactivity. They have nothing in common, except that each depends on how large the single particles are. If matter were not made of atoms, there would be no reason for the results to agree. Yet nearly all lie between 6 and 7 × 10²³.[1] This convinced most of the doubters too that atoms are real. In 1926 Perrin was given the Nobel Prize for it.[2] It was also he who named the number after Avogadro.[3]",
+    "hu": "Egyetlen módszer tévedhet. Perrin ezért összegyűjtötte az összes utat, amely ehhez a számhoz vezet: a szemcsék rezgő mozgását a vízben, az ég kékjét, az izzó testek fényét, a radioaktivitást. Semmi közös nincs bennük, csak az, hogy mindegyik attól függ, mekkorák az egyes részecskék. Ha az anyag nem atomokból állna, semmi okuk nem volna egyezni. Mégis szinte mind 6 és 7 × 10²³ közé esik.[1] Ez a kételkedők nagy részét is meggyőzte arról, hogy az atomok valóban léteznek. Perrin 1926-ban Nobel-díjat kapott érte.[2] Ő nevezte el a számot Avogadróról.[3]",
+    "src": [
+     "https://nobelprize.org/prizes/physics/1926/perrin/lecture",
+     "https://nobelprize.org/prizes/physics/1926/ceremony-speech",
+     "https://www.scientificamerican.com/article/how-was-avogadros-number/"
+    ],
+    "fig": "nways"
+   },
+   {
+    "h": "#silver&view=mass&level=higher",
+    "en": "Electricity led to a far more exact value. From electrolysis it was known that one mole of electrons carries 96 485 coulombs. If we knew the charge of a single electron, one division would give the number. Robert Millikan measured it in Chicago. He sprayed fine oil mist between two metal plates and watched a single drop through a microscope.[1] Most drops pick up a few electrons as they are sprayed. Without voltage the drop sinks, and its speed gives its size and weight. With voltage the plates pull it upwards, and the force shows its charge. This charge was always one, two, three or more times the same small amount: the charge of one electron.",
+    "hu": "Sokkal pontosabb értékhez az elektromosság vezetett. Az elektrolízisből tudták, hogy egy mól elektron töltése 96 485 coulomb. Ha ismernénk egyetlen elektron töltését, egy osztással meglenne a szám. Robert Millikan ezt mérte meg Chicagóban. Finom olajködöt porlasztott két fémlemez közé, és mikroszkóppal figyelt egyetlen cseppet.[1] A cseppek többsége porlasztás közben felszed néhány elektront. Feszültség nélkül a csepp süllyed, és a sebességéből kiderül a mérete és a súlya. Ha feszültséget kapcsolunk a lemezekre, azok felfelé húzzák, és az erőből kiderül a töltése. Ez a töltés mindig ugyanannak a kis mennyiségnek az egyszerese, kétszerese, háromszorosa vagy más egész számú többszöröse volt: ez egy elektron töltése.",
+    "src": [
+     "https://www.aps.org/funding-recognition/historic-sites/university-of-chicago"
+    ],
+    "fig": "oildrop",
+    "go": [
+     [
+      "electrolysis",
+      "From electrolysis",
+      "Az elektrolízisből"
+     ]
+    ]
+   },
+   {
+    "h": "#copper&view=vol&level=higher",
+    "en": "A crystal is another way of counting. In copper four atoms fill a cube with an edge of 361.5 pm, as an X-ray experiment shows, and one mole fills 7.09 cm³. How many times do four atoms fit into it? About 6.0 × 10²³ atoms. For the elements of this page the two volumes nearly always agree; if the number were wrong, all of them would be off by the same percentage. In the 1930s the crystals gave 6.02, but Millikan’s charge gave 6.06. The gap of 0.6% looks small, but it was far beyond the errors of both. The fault was in the viscosity of air that Millikan had used to work out the size of the drops. With the right value the two agreed.[1]",
+    "hu": "A kristály egy másik módja a számolásnak. A rézben négy atom tölt ki egy 361,5 pm élű kockát, ezt egy röntgenkísérlet mutatja meg, egy mól pedig 7,09 cm³-t. Hány atom fér ebbe, ha négyesével rakjuk? Körülbelül 6,0 × 10²³. Az oldal elemeinél a kétféle térfogat szinte mindig egyezik; ha a szám rossz volna, mindegyik ugyanannyi százalékkal térne el. Az 1930-as években a kristályokból 6,02 jött ki, Millikan töltéséből viszont 6,06. A 0,6%-os rés kicsinek látszik, de jóval túl volt mindkét mérés hibáján. A hiba a levegő viszkozitásában volt, amelyből Millikan a cseppek méretét számolta. A helyes értékkel a kettő egyezett.[1]",
+    "src": [
+     "https://pml.nist.gov/cuu/Constants/historical1.html"
+    ],
+    "fig": "volagree",
+    "go": [
+     [
+      "xray",
+      "an X-ray experiment",
+      "egy röntgenkísérlet"
+     ]
+    ]
+   },
+   {
+    "h": "#silicon&view=lat&level=higher",
+    "en": "For the most exact count people made a crystal for the purpose: a ball of silicon, 1 kilogram, about 94 mm across.[1] Why silicon? The chip industry can grow large crystals of it that are almost free of faults. Why a ball? It has no edges to chip, and a single number, its diameter, gives its volume. It was made of almost pure silicon-28, so that nearly all the atoms weigh the same. It is so round that if it were as large as the Earth, its highest and lowest points would be only a few metres apart.[1] The diameter was measured with laser light, the cell with X-rays. Volume of the ball divided by volume of the cell, times eight: this is how many atoms it holds. The error was two parts in a hundred million.[2]",
+    "hu": "A legpontosabb számoláshoz külön kristályt készítettek: egy 1 kilogrammos, nagyjából 94 mm átmérőjű szilíciumgömböt.[1] Miért szilícium? Mert a csipgyártás miatt nagy, szinte hibátlan kristályokat tudnak belőle növeszteni. Miért gömb? Nincs éle, amely lepattanhatna, és egyetlen adat, az átmérő megadja a térfogatát. Majdnem tiszta szilícium-28-ból készült, hogy szinte minden atomja egyforma nehéz legyen. Olyan kerek, hogy ha akkora volna, mint a Föld, a legmagasabb és a legmélyebb pontja között csak néhány méter lenne a különbség.[1] Az átmérőjét lézerfénnyel mérték meg, a celláját röntgensugárral. A gömb térfogata osztva a cella térfogatával, szorozva nyolccal: ennyi atom van benne. A hiba két százmilliomod rész volt.[2]",
+    "src": [
+     "https://www.nist.gov/si-redefinition/kilogram/kilogram-silicon-spheres-and-international-avogadro-project",
+     "https://arxiv.org/pdf/1512.05642"
+    ],
+    "fig": "sisphere"
+   },
+   {
+    "h": "#platinum&view=mass&level=higher",
+    "en": "Why all this effort? Because of the kilogram. From 1889 one kilogram was the mass of a certain metal cylinder made of platinum and iridium, kept near Paris. When its copies were compared with it, over a century they had drifted apart by about 50 millionths of a gram, and nobody could say which of them had changed.[1] By definition it could not be the cylinder. The mole hung on it too: it was the number of atoms in 12 grams of carbon-12.[2] So the number of atoms in a mole depended on a piece of metal in a safe. A definition should rest on something that is the same everywhere and never wears off.",
+    "hu": "Mire volt jó ez a rengeteg munka? A kilogramm miatt kellett. 1889-től egy kilogramm egy bizonyos, platinából és irídiumból készült fémhenger tömege volt, amelyet Párizs mellett őriztek. Amikor a másolatait összemérték vele, kiderült, hogy egy évszázad alatt nagyjából 50 milliomod grammnyi eltérés gyűlt össze, és senki sem tudta megmondani, melyikük változott.[1] A meghatározás szerint a henger nem változhatott. Ezen függött a mól is: annyi részecske volt, ahány atom 12 gramm szén-12-ben van.[2] Hogy hány atom van egy mólban, az tehát egy páncélszekrényben őrzött fémdarabtól függött. Egy mértékegységet jobb olyasmire alapozni, ami mindenhol ugyanaz, és nem kopik.",
+    "src": [
+     "https://www.nist.gov/si-redefinition/kilogram-present",
+     "https://www.bipm.org/documents/20126/41489679/SI-App2-mole.pdf"
+    ]
+   },
+   {
+    "h": "#silicon&view=mass&level=higher",
+    "en": "In 2019 the order was turned round. Until then the units were fixed and the constants of nature were measured. Since 20 May 2019 some constants have fixed values, and the units follow from them. The kilogram rests on the Planck constant, a constant of quantum physics; the mole rests on a number, exactly 6.022 140 76 × 10²³.[1] This was not picked at will. The value was first measured as exactly as possible, among others with the silicon balls, and by a second, quite different way, with an electromagnetic balance. When the two agreed, the best value was fixed, so that nothing changed noticeably for anyone.",
+    "hu": "2019-ben megfordították a sorrendet. Addig a mértékegységek voltak rögzítve, és a természeti állandókat mérték. 2019. május 20. óta néhány állandó értéke rögzített, és a mértékegységek következnek belőlük. A kilogramm a Planck-állandóra épül, a kvantumfizika egyik állandójára; a mól egy darabszámra, amely pontosan 6,022 140 76 × 10²³.[1] Ezt nem találomra választották. Előbb a lehető legpontosabban megmérték, egyebek között a szilíciumgömbökkel, és egy egészen más úton is, elektromágneses mérleggel. Amikor a kettő egyezett, a legjobb értéket rögzítették, így senki sem vett észre semmilyen változást.",
+    "src": [
+     "https://www.bipm.org/documents/20126/41489679/SI-App2-mole.pdf"
+    ],
+    "fig": "sidef"
+   },
+   {
+    "h": "#carbon&view=mass&level=higher",
+    "en": "What followed? Avogadro’s number can no longer be measured, just as nobody measures how many eggs there are in a dozen. In exchange, something that used to be exact no longer is: the mass of one mole of carbon-12 was 12 grams by definition, and now it has to be measured. It is still 12 grams to better than one part in a billion,[1] so nothing changes in the laboratory or at school. The silicon balls were given a new task: with the number known, anyone can count out a kilogram.[2] And remember that nature did not choose this number. It is what it is because we measure in grams. With another unit of mass we would have another number.",
+    "hu": "Mi következett ebből? Az Avogadro-számot többé nem lehet megmérni, ahogy azt sem méri senki, hány tojás van egy tucatban. Cserébe valami, ami eddig pontos volt, már nem az: egy mól szén-12 tömege korábban a meghatározás szerint 12 gramm volt, most meg kell mérni. Egymilliárdod résznél kisebb hibával továbbra is 12 gramm,[1] ezért a laborban és az iskolában semmi sem változik. A szilíciumgömbök új feladatot kaptak: mivel a szám ismert, egy kilogrammot atomokból is ki lehet számolni.[2] És ne feledd: ezt a számot nem a természet választotta. Azért ennyi, mert grammban mérünk. Más tömegegységgel más szám jönne ki.",
+    "src": [
+     "https://www.degruyterbrill.com/document/doi/10.1515/ci-2019-0108/html?lang=de",
+     "https://www.bipm.org/documents/20126/41489679/SI-App2-mole.pdf"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Avogadro never knew the number. Why is it called after him?",
+     "hu": "Avogadro sosem ismerte a számot. Miért viseli mégis a nevét?"
+    },
+    "a": {
+     "en": "Because he said in 1811 that equal volumes of gases hold equally many molecules. Perrin, who measured the number, named it after him.",
+     "hu": "Mert 1811-ben ő mondta ki, hogy egyforma térfogatú gázokban ugyanannyi molekula van. A számot megmérő Perrin nevezte el róla."
+    }
+   },
+   {
+    "q": {
+     "en": "Why was it convincing that so many methods gave nearly the same number?",
+     "hu": "Miért volt meggyőző, hogy ennyi módszer közel ugyanazt a számot adta?"
+    },
+    "a": {
+     "en": "They measure quite different things. Only if atoms are real is there a reason for them to agree.",
+     "hu": "Egészen különböző dolgokat mérnek. Csak akkor van okuk egyezni, ha az atomok valóban léteznek."
+    }
+   },
+   {
+    "q": {
+     "en": "The charge of the electron is 1.602 × 10⁻¹⁹ C, and one mole of electrons carries 96 485 C. What is Avogadro’s number?",
+     "hu": "Az elektron töltése 1,602 × 10⁻¹⁹ C, egy mól elektroné 96 485 C. Mennyi az Avogadro-szám?"
+    },
+    "a": {
+     "en": "96 485 ÷ (1.602 × 10⁻¹⁹) = 6.02 × 10²³.",
+     "hu": "96 485 ÷ (1,602 × 10⁻¹⁹) = 6,02 × 10²³."
+    }
+   },
+   {
+    "q": {
      "en": "What would the comparison look like if Avogadro’s number were 1% wrong?",
      "hu": "Milyen volna az összehasonlítás, ha az Avogadro-szám 1%-kal rossz lenne?"
     },
     "a": {
      "en": "Every element would be off by the same 1%, in the same direction.",
      "hu": "Minden elem ugyanazzal az 1%-kal térne el, ugyanabba az irányba."
+    }
+   },
+   {
+    "q": {
+     "en": "Is the mass of one mole of carbon-12 still exactly 12 grams?",
+     "hu": "Pontosan 12 gramm ma is egy mól szén-12 tömege?"
+    },
+    "a": {
+     "en": "Not by definition any more. It is measured, and it is 12 grams to better than one part in a billion.",
+     "hu": "A meghatározás szerint már nem. Mérni kell, és egymilliárdod résznél kisebb hibával 12 gramm."
     }
    }
   ]

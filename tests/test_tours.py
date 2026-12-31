@@ -291,7 +291,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 17, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 19, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -522,7 +522,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 477
+    assert seen == 490
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1797,20 +1797,82 @@ def test_the_tour_on_the_size_of_atoms(open_page):
     for k, a, b in (('i', na['ion'], cl['ion']), ('c', na['ion'] + 14, cl['ion'] - 14)):
         page.click(f'[data-fk="{k}"]')
         assert f'Na⁺ {a}, Cl⁻ {b} pm' in label() and a + b == 283
-    # Bragg: the layers of copper (111) and the K-alpha line of copper
-    d = 361.5 / math.sqrt(3)
+
+
+def test_the_tour_on_the_x_ray_experiment(open_page):
+    page = open_page('')
+    i = page.evaluate("TOURS.findIndex(t=>t.id==='xray')")
+    fig = lambda n: (page.evaluate(f'tourGo({i},{n - 1})'), page.wait_for_timeout(200))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    steps = [s['en'] for s in page.evaluate(f'TOURS[{i}].steps')]
+    text = ' '.join(steps)
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.s,{vol:e.vol,xvol:e.xvol}]))")
+    cu = e['Cu']
+    assert f"{cu['vol']:.2f} cm³" in text and round(cu['vol'] / 602.214, 4) == round(cu['xvol'] / 602.214, 4) == 0.0118 and round(.3615 ** 3, 4) == 0.0472
+    # four measured angles, one cube
+    d = lambda t: 154.2 / 2 / math.sin(math.radians(t / 2))
+    peaks = {43.2: 3, 50.5: 4, 74.1: 8, 89.9: 11}
+    assert '209, 181, 128 and 109 pm' in text and [round(d(t)) for t in peaks] == [209, 181, 128, 109]
+    assert all(abs(d(t) * math.sqrt(n) - 361.5) < 1.5 for t, n in peaks.items())
+    fig(3)
+    for t in peaks:
+        page.click(f'[data-fk="{t}"]')
+        assert f'2θ = {t}°' in label() and 'strong beam' in label()
+    page.click('[data-fk="30"]')
+    assert 'Hardly' in label()
+    fig(4)
+    assert '21.6°' in label() and f'{math.degrees(math.asin(154.2 / 4 / d(43.2))):.1f}' == '10.6'
+    fig(6)
+    for t in (43.2, 50.5, 74.1):
+        assert f'2θ = {t}°: {d(t):.1f} pm × √{peaks[t]} = {d(t) * math.sqrt(peaks[t]):.1f} pm' in label()
     fig(7)
-    assert abs(d - 208.7) < .1 and f'{math.degrees(math.asin(154.06 / 2 / d)):.1f}°' in label()
+    assert '24.6°' in label() and round(2 * math.degrees(math.asin(154.2 / 2 / 361.5)), 1) == 24.6
     # the comparison is counted again from the data
-    fig(10)
     off = {s: abs(v['xvol'] / v['vol'] - 1) * 100 for s, v in e.items() if v['vol'] and v['xvol']}
-    n = [sum(a < x <= b for x in off.values()) for a, b in ((-1, .1), (.1, .5), (.5, 1), (1, 2), (2, 99))]
-    assert [int(x) for x in re.findall(r'%: (\d+)', label())] == n and len(off) == 86
-    assert f'For {n[0] + n[1]} of the 86 elements' in text and f'for {sum(n[:4])} within two percent' in text
-    assert ', '.join(sorted((s for s in off if off[s] > 2), key=lambda s: -off[s])) == 'Br, B, Hg, P, Pu, Ba, Sr'
+    assert f'For {sum(x <= .5 for x in off.values())} of the {len(off)} elements' in text and f'for {sum(x <= 2 for x in off.values())} within two percent' in text
     assert 'question=19' in page.evaluate(f'TOURS[{i}].steps[8].h')
     # iron oxide: Fe : O = 0.945
-    fig(11)
+    fig(10)
     V = .4301 ** 3 * 602.214
     extra, gap = 4 * (55.845 + 1.058 * 15.999) / V, 4 * (.945 * 55.845 + 15.999) / V
     assert f'{extra:.2f}' in label() and f'{gap:.2f}' in label() and '5.73' in label()
+    # its charges: 200 oxide ions, 189 iron ions
+    fig(11)
+    assert 200 * .945 == 189 and 167 + 22 == 189 and 167 * 2 + 22 * 3 == 400 and '167 Fe²⁺ and 22 Fe³⁺' in label()
+    page.click('[data-fk="all"]')
+    assert '378' in label()
+    ie = page.evaluate("['Fe','Mg'].map(s=>TEST.ies(TEST.E.find(e=>e.s===s))[2])")
+    kj = [round(v * (96.485 if v < 1000 else 1), -1) for v in ie]
+    assert f'{kj[0]:.0f} kJ/mol for iron, but {kj[1]:.0f} for magnesium' in text
+
+
+def test_the_tour_on_avogadros_number(open_page):
+    page = open_page('')
+    i = page.evaluate("TOURS.findIndex(t=>t.id==='avogadro')")
+    fig = lambda n: (page.evaluate(f'tourGo({i},{n - 1})'), page.wait_for_timeout(200))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    text = ' '.join(s['en'] for s in page.evaluate(f'TOURS[{i}].steps'))
+    # Millikan 1917 and the crystals, charges in 10⁻¹⁰ esu
+    n = [96485.33 / (q * 1e-10 / 2.99792458e9) / 1e23 for q in (4.8021, 4.774)]
+    assert f'the crystals gave {n[0]:.2f}, but Millikan’s charge gave {n[1]:.2f}' in text
+    assert round(4 * 7.09 / 4 / .0118 / 100, 1) == 6.0
+    # the difference of the two volumes is counted again from the data
+    fig(6)
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.s,{vol:e.vol,xvol:e.xvol}]))")
+    off = {s: abs(v['xvol'] / v['vol'] - 1) * 100 for s, v in e.items() if v['vol'] and v['xvol']}
+    c = [sum(a < x <= b for x in off.values()) for a, b in ((-1, .1), (.1, .5), (.5, 1), (1, 2), (2, 99))]
+    assert [int(x) for x in re.findall(r'%: (\d+)', label())] == c and len(off) == 86
+    assert ', '.join(sorted((s for s in off if off[s] > 2), key=lambda s: -off[s])) == 'Br, B, Hg, P, Pu, Ba, Sr'
+    # the silicon ball
+    fig(7)
+    V = 1000 / 2.329
+    assert f'{20 * (V * 3 / 4 / math.pi) ** (1 / 3):.1f} mm' in label() and f'{V:.0f} cm³' in label() and f'{.5431 ** 3:.4f} nm³' in label()
+    assert f'{8 * V / .5431 ** 3 / 1e4:.2f} × 10²⁵' in label()
+    # the figures with buttons
+    for step, keys in ((5, ('off', 'on')), (9, ('old', 'new'))):
+        fig(step)
+        seen = set()
+        for k in keys:
+            page.click(f'[data-fk="{k}"]')
+            seen.add(label())
+        assert len(seen) == 2

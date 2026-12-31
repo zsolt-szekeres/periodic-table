@@ -1637,8 +1637,8 @@ function rion(){
   {opts:[['i','O²⁻ = 140 pm','',i],['c','O²⁻ = 126 pm','',!i]],set:q=>{ricv=q},note:tr('The same distance, shared out in two ways. First a size is agreed on for the oxide ion, and all the others follow from it. This page shows the values of the first way.'),
    alt:tr('Na⁺ and Cl⁻ side by side, 283 pm from nucleus to nucleus.')+` Na⁺ ${a}, Cl⁻ ${b} pm.`});
 }
-// Bragg's condition: copper, layers 208.7 pm apart, X-rays of 154.1 pm
-const BRG={d:208.7,l:154.06};
+// Bragg's condition: copper, layers 209.4 pm apart, X-rays of 154.2 pm
+const BRG={d:209.4,l:154.2};
 function bragg(){
   const on=brg==='on',m=on?1:.5,th=Math.asin(m*BRG.l/2/BRG.d),k=.27,d=BRG.d*k,s=Math.sin(th),c=Math.cos(th),X=177,Y=62,L=150,R=(y,col)=>`<path d="M${f1(X-L)} ${f1(y-L*s/c)}L${X} ${f1(y)}L${f1(X+L)} ${f1(y-L*s/c)}" fill="none" stroke="${col}" stroke-width="2"/>`;
   const Y2=Y+d,q=d*s,row=y=>Array.from({length:9},(_,i)=>`<circle cx="${X+(i-4)*40}" cy="${f1(y)}" r="7" fill="#d98a5b" stroke="#0006"/>`).join('');
@@ -1648,7 +1648,7 @@ function bragg(){
   <path d="M${f1(X-q*c)} ${f1(Y2-q*s)}L${X} ${f1(Y2)}L${f1(X+q*c)} ${f1(Y2-q*s)}" fill="none" stroke="#e8590c" stroke-width="4.5"/><text x="${X}" y="${f1(Y2+24)}" text-anchor="middle" class="k" style="${wt};fill:light-dark(#c2410c,#fb923c)">${tr('extra path')}: ${Math.round(m*BRG.l)} pm = ${on?'1':'½'} ${tr('wavelength')}</text>
   ${wv(166,0,9,'#1c7ed6')}${wv(166,m*2*Math.PI,on?9:9,'#7048e8',on?1:2)}<path d="${S}" fill="none" stroke="var(--ink)" stroke-width="2.4"/><text x="230" y="170" class="k">${tr('the two waves')}</text><text x="230" y="210" class="k" style="${wt}">${tr(on?'together: strong':'together: nothing')}</text>`,
   {opts:[['on',A.num((Math.asin(BRG.l/2/BRG.d)*180/Math.PI).toFixed(1))+'°','',on],['off',A.num((Math.asin(BRG.l/4/BRG.d)*180/Math.PI).toFixed(1))+'°','',!on]],set:q=>{brg=q},note:tr('Copper, layers of atoms 209 pm apart, X-rays of 154 pm. The angle is measured from the layers. The wave from the lower layer travels farther by the orange stretch.'),
-   alt:tr(on?'At 21.7° the extra path is one whole wavelength: the two waves strengthen each other.':'At 10.6° the extra path is half a wavelength: the two waves cancel.')});
+   alt:tr(on?'At 21.6° the extra path is one whole wavelength: the two waves strengthen each other.':'At 10.6° the extra path is half a wavelength: the two waves cancel.')});
 }
 // how far the two atomic volumes of this page are apart, 86 elements (a test counts them again)
 const vt=t=>t.split('–').map(A.num).join('–'),VAG=[['≤ 0.1%',38],['0.1–0.5%',29],['0.5–1%',7],['1–2%',5],['> 2%',7]];
@@ -1664,5 +1664,83 @@ function feo(){
   {note:tr('Iron oxide with 5.8% more oxygen atoms than iron atoms. Both densities are calculated from the same cell, with an edge of 430 pm. Brown: iron, red: oxygen.'),
    alt:tr('With extra oxygen atoms the density would be {0}, with missing iron atoms {1}; {2} g/cm³ was measured.',n(6.076),n(5.74),n(5.728))});
 }
-return{hcloud,rvdw,rion,bragg,volagree,feo,hform,cuox,eudio,gvol,cshare,heatm,entime,ensurplus,enmull,enpull,enrow,enmetals,kjump,cajump,lnout,hgcause,mnrow,mncol,boiltest,outcause,gasrate,boltz,hieq,no2eq,ecell,coulomb,moh2,mopi,modiag,econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
+// ----- X-ray diffraction: a measured pattern of copper (Hokkaido University, laboratory course), wavelength 154.2 pm
+let xrs='43.2',cbc='111',hfw='yes',fch='real';
+const XRL=154.2,XRP=[[43.2,100,3],[50.5,46,4],[74.1,20,8],[89.9,17,11]],xrd=t=>XRL/2/Math.sin(t*Math.PI/360);
+function xrdscan(){
+  const t=+xrs,p=XRP.find(q=>q[0]===t),r=t*Math.PI/180,X=150,Y=112,R=84,dx=X+R*Math.cos(r),dy=Y-R*Math.sin(r),px=a=>24+(a-20)*3.9,I=a=>XRP.reduce((s,q)=>s+q[1]*Math.exp(-(((a-q[0])/.55)**2)),1.5);
+  return out(`viewBox="0 0 354 262" aria-hidden="true" focusable="false"><rect x="4" y="100" width="44" height="24" rx="4" fill="#3b4252"/><text x="4" y="140" class="k">${tr('X-ray tube')}</text><path d="M48 ${Y}H${X}" stroke="#1c7ed6" stroke-width="3"/><path d="M${X} ${Y}H${X+R+44}" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M${X+R} ${Y}A${R} ${R} 0 0 0 ${X} ${Y-R}" fill="none" stroke="var(--mute)" stroke-width="1"/>
+  <path d="M${X+30} ${Y}A30 30 0 0 0 ${f1(X+30*Math.cos(r))} ${f1(Y-30*Math.sin(r))}" fill="none" stroke="#e8590c" stroke-width="2.6"/><text x="${f1(X+48*Math.cos(r/2))}" y="${f1(Y-48*Math.sin(r/2)+4)}" text-anchor="middle" class="k" style="${wt};fill:light-dark(#c2410c,#fb923c)">2θ</text>
+  <path d="M${X} ${Y}L${f1(dx)} ${f1(dy)}" stroke="#1c7ed6" stroke-width="${p?3:1}" stroke-opacity="${p?1:.3}"/><circle cx="${X}" cy="${Y}" r="9" fill="#c2683c" stroke="#0006"/><text x="${X}" y="140" text-anchor="middle" class="k">${tr('copper powder')}</text>
+  <g transform="translate(${f1(dx)} ${f1(dy)}) rotate(${-t})"><rect x="0" y="-10" width="20" height="20" rx="3" fill="${p?'#2f9e44':'#8b95a3'}" stroke="#0006"/></g><text x="${f1(Math.min(300,dx+34))}" y="${f1(Math.max(14,dy+(t>60?4:4)))}" class="k">${tr('detector')}</text>
+  <path d="M24 238H340" stroke="var(--ink)" stroke-width="1.4"/><path d="${Array.from({length:801},(_,i)=>20+i*.1).map((a,i)=>(i?'L':'M')+f1(px(a))+' '+f1(238-I(a)*.66)).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M${f1(px(t))} 162V238" stroke="#e8590c" stroke-width="2" stroke-dasharray="3 3"/>${[20,40,60,80,100].map(a=>`<text x="${f1(px(a))}" y="254" text-anchor="middle" class="k">${a}°</text>`).join('')}<text x="338" y="158" text-anchor="end" class="k">${tr('radiation counted')}</text>`,
+  {opts:[30,...XRP.map(q=>q[0])].map(a=>[String(a),A.num(String(a))+'°','',a===t]),set:k=>{xrs=k},note:tr(p?'A strong beam arrives in the detector.':'Hardly anything arrives here.')+' '+tr('We choose the angle 2θ, and count what arrives. The lower curve is the whole scan; its shape is a sketch, the four angles are measured.'),
+   alt:tr('The detector stands at 2θ = {0}°.',A.num(String(t)))+' '+tr(p?'A strong beam arrives in the detector.':'Hardly anything arrives here.')});
+}
+// the layers of a cube in three directions; d from the measured angle
+const CBC={111:[43.2,3,p=>p[0]+p[1]+p[2],[1,2]],200:[50.5,4,p=>p[0],[0,.5,1]],220:[74.1,8,p=>p[0]+p[1],[.5,1,1.5]]};
+function cubecut(){
+  const[t,s,f,K]=CBC[cbc],L=112,P=([x,y,z])=>[34+x*L+z*46,170-y*L-z*34],V=[0,1].flatMap(x=>[0,1].flatMap(y=>[0,1].map(z=>[x,y,z]))),E2=V.flatMap((a,i)=>V.slice(i+1).filter(b=>a.reduce((n,v,j)=>n+Math.abs(v-b[j]),0)===1).map(b=>[a,b]));
+  const cut=k=>{const Q=[];E2.forEach(([a,b])=>{const u=f(a),v=f(b);if(u===k)Q.push(a);if(v===k)Q.push(b);if((u-k)*(v-k)<0){const w=(k-u)/(v-u);Q.push(a.map((q,j)=>q+w*(b[j]-q)))}});const S=[...new Map(Q.map(q=>[q.map(n=>n.toFixed(3)).join(),P(q)])).values()],c=S.reduce((m,q)=>[m[0]+q[0]/S.length,m[1]+q[1]/S.length],[0,0]);return S.sort((a,b)=>Math.atan2(a[1]-c[1],a[0]-c[0])-Math.atan2(b[1]-c[1],b[0]-c[0]))};
+  const at=[...V,[.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]],d=xrd(t),q=Math.sqrt(s),n=(v,k=1)=>A.num(v.toFixed(k));
+  const dia=cbc==='111'?`<path d="M${P([0,0,0]).map(f1).join(' ')}L${P([1,1,1]).map(f1).join(' ')}" stroke="#e8590c" stroke-width="2.6"/>${[0,1,2,3].map(i=>{const[a,b]=P([i/3,i/3,i/3]);return`<circle cx="${f1(a)}" cy="${f1(b)}" r="3.4" fill="#e8590c"/>`}).join('')}`:'';
+  return out(`viewBox="0 0 354 206" aria-hidden="true" focusable="false">${E2.map(([a,b])=>`<path d="M${P(a).map(f1).join(' ')}L${P(b).map(f1).join(' ')}" stroke="var(--mute)" stroke-width="1.4"/>`).join('')}${K.map((k,i)=>`<path d="M${cut(k).map(p=>p.map(f1).join(' ')).join('L')}Z" fill="${['#4dabf7','#9775fa','#4dabf7'][i]}" fill-opacity=".34" stroke="#3b5bdb" stroke-width="1.3"/>`).join('')}${at.map(p=>{const[a,b]=P(p);return`<circle cx="${f1(a)}" cy="${f1(b)}" r="5.5" fill="#d98a5b" stroke="#0007"/>`}).join('')}${dia}
+  ${sub(278,46,tr('distance of the layers'))}${ttl(278,66,n(d)+' pm',17)}${sub(278,96,`× √${s} = × ${n(q,3)}`)}${sub(278,132,tr('edge of the cube'))}${ttl(278,154,n(d*q)+' pm',19)}`,
+  {opts:Object.keys(CBC).map(k=>[k,A.num(String(CBC[k][0]))+'°','',k===cbc]),set:k=>{cbc=k},note:tr(cbc==='111'?'These layers cut the cube at a slant. The body diagonal, √3 times the edge, crosses three gaps between them.':cbc==='200'?'These layers lie parallel to a face, one of them halfway, so the edge is two gaps long.':'These layers cut across the diagonal of a face. This diagonal, √2 times the edge, crosses four gaps.')+' '+tr('The edges differ a little because the angles were read to a tenth of a degree.'),
+   alt:Object.values(CBC).map(([a,z])=>`2θ = ${A.num(String(a))}°: ${n(xrd(a))} pm × √${z} = ${n(xrd(a)*Math.sqrt(z))} pm`).join('; ')+'.'});
+}
+// the beam that is missing: a layer halfway cancels it
+function halfway(){
+  const h=hfw==='yes',ys=[34,66,98],wv=(y,ph,c)=>`<path d="${Array.from({length:61},(_,i)=>(i?'L':'M')+f1(196+i*2.4)+' '+f1(y-9*Math.sin(i*2.4/36*2*Math.PI+ph))).join('')}" fill="none" stroke="${c}" stroke-width="2.2"/>`,row=(y,c,o)=>Array.from({length:6},(_,i)=>`<circle cx="${18+i*28+(y===66?14:0)}" cy="${y}" r="8" fill="${c}" fill-opacity="${o}" stroke="#0006"/>`).join('');
+  return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false">${row(34,'#d98a5b',1)}${h?row(66,'#9775fa',1):''}${row(98,'#d98a5b',1)}${wv(34,0,'#c2683c')}${h?wv(66,Math.PI,'#7048e8'):''}${wv(98,0,'#c2683c')}<path d="M4 122H350" class="g"/>${ttl(98,152,h?tr('together: nothing'):tr('together: strong'),14)}${h?'<path d="M196 147H340" stroke="var(--ink)" stroke-width="2.6"/>':`<path d="${Array.from({length:61},(_,i)=>(i?'L':'M')+f1(196+i*2.4)+' '+f1(147-17*Math.sin(i*2.4/36*2*Math.PI))).join('')}" fill="none" stroke="var(--ink)" stroke-width="2.6"/>`}`,
+  {opts:[['no',tr('corners only'),'',!h],['yes',tr('with the layer halfway'),'',h]],set:k=>{hfw=k},note:tr(h?'The wave from the layer halfway lags by half a wavelength. It holds just as many atoms, so it wipes out the other: at 24.6° nothing is seen. This is what is measured in copper.':'If atoms sat only at the corners of the cube, there would be a strong beam at 24.6°. In copper it is missing.'),
+   alt:tr(h?'With a layer halfway the waves cancel, and there is no beam at 24.6°.':'With atoms only at the corners the waves add up, and there is a strong beam at 24.6°.')});
+}
+// charges in Fe0.945O, counted for 200 oxide ions
+function feocharge(){
+  const R=fch==='real',k=.62,bar=(y,p)=>{let x=86;return p.map(([v,c,t])=>{const w=v*k,X=x;x+=w;return`<rect x="${f1(X)}" y="${y}" width="${f1(w)}" height="30" fill="${c}" stroke="#0006"/><text x="${f1(X+w/2)}" y="${y+20}" text-anchor="middle" style="${wt};font-size:12px;fill:#111">${t}</text>`}).join('')};
+  return out(`viewBox="0 0 354 160" aria-hidden="true" focusable="false"><text x="80" y="36" text-anchor="end" class="k">200 O²⁻</text>${bar(16,[[400,'#ff9d8f','400 −']])}<text x="80" y="82" text-anchor="end" class="k">189 Fe</text>${bar(62,R?[[334,'#c9b39f','167 Fe²⁺: 334 +'],[66,'#fb923c','66 +']]:[[378,'#c9b39f','189 Fe²⁺: 378 +']])}${R?`<text x="${f1(86+367*k)}" y="108" text-anchor="middle" class="k" style="${wt}">22 Fe³⁺</text>`:`<text x="${f1(86+378*k)}" y="108" text-anchor="middle" class="k" style="${wt}">− 22</text>`}
+  ${ttl(177,144,tr(R?'11 empty places, 22 Fe³⁺':'22 positive charges are missing'),14)}`,
+  {opts:[['all',tr('only Fe²⁺'),'',!R],['real',tr('with Fe³⁺'),'',R]],set:q=>{fch=q},note:tr('Counted for 200 oxide ions of Fe₀.₉₄₅O. The crystal as a whole is neutral, so the positive and the negative charges must be equal.'),
+   alt:tr(R?'200 O²⁻ carry 400 negative charges; 167 Fe²⁺ and 22 Fe³⁺ carry 334 + 66 = 400 positive ones.':'200 O²⁻ carry 400 negative charges; 189 Fe²⁺ would carry only 378 positive ones.')});
+}
+// ----- Avogadro's number
+let oilk='on',sid='new';
+const GRN=(()=>{let s=5;const u=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9;i++)u();return[56,28,14,7].flatMap((n,k)=>Array.from({length:n},()=>[u(),k+u()]))})();
+function perrin(){
+  const col=(x,c,r,t,u,n)=>`<rect x="${x}" y="8" width="84" height="168" fill="#8cc8f2" fill-opacity=".2" stroke="var(--ink)" stroke-width="1.4"/>${GRN.map(([a,b])=>`<circle cx="${f1(x+6+a*72)}" cy="${f1(172-b*41)}" r="${r}" fill="${c}"/>`).join('')}${[1,2,3].map(k=>`<path d="M${x} ${176-k*42}h84" stroke="var(--mute)" stroke-dasharray="3 3"/><text x="${x+90}" y="${180-k*42}" class="k">${t*k} ${u}</text>`).join('')}${sub(x+42,194,n)}`;
+  return out(`viewBox="0 0 354 202" aria-hidden="true" focusable="false">${col(20,'#d9a400',2.6,6,'µm',tr('grains in water'))}${col(200,'#1c7ed6',1.6,5,'km',tr('oxygen in the air'))}`,
+  {note:tr('Every step up halves the number. The two columns look the same, but one is thinner than a hair and the other reaches higher than any mountain.'),alt:tr('Grains in water: half as many every 6 µm. Oxygen in the air: half as much every 5 km.')});
+}
+// Perrin, Nobel lecture 1926: values in 10²²
+const NWY=[['blue of the sky',65],['light of glowing bodies',64],['charge of dust grains',61],['radioactivity',62,70],['Brownian motion',64],['spin of the grains',65],['grains by height',68],['cloudy gas',75]];
+function nways(){
+  const X=v=>150+(v-40)*4.6;
+  return out(`viewBox="0 0 354 ${NWY.length*22+36}" aria-hidden="true" focusable="false">${NWY.map(([n,a,b],i)=>`<text x="142" y="${20+i*22}" text-anchor="end" class="k">${tr(n)}</text>${b?`<path d="M${f1(X(a))} ${16+i*22}H${f1(X(b))}" stroke="#1c7ed6" stroke-width="7" stroke-linecap="round"/>`:`<circle cx="${f1(X(a))}" cy="${16+i*22}" r="6" fill="#1c7ed6" stroke="#fff"/>`}<text x="${f1(X(b||a)+12)}" y="${20+i*22}" class="k" style="${wt}">${b?a+'–'+b:a}</text>`).join('')}<path d="M${f1(X(60.2))} 4V${NWY.length*22+8}" stroke="#e8590c" stroke-width="2" stroke-dasharray="4 3"/><text x="${f1(X(60.2))}" y="${NWY.length*22+24}" text-anchor="middle" class="k" style="${wt};fill:light-dark(#c2410c,#fb923c)">${tr('today')}: ${A.num('60.2')}</text>`,
+  {note:tr('Values listed by Perrin in 1926, in units of 10²²: 60 means 6.0 × 10²³. The methods have nothing to do with each other, and yet they give nearly the same number.'),alt:NWY.map(([n,a,b])=>`${tr(n)}: ${b?a+'–'+b:a}`).join('; ')+`; ${tr('today')}: ${A.num('60.2')}.`});
+}
+function oildrop(){
+  const on=oilk==='on',y=on?92:82;
+  return out(`viewBox="0 0 354 194" aria-hidden="true" focusable="false"><rect x="60" y="30" width="190" height="10" rx="2" fill="#8b95a3"/><rect x="60" y="150" width="190" height="10" rx="2" fill="#8b95a3"/>${on?ttl(155,24,'+ + + + + +',14)+ttl(155,180,'− − − − − −',14):sub(155,24,tr('no voltage'))}${[[86,64],[118,128],[226,72],[208,134],[96,104]].map(([a,b])=>`<circle cx="${a}" cy="${b+(on?6:0)}" r="2.6" fill="#d9a400" opacity=".5"/>`).join('')}<circle cx="155" cy="${y}" r="11" fill="#f4cf63" stroke="#0007"/>${on?`<text x="155" y="${y+4}" text-anchor="middle" style="${wt};font-size:12px;fill:#111">−2</text>`:''}
+  <path d="M155 ${y+14}v22" stroke="#495057" stroke-width="3"/><path d="M155 ${y+44}l-6 -10h12Z" fill="#495057"/><text x="166" y="${y+34}" class="k">${tr('weight')}</text>${on?`<path d="M155 ${y-14}v-22" stroke="#1c7ed6" stroke-width="3"/><path d="M155 ${y-44}l-6 10h12Z" fill="#1c7ed6"/><text x="166" y="${y-26}" class="k">${tr('electric force')}</text>`:''}
+  <path d="M262 ${y}h26" stroke="var(--mute)" stroke-width="2"/><rect x="288" y="${y-10}" width="44" height="20" rx="4" fill="#3b4252"/>${sub(306,y+26,tr('microscope'))}`,
+  {opts:[['off',tr('no voltage'),'',!on],['on',tr('voltage on'),'',on]],set:k=>{oilk=k},note:tr(on?'The voltage is set so that the drop hovers: then the electric force equals its weight, and its charge follows.':'Without voltage the drop sinks slowly through the air. From its speed and the viscosity of air comes its size, and so its weight.'),
+   alt:tr(on?'A charged oil drop hovers between two metal plates: electric force up, weight down.':'An oil drop sinks slowly between two metal plates without voltage.')});
+}
+// a sphere of silicon of 1 kg; rounded, worked out from the density 2.329 g/cm³ and the cell edge 543.1 pm
+function sisphere(){
+  const L=[['diameter of the sphere','93.6 mm'],['volume of the sphere','429 cm³'],['volume of one cell','0.1602 nm³'],['atoms in one cell','8'],['atoms in the sphere','2.14 × 10²⁵']];
+  return out(`viewBox="0 0 354 190" aria-hidden="true" focusable="false"><defs><radialGradient id="siG" cx=".35" cy=".3"><stop offset="0" stop-color="#f8f9fa"/><stop offset=".5" stop-color="#9aa5b1"/><stop offset="1" stop-color="#495057"/></radialGradient></defs><circle cx="70" cy="76" r="58" fill="url(#siG)" stroke="#0006"/>${ttl(70,158,'1 kg',16)}${sub(70,176,tr('one single crystal'))}
+  ${L.map(([a,b],i)=>`<text x="148" y="${22+i*34}" class="k">${tr(a)}</text><text x="148" y="${38+i*34}" class="k" style="${wt};font-size:${i===4?16:14}px">${A.num(b)}</text>`).join('')}`,
+  {note:tr('Volume of the sphere divided by the volume of the cell, times eight. Rounded numbers; the real measurement went to many more digits.'),alt:L.map(([a,b])=>`${tr(a)}: ${A.num(b)}`).join('; ')+'.'});
+}
+function sidef(){
+  const N=sid==='new',bx=(x,y,w,t,u,c)=>`<rect x="${x}" y="${y}" width="${w}" height="44" rx="8" fill="${c}" stroke="#0005"/><text x="${x+w/2}" y="${y+19}" text-anchor="middle" style="${wt};font-size:12.5px;fill:#111">${t}</text><text x="${x+w/2}" y="${y+35}" text-anchor="middle" style="font-size:11px;fill:#111">${u}</text>`,ar=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#sdA)"/>`,F='#ffe08a',M='#dbe4ec';
+  const b=N?bx(8,12,150,tr('Planck constant'),tr('fixed number'),F)+ar(162,34,204,34)+bx(212,12,134,tr('kilogram'),tr('follows'),M)+bx(8,86,150,tr('Avogadro’s number'),tr('fixed number'),F)+ar(162,108,204,108)+bx(212,86,134,tr('mole'),tr('follows'),M)
+    :bx(8,12,150,tr('metal cylinder'),tr('fixed: 1 kg'),F)+ar(162,34,204,34)+bx(212,12,134,'12 g ¹²C',tr('fixed: 1 mole'),F)+ar(279,60,279,80)+bx(212,86,134,tr('Avogadro’s number'),tr('must be measured'),M);
+  return out(`viewBox="0 0 354 142" aria-hidden="true" focusable="false"><defs><marker id="sdA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker></defs>${b}`,
+  {opts:[['old',tr('before 2019'),'',!N],['new',tr('since 2019'),'',N]],set:k=>{sid=k},note:tr(N?'Yellow: agreed once and for all. The mole no longer needs the kilogram.':'Yellow: agreed. The number of atoms in a mole hung on a piece of metal.'),
+   alt:tr(N?'Since 2019 the Planck constant is fixed, and the kilogram follows from it; Avogadro’s number is fixed, and the mole follows from it.':'Before 2019 a metal cylinder fixed the kilogram, 12 g of carbon-12 fixed the mole, and Avogadro’s number had to be measured.')});
+}
+return{xrdscan,cubecut,halfway,feocharge,perrin,nways,oildrop,sisphere,sidef,hcloud,rvdw,rion,bragg,volagree,feo,hform,cuox,eudio,gvol,cshare,heatm,entime,ensurplus,enmull,enpull,enrow,enmetals,kjump,cajump,lnout,hgcause,mnrow,mncol,boiltest,outcause,gasrate,boltz,hieq,no2eq,ecell,coulomb,moh2,mopi,modiag,econf,dilute,acidstr,oxchange,qgrid,sterng,spinbox,hundp,hundd,hundwhy,hundrules,dclouds,symlab,hilo,planck,ironph,mgostair,stackabc,stackab,shapes,dipoles,icewater,morder,mheat,dsplit,dsplit2,uchain,gcell,molvol,cuband,hundredn,decays,avogadro,ekasil,pairs,proton,phscale,zincstrip,scratch,flog,nebul,oldtable,foil,neutral,multi,slip,dgraph,fconf,fradii,fstates,astates,fvol,flife,cscale,cbands,cheat,cjunction,cgap,wbonds,whill,wspread,wlime,dcount,dalloy,dtrend,dstates,dcycle,p3atoms,p3build,p3matter,p3water,hplace,hgive,htake,hisotopes,spectrum,series,letters,shell3,displace,silver,hydrides,road,alktrend,alkwater,earthtrend,earthwater,limecycle,solubility,borontrend,sextet,amphoter,carbontrend,carbonds,dioxides,doping,pnictrend,triple,pnhydrides,nitroroad,nobletrend,rayleigh,nobletube,noblecomp,dropswet,drops,particles,balance,masses,states,isotopes,giving,sharing,pooling,hundred};
 };
