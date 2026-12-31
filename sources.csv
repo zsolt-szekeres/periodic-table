@@ -658,7 +658,7 @@ Z,symbol,property,value,unit,status,source,note
 25,Mn,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",8 of 12033 entries in ICSD 2024 (0.066%)
 25,Mn,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",75 of 12033 entries in ICSD 2024 (0.62%)
 25,Mn,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7110 of 12033 entries in ICSD 2024 (59%)
-25,Mn,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3051 of 12033 entries in ICSD 2024 (25%)
+25,Mn,oxidation state +3,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 3051 of 12033 entries in ICSD 2024 (25%)"
 25,Mn,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1628 of 12033 entries in ICSD 2024 (14%)
 25,Mn,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",59 of 12033 entries in ICSD 2024 (0.49%)
 25,Mn,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",18 of 12033 entries in ICSD 2024 (0.15%)
@@ -2522,9 +2522,9 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,specific heat,0.124,J/(g·K),,Lange's Handbook,"at 25 °C, second hand, not checked against the book"
 93,Np,electrical resistivity,1180,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
 93,Np,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",41 of 360 entries in ICSD 2024 (11%)
-93,Np,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",87 of 360 entries in ICSD 2024 (24%)
+93,Np,oxidation state +4,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 87 of 360 entries in ICSD 2024 (24%)"
 93,Np,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",99 of 360 entries in ICSD 2024 (28%)
-93,Np,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",102 of 360 entries in ICSD 2024 (28%)
+93,Np,oxidation state +6,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 102 of 360 entries in ICSD 2024 (28%)"
 93,Np,oxidation state +7,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",24 of 360 entries in ICSD 2024 (6.7%)
 94,Pu,relative atomic mass,[244],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 94,Pu,electronegativity,1.28,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
@@ -2552,7 +2552,7 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,electronegativity (Tantardini-Oganov),2.22,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 94,Pu,specific heat,0.145,J/(g·K),,Lange's Handbook,"at 25 °C, second hand, not checked against the book"
 94,Pu,electrical resistivity,1430,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
-94,Pu,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",83 of 219 entries in ICSD 2024 (38%)
+94,Pu,oxidation state +3,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 83 of 219 entries in ICSD 2024 (38%)"
 94,Pu,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",71 of 219 entries in ICSD 2024 (32%)
 94,Pu,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",5 of 219 entries in ICSD 2024 (2.3%)
 94,Pu,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",33 of 219 entries in ICSD 2024 (15%)

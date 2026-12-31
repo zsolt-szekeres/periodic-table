@@ -29,7 +29,7 @@ Sc|633.1|170|22||+3|M|Sc³⁺ + 3e⁻ → Sc|-2.08||#cfcfcb|||1|Silvery-white me
 Ti|658.8|160|5650||+4, +3, +2|M W|Ti²⁺ + 2e⁻ → Ti|-1.63||#a8a9ad|||1|Lustrous silver-grey metal, strong and light.|Aircraft, hip implants, white pigment
 V|650.9|153|120||+5, +4, +3, +2|W M|V²⁺ + 2e⁻ → V|-1.13|VO₂⁺ + 2H⁺ + e⁻ → VO²⁺ + H₂O:1.00|#a7adb5|||1|Steel-blue-grey metal whose ions run through violet, green, blue and yellow.|Tool steels, flow batteries
 Cr|652.9|139|102||+6, +3, +2|W M|Cr³⁺ + 3e⁻ → Cr|-0.74|Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O:1.36|#c6cbd2|||1|Hard, mirror-bright bluish-silver metal.|Chrome plating, stainless steel
-Mn|717.3|139|950||+7, +4, +2|W M|Mn²⁺ + 2e⁻ → Mn|-1.19|MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O:1.51|#9a9a98|||1|Hard, brittle grey-white metal.|Steel, batteries, permanganate
+Mn|717.3|139|950||+7, +4, +3, +2|W M|Mn²⁺ + 2e⁻ → Mn|-1.19|MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O:1.51|#9a9a98|||1|Hard, brittle grey-white metal.|Steel, batteries, permanganate
 Fe|762.47|132|56300||+2, +3|W M|Fe²⁺ + 2e⁻ → Fe|-0.44|Fe³⁺ + e⁻ → Fe²⁺:0.77|#9c9ea2|||1|Lustrous grey metal that rusts red-brown.|Steel, haemoglobin, magnets
 Co|760.4|126|25||+2, +3|M W|Co²⁺ + 2e⁻ → Co|-0.28|Co³⁺ + e⁻ → Co²⁺:1.92|#a5a8ae|||1|Hard, bluish-silver magnetic metal.|Battery cathodes, blue glass, vitamin B12
 Ni|737.1|124|84||+2|W M|Ni²⁺ + 2e⁻ → Ni|-0.26||#bdb7a8|||1|Silvery metal with a faint golden tinge.|Stainless steel, coins, batteries
@@ -97,8 +97,8 @@ Ac|519.1|215|5.5e-10||+3|R|Ac³⁺ + 3e⁻ → Ac|-2.20||#d6d7d9|||1|Soft silver
 Th|608.5|206|9.6||+4|N|Th⁴⁺ + 4e⁻ → Th|-1.83||#b7b6ae|||1|Silvery metal that slowly tarnishes black.|Gas mantles, possible reactor fuel
 Pa|568.3|200|1.4e-6||+5|R||||#c3c4c4|||1|Bright silvery radioactive metal.|Research; dating ocean sediments
 U|597.6|196|2.7||+4, +6|N|U³⁺ + 3e⁻ → U|-1.64||#9fa1a3|||1|Dense silvery-grey metal that tarnishes dark.|Nuclear fuel, armour-piercing shells
-Np|604.5|190|3e-12||+5|H|Np³⁺ + 3e⁻ → Np|-1.77||#a9aaab|||1|Silvery radioactive metal.|Neutron detectors, making Pu-238
-Pu|581.4|187|3e-11||+4|H|Pu³⁺ + 3e⁻ → Pu|-1.98||#9c9a96|||1|Silvery metal that tarnishes yellow-olive and feels warm from its own decay.|Nuclear weapons, spacecraft power (Pu-238)
+Np|604.5|190|3e-12||+6, +5, +4|H|Np³⁺ + 3e⁻ → Np|-1.77||#a9aaab|||1|Silvery radioactive metal.|Neutron detectors, making Pu-238
+Pu|581.4|187|3e-11||+4, +3|H|Pu³⁺ + 3e⁻ → Pu|-1.98||#9c9a96|||1|Silvery metal that tarnishes yellow-olive and feels warm from its own decay.|Nuclear weapons, spacecraft power (Pu-238)
 Am|576.4|180|||+3|H|Am³⁺ + 3e⁻ → Am|-2.05||#c2c4c6|||1|Soft silvery-white radioactive metal.|Smoke detectors
 Cm|578.2|169|||+3|H|Cm³⁺ + 3e⁻ → Cm|-2.04||#b9babc|||1|Silvery metal that glows purple-red from its own radiation.|X-ray spectrometers on Mars rovers
 Bk|598||||+3, +4|H||||#bfc0c2|||1|Silvery radioactive metal, made a few milligrams at a time.|Target for making heavier elements

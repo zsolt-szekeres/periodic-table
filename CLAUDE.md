@@ -47,7 +47,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Data: the electron affinity of thulium (two measurements, 0.032 and 1.029 eV; the page follows the review of 2023 with the smaller one) and the boiling point of americium (2284 K instead of 2880 K).
 - Data: redox potentials of 13 elements that follow Bratsch 1989 against the CRC Handbook (Be, Si, P, V, Nb, Tc, Se, Te, Th, U, Np, Pu, dichromate); niobium and technetium now show the oxide couple, because Bratsch only estimates Nb³⁺ and calls Tc²⁺ a doubtful species.
 - Data: the electrical resistivity of 21 metals follows Kittel at 295 K (before: mixed tables, some at 0 °C); niobium and uranium there are lower than the CRC values at 0 °C, technetium is uncertain, radium is an extrapolation (±80%).
-- Data: oxidation states. Seven less common ones have no source yet (`no source yet` in `sources.csv`): Al −1, Cl +6, Fe +7, Br +2, At +5 and +7, Cn +2. Should Mn +3 (25% of the manganese entries of ICSD), Pu +3 (38%) and Np +4 and +6 count as common?
+- Data: oxidation states. Seven less common ones have no source yet (`no source yet` in `sources.csv`): Al −1, Cl +6, Fe +7, Br +2, At +5 and +7, Cn +2.
 - Tours: electrolysis step 4, the NO₂ step of the rates tour and its step 6, the σ/π order in the molecular orbital tour, the reason given for Hund's rule, the "2" of t₂g, Δ against the pairing energy, the energy steps of MgO, the iron–pH figure, the numbers of the Nernst tour, the conflicting sources on the colour of copper.
 - Wikipedia is still a source of these data (see `about.js` and `sources.csv`): some densities (S, As, Se), Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view.
 
