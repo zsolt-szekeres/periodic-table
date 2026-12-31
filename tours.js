@@ -670,20 +670,18 @@ window.TOURS=[
     "sec": "redox"
    },
    {
-    "h": "#sodium&view=redox",
-    "en": "Hydrogen has a place in the series too, although it is not a metal. Potassium, calcium and sodium, at the beginning, react even with cold water, potassium and sodium violently.[1] Zinc and iron stand before hydrogen: in dilute hydrochloric acid they give off hydrogen gas. Copper, silver and gold stand after it, and this acid does not dissolve them.[2]",
-    "hu": "A hidrogénnek is van helye a sorban, pedig nem fém. A sor elején álló kálium, kalcium és nátrium már hideg vízzel is reagál, a kálium és a nátrium hevesen.[1] A cink és a vas a hidrogén előtt áll: híg sósavból hidrogéngázt fejleszt. A réz, az ezüst és az arany mögötte áll, ez a sav nem oldja őket.[2]",
-    "sec": "redox",
+    "h": "#sodium&view=rx&in=acid",
+    "en": "Hydrogen is in the series too, though it is not a metal. Potassium, calcium and sodium, at the beginning, react even with cold water, potassium and sodium violently.[1] Zinc and iron stand before hydrogen: in dilute hydrochloric acid they give off hydrogen gas. Copper, silver and gold stand after it, and this acid does not dissolve them.[2] The table shows this acid.",
+    "hu": "A hidrogén is benne van a sorban, pedig nem fém. A sor elején álló kálium, kalcium és nátrium már hideg vízzel is reagál, a kálium és a nátrium hevesen.[1] A cink és a vas a hidrogén előtt áll: híg sósavból hidrogéngázt fejleszt. A réz, az ezüst és az arany mögötte áll, ez nem oldja őket.[2] A táblázat ezt mutatja.",
     "src": [
      "https://chemguide.co.uk/14to16/pt/group1.html",
      "https://edu.rsc.org/practical/reactivity-of-metals-practical-videos-14-16-years/4012974.article"
     ]
    },
    {
-    "h": "#aluminium&view=redox",
+    "h": "#aluminium&view=make",
     "en": "The series also hints at how hard it is to win a metal from its ore. Gold, at the end, is found as metal. Iron is won in the blast furnace with the help of carbon.[1] Aluminium holds oxygen so tightly that it takes a great deal of electricity instead.[2] People have worked iron since antiquity; aluminium was first made in 1825.",
     "hu": "A sor arról is árulkodik, milyen nehéz egy fémet kinyerni az ércéből. A sor végén álló arany fémként is előfordul. A vasat nagyolvasztóban, szén segítségével nyerik ki.[1] Az alumínium olyan erősen köti az oxigént, hogy ahhoz rengeteg elektromos áram kell.[2] A vasat már az ókorban megmunkálták, alumíniumot viszont először csak 1825-ben állítottak elő.",
-    "sec": "redox",
     "src": [
      "https://chemguide.co.uk/inorganic/extraction/iron.html",
      "https://chemguide.co.uk/inorganic/extraction/aluminium.html"
@@ -2858,7 +2856,7 @@ window.TOURS=[
   ],
   "steps": [
    {
-    "h": "#potassium&view=redox&level=core",
+    "h": "#potassium&view=rx&level=core",
     "en": "Drop potassium into water and it bursts into flame at once. Gold can lie in the sea for centuries and stays gold. Paper lies in air for years, but one match is enough and it burns. Why do some reactions happen by themselves, others only after a push, and others not at all? There are two questions hidden here, and they are easily confused. The first: in which direction does a change run by itself? The second: how fast does it go? This tour takes them one at a time. It begins with an idea that seems obvious and turns out to be only half the truth: that reactions happen because they give off energy.",
     "hu": "Ha kálium kerül a vízbe, azonnal lángra lobban. Az arany évszázadokig heverhet a tengerben, és arany marad. A papír évekig áll a levegőn, de egyetlen gyufától lángra kap. Miért megy végbe az egyik reakció magától, a másik csak egy lökés után, a harmadik pedig sehogy? Két kérdés rejtőzik itt, és könnyű összekeverni őket. Az első: melyik irányba megy magától egy változás? A második: milyen gyorsan? Ez a túra egyenként veszi sorra őket. Egy kézenfekvőnek tűnő gondolattal kezdi, amelyről kiderül, hogy csak a fele igaz: hogy a reakciók azért mennek végbe, mert energiát adnak le."
    },
@@ -3206,7 +3204,7 @@ window.TOURS=[
     "fig": "coulomb"
    },
    {
-    "h": "#aluminium&view=redox&level=core",
+    "h": "#aluminium&view=make&level=core",
     "en": "Aluminium holds its oxygen so firmly that carbon does not free it at any practical temperature. From a solution in water it cannot be won either, because hydrogen would come off instead. So aluminium oxide is dissolved in a melt, cryolite, and electrolysed there.[1] The metal collects as a liquid at the cathode. The oxygen burns the carbon anodes away, and carbon dioxide leaves. Three electrons for each light atom: that is why aluminium needs so much electricity, and why smelters are often built near cheap power. Melting old cans takes about 95% less energy.[1]",
     "hu": "Az alumínium olyan erősen köti az oxigént, hogy szénnel a gyakorlatban elérhető hőmérsékleten nem szabadítható ki. Vizes oldatból sem nyerhető ki, mert helyette hidrogén fejlődne. Ezért az alumínium-oxidot egy olvadékban, kriolitban oldják fel, és ott elektrolizálják.[1] A fém folyékonyan gyűlik össze a katódon. Az oxigén elégeti a szénanódokat, és szén-dioxid távozik. Egy-egy könnyű atomhoz három elektron kell: ezért igényel az alumínium annyi áramot, és ezért épülnek a kohók gyakran olcsó áram közelébe. A régi dobozok beolvasztása kb. 95%-kal kevesebb energiát kíván.[1]",
     "src": [

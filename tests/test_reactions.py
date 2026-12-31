@@ -159,3 +159,54 @@ def test_the_safety_note_and_the_source_link(open_page):
     assert 'Otthon ne próbáld ki' in page.inner_text('#key') + page.inner_text('#key2')
     page.click('#srcb')
     assert 'Tipikus reakciók' in page.evaluate('document.activeElement.textContent')
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_two_elements_can_be_compared(open_page, lang):
+    page = opened(open_page, '#zinc&view=rx&in=acid', lang)
+    page.click('.rvb button')
+    assert page.input_value('#rxw') == 'Cu'
+    page.wait_for_function("location.hash.includes('with=copper')")
+    names = page.locator('.rc.now b').all_inner_texts()
+    assert names == (['Zinc', 'Copper'] if lang == 'en' else ['Cink', 'Réz'])
+    assert page.locator('.rc').count() == 3 and 'undefined' not in page.inner_text('.rxs')
+    page.select_option('#rxw', 'Fe')
+    page.wait_for_function("location.hash.includes('with=iron')")
+    page.click('[data-rw=""]')
+    page.wait_for_function("!location.hash.includes('with=')")
+    assert page.locator('.rl li').count() >= 3
+
+
+def test_a_comparison_opens_from_its_link_and_swaps(open_page):
+    page = open_page('#sodium&view=rx&with=potassium&level=core')
+    page.wait_for_selector('.rc')
+    assert page.locator('.rc.now b').all_inner_texts() == ['Sodium', 'Potassium']
+    page.click('#pt .tile[data-z="19"]')
+    assert page.locator('.rc.now b').all_inner_texts() == ['Potassium', 'Sodium']
+    page.click('[data-rm=nitric]')
+    assert 'no data' in page.inner_text('.rc.now')
+
+
+def test_the_comparison_works_for_every_element(open_page):
+    page = open_page('#hydrogen&view=rx&level=expert')
+    page.wait_for_selector('.rxs li')
+    bad = page.evaluate("""()=>{const no=[];for(let z=1;z<=118;z++){document.querySelector(`#pt .tile[data-z="${z}"]`).click();
+      const b=document.querySelector('.rvb button');if(!b)continue;b.click();const s=document.querySelector('.rxs');
+      if(!s.querySelector('.rc.now')||s.textContent.includes('undefined'))no.push(z);document.querySelector('[data-rw=""]').click()}return no}""")
+    assert not bad
+
+
+@pytest.mark.parametrize('level', ['starter', 'core'])
+def test_the_activity_series_and_the_reactions_lead_to_each_other(open_page, level):
+    page = open_page(f'#zinc&view=redox&level={level}')
+    page.locator('[data-rxd]').first.click()
+    page.wait_for_selector('.rxs li')
+    assert page.get_attribute('[data-rm=d]', 'aria-pressed') == 'true'
+    page.click('[data-rs]')
+    page.wait_for_function("location.hash.includes('view=redox')")
+
+
+def test_the_comparison_fits_a_phone(open_page):
+    page = open_page('#zinc&view=rx&with=copper&level=core', 'hu', width=390)
+    page.wait_for_selector('.rc')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
