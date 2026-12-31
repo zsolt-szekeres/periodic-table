@@ -19,6 +19,8 @@ Z,symbol,property,value,unit,status,source,note
 1,H,electronegativity (Rahm-Zeng-Hoffmann),13.6,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 1,H,electronegativity (Tantardini-Oganov),3.04,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 1,H,specific heat,14.304,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+1,H,oxidation state -1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3442 of 37677 entries in ICSD 2024 (9.1%)
+1,H,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",34232 of 37677 entries in ICSD 2024 (91%)
 2,He,relative atomic mass,4.0026,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 2,He,boiling point,4.22,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 2,He,density,0.0001785,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.0001786
@@ -59,6 +61,7 @@ Z,symbol,property,value,unit,status,source,note
 3,Li,electronegativity (Tantardini-Oganov),2.17,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 3,Li,specific heat,3.582,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 3,Li,electrical resistivity,92.8,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555598"
+3,Li,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",10513 of 10513 entries in ICSD 2024 (1e+02%)
 4,Be,relative atomic mass,9.0122,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 4,Be,electronegativity,1.57,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 4,Be,melting point,1560.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -83,6 +86,7 @@ Z,symbol,property,value,unit,status,source,note
 4,Be,electronegativity (Tantardini-Oganov),2.42,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 4,Be,specific heat,1.825,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 4,Be,electrical resistivity,35.6,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555599"
+4,Be,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1131 of 1131 entries in ICSD 2024 (1e+02%)
 5,B,relative atomic mass,10.81,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 5,B,electronegativity,2.04,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 5,B,melting point,2350.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -104,6 +108,11 @@ Z,symbol,property,value,unit,status,source,note
 5,B,electronegativity (Rahm-Zeng-Hoffmann),11.4,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 5,B,electronegativity (Tantardini-Oganov),3.04,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 5,B,specific heat,1.026,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+5,B,oxidation state -5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 6226 entries in ICSD 2024 (0.048%)
+5,B,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",38 of 6226 entries in ICSD 2024 (0.61%)
+5,B,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",35 of 6226 entries in ICSD 2024 (0.56%)
+5,B,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",28 of 6226 entries in ICSD 2024 (0.45%)
+5,B,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",5853 of 6226 entries in ICSD 2024 (94%)
 6,C,relative atomic mass,12.011,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 6,C,electronegativity,2.55,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 6,C,melting point,4098.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",sublimation point of graphite
@@ -126,6 +135,14 @@ Z,symbol,property,value,unit,status,source,note
 6,C,electronegativity (Tantardini-Oganov),3.15,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 6,C,specific heat,0.709,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, graphite"
 6,C,electrical resistivity,13750,nΩ·m,,Lange's Handbook,"graphite at 20 °C, varies strongly with grade; second hand, not checked against the book"
+6,C,oxidation state -4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",758 of 13249 entries in ICSD 2024 (5.7%)
+6,C,oxidation state -3,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 157 of 13249 entries in ICSD 2024 (1.2%)"
+6,C,oxidation state -2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 1233 of 13249 entries in ICSD 2024 (9.3%)"
+6,C,oxidation state -1,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 275 of 13249 entries in ICSD 2024 (2.1%)"
+6,C,oxidation state +1,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 222 of 13249 entries in ICSD 2024 (1.7%)"
+6,C,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 2993 of 13249 entries in ICSD 2024 (23%)"
+6,C,oxidation state +3,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 1340 of 13249 entries in ICSD 2024 (10%)"
+6,C,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",6271 of 13249 entries in ICSD 2024 (47%)
 7,N,relative atomic mass,14.007,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 7,N,electronegativity,3.04,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 7,N,melting point,63.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -146,6 +163,14 @@ Z,symbol,property,value,unit,status,source,note
 7,N,electronegativity (Rahm-Zeng-Hoffmann),16.9,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 7,N,electronegativity (Tantardini-Oganov),3.56,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 7,N,specific heat,1.04,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+7,N,oxidation state -3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",13983 of 17626 entries in ICSD 2024 (79%)
+7,N,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",431 of 17626 entries in ICSD 2024 (2.4%)
+7,N,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",647 of 17626 entries in ICSD 2024 (3.7%)
+7,N,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",374 of 17626 entries in ICSD 2024 (2.1%)
+7,N,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 120 of 17626 entries in ICSD 2024 (0.68%)"
+7,N,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",741 of 17626 entries in ICSD 2024 (4.2%)
+7,N,oxidation state +4,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 22 of 17626 entries in ICSD 2024 (0.12%)"
+7,N,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1291 of 17626 entries in ICSD 2024 (7.3%)
 8,O,relative atomic mass,15.999,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 8,O,electronegativity,3.44,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 8,O,melting point,54.36,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -168,6 +193,10 @@ Z,symbol,property,value,unit,status,source,note
 8,O,electronegativity (Rahm-Zeng-Hoffmann),18.6,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 8,O,electronegativity (Tantardini-Oganov),3.78,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 8,O,specific heat,0.918,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+8,O,oxidation state -2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",116910 of 117433 entries in ICSD 2024 (1e+02%)
+8,O,oxidation state -1,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 517 of 117433 entries in ICSD 2024 (0.44%)"
+8,O,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 117433 entries in ICSD 2024 (0.0017%)
+8,O,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 117433 entries in ICSD 2024 (0.0026%)
 9,F,relative atomic mass,18.998,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 9,F,electronegativity,3.98,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 9,F,melting point,53.48,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -189,6 +218,7 @@ Z,symbol,property,value,unit,status,source,note
 9,F,electronegativity (Rahm-Zeng-Hoffmann),23.3,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 9,F,electronegativity (Tantardini-Oganov),4.00,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 9,F,specific heat,0.824,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+9,F,oxidation state -1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",11626 of 11628 entries in ICSD 2024 (1e+02%)
 10,Ne,relative atomic mass,20.180,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 10,Ne,melting point,24.56,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 10,Ne,boiling point,27.1,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -230,6 +260,8 @@ Z,symbol,property,value,unit,status,source,note
 11,Na,electronegativity (Tantardini-Oganov),2.15,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 11,Na,specific heat,1.228,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 11,Na,electrical resistivity,47.7,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555598"
+11,Na,oxidation state -1,less common,,,"Dye 1989, https://joomla.iupac.org/publications/pac/1989/pdf/6109x1555.pdf",2 of 17541 entries in ICSD 2024 (0.011%)
+11,Na,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",17539 of 17541 entries in ICSD 2024 (1e+02%)
 12,Mg,relative atomic mass,24.305,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 12,Mg,electronegativity,1.31,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 12,Mg,melting point,923.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -254,6 +286,7 @@ Z,symbol,property,value,unit,status,source,note
 12,Mg,electronegativity (Tantardini-Oganov),2.39,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 12,Mg,specific heat,1.023,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 12,Mg,electrical resistivity,43.9,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555599"
+12,Mg,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",11318 of 11320 entries in ICSD 2024 (1e+02%)
 13,Al,relative atomic mass,26.982,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 13,Al,electronegativity,1.61,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 13,Al,melting point,933.47,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -278,6 +311,10 @@ Z,symbol,property,value,unit,status,source,note
 13,Al,electronegativity (Tantardini-Oganov),2.52,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 13,Al,specific heat,0.897,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 13,Al,electrical resistivity,26.5,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Desai et al. 1984, https://doi.org/10.1063/1.555725"
+13,Al,oxidation state -1,less common,,no source yet,,no entry in ICSD 2024
+13,Al,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",1 of 15026 entries in ICSD 2024 (0.0067%)
+13,Al,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 15026 entries in ICSD 2024 (0.013%)
+13,Al,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",15020 of 15026 entries in ICSD 2024 (1e+02%)
 14,Si,relative atomic mass,28.085,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 14,Si,electronegativity,1.9,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 14,Si,melting point,1687.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -299,6 +336,12 @@ Z,symbol,property,value,unit,status,source,note
 14,Si,electronegativity (Rahm-Zeng-Hoffmann),10.8,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 14,Si,electronegativity (Tantardini-Oganov),2.82,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 14,Si,specific heat,0.705,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+14,Si,oxidation state -4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",221 of 18661 entries in ICSD 2024 (1.2%)
+14,Si,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",17 of 18661 entries in ICSD 2024 (0.091%)
+14,Si,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",41 of 18661 entries in ICSD 2024 (0.22%)
+14,Si,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",73 of 18661 entries in ICSD 2024 (0.39%)
+14,Si,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",39 of 18661 entries in ICSD 2024 (0.21%)
+14,Si,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",18248 of 18661 entries in ICSD 2024 (98%)
 15,P,relative atomic mass,30.974,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 15,P,electronegativity,2.19,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 15,P,melting point,317.3,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -322,6 +365,14 @@ Z,symbol,property,value,unit,status,source,note
 15,P,electronegativity (Rahm-Zeng-Hoffmann),12.8,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 15,P,electronegativity (Tantardini-Oganov),3.16,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 15,P,specific heat,0.769,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, white"
+15,P,oxidation state -3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1298 of 15164 entries in ICSD 2024 (8.6%)
+15,P,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",166 of 15164 entries in ICSD 2024 (1.1%)
+15,P,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",179 of 15164 entries in ICSD 2024 (1.2%)
+15,P,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",69 of 15164 entries in ICSD 2024 (0.46%)
+15,P,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",26 of 15164 entries in ICSD 2024 (0.17%)
+15,P,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",546 of 15164 entries in ICSD 2024 (3.6%)
+15,P,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",455 of 15164 entries in ICSD 2024 (3%)
+15,P,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",12418 of 15164 entries in ICSD 2024 (82%)
 16,S,relative atomic mass,32.06,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 16,S,electronegativity,2.58,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 16,S,melting point,388.36,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -346,6 +397,14 @@ Z,symbol,property,value,unit,status,source,note
 16,S,electronegativity (Rahm-Zeng-Hoffmann),13.6,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 16,S,electronegativity (Tantardini-Oganov),3.44,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 16,S,specific heat,0.71,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, rhombic"
+16,S,oxidation state -2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",13417 of 19914 entries in ICSD 2024 (67%)
+16,S,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",610 of 19914 entries in ICSD 2024 (3.1%)
+16,S,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",32 of 19914 entries in ICSD 2024 (0.16%)
+16,S,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",140 of 19914 entries in ICSD 2024 (0.7%)
+16,S,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",42 of 19914 entries in ICSD 2024 (0.21%)
+16,S,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",702 of 19914 entries in ICSD 2024 (3.5%)
+16,S,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",62 of 19914 entries in ICSD 2024 (0.31%)
+16,S,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4908 of 19914 entries in ICSD 2024 (25%)
 17,Cl,relative atomic mass,35.45,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 17,Cl,electronegativity,3.16,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 17,Cl,melting point,171.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -367,6 +426,14 @@ Z,symbol,property,value,unit,status,source,note
 17,Cl,electronegativity (Rahm-Zeng-Hoffmann),16.3,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 17,Cl,electronegativity (Tantardini-Oganov),3.50,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 17,Cl,specific heat,0.479,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+17,Cl,oxidation state -1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",8890 of 9418 entries in ICSD 2024 (94%)
+17,Cl,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7 of 9418 entries in ICSD 2024 (0.074%)
+17,Cl,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 9418 entries in ICSD 2024 (0.021%)
+17,Cl,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",47 of 9418 entries in ICSD 2024 (0.5%)
+17,Cl,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",5 of 9418 entries in ICSD 2024 (0.053%)
+17,Cl,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",113 of 9418 entries in ICSD 2024 (1.2%)
+17,Cl,oxidation state +6,less common,,no source yet,,no entry in ICSD 2024
+17,Cl,oxidation state +7,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",353 of 9418 entries in ICSD 2024 (3.7%)
 18,Ar,relative atomic mass,39.95,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 18,Ar,melting point,83.81,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 18,Ar,boiling point,87.3,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -408,6 +475,8 @@ Z,symbol,property,value,unit,status,source,note
 19,K,electronegativity (Tantardini-Oganov),2.07,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 19,K,specific heat,0.757,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 19,K,electrical resistivity,72,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555598"
+19,K,oxidation state -1,less common,,,"Dye 1989, https://joomla.iupac.org/publications/pac/1989/pdf/6109x1555.pdf",no entry in ICSD 2024
+19,K,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",13748 of 13748 entries in ICSD 2024 (1e+02%)
 20,Ca,relative atomic mass,40.078,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 20,Ca,electronegativity,1,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 20,Ca,melting point,1115.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -432,6 +501,7 @@ Z,symbol,property,value,unit,status,source,note
 20,Ca,electronegativity (Tantardini-Oganov),2.20,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 20,Ca,specific heat,0.647,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 20,Ca,electrical resistivity,33.6,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555599"
+20,Ca,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",16605 of 16609 entries in ICSD 2024 (1e+02%)
 21,Sc,relative atomic mass,44.956,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 21,Sc,electronegativity,1.36,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 21,Sc,melting point,1814.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -455,6 +525,8 @@ Z,symbol,property,value,unit,status,source,note
 21,Sc,electronegativity (Tantardini-Oganov),2.35,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 21,Sc,specific heat,0.568,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 21,Sc,electrical resistivity,562,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+21,Sc,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",22 of 1807 entries in ICSD 2024 (1.2%)
+21,Sc,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1775 of 1807 entries in ICSD 2024 (98%)
 22,Ti,relative atomic mass,47.867,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 22,Ti,electronegativity,1.54,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 22,Ti,melting point,1943.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -480,6 +552,10 @@ Z,symbol,property,value,unit,status,source,note
 22,Ti,electronegativity (Tantardini-Oganov),2.23,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 22,Ti,specific heat,0.523,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 22,Ti,electrical resistivity,431,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+22,Ti,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+22,Ti,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 160 of 10928 entries in ICSD 2024 (1.5%)"
+22,Ti,oxidation state +3,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 680 of 10928 entries in ICSD 2024 (6.2%)"
+22,Ti,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",10080 of 10928 entries in ICSD 2024 (92%)
 23,V,relative atomic mass,50.942,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 23,V,electronegativity,1.63,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 23,V,melting point,2183.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -507,6 +583,13 @@ Z,symbol,property,value,unit,status,source,note
 23,V,electronegativity (Tantardini-Oganov),2.08,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 23,V,specific heat,0.489,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 23,V,electrical resistivity,197,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Desai et al. 1984, https://doi.org/10.1063/1.555724"
+23,V,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+23,V,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+23,V,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",17 of 5622 entries in ICSD 2024 (0.3%)
+23,V,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 174 of 5622 entries in ICSD 2024 (3.1%)"
+23,V,oxidation state +3,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 1267 of 5622 entries in ICSD 2024 (23%)"
+23,V,oxidation state +4,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 1214 of 5622 entries in ICSD 2024 (22%)"
+23,V,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2949 of 5622 entries in ICSD 2024 (52%)
 24,Cr,relative atomic mass,51.996,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 24,Cr,electronegativity,1.66,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 24,Cr,melting point,2180.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -535,6 +618,15 @@ Z,symbol,property,value,unit,status,source,note
 24,Cr,electronegativity (Tantardini-Oganov),2.12,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 24,Cr,specific heat,0.449,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 24,Cr,electrical resistivity,125,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+24,Cr,oxidation state -4,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+24,Cr,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+24,Cr,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+24,Cr,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",9 of 5595 entries in ICSD 2024 (0.16%)
+24,Cr,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 504 of 5595 entries in ICSD 2024 (9%)"
+24,Cr,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4166 of 5595 entries in ICSD 2024 (74%)
+24,Cr,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",200 of 5595 entries in ICSD 2024 (3.6%)
+24,Cr,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",126 of 5595 entries in ICSD 2024 (2.3%)
+24,Cr,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",590 of 5595 entries in ICSD 2024 (11%)
 25,Mn,relative atomic mass,54.938,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 25,Mn,electronegativity,1.55,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 25,Mn,melting point,1519.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -562,6 +654,15 @@ Z,symbol,property,value,unit,status,source,note
 25,Mn,electronegativity (Tantardini-Oganov),2.20,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 25,Mn,specific heat,0.479,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 25,Mn,electrical resistivity,1440,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+25,Mn,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+25,Mn,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",8 of 12033 entries in ICSD 2024 (0.066%)
+25,Mn,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",75 of 12033 entries in ICSD 2024 (0.62%)
+25,Mn,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7110 of 12033 entries in ICSD 2024 (59%)
+25,Mn,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3051 of 12033 entries in ICSD 2024 (25%)
+25,Mn,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1628 of 12033 entries in ICSD 2024 (14%)
+25,Mn,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",59 of 12033 entries in ICSD 2024 (0.49%)
+25,Mn,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",18 of 12033 entries in ICSD 2024 (0.15%)
+25,Mn,oxidation state +7,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",84 of 12033 entries in ICSD 2024 (0.7%)
 26,Fe,relative atomic mass,55.845,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 26,Fe,electronegativity,1.83,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 26,Fe,melting point,1811.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -588,6 +689,15 @@ Z,symbol,property,value,unit,status,source,note
 26,Fe,electronegativity (Tantardini-Oganov),2.32,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 26,Fe,specific heat,0.449,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 26,Fe,electrical resistivity,96.1,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+26,Fe,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",1 of 19514 entries in ICSD 2024 (0.0051%)
+26,Fe,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",2 of 19514 entries in ICSD 2024 (0.01%)
+26,Fe,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",63 of 19514 entries in ICSD 2024 (0.32%)
+26,Fe,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7276 of 19514 entries in ICSD 2024 (37%)
+26,Fe,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",11917 of 19514 entries in ICSD 2024 (61%)
+26,Fe,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",230 of 19514 entries in ICSD 2024 (1.2%)
+26,Fe,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",15 of 19514 entries in ICSD 2024 (0.077%)
+26,Fe,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",7 of 19514 entries in ICSD 2024 (0.036%)
+26,Fe,oxidation state +7,less common,,no source yet,,no entry in ICSD 2024
 27,Co,relative atomic mass,58.933,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 27,Co,electronegativity,1.88,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 27,Co,melting point,1768.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -615,6 +725,13 @@ Z,symbol,property,value,unit,status,source,note
 27,Co,electronegativity (Tantardini-Oganov),2.34,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 27,Co,specific heat,0.421,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 27,Co,electrical resistivity,58,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+27,Co,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+27,Co,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",20 of 7066 entries in ICSD 2024 (0.28%)
+27,Co,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",58 of 7066 entries in ICSD 2024 (0.82%)
+27,Co,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4456 of 7066 entries in ICSD 2024 (63%)
+27,Co,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2408 of 7066 entries in ICSD 2024 (34%)
+27,Co,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",119 of 7066 entries in ICSD 2024 (1.7%)
+27,Co,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",5 of 7066 entries in ICSD 2024 (0.071%)
 28,Ni,relative atomic mass,58.693,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 28,Ni,electronegativity,1.91,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 28,Ni,melting point,1728.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -641,6 +758,11 @@ Z,symbol,property,value,unit,status,source,note
 28,Ni,electronegativity (Tantardini-Oganov),2.32,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 28,Ni,specific heat,0.444,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 28,Ni,electrical resistivity,69.3,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+28,Ni,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+28,Ni,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",166 of 5839 entries in ICSD 2024 (2.8%)
+28,Ni,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4724 of 5839 entries in ICSD 2024 (81%)
+28,Ni,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",879 of 5839 entries in ICSD 2024 (15%)
+28,Ni,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",69 of 5839 entries in ICSD 2024 (1.2%)
 29,Cu,relative atomic mass,63.546,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 29,Cu,electronegativity,1.9,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 29,Cu,melting point,1357.77,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -667,6 +789,10 @@ Z,symbol,property,value,unit,status,source,note
 29,Cu,electronegativity (Tantardini-Oganov),2.86,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 29,Cu,specific heat,0.385,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 29,Cu,electrical resistivity,16.78,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Matula 1979, https://doi.org/10.1063/1.555614"
+29,Cu,oxidation state +1,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 4451 of 10960 entries in ICSD 2024 (41%)"
+29,Cu,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",6180 of 10960 entries in ICSD 2024 (56%)
+29,Cu,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",325 of 10960 entries in ICSD 2024 (3%)
+29,Cu,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",4 of 10960 entries in ICSD 2024 (0.036%)
 30,Zn,relative atomic mass,65.38,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 30,Zn,electronegativity,1.65,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 30,Zn,melting point,692.68,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -691,6 +817,8 @@ Z,symbol,property,value,unit,status,source,note
 30,Zn,electronegativity (Tantardini-Oganov),2.26,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 30,Zn,specific heat,0.388,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 30,Zn,electrical resistivity,59,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+30,Zn,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 7125 entries in ICSD 2024 (0.042%)
+30,Zn,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7106 of 7125 entries in ICSD 2024 (1e+02%)
 31,Ga,relative atomic mass,69.723,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 31,Ga,electronegativity,1.81,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 31,Ga,melting point,302.91,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -714,6 +842,10 @@ Z,symbol,property,value,unit,status,source,note
 31,Ga,electronegativity (Tantardini-Oganov),2.43,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 31,Ga,specific heat,0.371,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 31,Ga,electrical resistivity,148.5,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+31,Ga,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 4590 entries in ICSD 2024 (0.044%)
+31,Ga,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",23 of 4590 entries in ICSD 2024 (0.5%)
+31,Ga,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",66 of 4590 entries in ICSD 2024 (1.4%)
+31,Ga,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4469 of 4590 entries in ICSD 2024 (97%)
 32,Ge,relative atomic mass,72.630,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 32,Ge,electronegativity,2.01,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 32,Ge,melting point,1211.4,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -736,6 +868,12 @@ Z,symbol,property,value,unit,status,source,note
 32,Ge,electronegativity (Rahm-Zeng-Hoffmann),11.1,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 32,Ge,electronegativity (Tantardini-Oganov),2.79,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 32,Ge,specific heat,0.32,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+32,Ge,oxidation state -4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",149 of 4397 entries in ICSD 2024 (3.4%)
+32,Ge,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",38 of 4397 entries in ICSD 2024 (0.86%)
+32,Ge,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",26 of 4397 entries in ICSD 2024 (0.59%)
+32,Ge,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",262 of 4397 entries in ICSD 2024 (6%)
+32,Ge,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",68 of 4397 entries in ICSD 2024 (1.5%)
+32,Ge,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3802 of 4397 entries in ICSD 2024 (86%)
 33,As,relative atomic mass,74.922,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 33,As,electronegativity,2.18,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 33,As,melting point,889.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",sublimation point
@@ -760,6 +898,12 @@ Z,symbol,property,value,unit,status,source,note
 33,As,electronegativity (Tantardini-Oganov),3.15,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 33,As,specific heat,0.329,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 33,As,electrical resistivity,333,nΩ·m,,Lange's Handbook,"grey, at 20 °C; second hand, not checked against the book"
+33,As,oxidation state -3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1941 of 5826 entries in ICSD 2024 (33%)
+33,As,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",164 of 5826 entries in ICSD 2024 (2.8%)
+33,As,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",195 of 5826 entries in ICSD 2024 (3.3%)
+33,As,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",127 of 5826 entries in ICSD 2024 (2.2%)
+33,As,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1002 of 5826 entries in ICSD 2024 (17%)
+33,As,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2372 of 5826 entries in ICSD 2024 (41%)
 34,Se,relative atomic mass,78.971,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 34,Se,electronegativity,2.55,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 34,Se,melting point,493.95,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -784,6 +928,12 @@ Z,symbol,property,value,unit,status,source,note
 34,Se,electronegativity (Rahm-Zeng-Hoffmann),13.2,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 34,Se,electronegativity (Tantardini-Oganov),3.37,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 34,Se,specific heat,0.321,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+34,Se,oxidation state -2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7462 of 9986 entries in ICSD 2024 (75%)
+34,Se,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",453 of 9986 entries in ICSD 2024 (4.5%)
+34,Se,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",16 of 9986 entries in ICSD 2024 (0.16%)
+34,Se,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",51 of 9986 entries in ICSD 2024 (0.51%)
+34,Se,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1130 of 9986 entries in ICSD 2024 (11%)
+34,Se,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",864 of 9986 entries in ICSD 2024 (8.7%)
 35,Br,relative atomic mass,79.904,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 35,Br,electronegativity,2.96,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 35,Br,melting point,265.95,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -806,6 +956,12 @@ Z,symbol,property,value,unit,status,source,note
 35,Br,electronegativity (Rahm-Zeng-Hoffmann),15.2,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 35,Br,electronegativity (Tantardini-Oganov),3.45,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 35,Br,specific heat,0.474,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, liquid"
+35,Br,oxidation state -1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3513 of 3685 entries in ICSD 2024 (95%)
+35,Br,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",12 of 3685 entries in ICSD 2024 (0.33%)
+35,Br,oxidation state +2,less common,,no source yet,,no entry in ICSD 2024
+35,Br,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",33 of 3685 entries in ICSD 2024 (0.9%)
+35,Br,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",110 of 3685 entries in ICSD 2024 (3%)
+35,Br,oxidation state +7,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",16 of 3685 entries in ICSD 2024 (0.43%)
 36,Kr,relative atomic mass,83.798,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 36,Kr,electronegativity,3,Pauling,,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 36,Kr,melting point,115.78,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -824,6 +980,7 @@ Z,symbol,property,value,unit,status,source,note
 36,Kr,electronegativity (Rahm-Zeng-Hoffmann),17.4,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 36,Kr,electronegativity (Tantardini-Oganov),3.37,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 36,Kr,specific heat,0.248,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+36,Kr,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",18 of 18 entries in ICSD 2024 (1e+02%)
 37,Rb,relative atomic mass,85.468,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 37,Rb,electronegativity,0.82,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 37,Rb,melting point,312.45,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -848,6 +1005,8 @@ Z,symbol,property,value,unit,status,source,note
 37,Rb,electronegativity (Tantardini-Oganov),2.07,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 37,Rb,specific heat,0.363,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 37,Rb,electrical resistivity,128,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555598"
+37,Rb,oxidation state -1,less common,,,"Dye 1989, https://joomla.iupac.org/publications/pac/1989/pdf/6109x1555.pdf",2 of 4367 entries in ICSD 2024 (0.046%)
+37,Rb,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4364 of 4367 entries in ICSD 2024 (1e+02%)
 38,Sr,relative atomic mass,87.62,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 38,Sr,electronegativity,0.95,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 38,Sr,melting point,1050.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -872,6 +1031,7 @@ Z,symbol,property,value,unit,status,source,note
 38,Sr,electronegativity (Tantardini-Oganov),2.13,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 38,Sr,specific heat,0.301,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 38,Sr,electrical resistivity,132,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555599"
+38,Sr,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",13104 of 13112 entries in ICSD 2024 (1e+02%)
 39,Y,relative atomic mass,88.906,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 39,Y,electronegativity,1.22,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 39,Y,melting point,1795.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -895,6 +1055,7 @@ Z,symbol,property,value,unit,status,source,note
 39,Y,electronegativity (Tantardini-Oganov),2.52,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 39,Y,specific heat,0.298,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 39,Y,electrical resistivity,596,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+39,Y,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",5129 of 5222 entries in ICSD 2024 (98%)
 40,Zr,relative atomic mass,91.222,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 40,Zr,electronegativity,1.33,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 40,Zr,melting point,2127.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -919,6 +1080,11 @@ Z,symbol,property,value,unit,status,source,note
 40,Zr,electronegativity (Tantardini-Oganov),2.05,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 40,Zr,specific heat,0.278,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 40,Zr,electrical resistivity,421,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Desai et al. 1984, https://doi.org/10.1063/1.555724"
+40,Zr,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+40,Zr,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",11 of 4329 entries in ICSD 2024 (0.25%)
+40,Zr,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",76 of 4329 entries in ICSD 2024 (1.8%)
+40,Zr,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",87 of 4329 entries in ICSD 2024 (2%)
+40,Zr,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4154 of 4329 entries in ICSD 2024 (96%)
 41,Nb,relative atomic mass,92.906,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 41,Nb,electronegativity,1.6,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 41,Nb,melting point,2750.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -944,6 +1110,13 @@ Z,symbol,property,value,unit,status,source,note
 41,Nb,electronegativity (Tantardini-Oganov),2.59,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 41,Nb,specific heat,0.265,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 41,Nb,electrical resistivity,145,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+41,Nb,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+41,Nb,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+41,Nb,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",8 of 5503 entries in ICSD 2024 (0.15%)
+41,Nb,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",55 of 5503 entries in ICSD 2024 (1%)
+41,Nb,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",183 of 5503 entries in ICSD 2024 (3.3%)
+41,Nb,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",413 of 5503 entries in ICSD 2024 (7.5%)
+41,Nb,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4838 of 5503 entries in ICSD 2024 (88%)
 42,Mo,relative atomic mass,95.95,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 42,Mo,electronegativity,2.16,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 42,Mo,melting point,2895.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -970,6 +1143,15 @@ Z,symbol,property,value,unit,status,source,note
 42,Mo,electronegativity (Tantardini-Oganov),2.47,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 42,Mo,specific heat,0.251,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 42,Mo,electrical resistivity,53.4,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Desai et al. 1984, https://doi.org/10.1063/1.555723"
+42,Mo,oxidation state -4,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+42,Mo,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+42,Mo,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",6 of 4879 entries in ICSD 2024 (0.12%)
+42,Mo,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",17 of 4879 entries in ICSD 2024 (0.35%)
+42,Mo,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",150 of 4879 entries in ICSD 2024 (3.1%)
+42,Mo,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",211 of 4879 entries in ICSD 2024 (4.3%)
+42,Mo,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",427 of 4879 entries in ICSD 2024 (8.8%)
+42,Mo,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",607 of 4879 entries in ICSD 2024 (12%)
+42,Mo,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3458 of 4879 entries in ICSD 2024 (71%)
 43,Tc,relative atomic mass,[97],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 43,Tc,electronegativity,1.9,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",CRC Handbook: 2.10
 43,Tc,melting point,2430.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -995,6 +1177,14 @@ Z,symbol,property,value,unit,status,source,note
 43,Tc,electronegativity (Tantardini-Oganov),2.82,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 43,Tc,specific heat,0.248,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 43,Tc,electrical resistivity,140,nΩ·m,estimate,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+43,Tc,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+43,Tc,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",10 of 165 entries in ICSD 2024 (6.1%)
+43,Tc,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",11 of 165 entries in ICSD 2024 (6.7%)
+43,Tc,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",21 of 165 entries in ICSD 2024 (13%)
+43,Tc,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",52 of 165 entries in ICSD 2024 (32%)
+43,Tc,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",7 of 165 entries in ICSD 2024 (4.2%)
+43,Tc,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 165 entries in ICSD 2024 (1.8%)
+43,Tc,oxidation state +7,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",61 of 165 entries in ICSD 2024 (37%)
 44,Ru,relative atomic mass,101.07,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 44,Ru,electronegativity,2.2,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 44,Ru,melting point,2606.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1020,6 +1210,15 @@ Z,symbol,property,value,unit,status,source,note
 44,Ru,electronegativity (Tantardini-Oganov),2.68,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 44,Ru,specific heat,0.238,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 44,Ru,electrical resistivity,74,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+44,Ru,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",1 of 1847 entries in ICSD 2024 (0.054%)
+44,Ru,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",9 of 1847 entries in ICSD 2024 (0.49%)
+44,Ru,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",279 of 1847 entries in ICSD 2024 (15%)
+44,Ru,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",244 of 1847 entries in ICSD 2024 (13%)
+44,Ru,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",737 of 1847 entries in ICSD 2024 (40%)
+44,Ru,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",486 of 1847 entries in ICSD 2024 (26%)
+44,Ru,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",73 of 1847 entries in ICSD 2024 (4%)
+44,Ru,oxidation state +7,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",10 of 1847 entries in ICSD 2024 (0.54%)
+44,Ru,oxidation state +8,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 1847 entries in ICSD 2024 (0.11%)
 45,Rh,relative atomic mass,102.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 45,Rh,electronegativity,2.28,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 45,Rh,melting point,2236.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1045,6 +1244,15 @@ Z,symbol,property,value,unit,status,source,note
 45,Rh,electronegativity (Tantardini-Oganov),2.65,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 45,Rh,specific heat,0.243,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 45,Rh,electrical resistivity,48,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+45,Rh,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+45,Rh,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",6 of 636 entries in ICSD 2024 (0.94%)
+45,Rh,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",19 of 636 entries in ICSD 2024 (3%)
+45,Rh,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",65 of 636 entries in ICSD 2024 (10%)
+45,Rh,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",431 of 636 entries in ICSD 2024 (68%)
+45,Rh,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",107 of 636 entries in ICSD 2024 (17%)
+45,Rh,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",6 of 636 entries in ICSD 2024 (0.94%)
+45,Rh,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 636 entries in ICSD 2024 (0.31%)
+45,Rh,oxidation state +7,less common,,,"da Silva Santos et al. 2022, https://doi.org/10.1002/anie.202207688",no entry in ICSD 2024
 46,Pd,relative atomic mass,106.42,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 46,Pd,electronegativity,2.2,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 46,Pd,melting point,1827.95,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1070,6 +1278,9 @@ Z,symbol,property,value,unit,status,source,note
 46,Pd,electronegativity (Tantardini-Oganov),2.70,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 46,Pd,specific heat,0.244,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 46,Pd,electrical resistivity,105.4,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+46,Pd,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",39 of 963 entries in ICSD 2024 (4%)
+46,Pd,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",760 of 963 entries in ICSD 2024 (79%)
+46,Pd,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",152 of 963 entries in ICSD 2024 (16%)
 47,Ag,relative atomic mass,107.87,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 47,Ag,electronegativity,1.93,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 47,Ag,melting point,1234.93,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1096,6 +1307,9 @@ Z,symbol,property,value,unit,status,source,note
 47,Ag,electronegativity (Tantardini-Oganov),2.88,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 47,Ag,specific heat,0.235,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 47,Ag,electrical resistivity,15.87,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+47,Ag,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3680 of 3812 entries in ICSD 2024 (97%)
+47,Ag,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",104 of 3812 entries in ICSD 2024 (2.7%)
+47,Ag,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",27 of 3812 entries in ICSD 2024 (0.71%)
 48,Cd,relative atomic mass,112.41,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 48,Cd,electronegativity,1.69,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 48,Cd,melting point,594.22,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1120,6 +1334,8 @@ Z,symbol,property,value,unit,status,source,note
 48,Cd,electronegativity (Tantardini-Oganov),2.36,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 48,Cd,specific heat,0.232,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 48,Cd,electrical resistivity,72.7,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+48,Cd,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",4 of 3252 entries in ICSD 2024 (0.12%)
+48,Cd,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3248 of 3252 entries in ICSD 2024 (1e+02%)
 49,In,relative atomic mass,114.82,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 49,In,electronegativity,1.78,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 49,In,melting point,429.75,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1143,6 +1359,10 @@ Z,symbol,property,value,unit,status,source,note
 49,In,electronegativity (Tantardini-Oganov),2.29,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 49,In,specific heat,0.233,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 49,In,electrical resistivity,87.5,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+49,In,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",17 of 3723 entries in ICSD 2024 (0.46%)
+49,In,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",195 of 3723 entries in ICSD 2024 (5.2%)
+49,In,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",127 of 3723 entries in ICSD 2024 (3.4%)
+49,In,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3371 of 3723 entries in ICSD 2024 (91%)
 50,Sn,relative atomic mass,118.71,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 50,Sn,electronegativity,1.96,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",value for oxidation state +4; 1.80 for +2
 50,Sn,melting point,505.08,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1167,6 +1387,12 @@ Z,symbol,property,value,unit,status,source,note
 50,Sn,electronegativity (Tantardini-Oganov),2.68,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 50,Sn,specific heat,0.228,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, white (β)"
 50,Sn,electrical resistivity,110,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149","at 295 K, white (β)"
+50,Sn,oxidation state -4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",50 of 4059 entries in ICSD 2024 (1.2%)
+50,Sn,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",8 of 4059 entries in ICSD 2024 (0.2%)
+50,Sn,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",26 of 4059 entries in ICSD 2024 (0.64%)
+50,Sn,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1026 of 4059 entries in ICSD 2024 (25%)
+50,Sn,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",47 of 4059 entries in ICSD 2024 (1.2%)
+50,Sn,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2895 of 4059 entries in ICSD 2024 (71%)
 51,Sb,relative atomic mass,121.76,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 51,Sb,electronegativity,2.05,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 51,Sb,melting point,903.78,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1191,6 +1417,10 @@ Z,symbol,property,value,unit,status,source,note
 51,Sb,electronegativity (Tantardini-Oganov),3.05,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 51,Sb,specific heat,0.207,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 51,Sb,electrical resistivity,413,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+51,Sb,oxidation state -3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",924 of 5617 entries in ICSD 2024 (16%)
+51,Sb,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",115 of 5617 entries in ICSD 2024 (2%)
+51,Sb,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2350 of 5617 entries in ICSD 2024 (42%)
+51,Sb,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2019 of 5617 entries in ICSD 2024 (36%)
 52,Te,relative atomic mass,127.60,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 52,Te,electronegativity,2.1,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 52,Te,melting point,722.66,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1215,6 +1445,11 @@ Z,symbol,property,value,unit,status,source,note
 52,Te,electronegativity (Rahm-Zeng-Hoffmann),12.0,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 52,Te,electronegativity (Tantardini-Oganov),3.14,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 52,Te,specific heat,0.202,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+52,Te,oxidation state -2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3242 of 5812 entries in ICSD 2024 (56%)
+52,Te,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",291 of 5812 entries in ICSD 2024 (5%)
+52,Te,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",51 of 5812 entries in ICSD 2024 (0.88%)
+52,Te,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1193 of 5812 entries in ICSD 2024 (21%)
+52,Te,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1000 of 5812 entries in ICSD 2024 (17%)
 53,I,relative atomic mass,126.90,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 53,I,electronegativity,2.66,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 53,I,melting point,386.85,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1239,6 +1474,11 @@ Z,symbol,property,value,unit,status,source,note
 53,I,electronegativity (Rahm-Zeng-Hoffmann),13.4,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 53,I,electronegativity (Tantardini-Oganov),3.20,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 53,I,specific heat,0.214,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+53,I,oxidation state -1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2971 of 3832 entries in ICSD 2024 (78%)
+53,I,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",35 of 3832 entries in ICSD 2024 (0.91%)
+53,I,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",33 of 3832 entries in ICSD 2024 (0.86%)
+53,I,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",639 of 3832 entries in ICSD 2024 (17%)
+53,I,oxidation state +7,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",152 of 3832 entries in ICSD 2024 (4%)
 54,Xe,relative atomic mass,131.29,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 54,Xe,electronegativity,2.6,Pauling,,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 54,Xe,melting point,161.4,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1257,6 +1497,10 @@ Z,symbol,property,value,unit,status,source,note
 54,Xe,electronegativity (Rahm-Zeng-Hoffmann),14.9,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 54,Xe,electronegativity (Tantardini-Oganov),3.12,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 54,Xe,specific heat,0.158,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+54,Xe,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",93 of 221 entries in ICSD 2024 (42%)
+54,Xe,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",21 of 221 entries in ICSD 2024 (9.5%)
+54,Xe,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",99 of 221 entries in ICSD 2024 (45%)
+54,Xe,oxidation state +8,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",7 of 221 entries in ICSD 2024 (3.2%)
 55,Cs,relative atomic mass,132.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 55,Cs,electronegativity,0.79,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 55,Cs,melting point,301.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1281,6 +1525,8 @@ Z,symbol,property,value,unit,status,source,note
 55,Cs,electronegativity (Tantardini-Oganov),1.97,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 55,Cs,specific heat,0.242,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 55,Cs,electrical resistivity,205,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K"
+55,Cs,oxidation state -1,less common,,,"Dye 1989, https://joomla.iupac.org/publications/pac/1989/pdf/6109x1555.pdf",no entry in ICSD 2024
+55,Cs,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",6266 of 6266 entries in ICSD 2024 (1e+02%)
 56,Ba,relative atomic mass,137.33,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 56,Ba,electronegativity,0.89,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 56,Ba,melting point,1000.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1305,6 +1551,7 @@ Z,symbol,property,value,unit,status,source,note
 56,Ba,electronegativity (Tantardini-Oganov),2.02,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 56,Ba,specific heat,0.204,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 56,Ba,electrical resistivity,332,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Chi 1979, https://doi.org/10.1063/1.555599"
+56,Ba,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",14917 of 14918 entries in ICSD 2024 (1e+02%)
 57,La,relative atomic mass,138.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 57,La,electronegativity,1.1,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 57,La,melting point,1193.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1327,6 +1574,7 @@ Z,symbol,property,value,unit,status,source,note
 57,La,electronegativity (Tantardini-Oganov),2.49,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 57,La,specific heat,0.195,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 57,La,electrical resistivity,615,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+57,La,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",11447 of 11541 entries in ICSD 2024 (99%)
 58,Ce,relative atomic mass,140.12,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 58,Ce,electronegativity,1.12,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 58,Ce,melting point,1072.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1351,6 +1599,8 @@ Z,symbol,property,value,unit,status,source,note
 58,Ce,electronegativity (Tantardini-Oganov),2.61,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 58,Ce,specific heat,0.192,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 58,Ce,electrical resistivity,744,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","gamma form, at 298 K"
+58,Ce,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2318 of 3743 entries in ICSD 2024 (62%)
+58,Ce,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1343 of 3743 entries in ICSD 2024 (36%)
 59,Pr,relative atomic mass,140.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 59,Pr,electronegativity,1.13,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 59,Pr,melting point,1204.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1374,6 +1624,9 @@ Z,symbol,property,value,unit,status,source,note
 59,Pr,electronegativity (Tantardini-Oganov),2.24,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 59,Pr,specific heat,0.193,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 59,Pr,electrical resistivity,700,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+59,Pr,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2631 of 2832 entries in ICSD 2024 (93%)
+59,Pr,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",138 of 2832 entries in ICSD 2024 (4.9%)
+59,Pr,oxidation state +5,less common,,,"Zhang et al. 2016, https://doi.org/10.1002/anie.201602196",no entry in ICSD 2024
 60,Nd,relative atomic mass,144.24,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 60,Nd,electronegativity,1.14,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 60,Nd,melting point,1289.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1396,6 +1649,9 @@ Z,symbol,property,value,unit,status,source,note
 60,Nd,electronegativity (Tantardini-Oganov),2.11,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 60,Nd,specific heat,0.19,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 60,Nd,electrical resistivity,643,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+60,Nd,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",63 of 4217 entries in ICSD 2024 (1.5%)
+60,Nd,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4124 of 4217 entries in ICSD 2024 (98%)
+60,Nd,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",25 of 4217 entries in ICSD 2024 (0.59%)
 61,Pm,relative atomic mass,[145],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 61,Pm,electronegativity,1.13,Pauling,estimate,own estimate,"between the values of the neighbouring lanthanides, 1.1 to 1.2"
 61,Pm,melting point,1315.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1416,6 +1672,7 @@ Z,symbol,property,value,unit,status,source,note
 61,Pm,electronegativity (Rahm-Zeng-Hoffmann),7.4,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 61,Pm,electronegativity (Tantardini-Oganov),2.24,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 61,Pm,electrical resistivity,750,nΩ·m,estimate,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+61,Pm,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",3 of 3 entries in ICSD 2024 (1e+02%)
 62,Sm,relative atomic mass,150.36,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 62,Sm,electronegativity,1.17,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 62,Sm,melting point,1345.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1438,6 +1695,8 @@ Z,symbol,property,value,unit,status,source,note
 62,Sm,electronegativity (Tantardini-Oganov),1.90,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 62,Sm,specific heat,0.197,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 62,Sm,electrical resistivity,940,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+62,Sm,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 129 of 2305 entries in ICSD 2024 (5.6%)"
+62,Sm,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2169 of 2305 entries in ICSD 2024 (94%)
 63,Eu,relative atomic mass,151.96,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 63,Eu,electronegativity,1.2,Pauling,estimate,own estimate,"between the values of the neighbouring lanthanides, 1.1 to 1.2"
 63,Eu,melting point,1095.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1463,6 +1722,8 @@ Z,symbol,property,value,unit,status,source,note
 63,Eu,electronegativity (Tantardini-Oganov),1.81,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 63,Eu,specific heat,0.182,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 63,Eu,electrical resistivity,900,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+63,Eu,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",951 of 2767 entries in ICSD 2024 (34%)
+63,Eu,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1801 of 2767 entries in ICSD 2024 (65%)
 64,Gd,relative atomic mass,157.25,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 64,Gd,electronegativity,1.2,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 64,Gd,melting point,1586.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1485,6 +1746,7 @@ Z,symbol,property,value,unit,status,source,note
 64,Gd,electronegativity (Tantardini-Oganov),2.40,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 64,Gd,specific heat,0.236,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 64,Gd,electrical resistivity,1310,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+64,Gd,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2659 of 2704 entries in ICSD 2024 (98%)
 65,Tb,relative atomic mass,158.93,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 65,Tb,electronegativity,1.1,Pauling,estimate,own estimate,"between the values of the neighbouring lanthanides, 1.1 to 1.2"
 65,Tb,melting point,1632.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1508,6 +1770,8 @@ Z,symbol,property,value,unit,status,source,note
 65,Tb,electronegativity (Tantardini-Oganov),2.29,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 65,Tb,specific heat,0.182,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 65,Tb,electrical resistivity,1150,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+65,Tb,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1411 of 1559 entries in ICSD 2024 (91%)
+65,Tb,oxidation state +4,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 113 of 1559 entries in ICSD 2024 (7.2%)"
 66,Dy,relative atomic mass,162.50,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 66,Dy,electronegativity,1.22,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 66,Dy,melting point,1685.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1531,6 +1795,9 @@ Z,symbol,property,value,unit,status,source,note
 66,Dy,electronegativity (Tantardini-Oganov),2.07,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 66,Dy,specific heat,0.17,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 66,Dy,electrical resistivity,926,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+66,Dy,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",36 of 1440 entries in ICSD 2024 (2.5%)
+66,Dy,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1396 of 1440 entries in ICSD 2024 (97%)
+66,Dy,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",6 of 1440 entries in ICSD 2024 (0.42%)
 67,Ho,relative atomic mass,164.93,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 67,Ho,electronegativity,1.23,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 67,Ho,melting point,1745.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1553,6 +1820,7 @@ Z,symbol,property,value,unit,status,source,note
 67,Ho,electronegativity (Tantardini-Oganov),2.12,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 67,Ho,specific heat,0.165,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 67,Ho,electrical resistivity,814,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+67,Ho,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1329 of 1348 entries in ICSD 2024 (99%)
 68,Er,relative atomic mass,167.26,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 68,Er,electronegativity,1.24,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 68,Er,melting point,1802.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1575,6 +1843,7 @@ Z,symbol,property,value,unit,status,source,note
 68,Er,electronegativity (Tantardini-Oganov),2.02,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 68,Er,specific heat,0.168,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 68,Er,electrical resistivity,860,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+68,Er,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1400 of 1453 entries in ICSD 2024 (96%)
 69,Tm,relative atomic mass,168.93,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 69,Tm,electronegativity,1.25,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 69,Tm,melting point,1818.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1598,6 +1867,8 @@ Z,symbol,property,value,unit,status,source,note
 69,Tm,electronegativity (Tantardini-Oganov),2.03,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 69,Tm,specific heat,0.16,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 69,Tm,electrical resistivity,676,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+69,Tm,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",35 of 692 entries in ICSD 2024 (5.1%)
+69,Tm,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",655 of 692 entries in ICSD 2024 (95%)
 70,Yb,relative atomic mass,173.05,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 70,Yb,electronegativity,1.1,Pauling,estimate,own estimate,"between the values of the neighbouring lanthanides, 1.1 to 1.2"
 70,Yb,melting point,1097.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1621,6 +1892,8 @@ Z,symbol,property,value,unit,status,source,note
 70,Yb,electronegativity (Tantardini-Oganov),1.78,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 70,Yb,specific heat,0.155,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 70,Yb,electrical resistivity,250,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+70,Yb,oxidation state +2,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 264 of 1739 entries in ICSD 2024 (15%)"
+70,Yb,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1471 of 1739 entries in ICSD 2024 (85%)
 71,Lu,relative atomic mass,174.97,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 71,Lu,electronegativity,1.27,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 71,Lu,melting point,1936.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1644,6 +1917,7 @@ Z,symbol,property,value,unit,status,source,note
 71,Lu,electronegativity (Tantardini-Oganov),2.68,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 71,Lu,specific heat,0.154,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 71,Lu,electrical resistivity,582,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 290–300 K, polycrystalline"
+71,Lu,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",987 of 997 entries in ICSD 2024 (99%)
 72,Hf,relative atomic mass,178.49,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 72,Hf,electronegativity,1.3,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 72,Hf,melting point,2506.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1667,6 +1941,10 @@ Z,symbol,property,value,unit,status,source,note
 72,Hf,electronegativity (Tantardini-Oganov),2.01,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 72,Hf,specific heat,0.144,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 72,Hf,electrical resistivity,331,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Desai et al. 1984, https://doi.org/10.1063/1.555723"
+72,Hf,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+72,Hf,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",2 of 767 entries in ICSD 2024 (0.26%)
+72,Hf,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",42 of 767 entries in ICSD 2024 (5.5%)
+72,Hf,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",709 of 767 entries in ICSD 2024 (92%)
 73,Ta,relative atomic mass,180.95,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 73,Ta,electronegativity,1.5,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 73,Ta,melting point,3290.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1692,6 +1970,12 @@ Z,symbol,property,value,unit,status,source,note
 73,Ta,electronegativity (Tantardini-Oganov),2.32,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 73,Ta,specific heat,0.14,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 73,Ta,electrical resistivity,131,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 293 K; Desai et al. 1984, https://doi.org/10.1063/1.555723"
+73,Ta,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+73,Ta,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+73,Ta,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",24 of 2781 entries in ICSD 2024 (0.86%)
+73,Ta,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",81 of 2781 entries in ICSD 2024 (2.9%)
+73,Ta,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",181 of 2781 entries in ICSD 2024 (6.5%)
+73,Ta,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",2451 of 2781 entries in ICSD 2024 (88%)
 74,W,relative atomic mass,183.84,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 74,W,electronegativity,2.36,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 74,W,melting point,3687.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1717,6 +2001,15 @@ Z,symbol,property,value,unit,status,source,note
 74,W,electronegativity (Tantardini-Oganov),2.42,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 74,W,specific heat,0.132,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 74,W,electrical resistivity,52.8,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+74,W,oxidation state -4,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+74,W,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+74,W,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+74,W,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",1 of 4920 entries in ICSD 2024 (0.02%)
+74,W,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",58 of 4920 entries in ICSD 2024 (1.2%)
+74,W,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",38 of 4920 entries in ICSD 2024 (0.77%)
+74,W,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",148 of 4920 entries in ICSD 2024 (3%)
+74,W,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",123 of 4920 entries in ICSD 2024 (2.5%)
+74,W,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4551 of 4920 entries in ICSD 2024 (92%)
 75,Re,relative atomic mass,186.21,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 75,Re,electronegativity,1.9,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 75,Re,melting point,3458.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1743,6 +2036,14 @@ Z,symbol,property,value,unit,status,source,note
 75,Re,electronegativity (Tantardini-Oganov),2.59,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 75,Re,specific heat,0.137,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 75,Re,electrical resistivity,186,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+75,Re,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+75,Re,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",1 of 1206 entries in ICSD 2024 (0.083%)
+75,Re,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",39 of 1206 entries in ICSD 2024 (3.2%)
+75,Re,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",272 of 1206 entries in ICSD 2024 (23%)
+75,Re,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",176 of 1206 entries in ICSD 2024 (15%)
+75,Re,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",186 of 1206 entries in ICSD 2024 (15%)
+75,Re,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",154 of 1206 entries in ICSD 2024 (13%)
+75,Re,oxidation state +7,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 366 of 1206 entries in ICSD 2024 (30%)"
 76,Os,relative atomic mass,190.23,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 76,Os,electronegativity,2.2,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 76,Os,melting point,3306.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1770,6 +2071,15 @@ Z,symbol,property,value,unit,status,source,note
 76,Os,electronegativity (Tantardini-Oganov),2.72,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 76,Os,specific heat,0.13,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 76,Os,electrical resistivity,91,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+76,Os,oxidation state -2,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+76,Os,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",10 of 542 entries in ICSD 2024 (1.8%)
+76,Os,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",74 of 542 entries in ICSD 2024 (14%)
+76,Os,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",46 of 542 entries in ICSD 2024 (8.5%)
+76,Os,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",90 of 542 entries in ICSD 2024 (17%)
+76,Os,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",163 of 542 entries in ICSD 2024 (30%)
+76,Os,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",97 of 542 entries in ICSD 2024 (18%)
+76,Os,oxidation state +7,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",28 of 542 entries in ICSD 2024 (5.2%)
+76,Os,oxidation state +8,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 34 of 542 entries in ICSD 2024 (6.3%)"
 77,Ir,relative atomic mass,192.22,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 77,Ir,electronegativity,2.2,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 77,Ir,melting point,2719.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1795,6 +2105,15 @@ Z,symbol,property,value,unit,status,source,note
 77,Ir,electronegativity (Tantardini-Oganov),2.79,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 77,Ir,specific heat,0.131,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 77,Ir,electrical resistivity,51,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+77,Ir,oxidation state -3,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",no entry in ICSD 2024
+77,Ir,oxidation state -1,less common,,,"Ellis 2006, https://doi.org/10.1021/ic052110i; Ellis 2003, https://doi.org/10.1021/om030105l",2 of 797 entries in ICSD 2024 (0.25%)
+77,Ir,oxidation state +1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",8 of 797 entries in ICSD 2024 (1%)
+77,Ir,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",224 of 797 entries in ICSD 2024 (28%)
+77,Ir,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",334 of 797 entries in ICSD 2024 (42%)
+77,Ir,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",159 of 797 entries in ICSD 2024 (20%)
+77,Ir,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",23 of 797 entries in ICSD 2024 (2.9%)
+77,Ir,oxidation state +8,less common,,,"Gong et al. 2009, Formation and characterization of the iridium tetroxide molecule, Angewandte Chemie International Edition",no entry in ICSD 2024
+77,Ir,oxidation state +9,less common,,,"Hu et al. 2018, https://doi.org/10.1002/anie.201711450",no entry in ICSD 2024
 78,Pt,relative atomic mass,195.08,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 78,Pt,electronegativity,2.28,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 78,Pt,melting point,2041.35,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1820,6 +2139,11 @@ Z,symbol,property,value,unit,status,source,note
 78,Pt,electronegativity (Tantardini-Oganov),2.98,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 78,Pt,specific heat,0.133,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 78,Pt,electrical resistivity,105,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+78,Pt,oxidation state -2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",4 of 988 entries in ICSD 2024 (0.4%)
+78,Pt,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",417 of 988 entries in ICSD 2024 (42%)
+78,Pt,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",505 of 988 entries in ICSD 2024 (51%)
+78,Pt,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",7 of 988 entries in ICSD 2024 (0.71%)
+78,Pt,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 988 entries in ICSD 2024 (0.3%)
 79,Au,relative atomic mass,196.97,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 79,Au,electronegativity,2.54,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 79,Au,melting point,1337.33,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1846,6 +2170,11 @@ Z,symbol,property,value,unit,status,source,note
 79,Au,electronegativity (Tantardini-Oganov),2.81,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 79,Au,specific heat,0.129,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 79,Au,electrical resistivity,22.14,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+79,Au,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",23 of 763 entries in ICSD 2024 (3%)
+79,Au,oxidation state +1,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 370 of 763 entries in ICSD 2024 (48%)"
+79,Au,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",27 of 763 entries in ICSD 2024 (3.5%)
+79,Au,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",315 of 763 entries in ICSD 2024 (41%)
+79,Au,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",27 of 763 entries in ICSD 2024 (3.5%)
 80,Hg,relative atomic mass,200.59,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 80,Hg,electronegativity,2,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 80,Hg,melting point,234.32,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1872,6 +2201,8 @@ Z,symbol,property,value,unit,status,source,note
 80,Hg,electronegativity (Tantardini-Oganov),2.92,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 80,Hg,specific heat,0.14,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, liquid"
 80,Hg,electrical resistivity,961,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals","at 298 K, liquid"
+80,Hg,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",161 of 1918 entries in ICSD 2024 (8.4%)
+80,Hg,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1756 of 1918 entries in ICSD 2024 (92%)
 81,Tl,relative atomic mass,204.38,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 81,Tl,electronegativity,1.62,Pauling,,"WebElements (+1); Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html (+3)","value for the lower oxidation state, +1; 2.04 for +3"
 81,Tl,melting point,577.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1898,6 +2229,9 @@ Z,symbol,property,value,unit,status,source,note
 81,Tl,electronegativity (Tantardini-Oganov),2.26,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 81,Tl,specific heat,0.129,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 81,Tl,electrical resistivity,164,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+81,Tl,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",9 of 2482 entries in ICSD 2024 (0.36%)
+81,Tl,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1737 of 2482 entries in ICSD 2024 (70%)
+81,Tl,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",723 of 2482 entries in ICSD 2024 (29%)
 82,Pb,relative atomic mass,207.2,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 82,Pb,electronegativity,1.87,Pauling,,"WebElements (+2); Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html (+4)","value for the lower oxidation state, +2; 2.33 for +4"
 82,Pb,melting point,600.61,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1924,6 +2258,11 @@ Z,symbol,property,value,unit,status,source,note
 82,Pb,electronegativity (Tantardini-Oganov),2.62,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 82,Pb,specific heat,0.129,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 82,Pb,electrical resistivity,208,nΩ·m,,"CRC Handbook, Electrical Resistivity of Pure Metals",at 293 K
+82,Pb,oxidation state -4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",7 of 6108 entries in ICSD 2024 (0.11%)
+82,Pb,oxidation state -1,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",6 of 6108 entries in ICSD 2024 (0.098%)
+82,Pb,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",5690 of 6108 entries in ICSD 2024 (93%)
+82,Pb,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",19 of 6108 entries in ICSD 2024 (0.31%)
+82,Pb,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",382 of 6108 entries in ICSD 2024 (6.3%)
 83,Bi,relative atomic mass,208.98,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 83,Bi,electronegativity,2.02,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 83,Bi,melting point,544.55,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1948,6 +2287,9 @@ Z,symbol,property,value,unit,status,source,note
 83,Bi,electronegativity (Tantardini-Oganov),2.69,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 83,Bi,specific heat,0.122,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 83,Bi,electrical resistivity,1160,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+83,Bi,oxidation state -3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",184 of 7179 entries in ICSD 2024 (2.6%)
+83,Bi,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",6486 of 7179 entries in ICSD 2024 (90%)
+83,Bi,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",261 of 7179 entries in ICSD 2024 (3.6%)
 84,Po,relative atomic mass,[209],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 84,Po,electronegativity,2,Pauling,estimate,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 84,Po,melting point,527.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1972,6 +2314,9 @@ Z,symbol,property,value,unit,status,source,note
 84,Po,electronegativity (Tantardini-Oganov),2.85,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 84,Po,specific heat,0.126,J/(g·K),,Lange's Handbook,"at 25 °C, second hand, not checked against the book"
 84,Po,electrical resistivity,460,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+84,Po,oxidation state -2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1 of 8 entries in ICSD 2024 (12%)
+84,Po,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1 of 8 entries in ICSD 2024 (12%)
+84,Po,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",6 of 8 entries in ICSD 2024 (75%)
 85,At,relative atomic mass,[210],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 85,At,electronegativity,2.2,Pauling,estimate,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 85,At,melting point,575.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -1986,6 +2331,10 @@ Z,symbol,property,value,unit,status,source,note
 85,At,electronegativity (Allen),2.39,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 85,At,electronegativity (Rahm-Zeng-Hoffmann),12.6,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 85,At,electronegativity (Tantardini-Oganov),3.04,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+85,At,oxidation state -1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",
+85,At,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",
+85,At,oxidation state +5,less common,,no source yet,,
+85,At,oxidation state +7,less common,,no source yet,,
 86,Rn,relative atomic mass,[222],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 86,Rn,electronegativity,2.2,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 86,Rn,melting point,202.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2003,6 +2352,7 @@ Z,symbol,property,value,unit,status,source,note
 86,Rn,electronegativity (Rahm-Zeng-Hoffmann),14.6,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 86,Rn,electronegativity (Tantardini-Oganov),3.04,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 86,Rn,specific heat,0.094,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C","at 25 °C, gas"
+86,Rn,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",
 87,Fr,relative atomic mass,[223],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 87,Fr,electronegativity,0.79,Pauling,estimate,own estimate,"set equal to caesium: Pauling gave both 0.7, and the value of caesium was later revised to 0.79; the CRC Handbook still lists 0.7 for francium"
 87,Fr,melting point,300,K,estimate,"WebElements, https://www.webelements.com/",estimate; CRC prints 21 °C
@@ -2018,6 +2368,7 @@ Z,symbol,property,value,unit,status,source,note
 87,Fr,electronegativity (Allred-Rochow),0.86,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 87,Fr,electronegativity (Rahm-Zeng-Hoffmann),4.1,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 87,Fr,electronegativity (Tantardini-Oganov),2.01,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+87,Fr,oxidation state +1,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",
 88,Ra,relative atomic mass,[226],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 88,Ra,electronegativity,0.9,Pauling,estimate,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 88,Ra,melting point,969.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2038,6 +2389,7 @@ Z,symbol,property,value,unit,status,source,note
 88,Ra,electronegativity (Rahm-Zeng-Hoffmann),5.3,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 88,Ra,electronegativity (Tantardini-Oganov),2.15,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 88,Ra,electrical resistivity,760,nΩ·m,estimate,"Chi 1979, https://doi.org/10.1063/1.555599","at 293 K, provisional: extrapolated from calcium, strontium and barium, good to ±80%"
+88,Ra,oxidation state +2,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",5 of 5 entries in ICSD 2024 (1e+02%)
 89,Ac,relative atomic mass,[227],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 89,Ac,electronegativity,1.1,Pauling,estimate,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 89,Ac,melting point,1323.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2060,6 +2412,7 @@ Z,symbol,property,value,unit,status,source,note
 89,Ac,electronegativity (Rahm-Zeng-Hoffmann),5.8,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 89,Ac,electronegativity (Tantardini-Oganov),2.22,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 89,Ac,specific heat,0.12,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
+89,Ac,oxidation state +3,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",7 of 7 entries in ICSD 2024 (1e+02%)
 90,Th,relative atomic mass,232.04,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 90,Th,electronegativity,1.3,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 90,Th,melting point,2023.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2083,6 +2436,7 @@ Z,symbol,property,value,unit,status,source,note
 90,Th,electronegativity (Tantardini-Oganov),2.62,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 90,Th,specific heat,0.118,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 90,Th,electrical resistivity,152,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+90,Th,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",816 of 911 entries in ICSD 2024 (90%)
 91,Pa,relative atomic mass,231.04,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 91,Pa,electronegativity,1.5,Pauling,,"Pauling, The Nature of the Chemical Bond, 3rd ed., 1960, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 91,Pa,melting point,1845.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2106,6 +2460,9 @@ Z,symbol,property,value,unit,status,source,note
 91,Pa,electronegativity (Rahm-Zeng-Hoffmann),6.3,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 91,Pa,electronegativity (Tantardini-Oganov),2.33,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 91,Pa,electrical resistivity,191,nΩ·m,,Lange's Handbook,"at 22 °C; second hand, not checked against the book"
+91,Pa,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 52 entries in ICSD 2024 (5.8%)
+91,Pa,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",13 of 52 entries in ICSD 2024 (25%)
+91,Pa,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",35 of 52 entries in ICSD 2024 (67%)
 92,U,relative atomic mass,238.03,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 92,U,electronegativity,1.38,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 92,U,melting point,1408.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2132,6 +2489,10 @@ Z,symbol,property,value,unit,status,source,note
 92,U,electronegativity (Tantardini-Oganov),2.45,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 92,U,specific heat,0.116,J/(g·K),,"CRC Handbook, Heat Capacity of the Elements at 25 °C",at 25 °C
 92,U,electrical resistivity,257,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+92,U,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",280 of 3303 entries in ICSD 2024 (8.5%)
+92,U,oxidation state +4,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 944 of 3303 entries in ICSD 2024 (29%)"
+92,U,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",135 of 3303 entries in ICSD 2024 (4.1%)
+92,U,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",1868 of 3303 entries in ICSD 2024 (57%)
 93,Np,relative atomic mass,[237],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 93,Np,electronegativity,1.36,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 93,Np,melting point,917.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2160,6 +2521,11 @@ Z,symbol,property,value,unit,status,source,note
 93,Np,electronegativity (Tantardini-Oganov),2.35,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 93,Np,specific heat,0.124,J/(g·K),,Lange's Handbook,"at 25 °C, second hand, not checked against the book"
 93,Np,electrical resistivity,1180,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+93,Np,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",41 of 360 entries in ICSD 2024 (11%)
+93,Np,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",87 of 360 entries in ICSD 2024 (24%)
+93,Np,oxidation state +5,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",99 of 360 entries in ICSD 2024 (28%)
+93,Np,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",102 of 360 entries in ICSD 2024 (28%)
+93,Np,oxidation state +7,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",24 of 360 entries in ICSD 2024 (6.7%)
 94,Pu,relative atomic mass,[244],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 94,Pu,electronegativity,1.28,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 94,Pu,melting point,913.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2186,6 +2552,11 @@ Z,symbol,property,value,unit,status,source,note
 94,Pu,electronegativity (Tantardini-Oganov),2.22,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 94,Pu,specific heat,0.145,J/(g·K),,Lange's Handbook,"at 25 °C, second hand, not checked against the book"
 94,Pu,electrical resistivity,1430,nΩ·m,,"Kittel, Introduction to Solid State Physics, 8th edition, p. 149",at 295 K
+94,Pu,oxidation state +3,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",83 of 219 entries in ICSD 2024 (38%)
+94,Pu,oxidation state +4,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",71 of 219 entries in ICSD 2024 (32%)
+94,Pu,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",5 of 219 entries in ICSD 2024 (2.3%)
+94,Pu,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",33 of 219 entries in ICSD 2024 (15%)
+94,Pu,oxidation state +7,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",12 of 219 entries in ICSD 2024 (5.5%)
 95,Am,relative atomic mass,[243],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 95,Am,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 95,Am,melting point,1449.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2208,6 +2579,11 @@ Z,symbol,property,value,unit,status,source,note
 95,Am,electronegativity (Rahm-Zeng-Hoffmann),8.3,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 95,Am,electronegativity (Tantardini-Oganov),2.28,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 95,Am,electrical resistivity,689,nΩ·m,,"Schenkel & Müller 1977, https://doi.org/10.1016/0022-3697(77)90033-6","at room temperature; second hand, not checked against the paper"
+95,Am,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",6 of 79 entries in ICSD 2024 (7.6%)
+95,Am,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",54 of 79 entries in ICSD 2024 (68%)
+95,Am,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",11 of 79 entries in ICSD 2024 (14%)
+95,Am,oxidation state +5,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",4 of 79 entries in ICSD 2024 (5.1%)
+95,Am,oxidation state +6,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",3 of 79 entries in ICSD 2024 (3.8%)
 96,Cm,relative atomic mass,[247],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 96,Cm,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 96,Cm,melting point,1618.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2230,6 +2606,8 @@ Z,symbol,property,value,unit,status,source,note
 96,Cm,electronegativity (Rahm-Zeng-Hoffmann),10.9,eV,estimate,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
 96,Cm,electronegativity (Tantardini-Oganov),2.31,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 96,Cm,electrical resistivity,1250,nΩ·m,,"Schenkel 1977, https://doi.org/10.1016/0038-1098(77)90239-3","at room temperature; second hand, not checked against the paper"
+96,Cm,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",33 of 39 entries in ICSD 2024 (85%)
+96,Cm,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",5 of 39 entries in ICSD 2024 (13%)
 97,Bk,relative atomic mass,[247],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 97,Bk,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 97,Bk,melting point,1259.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2248,6 +2626,8 @@ Z,symbol,property,value,unit,status,source,note
 97,Bk,atomic volume from the crystal,16.84,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 97,Bk,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 97,Bk,electronegativity (Tantardini-Oganov),2.08,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+97,Bk,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",10 of 15 entries in ICSD 2024 (67%)
+97,Bk,oxidation state +4,common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT","counted as common on this page, not in Greenwood & Earnshaw; 4 of 15 entries in ICSD 2024 (27%)"
 98,Cf,relative atomic mass,[251],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 98,Cf,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 98,Cf,melting point,1173.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2266,6 +2646,9 @@ Z,symbol,property,value,unit,status,source,note
 98,Cf,atomic volume from the crystal,16.50,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",
 98,Cf,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 98,Cf,electronegativity (Tantardini-Oganov),2.18,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+98,Cf,oxidation state +2,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",1 of 21 entries in ICSD 2024 (4.8%)
+98,Cf,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",17 of 21 entries in ICSD 2024 (81%)
+98,Cf,oxidation state +4,less common,,,"ICSD 2024 v2, counts in the Python library smact 4.0.2, https://github.com/WMD-group/SMACT",1 of 21 entries in ICSD 2024 (4.8%)
 99,Es,relative atomic mass,[252],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 99,Es,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 99,Es,melting point,1133.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2279,6 +2662,8 @@ Z,symbol,property,value,unit,status,source,note
 99,Es,atomic volume from the crystal,28.62,cm3/mol,,"cell volume / atoms in the cell, from lattice.js","thin film, electron diffraction, https://www.osti.gov/biblio/6582609"
 99,Es,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 99,Es,electronegativity (Tantardini-Oganov),2.29,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+99,Es,oxidation state +2,less common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",no entry in ICSD 2024
+99,Es,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",3 of 3 entries in ICSD 2024 (1e+02%)
 100,Fm,relative atomic mass,[257],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 100,Fm,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 100,Fm,melting point,1800.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2287,6 +2672,8 @@ Z,symbol,property,value,unit,status,source,note
 100,Fm,year of discovery,1952,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",made in the test of 1 November 1952
 100,Fm,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 100,Fm,electronegativity (Tantardini-Oganov),2.38,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+100,Fm,oxidation state +2,less common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
+100,Fm,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
 101,Md,relative atomic mass,[258],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 101,Md,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 101,Md,melting point,1100.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2295,6 +2682,8 @@ Z,symbol,property,value,unit,status,source,note
 101,Md,year of discovery,1955,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1958
 101,Md,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 101,Md,electronegativity (Tantardini-Oganov),2.47,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+101,Md,oxidation state +2,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html","counted as common on this page, not in Greenwood & Earnshaw"
+101,Md,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
 102,No,relative atomic mass,[259],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 102,No,electronegativity,1.3,Pauling,estimate,"Huheey, Keiter & Keiter, Inorganic Chemistry, 4th ed., 1993, as listed by WebElements, https://winter.group.shef.ac.uk/webelements/periodicity/eneg_pauling/group_10.html",
 102,No,melting point,1100.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2304,6 +2693,8 @@ Z,symbol,property,value,unit,status,source,note
 102,No,ionic radius +2,110,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 102,No,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 102,No,electronegativity (Tantardini-Oganov),2.06,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+102,No,oxidation state +2,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
+102,No,oxidation state +3,less common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
 103,Lr,relative atomic mass,[266],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 103,Lr,electronegativity,1.3,Pauling,estimate,own estimate,as for the elements before it
 103,Lr,melting point,1900.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
@@ -2311,21 +2702,27 @@ Z,symbol,property,value,unit,status,source,note
 103,Lr,electron affinity,44.9,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 103,Lr,year of discovery,1961,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1971
 103,Lr,electronegativity (Tantardini-Oganov),2.10,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+103,Lr,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
 104,Rf,relative atomic mass,[267],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 104,Rf,year of discovery,1969,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 104,Rf,electronegativity (Tantardini-Oganov),2.27,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+104,Rf,oxidation state +4,common,,,"Schädel 2012, Chemistry of superheavy elements, Radiochimica Acta 100, 579",
 105,Db,relative atomic mass,[268],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 105,Db,year of discovery,1970,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 105,Db,electronegativity (Tantardini-Oganov),2.38,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+105,Db,oxidation state +5,common,,,"Schädel 2012, Chemistry of superheavy elements, Radiochimica Acta 100, 579",
 106,Sg,relative atomic mass,[269],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 106,Sg,year of discovery,1974,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 106,Sg,electronegativity (Tantardini-Oganov),2.51,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+106,Sg,oxidation state +6,common,,,"Schädel 2012, Chemistry of superheavy elements, Radiochimica Acta 100, 579",
 107,Bh,relative atomic mass,[270],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 107,Bh,year of discovery,1981,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",Jefferson Lab: 1976
 107,Bh,electronegativity (Tantardini-Oganov),2.48,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+107,Bh,oxidation state +7,common,,,"Schädel 2012, Chemistry of superheavy elements, Radiochimica Acta 100, 579",
 108,Hs,relative atomic mass,[271],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 108,Hs,year of discovery,1984,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 108,Hs,electronegativity (Tantardini-Oganov),2.52,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+108,Hs,oxidation state +8,common,,,"Schädel 2012, Chemistry of superheavy elements, Radiochimica Acta 100, 579",
 109,Mt,relative atomic mass,[276],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 109,Mt,year of discovery,1982,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 109,Mt,electronegativity (Tantardini-Oganov),2.66,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
@@ -2339,6 +2736,7 @@ Z,symbol,property,value,unit,status,source,note
 112,Cn,relative atomic mass,[286],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 112,Cn,year of discovery,1996,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 112,Cn,electronegativity (Tantardini-Oganov),3.03,,estimate,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
+112,Cn,oxidation state +2,less common,,no source yet,,
 113,Nh,relative atomic mass,[286],,,"CIAAW, Radioactive elements, https://ciaaw.org/radioactive-elements.htm",mass number of the longest-lived isotope
 113,Nh,electron affinity,74.9,kJ/mol,calculated or estimated,"Guo et al. 2022, https://arxiv.org/abs/2202.01294",0.776(30) eV; the review of 2023 lists 0.69 eV
 113,Nh,year of discovery,2004,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",

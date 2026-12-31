@@ -119,3 +119,13 @@ def test_electron_affinities_below_zero_and_limits(open_page):
     assert {s for s, e in E.items() if e['ea'] is not None and e['ea'] < 0} == set('He Be N Ne Mg Ar Mn Zn Kr Cd Xe Hg Rn Fm No'.split())
     assert abs(E['Be']['en'] - E['Be']['ie'] / 2 / 96.48533) < 1e-9 and not E['Be']['est'] and E['No']['est']
     assert all(e['bp'] is None or e['mp'] is None or e['bp'] > e['mp'] or s in 'As C' for s, e in E.items())
+
+
+def test_oxidation_states_match_the_source_table(open_page, rows):
+    """Every state shown stands in sources.csv, common or less common, and only seven still wait for a source."""
+    page = open_page('')
+    shown = {(s, v, k) for s, v, k in page.evaluate("TEST.E.flatMap(e=>[...new Set([...e.oxC,...e.oxA])].filter(v=>v).map(v=>[e.s,v,e.oxC.includes(v)?'common':'less common']))")}
+    listed = [r for r in rows if r['property'].startswith('oxidation state ')]
+    assert {(r['symbol'], int(r['property'].split()[-1]), r['value']) for r in listed} == shown
+    assert all(r['source'] or r['status'] == 'no source yet' for r in listed) and not any('ikipedia' in r['source'] for r in listed)
+    assert sorted(r['symbol'] for r in listed if not r['source']) == ['Al', 'At', 'At', 'Br', 'Cl', 'Cn', 'Fe']
