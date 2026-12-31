@@ -1,5 +1,9 @@
 {
 "hu": [
+ ["van der Waals sugár","radii"],
+ ["atomtérfogat","radii sizes mole outliers"],
+ ["mekkora egy atom","radii atom sizes"],
+ ["Bragg","radii crystals"],
  ["Avogadro","weights"],
  ["atomtömeg meghatározása","weights"],
  ["miért H2O a víz","weights join"],
@@ -97,7 +101,7 @@
  ["half life","isotopes"],
  ["molar mass","mole"],
  ["noble gas","nobles"],
- ["atomic radius","sizes"],
+ ["atomic radius","sizes radii"],
  ["lewis structures","octet"],
  ["oxidation number","oxstates"],
  ["acid","acids"],

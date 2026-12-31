@@ -3076,8 +3076,8 @@ window.TOURS=[
    },
    {
     "h": "#nitrogen&view=bond&with=hydrogen&level=core",
-    "en": "Nitrogen brings both questions together. It is slow, because its triple bond is one of the strongest. And it stops halfway: N₂ + 3 H₂ ⇌ 2 NH₃ gives off heat, so cold favours ammonia, just where the reaction hardly moves. Four molecules turn into two, so high pressure helps. The answer is a compromise: 400–450 °C, about 200 atmospheres and iron as a catalyst. Even so, only about 15% turns into ammonia on each pass; the ammonia is cooled out and the rest goes round again.[1] So when you look at an element, ask both: how high is the hill in front of it, and where does its reaction come to rest?",
-    "hu": "A nitrogénnél a két kérdés összeér. Lassú, mert a hármas kötése az egyik legerősebb. És félúton megáll: az N₂ + 3 H₂ ⇌ 2 NH₃ reakció hőt ad le, ezért éppen a hideg kedvez az ammóniának, ahol alig halad. Négy molekulából kettő lesz, ezért segít a nagy nyomás. A válasz kompromisszum: 400–450 °C, kb. 200 atmoszféra, és vas a katalizátor. Még így is csak nagyjából 15% alakul ammóniává egy-egy körben; az ammóniát lehűtve kivonják, a többi újra körbemegy.[1] Ha tehát ránézel egy elemre, kérdezd meg mindkettőt: milyen magas domb áll előtte, és hol áll meg a reakciója?",
+    "en": "Nitrogen brings both questions together. It is slow, because its triple bond is one of the strongest. And it stops halfway: N₂ + 3 H₂ ⇌ 2 NH₃ comes to an equilibrium and gives off heat. In the cold the equilibrium would hold more ammonia, but in the cold the reaction hardly moves. In the heat it is faster, but gives less ammonia. Four molecules turn into two, so high pressure helps. The answer is a compromise: 400–450 °C, about 200 atmospheres and iron as a catalyst. Even so, only about 15% turns into ammonia on each pass; the ammonia is cooled out and the rest goes round again.[1] So when you look at an element, ask both: how high is the hill in front of it, and where does its reaction come to rest?",
+    "hu": "A nitrogénnél a két kérdés összeér. Lassú, mert a hármas kötése az egyik legerősebb. És félúton megáll: az N₂ + 3 H₂ ⇌ 2 NH₃ reakció egyensúlyra vezet, és közben hőt ad le. Hidegben ezért több ammónia volna az egyensúlyban, csakhogy hidegben a reakció alig halad. Melegben gyorsabb, de kevesebb ammónia lesz. Négy molekulából kettő lesz, ezért segít a nagy nyomás. A válasz kompromisszum: 400–450 °C, kb. 200 atmoszféra, és vas a katalizátor. Még így is csak nagyjából 15% alakul ammóniává egy-egy körben; az ammóniát lehűtve kivonják, a többi újra körbemegy.[1] Ha tehát ránézel egy elemre, kérdezd meg mindkettőt: milyen magas domb áll előtte, és hol áll meg a reakciója?",
     "src": [
      "https://www.chemguide.co.uk/physical/equilibria/haber.html"
     ]
@@ -6711,6 +6711,165 @@ window.TOURS=[
     "a": {
      "en": "It changes from body-centred to face-centred cubic, which dissolves far more carbon: this makes the hardening of steel possible.",
      "hu": "Tércentráltból lapcentrált köbössé alakul, amely jóval több szenet old: ez teszi lehetővé az acél edzését."
+    }
+   }
+  ]
+ },
+ {
+  "id": "radii",
+  "lv": 3,
+  "en": "How big is an atom? Four radii and one volume",
+  "hu": "Mekkora egy atom? Négy sugár és egy térfogat",
+  "pre": [
+   "Atoms large and small",
+   "How are the atoms of a crystal arranged?"
+  ],
+  "steps": [
+   {
+    "h": "#hydrogen&view=rad&level=higher",
+    "en": "A ball has an edge, an atom has none: its electron cloud thins out gradually and never quite ends. In a single hydrogen atom 11% of the electron is found within 31 pm, 32% within 53 pm and 83% within 120 pm. Where you stop is up to you. That is why the size of an atom is not measured on one atom. What can be measured well is the distance between two nuclei, and this distance is then shared out between the two atoms. How far apart they stand depends on what holds them together, so there are several radii.",
+    "hu": "Egy golyónak van széle, egy atomnak nincs: az elektronfelhője fokozatosan ritkul, és sosem ér igazán véget. Egyetlen hidrogénatomban az elektron 11%-a van 31 pm-en belül, 32%-a 53 pm-en, 83%-a 120 pm-en belül. Hogy hol állsz meg, rajtad múlik. Ezért az atom méretét nem egyetlen atomon mérik. Két atommag távolsága viszont jól mérhető, és ezt a távolságot osztják el a két atom között. Hogy milyen messze állnak egymástól, az attól függ, mi tartja össze őket, ezért van többféle sugár.",
+    "fig": "hcloud"
+   },
+   {
+    "h": "#chlorine&view=rad&level=higher",
+    "en": "Atoms joined by a single covalent bond stand close, because they share electrons. The covalent radius is half the distance of two like atoms.[1] The values of this view are averages drawn from the crystals of many compounds.[2] The idea behind them is that the two radii simply add up: carbon 76 and chlorine 102 pm give a C–Cl bond of 178 pm. It works, but not exactly. In 1964 John Slater tested a single set of radii on more than 1200 bonds of every kind and found an average miss of 12 pm.[3] Multiple bonds are shorter, and polar ones often too.",
+    "hu": "Az egyszeres kovalens kötéssel összekapcsolt atomok közel állnak egymáshoz, mert közös elektronjaik vannak. A kovalens sugár két azonos atom távolságának a fele.[1] A nézet értékei sok vegyület kristályából vett átlagok.[2] A mögöttük álló gondolat az, hogy a két sugár egyszerűen összeadódik: a szén 76 és a klór 102 pm-éből 178 pm-es C–Cl-kötés lesz. Ez beválik, de nem pontosan. John Slater 1964-ben egyetlen sugárkészletet próbált ki több mint 1200, mindenféle kötésen, és átlagosan 12 pm tévedést talált.[3] A többszörös kötések rövidebbek, és gyakran a polárisak is.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
+     "https://doi.org/10.1039/b801115j",
+     "https://ui.adsabs.harvard.edu/abs/1964JChPh..41.3199S/abstract"
+    ]
+   },
+   {
+    "h": "#sodium&view=met&level=higher",
+    "en": "In a metal the outer electrons belong to all the atoms, and every atom has eight or twelve neighbours instead of one or two. The metallic radius is half the distance to the nearest of them. The same electrons now have to hold many neighbours, so each bond is weaker and longer: sodium has 186 pm here and 166 pm as its covalent radius. The number depends on the lattice too. With twelve neighbours an atom looks a little larger than with eight, so many tables convert every metal to twelve. This page shows half of the distance that was really measured.",
+    "hu": "A fémben a külső elektronok minden atoméi, és egy atomnak nem egy-két szomszédja van, hanem nyolc vagy tizenkettő. A fémes sugár a legközelebbi szomszéd távolságának a fele. Ugyanannyi elektronnak most sok szomszédot kell megtartania, ezért egy-egy kötés gyengébb és hosszabb: a nátriumé itt 186 pm, a kovalens sugara 166 pm. A szám a rácstól is függ. Tizenkét szomszéddal az atom kicsit nagyobbnak látszik, mint nyolccal, ezért sok táblázat minden fémet tizenkettőre számít át. Ez az oldal a valóban mért távolság felét mutatja."
+   },
+   {
+    "h": "#sodium&view=ion&level=higher",
+    "en": "In rock salt a sodium and a chloride ion stand side by side. The distance of the two nuclei is well known, but halving it would be wrong, because the two are not alike. Where does one end and the other begin? A convention decides. Robert Shannon’s table of 1976 fixes the size of the oxide ion and works out all the others from it.[1] He gave two versions, one with 140 pm for O²⁻ and one with 126 pm.[1,2] In the second every positive ion is 14 pm larger and every negative one 14 pm smaller, and the sum stays the same. So never add radii from two different tables.",
+    "hu": "A kősóban nátrium- és kloridion áll egymás mellett. A két mag távolságát jól ismerjük, de nem szabad megfelezni, mert a két ion nem egyforma. Hol ér véget az egyik, és hol kezdődik a másik? Ezt megállapodás dönti el. Robert Shannon 1976-os táblázata rögzíti az oxidion méretét, és abból számítja ki a többit.[1] Két változatot adott: az egyikben az O²⁻ 140, a másikban 126 pm.[1,2] A másodikban minden pozitív ion 14 pm-rel nagyobb, minden negatív 14 pm-rel kisebb, az összeg pedig ugyanaz marad. Ezért sose adj össze két különböző táblázatból vett sugarat.",
+    "src": [
+     "https://doi.org/10.1107/S0567739476001551",
+     "https://arxiv.org/pdf/2105.04085"
+    ],
+    "fig": "rion"
+   },
+   {
+    "h": "#chlorine&view=vdw&level=higher",
+    "en": "And if no bond holds them? Two molecules can come near each other only until their clouds begin to push. The van der Waals radius is a share of this distance. There is no single such distance, though: molecules pack in many ways. Santiago Alvarez went through more than five million distances in crystals and took the point where the number of contacts climbs to half of its peak.[1] By his own words a difference of 10 pm means nothing here.[1] It is the largest of the radii, about 90 pm more than the covalent one on average.[1] For argon it is the only one that can really be measured.",
+    "hu": "És ha semmilyen kötés nem tartja össze őket? Két molekula csak addig közeledhet, amíg a felhőik taszítani nem kezdik egymást. A van der Waals-sugár ennek a távolságnak a része. Csakhogy nincs egyetlen ilyen távolság, mert a molekulák sokféleképpen rendeződhetnek el. Santiago Alvarez több mint ötmillió, kristályokban mért távolságot nézett végig, és azt a pontot vette, ahol az érintkezések száma a csúcs felére emelkedik.[1] Szerinte itt 10 pm különbség még nem jelent semmit.[1] Ez a legnagyobb a sugarak közül, átlagosan 90 pm-rel több a kovalensnél.[1] Az argonnál ez az egyetlen, amely valóban mérhető.",
+    "src": [
+     "https://pubs.rsc.org/en/content/articlehtml/2013/dt/c3dt50599e"
+    ],
+    "fig": "rvdw"
+   },
+   {
+    "h": "#copper&view=vol&level=higher",
+    "en": "There is a way to avoid the question of the edge: ask how much room an atom takes up, together with its share of the gaps. Weigh a piece of the element, measure its volume, and you have the density. The atomic weight divided by the density is the atomic volume; Lothar Meyer plotted it as early as 1870.[1] For copper 63.55 ÷ 8.96 = 7.09 cm³ per mole. Divided by Avogadro’s number this is 0.0118 nm³ for one atom. It assumes that the piece is pure and has no pores or bubbles. It says nothing of how the atoms are arranged.",
+    "hu": "Van út, amely elkerüli a szélek kérdését: azt nézzük meg, mekkora hely jut egy atomra, a rá eső hézagokkal együtt. Mérd le az elem egy darabját, mérd meg a térfogatát, és megvan a sűrűség. Az atomtömeg osztva a sűrűséggel az atomtérfogat; Lothar Meyer már 1870-ben ábrázolta.[1] A réznél 63,55 ÷ 8,96 = 7,09 cm³ jut egy mólra. Az Avogadro-számmal osztva ez egy atomra 0,0118 nm³. Ez feltételezi, hogy a darab tiszta, és nincsenek benne pórusok vagy buborékok. Arról, hogyan rendeződnek el az atomok, semmit sem mond.",
+    "src": [
+     "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
+    ]
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "The second way looks inside. When a wave meets regularly spaced obstacles, the scattered waves strengthen each other in a few directions and cancel in the rest: this is diffraction. X-rays suit crystals because their wavelength is about as long as the distance of the atoms. William Lawrence Bragg saw it as reflection from layers of atoms: there is a strong beam only if the wave from the next layer lags by a whole number of wavelengths, 2d·sin θ = nλ.[1] So an angle, read off exactly, gives the distance d of the layers. Try the two angles of the figure.",
+    "hu": "A második út belülre néz. Ha egy hullám szabályos távolságban álló akadályokba ütközik, a szórt hullámok néhány irányban erősítik, a többiben kioltják egymást: ez a diffrakció (elhajlás). A röntgensugár azért illik a kristályokhoz, mert a hullámhossza nagyjából akkora, mint az atomok távolsága. William Lawrence Bragg atomrétegekről való visszaverődésnek látta: csak akkor van erős sugár, ha a következő rétegről jövő hullám egész számú hullámhosszal marad le, 2d·sin θ = nλ.[1] Egy pontosan leolvasott szög így megadja a rétegek d távolságát. Próbáld ki az ábra két szögét.",
+    "src": [
+     "https://www.iucr.org/__data/assets/pdf_file/0011/722/chap5.pdf"
+    ],
+    "fig": "bragg"
+   },
+   {
+    "h": "#copper&view=lat&level=higher",
+    "en": "From the layers comes the cell: in copper a cube with an edge of 361.5 pm.[1] Its volume is 0.0472 nm³. It holds four atoms, so 0.0118 nm³ falls to each, the same as before, and no density was needed. What does this assume? That the same cell repeats all through the crystal. That the wavelength is known. And that the atoms in the cell have been counted correctly; in 1913 Bragg still needed the density for this,[2] today the brightness of the beams tells it. Diffraction sees the average cell. If here and there an atom is missing, the edge hardly changes. No assumption is made about the shape or the edge of the atoms.",
+    "hu": "A rétegekből adódik a cella: a réznél 361,5 pm élű kocka.[1] A térfogata 0,0472 nm³. Négy atom van benne, tehát egyre 0,0118 nm³ jut, ugyanannyi, mint az előbb, pedig a sűrűség nem is kellett. Mit tételez fel ez az út? Azt, hogy ugyanaz a cella ismétlődik az egész kristályban. Hogy ismerjük a hullámhosszat. És hogy jól számoltuk meg a cella atomjait; 1913-ban Braggnek ehhez még kellett a sűrűség,[2] ma a sugarak erőssége árulja el. A diffrakció az átlagos cellát látja. Ha itt-ott hiányzik egy atom, a cella éle alig változik. Az atomok alakjáról és széléről viszont nem kell semmit feltételezni.",
+    "src": [
+     "https://winter.group.shef.ac.uk/webelements/copper/crystal_structure.html",
+     "https://www.iucr.org/__data/assets/pdf_file/0011/722/chap5.pdf"
+    ]
+   },
+   {
+    "h": "#view=scat&level=higher&question=19",
+    "en": "One way starts from a scale and a lump you can hold, the other from an angle and a cell a million times smaller than a grain of sand. Here the two are set against each other. For 67 of the 86 elements they agree within half a percent, for 79 within two percent. This tells us two things. The lump is made of the same cell all the way through, with hardly any hidden holes. And Avogadro’s number, which connects the two scales, is right: if it were wrong, every point would lie on the same side of the line, by the same percentage.",
+    "hu": "Az egyik út egy mérlegről és egy kézbe vehető darabról indul, a másik egy szögről és egy olyan celláról, amely egy homokszemnél milliószor kisebb. Itt a kettőt egymással szemben látod. A 86 elemből 67-nél fél százalékon belül egyeznek, 79-nél két százalékon belül. Ez két dolgot üzen. A darab végig ugyanabból a cellából épül fel, alig van benne rejtett üreg. És helyes az Avogadro-szám is, amely a két léptéket összeköti: ha rossz volna, minden pont a vonal azonos oldalára esne, ugyanannyi százalékkal."
+   },
+   {
+    "h": "#silicon&view=lat&level=higher",
+    "en": "How good the agreement is matters as well. In the 1930s the crystal method gave a charge of the electron 0.6% larger than Robert Millikan’s famous oil drops. Such a gap looks small, but it was far beyond the errors of both. The fault lay in Millikan’s value for the viscosity of air; with the right one the two agreed.[1] Later the method was turned round. In nearly perfect spheres of silicon the atoms were counted from the cell and the density, eight to a cell, and Avogadro’s number was found to two parts in a hundred million.[2] This helped to redefine the kilogram and the mole in 2019.",
+    "hu": "Az is számít, mennyire jó az egyezés. Az 1930-as években a kristályos módszer 0,6%-kal nagyobb elektrontöltést adott, mint Robert Millikan híres olajcseppjei. Ez a rés kicsinek látszik, de jóval túl volt mindkét mérés hibáján. A hiba Millikannek a levegő viszkozitására használt értékében volt; a helyessel a kettő egyezett.[1] Később megfordították a módszert. Szinte tökéletes szilíciumgömbökben a cellából és a sűrűségből megszámolták az atomokat, cellánként nyolcat, és az Avogadro-számot két százmilliomod résznyi pontossággal kapták meg.[2] Ez is kellett ahhoz, hogy 2019-ben újradefiniálják a kilogrammot és a mólt.",
+    "src": [
+     "https://pml.nist.gov/cuu/Constants/historical1.html",
+     "https://arxiv.org/pdf/1512.05642"
+    ],
+    "fig": "volagree"
+   },
+   {
+    "h": "#iron&view=lat&level=higher",
+    "en": "And if the two do not agree, that is news too. Sometimes we compare different things: bromine was weighed as a liquid, but its crystal was measured frozen, and it takes up a fifth less room. Sometimes atoms are missing. In iron(II) oxide there are 5.8% more oxygen atoms than iron atoms. Are there extra oxygen atoms between the others, or are iron atoms missing? The cell alone cannot tell. The density can: the first would give 6.08 g/cm³, the second 5.74, and 5.73 was measured.[1] About one iron place in eighteen is empty.",
+    "hu": "Ha pedig a kettő nem egyezik, az is hír. Néha nem ugyanazt hasonlítjuk össze: a brómot folyadékként mérték le, a kristályát viszont fagyott állapotban, és az egyötöddel kevesebb helyet foglal el. Néha atomok hiányoznak. A vas(II)-oxidban 5,8%-kal több az oxigénatom, mint a vasatom. Plusz oxigénatomok ültek be a többi közé, vagy vasatomok hiányoznak? A cella egymaga nem árulja el. A sűrűség igen: az első 6,08 g/cm³-t adna, a második 5,74-ot, a mért érték pedig 5,73.[1] Nagyjából minden tizennyolcadik vashely üres.",
+    "src": [
+     "https://catalogimages.wiley.com/images/db/pdf/9780470077948.excerpt.pdf"
+    ],
+    "fig": "feo"
+   },
+   {
+    "h": "#sodium&view=met&level=higher",
+    "en": "So which one is the size of the atom? The volume is a measurement: it needs no edge, and two independent ways agree on it. The radii are interpretations of a measured distance. Each one answers its own question, so use the one that fits: covalent radii for bond lengths, metallic for metals, ionic for salts, van der Waals where molecules touch. In the panel you see them side by side: for sodium 166, 186, 102 and 250 pm. All four are right, and none of them is the edge of the atom. Compare elements only within one kind.",
+    "hu": "Akkor melyik az atom mérete? A térfogat mérés: nem kell hozzá szél, és két független út ugyanazt adja. A sugarak egy mért távolság értelmezései. Mindegyik a saját kérdésére felel, ezért azt használd, amelyik illik: a kovalenset kötéshosszhoz, a fémeset fémekhez, az ionosat sókhoz, a van der Waals-félét ott, ahol molekulák érnek össze. A panelen egymás mellett látod őket: a nátriumnál 166, 186, 102 és 250 pm. Mind a négy helyes, és egyik sem az atom széle. Elemeket csak egyféle sugáron belül hasonlíts össze."
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "Why does chlorine have 102 pm in one table and 182 pm in another?",
+     "hu": "Miért 102 pm a klór az egyik táblázatban, és 182 pm egy másikban?"
+    },
+    "a": {
+     "en": "The first is the covalent radius, half the distance of two bonded atoms; the second is the van der Waals radius, for atoms of two molecules that only touch.",
+     "hu": "Az első a kovalens sugár, két összekötött atom távolságának a fele; a második a van der Waals-sugár, két csak összeérő molekula atomjaira."
+    }
+   },
+   {
+    "q": {
+     "en": "One table gives 102 pm for Na⁺, another 116 pm. Which one was measured better?",
+     "hu": "Az egyik táblázat 102 pm-t ad a Na⁺-ra, a másik 116-ot. Melyiket mérték jobban?"
+    },
+    "a": {
+     "en": "Neither: the same distances are shared out by two conventions. What was measured is the sum with the neighbour.",
+     "hu": "Egyiket sem: ugyanazokat a távolságokat két megállapodás szerint osztották el. Amit mértek, az a szomszéddal vett összeg."
+    }
+   },
+   {
+    "q": {
+     "en": "What does diffraction measure, and what must you know to get the volume of one atom?",
+     "hu": "Mit mér a diffrakció, és mit kell még tudni, hogy egy atom térfogata kijöjjön?"
+    },
+    "a": {
+     "en": "Angles, which give the distances of the layers and so the cell. You also need the wavelength and the number of atoms in the cell.",
+     "hu": "Szögeket, ezekből adódik a rétegek távolsága és a cella. Kell még a hullámhossz és a cellában lévő atomok száma."
+    }
+   },
+   {
+    "q": {
+     "en": "A lump of metal has a density 3% lower than its crystal cell would give. What could be the reason?",
+     "hu": "Egy fémdarab sűrűsége 3%-kal kisebb annál, mint ami a kristálycellájából adódna. Mi lehet az oka?"
+    },
+    "a": {
+     "en": "Pores or bubbles, impurities, or many missing atoms: the cell knows nothing of any of these.",
+     "hu": "Pórusok vagy buborékok, szennyeződés, vagy sok hiányzó atom: ezekről a cella nem tud."
+    }
+   },
+   {
+    "q": {
+     "en": "What would the comparison look like if Avogadro’s number were 1% wrong?",
+     "hu": "Milyen volna az összehasonlítás, ha az Avogadro-szám 1%-kal rossz lenne?"
+    },
+    "a": {
+     "en": "Every element would be off by the same 1%, in the same direction.",
+     "hu": "Minden elem ugyanazzal az 1%-kal térne el, ugyanabba az irányba."
     }
    }
   ]

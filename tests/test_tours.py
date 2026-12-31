@@ -1,5 +1,6 @@
 """Every guided tour can be walked to the end, each step opens the view it names, and every question has an answer."""
 import collections
+import math
 import re
 from pathlib import Path
 
@@ -290,7 +291,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 16, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 17, 8]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -521,7 +522,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 469
+    assert seen == 477
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1772,3 +1773,44 @@ def test_the_tour_on_weighing_atoms(open_page):
     pick('2')
     v = [int(x) for x in re.findall(r': (\d+) J', label())]
     assert v[0] > 1.7 * max(v[1:])
+
+
+def test_the_tour_on_the_size_of_atoms(open_page):
+    page = open_page('')
+    i = page.evaluate("TOURS.findIndex(t=>t.id==='radii')")
+    fig = lambda n: (page.evaluate(f'tourGo({i},{n - 1})'), page.wait_for_timeout(200))
+    label = lambda: page.get_attribute('#tourF', 'aria-label')
+    text = ' '.join(s['en'] for s in page.evaluate(f'TOURS[{i}].steps'))
+    # the radii named in the text are those of the page
+    e = page.evaluate("Object.fromEntries(TEST.E.map(e=>[e.s,{rad:e.rad,met:e.met,ion:e.ion,vdw:e.vdw,vol:e.vol,xvol:e.xvol}]))")
+    na, cl, cu = e['Na'], e['Cl'], e['Cu']
+    assert f"for sodium {na['rad']}, {na['met']}, {na['ion']} and {na['vdw']} pm" in text and (cl['rad'], cl['ion'], cl['vdw']) == (102, 181, 182)
+    assert f"carbon {e['C']['rad']} and chlorine {cl['rad']} pm give a C–Cl bond of {e['C']['rad'] + cl['rad']} pm" in text
+    assert f"{cu['vol']:.2f} cm³ per mole" in text and round(cu['vol'] / 602.214, 4) == round(cu['xvol'] / 602.214, 4) == 0.0118 and round(.3615 ** 3, 4) == 0.0472
+    # the cloud of hydrogen
+    fig(1)
+    share = lambda r: 1 - math.exp(-2 * r / 52.918) * (1 + 2 * r / 52.918 + 2 * (r / 52.918) ** 2)
+    for r in (31, 53, 120):
+        assert f'{r} pm' in label() and f': {round(100 * share(r))}%' in label() and f'{round(100 * share(r))}%' in text
+    # both conventions share out the same distance
+    fig(4)
+    for k, a, b in (('i', na['ion'], cl['ion']), ('c', na['ion'] + 14, cl['ion'] - 14)):
+        page.click(f'[data-fk="{k}"]')
+        assert f'Na⁺ {a}, Cl⁻ {b} pm' in label() and a + b == 283
+    # Bragg: the layers of copper (111) and the K-alpha line of copper
+    d = 361.5 / math.sqrt(3)
+    fig(7)
+    assert abs(d - 208.7) < .1 and f'{math.degrees(math.asin(154.06 / 2 / d)):.1f}°' in label()
+    # the comparison is counted again from the data
+    fig(10)
+    off = {s: abs(v['xvol'] / v['vol'] - 1) * 100 for s, v in e.items() if v['vol'] and v['xvol']}
+    n = [sum(a < x <= b for x in off.values()) for a, b in ((-1, .1), (.1, .5), (.5, 1), (1, 2), (2, 99))]
+    assert [int(x) for x in re.findall(r'%: (\d+)', label())] == n and len(off) == 86
+    assert f'For {n[0] + n[1]} of the 86 elements' in text and f'for {sum(n[:4])} within two percent' in text
+    assert ', '.join(sorted((s for s in off if off[s] > 2), key=lambda s: -off[s])) == 'Br, B, Hg, P, Pu, Ba, Sr'
+    assert 'question=19' in page.evaluate(f'TOURS[{i}].steps[8].h')
+    # iron oxide: Fe : O = 0.945
+    fig(11)
+    V = .4301 ** 3 * 602.214
+    extra, gap = 4 * (55.845 + 1.058 * 15.999) / V, 4 * (.945 * 55.845 + 15.999) / V
+    assert f'{extra:.2f}' in label() and f'{gap:.2f}' in label() and '5.73' in label()

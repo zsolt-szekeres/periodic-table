@@ -418,8 +418,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=613bc8d8"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=eb89cf53"></script>
-<script src="about.js?v=f93e1b66"></script>
+<script src="hu.js?v=60b4dcf0"></script>
+<script src="about.js?v=b88d7555"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -440,10 +440,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="toursearch.js?v=5743189a"></script>
-<script src="tourmap.js?v=ba565234"></script>
-<script src="tours.js?v=9d0cae51"></script>
-<script src="tourfigs.js?v=e9e53793"></script>
+<script src="toursearch.js?v=0af4a4b7"></script>
+<script src="tourmap.js?v=04f29952"></script>
+<script src="tours.js?v=b9992b0b"></script>
+<script src="tourfigs.js?v=8233731f"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=f8d54bd6"></script>
@@ -700,7 +700,7 @@ const LENST={a:'A property of a single atom',b:'A property of the element as a s
 const lens=()=>mode==='redox'&&level>1?'r':LENS[mode],lensLine=()=>!lens()?'':`<p class="lens lens-${lens()}">${tr(LENST[lens()])}</p>`;
 // the tour that fits the view best at each of the four levels (ids of tours.js); null: none does
 const TOURV={cat:'metals shape shape wrong',story:'origin origin origin origin',scat:'- shape shape shape',look:'ident colours light light',state:'states states forces forces',mp:'states period3 outliers outliers',bp:'states nobles forces forces',dens:'ident forms outliers uncertain',mohs:'ident ident ident ident',mag:'ident dmetals magnets magnets',cond:'metals metals conductors conductors',tc:'- nobles outliers uncertain',mass:'atom mole isotopes uncertain',
-  en:'join bonds electroneg electroneg',rad:'- sizes sizes sizes',met:'- - crystals crystals',ion:'- ions ions ions',vdw:'- - forces forces',vol:'- mole outliers outliers',blk:'- shape spdf orbitals',ie:'- shells jumps jumps',spin:'- - halffull halffull',ea:'- - jumps inout',exc:'- - - spectra',rel:'- - - relativity',eta:'- - - inout',pol:'- - - inout',lewis:'- octet octet octet',bond:'- bonds mos mos',ltype:'- bonds crystals crystals',lat:'- - crystals crystals',
+  en:'join bonds electroneg electroneg',rad:'- sizes radii radii',met:'- - radii radii',ion:'- ions ions ions',vdw:'- - forces forces',vol:'- mole radii radii',blk:'- shape spdf orbitals',ie:'- shells jumps jumps',spin:'- - halffull halffull',ea:'- - jumps inout',exc:'- - - spectra',rel:'- - - relativity',eta:'- - - inout',pol:'- - - inout',lewis:'- octet octet octet',bond:'- bonds mos mos',ltype:'- bonds crystals crystals',lat:'- - crystals crystals',
   flame:'ident colours light spectra',haz:'ident ident ident ident',ox:'- oxstates oxstates oxstates',oxa:'- acids acids acids',redox:'activity redox potential potential',aq:'- colours ioncolours whycolour',iso:'- isotopes chains nucleus',hl:'- isotopes isotopes isotopes',nuc:'- - chains nucleus',crust:'body body body body',life:'body body body complexes',org:'origin origin origin origin',year:'disc tablehist tablehist wrong'};
 const tourOf=()=>{const id=(TOURV[mode]||'').split(' ')[level-1];return id&&id!=='-'?(window.TOURS||[]).findIndex(t=>t.id===id):-1};
 const tourLine=()=>{const i=tourOf();return i<0?'':`<p class="tol">${tr('Tour')}: <button class="lk" id="keyT">${esc(lang==='hu'?window.TOURS[i].hu:window.TOURS[i].en)} →</button></p>`};
