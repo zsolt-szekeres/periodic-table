@@ -294,3 +294,56 @@ def test_pauling_against_allen(open_page):
     assert len(d) == 69 == page.locator('#ana svg g[data-z]').count()
     assert .48 < sum(abs(x) <= .1001 for s, x in d) / 69 < .53 and .73 < sum(abs(x) <= .2001 for s, x in d) / 69 < .79
     assert {s for s, x in d if x < -.5} == set('W Rh Mo Ru Au Pd Pt Os Ir'.split())
+
+
+def test_the_filter_keeps_only_the_chosen_groups(open_page):
+    """Two choices from the Advanced level: the grouping, then its groups. Chart, count, table, export and link follow."""
+    page = open_page('#iron&view=scat&question=4&level=core')
+    assert not page.query_selector('#anf')
+    page = open_page('#iron&view=scat&question=4&level=higher')
+    everything = page.evaluate(DRAWN)[0]
+    page.select_option('#anf', 'blk')
+    page.wait_for_selector('#anv2')
+    assert page.evaluate(DRAWN)[0] == everything  # nothing chosen yet, nothing hidden
+    page.check('#anv2')
+    page.check('#anv0')
+    page.wait_for_function("location.hash.includes('filter=blk:0.2')")
+    z = page.evaluate("[...document.querySelectorAll('#ana svg g[data-z]')].map(g=>+g.dataset.z)")
+    assert z and set(page.evaluate("z=>z.map(i=>TEST.E[i-1].block)", z)) == {'s', 'd'}
+    assert page.evaluate(DRAWN)[1] == len(z) < everything
+    assert page.get_attribute('#ana .xf', 'open') is not None
+    page.mouse.click(5, 5)
+    page.wait_for_function("!document.querySelector('#ana .xf').open")
+    # the filter stays with the next question and goes with the button
+    page.evaluate(SET, ['anq', '9'])
+    assert 'filter=blk:0.2' in page.evaluate('location.hash')
+    page.click('#anfs')
+    page.click('[data-a=fclear]')
+    page.wait_for_function("!location.hash.includes('filter')")
+
+
+def test_every_filter_group_draws(open_page):
+    page = open_page('#iron&view=scat&question=4&level=higher')
+    bad = []
+    for k in page.evaluate(OPTIONS, 'anf')[1:]:
+        page.evaluate(SET, ['anf', k])
+        assert page.locator('#ana .xf label').count() > 1, k
+        for i in page.evaluate("[...document.querySelectorAll('#ana .xf input')].map(n=>n.value)"):
+            page.evaluate("k=>{location.hash='#iron&view=scat&question=4&level=higher&filter='+k}", f'{k}:{i}')
+            page.wait_for_function("i=>document.getElementById('anv'+i)?.checked", arg=i)
+            drawn, counted, broken = page.evaluate(DRAWN)
+            if broken or (drawn > 3 and drawn != counted) or (drawn == 0 and 'No element' not in page.text_content('#ana svg')):
+                bad.append((k, i, drawn, counted))
+    assert not bad
+    # a broken link is ignored
+    page = open_page('#iron&view=scat&question=4&level=higher&filter=blk:99')
+    assert page.evaluate(DRAWN)[0] > 80 and page.evaluate("document.getElementById('anf').value") == ''
+
+
+def test_electronegativity_names_its_scale_and_unit(open_page):
+    page = open_page('#gold&view=en&level=higher')
+    value = "()=>[...document.querySelectorAll('dt')].filter(d=>!d.closest('#about')).filter(d=>d.textContent.startsWith('Electronegativity')).map(d=>[d.textContent,d.nextElementSibling.textContent])"
+    assert page.evaluate(value) == [['Electronegativity (Pauling)', '2.54 √eV']]
+    text = page.text_content('.ensl')
+    assert text.count('Pauling units') == 2 and text.count('no unit') == 1 and text.count(' eV') == 2
+    assert open_page('#gold&view=en&level=core').evaluate(value) == [['Electronegativity', '2.54']]

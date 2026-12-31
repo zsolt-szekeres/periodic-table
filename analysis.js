@@ -11,7 +11,7 @@ const HBP={C:111.7,Si:161,Ge:185,Sn:221,N:239.8,P:185.4,As:210.7,Sb:256,O:373.15
 const PR={
  z:['Atomic number','',e=>e.z],
  per:['Period','',e=>e.per],
- en:['Electronegativity','',e=>e.en,0,e=>A.est('en',e)],
+ en:['Electronegativity','√eV',e=>e.en,0,e=>A.est('en',e)],
  enm:['Electronegativity (Mulliken)','eV',e=>e.enM,0,e=>A.enEst(e,'mulliken'),['ie','ea']],
  enar:['Electronegativity (Allred–Rochow)','',e=>e.enAR,0,e=>A.enEst(e,'allred')],
  enal:['Electronegativity (Allen)','',e=>e.enAL,0],
@@ -57,6 +57,9 @@ const CB={
  state:['State at 25 °C',e=>['solid','liquid','gas','unknown'].indexOf(A.state(e,298)),()=>[['solid','#9fb6ff'],['liquid','#5fd3c2'],['gas','#ffd36b'],['unknown','#c9ccd3']]],
  org:['Cosmic origin',e=>Object.keys(A.ORG).indexOf(e.org[0]),()=>Object.values(A.ORG)],
  odd:['Odd or even atomic number',e=>e.z%2,()=>[['Even',PAL[5]],['Odd',PAL[1]]]]};
+// what the elements can be filtered by (from the Advanced level): the groupings above and a few more; [name, the numbers of an element's groups, their names]
+const FD={},fdim=()=>{if(!FD.cat){for(const k in CB)FD[k]=[CB[k][0],e=>[CB[k][1](e)],()=>CB[k][2]().map(l=>l[0].length===1?l[0]:tr(l[0]))];Object.assign(FD,A.dims())}return FD};
+const pass=e=>!S.fv.length||fdim()[S.fd][1](e).some(i=>S.fv.includes(i)),fText=()=>S.fv.length?`${tr(fdim()[S.fd][0])}: ${S.fv.map(i=>fdim()[S.fd][2]()[i]).join(', ')}`:'';
 // the questions: lv = the level they open at, x, y, colour, English, Hungarian, what to notice in both (n2e, n2h: a shorter text for the core level); line = join the dots. Links use their number, so new ones go to the end
 const QS=[
  {lv:3,x:'crust',y:'price',c:'type',en:'Is what is rare expensive?',hu:'Drága, ami ritka?',ne:'Mostly yes, but the exceptions tell the story. Rubidium and caesium are not rare, yet hardly anyone buys them, so they are sold by the gram. Cadmium and tellurium are rare but cheap: they come as by-products of other metals.',nh:'Többnyire igen, de a kivételek az érdekesek. A rubídium és a cézium nem ritka, mégis alig veszi valaki, ezért grammonként árulják. A kadmium és a tellúr ritka, mégis olcsó, mert más fémek melléktermékei.'},
@@ -80,10 +83,10 @@ const QS=[
  {lv:3,x:'vol',y:'xvol',c:'state',eq:1,eqL:['the two agree','a kettő egyezik'],en:'Do the density and the crystal give the same atomic volume?',hu:'Ugyanakkora atomtérfogatot ad a sűrűség és a kristály?',ne:"Every dot was measured in two ways. Across: the atomic mass divided by the density, so by weighing a piece and measuring its size. Up: the cell of the crystal, measured mostly with X-rays, divided among the atoms in it. The second way needs no density, so the two can check each other. On the dashed line they agree, and for nine elements out of ten they do so within 2%. The room that a piece takes up is the room of its atoms, down to the smallest cell. The exceptions compare different things. Bromine and mercury are liquid at room temperature, but their crystals were measured frozen: solid bromine takes up a fifth less room. For boron the crystal is the α form, while the density belongs to the ordinary form. For some rare radioactive metals the check is worthless: the density of einsteinium, for example, was most likely worked out from the crystal itself. Gases are left out, because their atomic volume from the density would be that of the gas; the panel of each shows the value for the frozen crystal.",nh:"Minden pontot kétféleképpen mértek meg. Vízszintesen: az atomtömeg osztva a sűrűséggel, vagyis lemértük egy darab tömegét és méretét. Függőlegesen: a kristály cellája, többnyire röntgennel mérve, elosztva a benne lévő atomok között. A második úthoz nem kell a sűrűség, ezért a kettő ellenőrizheti egymást. A szaggatott vonalon egyeznek, és tíz elemből kilencnél 2%-on belül így is van. Amekkora helyet egy darab elfoglal, az az atomjainak a helye, egészen a legkisebb celláig. A kivételeknél nem ugyanazt hasonlítjuk össze. A bróm és a higany szobahőmérsékleten folyékony, a kristályukat viszont fagyott állapotban mérték: a szilárd bróm egyötöddel kevesebb helyet foglal el. A bórnál a kristály az α-módosulat, a sűrűség viszont a szokásos formáé. Néhány ritka radioaktív fémnél az ellenőrzés semmit sem ér: az einsteinium sűrűségét például valószínűleg magából a kristályból számolták. A gázok kimaradtak, mert náluk a sűrűségből a gáz térfogata jönne ki; a paneljük a fagyott kristályra vonatkozó értéket mutatja."},
  {lv:3,x:'en',y:'enal',c:'blk',eq:1,eqL:['the two agree','a kettő egyezik'],en:"Do two scales of electronegativity agree?",hu:"Egyetért két elektronegativitási skála?",ne:"Mostly, but not everywhere. Electronegativity cannot be read off an instrument: each scale defines it by a calculation of its own. Across: Pauling's scale, from the energies of bonds. Up: Allen's scale, from the energies of the valence electrons in free atoms. The two have no measurement in common, yet half of the 69 elements that have both values differ by no more than 0.1, and three out of four by no more than 0.2. The large exceptions lie below the dashed line: tungsten, rhodium, molybdenum, ruthenium, gold, palladium, platinum, osmium and iridium. Pauling's scale puts them level with hydrogen and boron or above them, Allen's below both. A study of 2021 also argues for the lower place: in compounds of these metals with boron, calculations find the negative charge on the boron atoms. So a small difference between two numbers says little; look at the scale before you compare. At the Expert level you can set any two of the six scales against each other.",nh:"Többnyire igen, de nem mindenhol. Az elektronegativitást nem lehet műszerről leolvasni: mindegyik skála a maga számításával határozza meg. Vízszintesen: Pauling skálája, a kötések energiájából. Függőlegesen: Allené, a szabad atomok vegyértékelektronjainak energiájából. A kettőnek nincs közös mérése, mégis a mindkét értékkel rendelkező 69 elem felénél legfeljebb 0,1 az eltérés, négyből háromnál pedig legfeljebb 0,2. A nagy kivételek a szaggatott vonal alatt vannak: volfrám, ródium, molibdén, ruténium, arany, palládium, platina, ozmium és irídium. Pauling skálája a hidrogénnel és a bórral egy szintre vagy föléjük teszi őket, Allené mindkettő alá. Egy 2021-es tanulmány is az alacsonyabb hely mellett érvel: e fémek bórral alkotott vegyületeiben a számítások szerint a bóratomokon van a negatív töltés. Két szám kis különbsége tehát keveset mond; összehasonlítás előtt nézd meg, melyik skáláról valók. Profi szinten a hat skála közül bármelyik kettőt összevetheted."}];
 window.ANALYSIS_QS=QS;
-let S={q:1,x:'z',y:'vol',c:'grp',s:'',lx:0,ly:0,fit:0},pickSet=null,cls=null,brush=false;
+let S={q:1,x:'z',y:'vol',c:'grp',s:'',lx:0,ly:0,fit:0,fd:'',fv:[]},pickSet=null,cls=null,brush=false,fopen=false;
 const setQ=i=>{const q=QS[i];S={...S,q:i,x:q.x,y:q.y,c:q.c,s:'',lx:+!!PR[q.x][3],ly:+!!PR[q.y][3]};pickSet=cls=null};
 const val=(k,e)=>{const v=PR[k][2](e);return v==null||Number.isNaN(v)?null:v};
-const ok=e=>{const x=val(S.x,e),y=val(S.y,e);return x!=null&&y!=null&&(!S.lx||x>0)&&(!S.ly||y>0)&&!(S.q!=null&&(y<QS[S.q].min||QS[S.q].blk&&!QS[S.q].blk.includes(e.block)))};
+const ok=e=>{const x=val(S.x,e),y=val(S.y,e);return x!=null&&y!=null&&pass(e)&&(!S.lx||x>0)&&(!S.ly||y>0)&&!(S.q!=null&&(y<QS[S.q].min||QS[S.q].blk&&!QS[S.q].blk.includes(e.block)))};
 const nm=k=>tr(PR[k][0]),show=(k,e)=>{const v=val(k,e);if(v==null)return'—';const n=k==='year'||k==='z'?String(v):Math.abs(v)>=1000?Math.round(v).toLocaleString(A.lang()):dec(+v.toPrecision(3)).replace('-','−').replace(/e.(\d+)$/,(m,n)=>'·'+A.pow10(-n));return n+(PR[k][1]?' '+PR[k][1]:'')+(PR[k][4]&&PR[k][4](e)?` (${tr('estimate')})`:'')};
 const rank=v=>{const i=v.map((x,k)=>[x,k]).sort((a,b)=>a[0]-b[0]),r=[];for(let a=0;a<i.length;){let b=a;while(b+1<i.length&&i[b+1][0]===i[a][0])b++;for(let k=a;k<=b;k++)r[i[k][1]]=(a+b)/2;a=b+1}return r};
 const corr=(a,b)=>{const n=a.length,m=v=>v.reduce((s,x)=>s+x,0)/n,p=m(a),q=m(b);let u=0,v=0,w=0;a.forEach((x,i)=>{u+=(x-p)*(b[i]-q);v+=(x-p)**2;w+=(b[i]-q)**2});return u/Math.sqrt(v*w)};
@@ -112,6 +115,7 @@ function scat(box){
   const rng=(v,extra)=>{let a=Math.min(...v,...extra),z=Math.max(...v,...extra);const p=(z-a)*.045||1;return[a-p,z+p]};
   const q=S.q!=null&&QS[S.q],ref=q&&q.ref;
   const[x0,x1]=rng(X,[]),[y0,y1]=rng(Y,ref?[...(S.ly?[]:[0]),fy(ref)]:[]),px=v=>l+(v-x0)/(x1-x0)*(W-l-r),py=v=>t+(y1-v)/(y1-y0)*(Hh-t-b);
+  if(!P.length){geo={W,Hh,l,r,t,b,P,pts:[]};box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(tr('No element fits this filter.'))}"><rect x="${l}" y="${t}" width="${W-l-r}" height="${Hh-t-b}" class="bgr"/><text x="${(l+W-r)/2}" y="${Hh/2}" text-anchor="middle" class="at">${tr('No element fits this filter.')}</text><rect id="anr" class="br" hidden/></svg>`;return{P,rho:NaN,ns:0}}
   let rad=()=>R,nos=()=>false;if(S.s){const g=e=>{const v=val(S.s,e);return v==null?null:PR[S.s][3]&&v>0?Math.log10(v):v},V=P.map(g).filter(v=>v!=null&&isFinite(v)),a=Math.min(...V),z=Math.max(...V);rad=e=>{const v=g(e);return v==null||!isFinite(v)?4.5:R*.75+R*1.35*Math.sqrt((v-a)/(z-a||1))};nos=e=>{const v=g(e);return v==null||!isFinite(v)}}
   geo={W,Hh,l,r,t,b,P,pts:P.map((e,i)=>[px(X[i]),py(Y[i])])};
   // whole-number axes put many elements on one spot: spread them side by side
@@ -136,21 +140,28 @@ function scat(box){
 const axT=(k,lg)=>`${nm(k)}${PR[k][1]?', '+PR[k][1]:''}${lg?` (${tr('log scale')})`:''}`;
 const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
 const field=(id,lab,o)=>`<label class="af"><span>${tr(lab)}</span><select id="${id}">${o}</select></label>`;
+// two choices: what to filter by, then which groups to keep
+function fBox(){
+  const F=fdim(),n=S.fv.length,L=S.fd?F[S.fd][2]():[];
+  return field('anf','Filter',opt('',tr('all elements'),S.fd)+Object.keys(F).map(k=>opt(k,tr(F[k][0]),S.fd)).join(''))
+   +(S.fd?`<div class="af"><span>${tr('Show only')}</span><details class="xp xf"${fopen?' open':''}><summary class="sm" id="anfs">${n?n<3?S.fv.map(i=>esc(L[i])).join(', '):tr('{0} selected',n):tr('choose…')} ▾</summary><div role="group" aria-label="${esc(tr(F[S.fd][0]))}">${L.map((t,i)=>{const c=E.filter(e=>F[S.fd][1](e).includes(i)).length;return c?`<label><input type="checkbox" id="anv${i}" value="${i}"${S.fv.includes(i)?' checked':''}>${esc(t)} <small>${c}</small></label>`:''}).join('')}${n?`<button class="sm" data-a="fclear">${tr('Clear the filter')}</button>`:''}</div></details></div>`:'')}
 function scatCtl(){
   const adv=A.level()>2,own=A.level()>3,props=(s,no)=>KEYS.map(k=>k===no?opt(k,nm(k),s).replace('<option','<option disabled'):opt(k,nm(k),s)).join('');
   return field('anq','Question',(S.q==null?opt('',tr('Your own axes'),''):'')+(adv?[2,3]:[2]).map(v=>{const o=QS.map((q,i)=>q.lv===v?opt(String(i),L2(q.en,q.hu),String(S.q)):'').join('');return adv?`<optgroup label="${tr(v===2?'Core':'Advanced')}">${o}</optgroup>`:o}).join(''))
    +(own?field('anx','Across',props(S.x,S.y))+field('any','Up',props(S.y,S.x)):'')
    +field('anc2','Colour',Object.keys(CB).map(k=>opt(k,tr(CB[k][0]),S.c)).join(''))
    +(own?field('ans','Size',opt('',tr('all the same'),S.s)+props(S.s)):'')
+   +(adv?fBox():'')
    +`<div class="row">${own?`<button class="sm" data-a="swap">${tr('Swap axes')}</button><button class="sm" data-a="lx" aria-pressed="${!!S.lx}"${canLog(S.x)?'':' disabled'}>${tr('Log scale across')}</button><button class="sm" data-a="ly" aria-pressed="${!!S.ly}"${canLog(S.y)?'':' disabled'}>${tr('Log scale up')}</button><button class="sm" data-a="fit" aria-pressed="${!!S.fit}">${tr('Trend line')}</button>`:''}<button class="sm" data-a="brush" aria-pressed="${brush}">${tr('Select an area')}</button>${xBox()}</div>`;
 }
 function scatInfo(R){
   const q=S.q!=null&&QS[S.q],adv=A.level()>2,leg=CB[S.c][2](),cnt=leg.map((_,i)=>R.P.filter(e=>CB[S.c][1](e)===i).length);
   // count separately what the question leaves out by design, what a definition excludes, what has no known value and what falls outside the scale
-  const inQ=e=>!(q&&q.blk&&!q.blk.includes(e.block)),noDef=(k,e)=>k==='val'?e.block==='f'||e.grp==null:k==='oxmax'?e.oxA.length>0&&!e.oxA.some(v=>v>0):false,
+  const inQ=e=>pass(e)&&!(q&&q.blk&&!q.blk.includes(e.block)),noDef=(k,e)=>k==='val'?e.block==='f'||e.grp==null:k==='oxmax'?e.oxA.length>0&&!e.oxA.some(v=>v>0):false,
    defd=E.filter(e=>inQ(e)&&(noDef(S.x,e)||noDef(S.y,e))),miss=E.filter(e=>inQ(e)&&!defd.includes(e)&&(val(S.x,e)==null||val(S.y,e)==null)),cut=E.filter(e=>inQ(e)&&val(S.x,e)!=null&&val(S.y,e)!=null&&!ok(e)),S1=pickSet?E.filter(e=>pickSet.has(e.z)):[];
   const est=R.P.some(e=>PR[S.x][4]&&PR[S.x][4](e)||PR[S.y][4]&&PR[S.y][4](e));
   return`<div class="chips">${leg.map(([n,c],i)=>cnt[i]?`<button class="chip" data-cl="${i}" aria-pressed="${cls===i}" style="background:${c}">${n.length===1?n:tr(n)} ${cnt[i]}</button>`:'').join('')}</div>
+  ${S.fv.length?`<p class="note">${tr('Filtered. {0}. The trend is worked out from the elements shown.',esc(fText()))}</p>`:''}
   ${S1.length?`<p class="as"><b>${tr('Selected: {0}',S1.length)}</b> ${S1.map(e=>`<button class="lk" data-z="${e.z}">${e.name}</button>`).join(', ')} <button class="sm" data-a="clear">${tr('Clear')}</button></p>`:''}
   ${q?`<p>${!adv&&q.n2e?L2(q.n2e,q.n2h):L2(q.ne,q.nh)}</p>`:''}
   ${q&&!adv?`<p class="note">${tr(q.line?'How to read it: every dot is one element, in the order of atomic number, and its height gives the value named on the upright axis. The line joins neighbours, so you can follow the ups and downs.':'How to read it: every dot is one element. Its place across and its height give the two values named on the axes. If the dots run along a slope, the two belong together; a dot far from the others is an exception worth a closer look.')}</p>`:''}
@@ -159,7 +170,7 @@ function scatInfo(R){
 /* ---------- export of the scatter plot ---------- */
 // data as csv or xlsx, the picture as svg, png or pdf; written here so that no library is needed
 const XF={xlsx:'Data for Excel (.xlsx)',csv:'Data as text (.csv)',png:'Picture (.png)',svg:'Drawing that can be edited (.svg)',pdf:'One page (.pdf)'},xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const xTitle=()=>S.q!=null?L2(QS[S.q].en,QS[S.q].hu):`${nm(S.x)} – ${nm(S.y)}`;
+const xTitle=()=>(S.q!=null?L2(QS[S.q].en,QS[S.q].hu):`${nm(S.x)} – ${nm(S.y)}`)+(S.fv.length?` (${fText()})`:'');
 function xRows(){
   const K=[...new Set([S.x,S.y,S.s].filter(k=>k&&k!=='z'))],leg=CB[S.c][2](),n=v=>+(+v).toPrecision(7),est=e=>K.filter(k=>PR[k][4]&&PR[k][4](e)).map(nm).join(', '),any=E.some(e=>ok(e)&&est(e));
   const head=[tr('Atomic number'),tr('Symbol'),tr('Name'),...K.map(k=>nm(k)+(PR[k][1]?` (${PR[k][1]})`:'')),tr(CB[S.c][0]),...(any?[tr('Estimate')]:[])];
@@ -354,10 +365,13 @@ function wire(m){
   on('anq',v=>{if(v!=='')setQ(+v)});
   on('anx',v=>{S.x=v;S.lx=+!!PR[v][3];S.q=pickSet=null});on('any',v=>{S.y=v;S.ly=+!!PR[v][3];S.q=pickSet=null});
   on('anc2',v=>{S.c=v;cls=null});on('ans',v=>{S.s=v});
+  on('anf',v=>{S.fd=v;S.fv=[];pickSet=null;fopen=!!v});
+  $('ana').querySelectorAll('.xf').forEach(d=>{const p=d.lastElementChild,fit=()=>{p.style.left='0';const r=p.getBoundingClientRect();p.style.left=Math.min(0,innerWidth-12-r.right)+'px'};d.ontoggle=()=>{fopen=d.open;if(d.open)fit()};if(d.open)fit();
+    d.querySelectorAll('input').forEach(n=>n.onchange=()=>{const i=+n.value;S.fv=n.checked?[...S.fv,i].sort((a,b)=>a-b):S.fv.filter(v=>v!==i);pickSet=null;fopen=true;A.redraw()})});
   on('ana1',v=>A.pick(+v));on('ana2',v=>{pb=+v});
   $('ana').querySelectorAll('[data-xp]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await xSave(b.dataset.xp)}finally{b.disabled=false;const d=b.closest('details');d.open=false;d.querySelector('summary').focus()}});
   $('ana').querySelectorAll('.xp').forEach(d=>{d.onkeydown=e=>{if(e.key==='Escape'&&d.open){e.stopPropagation();d.open=false;d.querySelector('summary').focus()}};d.onfocusout=e=>{if(e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false}});
-  $('ana').querySelectorAll('.ac [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='swap'){[S.x,S.y,S.lx,S.ly]=[S.y,S.x,S.ly,S.lx];S.q=null}else if(a==='brush'){brush=!brush}else if(a==='lx'||a==='ly'||a==='fit'){S[a]=+!S[a]}A.redraw()});
+  $('ana').querySelectorAll('.ac [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='swap'){[S.x,S.y,S.lx,S.ly]=[S.y,S.x,S.ly,S.lx];S.q=null}else if(a==='fclear'){S.fv=[];pickSet=null}else if(a==='brush'){brush=!brush}else if(a==='lx'||a==='ly'||a==='fit'){S[a]=+!S[a]}A.redraw()});
 }
 function near(v,svg){const r=svg.getBoundingClientRect(),x=(v.clientX-r.left)*geo.W/r.width,y=(v.clientY-r.top)*geo.Hh/r.height;let b=null,d=22;geo.pts.forEach((p,i)=>{const k=Math.hypot(p[0]-x,p[1]-y);if(k<d){d=k;b=i}});return{i:b,x,y}}
 function wireChart(m,box,v){
@@ -380,6 +394,7 @@ function wireChart(m,box,v){
   box.querySelectorAll('.ai [data-z]').forEach(b=>b.onclick=()=>A.pick(+b.dataset.z));
   box.querySelectorAll('[data-a=clear]').forEach(b=>b.onclick=()=>{pickSet=null;A.redraw()});
 }
+addEventListener('pointerdown',e=>{const d=document.querySelector('#ana .xf[open]');if(d&&!d.contains(e.target))fopen=d.open=false});
 addEventListener('resize',()=>{clearTimeout(draw.t);draw.t=setTimeout(()=>{if(ON[A.mode()])draw(A.mode())},150)});
 const bv=e=>{const a=E[A.sel()-1];return a.en==null||e.en==null?null:verdict((a.en+e.en)/2,Math.abs(a.en-e.en),isM(a)&&isM(e))};
 return{draw,BD,agree,QS,KEYS,
@@ -388,10 +403,10 @@ return{draw,BD,agree,QS,KEYS,
   val:(m,e)=>m==='nuc'?NC.val(e):m==='sim'?SM.val(e):'',
   text:(m,e)=>{if(m==='nuc')return NC.text(e);if(m==='sim')return SM.text(e);if(m==='scat')return ok(e)?`${show(S.x,e)}; ${nm(S.y)}: ${show(S.y,e)}`:'';const v=bv(e);return v?tr(VD[v][0]):''},
   dim:(m,e)=>m==='sim'||m==='nuc'?false:m==='scat'?off(e):bv(e)==null,
-  hash:m=>m==='nuc'?NC.hash():m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
+  hash:m=>m==='nuc'?NC.hash():m==='sim'?SM.hash():m==='scat'?(S.q!=null?['question='+(S.q+1)]:['x='+S.x,'y='+S.y]).concat(S.q==null||S.c!==QS[S.q].c?['colour='+S.c]:[],S.s?['size='+S.s]:[],S.fit?['line=1']:[],S.fv.length?['filter='+S.fd+':'+S.fv.join('.')]:[],(S.lx!==+!!PR[S.x][3]||S.ly!==+!!PR[S.y][3])?['log='+(S.lx?'x':'')+(S.ly?'y':'')]:[]):m==='bond'?['with='+E[pb-1].nameEn.toLowerCase()]:[],
   from:(m,P)=>{if(m==='nuc')return NC.from(P);if(m==='sim')return SM.from(P);if(m==='scat'){const has=k=>Object.hasOwn(PR,k||''),setL=()=>{if(P.log!=null){S.lx=+(P.log.includes('x')&&canLog(S.x));S.ly=+(P.log.includes('y')&&canLog(S.y))}};if(/^[1-9]\d?$/.test(P.question||'')&&+P.question<=QS.length){setQ(P.question-1);setL()}else if(has(P.x)&&has(P.y)&&P.x!==P.y){S={...S,q:null,x:P.x,y:P.y,lx:+!!PR[P.x][3],ly:+!!PR[P.y][3]};setL();pickSet=cls=null}
-     if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');if(!P.question&&A.level()<4&&(S.q==null||QS[S.q].lv>A.level())&&!(has(P.x)&&has(P.y)))setQ(1);return S.q==null||S.s||S.fit?4:P.question?QS[S.q].lv:2} // a link without a question starts with one of the reader's own level (fitLevel)
+     if(Object.hasOwn(CB,P.colour||''))S.c=P.colour;S.s=has(P.size)?P.size:'';S.fit=+(P.line==='1');{const[k,v='']=(P.filter||'').split(':'),F=fdim();S.fd='';S.fv=[];if(Object.hasOwn(F,k)&&/^\d+(\.\d+)*$/.test(v)){const L=F[k][2]();S.fv=[...new Set(v.split('.').map(Number))].filter(i=>i<L.length).sort((a,b)=>a-b);if(S.fv.length)S.fd=k}}if(!P.question&&A.level()<4&&(S.q==null||QS[S.q].lv>A.level())&&!(has(P.x)&&has(P.y)))setQ(1);return S.q==null||S.s||S.fit?4:Math.max(S.fv.length?3:0,P.question?QS[S.q].lv:2)} // a link without a question starts with one of the reader's own level (fitLevel)
      if(m==='bond'){const e=A.find(P.with);if(e&&e.en!=null)pb=e.z;return 2}return 1},
   // axes, sizes and lines of one's own come at the expert level; below it there are only the questions
-  fitLevel:l=>{if(l<4){if(S.q==null||QS[S.q].lv>l)setQ(1);else{S.lx=+!!PR[S.x][3];S.ly=+!!PR[S.y][3]}S.s='';S.fit=0}}};
+  fitLevel:l=>{if(l<4){if(S.q==null||QS[S.q].lv>l)setQ(1);else{S.lx=+!!PR[S.x][3];S.ly=+!!PR[S.y][3]}S.s='';S.fit=0}if(l<3){S.fd='';S.fv=[]}}};
 };
