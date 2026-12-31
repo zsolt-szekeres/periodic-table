@@ -40,7 +40,7 @@ header .made{font-size:14px}
 #pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:40px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px;color:var(--mute)}#pz .pzt select{font-size:15px;padding:8px 10px;max-width:100%}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
 .tile.pzm{outline:3px dashed #15803d;outline-offset:1px}.tile.pzok{outline:4px solid #15803d;outline-offset:1px}.tile.pzno{outline:4px solid #c0392b;outline-offset:1px}.tile[data-pzn]::after{content:attr(data-pzn);position:absolute;top:1px;right:4px;font-weight:800;font-size:15px;color:#15803d}
 @media(max-width:700px){#pz{top:auto!important;bottom:16px!important;left:16px!important;right:16px!important;width:auto;max-height:42vh}}
-#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:104px;min-height:28px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour h2.tt{font-size:23px;line-height:1.2;margin:16px 0 8px;padding:0;text-wrap:balance}#tour h2.tt+.pre{padding-right:0}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
+#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:104px;min-height:28px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour h2.tt{font-size:23px;line-height:1.2;margin:16px 0 8px;padding:0;text-wrap:balance}#tour h2.tt+.pre{padding-right:0}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .tgo{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}#tour .ret{margin:2px 0 6px!important}#tour .ret .lk{font-size:inherit;min-height:24px}#tour.min .ret{display:none}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
 #bld{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;grid-template-columns:320px 1fr;overflow:hidden}#bld[hidden]{display:none}
 #bld .ctl{overflow:auto;padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}#bld .ctl h2{margin:0 0 4px}
 #bld label{display:flex;flex-direction:column;gap:3px}#bld label.ck{flex-direction:row;align-items:center;gap:6px}#bld input:not([type=checkbox]),#bld select,#bld textarea{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
@@ -418,7 +418,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=613bc8d8"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=2ce8a54b"></script>
+<script src="hu.js?v=81a9b584"></script>
 <script src="about.js?v=bc61493b"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -442,7 +442,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=80ef5cd7"></script>
 <script src="tourmap.js?v=a3f9127c"></script>
-<script src="tours.js?v=24b7c7e1"></script>
+<script src="tours.js?v=7ae6457e"></script>
 <script src="tourfigs.js?v=ed2ab9ee"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
@@ -2147,6 +2147,7 @@ $('share').addEventListener('click',async()=>{
 });
 // guided tours: a small card that steps through views by changing the address
 let tour=null; // [tour index or -1 for the list, step]
+let tourRet=[]; // the steps left through a link in their text: [the tour opened, the tour left, its step]
 // keep the card off the chosen element: try the four corners, the first that does not cover it wins
 let tourPos=null,tourSize=null; // where the reader has put the card and how large they made it, in pixels
 // on a wide screen the active tour sits at the top of the right-hand column, above the element's panel; dragged, it floats
@@ -2214,25 +2215,29 @@ function figZoom(f){
 // the map of the tours; it also says which up to three follow on from one
 const sub=t=>esc(t).replace(/\be_g/g,'e<sub>g</sub>'); // Unicode has no small lowered g
 // the text of a step with its numbered sources, shown like those of the stories
-const subS=(x,L)=>x.src?sub(x[L]).replace(/\[(\d+(?:,\d+)*)\]/g,(_,n)=>`<sup class="rf0">${n.split(',').map(k=>srcN([x.src[k-1]],k-1)).join(', ')}</sup>`):sub(x[L]);
+// `go` of a step: [id of a tour, English words, Hungarian words]: where the text names another tour, the words open it
+const goS=(x,L)=>(x.go||[]).reduce((h,[id,en,hu])=>{const k=(window.TOURS||[]).findIndex(t=>t.id===id),w=esc(L==='hu'?hu:en);return k<0?h:h.replace(w,()=>`<a class="tgo" href="${esc(window.TOURS[k].steps[0].h)}" data-t="${k}">${w}</a>`)},sub(x[L]));
+const subS=(x,L)=>x.src?goS(x,L).replace(/\[(\d+(?:,\d+)*)\]/g,(_,n)=>`<sup class="rf0">${n.split(',').map(k=>srcN([x.src[k-1]],k-1)).join(', ')}</sup>`):goS(x,L);
 // films of real experiments that a step shows; they illustrate the text, the numbered sources support it
 const vidS=(x,L)=>(x.vid||[]).map(v=>`<p class="vd0"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">▶ ${tr('Experiment on film:')} ${esc(v[L])}</a> <span>${esc(v.by)}, ${v.y} · ${tr('in English')}${v.no?` · <b>${tr('not for home')}</b>`:''}</span></p>`).join('');
 const TM=window.TOURMAPUI({tr,esc,lang:()=>lang==='hu'?'hu':'en',level:()=>level,LV:LVN,go:(i,s=0)=>tourGo(i,s),opener:()=>{const b=$('tourMap')||$('tourB');if(b)b.focus()}});
 function tourDraw(){
   if(figG&&(!tour||tour[0]<0)){figG=null;paint()}
-  const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
+  const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){tourRet=[];c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
   const x=`<span class="tx"><button class="sm grip" id="tourG" aria-label="${tr('Move the card')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button>${tour[0]>=0?`<button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
+  if(tour[0]<0)tourRet=[];
   if(tour[0]<0){const LV=LVN,grp=v=>{const I=T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v); // tours of one thread stand together under its name
       return[...new Set(I.map(([t])=>t.th||''))].map(h=>`${h?`<h4>${tr(h)}</h4>`:''}${h==='Families of elements'?`<p class="tn">${tr('In any order: each of these tours stands on its own.')}</p>`:''}<ul class="tl">${I.filter(([t])=>(t.th||'')===h).map(([t,i])=>`<li><button class="sm" data-t="${i}">${TM.done(i)?`<b aria-label="${tr('done')}">✓</b> `:''}${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('')}</ul>`).join('')};
     c.innerHTML=`${x}<h2 id="tourH">${tr('Guided tours')}</h2><p class="tn">${tr('Short walks through the table, with a few questions at the end. The tours of your level come first.')}</p><button type="button" class="sm mapb" id="tourMap">${tr('Map of the tours')}</button>
     <h3>${tr(LV[level-1])}</h3>${grp(level)}${[1,2,3,4].filter(v=>v!==level).map(v=>`<details><summary>${tr(LV[v-1])}</summary>${grp(v)}</details>`).join('')}`}
   else{const t=T[tour[0]],n=t.steps.length,s=tour[1],last=s===n;
-    c.innerHTML=`${x}<p class="tn">${s?esc(t[L])+' · ':''}${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="${s?'sr':'tt'}">${esc(t[L])}</h2>${s===0?`<p class="tn pre">${(t.pre||[]).length?`${tr('Builds on:')} ${t.pre.map(n=>T.findIndex(x=>x.en===n)).map(k=>`<button class="lk" data-t="${k}">${esc(T[k][L])}</button>`).join(' · ')}`:tr('You need no earlier tour for this one.')}</p>`:''}
+    c.innerHTML=`${x}<p class="tn">${s?esc(t[L])+' · ':''}${last?tr('Check yourself'):tr('Step {0} of {1}',s+1,n)}</p><h2 id="tourH" class="${s?'sr':'tt'}">${esc(t[L])}</h2>${tourRet.length?`<p class="tn ret"><button class="lk" id="tourR">← ${tr('Back to {0}, step {1}',esc(T[tourRet.at(-1)[1]][L]),tourRet.at(-1)[2]+1)}</button></p>`:''}${s===0?`<p class="tn pre">${(t.pre||[]).length?`${tr('Builds on:')} ${t.pre.map(n=>T.findIndex(x=>x.en===n)).map(k=>`<button class="lk" data-t="${k}">${esc(T[k][L])}</button>`).join(' · ')}`:tr('You need no earlier tour for this one.')}</p>`:''}
     ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${sub(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${sub(q.a[L])}</p></li>`).join('')}</ol><h3>${tr('Where next?')}</h3><ul class="tl">${TM.next(tour[0]).map(k=>`<li><button class="sm" data-t="${k}">${esc(T[k][L])} <span class="tn">· ${tr(LVN[T[k].lv-1])}</span></button></li>`).join('')}</ul><button type="button" class="sm mapb" id="tourMap">${tr('Show on the map')}</button>`:(f=>f?`<div class="tfr"><div class="tfg"><div>${figBox(f)}</div><p>${subS(t.steps[s],L)}</p></div></div>`:`<p>${subS(t.steps[s],L)}</p>`)(figOf(t.steps[s]))+vidS(t.steps[s],L)}
     <div class="tr"><button class="rz l" data-rz="l" aria-label="${tr('Resize the card')}" title="${tr('Drag to resize')}"></button><button class="rz r" data-rz="r" aria-label="${tr('Resize the card')}" title="${tr('Drag to resize')}"></button><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
   $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
-  c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tourGo(+b.dataset.t,0));
+  c.querySelectorAll('[data-t]').forEach(b=>b.onclick=ev=>{const i=+b.dataset.t;if(b.matches('.tgo')){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();tourRet.push([i,...tour])}tourGo(i,0)});
+  {const b=$('tourR');if(b)b.onclick=()=>{const[,i,s]=tourRet.pop();tourGo(i,s)}}
   {const m=$('tourMap');if(m)m.onclick=()=>TM.open(tour[0])}
   const P=$('tourP'),N=$('tourN'),G=$('tourF');c.classList.toggle('fig',!!G);
   c.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk;figOf(window.TOURS[tour[0]].steps[tour[1]]).set(k);figView();tourDraw();c.querySelector(`[data-fk="${k}"]`).focus({preventScroll:true})});
@@ -2245,6 +2250,7 @@ if(G)G.onclick=()=>figZoom(figOf(window.TOURS[tour[0]].steps[tour[1]]));
   const at=tour.join();if(c.dataset.at!==at){c.dataset.at=at;c.scrollTop=0} // a new step opens at its first line, also after the end of a long one was read
 }
 function tourGo(i,s){
+  if(tourRet.length&&tourRet.at(-1)[0]!==i)tourRet=[]; // another tour was chosen: no way back to offer
   if(pz){pz=null;pzDraw()}
   // a tour starts clean, and a step that names no element shows none
   const t=window.TOURS[i];if(s===0||(s<t.steps.length&&!/^#[^&=]+&/.test(t.steps[s].h))){sel=0;hero=al=isoSel=null;lv=0;stoOpen=false}

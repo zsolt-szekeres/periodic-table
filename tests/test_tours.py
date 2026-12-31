@@ -1689,3 +1689,37 @@ def test_the_figures_of_electronegativity(open_page):
     for s, z, r, v in got:
         assert abs(.359 * float(z) / (float(r) / 100) ** 2 + .744 - float(v)) < .03 and abs(float(v) - E[s][2]) < .006
     assert abs(.359 * 4.85 / .57 ** 2 + .744 - 6.1) < .02
+
+
+def test_a_tour_named_in_a_text_is_a_link_there_and_back(open_page):
+    for lang in ('en', 'hu'):
+        page = open_page('', lang)
+        tours = page.evaluate('window.TOURS')
+        ids = {t['id']: k for k, t in enumerate(tours)}
+        for i, t in enumerate(tours):
+            for n, s in enumerate(t['steps']):
+                go = s.get('go', [])
+                words = [g[1 if lang == 'en' else 2] for g in go]
+                assert all(s[lang].count(w) == 1 for w in words), (t['id'], n + 1, words)
+                # a title of another tour, or “the tour on …”, without a link
+                rest = s[lang]
+                for w in words:
+                    rest = rest.replace(w, '§')
+                assert not [o['id'] for o in tours if o is not t and o[lang] in rest], (t['id'], n + 1)
+                if lang == 'en':
+                    assert not re.search(r'\b(?:the|in|as) (?:\w+ )?tours? (?:on|about)\b|next tour', rest), (t['id'], n + 1)
+                if go:
+                    page.evaluate(f'tourGo({i},{n})')
+                    links = page.locator('#tour a.tgo')
+                    assert links.all_inner_texts() == [w for w in sorted(words, key=s[lang].index)], (t['id'], n + 1)
+                    assert sorted(links.evaluate_all('a=>a.map(x=>+x.dataset.t)')) == sorted(ids[g[0]] for g in go)
+    page = open_page('')
+    page.evaluate("tourGo(TOURS.findIndex(t=>t.id==='atomhist'),5)")
+    page.locator('#tour a.tgo').first.click()
+    assert page.inner_text('#tour h2') == 'Shells and subshells: how do we know?'
+    page.click('#tourN')
+    assert 'How we came to know the atom, step 6' in page.inner_text('#tourR')
+    page.click('#tourR')
+    assert 'How we came to know the atom · Step 6 of' in page.inner_text('#tour') and page.locator('#tourR').count() == 0
+    page.evaluate("tourGo(TOURS.findIndex(t=>t.id==='mole'),0)")
+    assert page.locator('#tourR').count() == 0

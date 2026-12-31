@@ -355,6 +355,13 @@ window.TOURS=[
     "hu": "Melyik történik a három közül? Ökölszabály: a fém és a nemfém ad és vesz, két nemfém osztozik, a fémek pedig közössé teszik az elektronjaikat. Ez a nézet azt mutatja, milyen erősen húzza magához az atom a közös elektronokat: a világosak könnyen elengedik, a sötétek erősen húzzák. A természet nem ilyen rendes: sok kötés a kettő között van.[1] Innen a középszint folytatja.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    ],
+    "go": [
+     [
+      "bonds",
+      "core level",
+      "középszint"
+     ]
     ]
    }
   ],
@@ -463,6 +470,13 @@ window.TOURS=[
     "src": [
      "https://manoa.hawaii.edu/exploringourfluidearth/chemical/chemistry-and-seawater/salty-sea/weird-science-pure-water-and-water-mixtures",
      "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+    ],
+    "go": [
+     [
+      "react",
+      "next tour",
+      "következő túra"
+     ]
     ]
    }
   ],
@@ -552,8 +566,8 @@ window.TOURS=[
    },
    {
     "h": "#magnesium&view=mass",
-    "en": "So the powder is heavier because the oxygen is in it too.[1] This view shows how heavy the atoms are: magnesium about 24, oxygen about 16. MgO has one oxygen atom for each magnesium atom, so 2.4 grams of magnesium bind 1.6 grams of oxygen. Together that makes 4.0 grams. Nobody had weighed the gas.",
-    "hu": "A por tehát azért nehezebb, mert az oxigén is benne van.[1] Ez a nézet azt mutatja, milyen nehezek az atomok: a magnézium kb. 24, az oxigén kb. 16. A MgO-ban minden magnéziumatomra egy oxigénatom jut, ezért 2,4 gramm magnézium 1,6 gramm oxigént köt meg. Ez együtt 4,0 gramm. A gázt senki sem mérte meg.",
+    "en": "So the powder is heavier because the oxygen is in it too.[1] This view shows how heavy the atoms are: magnesium about 24, oxygen about 16. MgO has one oxygen atom for each magnesium atom, so 2.4 grams of magnesium bind 1.6 grams of oxygen. Together 4.0 grams, the powder. In the riddle only the metal was weighed first, not the oxygen.",
+    "hu": "A por tehát azért nehezebb, mert az oxigén is benne van.[1] Ez a nézet az atomok tömegét mutatja: a magnézium kb. 24, az oxigén kb. 16. A MgO-ban minden magnéziumatomra egy oxigénatom jut, ezért 2,4 gramm magnézium 1,6 gramm oxigént köt meg. Együtt 4,0 gramm: ennyi a por. A rejtvényben égés előtt csak a fémet mérték meg, az oxigént nem.",
     "src": [
      "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier"
     ]
@@ -788,6 +802,13 @@ window.TOURS=[
      "https://hyperphysics.gsu.edu/hbase/Tables/thrcn.html",
      "https://chem.libretexts.org/Courses/Madera_Community_College/Concepts_of_Physical_Science/10%3A_Elements_Are_Made_of_Atoms/10.05%3A_Understanding_the_Periodic_Table/10.5.01%3A_Metals_Nonmetals_and_Metalloids.",
      "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
+    ],
+    "go": [
+     [
+      "join",
+      "Why do atoms join together?",
+      "Miért kapcsolódnak össze az atomok?"
+     ]
     ]
    },
    {
@@ -1327,6 +1348,18 @@ window.TOURS=[
     "hu": "Bohr képe sok mindent megmagyaráz, de nem mindent: csak az egyetlen elektront tartalmazó atomokat és ionokat írja le jól,[1] és az elektronok nem rögzített pályán keringő kis bolygók. 1925-től a kvantummechanika a rögzített pályák helyett atompályákkal (orbitálokkal) írja le az elektront. Az atompálya az elektron állapotát írja le; a belőle rajzolt felhő azt mutatja, hol találhatjuk meg nagyobb eséllyel. A „Héjak és alhéjak: honnan tudjuk?” túra mutatja meg, hogyan derült ki, hogy a héjak tovább tagolódnak; magukról az atompályákról a haladó szintű „Atompályák: a kvantumos atom” túra szól.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    ],
+    "go": [
+     [
+      "shells",
+      "Shells and subshells: how do we know?",
+      "Héjak és alhéjak: honnan tudjuk?"
+     ],
+     [
+      "orbitals",
+      "Orbitals: the quantum atom",
+      "Atompályák: a kvantumos atom"
+     ]
     ]
    }
   ],
@@ -1517,6 +1550,13 @@ window.TOURS=[
     "hu": "Az adást és a vételt már ismered az ionokról szóló túrából. A nátrium egyetlen pontja átkerül a klór hét pontja mellé. A Na⁺-nak így nyolcas, betelt héja marad, mint a neonnak, és a Cl⁻-nak is nyolc külső elektronja lesz, mint az argonnak. Ugyanígy a kalcium két pontot ad le, az oxigén kettőt vesz fel.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    ],
+    "go": [
+     [
+      "ions",
+      "tour on ions",
+      "ionokról szóló túrából"
+     ]
     ]
    },
    {
@@ -1640,6 +1680,13 @@ window.TOURS=[
     "hu": "Egyenlőtlen osztozás: poláris kovalens kötés. Az oxigén (3,44) erősebben húz, mint a hidrogén (2,20), ezért a közös elektronok több időt töltenek az oxigén közelében. A kötésnek ez a vége kissé negatív, a hidrogén felőli kissé pozitív lesz.[1] Ezért vonzzák egymást erősen a vízmolekulák; innen a haladó szintű „Erők a molekulák között” túra folytatja.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    ],
+    "go": [
+     [
+      "forces",
+      "Forces between molecules",
+      "Erők a molekulák között"
+     ]
     ]
    },
    {
@@ -2028,6 +2075,13 @@ window.TOURS=[
     "src": [
      "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable5.htm",
      "https://homepages.uc.edu/~jensenwb/reprints/137.%20s,%20p,%20d,%20f.pdf"
+    ],
+    "go": [
+     [
+      "spdf",
+      "Where do s, p, d and f come from?",
+      "Honnan jön az s, p, d és f?"
+     ]
     ]
    },
    {
@@ -2053,6 +2107,13 @@ window.TOURS=[
     "hu": "Az alhéjak magyarázzák, miért hasonlítanak egymásra az átmenetifémek: belső d-elektronjaikban különböznek, a legkülső s-elektronjaik viszont hasonlóak. A lantanoidák a még mélyebben fekvő 4f-alhéjat töltik, ezért annyira hasonlók, hogy szétválasztásuk egy évszázadig tartott a kémikusoknak.[1] Hogy egy alhéjon miért pontosan 2, 6, 10 vagy 14 elektron fér el, és hogyan néznek ki a helyek, arra a kvantummechanika felel: a haladó szintű „Atompályák: a kvantumos atom” túra innen folytatja.",
     "src": [
      "https://arxiv.org/pdf/2402.17288"
+    ],
+    "go": [
+     [
+      "orbitals",
+      "Orbitals: the quantum atom",
+      "Atompályák: a kvantumos atom"
+     ]
     ]
    }
   ],
@@ -2133,6 +2194,13 @@ window.TOURS=[
     "hu": "Minden héj alhéjakból áll, ezeket s-nek, p-nek, d-nek és f-nek hívjuk, és 2, 6, 10, illetve 14 elektron fér el bennük;[1] az első héjon csak s, a másodikon s és p alhéj van. Mezők szerint színezve a táblázat ezeket a szélességeket mutatja: két s-oszlop, hat p, tíz d és tizennégy f. Ezért széles a közepe. Az alsó két sort helytakarékosságból tettük külön; ebben az elrendezésben mindkettőben az f-mező 14 eleme áll, a lantántól az itterbiumig, illetve az aktíniumtól a nobéliumig, és mellettük a lutécium, illetve a laurencium, amelyek a 3. csoportba, a d-mező elejére tartoznak. Hogy ezeket az alhéjakat színképekből és ionizációs energiákból hogyan fedezték fel, arról a „Héjak és alhéjak: honnan tudjuk?” túra szól.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    ],
+    "go": [
+     [
+      "shells",
+      "Shells and subshells: how do we know?",
+      "Héjak és alhéjak: honnan tudjuk?"
+     ]
     ]
    },
    {
@@ -2141,6 +2209,13 @@ window.TOURS=[
     "hu": "Honnan tudjuk, hogy minden sor valóban új héj? Az első ionizációs energiából, amelyet a „Héjak és alhéjak: honnan tudjuk?” túrában ismertél meg. Minél erősebben tartja az atom a legkülső elektronját, annál nagyobb: bal oldalon, az alkálifémeknél kicsi, jobbra fent, a nemesgázoknál nagy.[1] A hélium ragaszkodik a legjobban.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    ],
+    "go": [
+     [
+      "shells",
+      "Shells and subshells: how do we know?",
+      "Héjak és alhéjak: honnan tudjuk?"
+     ]
     ]
    },
    {
@@ -2257,6 +2332,13 @@ window.TOURS=[
     "hu": "A méretről az is árulkodik, mekkora helyet foglal el egy mól atom a szilárd anyagban: ez az atomtérfogat. Lothar Meyer 1870-ben úgy számolta ki, hogy az atomtömeget elosztotta a sűrűséggel,[1] ahogy a mólról szóló túrában láttad, és az atomtömeg függvényében ábrázolta; itt a vízszintes tengelyen a rendszám van. Hullámzik, minden csúcson egy alkálifémmel: az ismétlődés egy pillantással látszik.",
     "src": [
      "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
+    ],
+    "go": [
+     [
+      "mole",
+      "tour on the mole",
+      "mólról szóló túrában"
+     ]
     ]
    },
    {
@@ -2818,6 +2900,13 @@ window.TOURS=[
     "hu": "Végig kell mennie egy reakciónak? Sokszor nem megy végig. Zárt kemencéből a szén-dioxid nem tud elszökni, és egy része újra egyesül az égetett mésszel: CaCO₃ ⇌ CaO + CO₂. Egy idő után a két irány egyforma gyors lesz. Úgy tűnik, már semmi sem történik, pedig mindkettő zajlik. Ez az egyensúly.[1] Nyitott kemencéből a gáz elszáll, és az összes kőből mész lesz. Ugyanez áll az ammóniára: N₂ + 3 H₂ ⇌ 2 NH₃. A meleg visszafelé hajtja, hidegben viszont túlságosan lassú. A gyárak ezért középutat választanak, katalizátorral és nagy nyomással, és folyamatosan elvezetik a keletkező ammóniát. Innen a „Gyors és lassú elemek: reakciósebesség és egyensúly” túra folytatja.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
+    ],
+    "go": [
+     [
+      "rates",
+      "Fast and slow elements: rates and equilibrium",
+      "Gyors és lassú elemek: reakciósebesség és egyensúly"
+     ]
     ]
    },
    {
@@ -4845,6 +4934,13 @@ window.TOURS=[
     "hu": "Nézd meg az ionokat vízben. Sokuk színes: a Cu²⁺ kék, a Ni²⁺ zöld, a Co²⁺ rózsaszín. A Na⁺, a Mg²⁺ és az Al³⁺ színtelen. A színes ionokban a 3d alhéj csak részben van betöltve; a fény kicsit magasabb szintre emelhet egy 3d elektront, és az elnyelt szín hiányzik az áthaladó fényből.[1] Most nézd a sor két végét. A Sc³⁺-nak egyetlen 3d elektronja sincs, a Zn²⁺-nak mind a tíz megvan: az egyikben nincs mit felemelni, a másikban nincs szabad hely. Mindkettő színtelen. (A permanganát mélylila színe másképp keletkezik.) A részleteket a haladó szintű túra mondja el ezeknek az ionoknak a színéről.",
     "src": [
      "https://www.chemguide.co.uk/inorganic/transition/features.html"
+    ],
+    "go": [
+     [
+      "ioncolours",
+      "advanced tour on the colours of these ions",
+      "haladó szintű túra"
+     ]
     ]
    },
    {
@@ -4944,6 +5040,13 @@ window.TOURS=[
     "src": [
      "https://www.webexhibits.org/causesofcolor/9.html",
      "https://winter.group.shef.ac.uk/webelements/osmium/"
+    ],
+    "go": [
+     [
+      "relativity",
+      "tour on heavy atoms",
+      "nehéz atomokról szóló túrában"
+     ]
     ]
    },
    {
@@ -4961,6 +5064,13 @@ window.TOURS=[
     "hu": "−196 °C-ra, a folyékony nitrogén hőmérsékletére hűtve a legtöbb gáz folyadékká vagy szilárd anyaggá válik. A folyékony nitrogén olyan átlátszó, mint a víz, a folyékony oxigén viszont halványkék: a folyadékban egymásnak ütköző O₂-molekulapárok együtt nyelnek el valamennyi sárga és vörös fényt, és mi a megmaradó kéket látjuk.[1] A fluor élénksárga folyadék. A megfagyott radon saját sugárzásától világít; hogy miért, arról a haladó szintű „Fény hőből és sugárzásból” túra szól.",
     "src": [
      "https://thesis.caltech.edu/9567/"
+    ],
+    "go": [
+     [
+      "light",
+      "Light from heat and radiation",
+      "Fény hőből és sugárzásból"
+     ]
     ]
    },
    {
@@ -4997,7 +5107,14 @@ window.TOURS=[
     "src": [
      "https://chemguide.co.uk/inorganic/complexions/colour.html"
     ],
-    "fig": "cuband"
+    "fig": "cuband",
+    "go": [
+     [
+      "ioncolours",
+      "Colours of transition-metal ions",
+      "Az átmenetifémek ionjainak színe"
+     ]
+    ]
    },
    {
     "h": "#iron&view=aq&level=core",
@@ -5227,7 +5344,14 @@ window.TOURS=[
      "https://chemed.chem.purdue.edu/genchem/history/mendeleeff.html",
      "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s11-01-the-history-of-the-periodic-ta.html"
     ],
-    "fig": "ekasil"
+    "fig": "ekasil",
+    "go": [
+     [
+      "sizes",
+      "Atoms large and small",
+      "Nagy és kicsi atomok"
+     ]
+    ]
    },
    {
     "h": "#argon&view=year&year=1898&level=core",
@@ -5360,6 +5484,13 @@ window.TOURS=[
      "https://web.chemteam.info/Chem-History/Stoner-1924/Stoner-ElectronDist-1924.html",
      "https://blog.oup.com/?p=118192",
      "https://homepages.uc.edu/~jensenwb/reprints/137.%20s,%20p,%20d,%20f.pdf"
+    ],
+    "go": [
+     [
+      "orbitals",
+      "Orbitals: the quantum atom",
+      "Atompályák: a kvantumos atom"
+     ]
     ]
    }
   ],
@@ -5506,7 +5637,14 @@ window.TOURS=[
      "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
      "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
     ],
-    "side": 1
+    "side": 1,
+    "go": [
+     [
+      "shells",
+      "core level",
+      "középszinten"
+     ]
+    ]
    },
    {
     "h": "#carbon&view=spin&level=higher",
@@ -5803,6 +5941,13 @@ window.TOURS=[
     "fig": "fstates",
     "src": [
      "https://sites.chemistry.unt.edu/~jimm/REDISCOVERY%207-09-2018/Hexagon%20Articles/rare%20earths%20II.pdf"
+    ],
+    "go": [
+     [
+      "halffull",
+      "tour on such subshells",
+      "ilyen alhéjakról szóló túrában"
+     ]
     ]
    },
    {
@@ -6472,6 +6617,13 @@ window.TOURS=[
     "src": [
      "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/03%3A_Covalent_Bonding_Models_and_Molecular_Orbital_Theory/3.04%3A_Molecular_Orbital_Theory/3.4.08%3A_Molecular_Orbitals_of_Heteronuclear_Diatomic_Molecules",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_(LibreTexts)/13%3A_Organometallic_Chemistry/13.04%3A_Survey_of_Organometallic_Ligands/13.4.01%3A_Carbon_Monoxide_(Carbonyl_Complexes)"
+    ],
+    "go": [
+     [
+      "complexes",
+      "expert tour on complexes",
+      "Komplexek"
+     ]
     ]
    },
    {
@@ -6488,6 +6640,13 @@ window.TOURS=[
     "hu": "Mi van, ha nem két atom találkozik, hanem egy kristálynyi? Két pályából két szint lesz, százból száz, egy darab fémben pedig olyan sűrűn vannak, hogy sávvá olvadnak össze. A sávok az egész kristály molekulapályái:[1] ezekre épül a vezetőkről szóló túra. Rosszak akkor Lewis vonalkái? Nem. A legtöbb molekulánál másodpercek alatt megadják a kötések helyes számát. A molekulapálya finomabb modell azokra az esetekre, ahol a vonalkák csődöt mondanak: mágnesség, szín, 2½-es kötésrend. Egy modell nem igaz vagy hamis, hanem egy adott kérdéshez elég jó, vagy nem az.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ],
+    "go": [
+     [
+      "conductors",
+      "tour on conductors",
+      "vezetőkről szóló túra"
+     ]
     ]
    }
   ],
@@ -6710,6 +6869,13 @@ window.TOURS=[
      "https://openstax.org/books/college-physics-2e/pages/22-2-ferromagnets-and-electromagnets",
      "https://technav.ieee.org/topic/austenite/",
      "https://www.scientificamerican.com/article/why-dont-magnets-work-on/"
+    ],
+    "go": [
+     [
+      "crystals",
+      "tour on crystals",
+      "kristályokról szóló túrában"
+     ]
     ]
    },
    {
@@ -6736,6 +6902,13 @@ window.TOURS=[
     "hu": "A molekulák is számítanak. Az oxigénmolekulának, az O₂-nek két párosítatlan elektronja van, ezért paramágneses: a folyékony oxigén láthatóan megtapad egy erős mágnes pólusai között.[1] Az O=O Lewis-képletben minden elektron párban áll, itt tehát ez az egyszerű kép csődöt mond; az egész molekula pályái adnak magyarázatot, ahogy a „Molekulapályák: az egész molekula elektronjai” túra megmutatja. A nitrogénmolekulában minden elektron párban van, ezért diamágneses.[1]",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    ],
+    "go": [
+     [
+      "mos",
+      "Molecular orbitals: electrons of the whole molecule",
+      "Molekulapályák: az egész molekula elektronjai"
+     ]
     ]
    },
    {
@@ -7063,7 +7236,14 @@ window.TOURS=[
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
     ],
-    "fig": "dsplit"
+    "fig": "dsplit",
+    "go": [
+     [
+      "colours",
+      "At the core level",
+      "Középszinten"
+     ]
+    ]
    },
    {
     "h": "#cobalt&view=aq&level=higher",
@@ -7073,7 +7253,14 @@ window.TOURS=[
      "https://edu.rsc.org/experiments/the-equilibrium-between-two-coloured-cobalt-species/1.article",
      "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
     ],
-    "fig": "dsplit2"
+    "fig": "dsplit2",
+    "go": [
+     [
+      "whycolour",
+      "Why ions are coloured",
+      "Mitől színes egy ion?"
+     ]
+    ]
    },
    {
     "h": "#manganese&view=aq&level=higher",
@@ -7279,7 +7466,14 @@ window.TOURS=[
     "h": "#uranium&view=nuc&level=higher",
     "en": "The chart of nuclides is a map of the nuclei: neutrons run across, protons up, and each square is one kind of nucleus from the data set used here. The black squares (white in dark mode) are stable. A decay is a step on this map: α goes two down and two to the left, β⁻ one up and one to the left. Follow uranium-238 this way, and you zigzag down to lead-206. The expert tour “The periodic table of the nucleus” explains why the stable nuclei lie where they do.",
     "hu": "A nuklidtérkép az atommagok térképe: vízszintesen a neutronok, függőlegesen a protonok száma nő, és minden négyzet egy-egy fajta atommag az itt használt adatsorból. A fekete négyzetek (sötét módban fehérek) stabilak. Egy bomlás egy lépés ezen a térképen: az alfa-bomlás kettőt lefelé és kettőt balra, a béta-mínusz egyet felfelé és egyet balra. Kövesd így az urán-238-at, és cikcakkban az ólom-206-hoz jutsz. Hogy a stabil magok miért ott vannak, ahol, azt a profi szintű „Az atommag periódusos rendszere” túra magyarázza meg.",
-    "fig": "uchain"
+    "fig": "uchain",
+    "go": [
+     [
+      "nucleus",
+      "The periodic table of the nucleus",
+      "Az atommag periódusos rendszere"
+     ]
+    ]
    },
    {
     "h": "#radon&view=iso&level=higher&isotope=222",
@@ -7860,6 +8054,13 @@ window.TOURS=[
     "src": [
      "https://hyperphysics.gsu.edu/hbase/Chemical/eleaff.html",
      "https://arxiv.org/pdf/2107.02164"
+    ],
+    "go": [
+     [
+      "jumps",
+      "advanced tour on ionisation jumps",
+      "ionizációs ugrásokról szóló haladó szintű túrában"
+     ]
     ]
    },
    {
