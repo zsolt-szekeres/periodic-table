@@ -566,8 +566,8 @@ window.TOURS=[
    },
    {
     "h": "#magnesium&view=mass",
-    "en": "So the powder is heavier because the oxygen is in it too.[1] This view shows how heavy the atoms are: magnesium about 24, oxygen about 16. MgO has one oxygen atom for each magnesium atom, so 2.4 grams of magnesium bind 1.6 grams of oxygen. Together 4.0 grams, the powder. In the riddle only the metal was weighed first, not the oxygen.",
-    "hu": "A por tehát azért nehezebb, mert az oxigén is benne van.[1] Ez a nézet az atomok tömegét mutatja: a magnézium kb. 24, az oxigén kb. 16. A MgO-ban minden magnéziumatomra egy oxigénatom jut, ezért 2,4 gramm magnézium 1,6 gramm oxigént köt meg. Együtt 4,0 gramm: ennyi a por. A rejtvényben égés előtt csak a fémet mérték meg, az oxigént nem.",
+    "en": "So the powder is heavier because the oxygen is in it too.[1] This view shows how heavy the atoms are: magnesium about 24, oxygen about 16. MgO has one oxygen atom for each magnesium atom, so 2.4 grams of magnesium bind 1.6 grams of oxygen. Together 4.0 grams, the powder. Before burning, only the metal was on the scales, not the oxygen.",
+    "hu": "A por tehát azért nehezebb, mert az oxigén is benne van.[1] Ez a nézet az atomok tömegét mutatja: a magnézium kb. 24, az oxigén kb. 16. A MgO-ban minden magnéziumatomra egy oxigénatom jut, ezért 2,4 gramm magnézium 1,6 gramm oxigént köt meg. Együtt 4,0 gramm: ennyi a por. Égés előtt csak a fém volt a mérlegen, az oxigén nem.",
     "src": [
      "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier"
     ]
