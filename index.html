@@ -419,7 +419,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=e5fb3d6e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=14b52aad"></script>
+<script src="hu.js?v=27ecb2d4"></script>
 <script src="about.js?v=2b3b520d"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
@@ -441,15 +441,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="toursearch.js?v=080cbf94"></script>
-<script src="tourmap.js?v=ebf395a9"></script>
-<script src="tours.js?v=b2a4f470"></script>
+<script src="toursearch.js?v=02a06cb4"></script>
+<script src="tourmap.js?v=39eac0ee"></script>
+<script src="tours.js?v=a4f0cf2e"></script>
 <script src="tourfigs.js?v=5db4d79d"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=a110b1f6"></script>
 <script src="reactions.js?v=e97a6c23"></script>
-<script src="phases.js?v=865a72f6"></script>
+<script src="phases.js?v=e8585b6a"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -702,7 +702,7 @@ const LENS={blk:'a',lewis:'a',spin:'a',rad:'a',ion:'a',vdw:'a',en:'a',ie:'a',ea:
 const LENST={a:'A property of a single atom',b:'A property of the element as a substance, made of very many atoms',n:'A property of the atomic nucleus',r:'A property of a reaction, not of the element alone'};
 const lens=()=>mode==='redox'&&level>1?'r':LENS[mode],lensLine=()=>!lens()?'':`<p class="lens lens-${lens()}">${tr(LENST[lens()])}</p>`;
 // the tour that fits the view best at each of the four levels (ids of tours.js); null: none does
-const TOURV={cat:'metals shape shape wrong',story:'origin origin origin origin',scat:'- shape shape shape',look:'ident colours light light',state:'states states forces forces',mp:'states period3 outliers outliers',bp:'states nobles forces forces',dens:'ident forms outliers uncertain',mohs:'ident ident ident ident',mag:'ident dmetals magnets magnets',cond:'metals metals conductors conductors',tc:'- nobles outliers uncertain',mass:'atom mole isotopes uncertain',
+const TOURV={cat:'metals shape shape wrong',story:'origin origin origin origin',scat:'- shape shape shape',look:'ident colours light light',state:'states states forces phases',mp:'states period3 outliers outliers',bp:'states nobles forces forces',dens:'ident forms outliers uncertain',mohs:'ident ident ident ident',mag:'ident dmetals magnets magnets',cond:'metals metals conductors conductors',tc:'- nobles outliers uncertain',mass:'atom mole isotopes uncertain',
   en:'join bonds electroneg electroneg',rad:'- sizes radii radii',met:'- - radii radii',ion:'- ions ions ions',vdw:'- - forces forces',vol:'- mole xray xray',blk:'- shape spdf orbitals',ie:'- shells jumps jumps',spin:'- - halffull halffull',ea:'- - jumps inout',exc:'- - - spectra',rel:'- - - relativity',eta:'- - - inout',pol:'- - - inout',lewis:'- octet octet octet',bond:'- bonds mos mos',ltype:'- bonds crystals crystals',lat:'- - crystals crystals',
   rx:'activity whyreact whyreact whyreact',make:'activity electrolysis electrolysis electrolysis',flame:'ident colours light spectra',haz:'ident ident ident ident',ox:'- oxstates oxstates oxstates',oxa:'- acids acids acids',redox:'activity redox potential potential',aq:'- colours ioncolours whycolour',iso:'- isotopes chains nucleus',hl:'- isotopes isotopes isotopes',nuc:'- - chains nucleus',crust:'body body body body',life:'body body body complexes',org:'origin origin origin origin',year:'disc tablehist tablehist wrong'};
 const tourOf=()=>{const id=(TOURV[mode]||'').split(' ')[level-1];return id&&id!=='-'?(window.TOURS||[]).findIndex(t=>t.id===id):-1};
@@ -2280,6 +2280,8 @@ function tourGo(i,s){
 // steps aside to the first corner where it covers neither the tile nor the panel section the step talks about
 function tourFocus(sec){
   const c=$('tour');if(!tour||c.hidden)return;
+  // on a phone a step on a phase diagram shows the diagram above the card, not the table
+  if(sec==='phx'&&!tourPos&&matchMedia('(max-width:700px)').matches){const n=secOf(sec);if(n){n.scrollIntoView({block:'start'});return tourPlace()}}
   const t=document.querySelector('#pt .tile.sel');if(t&&t.getClientRects().length&&!/^(scat|bond)$/.test(mode))t.scrollIntoView({block:'nearest',inline:'nearest'});
   if(!tourPos)return tourPlace();
   const vis=r=>r&&r.width&&r.bottom>0&&r.top<innerHeight,R=[];

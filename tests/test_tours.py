@@ -291,7 +291,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 19, 8]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 19, 9]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -522,7 +522,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 490
+    assert seen == 499
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 

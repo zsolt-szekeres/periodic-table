@@ -8841,6 +8841,167 @@ window.TOURS=[
   ]
  },
  {
+  "id": "phases",
+  "lv": 4,
+  "en": "Phase diagrams: a map of temperature and pressure",
+  "hu": "Fázisdiagramok: a hőmérséklet és a nyomás térképe",
+  "pre": [
+   "Forces between molecules"
+  ],
+  "steps": [
+   {
+    "h": "#nitrogen&view=state&level=expert&dot=77:101325",
+    "en": "A phase diagram is a map: temperature to the right, pressure upwards, and every area belongs to one phase. On a line two phases are in equilibrium with each other.[1] Tables of melting and boiling points walk along one level of this map, the dotted line of 1 atm. Follow it here for nitrogen: solid up to 63.2 K, liquid up to 77.4 K, and gas beyond. The pressure scale is logarithmic, because what matters is spread over many powers of ten. Move the dot with the sliders, or tap the figure: the text below it says what nitrogen is like there.",
+    "hu": "A fázisdiagram egy térkép: jobbra a hőmérséklet, felfelé a nyomás nő, és minden terület egy-egy fázisé. A vonalakon két fázis van egyensúlyban egymással.[1] Az olvadás- és forráspontok táblázatai ennek a térképnek egyetlen szintjén járnak végig, az 1 atm pontozott vonalán. Kövesd a nitrogénnél: 63,2 K-ig szilárd, 77,4 K-ig folyékony, azon túl gáz. A nyomás skálája logaritmikus, mert az érdekes részek sok nagyságrenden oszlanak el. Mozgasd a pontot a csúszkákkal, vagy koppints az ábrára: az alatta lévő szöveg leírja, milyen ott a nitrogén.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams"
+    ]
+   },
+   {
+    "h": "#nitrogen&view=state&level=expert&dot=63.151:12520",
+    "en": "Three lines meet at the triple point: here solid, liquid and gas exist side by side.[1] Gibbs’ phase rule tells why this is a single point. For one pure substance, 3 minus the number of phases in equilibrium gives how many quantities you can still choose freely. Inside an area there are two, temperature and pressure. On a line there is one: choose the temperature, and the pressure is settled. At the triple point there is none.[2] For nitrogen it lies at 63.15 K and 12.5 kPa, about an eighth of normal pressure. Below this pressure nitrogen has no liquid: the solid sublimes, turning straight into gas.",
+    "hu": "A hármaspontban három vonal találkozik: itt a szilárd anyag, a folyadék és a gáz egymás mellett létezik.[1] Hogy ez miért egyetlen pont, azt a Gibbs-féle fázisszabály mondja meg. Egyetlen tiszta anyagnál 3-ból kivonva az egyensúlyban lévő fázisok számát megkapjuk, hány mennyiséget választhatunk még szabadon. Egy terület belsejében kettőt: a hőmérsékletet és a nyomást. Egy vonalon egyet: ha megválasztjuk a hőmérsékletet, a nyomás már adott. A hármaspontban egyet sem.[2] A nitrogéné 63,15 K-en és 12,5 kPa-on van, ez a normál nyomás nagyjából nyolcada. Ennél kisebb nyomáson a nitrogénnek nincs folyadéka: a szilárd anyag szublimál, vagyis egyenesen gázzá válik.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams",
+     "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/The_Live_Textbook_of_Physical_Chemistry_(Peverati)/12%3A_Phase_Equilibrium/12.03%3A_PT_Phase_Diagrams"
+    ]
+   },
+   {
+    "h": "#chlorine&view=state&level=expert&dot=298:900000",
+    "en": "The line between liquid and gas can be read in two ways. It gives the boiling point at each pressure; and at each temperature it gives the vapour pressure, the pressure of the gas that is in equilibrium with its liquid.[1] Chlorine is a gas in a room, but at 25 °C a pressure of about 0.77 MPa, not quite eight times the normal, makes it liquid. This is how this poisonous gas is transported: as a liquid in steel cylinders.[2] While there is any liquid left in the cylinder, the gauge shows the same pressure at the same temperature, however much has been used.",
+    "hu": "A folyadék és a gáz közötti vonalat kétféleképpen olvashatjuk. Megadja minden nyomáshoz a forráspontot, és minden hőmérséklethez a gőznyomást, vagyis a folyadékával egyensúlyban lévő gáz nyomását.[1] A klór egy szobában gáz, de 25 °C-on nagyjából 0,77 MPa, a normál nyomás nem egészen nyolcszorosa már cseppfolyósítja. Így szállítják ezt a mérgező gázt: folyadékként, acélpalackban.[2] Amíg marad folyadék a palackban, a nyomásmérő azonos hőmérsékleten ugyanannyit mutat, akármennyi fogyott már belőle.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams",
+     "https://cdc.gov/niosh/ershdb/emergencyresponsecard_29750024.html"
+    ]
+   },
+   {
+    "h": "#argon&view=state&level=expert&dot=88:50000000",
+    "en": "Why is the melting line so steep? The Clapeyron equation gives the slope of every line: dp/dT = ΔH/(T·ΔV), the heat of the change divided by the temperature and by the change of volume. Evaporation makes the volume grow enormously, so a small change of pressure already shifts the boiling point. Melting hardly changes the volume, so it takes a huge pressure to shift the melting point.[1] Argon melts at 83.8 K under 1 atm; under 100 MPa, a thousand times as much, at 107 K. Most solids are denser than their liquid, so pressure favours the solid, and the line leans to the right. Water is the well-known exception: pressure lowers its melting point.[2]",
+    "hu": "Miért ilyen meredek az olvadás vonala? Minden vonal meredekségét a Clapeyron-egyenlet adja meg: dp/dT = ΔH/(T·ΔV), azaz az átalakulás hője osztva a hőmérséklettel és a térfogat változásával. Párolgáskor a térfogat óriásira nő, ezért már kis nyomásváltozás is eltolja a forráspontot. Olvadáskor a térfogat alig változik, ezért az olvadáspont eltolásához hatalmas nyomás kell.[1] Az argon 1 atm nyomáson 83,8 K-en olvad, ennek ezerszeresén, 100 MPa-on 107 K-en. A legtöbb szilárd anyag sűrűbb a folyadékánál, ezért a nyomás a szilárd fázisnak kedvez, és a vonal jobbra dől. Az ismert kivétel a víz: olvadáspontját a nyomás csökkenti.[2]",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/The_Live_Textbook_of_Physical_Chemistry_(Peverati)/12%3A_Phase_Equilibrium/12.03%3A_PT_Phase_Diagrams",
+     "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams"
+    ]
+   },
+   {
+    "h": "#xenon&view=state&level=expert&dot=289.733:5841900",
+    "en": "The line between liquid and gas ends at the critical point. Towards it the liquid gets thinner and the vapour denser, until the boundary between them disappears; beyond it lies the supercritical fluid. Above the critical temperature no pressure can liquefy a gas.[1] For xenon this is 289.7 K, just 16.6 °C: under pressure xenon is liquid in a cool cellar but not in a warm room. Nitrogen’s is 126 K, so a nitrogen cylinder at room temperature never holds liquid. There is also a way round the point: if you first warm, then compress and then cool, gas becomes liquid without ever crossing a line.",
+    "hu": "A folyadék és a gáz közötti vonal a kritikus pontban véget ér. Felé haladva a folyadék egyre ritkább, a gőz egyre sűrűbb, míg a határ el nem tűnik közöttük; azon túl a szuperkritikus fluidum következik. A kritikus hőmérséklet fölött egy gázt semekkora nyomás nem cseppfolyósít.[1] A xenonnál ez 289,7 K, mindössze 16,6 °C: nyomás alatt a xenon egy hűvös pincében folyékony, egy meleg szobában nem. A nitrogéné 126 K, ezért egy szobahőmérsékletű nitrogénpalackban sosincs folyadék. A pontot meg is lehet kerülni: ha a gázt előbb melegítjük, aztán összenyomjuk, végül lehűtjük, úgy lesz belőle folyadék, hogy közben egyetlen vonalat sem lépünk át.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams"
+    ]
+   },
+   {
+    "h": "#carbon&view=state&level=expert&dot=1600:6000000000",
+    "en": "Two solid forms can have a line between them too. At 1600 K diamond is the stable form of carbon above about 5.3 GPa, some 52,000 times normal pressure.[1] Go down to 1 atm, and a diamond lies in the area of graphite. It does not change, because the rearrangement of its bonds is immeasurably slow at room temperature: diamond is metastable. A phase diagram says which form is stable, never how fast the change goes. In the making of diamonds molten iron, cobalt or nickel helps: it dissolves the carbon and lets it crystallise as diamond at 5–6 GPa and at least 1300 °C.[2]",
+    "hu": "Két szilárd módosulat között is húzódhat vonal. 1600 K-en nagyjából 5,3 GPa fölött, a normál nyomás mintegy 52 000-szeresén a gyémánt a szén stabil formája.[1] Menj le 1 atm-re, és a gyémánt a grafit területére kerül. Mégsem alakul át, mert szobahőmérsékleten a kötései mérhetetlenül lassan rendeződnek át: a gyémánt metastabil. A fázisdiagram azt mondja meg, melyik forma stabil, azt sosem, hogy milyen gyors az átalakulás. A gyémántgyártásban olvadt vas, kobalt vagy nikkel segít: feloldja a szenet, amely 5–6 GPa-on és legalább 1300 °C-on gyémántként kristályosodik ki belőle.[2]",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://doi.org/10.1029/JB081i014p02467",
+     "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10556211"
+    ]
+   },
+   {
+    "h": "#helium&view=state&level=expert&dot=1.8:101325",
+    "en": "In the coldest corner of the map we expect a solid. Helium is different. Its atoms hardly attract one another, and being light they keep moving even close to absolute zero, as quantum mechanics demands. So at normal pressure it stays liquid however cold it is; the solid needs more than 25 bar.[1,2] Instead it has two liquids. On cooling through the λ line, at about 2.17 K, it becomes superfluid helium II, which flows through the finest channels as if it had no viscosity.[3] No point of this map belongs to solid, liquid and gas together. Below the diagram you can read more about it.",
+    "hu": "A térkép leghidegebb sarkában szilárd anyagot várnánk. A hélium más. Atomjai alig vonzzák egymást, és mivel könnyűek, a kvantummechanika szerint az abszolút nulla közelében is mozgásban maradnak. Ezért normál nyomáson akármilyen hidegben folyékony marad; a szilárd héliumhoz több mint 25 bar kell.[1,2] Van viszont két folyadéka. A λ-vonalon áthűtve, nagyjából 2,17 K-en szuperfolyékony hélium II lesz belőle, amely a legszűkebb csatornákon is úgy folyik át, mintha nem volna viszkozitása.[3] Ezen a térképen nincs olyan pont, amely egyszerre a szilárd anyagé, a folyadéké és a gázé. Az ábra alatt többet is olvashatsz róla.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://arxiv.org/pdf/1605.09580",
+     "https://uebungen.physik.uni-heidelberg.de/c/image/d/vorlesung/20221/1528/material/LT2022_01.pdf",
+     "https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I:_Classical_Mechanics/52:_Fluid_Dynamics/52.11:_Superfluids"
+    ]
+   },
+   {
+    "h": "#tungsten&view=state&level=expert&dot=2500:101325",
+    "en": "Metals evaporate too, even as solids. At 2500 K tungsten is solid and its vapour pressure is only about 8 µPa. Yet in a light bulb atoms keep leaving the hot filament and slowly blacken the glass; a filling of argon or nitrogen holds them back.[1] The vapour pressure of zinc is already about 11 Pa at 400 °C, more than a million times as much, though tungsten was some 1800 degrees hotter. Zinc, cadmium and magnesium therefore count among the metals with a high vapour pressure, which matters in vacuum equipment.[2] On our figures a solid line follows equations fitted to measurements; a dashed one is interpolated up to the boiling point.",
+    "hu": "A fémek is párolognak, még szilárdan is. A volfrám 2500 K-en szilárd, és a gőznyomása csak nagyjából 8 µPa. Egy izzólámpában mégis folyton távoznak atomok a forró izzószálról, és lassan megfeketítik az üveget; az argon- vagy nitrogéntöltés ezt fékezi.[1] A cink gőznyomása már 400 °C-on 11 Pa körül van, több mint egymilliószor ekkora, pedig a volfrám nagyjából 1800 fokkal forróbb volt. A cink, a kadmium és a magnézium ezért a nagy gőznyomású fémek közé számít, ami vákuumberendezésekben fontos.[2] Az ábráinkon a folytonos vonal mérésekre illesztett egyenletet követ, a szaggatottat a forráspontig interpoláltuk.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5432408",
+     "https://www.cnfusers.cornell.edu/samples/high_vapor"
+    ]
+   },
+   {
+    "h": "#iron&view=state&level=expert&dot=3300:500000",
+    "en": "The dot is in a striped area now: our curves do not reach there, and we do not guess. The map of iron ends at 10 atm here, although much happens beyond. At normal pressure iron melts at 1811 K; at 328 GPa, the pressure at the edge of the Earth’s inner core, only at about 6400 K according to calculations.[1] That is why the inner core can be solid while the outer core, under less pressure, is liquid.[2] Our map does not separate the crystal forms of solid iron either. A phase diagram is only as good as the measurements behind it.",
+    "hu": "A pont most csíkos területen áll: a görbéink nem érnek el odáig, és nem találgatunk. A vas térképe itt 10 atm-nél véget ér, pedig azon túl is sok minden történik. Normál nyomáson a vas 1811 K-en olvad; 328 GPa-on, a Föld belső magjának határán uralkodó nyomáson a számítások szerint csak 6400 K körül.[1] Ezért lehet szilárd a belső mag, miközben a kisebb nyomású külső mag folyékony.[2] A térképünk a szilárd vas kristályformáit sem választja szét. Egy fázisdiagram csak annyira jó, amennyire a mögötte álló mérések.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://arxiv.org/pdf/0902.1831",
+     "https://physics.aps.org/articles/pdf/10.1103/Physics.17.s139"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "A vessel of liquid nitrogen is connected to a vacuum pump. The nitrogen boils and gets colder. What happens when the pressure falls to 12.5 kPa?",
+     "hu": "Folyékony nitrogént tartalmazó edényt vákuumszivattyúra kötünk. A nitrogén forr, és egyre hidegebb lesz. Mi történik, amikor a nyomás 12,5 kPa-ra csökken?"
+    },
+    "a": {
+     "en": "It reaches the triple point at 63.15 K and begins to freeze while it is still boiling.",
+     "hu": "Eléri a 63,15 K-es hármaspontot, és forrás közben elkezd megfagyni."
+    }
+   },
+   {
+    "q": {
+     "en": "Why can a chlorine cylinder hold liquid at room temperature, while a nitrogen cylinder cannot?",
+     "hu": "Miért lehet szobahőmérsékleten folyadék egy klórpalackban, egy nitrogénpalackban pedig miért nem?"
+    },
+    "a": {
+     "en": "The critical temperature of chlorine, 417 K, is above room temperature; that of nitrogen, 126 K, is far below it.",
+     "hu": "A klór kritikus hőmérséklete, 417 K, a szobahőmérséklet fölött van, a nitrogéné, 126 K, messze alatta."
+    }
+   },
+   {
+    "q": {
+     "en": "How many phases of one pure element can be in equilibrium at the same time at most?",
+     "hu": "Egyetlen tiszta elemnek legfeljebb hány fázisa lehet egyszerre egyensúlyban?"
+    },
+    "a": {
+     "en": "Three. With a fourth, the phase rule would give a negative number of free choices.",
+     "hu": "Három. Negyedik fázisnál a fázisszabály már negatív számú szabad választást adna."
+    }
+   },
+   {
+    "q": {
+     "en": "By the phase diagram graphite is the stable form of carbon at 1 atm. Why do diamonds last?",
+     "hu": "A fázisdiagram szerint 1 atm nyomáson a grafit a szén stabil formája. Miért maradnak meg mégis a gyémántok?"
+    },
+    "a": {
+     "en": "Because the change is immeasurably slow at room temperature. The diagram tells what is stable, not how fast it forms.",
+     "hu": "Mert az átalakulás szobahőmérsékleten mérhetetlenül lassú. A diagram azt mondja meg, mi stabil, nem azt, hogy milyen gyorsan alakul ki."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does helium not freeze at normal pressure?",
+     "hu": "Miért nem fagy meg a hélium normál nyomáson?"
+    },
+    "a": {
+     "en": "Its atoms attract each other very weakly and, being light, keep moving even close to absolute zero. Only more than 25 bar makes them settle into a solid.",
+     "hu": "Atomjai nagyon gyengén vonzzák egymást, és mivel könnyűek, az abszolút nulla közelében is mozgásban maradnak. Csak 25 barnál nagyobb nyomáson állnak össze szilárd anyaggá."
+    }
+   }
+  ]
+ },
+ {
   "id": "uncertain",
   "lv": 4,
   "en": "How sure are we? Uncertainty in the data",

@@ -181,6 +181,8 @@ window.HU_UI={
 'solid':'szilárd','liquid':'folyékony','gas':'gáz','unknown':'ismeretlen','unseen':'nem látott',
 'State of matter at {0}':'Halmazállapot: {0}','How each element looks at {0}':'Az elemek megjelenése: {0}',
 'Hide text':'Szöveg elrejtése',
+"Solid, liquid and gas exist together here.":"Itt a szilárd anyag, a folyadék és a gáz egyszerre van jelen.",
+"The boundary between liquid and gas ends here.":"Itt ér véget a folyadék és a gáz közötti határ.",
 "The pressure can change too: the panel shows a phase diagram for most elements, among them iron, nitrogen and helium.":"A nyomás is változhat: a panel a legtöbb elemnél fázisdiagramot is mutat, például a vasnál, a nitrogénnél és a héliumnál.",
 "We have no phase diagram for this element yet. {0} elements have one: most metals, and H, He, C, N, O, F, Ne, Cl, Ar, Kr and Xe.":"Ehhez az elemhez még nincs fázisdiagramunk. {0} elemnek van: a legtöbb fémnek, továbbá ezeknek: H, He, C, N, O, F, Ne, Cl, Ar, Kr és Xe.",
 "Vapour pressure at this temperature: about {0}, interpolated.":"Gőznyomása ezen a hőmérsékleten: körülbelül {0}, interpolált érték.",
