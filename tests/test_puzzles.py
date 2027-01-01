@@ -464,3 +464,20 @@ def test_the_answers_give_the_reasoning(open_page):
         assert 'undefined' not in ' '.join(w['clues']) + w['why'] and 'group' in w['why']
     s = page.evaluate("PZ_.set()")
     assert s['why'].count('(') >= 4
+
+
+def test_mystery_element_shows_every_clue_once_answered(open_page):
+    """From the core level some elements have four clues; none may vanish with the answer."""
+    page = open_page('#view=cat&level=core')
+    page.click('#pzB')
+    pick_kind(page, 'who')
+    seen = set()
+    for _ in range(12):
+        while page.locator('#pzC').count():
+            page.click('#pzC')
+        before = page.locator('#pz .pzc li').all_inner_texts()
+        page.click('#pzS')
+        assert page.locator('#pz .pzc li').all_inner_texts() == before
+        seen.add(len(before))
+        page.click('#pzN')
+    assert 4 in seen
