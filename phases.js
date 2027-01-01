@@ -1,4 +1,4 @@
-// Phase diagrams (temperature and pressure) of 76 elements, in the panel of the State view at the Expert level.
+// Phase diagrams (temperature and pressure) of 76 elements, in the panel of the State view: eleven from the Advanced level (EASY), all at the Expert level.
 // Used by index.html: const PHD=window.PHASES({...helpers}). Collected by GPT Astra (Codex), version 0.2, checked and completed here.
 // Curves are lists of [T in K, p in Pa], thinned so that straight lines in T and log p stay within about half a per cent.
 // lv: liquid and gas, sl: solid and liquid, sv: solid and gas, la: the two liquids of helium, ss: graphite and diamond
@@ -206,5 +206,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-phw],[da
 // a click on the figure, or a drag with the mouse; on a touch screen a drag scrolls the page as usual
 const point=ev=>{const s=ev.target.closest&&ev.target.closest('#phs');if(!s||!cur)return;const r=s.getBoundingClientRect(),u=(ev.clientX-r.left)*W/r.width,v=(ev.clientY-r.top)*HT/r.height;if(u<X0-4||u>X1+4||v<Y0-4||v>Y1+4)return;const[a,b,c,d]=win();cur.T=a+(b-a)*(u-X0)/(X1-X0);cur.p=10**(c+(d-c)*(Y1-v)/(Y1-Y0));move()};
 document.addEventListener('click',point);document.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'&&ev.buttons&1)point(ev)});
-return{has:e=>!!(D[e.s]||PHASEM[e.s]),fig,at:(...a)=>(build(),at(...a)),tAt,get D(){build();return D},hash:e=>cur&&e&&cur.s===e.s&&(Math.abs(cur.T-D[e.s].d[0])>1e-6||Math.abs(cur.p-D[e.s].d[1])>1)?['dot='+(+cur.T.toPrecision(5))+':'+(+cur.p.toPrecision(5))]:[],
+const EASY=new Set('H C N O F Ne Cl Ar Kr Xe Hg'.split(' ')); // one liquid, no crystal forms told apart
+return{has:e=>!!(D[e.s]||PHASEM[e.s]),easy:e=>EASY.has(e.s),fig,at:(...a)=>(build(),at(...a)),tAt,get D(){build();return D},hash:e=>cur&&e&&cur.s===e.s&&(Math.abs(cur.T-D[e.s].d[0])>1e-6||Math.abs(cur.p-D[e.s].d[1])>1)?['dot='+(+cur.T.toPrecision(5))+':'+(+cur.p.toPrecision(5))]:[],
   from:P=>{const m=/^([\d.]+):([\d.e+-]+)$/.exec(decodeURIComponent(P.dot||''));want=m&&+m[1]>0&&+m[2]>0?[+m[1],+m[2]]:null},reset:()=>{cur=null;want=null}}};

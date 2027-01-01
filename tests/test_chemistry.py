@@ -410,3 +410,19 @@ def test_oxide_and_hazard_notes(open_page):
     assert 'solid silver too' in info('#silver&view=haz&level=core')
     assert 'toxic if swallowed (H301)' in info('#barium&view=haz&level=core')
     assert not open_page('#magnesium&view=spin&level=higher').query_selector('.qpr')
+
+
+def test_ions_beyond_krypton(open_page):
+    """Only the usual ions, in one step, so that no irregular configuration in between is shown."""
+    page = open_page('#barium&view=spin&level=higher')
+    assert page.inner_text('#qim') == '− 2 e⁻' and page.is_disabled('#qip')
+    page.click('#qim')
+    assert 'Ba²⁺' in page.inner_text('.qi') and '54 electrons' in page.inner_text('.qi') and page.is_disabled('#qim')
+    assert 'I⁻' in page.inner_text('#info') and page.locator('.tile.isoe').count() >= 4
+    page = open_page('#silver&view=spin&level=core&charge=1')
+    label = page.locator('.qb').first.get_attribute('aria-label')
+    assert '4d: 10' in label and '5s: 0' in label
+    assert 'Ag²⁺' not in open_page('#silver&view=spin&level=higher&charge=2').inner_text('.qi')
+    label = open_page('#iodine&view=spin&level=core&charge=-1').locator('.qb').first.get_attribute('aria-label')
+    assert '5p: 6' in label
+    assert 'up to krypton' in open_page('#gold&view=spin&level=higher').inner_text('#info')

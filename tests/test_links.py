@@ -48,17 +48,69 @@ def test_a_fresh_page_starts_at_the_categories(open_page):
     assert open_page().evaluate(HOME)
 
 
-@pytest.mark.parametrize('how', ['title', 'reload'])
-def test_title_and_reload_bring_back_the_start(open_page, how):
+def test_the_title_brings_back_the_start_and_a_reload_keeps_the_view(open_page):
     page = open_page('#sulfur&view=haz&only=c&level=advanced')
     assert not page.evaluate(HOME)
     page.mouse.click(3, 3)
     page.click('.tile[data-z="8"]')
     page.wait_for_timeout(400)
-    page.click('#home') if how == 'title' else page.reload()
+    page.reload()
+    page.wait_for_function('window.TEST')
+    assert page.evaluate("[document.querySelector('#modes [data-m][aria-pressed=true]').dataset.m,document.querySelector('.tile.sel').dataset.z,document.querySelector('#level [aria-pressed=true]').dataset.lv]") == ['haz', '8', '4']
+    page.click('#home')
     page.wait_for_timeout(400)
     assert page.evaluate(HOME)
     assert page.evaluate("document.querySelector('#level [aria-pressed=true]').dataset.lv") == '1'
+
+
+COPIED = """async b=>{let u;Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{u=t}},configurable:true});document.querySelector(b).click();await new Promise(r=>setTimeout(r,50));return u}"""
+
+
+def test_a_link_opens_a_tour_at_its_step(open_page):
+    page = open_page('#tour=redox')
+    assert page.inner_text('#tourH') == page.evaluate("TOURS.find(t=>t.id==='redox').en") and 'Step 1 of' in page.inner_text('#tour')
+    page.click('#tourN')
+    page.wait_for_function("location.hash.endsWith('&tour=redox&step=2')")
+    link = page.evaluate(COPIED, '#tourC')
+    assert link.endswith('&tour=redox&step=2')
+    page.click('#tourN')
+    page.wait_for_function("location.hash.endsWith('step=3')")
+    shown = page.inner_text('#tour')
+    page.reload()
+    page.wait_for_function('window.TEST')
+    assert page.inner_text('#tour') == shown
+    page.go_back()
+    page.wait_for_function("document.querySelector('#tour').innerText.includes('Step 2 of')")
+    page.click('#tourX')
+    page.wait_for_function("!location.hash.includes('tour=')")
+    # the questions at the end, and ids that do not exist
+    page = open_page('#tour=redox&step=99')
+    assert page.locator('.tq li').count() and page.evaluate("localStorage.getItem('pt-tours')") is None
+    assert not open_page('#tour=nope&step=x').is_visible('#tour')
+
+
+def test_every_tour_opens_by_its_link(open_page):
+    page = open_page()
+    bad = page.evaluate("""async()=>{const no=[];for(const t of TOURS){location.hash='tour='+t.id;await new Promise(r=>setTimeout(r,60));if(document.getElementById('tourH').textContent!==t.en)no.push(t.id)}return no}""")
+    assert not bad
+
+
+def test_a_link_opens_a_kind_of_puzzle_and_the_score_stays(open_page):
+    page = open_page('#puzzle=iej')
+    assert page.input_value('#pzK') == 'iej' and page.get_attribute('#level [data-lv="3"]', 'aria-pressed') == 'true'
+    assert page.evaluate(COPIED, '#pzL').endswith('&puzzle=iej')
+    page.click('#pzS')
+    page.click('#pzX')
+    page.wait_for_function("!location.hash.includes('puzzle=')")
+    page.click('#pzB')
+    assert '0 of 1 right' in page.inner_text('#pz')
+    page.wait_for_function("location.hash.includes('puzzle=mix')")
+    page.reload()
+    page.wait_for_function('window.TEST')
+    assert '0 of 1 right' in page.inner_text('#pz')
+    page.click('#pzZ')
+    assert '0 of 0 right' in page.inner_text('#pz')
+    assert not open_page('#puzzle=constructor').is_visible('#pz')
 
 
 @pytest.mark.parametrize('lang', ['en', 'hu'])

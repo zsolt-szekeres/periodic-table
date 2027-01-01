@@ -37,10 +37,10 @@ header .made{font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
 #tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
 #pz{position:fixed;right:16px;top:76px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
-#pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:40px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px;color:var(--mute)}#pz .pzt select{font-size:15px;padding:8px 10px;max-width:100%}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
+#pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:84px}.lnk svg{vertical-align:-2px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px;color:var(--mute)}#pz .pzt select{font-size:15px;padding:8px 10px;max-width:100%}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
 .tile.pzm{outline:3px dashed #15803d;outline-offset:1px}.tile.pzok{outline:4px solid #15803d;outline-offset:1px}.tile.pzno{outline:4px solid #c0392b;outline-offset:1px}.tile[data-pzn]::after{content:attr(data-pzn);position:absolute;top:1px;right:4px;font-weight:800;font-size:15px;color:#15803d}
 @media(max-width:700px){#pz{top:auto!important;bottom:16px!important;left:16px!important;right:16px!important;width:auto;max-height:42vh}}
-#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:104px;min-height:28px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour h2.tt{font-size:23px;line-height:1.2;margin:16px 0 8px;padding:0;text-wrap:balance}#tour h2.tt+.pre{padding-right:0}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .tgo{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}#tour .ret{margin:2px 0 6px!important}#tour .ret .lk{font-size:inherit;min-height:24px}#tour.min .ret{display:none}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
+#tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:146px;min-height:28px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour h2.tt{font-size:23px;line-height:1.2;margin:16px 0 8px;padding:0;text-wrap:balance}#tour h2.tt+.pre{padding-right:0}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .tgo{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}#tour .ret{margin:2px 0 6px!important}#tour .ret .lk{font-size:inherit;min-height:24px}#tour.min .ret{display:none}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
 #bld{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;grid-template-columns:320px 1fr;overflow:hidden}#bld[hidden]{display:none}
 #bld .ctl{overflow:auto;padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}#bld .ctl h2{margin:0 0 4px}
 #bld label{display:flex;flex-direction:column;gap:3px}#bld label.ck{flex-direction:row;align-items:center;gap:6px}#bld input:not([type=checkbox]),#bld select,#bld textarea{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
@@ -94,7 +94,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 @media print{section.shut>:not(h3){display:revert!important}}
 [data-mode="blk"] .tile .v{font-size:clamp(8px,18cqi,11px);letter-spacing:-.04em;text-overflow:clip}[data-mode="blk"] .tile[data-z="101"] .v,[data-mode="blk"] .tile[data-z="103"] .v,[data-mode="blk"] .tile[data-z="104"] .v,[data-mode="blk"] .tile[data-z="105"] .v,[data-mode="blk"] .tile[data-z="106"] .v,[data-mode="blk"] .tile[data-z="107"] .v,[data-mode="blk"] .tile[data-z="108"] .v,[data-mode="blk"] .tile[data-z="109"] .v,[data-mode="blk"] .tile[data-z="110"] .v,[data-mode="blk"] .tile[data-z="111"] .v,[data-mode="blk"] .tile[data-z="112"] .v,[data-mode="blk"] .tile[data-z="113"] .v,[data-mode="blk"] .tile[data-z="114"] .v,[data-mode="blk"] .tile[data-z="115"] .v,[data-mode="blk"] .tile[data-z="116"] .v,[data-mode="blk"] .tile[data-z="117"] .v,[data-mode="blk"] .tile[data-z="118"] .v{font-style:italic}.lens{display:block;width:fit-content;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin:6px 0 0;background:var(--line);color:var(--ink)}.lens-a::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}.lens-b::before{content:'';display:inline-block;width:12px;height:7px;margin-right:6px;vertical-align:0;background:radial-gradient(circle,currentColor 1.3px,transparent 1.6px) 0 0/4px 3.5px}
 .ax .rn{display:block;font-size:10px;line-height:11px;font-weight:600;opacity:.85}html[lang=en] .ax .rn{display:none}
-#prC table{border-collapse:collapse;width:100%;font:14px Figtree,Arial,sans-serif;color:#000}#prC th{text-align:left;width:34%;padding:7px 8px;border:1px solid #000;font-weight:600}#prC td{padding:7px 8px;border:1px solid #000;height:22px}#prC h1{font:800 30px Figtree,Arial,sans-serif;margin:0 0 4px}#prC p{margin:0 0 10px;font:14px Figtree,Arial,sans-serif}
+#prC table{border-collapse:collapse;width:100%;font:14px Figtree,Arial,sans-serif;color:#000}#prC th{text-align:left;width:34%;padding:7px 8px;border:1px solid #000;font-weight:600}#prC td{padding:7px 8px;border:1px solid #000;height:22px}#prC td p{margin:0 0 3px}#prC td p:last-child{margin:0}#prC tr{break-inside:avoid}#prC{page:card}#prC.full th,#prC.full td{padding:5px 8px;height:auto}#prC.full td:empty{height:40px}#prC h1{font:800 30px Figtree,Arial,sans-serif;margin:0 0 4px}#prC p{margin:0 0 10px;font:14px Figtree,Arial,sans-serif}
 .nhl{fill:none;stroke:#ff3d7f;stroke-width:1.8}.npin{fill:none;stroke:var(--ink);stroke-width:1.6}
 .qpr{display:grid;gap:8px}.qpr>div>small{display:block;color:var(--mute);margin-bottom:2px}
 #pt.short .tile.sfB .z,#pt.short .tile.sfB .s,#pt.short .tile.sfB .v{text-align:right}#pt.short .tile.sfB{background-clip:padding-box}#pt.short .sfh{font-weight:700}
@@ -105,7 +105,7 @@ section.shut>:not(h3){display:none!important}#info>section>h3:has(.sx){cursor:po
 .sw{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px #0003}
 .ponly{display:none}
 body.proj main{grid-template-columns:minmax(0,1fr);max-width:none}body.proj header>div:first-child p{display:none}body.proj h1{font-size:26px;margin:0}body.proj aside#info{display:none}body.proj .tile .s{font-size:clamp(16px,46cqi,34px)}
-@media print{@page{size:landscape;margin:10mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.tol,.srcl,#key2{display:none!important}
+@media print{@page{size:landscape;margin:10mm}@page card{size:portrait;margin:12mm}header,.bar0,aside#info,#tour,#pz,#sto,#about,#credits,#tip,#shape,#prd,#ana,#trend,.ql,.tol,.srcl,#key2{display:none!important}
  body{background:#fff!important}main{display:block;padding:0;max-width:none}.ponly{display:block;font:700 18px Figtree,sans-serif;margin:0 0 6px;color:#000}
  .tile,.chip,#key *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile{box-shadow:inset 0 0 0 1px #0003}.tile .v{display:block}
  body.prBlank .tile *,body.prMono .tile *{text-shadow:none!important;color:#000!important}body.prBlank .tile,body.prMono .tile{background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 1px #000!important}
@@ -419,8 +419,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=e5fb3d6e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=97570086"></script>
-<script src="about.js?v=324b9a58"></script>
+<script src="hu.js?v=8f3b1833"></script>
+<script src="about.js?v=cc2d5f89"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -434,7 +434,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=1d88161d"></script>
 <script src="quantum-data.js?v=63425b6f"></script>
-<script src="quantum.js?v=96bed8b9"></script>
+<script src="quantum.js?v=64f86a2f"></script>
 <script src="enscales.js?v=a9b7e0af"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=dac1d50e"></script>
@@ -448,8 +448,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=a110b1f6"></script>
-<script src="reactions.js?v=60170d3f"></script>
-<script src="phases.js?v=17740ba2"></script>
+<script src="reactions.js?v=0801e47c"></script>
+<script src="phases.js?v=f9cf206f"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -982,7 +982,7 @@ function sizeFig(e){
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
 const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nucOf(e.z,i.a)[0]},NC:window.NUCLIDES({E,tr,ISO,DEC,dec,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),nuc:(z,a)=>nucOf(z,a),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,dims:()=>{const D=(name,K,f,lab)=>[name,e=>f(e).map(k=>K.indexOf(k)),()=>K.map(lab)],ks=Object.keys;return{lt:D('Lattice type',ks(LTY),e=>[ltyOf(e)],k=>tr(LTY[k][0])),lat:D('Crystal structure',ks(LT.KIND),e=>{const l=lat0(e);return l?[LT.kind(l)]:[]},k=>tr(LT.KIND[k][0])),mag:D('Magnetism',ks(MAG),e=>[magAt(e,298)],k=>tr(MAG[k][0])),oxa:D('Oxide character',ks(OXK),e=>(OXD[e.s]||[]).map(x=>x[1]),k=>tr(OXK[k][0])),haz:D('Hazard',ks(HZ.K),e=>hz(e)?[hz(e).c]:[],k=>HZ.K[k][lang==='hu'?1:0]),rad:['Radioactivity',e=>[e.hl==null?0:1],()=>[tr('Has a stable isotope'),tr('Radioactive')]]}},est:(k,e)=>estV(k,e),enEst:(e,k)=>enEst(e,k),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
   price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),save:(n,d,t)=>saveFile(n,d,t),url:()=>SITE+(lang==='hu'?'?lang=hu':'')+toHash(),redraw:()=>{drawKey();paint()}});
-const PHD=window.PHASES({tr,esc,dec,ln:e=>e.name.toLowerCase(),lang:()=>lang,T:()=>T,E:()=>E,est:e=>estV('bp',e),again:()=>show(),sync:()=>sync(),open:()=>{setMode('state');const n=document.querySelector('.phx');if(n)n.scrollIntoView({block:'nearest'})}}),phOn=()=>mode==='state'&&level>3;
+const PHD=window.PHASES({tr,esc,dec,ln:e=>e.name.toLowerCase(),lang:()=>lang,T:()=>T,E:()=>E,est:e=>estV('bp',e),again:()=>show(),sync:()=>sync(),open:()=>{setMode('state');const n=document.querySelector('.phx');if(n)n.scrollIntoView({block:'nearest'})}}),phOn=()=>mode==='state'&&(level>3||level>2&&!!sel&&PHD.easy(E[sel-1]));
 const RX=window.REACTIONS({E,tr,esc,find:q=>find(q),lang:()=>lang,level:()=>level,mode:()=>mode,setMode:m=>setMode(m),pick:z=>pick(z),again:()=>{drawKey();paint();show();sync()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
@@ -1007,7 +1007,7 @@ const MODES={
     col:e=>{const k=ltyOf(e);if(!k)return null;const B=LT2[e.s];return B?`linear-gradient(to top right,${LTY[B[0][1]][2]} 66%,${LTY[B[1][1]][2]} 66.5%)`:LTY[k][2]},val:e=>{const B=LT2[e.s];if(B)return B.slice(0,2).map(b=>tr(LTY[b[1]][0]).toLowerCase()).join(' / ');const k=ltyOf(e);return k?tr(LTY[k][0]).toLowerCase():'—'}},
   lat:{key:()=>`<h2>${tr('Crystal structure')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p><p class="note">${tr('What holds the solid together (metallic, covalent, molecular) is shown in the {0} view.','<a href="#view=ltype'+(level>1?'&level='+LEVELS[level-1]:'')+'">'+tr('Lattice type')+'</a>')}</p>`,
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
-  state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>${level<2?`<p class="note">${tr('Drag the slider to warm or cool the whole table. Kelvin (K) counts from the coldest possible temperature, −273 °C.')}</p>`:`<p class="note">${tr('At a given temperature the state depends on how strongly the particles hold on to each other. Drag the slider and watch the elements melt and boil, all at 1 atm. Carbon and arsenic skip the liquid: they turn straight into gas. Striped: an estimate.')}</p>`}`+(level>3?`<p class="note">${tr('The pressure can change too: the panel shows a phase diagram for most elements, among them iron, nitrogen and helium.')}</p>`:''),
+  state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>${level<2?`<p class="note">${tr('Drag the slider to warm or cool the whole table. Kelvin (K) counts from the coldest possible temperature, −273 °C.')}</p>`:`<p class="note">${tr('At a given temperature the state depends on how strongly the particles hold on to each other. Drag the slider and watch the elements melt and boil, all at 1 atm. Carbon and arsenic skip the liquid: they turn straight into gas. Striped: an estimate.')}</p>`}`+(level>3?`<p class="note">${tr('The pressure can change too: the panel shows a phase diagram for most elements, among them iron, nitrogen and helium.')}</p>`:level>2?`<p class="note">${tr('The pressure can change too: the panel shows a phase diagram for H, C, N, O, F, Ne, Cl, Ar, Kr, Xe and Hg, and at the Expert level for most metals and helium.')}</p>`:''),
     tile:e=>({bg:stateEst(e,T)?`repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),${STATE[state(e,T)]}`:STATE[state(e,T)],cls:''}),val:e=>tr(state(e,T))+(stateEst(e,T)?'?':'')},
   story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},
@@ -1784,7 +1784,7 @@ function show(){
   <section class="full">${heroFig(e,P,tc)}${alloFig(e)}</section>
   ${outFig(e)}
   ${mode==='lat'||level<3?'':latFig(e)}
-  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':level<2?degC(tc)+' °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p>${lookNote(e,tc)}${mode==='look'?lookForms(e,tc):''}${level>3&&!phOn()&&PHD.has(e)?`<p><button type="button" class="lk" data-pho="1">${tr('Under other pressures: the phase diagram →')}</button></p>`:''}</section>
+  <section class="full phase"><h3>${tr('In each phase')} <small>${tr('{0} at {1}',tr(state(e,tc)),tc===298?'25 °C':level<2?degC(tc)+' °C':tc+' K')}${stateEst(e,tc)?', '+tr('estimate'):''}</small></h3><div class="phases">${phases(e,tc,P)}</div>${e.mp!=null&&e.bp==null?`<p class="note">${tr('The boiling point is not known, so the state counts as unknown from 10% above the melting point.')}</p>`:''}${FORM[e.s]&&FORM[e.s][0]?`<p class="note">${tr('The temperatures refer to {0}.',tr(FORM[e.s][0]))}</p>`:''}<p class="note" style="font-size:15px;color:var(--ink)">${look}</p>${lookNote(e,tc)}${mode==='look'?lookForms(e,tc):''}${level>2&&!phOn()&&PHD.has(e)?level>3||PHD.easy(e)?`<p><button type="button" class="lk" data-pho="1">${tr('Under other pressures: the phase diagram →')}</button></p>`:`<p class="note">${tr('Its phase diagram comes at the Expert level.')}</p>`:''}</section>
   <section class="atom"><h3>${tr('Structure')}</h3>${bohr(e)}${level>1&&outerN(e)!=null?`<div class="lwms"><figure class="lwm"><span class="bigl"><span class="s lw" style="display:inline-block;position:relative;padding:.24em .28em;margin-bottom:.15em">${e.s}${lewisDots(e)}</span></span><figcaption>${tr('Lewis symbol')}<small>${tr('{0} outer electrons',outerN(e))}</small></figcaption></figure>${(LMOL[e.s]||[]).map(lewisMol).join('')}</div>${LMOL[e.s]?`<p class="note">${tr('Lewis formulas show bonds and lone pairs; the angles are schematic. Water is bent, ammonia a pyramid, BF₃ a flat triangle.')}</p>`:''}`:''}<dl>
    ${level>1?`<dt>${tr("Configuration")}</dt><dd>${config(e.z)}</dd>`:''}
    <dt>${tr("Shells")}</dt><dd>${shells(e.z).join(', ')}</dd>${level<2&&outerN(e)!=null?`<dt>${tr('Outer electrons')}</dt><dd>${outerN(e)}<small>${tr(outW(e))}</small></dd>`:''}
@@ -1987,6 +1987,7 @@ function toHash(){
   o.push(...QU.hash(mode),...AN.hash(mode),...RX.hash(mode),...(phOn()?PHD.hash(E[sel-1]):[]));
   if(e&&isoSel&&isoSel[0]===sel&&isoSel[1]!==isoBest(e).a)o.push('isotope='+isoSel[1]);
   if(pairSet&&e&&e.E0!=null)o.push('pair='+E[pair-1].nameEn.toLowerCase());
+  if(tour&&tour[0]>=0){o.push('tour='+window.TOURS[tour[0]].id);if(tour[1])o.push('step='+(tour[1]+1))}else if(pz)o.push('puzzle='+pz.t);
   return'#'+o.join('&');
 }
 let syncT=0,touched=false; // the address changes only after the visitor has done something
@@ -2017,23 +2018,31 @@ function fromHash(){
       if(mode==='mag'&&Object.hasOwn(MAG,o.toUpperCase()))magF=o.toUpperCase();
     }
   }
-  PHD.from(mode==='state'?P:{});if(mode==='state'&&P.dot)level=Math.max(level,4);RX.from(mode,P);QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
+  PHD.from(mode==='state'?P:{});if(mode==='state'&&P.dot)level=Math.max(level,sel&&PHD.easy(E[sel-1])?3:4);RX.from(mode,P);QU.from(mode,P,sel);if(P.view===mode)level=Math.max(level,AN.from(mode,P));
   crustA=P.by==='atoms';densS=P.solids==='1';enK=Object.hasOwn(ENK,P.scale||'')?P.scale:'pauling';if(P.view==='en'&&enK!=='pauling')level=Math.max(level,3);flameAll=P.tests==='all';aqAll=P.ions==='all';
   T=n('t',0,6500)??T;YEAR=n('year',1600,2026)??YEAR;
   shape=['32','janet','short'].includes(P.shape)?P.shape:'18';if(typeof applyShape==='function'&&tiles.length)applyShape();
   const i=n('isotope',1,400);if(i!=null&&sel)isoSel=[sel,i];
   const q=find(P.pair);if(q&&q.E0!=null&&q.z!==sel){pair=q.z;pairSet=true}
 }
-// a reload or the title brings back the starting view at the beginner level; the language stays
+// a link to a guided tour (tour=redox&step=3; the last step is the questions) or to a kind of puzzle (puzzle=iej); a tour opens the view of its step
+function openLinked(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(x){}
+  const P=Object.fromEntries(h.split('&').map(t=>t.split('='))),i=P.tour?(window.TOURS||[]).findIndex(t=>t.id.toLowerCase()===P.tour):-1;
+  if(i>=0){const s=Math.min(window.TOURS[i].steps.length,Math.max(1,parseInt(P.step)||1)-1);if(!tour||tour[0]!==i||tour[1]!==s)tourGo(i,s,true);return}
+  const k=PZT.find(p=>p[0]===P.puzzle);if(!k||pz&&pz.t===k[0])return;
+  if(level<k[2]){level=k[2];levelUI();drawKey();paint();show()}
+  tour=null;tourDraw();pz={t:k[0],score:pzScore()};pzNew();
+}
+// the title brings back the starting view at the beginner level; the language stays. A reload keeps the view, which is in the address
 const noHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}};
 function goHome(){
   mode='cat';sel=0;level=1;AN.fitLevel(1);levelUI();T=298;YEAR=1869;pair=29;pairSet=false;hero=al=isoSel=catF=latF=oxF=magF=hazF=null;lv=0;isoAll=false;catFam=false;densS=false;enK='pauling';stoOpen=false;q.value='';$('about').open=false;AN.from('sim',{});RX.reset();PHD.reset();
   drawKey();paint();show();panelTop();clearTimeout(syncT);noHash();scrollTo(0,0);
 }
 $('home').addEventListener('click',goHome);
-if(performance.getEntriesByType('navigation')[0]?.type==='reload')noHash();
 window.addEventListener('hashchange',()=>{fromHash();levelUI();drawKey();paint();show();panelTop();if(tour&&tour[0]>=0){const F=figOf(window.TOURS[tour[0]].steps[tour[1]]);if(F&&F.pick){const f=document.activeElement&&document.activeElement.id;tourDraw();if(f==='tourN'&&$('tourN'))$('tourN').focus({preventScroll:true})} // the figure was drawn before the element of the step was chosen
-    const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace();tourClear()}});
+    const t=sel&&tiles[sel-1],A=$('ana');if(['scat','bond','sim','nuc'].includes(mode)&&A&&A.offsetParent){const b=A.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)A.scrollIntoView({block:'start'})}else if(t&&t.offsetParent){const b=t.getBoundingClientRect(),w=t.closest('#ptw,.ptw')||t.parentElement;if(b.top<0||b.bottom>innerHeight||b.left<0||b.right>innerWidth)t.scrollIntoView({block:b.top<0||b.bottom>innerHeight?'center':'nearest',inline:'center'})}tourPlace();tourClear()}openLinked()});
 // printing and SVG export: presets set classes on body only while the print dialog is open
 const prOpts=()=>{const k=document.querySelector('input[name="prk"]:checked').value,b=k==='blank';return{k,noS:b&&$('prS').checked,noV:b&&$('prV').checked,noZ:b&&$('prZ').checked}};
 const prTitle=o=>o.k==='blank'?`${tr('Periodic table')} — ${tr('Name')}: ______________________`:`${tr('Periodic table')} — ${modeName()}`;
@@ -2046,11 +2055,11 @@ function prCard(blank){
   const row=(l,v)=>`<tr><th>${l}</th><td>${blank?'':v}</td></tr>`,mv=m=>{try{const v=MODES[m].val(e);return v==null||v==='—'?'':v}catch(x){return''}};
   const R=[[tr('Atomic number'),e.z],[tr('Relative atomic mass'),lang==='hu'?String(e.mass).replace('.',','):e.mass],[tr('Category'),tr(CATS[e.cat])],[tr('State at 25 °C'),mv('state')],[tr('Appearance'),e.look],
     [tr('Melting point'),e.mp?fmt(e.mp-273.15,0)+' °C':''],[tr('Boiling point'),e.bp?fmt(e.bp-273.15,0)+' °C':''],[tr('Density'),!e.d?'':state(e,298)==='gas'?fmt(e.d*1000,2)+' g/dm³ (0 °C)':fmt(e.d,2)+' g/cm³'],[tr('Electrical conductivity'),(()=>{try{return condT(e).replace(/<[^>]*>/g,'')}catch(x){return''}})()],[tr('Thermal conductivity'),e.tc==null?'':tcT(e)],[tr('Lattice type'),mv('ltype')],
-    [tr('Abundance in the crust'),mv('crust')],[tr('Reactions (burning, with water, with acids)'),''],[tr('Where it is found'),''],[tr('How it is made'),''],[tr('Uses'),e.use],[tr('Hazards'),mv('haz')]];
+    [tr('Abundance in the crust'),mv('crust')],[tr('Reactions (burning, with water, with acids)'),blank?'':RX.card(e,'rx')],[tr('Where it is found'),''],[tr('How it is made'),blank?'':RX.card(e,'make')],[tr('Uses'),e.use],[tr('Hazards'),mv('haz')]];
   T=t0;
-  $('prC').innerHTML=`<h1>${blank?'____':e.s} · ${blank?'______________':e.name}</h1><p>${tr('Study card')} — ${tr('Name')}: ______________________</p><table>${R.map(([l,v])=>row(l,v)).join('')}</table>`;return true}
+  $('prC').className=blank?'ponly':'ponly full';$('prC').innerHTML=`<h1>${blank?'____':e.s} · ${blank?'______________':e.name}</h1><p>${tr('Study card')} — ${tr('Name')}: ______________________</p><table>${R.map(([l,v])=>row(l,v)).join('')}</table>`;return true}
 $('prGo').onclick=()=>{const o=prOpts();if(o.k==='card'||o.k==='cardb'){if(!prCard(o.k==='cardb')){$('prd').querySelector('.note').textContent=tr('Choose an element first.');return}
-    document.body.classList.add('prCard');$('prd').hidden=true;const d=()=>{document.body.classList.remove('prCard');window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);setTimeout(()=>{window.print();setTimeout(d,500)},50);return}
+    document.body.classList.add('prCard');$('prd').hidden=true;const d=()=>{document.body.classList.remove('prCard');window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);RX.ready(()=>{prCard(o.k==='cardb');setTimeout(()=>{window.print();setTimeout(d,500)},50)});return}
   const c=['prBlank','prMono','prNoS','prNoV','prNoZ'];document.body.classList.add(...[o.k==='blank'&&'prBlank',o.k==='mono'&&'prMono',o.noS&&'prNoS',o.noV&&'prNoV',o.noZ&&'prNoZ'].filter(Boolean));$('prT').textContent=prTitle(o);$('prd').hidden=true;
   const done=()=>{document.body.classList.remove(...c);window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print();setTimeout(done,500)},50)};
 
@@ -2156,11 +2165,15 @@ $('prSvg').onclick=()=>{
   let lx=10,ly=maxY+28;if(o.k!=='blank')$('key').querySelectorAll('.chip').forEach(c=>{const t=c.textContent.trim(),w=t.length*7+22;if(lx+w>W-10){lx=10;ly+=28}s+=`<rect x="${lx}" y="${ly-16}" width="${w}" height="22" rx="11" fill="${plain?'#fff':getComputedStyle(c).backgroundColor}" stroke="${plain?'#000':'none'}"/><text x="${lx+11}" y="${ly}" font-size="12" fill="#000">${X(t)}</text>`;lx+=w+6});
   const H=Math.ceil(ly+20),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Figtree, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="26" font-size="20" font-weight="700">${X(prTitle(o))}</text>${s}</svg>`;
   saveFile(`periodic-table-${o.k==='color'?mode:o.k}.svg`,svg,'image/svg+xml')};
-$('share').addEventListener('click',async()=>{
-  const l=askedLang(),u=SITE+(l&&'?lang='+l)+toHash(),b=$('share');let ok=false;
+async function copyLink(){ // the view, and the open tour or kind of puzzle with it
+  const l=askedLang(),u=SITE+(l&&'?lang='+l)+toHash();let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(x){
     const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){}t.remove()}
-  if(!ok)return void prompt(tr('Copy this link:'),u);
+  if(!ok)prompt(tr('Copy this link:'),u);return ok}
+const LNKI='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3.5-3.5a4 4 0 0 0-5.7-5.7L12.5 6.5M14 10a4 4 0 0 0-6-.4l-3.5 3.5a4 4 0 0 0 5.7 5.7L11.5 17.5"/></svg>';
+const linkB=(b,t)=>{b.onclick=async()=>{if(!await copyLink())return;b.textContent='✓';b.setAttribute('aria-label',tr('Link copied'));setTimeout(()=>{b.innerHTML=LNKI;b.setAttribute('aria-label',tr(t))},2000)}};
+$('share').addEventListener('click',async()=>{
+  const b=$('share');if(!await copyLink())return;
   b.textContent=tr('Link copied');$('noresT').textContent=tr('Link copied');setTimeout(()=>{b.textContent=tr('Copy link');$('noresT').textContent=''},2000);
 });
 // guided tours: a small card that steps through views by changing the address
@@ -2241,8 +2254,8 @@ const vidS=(x,L)=>(x.vid||[]).map(v=>`<p class="vd0"><a href="https://www.youtub
 const TM=window.TOURMAPUI({tr,esc,lang:()=>lang==='hu'?'hu':'en',level:()=>level,LV:LVN,go:(i,s=0)=>tourGo(i,s),opener:()=>{const b=$('tourMap')||$('tourB');if(b)b.focus()}});
 function tourDraw(){
   if(figG&&(!tour||tour[0]<0)){figG=null;paint()}
-  const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);if(!tour){tourRet=[];c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
-  const x=`<span class="tx"><button class="sm grip" id="tourG" aria-label="${tr('Move the card')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button>${tour[0]>=0?`<button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
+  const c=$('tour');document.body.classList.toggle('touring',!!tour&&tour[0]>=0);sync();if(!tour){tourRet=[];c.hidden=true;return}c.hidden=false;const L=lang==='hu'?'hu':'en',T=window.TOURS||[],foc=c.contains(document.activeElement);
+  const x=`<span class="tx"><button class="sm grip" id="tourG" aria-label="${tr('Move the card')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button>${tour[0]>=0?`<button class="sm lnk" id="tourC" aria-label="${tr('Copy a link to this step')}" title="${tr('Copy a link to this step')}">${LNKI}</button><button class="sm" id="tourM" aria-expanded="${!tourMin}" aria-label="${tr(tourMin?'Show text':'Hide text')}">${tourMin?'＋':'–'}</button>`:''}<button class="sm" id="tourX" aria-label="${tr('Close')}">✕</button></span>`;c.classList.toggle('min',tour[0]>=0&&tourMin);
   if(tour[0]<0)tourRet=[];
   if(tour[0]<0){const LV=LVN,grp=v=>{const I=T.map((t,i)=>[t,i]).filter(([t])=>t.lv===v); // tours of one thread stand together under its name
       return[...new Set(I.map(([t])=>t.th||''))].map(h=>`${h?`<h4>${tr(h)}</h4>`:''}${h==='Families of elements'?`<p class="tn">${tr('In any order: each of these tours stands on its own.')}</p>`:''}<ul class="tl">${I.filter(([t])=>(t.th||'')===h).map(([t,i])=>`<li><button class="sm" data-t="${i}">${TM.done(i)?`<b aria-label="${tr('done')}">✓</b> `:''}${esc(t[L])} <span class="tn">· ${t.steps.length} ${tr('steps')}</span></button></li>`).join('')}</ul>`).join('')};
@@ -2253,7 +2266,7 @@ function tourDraw(){
     ${last?`<ol class="tq">${t.qs.map((q,k)=>`<li><p>${sub(q.q[L])}</p><button class="sm" data-a="${k}">${tr('Show answer')}</button><p class="ans" hidden>${sub(q.a[L])}</p></li>`).join('')}</ol><h3>${tr('Where next?')}</h3><ul class="tl">${TM.next(tour[0]).map(k=>`<li><button class="sm" data-t="${k}">${esc(T[k][L])} <span class="tn">· ${tr(LVN[T[k].lv-1])}</span></button></li>`).join('')}</ul><button type="button" class="sm mapb" id="tourMap"><img src="img/tourmap.webp" alt="" width="72" height="72"><span>${tr('Show on the map')}</span></button>`:(f=>f?`<div class="tfr"><div class="tfg"><div>${figBox(f)}</div><p>${subS(t.steps[s],L)}</p></div></div>`:`<p>${subS(t.steps[s],L)}</p>`)(figOf(t.steps[s]))+vidS(t.steps[s],L)}
     <div class="tr"><button class="rz l" data-rz="l" aria-label="${tr('Resize the card')}" title="${tr('Drag to resize')}"></button><button class="rz r" data-rz="r" aria-label="${tr('Resize the card')}" title="${tr('Drag to resize')}"></button><button class="sm" id="tourP">${tr(s?'Back':'All tours')}</button><button class="sm" id="tourN">${tr(last?'Finish':'Next')}</button></div>`}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
-  $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
+  $('tourX').onclick=()=>{tour=null;tourDraw();$('tourB').focus()};const M=$('tourM');if($('tourC'))linkB($('tourC'),'Copy a link to this step');if(M)M.onclick=()=>{tourMin=!tourMin;tourDraw();$('tourM').focus()};
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=ev=>{const i=+b.dataset.t;if(b.matches('.tgo')){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();tourRet.push([i,...tour])}tourGo(i,0)});
   {const b=$('tourR');if(b)b.onclick=()=>{const[,i,s]=tourRet.pop();tourGo(i,s)}}
   {const m=$('tourMap');if(m)m.onclick=()=>TM.open(tour[0])}
@@ -2267,7 +2280,7 @@ if(G)G.onclick=()=>figZoom(figOf(window.TOURS[tour[0]].steps[tour[1]]));
   tourPlace();
   const at=tour.join();if(c.dataset.at!==at){c.dataset.at=at;c.scrollTop=0} // a new step opens at its first line, also after the end of a long one was read
 }
-function tourGo(i,s){
+function tourGo(i,s,linked){ // linked: opened by its address, which then stays as it is, without a new entry in the history
   if(tourRet.length&&tourRet.at(-1)[0]!==i)tourRet=[]; // another tour was chosen: no way back to offer
   if(pz){pz=null;pzDraw()}
   // a tour starts clean, and a step that names no element shows none
@@ -2278,9 +2291,9 @@ function tourGo(i,s){
   const f=figOf(t.steps[s]),v=figV(f),g=figG;figG=v&&f.grp?{s:f.grp,v:f.opts.map(o=>o[4])}:null;
   // the elements a step is about stay lit in the view it opens, until a category is picked
   {const S=t.steps[s];if(!figG&&S&&S.on)figG={s:S.on.split(' '),v:[/view=(\w+)/.exec(S.h)[1]]}}
-  if(s===t.steps.length)TM.finish(i); // read to the end
+  if(s===t.steps.length&&!linked)TM.finish(i); // read to the end
   if(s===t.steps.length&&g)paint();
-  if(s<t.steps.length){const K=v&&(f.opts.find(o=>o[3])||[])[5],h=v?t.steps[s].h.replace(/view=[^&]+/,'view='+v).replace(/t=\d+/,m=>K==null?m:'t='+K):t.steps[s].h;if(location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop();setTimeout(tourClear)}else location.hash=h}
+  if(linked||s<t.steps.length){const S=t.steps[Math.min(s,t.steps.length-1)],K=v&&(f.opts.find(o=>o[3])||[])[5],h=v?S.h.replace(/view=[^&]+/,'view='+v).replace(/t=\d+/,m=>K==null?m:'t='+K):S.h;if(linked)try{history.replaceState(null,'',h+'&tour='+t.id+(s?'&step='+(s+1):''))}catch(x){}if(linked||location.hash===h){fromHash();levelUI();drawKey();paint();show();panelTop();setTimeout(tourClear)}else location.hash=h}
   const st=t.steps[s];if(st&&st.sec)setTimeout(()=>{const n=secOf(st.sec);if(!n)return;toSec(n,'auto');if(st.act&&/^#[\w-]+$/.test(st.act))setTimeout(()=>{const b=document.querySelector(st.act);if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));tourPlace()},250)},400);
   tourDraw();$('tour').querySelector('#tourN')?.focus({preventScroll:true});
   setTimeout(()=>tourFocus(st&&st.sec),st&&st.sec?(st.act?750:520):60);
@@ -2616,6 +2629,8 @@ const PZ={
    return{rank:ord.map(e=>e.z),mark:sh.map(e=>e.z),view:k,text:tr('Click them in order, from the smallest to the largest value. Property: {0}. Elements: {1}.',tr(name),sh.map(e=>e.s).join(', '))+(['dens','mp'].includes(k)&&ord.some(e=>FORMS[e.s])?' '+tr('For elements with several forms, the main form counts'+(ord.some(e=>e.s==='P')?' (for phosphorus, white phosphorus).':'.')):'')+(k==='dens'&&ord.some(e=>state(e,298)==='gas')?' '+tr('Gases are taken at 0 °C and 1 atm.'):''),why:ord.map(e=>`${e.s} ${k==='mp'&&level<2?degC(g(e)):dec(+g(e).toPrecision(3))}${UNIT[k]||''}`).join(' < ')}}
  }};
 window.PZ_=PZ;
+// the score lasts until the tab is closed, also when the card is closed or the page reloaded
+const pzScore=()=>{try{const a=JSON.parse(sessionStorage.getItem('pt-pz'));if(Array.isArray(a)&&a.length===2&&a.every(Number.isInteger))return a}catch(x){}return[0,0]};
 function pzTiles(){tiles.forEach(t=>{t.classList.remove('pzm','pzok','pzno');delete t.dataset.pzn});if(!pz||!pz.q)return;const q=pz.q;
   (q.mark||[]).forEach(z=>tiles[z-1].classList.add('pzm'));(q.got||[]).forEach((z,i)=>tiles[z-1].dataset.pzn=i+1);if(q.done&&q.z)tiles[q.z-1].classList.add('pzok')}
 function pzNew(){if(!pzOK(pz.t))pz.t='mix';pz.hist=pz.hist||[];let t,q,key;
@@ -2637,13 +2652,13 @@ function pzClick(z){
   if(q.tries>=4){pzEnd(false);pz.msg=tr('Not quite.')+' '+pz.msg}else pz.msg=tr('Not {0}. Try again.',nm(E[z-1]))+(q.hint&&q.tries===1?' '+q.hint:'');
   pzDraw();return true}
 function pzDraw(){
-  const c=$('pz');if(!pz){c.hidden=true;pzTiles();return}c.hidden=false;const q=pz.q,foc=c.contains(document.activeElement)?document.activeElement.id:null;
-  c.innerHTML=`<span class="tx"><button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
+  const c=$('pz');sync();if(!pz){c.hidden=true;pzTiles();return}c.hidden=false;try{sessionStorage.setItem('pt-pz',JSON.stringify(pz.score))}catch(x){}const q=pz.q,foc=c.contains(document.activeElement)?document.activeElement.id:null;
+  c.innerHTML=`<span class="tx"><button class="sm lnk" id="pzL" aria-label="${tr('Copy a link to this kind of puzzle')}" title="${tr('Copy a link to this kind of puzzle')}">${LNKI}</button> <button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}${pz.score[1]?` · <button class="lk" id="pzZ">${tr('Start from zero')}</button>`:''}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
   <label class="pzt"><span>${tr('Kind of puzzle')}</span><select id="pzK">${[1,2,3,4].map(v=>[v,PZT.filter(p=>p[2]===v&&pzOK(p[0]))]).filter(g=>g[1].length).map(([v,L])=>`<optgroup label="${tr(LVN[v-1])}">${L.map(([k,n])=>`<option value="${k}"${pz.t===k?' selected':''}>${tr(n)}</option>`).join('')}</optgroup>`).join('')}</select></label>${PZT.some(p=>!pzOK(p[0]))?`<p class="note">${tr('More kinds at higher levels.')}</p>`:''}
   <p class="pzq">${q.text}</p>${q.steps?`${q.log.map(l=>`<p class="note">${l}</p>`).join('')}${!q.done?`<p class="pzq"><b>${q.steps[q.k].p}</b></p>${q.steps[q.k].t==='ch'?`<div class="tr" style="justify-content:flex-start;flex-wrap:wrap">${q.steps[q.k].o.map((o,i)=>`<button class="sm" data-ch="${i}">${o}</button>`).join('')}</div>`:''}`:''}`:''}${q.clues?`<ol class="pzc">${q.clues.slice(0,q.done?undefined:q.shown).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
   ${q.ab!=null&&!q.done?`<div class="tr" style="justify-content:flex-start;flex-wrap:wrap">${['A','B',tr('Both'),tr('Neither')].map((l,i)=>`<button class="sm" data-ab="${i}">${l}</button>`).join('')}</div>`:''}${q.tf!=null&&!q.done?`<div class="tr" style="justify-content:flex-start"><button class="sm" id="pzT">${tr('True')}</button><button class="sm" id="pzF">${tr('False')}</button></div>`:''}<p class="pzf" role="status">${pz.msg}</p>
   <div class="tr">${!q.done&&q.clues&&q.shown<q.clues.length?`<button class="sm" id="pzC">${tr('Another clue')}</button>`:''}${!q.done?`<button class="sm" id="pzS">${tr('Show the answer')}</button>`:''}${q.done&&q.view?`<button class="sm" id="pzV">${tr('Show it on the table')}</button>`:''}<button class="sm" id="pzN">${tr(q.done?'Next puzzle':'Skip')}</button></div>`;
-  $('pzX').onclick=()=>{pz=null;pzDraw();$('pzB').focus()};
+  $('pzX').onclick=()=>{pz=null;pzDraw();$('pzB').focus()};linkB($('pzL'),'Copy a link to this kind of puzzle');if($('pzZ'))$('pzZ').onclick=()=>{pz.score=[0,0];pzDraw();$('pzN').focus({preventScroll:true})};
   $('pzK').onchange=()=>{pz.t=$('pzK').value;pzNew();$('pzK').focus()};
   c.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.ab===q.ab;pzEnd(ok);pz.msg=(ok?'':tr('Not quite.')+' ')+tr('Answer: {0}.',[q.abn[0],q.abn[1],tr('both'),tr('neither')][q.ab])+' '+q.why;if(ok)pz.msg='✓ '+pz.msg;pzDraw()});
   c.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>pzStep(+b.dataset.ch===q.steps[q.k].a));
@@ -2662,7 +2677,7 @@ function pzPlace(){
   put(best[1],best[2]);
 }
 addEventListener('resize',pzPlace);addEventListener('scroll',()=>requestAnimationFrame(pzPlace),{passive:true});
-$('pzB').addEventListener('click',()=>{if(pz){pz=null;pzDraw();return}tour=null;tourDraw();pz={t:'mix',score:[0,0]};pzNew()});
+$('pzB').addEventListener('click',()=>{if(pz){pz=null;pzDraw();return}tour=null;tourDraw();pz={t:'mix',score:pzScore()};pzNew()});
 $('tourB').addEventListener('click',()=>{if(pz){pz=null;pzDraw()}tour=tour?null:[-1,0];tourDraw();if(tour)$('tour').querySelector('[data-t]').focus()});
 document.addEventListener('keydown',v=>{if(v.key==='Escape'&&tour&&$('tour').contains(document.activeElement)){tour=null;tourDraw();$('tourB').focus()}});
 $('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
@@ -2690,7 +2705,7 @@ function setTheme(th,init){if(th)document.documentElement.dataset.theme=th;else 
 $('theme').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{if(b.dataset.th)localStorage.setItem('pt-theme',b.dataset.th);else localStorage.removeItem('pt-theme')}catch(x){}setTheme(b.dataset.th)});
 try{setTheme(localStorage.getItem('pt-theme')||'',1)}catch(x){setTheme('',1)}
 $('lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{localStorage.setItem('pt-lang',b.dataset.l);if(askedLang()){const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u)}}catch(x){}setLang(b.dataset.l)});
-fromHash();if(need(mode)>level)mode='cat';setLang(lang);
+fromHash();if(need(mode)>level)mode='cat';setLang(lang);openLinked();
 }
 </script>
 </body>

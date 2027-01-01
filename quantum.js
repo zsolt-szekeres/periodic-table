@@ -74,15 +74,18 @@ const ionName=(e,q)=>e.s+(q?(Math.abs(q)>1?supN(Math.abs(q)):'')+(q>0?'⁺':'⁻
 // common ions, for the list of species with the same number of electrons
 const CION={H:[-1],Li:[1],Be:[2],N:[-3],O:[-2],F:[-1],Na:[1],Mg:[2],Al:[3],P:[-3],S:[-2],Cl:[-1],K:[1],Ca:[2],Sc:[3],Ti:[2,4],V:[2,3],Cr:[2,3],Mn:[2],Fe:[2,3],Co:[2,3],Ni:[2],Cu:[1,2],Zn:[2],Ga:[3],Se:[-2],Br:[-1],Rb:[1],Sr:[2],Y:[3],Ag:[1],Cd:[2],Te:[-2],I:[-1],Cs:[1],Ba:[2],La:[3]};
 function isoMark(Z){document.querySelectorAll('.tile.isoe').forEach(t=>t.classList.remove('isoe'));Z.forEach(z=>{const t=document.querySelector(`.tile[data-z="${z}"]`);if(t)t.classList.add('isoe')})}
+// up to krypton any ion can be built; beyond it only the usual ions of CION, in one step, because the electron configurations in between are irregular
+const ionAt=e=>e.z<=36||!!CION[e.s];
 function ionPart(e){
-  if(e.z>36)return['',''];const q=ionq,n=e.z-q,o=q?ionCfg(e.z,q):null;
+  if(!ionAt(e))return[curM==='ion'||curM==='spin'?`<p class="note">${tr('Ions can be built here up to krypton, and beyond it these: {0}.',Object.keys(CION).filter(s=>E.find(x=>x.s===s).z>36).map(s=>ionName(E.find(x=>x.s===s),CION[s][0])).join(', '))}</p>`:'',''];const q=ionq,n=e.z-q,o=q?ionCfg(e.z,q):null;
   const P=[];if(q){if(n>0&&n<=118)P.push([n,0]);for(const[s,L]of Object.entries(CION)){const x=E.find(y=>y.s===s);for(const c of L)if(x.z-c===n&&!(x.z===e.z&&c===q))P.push([x.z,c])}}
   isoMark(P.map(p=>p[0]).concat(q?[e.z]:[]));
   const lone=o?Object.entries(o).reduce((s,[k,m])=>s+Math.min(m,CAP(k)-m),0):0;
   // up to the core level the buttons stop at the element's usual ions; from the advanced level they go to ±3, and an ion that does not form is flagged
-  const C=CION[e.s]||[],free=A.level()>2,hi=free?3:Math.max(0,...C),lo=free?-3:Math.min(0,...C),stable=!q||C.includes(q),NG=[2,10,18,36];
+  const C=CION[e.s]||[],free=A.level()>2&&e.z<=36,hi=free?3:Math.max(0,...C),lo=free?-3:Math.min(0,...C),stable=!q||C.includes(q),NG=[2,10,18,36];
   const why=stable?'':q>0&&NG.includes(n+1)?tr('Not a stable ion: this electron came out of a full noble-gas shell, which takes several times more energy, so it does not form in chemistry.'):q<0&&NG.includes(n-1)?tr('Not a stable ion: the extra electron would have to start a new shell, so it does not form in chemistry.'):tr('Not among the common simple ions listed here for this element: {0}.',C.length?C.map(c=>ionName(e,c)).join(', '):tr('none'));
-  const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="1" ${q>=hi||n<=0?'disabled':''} aria-label="${tr('Remove an electron')}">− e⁻</button><b>${ionName(e,q)}</b>${stable?'':`<span class="qwarn">${tr((q>0&&NG.includes(n+1))||(q<0&&NG.includes(n-1))?'not a stable ion':'not a common ion')}</span>`}<span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="-1" ${q<=lo?'disabled':''} aria-label="${tr('Add an electron')}">+ e⁻</button></div>${why?`<p class="note qwn">⚠ ${why}</p>`:''}${!free&&lo===0&&hi===0?`<p class="note">${tr('This element does not usually form simple ions; from the advanced level you can still try.')}</p>`:''}`;
+  const S=[...C,0].sort((a,b)=>a-b),up=e.z>36?(S.find(v=>v>q)??q+1)-q:1,dn=e.z>36?q-(S.findLast(v=>v<q)??q-1):1;
+  const row=`<div class="row qi" role="group" aria-label="${tr('Make an ion')}"><button class="sm" id="qim" data-qi="${up}" ${q>=hi||n<=0?'disabled':''} aria-label="${up>1?tr('Remove {0} electrons',up):tr('Remove an electron')}">− ${up>1?up+' ':''}e⁻</button><b>${ionName(e,q)}</b>${stable?'':`<span class="qwarn">${tr((q>0&&NG.includes(n+1))||(q<0&&NG.includes(n-1))?'not a stable ion':'not a common ion')}</span>`}<span>${tr('{0} electrons',n)}</span><button class="sm" id="qip" data-qi="${-dn}" ${q<=lo?'disabled':''} aria-label="${dn>1?tr('Add {0} electrons',dn):tr('Add an electron')}">+ ${dn>1?dn+' ':''}e⁻</button></div>${why?`<p class="note qwn">⚠ ${why}</p>`:''}${!free&&lo===0&&hi===0?`<p class="note">${tr('This element does not usually form simple ions; from the advanced level you can still try.')}</p>`:''}`;
   return[row,`${q?`<dl>${A.level()>2?`<dt>${tr('Unpaired electrons')}</dt><dd>${lone}</dd>`:''}${A.level()>3&&!(q>0&&e.z>=21&&e.z<=30)?`<dt>${tr('Magnetic moment (spin only)')}</dt><dd>μ = √(${lone}·${lone+2}) = ${A.dec(Math.sqrt(lone*(lone+2)).toFixed(2))} BM</dd>`:''}</dl>
   ${q>0&&e.z>=21&&e.z<=30&&A.level()>3?cfPart(o['3d']||0,lone):''}${q>0&&e.z>=21&&e.z<=30?`<p class="note">${tr('The 4s electrons leave first, before any 3d electron, although 4s filled first.')}</p>`:''}
   <p>${P.length?tr('Same number of electrons (isoelectronic), marked on the table: {0}.',P.map(([z,c])=>ionName(E[z-1],c)).join(', ')):''} <a href="#${e.nameEn.toLowerCase()}&view=ion&level=${['starter','core','higher','expert'][Math.max(A.level(),2)-1]}">${tr('Compare ion sizes')}</a></p>`:''}`];
@@ -134,8 +137,8 @@ function groundTab(e){
   // which ground states of the heaviest elements are measured and which are calculated
   const meas=measNote(e);
   const steps=A.level()>2?ionFig(e,x.i||[]):'',first=curM==='ie'; // in the view of ionisation energy the chart of its steps comes first
-  return`${first?steps:''}${ip[0]}${ionq&&e.z<=36?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}${ionq?'':promoPart(e)}
-  ${ionq&&e.z<=36?'':neutralPart()}
+  return`${first?steps:''}${ip[0]}${ionq&&ionAt(e)?boxesOf(e,ionCfg(e.z,ionq)):boxes(e,0)}${ip[1]}${meas&&!ionq?`<p class="note">${tr(meas)}</p>`:''}${ionq?'':promoPart(e)}
+  ${ionq&&ionAt(e)?'':neutralPart()}
   ${first?'':steps}`;
 }
 let curM=''; // the view shown, so that the panel can open with what belongs to it
@@ -335,5 +338,5 @@ return{wl,fig,wire,eta,unp,gap,contr,blockSub,valence,
   pol:e=>(D.X[e.z]||{}).p??null,
   mode:m=>{curM=m;if(TAB[m])tab=TAB[m]},on:m=>!!TAB[m],
   hash:m=>TAB[m]?[...(tab!==TAB[m]&&A.level()>2?['quantum='+tab]:[]),...(tab==='orbitals'&&orb&&A.level()>2?['orbital='+orb]:[]),...(tab==='ground'&&ionq?['charge='+ionq]:[])]:[],
-  from:(m,P,z)=>{curM=m;if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}if(z<=36){last=z;ionq=/^-?[1-3]$/.test(P.charge||'')?+P.charge:0;{const C=(E[z-1]&&CION[E[z-1].s])||[];if(A.level()<=2)ionq=Math.max(Math.min(0,...C),Math.min(Math.max(0,...C),ionq))}}}};
+  from:(m,P,z)=>{curM=m;if(!TAB[m])return;tab=TABS.some(t=>t[0]===P.quantum)?P.quantum:TAB[m];if(/^[1-7][spdf]$/.test(P.orbital||'')){last=z;orb=P.orbital;lev=0;ang=0}if(z<=36||E[z-1]&&ionAt(E[z-1])){last=z;ionq=/^-?[1-3]$/.test(P.charge||'')?+P.charge:0;{const C=(E[z-1]&&CION[E[z-1].s])||[];if(A.level()<=2)ionq=Math.max(Math.min(0,...C),Math.min(Math.max(0,...C),ionq));if(z>36&&!C.includes(ionq))ionq=0}}}};
 };

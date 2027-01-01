@@ -177,6 +177,7 @@ def test_study_card(open_page):
     page.click('#prGo')
     txt = page.text_content('#prC')
     assert 'Oxigén' in txt and 'g/dm³' in txt and '219 °C' in txt
+    page.wait_for_function("document.querySelectorAll('#prC td p').length>2")
     page.click('#toolsB')
     page.click('#prB')
     page.check('input[value="cardb"]')
@@ -481,3 +482,22 @@ def test_mystery_element_shows_every_clue_once_answered(open_page):
         seen.add(len(before))
         page.click('#pzN')
     assert 4 in seen
+
+
+def test_the_study_card_has_reactions_and_preparation(open_page):
+    page = open_page('#zinc&level=core')
+    page.evaluate('window.print=()=>{window.printed=document.querySelector("#prC").innerText}')
+    page.click('#toolsB')
+    page.click('#prB')
+    page.check('input[value="card"]')
+    page.click('#prGo')
+    page.wait_for_function('window.printed')
+    txt = page.evaluate('printed')
+    assert '2Zn + O₂ → 2ZnO' in txt and 'Zn + 2H⁺ → Zn²⁺ + H₂' in txt and 'undefined' not in txt
+    page.evaluate('window.printed=""')
+    page.click('#toolsB')
+    page.click('#prB')
+    page.check('input[value="cardb"]')
+    page.click('#prGo')
+    page.wait_for_function('window.printed')
+    assert '→' not in page.evaluate('printed')

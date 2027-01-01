@@ -12,7 +12,8 @@ const ST={v:['Vigorous','vigorous','#fa9978'],r:['Reacts','reacts','#efc074'],s:
 const KD={lab:['Laboratory reaction','laboratory','#94dccc'],hist:['Historical experiment','historical','#e5c4ed'],research:['Research laboratory','research','#bedb9e'],sep:['Physical separation','separation','#f7d795'],ind:['Industrial process','industry','#a9c8f4']};
 const NOTE={w:'What happens in cold water with little oxygen in it. Steam often reacts with metals that cold water leaves alone.',a:'What happens in air at room temperature. Many metals cover themselves with a thin layer of oxide that keeps the air away from the rest.',d:'What happens in cold dilute hydrochloric acid. Metals that dissolve give off hydrogen. “Does not react” holds for this acid only: others may still attack the metal.',nitric:'What happens in dilute nitric acid. Its nitrate ion takes electrons more strongly than the hydrogen ion does, so it also dissolves copper and silver. The gas is mostly nitrogen monoxide, not hydrogen.',ncon:'What happens in concentrated nitric acid. The gas is mostly brown, poisonous nitrogen dioxide. In the cold acid a thin layer protects iron, aluminium and chromium.',scold:'What happens in cold concentrated sulfuric acid. A thin layer protects iron, aluminium and lead, so the reaction almost stops.',shot:'What happens in hot concentrated sulfuric acid. Here the sulfur of the acid takes the electrons, so the gas is poisonous sulfur dioxide, not hydrogen.'};
 const on=()=>A.mode()==='rx'||A.mode()==='make',D=()=>window.REACT;
-function load(){if(D()||busy)return;busy=true;const s=document.createElement('script');s.src='reactdata.js?v=ad34ac23';s.onload=()=>{busy=false;bad=false;if(on())A.again()};s.onerror=()=>{busy=false;bad=true;s.remove();if(on())A.again()};document.head.append(s)}
+const wait=[],done=()=>{while(wait.length)wait.shift()()},ready=f=>{if(D())return f();wait.push(f);load()}; // f runs once the texts are here, or could not be loaded
+function load(){if(D()||busy)return;busy=true;const s=document.createElement('script');s.src='reactdata.js?v=ad34ac23';s.onload=()=>{busy=false;bad=false;done();if(on())A.again()};s.onerror=()=>{busy=false;bad=true;s.remove();done();if(on())A.again()};document.head.append(s)}
 const rows=s=>D()&&D()[s]?D()[s].rows.filter(r=>r.lv<=lv()):[],make=s=>rows(s).filter(r=>r.k==='make'),of=(s,k)=>rows(s).find(r=>r.k===k);
 // the group an element belongs to in the view: how it behaves in the medium, or the kind of its first example
 const grp=e=>A.mode()==='make'?(make(e.s)[0]||{}).kind:(of(e.s,cur())||{}).st,G=()=>A.mode()==='make'?KD:ST;
@@ -70,7 +71,11 @@ document.addEventListener('click',ev=>{if(!on())return;const b=ev.target.closest
   A.again();const n=document.querySelector(d.rm?`[data-rm="${d.rm}"]`:`[data-rk="${d.rk}"]`);if(n)n.focus({preventScroll:true})});
 document.addEventListener('change',ev=>{if(ev.target.id!=='rxw')return;mate=ev.target.value;A.again();document.getElementById('rxw').focus({preventScroll:true})});
 const spec={key,tile:e=>{const g=grp(e);return{bg:g?G()[g][2]:'var(--u)',cls:''}},val:e=>{const g=grp(e);return g?tr(G()[g][1]):D()?'—':''},dim:e=>!!D()&&(!grp(e)||!!only&&(A.mode()==='make'?!make(e.s).some(r=>r.kind===only):grp(e)!==only))};
-return{spec,fig,on:m=>m==='rx'||m==='make',
+// rows of the printed study card, in the short wording: burning (or what air does), water and dilute acid; of the preparations the first two
+function card(e,what){
+  const L=what==='make'?make(e.s).slice(0,2):[of(e.s,'o')||of(e.s,'a'),of(e.s,'w'),of(e.s,'d')].filter(Boolean);
+  return L.map(r=>{const t=title(r);return`<p>${t?`<b>${esc(t)}:</b> `:''}${esc(L2(r.sen||r.ten,r.shu||r.thu))}${r.eq&&r.elv<=lv()?` <i>${esc(eqT(r.eq))}</i>`:''}</p>`}).join('')}
+return{spec,fig,card,ready,on:m=>m==='rx'||m==='make',
   text:e=>{const g=grp(e);return g?(A.mode()==='make'?'':tr(MED[cur()])+': ')+tr(G()[g][0]).toLowerCase():'—'},
   tip:e=>{if(!on()||!D())return'';const r=A.mode()==='make'?make(e.s)[0]:of(e.s,cur());return r?`<span class="fm"><span>${esc(text(r))}</span></span>`:''},
   hash:m=>m==='rx'?[...(cur()!=='w'?['in='+LINK[cur()]]:[]),...(partner()?['with='+el(partner()).nameEn.toLowerCase()]:[]),...(only?['group='+only]:[])]:m==='make'&&only?['group='+only]:[],

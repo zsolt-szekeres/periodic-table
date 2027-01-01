@@ -133,7 +133,15 @@ def test_other_elements_and_levels(open_page):
     page = open_page('#bismuth&view=state&level=expert')
     assert 'no phase diagram' in page.inner_text('.phx')
     assert 'visible piece' in open_page('#oganesson&view=state&level=expert').inner_text('.phx')
-    assert open_page('#nitrogen&view=state&level=higher').locator('.phx').count() == 0
+    # from the Advanced level eleven elements have theirs; the melting and the boiling point lead to it
+    assert open_page('#nitrogen&view=state&level=higher').locator('#phs').count() == 1
+    assert open_page('#nitrogen&view=state&level=core').locator('.phx').count() == 0
+    page = open_page('#iron&view=state&level=higher')
+    assert page.locator('.phx').count() == 0 and 'Expert level' in page.inner_text('#info .phase')
+    for view in ('mp', 'bp'):
+        page = open_page(f'#carbon&view={view}&level=higher')
+        page.click('[data-pho]')
+        page.wait_for_selector('#phs')
     page = open_page('#nitrogen&view=cat&level=expert')
     page.click('[data-pho]')
     page.wait_for_selector('#phs')
