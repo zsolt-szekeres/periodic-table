@@ -501,3 +501,15 @@ def test_the_study_card_has_reactions_and_preparation(open_page):
     page.click('#prGo')
     page.wait_for_function('window.printed')
     assert '→' not in page.evaluate('printed')
+
+
+def test_elements_without_a_flame_colour_are_faded(open_page):
+    """At each level exactly the elements with a colour stay lit; the special tests light up more."""
+    lit = []
+    for lv in ('starter', 'core', 'higher'):
+        page = open_page(f'#view=flame&level={lv}')
+        assert page.locator('#pt .tile:not(.dim)').count() == page.locator('#key .chip,#key2 .chip').count()
+        lit.append(page.locator('#pt .tile:not(.dim)').count())
+    assert 0 < lit[0] < lit[1] <= lit[2]
+    page.check('#flAll')
+    assert page.locator('#pt .tile:not(.dim)').count() == page.locator('#key .chip,#key2 .chip').count() > lit[2]
