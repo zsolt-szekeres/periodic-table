@@ -148,13 +148,13 @@ def test_the_tour_quotes_the_diagrams(open_page):
     page = open_page()
     text = [s['en'] for s in page.evaluate("TOURS.find(t=>t.id==='phases').steps")]
     at = lambda s, k, p: ask(page, f"return A.tAt(A.D.{s}.{k},{p})")
-    for step, s, k, p, want in [(0, 'N', 'sl', ATM, '63.2 K'), (0, 'N', 'lv', ATM, '77.4 K'), (3, 'Ar', 'sl', ATM, '83.8 K'), (6, 'He', 'la', ATM, '2.17 K')]:
-        assert f"{at(s, k, p):.{1 if step < 6 else 2}f} K" == want and want in text[step], (s, k)
+    for step, s, k, p, want in [(0, 'N', 'sl', ATM, '63.2 K'), (0, 'N', 'lv', ATM, '77.4 K'), (3, 'Ar', 'sl', ATM, '83.8 K'), (7, 'He', 'la', ATM, '2.17 K')]:
+        assert f"{at(s, k, p):.{1 if step < 7 else 2}f} K" == want and want in text[step], (s, k)
     assert round(at('Ar', 'sl', 1e8)) == 107 and '107 K' in text[3]
     assert abs(at('Cl', 'lv', .774e6) - 298.15) < .1 and '0.77 MPa' in text[2]
-    assert abs(at('C', 'ss', 5.2535e9) - 1600) < 1 and '5.3 GPa' in text[5] and 51000 < 5.2535e9 / ATM < 52500
-    assert abs(at('W', 'sv', 8.15e-6) - 2500) < 2 and '8 µPa' in text[7] and abs(at('Zn', 'sv', 10.6) - 673) < 1
-    want = ['liquid', 'Triple point', 'liquid', 'solid', 'Critical point', 'diamond', 'superfluid (helium II)', 'solid', 'ε-iron (solid)', 'α or ε, depending on its past']
+    assert abs(at('C', 'ss', 5.2535e9) - 1600) < 1 and '5.3 GPa' in text[6] and 51000 < 5.2535e9 / ATM < 52500
+    assert abs(at('W', 'sv', 8.15e-6) - 2500) < 2 and '8 µPa' in text[8] and abs(at('Zn', 'sv', 10.6) - 673) < 1
+    want = ['liquid', 'Triple point', 'liquid', 'solid', 'solid', 'Critical point', 'diamond', 'superfluid (helium II)', 'solid', 'ε-iron (solid)', 'α or ε, depending on its past']
     for k, phase in enumerate(want):
         page.evaluate(f"tourGo(TOURS.findIndex(t=>t.id==='phases'),{k})")
         page.wait_for_function("w=>document.querySelector('.phk')&&document.querySelector('.phk').textContent===w", arg=phase)
@@ -162,7 +162,7 @@ def test_the_tour_quotes_the_diagrams(open_page):
 
 def test_on_a_phone_the_diagram_stands_above_the_card(open_page):
     page = open_page(width=390, height=800)
-    page.evaluate("tourGo(TOURS.findIndex(t=>t.id==='phases'),4)")
+    page.evaluate("tourGo(TOURS.findIndex(t=>t.id==='phases'),5)")
     page.wait_for_selector('#phs')
     page.wait_for_timeout(1200)
     a, b = page.locator('#phs').bounding_box(), page.locator('#tour').bounding_box()

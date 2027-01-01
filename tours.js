@@ -8883,13 +8883,24 @@ window.TOURS=[
    },
    {
     "h": "#argon&view=state&level=expert&dot=88:50000000",
-    "en": "Why is the melting line so steep? The Clapeyron equation gives the slope of every line: dp/dT = ΔH/(T·ΔV), the heat of the change divided by the temperature and by the change of volume. Evaporation makes the volume grow enormously, so a small change of pressure already shifts the boiling point. Melting hardly changes the volume, so it takes a huge pressure to shift the melting point.[1] Argon melts at 83.8 K under 1 atm; under 100 MPa, a thousand times as much, at 107 K. Most solids are denser than their liquid, so pressure favours the solid, and the line leans to the right. Water is the well-known exception: pressure lowers its melting point.[2]",
-    "hu": "Miért ilyen meredek az olvadás vonala? Minden vonal meredekségét a Clapeyron-egyenlet adja meg: dp/dT = ΔH/(T·ΔV), azaz az átalakulás hője osztva a hőmérséklettel és a térfogat változásával. Párolgáskor a térfogat óriásira nő, ezért már kis nyomásváltozás is eltolja a forráspontot. Olvadáskor a térfogat alig változik, ezért az olvadáspont eltolásához hatalmas nyomás kell.[1] Az argon 1 atm nyomáson 83,8 K-en olvad, ennek ezerszeresén, 100 MPa-on 107 K-en. A legtöbb szilárd anyag sűrűbb a folyadékánál, ezért a nyomás a szilárd fázisnak kedvez, és a vonal jobbra dől. Az ismert kivétel a víz: olvadáspontját a nyomás csökkenti.[2]",
+    "en": "Why is the melting line so steep? The Clapeyron equation gives the slope of every line: dp/dT = ΔH/(T·ΔV), the heat of the change divided by the temperature and by the change of volume. Evaporation makes the volume grow enormously, so a small change of pressure already shifts the boiling point. Melting hardly changes the volume, so it takes a huge pressure to shift the melting point.[1] Argon melts at 83.8 K under 1 atm; under 100 MPa, a thousand times as much, at 107 K. Most solids are denser than their liquid, so pressure favours the solid, and the line leans to the right. Water is the well-known exception: its ice is less dense, and pressure lowers its melting point.[2] Some elements do the same.",
+    "hu": "Miért ilyen meredek az olvadás vonala? Minden vonal meredekségét a Clapeyron-egyenlet adja meg: dp/dT = ΔH/(T·ΔV), azaz az átalakulás hője osztva a hőmérséklettel és a térfogat változásával. Párolgáskor a térfogat óriásira nő, ezért már kis nyomásváltozás is eltolja a forráspontot. Olvadáskor a térfogat alig változik, ezért az olvadáspont eltolásához hatalmas nyomás kell.[1] Az argon 1 atm nyomáson 83,8 K-en olvad, ennek ezerszeresén, 100 MPa-on 107 K-en. A legtöbb szilárd anyag sűrűbb a folyadékánál, ezért a nyomás a szilárd fázisnak kedvez, és a vonal jobbra dől. Az ismert kivétel a víz: jege kisebb sűrűségű, és olvadáspontját a nyomás csökkenti.[2] Van néhány elem is, amely így viselkedik.",
     "sec": "phx",
     "side": 1,
     "src": [
      "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/The_Live_Textbook_of_Physical_Chemistry_(Peverati)/12%3A_Phase_Equilibrium/12.03%3A_PT_Phase_Diagrams",
      "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams"
+    ]
+   },
+   {
+    "h": "#gallium&view=state&level=expert&dot=298:101325",
+    "en": "Gallium is such an element. In most metals the atoms of the solid are packed closely, and melting loosens them. The crystal of gallium is an open one: each atom has a single near neighbour, held by a partly covalent bond, and six others further away. When it melts, this order collapses, each atom gets about eleven neighbours, and the liquid is some 3% denser than the solid.[1] So ΔV is negative in the Clapeyron equation, and the line leans to the left: the melting point falls from 303 K to about 277 K at 1.24 GPa. Above that another, denser crystal form melts.[2] Our diagram ends at 10 atm, where the shift is only about 0.02 K, so the line looks vertical.",
+    "hu": "Ilyen elem a gallium. A legtöbb fém atomjai szilárd állapotban szorosan illeszkednek, és az olvadás lazít rajtuk. A gallium kristálya viszont laza szerkezetű: minden atomnak egyetlen közeli szomszédja van, amelyhez részben kovalens kötés fűzi, és hat távolabbi. Olvadáskor ez a rend összeomlik, minden atom körül nagyjából tizenegy szomszéd lesz, és a folyadék mintegy 3%-kal sűrűbb a szilárd anyagnál.[1] A Clapeyron-egyenletben tehát ΔV negatív, és a vonal balra dől: az olvadáspont 303 K-ről 1,24 GPa-ig nagyjából 277 K-re csökken. Efölött már egy másik, sűrűbb kristályforma olvad meg.[2] A mi ábránk 10 atm-ig tart, ott az eltolódás csak 0,02 K körüli, ezért látszik a vonal függőlegesnek.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10461300/",
+     "https://link.springer.com/10.1134/S1063776108110125"
     ]
    },
    {
