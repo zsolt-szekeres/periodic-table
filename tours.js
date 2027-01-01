@@ -8937,14 +8937,25 @@ window.TOURS=[
     ]
    },
    {
-    "h": "#iron&view=state&level=expert&dot=3300:500000",
-    "en": "The dot is in a striped area now: our curves do not reach there, and we do not guess. The map of iron ends at 10 atm here, although much happens beyond. At normal pressure iron melts at 1811 K; at 328 GPa, the pressure at the edge of the Earth’s inner core, only at about 6400 K according to calculations.[1] That is why the inner core can be solid while the outer core, under less pressure, is liquid.[2] Our map does not separate the crystal forms of solid iron either. A phase diagram is only as good as the measurements behind it.",
-    "hu": "A pont most csíkos területen áll: a görbéink nem érnek el odáig, és nem találgatunk. A vas térképe itt 10 atm-nél véget ér, pedig azon túl is sok minden történik. Normál nyomáson a vas 1811 K-en olvad; 328 GPa-on, a Föld belső magjának határán uralkodó nyomáson a számítások szerint csak 6400 K körül.[1] Ezért lehet szilárd a belső mag, miközben a kisebb nyomású külső mag folyékony.[2] A térképünk a szilárd vas kristályformáit sem választja szét. Egy fázisdiagram csak annyira jó, amennyire a mögötte álló mérések.",
+    "h": "#iron&view=state&level=expert&dot=6000:340000000000",
+    "en": "Iron takes the map furthest, almost to the centre of the Earth. At normal pressure it is body-centred α up to 1185 K, face-centred γ up to 1667 K, body-centred again as δ, and it melts at 1811 K.[1] Under high pressure a fourth form appears, the densely packed ε. Pressure also raises the melting point: at 330 GPa, at the edge of the inner core, the measured curve extrapolates to about 6230 K, give or take 500.[2] That is why the inner core can be solid, while the outer core around it, under less pressure, is liquid.[3]",
+    "hu": "A legmesszebbre a vas térképe vezet, szinte a Föld közepéig. Normál nyomáson 1185 K-ig tércentrált α, 1667 K-ig lapcentrált γ, aztán újra tércentrált δ, és 1811 K-en olvad meg.[1] Nagy nyomáson megjelenik a negyedik forma, a szoros illeszkedésű ε. A nyomás az olvadáspontot is emeli: 330 GPa-on, a belső mag határán a mért görbe meghosszabbítása 6230 K körüli értéket ad, 500 K bizonytalansággal.[2] Ezért lehet szilárd a belső mag, miközben a körülötte lévő, kisebb nyomású külső mag folyékony.[3]",
     "sec": "phx",
     "side": 1,
     "src": [
-     "https://arxiv.org/pdf/0902.1831",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5338021/",
+     "https://igppweb.ucsd.edu/~guy/sio224/anzellini_2013.pdf",
      "https://physics.aps.org/articles/pdf/10.1103/Physics.17.s139"
+    ]
+   },
+   {
+    "h": "#iron&view=state&level=expert&dot=500:10000000000",
+    "en": "Between α and ε the map shows a band instead of a line. Squeezed at room temperature, α changed to ε from 14.9 GPa on, while on release ε began to change back at 12 GPa.[1] This lag is called hysteresis: in the band the form that we find depends on the past of the sample. The dotted frames mark triple points on which the sources disagree. Grey stripes, on other maps, mean that our curves do not reach there, and we do not guess. A phase diagram is only as good as the measurements behind it.",
+    "hu": "Az α és az ε között a térkép vonal helyett sávot mutat. Szobahőmérsékleten összenyomva az α 14,9 GPa-tól kezdett ε-ná alakulni, a nyomás csökkentésekor viszont az ε csak 12 GPa-nál kezdett visszaalakulni.[1] Ezt a késést hiszterézisnek hívják: a sávban a minta előélete dönti el, melyik formát találjuk. A pontozott keretek olyan hármaspontokat jelölnek, amelyekről a források eltérő értéket adnak. A többi térképen a szürke csíkozás azt jelenti, hogy odáig nem érnek el a görbéink, és nem találgatunk. Egy fázisdiagram csak annyira jó, amennyire a mögötte álló mérések.",
+    "sec": "phx",
+    "side": 1,
+    "src": [
+     "https://www.researchgate.net/publication/277898152_Mechanism_of_the_a-e_Phase_transformation_in_iron"
     ]
    }
   ],

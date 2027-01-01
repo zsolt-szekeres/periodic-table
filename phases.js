@@ -67,16 +67,38 @@ function build(){
     if(S&&G)end(S)[1]=G[0][1]; // solid and liquid meet within 3.5% at the melting point
     if(ok){if(Te<mp)S=S.concat(run(g,Te,mp).slice(1));const Q=run(g,Math.max(mp,Te),bp);G=G?G.concat(Q.slice(1)):Q;end(G)[1]=ATM;d.iv=Te}
     d.t=G?G[0]:end(S);d.ev=ok?bp:Te;if(S)d.sv=S;if(G)d.lv=G;
-    d.w=[[200,Math.ceil(bp*1.1/100)*100,-6,6]];d.d=[298,ATM]}}
+    d.w=[[200,Math.ceil(bp*1.1/100)*100,-6,6]];d.d=[298,ATM];if(e.s==='Fe')ironLines(d)}}
 // pressure of a curve at T, temperature of a curve at p (straight lines in T and ln p), null outside it
 const pAt=(L,T)=>{for(let i=1;i<L.length;i++){const[a,b]=[L[i-1],L[i]];if(T>=a[0]&&T<=b[0])return Math.exp(ln(a[1])+(ln(b[1])-ln(a[1]))*(T-a[0])/(b[0]-a[0]))}return null};
 const tAt=(L,p)=>{for(let i=1;i<L.length;i++){const[a,b]=[L[i-1],L[i]];if((p-a[1])*(p-b[1])<=0&&a[1]!==b[1])return a[0]+(b[0]-a[0])*(ln(p)-ln(a[1]))/(ln(b[1])-ln(a[1]))}return null};
+// Iron also has its crystal forms and its melting under pressure (P in GPa, T in K).
+// Lines at low pressure are straight, from the temperatures at 1 atm (1185 and 1667 K) to the triple points 7.3 GPa, 820 K (Dorogokupets 2017) and 5.2 GPa, 1991 K;
+// melting: Anzellini 2013, measured up to 205 GPa, above that extrapolated; γ and ε: the same paper, with the constants adjusted to both triple points (arXiv 2605.03741).
+// α and ε: a band, not a line. At 300 K a calculation puts the equilibrium at 8.4 GPa (arXiv 1412.1849), on compression the change was seen to start at up to 14.9 GPa
+const FE={ag:P=>1185-(1185-820)*P/7.3,gd:P=>1667+(1991-1667)*P/5.2,ge:P=>679.517+17.733*P+.213*P*P-8.17e-4*P**3,
+  melt:P=>P<=5.2?1811.15+(1991-1811.15)*P/5.2:P<=98.5?1991*(1+(P-5.2)/27.39)**(1/2.38):3712*(1+(P-98.5)/161.2)**(1/1.72),
+  lo:T=>7.3+1.1*(820-T)/520,hi:T=>7.3+7.6*(820-T)/520,top:355,meas:205};
+FE.form=(T,P)=>{
+  if(P<=5.2&&T>FE.gd(P))return'delta';if(P<7.3)return T>FE.ag(P)?'gamma':'alpha';
+  if(T>=820)return P<=98.5&&T>FE.ge(P)?'gamma':'epsilon';return P<FE.lo(T)?'alpha':P<FE.hi(T)?'ae':'epsilon'};
+function iron(T,p){
+  const P=p/1e9;if(p<=1e6*1.001){const k=phase('Fe',T,p);return k==='solid'?FE.form(T,P):k}
+  if(P>FE.top)return null;if(T<=FE.melt(P))return FE.form(T,P);return T<D.Fe.bp||P>=5?'liquid':null}
+function ironLines(d){
+  const at1=T=>pAt(d.sv,T),up=(f,a,b)=>{const L=[];for(let p=a;p<b*.97;p*=p<1e8?3:1.07)L.push([f(p/1e9),p]);L.push([f(b/1e9),b]);return L};
+  d.sl=up(FE.melt,d.t[1],FE.top*1e9);d.sl[0][0]=d.t[0];d.ag=up(FE.ag,at1(1185),7.3e9);d.gd=up(FE.gd,at1(1667),5.2e9);d.ge=up(FE.ge,7.3e9,98.5e9);
+  d.b1=[[820,7.3e9],[300,FE.lo(300)*1e9]];d.b2=[820,690,560,430,300].map(T=>[T,FE.hi(T)*1e9]);
+  d.w.push([300,2400,8,10.3],[300,7000,9.7,Math.log10(FE.top*1e9)]);
+  d.ws=[[298,ATM],[1500,3e9],[5000,2.5e11]];
+  d.tr=[[820,7.3e9,'α, γ and ε meet'],[1991,5.2e9,'γ, δ and liquid meet'],[3712,98.5e9,'γ, ε and liquid meet']];
+  d.fr=[[678,820,7.3e9,12e9],[3300,3787,82e9,110e9]]} // frames: where the sources put the two triple points they disagree on
 // the phase at a point, null where the curves do not settle it. Each curve but la rises, so a point beyond its end is still settled if it lies on the safe side
-function at(s,T,p){
+const at=(s,T,p)=>s==='Fe'&&D.Fe&&D.Fe.sl?iron(T,p):phase(s,T,p);
+function phase(s,T,p){
   const d=D[s];
   if(s==='C'){const L=d.ss,q=pAt(L,T);if(q!=null)return p>q?'diamond':'graphite';if(T<L[0][0])return p<5e8?'graphite':p>end(L)[1]?'diamond':null;return null}
   const t=d.t,c=d.c,sl=d.sl;let cold=null; // cold: true on the solid side of the melting curve
-  if(sl){const q=pAt(sl,T);cold=q!=null?p>q:T<sl[0][0]?(p>=sl[0][1]?true:false):p<=end(sl)[1]?false:null}
+  if(sl&&!d.m){const q=pAt(sl,T);cold=q!=null?p>q:T<sl[0][0]?(p>=sl[0][1]?true:false):p<=end(sl)[1]?false:null}
   else cold=T<t[0]?p>=t[1]:p<1e6*1.001&&T>t[0]+(d.m?0:1)?false:null;
   if(cold)return'solid';if(cold==null)return null;
   if(t&&T<t[0]){const L=d.sv;if(!L)return null;const q=pAt(L,T);return q==null?(p>L[0][1]&&T<L[0][0]?'solid':null):p>q?'solid':'gas'}
@@ -87,11 +109,11 @@ function at(s,T,p){
   if(!c)return p<=end(L)[1]?'gas':null;
   return p<c[1]?'gas':'fluid'}
 D.He.t2=[2.1768,5041.8];
-const NAME={solid:'solid',liquid:'liquid',gas:'gas',fluid:'supercritical fluid',super:'superfluid (helium II)',graphite:'graphite',diamond:'diamond'};
-const SHORT={fluid:'supercritical',super:'superfluid'};
-const COL={solid:'#b9c8fb',liquid:'#8fded2',gas:'#fbe0a0',fluid:'#e3d3f5',super:'#f3b6cf',graphite:'#c3c9d6',diamond:'#cfe8f7'};
-const EXTRA={fluid:'Above the critical temperature and pressure, liquid and gas can no longer be told apart.',super:'Part of this liquid flows without friction.',graphite:'The stable form of carbon here.',diamond:'The stable form of carbon here. Brought back to normal pressure and room temperature, diamond stays diamond: the change to graphite is immeasurably slow.'};
-const LINE={lv:['#0b6b5f','boiling'],sl:['#b4451f','melting'],sv:['#3a55c4','sublimation'],la:['#a3195b','superfluid transition (λ line)'],ss:['#16181d','graphite and diamond']};
+const NAME={solid:'solid',liquid:'liquid',gas:'gas',fluid:'supercritical fluid',super:'superfluid (helium II)',graphite:'graphite',diamond:'diamond',alpha:'α-iron (solid)',gamma:'γ-iron (solid)',delta:'δ-iron (solid)',epsilon:'ε-iron (solid)',ae:'α or ε, depending on its past'};
+const SHORT={fluid:'supercritical',super:'superfluid',alpha:'α',gamma:'γ',delta:'δ',epsilon:'ε',ae:'α or ε'};
+const COL={solid:'#b9c8fb',liquid:'#8fded2',gas:'#fbe0a0',fluid:'#e3d3f5',super:'#f3b6cf',graphite:'#c3c9d6',diamond:'#cfe8f7',alpha:'#b9c8fb',gamma:'#dccdf8',delta:'#a6d9ee',epsilon:'#93a9ee',ae:'#a6b8f4'};
+const EXTRA={fluid:'Above the critical temperature and pressure, liquid and gas can no longer be told apart.',super:'Part of this liquid flows without friction.',graphite:'The stable form of carbon here.',diamond:'The stable form of carbon here. Brought back to normal pressure and room temperature, diamond stays diamond: the change to graphite is immeasurably slow.',alpha:'Body-centred cubic, called ferrite in steel. Magnetic below 1043 K.',gamma:'Face-centred cubic, called austenite in steel.',delta:'Body-centred cubic, like α-iron.',epsilon:'Hexagonal close-packed. It exists only under high pressure.',ae:'On compression α-iron turns into ε-iron later than the equilibrium would have it, and on release it changes back later too. What is found here depends on where the iron comes from.'};
+const LINE={lv:['#0b6b5f','boiling'],sl:['#b4451f','melting'],sv:['#3a55c4','sublimation'],la:['#a3195b','superfluid transition (λ line)'],ss:['#16181d','graphite and diamond'],ag:['#16181d','change of crystal form'],gd:['#16181d',''],ge:['#16181d',''],b1:['#16181d',''],b2:['#16181d','']};
 const NOTE={H:'For normal hydrogen, in which three quarters of the molecules have parallel nuclear spins.',He:'For helium-4, practically all of natural helium.',C:'Only the boundary of graphite and diamond is drawn, where it was measured. Melting and evaporation are missing.',Cl:'The melting curve under pressure is missing.',Hg:'The vapour pressure is drawn between 298 and 750 K only; the critical point lies far beyond it.'};
 const U=[[1e9,'GPa'],[1e6,'MPa'],[1e3,'kPa'],[1,'Pa'],[1e-3,'mPa'],[1e-6,'µPa']],nf=(v,n)=>v.toLocaleString(A.lang(),{maximumSignificantDigits:n});
 const fP=(p,n=3)=>{const u=U.find(x=>p>=x[0]*.9995)||U[5];return nf(p/u[0],n)+' '+u[1]};
@@ -105,7 +127,7 @@ function regions(){
     const put=(from,to,k)=>{k=k||'none';(P[k]=P[k]||[]).push(`M${(X0+i*cw).toFixed(2)} ${y(10**to).toFixed(1)}h${(cw+.3).toFixed(2)}V${y(10**from).toFixed(1)}h-${(cw+.3).toFixed(2)}z`)};
     for(let j=1;j<=m;j++){const q=c+(d-c)*j/m,k=at(s,T,10**q);if(k!==st){let u=q-(d-c)/m,v=q;for(let r=0;r<9;r++){const h=(u+v)/2;if(at(s,T,10**h)===st)u=h;else v=h}put(lo,v,st);lo=v;st=k}}
     put(lo,d,st)}
-  return Object.entries(P).map(([k,v])=>`<path d="${v.join('')}" fill="${k==='none'?'url(#phh)':COL[k]}"/>`).join('')}
+  return Object.entries(P).map(([k,v])=>`<path d="${v.join('')}" fill="${k==='none'?'url(#phh)':k==='ae'?'url(#phm)':COL[k]}"/>`).join('')}
 // the name of each area where it fits: level in the middle of a wide part, upright in a narrow one, else left out (the text below names the phase)
 function labels(){
   const s=cur.s,[a,b,c,d]=win(),nx=58,ny=50,cx=(X1-X0)/nx,cy=(Y1-Y0)/ny,G=[],K=new Set();
@@ -120,12 +142,14 @@ function svg(e){
   const d=D[cur.s],[a,b,c,f]=win(),st=[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000].find(v=>(b-a)/v<=6),xs=[],ys=[],ps=Math.ceil((f-c)/8);
   for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)xs.push(v);for(let v=Math.ceil(c);v<=f;v++)if((v%ps+ps)%ps===0)ys.push(v);
   const seg=(k,L,dash)=>L.length<2?'':`<polyline points="${L.map(([T,p])=>x(T).toFixed(1)+','+y(p).toFixed(1)).join(' ')}" fill="none" stroke="${LINE[k][0]}" stroke-width="2.4" stroke-linejoin="round"${dash?' stroke-dasharray="5 4"':''}/>`;
-  const line=k=>!d[k]?'':d.iv?seg(k,d[k].filter(q=>q[0]<=d.iv*1.0001))+seg(k,d[k].filter(q=>q[0]>=d.iv*.9999),1):seg(k,d[k],k==='sv'&&!d.m&&cur.s!=='Ar');
-  const mel=d.m?seg('sl',[[d.mp,Math.max(d.t[1],1e-7)],[d.mp,1e6]]):'';
+  const line=k=>!d[k]?'':k==='sl'&&d.m?seg(k,d[k].filter(q=>q[1]<=FE.meas*1.04e9))+seg(k,d[k].filter(q=>q[1]>=FE.meas*.97e9),1):/^(ag|gd|ge|b1|b2)$/.test(k)?seg(k,d[k],k[0]==='b'):d.iv?seg(k,d[k].filter(q=>q[0]<=d.iv*1.0001))+seg(k,d[k].filter(q=>q[0]>=d.iv*.9999),1):seg(k,d[k],k==='sv'&&!d.m&&cur.s!=='Ar');
+  const mel=d.m&&!d.sl?seg('sl',[[d.mp,Math.max(d.t[1],1e-7)],[d.mp,1e6]]):'';
+  // iron: dotted frames where the sources disagree, the edge of the Earth's inner core with the uncertainty of the melting point there
+  const core=d.tr&&f>11.5,extra=d.tr?d.fr.map(([u,v,g,h])=>`<rect x="${x(u).toFixed(1)}" y="${y(h).toFixed(1)}" width="${(x(v)-x(u)).toFixed(1)}" height="${(y(g)-y(h)).toFixed(1)}" fill="none" stroke="#16181d" stroke-dasharray="1.5 2.5"/>`).join('')+(core?`<path d="M${X0} ${y(330e9).toFixed(1)}H${X1}" stroke="#16181d" stroke-dasharray="2 3"/><path d="M${x(5730).toFixed(1)} ${y(330e9).toFixed(1)}H${x(6730).toFixed(1)}m0 -4v8M${x(5730).toFixed(1)} ${(y(330e9)-4).toFixed(1)}v8" stroke="#b4451f" stroke-width="2"/>`:''):'';
   const mark=(q,r)=>q&&inW(win(),q[0],q[1])?`<circle cx="${x(q[0]).toFixed(1)}" cy="${y(q[1]).toFixed(1)}" r="4" fill="${r?'#fff':'#16181d'}" stroke="#16181d" stroke-width="1.8"/>`:'';
   const at1=ATM>=10**c&&ATM<=10**f?`<line x1="${X0}" x2="${X1}" y1="${y(ATM).toFixed(1)}" y2="${y(ATM).toFixed(1)}" stroke="#16181d" stroke-dasharray="2 3"/><text x="${X1-3}" y="${(y(ATM)-4).toFixed(1)}" text-anchor="end" class="pha">1 atm</text>`:'';
-  return`<svg viewBox="0 0 ${W} ${HT}" id="phs" role="img" aria-label="${esc(tr('Phase diagram of {0}: temperature to the right, pressure upwards on a logarithmic scale. The sliders below move the dot and the text says what the element is like there.',A.ln(e)))}"><defs><pattern id="phh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eceef2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#c9cdd6" stroke-width="2"/></pattern><clipPath id="phc"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs>
-  ${regions()}<g clip-path="url(#phc)">${['sv','lv','sl','la','ss'].map(line).join('')}${mel}</g>${at1}${labels()}${mark(d.t)}${mark(d.t2)}${mark(d.c,1)}
+  return`<svg viewBox="0 0 ${W} ${HT}" id="phs" role="img" aria-label="${esc(tr('Phase diagram of {0}: temperature to the right, pressure upwards on a logarithmic scale. The sliders below move the dot and the text says what the element is like there.',A.ln(e)))}"><defs><pattern id="phh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eceef2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#c9cdd6" stroke-width="2"/></pattern><pattern id="phm" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${COL.alpha}"/><rect width="4" height="8" fill="${COL.epsilon}"/></pattern><clipPath id="phc"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs>
+  ${regions()}<g clip-path="url(#phc)">${['sv','lv','ag','gd','ge','b1','b2','sl','la','ss'].map(line).join('')}${mel}${extra}</g>${at1}${labels()}${mark(d.t)}${mark(d.t2)}${mark(d.c,1)}${(d.tr||[]).map(q=>mark(q)).join('')}${core?`<text x="${X0+4}" y="${(y(330e9)+12).toFixed(1)}" class="pha">${tr('edge of the inner core')}</text>`:''}
   <rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="none" stroke="currentColor" stroke-opacity=".5"/>
   ${xs.map(v=>`<text x="${Math.min(x(v),W-15).toFixed(1)}" y="${Y1+15}" text-anchor="middle">${A.dec(v)}</text>`).join('')}${ys.map(v=>`<text x="${X0-5}" y="${(y(10**v)+4).toFixed(1)}" text-anchor="end">${fP(10**v)}</text>`).join('')}
   <text x="${(X0+X1)/2}" y="${HT-6}" text-anchor="middle">${tr('temperature, K')}</text>
@@ -133,10 +157,10 @@ function svg(e){
 // what the text beside the dot says: the phase, whether a boundary is near, and what happens at this pressure
 function out(){
   const{s,T,p}=cur,d=D[s],k=at(s,T,p),near=k&&[[1.006,1],[.994,1],[1,1.06],[1,.94]].some(([a,b])=>{const q=at(s,T*a,p*b);return q&&q!==k});
-  const cross=[['sv','sublimes at {0}'],['sl','melts at {0}'],['lv','boils at {0}'],['la','superfluid below {0}']].map(([c,t])=>[d[c]&&tAt(d[c],p),t]).concat(d.m&&p>=d.t[1]?[[d.mp,'melts at {0}']]:[]).filter(v=>v[0]!=null).sort((a,b)=>a[0]-b[0]).map(([v,t])=>tr(t,kT(v)));
-  const vp=d.m&&T>=(d.sv||d.lv)[0][0]&&T<=d.ev?pAt(d.sv||d.lv,T)??(d.lv&&pAt(d.lv,T)):null,few=d.m&&T>=298&&T<(d.sv||d.lv)[0][0]&&PHASEM[s][0]&&!PHASEM[s][0][5];
+  const cross=[['sv','sublimes at {0}'],['sl','melts at {0}'],['lv','boils at {0}'],['la','superfluid below {0}']].map(([c,t])=>[d[c]&&tAt(d[c],p),t]).concat(d.ag?[['ag','α to γ at {0}'],['ge','ε to γ at {0}'],['gd','γ to δ at {0}']].map(([c,t])=>[tAt(d[c],p),t]):[]).concat(d.m&&!d.sl&&p>=d.t[1]?[[d.mp,'melts at {0}']]:[]).filter(v=>v[0]!=null).sort((a,b)=>a[0]-b[0]).map(([v,t])=>tr(t,kT(v)));
+  const vp=d.m&&p<=1.001e6&&T>=(d.sv||d.lv)[0][0]&&T<=d.ev?pAt(d.sv||d.lv,T)??(d.lv&&pAt(d.lv,T)):null,few=d.m&&p<=1.001e6&&T>=298&&T<(d.sv||d.lv)[0][0]&&PHASEM[s][0]&&!PHASEM[s][0][5];
   // on the two marked points themselves the name of the point stands in place of a phase
-  const is=q=>q&&Math.abs(T/q[0]-1)<1e-3&&Math.abs(p/q[1]-1)<5e-3,pt=is(d.t)?['Triple point','Solid, liquid and gas exist together here.']:is(d.c)?['Critical point','The boundary between liquid and gas ends here.']:null;
+  const is=q=>q&&Math.abs(T/q[0]-1)<1e-3&&Math.abs(p/q[1]-1)<5e-3,pt=is(d.t)?['Triple point','Solid, liquid and gas exist together here.']:is(d.c)?['Critical point','The boundary between liquid and gas ends here.']:(d.tr||[]).some(is)?['Triple point','Three phases exist together here.']:null;
   const c=A.dec((T-273.15).toFixed(T<1000?1:0)).replace('-','−');
   return`<p class="phv"><b>${kT(T)}</b> (${c} °C), <b>${Math.abs(p-ATM)<1?'1 atm':fP(p)}</b>: <b class="phk" style="background:${k&&!pt?COL[k]:'#eceef2'}">${pt?tr(pt[0]):k?tr(NAME[k]):tr('not known here')}</b></p><p class="note">${pt?tr(pt[1]):k?(near?tr('Close to a boundary: on the line itself two phases exist together.')+' ':'')+(EXTRA[k]?tr(EXTRA[k]):''):tr('The curves that we have do not settle what the element is like here.')} ${cross.length&&!pt?`${tr('At this pressure:')} ${cross.join('; ')}.`:''}${vp!=null&&vp>=1e-9?' '+(d.iv&&T>d.iv?tr('Vapour pressure at this temperature: about {0}, interpolated.',fP(vp,1)):tr('Vapour pressure at this temperature: {0}.',fP(vp,2))):few||vp!=null?' '+tr('Vapour pressure at this temperature: less than a billionth of a pascal.'):''}</p>`}
 function move(quiet){
@@ -152,6 +176,12 @@ const HEL=()=>{const c=(...n)=>`<sup class="rf0">${n.map(i=>`<a href="${S[i-1][1
   <p>${tr('The change is called the λ transition, because the curve of the heat capacity looks like this Greek letter.')}${c(2)} ${tr('On the diagram it is a line of its own inside the liquid.')}</p>
   <p><b>${tr('Why does it not freeze?')}</b> ${tr('Helium atoms hardly attract each other, and being light they keep moving even close to absolute zero, as quantum mechanics demands. So helium stays liquid at normal pressure however cold it is; the solid needs more than 25 bar. That is why it has no triple point of solid, liquid and gas.')}${c(2,3)}</p>
   <p><b>${tr('Why does it flow like that?')}</b> ${tr('Atoms of helium-4 are bosons: any number of them may share the same quantum state, and below the transition a large number move as one. Atoms of helium-3 are fermions, which cannot do this singly. They have to form pairs first, and that succeeds only about two thousandths of a degree above absolute zero.')}${c(4,5)}</p></div>`};
+const IRON=()=>{const S=[['Dorogokupets et al. 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5338021/'],['Dewaele et al. 2015','https://www.researchgate.net/publication/277898152_Mechanism_of_the_a-e_Phase_transformation_in_iron'],['Zarkevich and Johnson 2015','https://arxiv.org/abs/1412.1849'],['Morard et al. 2018','https://doi.org/10.1029/2018GL079950'],['Anzellini et al. 2013','https://igppweb.ucsd.edu/~guy/sio224/anzellini_2013.pdf'],['Review of the phase diagrams of transition metals','https://iopscience.iop.org/article/10.1088/1361-648X/ae3bc6']],c=(...n)=>`<sup class="rf0">${n.map(i=>`<a href="${S[i-1][1]}" target="_blank" rel="noopener" title="${esc(S[i-1][0])}" aria-label="${tr('Source')} ${i}">${i}</a>`).join(', ')}</sup>`,go=(T,p,w,l)=>`<button type="button" class="sm" data-phd="${T}:${p}:${w}">${tr(l)}</button>`;
+  return`<div class="phhe"><h4>${tr('The four forms of iron')}</h4><div class="phb">${go(298,ATM,0,'In a room')}${go(1400,ATM,0,'In a forge, 1400 K')}${go(500,1e10,1,'α or ε, 10 GPa')}${go(6000,3.4e11,2,'In the inner core')}</div>
+  <ul><li>${tr('On heating at normal pressure solid iron changes its crystal twice: α turns into γ at 1185 K and γ into δ at 1667 K; δ melts at 1811 K.')}${c(1)}</li>
+  <li>${tr('A fourth form, ε, appears under pressure. At room temperature a careful compression turned α into ε from 14.9 GPa on, and on release ε began to change back at 12 GPa.')}${c(2)} ${tr('A calculation puts the equilibrium of the two at 8.4 GPa. We know a band here, not a line.')}${c(3)}</li>
+  <li>${tr('The Earth’s core is mostly iron. At its outer edge, at 136 GPa, pure iron melts at about 4250 K,')}${c(4)} ${tr('at the edge of the inner core, at 330 GPa, at about 6230 K, give or take 500. This second value is extrapolated.')}${c(5)} ${tr('So the same metal can be liquid further out and solid in the middle, where the pressure is highest. The core also holds lighter elements, which lower the melting point.')}</li>
+  <li>${tr('Whether iron is really ε in the inner core is debated: some calculations favour a body-centred form there, experiments mostly found ε.')}${c(6)}</li></ul></div>`};
 function fig(e){
   build();
   const box=b=>`<section class="full phx"><h3>${tr('Phase diagram')}</h3>${b}</section>`;
@@ -162,16 +192,16 @@ function fig(e){
   else if(G!==lastT){lastT=G;const i=d.w.findIndex(k=>inW(k,G,cur.p));if(i>=0){cur.T=G;if(!inW(d.w[w],G,cur.p))w=i}}
   const[a,b,c,f]=d.w[w],q=(v,t)=>v&&inW(d.w[w],v[0],v[1])?`<button type="button" class="sm" data-phd="${v[0]}:${v[1]}:${w}">${tr(t)}</button>`:'';
   clamp();setTimeout(()=>{if(cur&&cur.s===e.s)move(true)});
-  return box(`${d.w.length>1?`<div class="seg phw" role="group" aria-label="${tr('Part of the diagram')}">${[e.s==='H'||e.s==='He'?'At low temperature':'Around the triple point','Whole range'].map((t,i)=>`<button type="button" data-phw="${i}" aria-pressed="${i===w}">${tr(t)}</button>`).join('')}</div>`:''}
+  return box(`${d.w.length>1?`<div class="seg phw" role="group" aria-label="${tr('Part of the diagram')}">${(d.tr?['Up to 10 atm','Up to 20 GPa','To the Earth’s core']:[e.s==='H'||e.s==='He'?'At low temperature':'Around the triple point','Whole range']).map((t,i)=>`<button type="button" data-phw="${i}" aria-pressed="${i===w}">${tr(t)}</button>`).join('')}</div>`:''}
   ${svg(e)}<div id="pho" aria-live="polite">${out()}</div>
   <label class="phr">${tr('Temperature')}<input type="range" id="phT" min="${a}" max="${b}" step="${(b-a)/1000}" value="${cur.T}"></label><label class="phr">${tr('Pressure')}<input type="range" id="phP" min="${c}" max="${f}" step="0.01" value="${Math.log10(cur.p)}"></label>
-  <div class="phb">${ATM>=10**c?`<button type="button" class="sm" data-phd="::${w}">1 atm</button>`:''}${q(d.t,'Triple point')}${q(d.t2,'Lower λ point')}${q(d.c,'Critical point')}</div>
-  <p class="phl">${['sl','lv','sv','la','ss'].filter(k=>d[k]||k==='sl'&&d.m).map(k=>`<span><i style="background:${LINE[k][0]}"></i>${tr(LINE[k][1])}</span>`).join('')}${miss.map(k=>`<span><i class="a" style="background:${COL[k]}"></i>${tr(NAME[k])}</span>`).join('')}</p>
-  <p class="note">${NOTE[e.s]?tr(NOTE[e.s])+' ':''}${tr('The pressure scale is logarithmic: equal distances mean equal ratios.')} ${d.m?tr('Curves up to {0}: equations fitted to measurements, good to about 5%.',kT(PHASEM[e.s][1]?PHASEM[e.s][1][4]:PHASEM[e.s][0][4]||d.mp))+' '+tr(d.iv?'Dashed: not measured, interpolated from there to the boiling point.':'The boiling point of this element is only an estimate or does not fit these curves, so the stretch up to it is left open.')+' '+tr('How pressure shifts the melting point is missing here. Up to 10 atm the shift is less than one degree, so the line is drawn vertical.')+' ':d.sv&&e.s!=='Ar'?tr('Dashed: an older fit, less certain.')+' ':''}${e.s==='C'?'':tr('Different crystal forms of the solid are not told apart.')+' '}${tr('Striped: our curves do not reach there.')} ${tr('Sources:')} ${(PHASES_SRC[e.s]||[['','Alcock, Itkin, Horrigan 1984','https://doi.org/10.1179/cmq.1984.23.3.309'],['','Caltech','https://mmrc.caltech.edu/PVD/manuals/Metals%20Vapor%20pressure.pdf']]).map(v=>`<a href="${esc(v[2])}" target="_blank" rel="noopener">${esc(v[1])}</a>`).join(', ')}.</p>${e.s==='He'?HEL():''}`)}
+  <div class="phb">${ATM>=10**c?`<button type="button" class="sm" data-phd="::${w}">1 atm</button>`:''}${q(d.t,'Triple point')}${q(d.t2,'Lower λ point')}${q(d.c,'Critical point')}${(d.tr||[]).map(v=>q(v,v[2])).join('')}</div>
+  <p class="phl">${['sl','lv','sv','la','ss','ag'].filter(k=>!(d.tr&&w&&k[1]==='v')&&(d[k]||k==='sl'&&d.m)).map(k=>`<span><i style="background:${LINE[k][0]}"></i>${tr(LINE[k][1])}</span>`).join('')}${miss.map(k=>`<span><i class="a" style="background:${COL[k]}"></i>${tr(NAME[k])}</span>`).join('')}</p>
+  <p class="note">${NOTE[e.s]?tr(NOTE[e.s])+' ':''}${tr('The pressure scale is logarithmic: equal distances mean equal ratios.')} ${d.m?(d.tr&&w?tr('Under high pressure: melting was measured up to 205 GPa, beyond that the line is extrapolated (dashed). At the edge of the inner core the red bar shows the uncertainty. Dotted frames: different measurements and calculations put the triple point somewhere in here. Other lines are simplified to straight ones at low pressure.'):tr('Curves up to {0}: equations fitted to measurements, good to about 5%.',kT(PHASEM[e.s][1]?PHASEM[e.s][1][4]:PHASEM[e.s][0][4]||d.mp))+' '+tr(d.iv?'Dashed: not measured, interpolated from there to the boiling point.':'The boiling point of this element is only an estimate or does not fit these curves, so the stretch up to it is left open.')+' '+(d.tr?'':tr('How pressure shifts the melting point is missing here. Up to 10 atm the shift is less than one degree, so the line is drawn vertical.')))+' ':d.sv&&e.s!=='Ar'?tr('Dashed: an older fit, less certain.')+' ':''}${e.s==='C'||d.tr?'':tr('Different crystal forms of the solid are not told apart.')+' '}${d.tr&&w?'':tr('Striped: our curves do not reach there.')} ${tr('Sources:')} ${(PHASES_SRC[e.s]||[['','Alcock, Itkin, Horrigan 1984','https://doi.org/10.1179/cmq.1984.23.3.309'],['','Caltech','https://mmrc.caltech.edu/PVD/manuals/Metals%20Vapor%20pressure.pdf'],...(d.tr?[['','Anzellini 2013','https://doi.org/10.1126/science.1233514'],['','Dorogokupets 2017','https://doi.org/10.1038/srep41863'],['','PALEOS 2026','https://arxiv.org/pdf/2605.03741'],['','Morard 2018','https://doi.org/10.1029/2018GL079950'],['','Zarkevich 2015','https://arxiv.org/abs/1412.1849']]:[])]).map(v=>`<a href="${esc(v[2])}" target="_blank" rel="noopener">${esc(v[1])}</a>`).join(', ')}.</p>${e.s==='He'?HEL():''}${d.tr?IRON():''}`)}
 document.addEventListener('input',ev=>{const t=ev.target;if(!cur||t.id!=='phT'&&t.id!=='phP')return;if(t.id==='phT')cur.T=+t.value;else cur.p=10**+t.value;move()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-phw],[data-phd],[data-pho]');if(!b)return;const v=b.dataset;
   if(v.pho)return A.open();
-  if(v.phw){w=+v.phw;clamp();A.again();const n=document.querySelector(`[data-phw="${w}"]`);if(n)n.focus({preventScroll:true});A.sync();return}
+  if(v.phw){w=+v.phw;const s=(D[cur.s].ws||[])[w];if(s&&!inW(win(),cur.T,cur.p))[cur.T,cur.p]=s;clamp();A.again();const n=document.querySelector(`[data-phw="${w}"]`);if(n)n.focus({preventScroll:true});A.sync();return}
   const[T,p,i]=v.phd.split(':');if(T)cur.T=+T;cur.p=p?+p:ATM;if(+i!==w){w=+i;A.again()}move()});
 // a click on the figure, or a drag with the mouse; on a touch screen a drag scrolls the page as usual
 const point=ev=>{const s=ev.target.closest&&ev.target.closest('#phs');if(!s||!cur)return;const r=s.getBoundingClientRect(),u=(ev.clientX-r.left)*W/r.width,v=(ev.clientY-r.top)*HT/r.height;if(u<X0-4||u>X1+4||v<Y0-4||v>Y1+4)return;const[a,b,c,d]=win();cur.T=a+(b-a)*(u-X0)/(X1-X0);cur.p=10**(c+(d-c)*(Y1-v)/(Y1-Y0));move()};

@@ -20,7 +20,8 @@ def test_known_states(open_page):
         ('He', 1.3, 50, 'gas'), ('He', 300, 2e10, 'solid'),
         ('C', 1600, ATM, 'graphite'), ('C', 1600, 6e9, 'diamond'), ('Hg', 298.2, ATM, 'liquid'), ('Hg', 700, ATM, 'gas'), ('Hg', 230, ATM, 'solid'),
         ('Ar', 85, ATM, 'liquid'), ('Ar', 300, ATM, None), ('O', 90, ATM, 'liquid'), ('Cl', 298, ATM, 'gas'), ('Cl', 298, 9e5, 'liquid'),
-        ('Fe', 298, ATM, 'solid'), ('Fe', 2000, ATM, 'liquid'), ('Fe', 3200, ATM, 'gas'), ('Fe', 1500, 1e-4, 'gas'), ('Cs', 310, ATM, 'liquid'),
+        ('Fe', 298, ATM, 'alpha'), ('Fe', 1400, ATM, 'gamma'), ('Fe', 1700, ATM, 'delta'), ('Fe', 300, 5e9, 'alpha'), ('Fe', 300, 1e10, 'ae'), ('Fe', 300, 2e10, 'epsilon'),
+        ('Fe', 1500, 1e10, 'gamma'), ('Fe', 5500, 3.3e11, 'epsilon'), ('Fe', 4500, 1.36e11, 'liquid'), ('Fe', 3000, 1.36e11, 'epsilon'), ('Fe', 2000, ATM, 'liquid'), ('Fe', 3200, ATM, 'gas'), ('Fe', 1500, 1e-4, 'gas'), ('Cs', 310, ATM, 'liquid'),
         ('Y', 3100, ATM, 'liquid'), ('Pu', 800, 1, 'solid'), ('Sm', 1500, 100, 'gas')]:
         got = ask(page, f"return A.at('{s}',{T},{p})")
         if (s, T) == ('Ar', 300):
@@ -31,7 +32,7 @@ def test_known_states(open_page):
 def test_gaps_stay_gaps(open_page):
     page = open_page()
     for s, T, p in [('C', 1000, 2e9), ('C', 2100, ATM), ('Cl', 250, 1e8), ('O', 100, 1e8), ('Hg', 260, .01), ('Ne', 22, 1000), ('Xe', 300, 1e9),
-                    ('U', 3000, 1000), ('Th', 3000, 5000), ('Fe', 3300, 5e5), ('Cs', 250, 1e-5)]:
+                    ('U', 3000, 1000), ('Th', 3000, 5000), ('Fe', 3300, 5e5), ('Fe', 3300, 1e9), ('Fe', 3000, 4e11), ('Cs', 250, 1e-5)]:
         assert ask(page, f"return A.at('{s}',{T},{p})") is None, (s, T, p)
 
 
@@ -62,6 +63,22 @@ def test_the_vapour_pressure_of_metals(open_page):
     assert not bad
     assert sorted(ask(page, "return Object.entries(A.D).filter(([s,d])=>d.m&&!d.iv).map(x=>x[0])")) == sorted('Th Pa U Np Pu Cm'.split())
     assert ask(page, 'return Object.keys(A.D).length') == 76
+
+
+def test_iron_under_high_pressure(open_page):
+    page = open_page()
+    # melting: 1811 K at 1 atm, both branches of Anzellini 2013 meet, 4250 ± 250 K at 136 GPa (Morard 2018), 6230 ± 500 K at 330 GPa
+    for p, want, tol in [(ATM, 1811.15, .1), (5.2e9, 1991, 1), (98.5e9, 3712, 12), (1.36e11, 4250, 250), (3.3e11, 6230, 50)]:
+        assert abs(ask(page, f'return A.tAt(A.D.Fe.sl,{p})') - want) < tol, p
+    for line, p, want in [('ag', ATM, 1185), ('gd', ATM, 1667), ('ag', 7.3e9, 820), ('ge', 7.31e9, 820), ('gd', 5.2e9, 1991), ('ge', 98.49e9, 3712)]:
+        assert abs(ask(page, f'return A.tAt(A.D.Fe.{line},{p})') - want) < 3, (line, p)
+    # no gap between the forms: from 300 K to the melting point every state has a name up to the edge of the figure
+    assert ask(page, "for(let g=8;g<11.55;g+=.05)for(let T=300;T<3000;T+=50)if(!A.at('Fe',T,10**g))return[T,g];return 0") == 0
+    page = opened(open_page, '#iron&view=state&level=expert')
+    for i, name in enumerate(['α-iron (solid)', 'γ-iron (solid)', 'ε-iron (solid)']):
+        page.click(f'[data-phw="{i}"]')
+        assert page.inner_text('.phk') == name
+    assert page.locator('.phhe .rf0 a').count() == 6 and 'boiling' not in page.inner_text('.phl')
 
 
 def opened(open_page, address, lang='en', width=1440):
@@ -137,7 +154,7 @@ def test_the_tour_quotes_the_diagrams(open_page):
     assert abs(at('Cl', 'lv', .774e6) - 298.15) < .1 and '0.77 MPa' in text[2]
     assert abs(at('C', 'ss', 5.2535e9) - 1600) < 1 and '5.3 GPa' in text[5] and 51000 < 5.2535e9 / ATM < 52500
     assert abs(at('W', 'sv', 8.15e-6) - 2500) < 2 and '8 µPa' in text[7] and abs(at('Zn', 'sv', 10.6) - 673) < 1
-    want = ['liquid', 'Triple point', 'liquid', 'solid', 'Critical point', 'diamond', 'superfluid (helium II)', 'solid', 'not known here']
+    want = ['liquid', 'Triple point', 'liquid', 'solid', 'Critical point', 'diamond', 'superfluid (helium II)', 'solid', 'ε-iron (solid)', 'α or ε, depending on its past']
     for k, phase in enumerate(want):
         page.evaluate(f"tourGo(TOURS.findIndex(t=>t.id==='phases'),{k})")
         page.wait_for_function("w=>document.querySelector('.phk')&&document.querySelector('.phk').textContent===w", arg=phase)
