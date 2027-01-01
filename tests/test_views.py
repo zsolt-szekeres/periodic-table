@@ -540,3 +540,11 @@ def test_the_density_view_can_show_the_solids_alone(open_page):
     assert page.get_attribute('[data-ds="1"]', 'aria-pressed') == 'true' and 'Csak a szilárdak' in page.inner_text('[data-ds="1"]')
     page.click('[data-ds="0"]')
     assert page.locator('#key .bar.air').count() == 1
+
+
+def test_the_activity_series_fades_the_rest(open_page):
+    lit = "[...document.querySelectorAll('#pt .tile:not(.dim)')].map(t=>TEST.E[t.dataset.z-1].s).sort().join(' ')"
+    page = open_page('#view=redox&level=starter')
+    assert page.evaluate(lit) == 'Ag Al Au Ca Cu Fe H K Mg Na Ni Pb Sn Zn'
+    page.click('#level [data-lv="2"]')
+    assert page.locator('#pt .tile.dim').count() == 0
