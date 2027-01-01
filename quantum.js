@@ -106,7 +106,7 @@ function boxesOf(e,o){
 }
 
 // school model of promotion (advanced level): moving paired electrons into empty p or d orbitals shows why S can be 2-, 4- or 6-valent
-const PEX={Be:['','BeCl₂'],B:['','BF₃'],C:['','CH₄'],Mg:['','MgCl₂'],Al:['','AlCl₃'],Si:['','SiCl₄'],P:['PCl₃','PCl₅'],S:['H₂S','SO₂','SF₆'],Cl:['HCl','HClO₂','HClO₃','HClO₄'],Br:['HBr','BrF₃','BrF₅','HBrO₄'],I:['HI','IF₃','IF₅','IF₇']};
+const PEX={Be:['','BeCl₂'],B:['','BF₃'],C:['','CH₄'],Al:['','AlCl₃'],Si:['','SiCl₄'],P:['PCl₃','PCl₅'],S:['H₂S','SO₂','SF₆'],Cl:['HCl','HClO₂','HClO₃','HClO₄'],Br:['HBr','BrF₃','BrF₅','HBrO₄'],I:['HI','IF₃','IF₅','IF₇']};
 function promoPart(e){
   if(!PEX[e.s]||A.level()<3)return'';const o={...fill(e.z)},n=e.per,s=n+'s',p=n+'p',d=(n-1+(n>=4?1:0))+'d',dd=n>=3?n+'d':null;
   // for period 3 the empty d subshell is 3d; for periods 4 and 5 it is the n d shell above the filled (n-1)d

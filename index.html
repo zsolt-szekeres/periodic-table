@@ -419,8 +419,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=e5fb3d6e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=cbd0bde9"></script>
-<script src="about.js?v=67e949d4"></script>
+<script src="hu.js?v=97570086"></script>
+<script src="about.js?v=324b9a58"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -434,21 +434,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="cells.js?v=3b541360"></script>
 <script src="lattice.js?v=1d88161d"></script>
 <script src="quantum-data.js?v=63425b6f"></script>
-<script src="quantum.js?v=ea7f6099"></script>
+<script src="quantum.js?v=96bed8b9"></script>
 <script src="enscales.js?v=a9b7e0af"></script>
 <script src="radii.js?v=72f41f6e"></script>
-<script src="hazard.js?v=f9a7ed4d"></script>
+<script src="hazard.js?v=dac1d50e"></script>
 <script src="room.js?v=3782e9be"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=02a06cb4"></script>
 <script src="tourmap.js?v=39eac0ee"></script>
-<script src="tours.js?v=58d2f25b"></script>
+<script src="tours.js?v=2cf0971e"></script>
 <script src="tourfigs.js?v=5db4d79d"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=a110b1f6"></script>
-<script src="reactions.js?v=e97a6c23"></script>
+<script src="reactions.js?v=60170d3f"></script>
 <script src="phases.js?v=17740ba2"></script>
 <script>
 {
@@ -948,18 +948,18 @@ function lewisMol([f,c,L,P]){
 const HLQ=e=>e.s==='Og',hlT=e=>timeS(e.hl)+(HLQ(e)?' ('+tr('not confirmed')+')':'');
 const OXK={B:['Basic','#8fbaf2'],A:['Amphoteric','#c7a8ea'],C:['Acidic','#f3a08f'],N:['Neutral','#cfd9c2'],X:['No common oxide','#e3e8ef']};
 const OXD=(()=>{const o={},put=(L,k,F)=>{const f=F.split(' ');L.split(' ').forEach((s,i)=>o[s]=[[f[i],k]])};
- put('Li Na K Rb Cs Mg Ca Sr Ba Ra Sc Y La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Fe Co Ni Cu Ag Cd Hg Tl Bi In','B','Li2O Na2O K2O Rb2O Cs2O MgO CaO SrO BaO RaO Sc2O3 Y2O3 La2O3 CeO2 Pr6O11 Nd2O3 Pm2O3 Sm2O3 Eu2O3 Gd2O3 Tb4O7 Dy2O3 Ho2O3 Er2O3 Tm2O3 Yb2O3 Lu2O3 Ac2O3 ThO2 FeO CoO NiO CuO Ag2O CdO HgO Tl2O Bi2O3 In2O3');
+ put('Li Na K Rb Cs Mg Ca Sr Ba Ra Sc Y La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Co Ni Cu Ag Cd Hg Tl Bi In','B','Li2O Na2O K2O Rb2O Cs2O MgO CaO SrO BaO RaO Sc2O3 Y2O3 La2O3 CeO2 Pr6O11 Nd2O3 Pm2O3 Sm2O3 Eu2O3 Gd2O3 Tb4O7 Dy2O3 Ho2O3 Er2O3 Tm2O3 Yb2O3 Lu2O3 Ac2O3 ThO2 CoO NiO CuO Ag2O CdO HgO Tl2O Bi2O3 In2O3');
  put('Be Al Zn Ga Ge Sn Pb Sb Te Ti Zr Hf Nb Ta Au Po U','A','BeO Al2O3 ZnO Ga2O3 GeO2 SnO2 PbO Sb2O3 TeO2 TiO2 ZrO2 HfO2 Nb2O5 Ta2O5 Au2O3 PoO2 UO3');
  put('B C N Si P S Cl Se I Mo Tc W Re Os','C','B2O3 CO2 N2O5 SiO2 P4O10 SO3 Cl2O7 SeO2 I2O5 MoO3 Tc2O7 WO3 Re2O7 OsO4');
  o.H=[['H2O','N']];'He Ne Ar Kr Xe Rn'.split(' ').forEach(s=>o[s]=[[null,'X']]);
- o.V=[['V2O3','B'],['V2O5','A']];o.Cr=[['CrO','B'],['Cr2O3','A'],['CrO3','C']];o.Mn=[['MnO','B'],['MnO2','A'],['Mn2O7','C']];o.As=[['As2O3','A'],['As2O5','C']];o.Br=[['Br2O','C']];o.Ru=[['RuO4','C']];return o})();
-const OXN={Br:'bromine oxides are unstable and break down below room temperature; Br₂O gives hypobromous acid, HOBr',Ru:'RuO₄, like OsO₄, dissolves in alkali; the common RuO₂ hardly reacts with acids or bases',H:'pure water is neutral, yet it can donate or accept a proton',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'Fe₂O₃ is weakly amphoteric',In:'its hydroxide dissolves only in traces even in concentrated sodium hydroxide, so some books call it weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'xenon forms several oxides, among them the explosive XeO₃ and XeO₄; none is common'};
+ o.V=[['V2O3','B'],['V2O5','A']];o.Fe=[['Fe2O3','B']];o.F=[[null,'X']];o.Cr=[['Cr2O3','A'],['CrO3','C']];o.Mn=[['MnO','B'],['MnO2','A'],['Mn2O7','C']];o.As=[['As2O3','A'],['As2O5','C']];o.Br=[['Br2O','C']];o.Ru=[['RuO4','C']];return o})();
+const OXN={Br:'bromine oxides are unstable and break down below room temperature; Br₂O gives hypobromous acid, HOBr',Ru:'RuO₄, like OsO₄, dissolves in alkali; the common RuO₂ hardly reacts with acids or bases',H:'pure water is neutral, yet it can donate or accept a proton',C:'carbon monoxide, CO, is neutral',N:'N₂O and NO are neutral',Fe:'it also dissolves a little in strong alkali, so it is weakly amphoteric; FeO is basic',Cr:'chromium(II) hydroxide, Cr(OH)₂, is basic; solid CrO is not known in nature, only as a thin film grown in the laboratory',F:'its compounds with oxygen, such as OF₂, are fluorides of oxygen: fluorine attracts electrons more strongly, so in OF₂ oxygen is at +2',In:'its hydroxide dissolves only in traces even in concentrated sodium hydroxide, so some books call it weakly amphoteric',Cu:'CuO is weakly amphoteric',Pb:'PbO₂ is amphoteric too',Sn:'SnO is amphoteric too',Xe:'xenon forms several oxides, among them the explosive XeO₃ and XeO₄; none is common'};
 const oxaTxt=e=>{const L=OXD[e.s];if(!L)return null;return L.map(([f,k])=>f?`${chem(f)}: ${tr(OXK[k][0]).toLowerCase()}`:tr(OXK[k][0])).join('; ')+(OXN[e.s]?`; ${tr(OXN[e.s])}`:'')};
 const oxaTip=e=>mode==='oxa'&&OXD[e.s]?`<span class="fm"><span>${oxaTxt(e)}</span></span>`:'';
 // hazard class
 const HZ=window.HAZARD,hz=e=>HZ.of(e);let hazF=null;
 function hazT(e){const h=hz(e),i=lang==='hu'?1:0;if(!h)return'—';const L=h.h.map(c=>HZ.H[c][i]+' ('+c+')').join('; ');
-  return HZ.K[h.c][i]+(L?`<small>${h.pow?tr('as a powder')+': ':''}${L}</small>`:'')+(h.own&&h.c!=='r'?`<small>${tr('not classified in the European Union, our own judgement')}</small>`:'')}
+  return HZ.K[h.c][i]+(L?`<small>${h.pow?tr('as a powder')+': ':''}${L}</small>`:'')+(h.own&&h.c!=='r'?`<small>${tr('not classified in the European Union, our own judgement')}</small>`:'')+(HZ.N[e.s]?`<small>${HZ.N[e.s][i]}</small>`:'')}
 // four radii and the atomic volume
 const RD=window.RADII,IONS=e=>(RD.ion[e.s]||'').split(' ').filter(Boolean).map(t=>t.split(':').map(Number));
 const ionT=(e,q)=>e.s+(Math.abs(q)>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[Math.abs(q)]:'')+(q>0?'⁺':'⁻');
@@ -996,7 +996,7 @@ const MODES={
   pol:H({t:'Polarisability, atomic units (log scale)',get:e=>QU.pol(e),f:v=>(Math.log10(v)-.14)/2.47,lo:'1.4 helium',hi:'401 caesium',note:'How easily an electric field distorts the electron cloud. Large, loosely held atoms are the softest, which strengthens the weak attraction between molecules.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   cat:{key:()=>{const seg=level<2?`<div class="row" role="group" aria-label="${tr('Group by')}"><button class="sm" data-cf="0" aria-pressed="${cat3()}">${tr('Three big groups')}</button><button class="sm" data-cf="1" aria-pressed="${!cat3()}">${tr('Ten families')}</button></div>`:'';
     if(cat3())return`<div class="hd"><h2>${tr('Metals, metalloids and nonmetals')}</h2>${seg}</div><div class="chips">${Object.entries(G3).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)} ${E.filter(e=>g3(e)===k).length}</span>`).join('')}</div><p class="note">${tr('Most elements are metals. The metalloids, a little like both, lie along the staircase line that runs from boron to tellurium: metals to its left, nonmetals to its right. Hydrogen is a nonmetal, although it stands on the left.')}</p>`;
-    return`${seg?'<div class="hd">':''}<h2>${tr('Element categories')}</h2>${seg?seg+'</div>':''}<div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${level<2?tr(catF?FAM[catF]:'Elements of the same family behave alike. Tap a family to pick it out and read about it.'):tr('The metalloids lie along the staircase line that runs from boron to astatine: metals to its left, nonmetals to its right.')+' '+tr('Tap a category to pick it out.')+(level>2?' '+tr('The borders are a convention: books differ on the metalloids, on zinc, cadmium and mercury, and on polonium and astatine.'):'')}</p>`},
+    return`${seg?'<div class="hd">':''}<h2>${tr('Element categories')}</h2>${seg?seg+'</div>':''}<div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${level<2?tr(catF?FAM[catF]:'Elements of the same family behave alike. Tap a family to pick it out and read about it.'):tr('The metalloids, from boron to tellurium, lie along the staircase line: metals to its left, nonmetals to its right. The line itself runs on below them, between polonium and astatine.')+' '+tr('Tap a category to pick it out.')+(level>2?' '+tr('The borders are a convention: books differ on the metalloids, on zinc, cadmium and mercury, and on polonium and astatine.'):'')}</p>`},
     col:e=>cat3()?G3[g3(e)][1]:`var(--${e.cat})`,val:e=>e.name},
   lewis:{key:()=>`<h2>${tr('Lewis symbols')}</h2><p class="note">${tr('Each dot stands for an outer electron. Put one dot on each of the four sides before pairing them up. A single dot can form one covalent bond, so carbon usually forms four bonds, nitrogen three, oxygen two, fluorine one; a pair can sometimes form a bond too, as when ammonia reacts with BF₃. Every column looks the same, because the elements of a main group have the same number of outer electrons; helium is the exception, with just one pair. Lewis symbols are drawn for the main groups only.')}</p>`,
     col:e=>{const n=outerN(e);return n==null?null:LWC[n-1]},val:e=>{const n=outerN(e);return n==null?'—':tr('{0} e⁻',n)}},
@@ -1371,10 +1371,17 @@ function ladder(e,p=e){
 }
 // a metal plate in a solution of another metal's ions: how much heavier or lighter it gets, per mole of the plate's metal
 const ionOf=e=>{const m=/^([A-Z][a-z]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)⁺ \+ (\d*)e⁻ → ([A-Z][a-z]?)$/.exec(e.couple||'');return m&&m[1]===e.s&&m[4]===e.s?{ion:m[1]+m[2]+'⁺',n:+(m[3]||1)}:null};
+// what the potentials leave out: metals that react with water, couples without a simple ion, and metals under an oxide layer
+function cellNote(an,cat){
+  const L=[];
+  for(const e of[an,cat])if('Li Na K Rb Cs Fr Ca Sr Ba Ra F'.split(' ').includes(e.s))L.push(tr('{0}: it reacts with water itself, so a plain piece of it cannot serve as an electrode in a water solution. The voltage here only compares the two table values.',e.name));else if(!ionOf(e)&&!'H O Cl Br I'.split(' ').includes(e.s))L.push(tr('{0}: its couple ({1}) joins it with a compound, not with its simple ion. Such an electrode is hard or impossible to build; the voltage only compares the two table values.',e.name,e.couple));
+  if('Al Ti Zr Hf Nb Ta Cr'.split(' ').includes(an.s))L.push(tr('{0}: a thin layer of oxide protects it, so in practice it dissolves much more slowly than the potentials suggest, or not at all.',an.name)+(an.s==='Al'&&cat.s==='Cu'?' '+tr('In copper(II) sulfate solution aluminium foil shows no reaction until table salt is added: the chloride ions help to break up the layer.'):''));
+  return L.map(x=>`<p class="note celln">${x}</p>`).join('');
+}
 function plate(an,cat){
   const A=ionOf(an),C=ionOf(cat);if(!A||!C||an.E0<-1.7)return'';
   const ma=parseFloat(an.mass),mc=parseFloat(cat.mass),k=A.n/C.n,d=k*mc-ma,f=v=>dec(v.toFixed(2)),f1=v=>dec(v.toFixed(1));if(isNaN(ma)||isNaN(mc))return'';
-  return`<p class="cell">${tr('A plate of {0} in a solution of {1} ions: {0} dissolves and {2} is deposited on the plate. If all of it sticks, per mole of {0} dissolved: −{3} g + {4} × {5} g ≈ {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f1(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
+  return`<p class="cell">${tr('A plate of {0} in a solution of {1} ions, by the potentials: {0} dissolves and {2} is deposited on the plate. If all of it sticks, per mole of {0} dissolved: −{3} g + {4} × {5} g ≈ {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f1(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
 }
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-rxd]'))RX.open('d')});
 // the activity series of school books, in the order of the potentials on this page, with the chosen element picked out
@@ -1400,7 +1407,7 @@ function redox(e){
   ${ladder(e,p)}
   <label for="pair">${tr('Pair it with another electrode')}</label>
   <select id="pair">${opts}</select>
-  <p class="cell">${tr('Anode (oxidation)')}: ${an.name}<br>${tr('Cathode (reduction)')}: ${cat.name}<br>${tr('Cell voltage')} <b>${dec(v.toFixed(2))} V</b></p>${level>2?plate(an,cat):series(e)}</section>`;
+  <p class="cell">${tr('Anode (oxidation)')}: ${an.name}<br>${tr('Cathode (reduction)')}: ${cat.name}<br>${tr('Cell voltage')} <b>${dec(v.toFixed(2))} V</b></p>${cellNote(an,cat)}${level>2?plate(an,cat):series(e)}</section>`;
 }
 function redoxNote(e){
   if(e.z===1)return tr('The zero of the scale: the standard hydrogen electrode.');
@@ -1469,7 +1476,7 @@ function frostFig(e){
 }
 function oxFig(e){
   const none=!e.oxC.length&&!e.oxA.length;
-  return`<section class="full oxid"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v),a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'less common')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: less common. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}${e.s==='C'?' '+tr('In organic compounds every state of carbon from −4 to +4 is ordinary; in formaldehyde it is 0.'):''}</p>${frostFig(e)}`}</section>`;
+  return`<section class="full oxid"><h3>${tr('Oxidation states')}</h3>${none?`<p class="note">${tr('No compound has been made, so none is known.')}</p>`:`<ul class="oxr">${[...Array(15)].map((_,i)=>i-5).map(v=>{const k=e.oxC.includes(v)||e.s==='C'&&v===0,a=k||e.oxA.includes(v);return a?`<li><button type="button" id="ox${v}" data-x="${v}" class="${k?'k'+(v>5?' w':''):''}"${k?` style="background:${OXC(v)}"`:''} aria-label="${oxs(v)}, ${tr(k?'common':'less common')}" aria-describedby="tip">${oxs(v)}</button></li>`:`<li aria-hidden="true"><span>${oxs(v)}</span></li>`}).join('')}</ul><p class="note">${tr('Point at or tap a number for example compounds. Filled: common; outlined: less common. Each example holds an atom that really is in that state, not just on average. The pure element is always 0.')}${e.s==='C'?' '+tr('In organic compounds every state of carbon from −4 to +4 is ordinary; in formaldehyde it is 0.'):''}</p>${frostFig(e)}`}</section>`;
 }
 // formula text to markup: digits after a symbol or bracket go down, the charge after ^ goes up
 const chem=f=>{return esc(f).replace(/([A-Za-z)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+-])/g,(m,n,q)=>`<sup>${n}${q==='-'?'−':q}</sup>`)};
@@ -1509,11 +1516,13 @@ function carb18(e,F){
   const x=m[2]?2:1,k=+m[3]/x,n=e.grp+2*k+(x-1);
   return`<small class="cr">${tr('18-electron rule, counted at each metal: {0} brings {1} valence electrons and each CO two: {1} + {2} × 2{3} = {4}.',e.s,e.grp,k,x>1?' + 1 '+tr('(metal–metal bond)'):'',n)} ${tr(n===18?'Many stable carbonyls reach 18 (in Co₂(CO)₈, where some CO bridge two metals, four per metal is an average).':n===17?'One short: it readily takes an electron and becomes [V(CO)₆]⁻.':'')}</small>`;
 }
+// molecules and ions seen only briefly, in hot gases, in frozen noble gases or in a mass spectrometer
+const OXB=new Set(['ClO','ClO3','BrO','AlO','AlCl','[FeO4]^-','[IrO4]^+']),oxB=f=>OXB.has(f)?`<small class="cr">${tr('not a stable substance: seen only briefly or in special experiments')}</small>`:'';
 function oxTip(b,e){
   const tip=$('tip');info.querySelectorAll('[data-x]').forEach(x=>x.removeAttribute('aria-expanded'));
   if(!b){tip.hidden=true;return}
   const v=+b.dataset.x,F=oxEx(e.s,v);
-  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`)+(v===0?carb18(e,F):'')+(e.s==='Cn'&&v===2?`<small class="cr">${tr('Inferred from a few atoms that stuck strongly to selenium. The compound itself has never been isolated.')}</small>`:'');
+  tip.innerHTML=`<b>${e.name}, ${oxs(v)}</b>`+(F.length?(G=>G.some(g=>g.startsWith('<svg'))?`<ul class="st">${F.map((f,i)=>`<li><span>${chem(f)}</span>${G[i]==='L'?`<small>${tr('crystal, no separate molecules')}</small>`:G[i]}${oxB(f)}</li>`).join('')}</ul>`:`<ul>${F.map(f=>`<li>${chem(f)}${oxB(f)}</li>`).join('')}</ul>${G.every(g=>g==='L')?`<small class="cr">${tr('crystal, no separate molecules')}</small>`:''}`)(F.map(f=>structFig(f,e.s,v))):`<span>${tr('The free element; it hardly ever forms compounds.')}</span>`)+(v===0?carb18(e,F):'')+(e.s==='Cn'&&v===2?`<small class="cr">${tr('Inferred from a few atoms that stuck strongly to selenium. The compound itself has never been isolated.')}</small>`:'');
   b.setAttribute('aria-expanded','true');place(b);
 }
 function place(b){
@@ -2470,7 +2479,7 @@ const PZ={
  },
  set(){
   // Gaokao style: four main-group elements of one period, each with one clue; kept only when exactly one way of naming them fits every clue
-  const KIND=e=>{const o=(OXD[e.s]||[]).map(x=>x[1]);return o.length===1?o[0]:null},HI=e=>Math.max(...e.oxC,-9);
+  const KIND=e=>{const o=(OXD[e.s]||[]).map(x=>x[1]);return o.length===1&&o[0]!=='X'?o[0]:null},HI=e=>Math.max(...e.oxC,-9);
   const REL=[['en',1,'{0} is the most electronegative of the four.'],['en',0,'{0} is the least electronegative of the four.'],['rad',1,'{0} has the largest atoms of the four.'],['rad',0,'{0} has the smallest atoms of the four.'],['ie',1,'{0} has the highest first ionisation energy of the four.'],['ie',0,'{0} has the lowest first ionisation energy of the four.']];
   const okC=(c,a,S)=>{const e=S[a];if(c[0]==='rel'){const[p,hi]=c[1],v=S.map(x=>x[p]);if(v.some(x=>x==null))return false;const m=hi?Math.max(...v):Math.min(...v);return e[p]===m&&v.filter(x=>x===m).length===1}
     if(c[0]==='ox')return(OXD[e.s]||[]).some(x=>x[1]===c[1]);if(c[0]==='st')return state(e,298)===c[1];if(c[0]==='hi')return HI(e)===c[1];return false};

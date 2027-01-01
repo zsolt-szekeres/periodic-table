@@ -9,7 +9,7 @@ from conftest import pick_kind
 def test_oxide_view_counts_and_splits(open_page):
     page = open_page('#chromium&view=oxa&level=intermediate')
     chips = page.locator('#key .chip').all_inner_texts()
-    assert chips[:3] == ['Basic 42', 'Amphoteric 21', 'Acidic 19']
+    assert chips[:3] == ['Basic 41', 'Amphoteric 21', 'Acidic 19']
     info = page.locator('#info').inner_text()
     assert 'Oxide' in info and 'acidic' in info and 'amphoteric' in info
 
@@ -379,3 +379,34 @@ def test_uncertain_and_corrected_values(open_page):
     assert 'not confirmed' in page.evaluate("document.querySelectorAll('#pt .tile')[117].getAttribute('aria-label')")
     page = open_page('?lang=en#indium&view=oxa&level=core')
     assert 'basic' in page.evaluate("document.querySelectorAll('#pt .tile')[48].getAttribute('aria-label')").lower()
+
+
+def test_cell_notes_say_what_the_potentials_leave_out(open_page):
+    note = lambda a: ' '.join(open_page(a).locator('.celln').all_inner_texts())
+    assert 'Potassium: it reacts with water' in (k := note('#potassium&view=redox&level=core&pair=fluorine')) and 'Fluorine: it reacts with water' in k
+    assert 'Carbon: its couple' in note('#carbon&view=redox&level=core&pair=copper')
+    al = note('#aluminium&view=redox&level=higher&pair=copper')
+    assert 'thin layer of oxide' in al and 'table salt' in al
+    assert note('#zinc&view=redox&level=higher&pair=copper') == ''
+
+
+def test_carbon_zero_is_common_and_short_lived_examples_are_marked(open_page):
+    page = open_page('#carbon&view=ox&level=core')
+    assert page.locator('#ox0.k').count() == 1
+    page = open_page('#iron&view=ox&level=core')
+    assert page.locator('#ox0.k').count() == 0
+    page.click('#ox7')
+    assert 'not a stable substance' in page.inner_text('#tip')
+    page.click('#ox6')
+    assert 'not a stable substance' not in page.inner_text('#tip')
+
+
+def test_oxide_and_hazard_notes(open_page):
+    info = lambda a: open_page(a).inner_text('#info')
+    assert 'fluorides of oxygen' in info('#fluorine&view=oxa&level=core')
+    cr = info('#chromium&view=oxa&level=core')
+    assert 'Cr(OH)₂, is basic' in cr
+    assert 'white phosphorus' in info('#phosphorus&view=haz&level=core')
+    assert 'solid silver too' in info('#silver&view=haz&level=core')
+    assert 'toxic if swallowed (H301)' in info('#barium&view=haz&level=core')
+    assert not open_page('#magnesium&view=spin&level=higher').query_selector('.qpr')

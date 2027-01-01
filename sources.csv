@@ -1544,7 +1544,7 @@ Z,symbol,property,value,unit,status,source,note
 56,Ba,thermal conductivity,18.4,W/(m·K),estimated or extrapolated,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 295 K
 56,Ba,year of discovery,1808,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 56,Ba,standard reduction potential,-2.91,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Ba²⁺ + 2e⁻ → Ba
-56,Ba,hazard class,harmful or irritating,,own judgement,,
+56,Ba,hazard class,poisonous,,own judgement,"Merck (Sigma-Aldrich), safety data sheet of barium, version 7.0, https://www.sigmaaldrich.com/US/en/sds/aldrich/237094","H301 H260 H314; no entry in Annex VI of the CLP Regulation, other suppliers give milder classes"
 56,Ba,electronegativity (Allred-Rochow),0.97,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 56,Ba,electronegativity (Allen),0.881,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 56,Ba,electronegativity (Rahm-Zeng-Hoffmann),5.2,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",

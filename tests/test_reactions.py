@@ -53,7 +53,7 @@ def test_every_equation_balances():
 
 
 def test_every_row_is_complete():
-    assert len(DATA) == 118 and len(ROWS) == 681
+    assert len(DATA) == 118 and len(ROWS) == 685
     for s, r in ROWS:
         assert r['ten'] and r['thu'] and r['src'], (s, r['k'])
         assert all(0 <= i < len(DATA[s]['src']) for i in r['src'])

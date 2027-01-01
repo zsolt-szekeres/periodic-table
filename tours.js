@@ -2629,10 +2629,12 @@ window.TOURS=[
    },
    {
     "h": "#chromium&view=oxa&level=core",
-    "en": "The oxidation state matters too. Chromium's tile is split in three: CrO (+2) is basic, Cr₂O₃ (+3) amphoteric and CrO₃ (+6) acidic;[1] with water CrO₃ gives chromic acid.[1] Manganese goes the same way, up to Mn₂O₇ (+7).[2] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
-    "hu": "Az oxidációs szám is számít. A króm csempéje háromfelé osztott: a CrO (+2) bázikus, a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas,[1] vízzel krómsavat ad.[1] A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[2] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
+    "en": "The oxidation state matters too. Chromium's tile is split in two: Cr₂O₃ (+3) is amphoteric and CrO₃ (+6) acidic; with water CrO₃ gives chromic acid.[1] At +2 chromium is basic: its hydroxide, Cr(OH)₂, reacts with acids.[2] (Solid CrO is not known in nature.[3]) Manganese goes the same way, up to Mn₂O₇ (+7).[4] For the same element, higher oxidation states generally give more acidic oxides: at +6 chromium draws electron density away from the oxygens more strongly than at +2. Oxidation numbers are a way of counting electrons: CrO₃ contains no bare Cr⁶⁺ ions.",
+    "hu": "Az oxidációs szám is számít. A króm csempéje kétfelé osztott: a Cr₂O₃ (+3) amfoter, a CrO₃ (+6) savas, vízzel krómsavat ad.[1] A +2-es króm bázikus: a hidroxidja, a Cr(OH)₂ savakkal reagál.[2] (Szilárd CrO a természetben nem ismert.[3]) A mangán ugyanígy viselkedik, egészen az Mn₂O₇-ig (+7).[4] Ugyanannak az elemnek a magasabb oxidációs számú oxidjai általában savasabbak: a króm +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, mint +2-esben. Az oxidációs szám az elektronok elszámolását segíti: a CrO₃-ban nincsenek csupasz Cr⁶⁺-ionok.",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds",
+     "https://melscience.com/US-en/articles/oxidation-states-chromium/",
+     "https://research.rug.nl/en/publications/stabilizing-cro-by-epitaxial-growth/",
      "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/07%3A_Acids_bases_and_ions_in_aqueous_solution/7.08%3A_Amphoteric_Oxides_and_Hydroxides/7.8A%3A_Amphoteric_Behavior"
     ]
    },
@@ -2690,12 +2692,12 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "Why is CrO₃ acidic but CrO basic?",
-     "hu": "Miért savas a CrO₃, és miért bázikus a CrO?"
+     "en": "Why is CrO₃ acidic but Cr(OH)₂ basic?",
+     "hu": "Miért savas a CrO₃, és miért bázikus a Cr(OH)₂?"
     },
     "a": {
-     "en": "In CrO₃ chromium has oxidation number +6, in CrO +2. At +6 it draws electron density away from the oxygens more strongly, so they are less able to accept a proton, and the oxide behaves like a nonmetal's.",
-     "hu": "A króm oxidációs száma a CrO₃-ban +6, a CrO-ban +2. +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, így azok nehezebben vesznek fel protont, és az oxid úgy viselkedik, mint egy nemfémé."
+     "en": "In CrO₃ chromium has oxidation number +6, in Cr(OH)₂ +2. At +6 it draws electron density away from the oxygens more strongly, so they are less able to accept a proton, and the oxide behaves like a nonmetal's.",
+     "hu": "A króm oxidációs száma a CrO₃-ban +6, a Cr(OH)₂-ban +2. +6-os állapotban erősebben vonzza az oxigének elektronfelhőjét, így azok nehezebben vesznek fel protont, és az oxid úgy viselkedik, mint egy nemfémé."
     }
    },
    {
