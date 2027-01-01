@@ -1,0 +1,112 @@
+"""The phase diagrams of the State view (Expert level): known points, boundaries, gaps that stay gaps, and the controls."""
+import pytest
+
+NAMES = {'H': 'hydrogen', 'He': 'helium', 'C': 'carbon', 'N': 'nitrogen', 'O': 'oxygen', 'F': 'fluorine', 'Ne': 'neon', 'Cl': 'chlorine',
+         'Ar': 'argon', 'Kr': 'krypton', 'Xe': 'xenon', 'Hg': 'mercury'}
+ATM = 101325
+MAKE = 'const A=window.PHASES({tr:x=>x,esc:x=>x,dec:String,ln:e=>e.s,lang:()=>"en",T:()=>298,again(){},sync(){},open(){}});'
+
+
+def ask(page, body):
+    return page.evaluate('()=>{' + MAKE + body + '}')
+
+
+def test_known_states(open_page):
+    page = open_page()
+    for s, T, p, want in [
+        ('N', 77, ATM, 'liquid'), ('N', 60, ATM, 'solid'), ('N', 90, ATM, 'gas'), ('N', 150, 1e7, 'fluid'), ('N', 50, 1, 'gas'),
+        ('H', 20, ATM, 'liquid'), ('H', 10.5, ATM, 'solid'), ('H', 300, 1e10, 'solid'), ('H', 300, 1e9, 'fluid'),
+        ('He', 3, ATM, 'liquid'), ('He', 1.8, ATM, 'super'), ('He', 1.3, 3e6, 'solid'), ('He', 1.3, 2e6, 'super'), ('He', 5, ATM, 'gas'),
+        ('He', 1.3, 50, 'gas'), ('He', 300, 2e10, 'solid'),
+        ('C', 1600, ATM, 'graphite'), ('C', 1600, 6e9, 'diamond'), ('Hg', 298.2, ATM, 'liquid'), ('Hg', 700, ATM, 'gas'), ('Hg', 230, ATM, 'solid'),
+        ('Ar', 85, ATM, 'liquid'), ('Ar', 300, ATM, None), ('O', 90, ATM, 'liquid'), ('Cl', 298, ATM, 'gas'), ('Cl', 298, 9e5, 'liquid')]:
+        got = ask(page, f"return A.at('{s}',{T},{p})")
+        if (s, T) == ('Ar', 300):
+            want = 'gas'
+        assert got == want, (s, T, p, got)
+
+
+def test_gaps_stay_gaps(open_page):
+    page = open_page()
+    for s, T, p in [('C', 1000, 2e9), ('C', 2100, ATM), ('Cl', 250, 1e8), ('O', 100, 1e8), ('Hg', 260, .01), ('Ne', 22, 1000), ('Xe', 300, 1e9)]:
+        assert ask(page, f"return A.at('{s}',{T},{p})") is None, (s, T, p)
+
+
+def test_boiling_and_melting_points_agree_with_the_panel(open_page):
+    page = open_page()
+    got = ask(page, f"return Object.keys(A.D).filter(s=>s!=='C').map(s=>{{const e=window.TEST.E.find(e=>e.s===s),d=A.D[s];return[s,A.tAt(d.lv,{ATM}),e.bp,d.sl&&A.tAt(d.sl,{ATM}),e.mp]}})")
+    assert len(got) == 11
+    for s, b, bp, m, mp in got:
+        assert abs(b - bp) < .35, (s, b, bp)
+        if s != 'He' and m:
+            assert abs(m - mp) < .35, (s, m, mp)
+    assert abs(ask(page, f'return A.tAt(A.D.He.la,{ATM})') - 2.168) < .003
+
+
+def test_the_curves_rise_and_meet(open_page):
+    bad = ask(open_page(), """const no=[];for(const[s,d]of Object.entries(A.D)){for(const k of['lv','sl','sv','ss'])if(d[k])d[k].forEach((q,i)=>{if(i&&!(q[0]>d[k][i-1][0]&&q[1]>d[k][i-1][1]))no.push([s,k,i])});
+      if(d.t&&s!=='Hg'&&!(d.lv[0][0]===d.t[0]))no.push([s,'triple']);if(d.sv&&d.sv[d.sv.length-1][0]!==d.t[0])no.push([s,'sv']);if(d.sl&&d.t&&d.sl[0][0]!==d.t[0])no.push([s,'sl'])}return no""")
+    assert not bad
+
+
+def opened(open_page, address, lang='en', width=1440):
+    page = open_page(address, lang, width=width)
+    page.wait_for_selector('#phs')
+    return page
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_every_diagram_opens(open_page, lang):
+    page = open_page('#hydrogen&view=state&level=expert', lang)
+    for s in NAMES:
+        page.evaluate("s=>document.querySelector(`#pt .tile[data-z=\"${window.TEST.E.find(e=>e.s===s).z}\"]`).click()", s)
+        for i in range(page.locator('[data-phw]').count() or 1):
+            if page.locator('[data-phw]').count():
+                page.click(f'[data-phw="{i}"]')
+            assert page.locator('#phs .phn').count() >= 2, s
+            text = page.inner_text('.phx')
+            assert 'undefined' not in text and 'NaN' not in page.inner_html('.phx'), s
+
+
+def test_the_controls(open_page):
+    page = opened(open_page, '#nitrogen&view=state&level=expert')
+    assert 'liquid' in page.inner_text('#pho') and 'boils at 77.4 K' in page.inner_text('#pho')
+    page.click('.phb >> text=Critical point')
+    page.wait_for_function("location.hash.includes('dot=126.19:')")
+    page.evaluate("()=>{const t=document.getElementById('phT');t.value=50;t.dispatchEvent(new Event('input',{bubbles:true}))}")
+    assert 'solid' in page.inner_text('.phk')
+    page.click('.phb >> text=1 atm')
+    assert '1 atm' in page.inner_text('.phv')
+    page.locator('#phs').click(position={'x': 300, 'y': 240})
+    assert 'gas' in page.inner_text('.phk')
+    page.evaluate("()=>{const t=document.getElementById('t');t.value=70;t.dispatchEvent(new Event('input',{bubbles:true}))}")
+    assert page.inner_text('.phv').startswith('70.0 K')
+
+
+def test_a_link_opens_the_dot_and_the_level(open_page):
+    page = opened(open_page, '#helium&view=state&dot=1.5:200000')
+    assert page.inner_text('.phk') == 'superfluid (helium II)' and '1.50 K' in page.inner_text('.phv')
+    page.click('.phhe [data-phd^="3:"]')
+    assert page.inner_text('.phk') == 'liquid'
+
+
+@pytest.mark.parametrize('lang', ['en', 'hu'])
+def test_superfluid_helium_is_explained(open_page, lang):
+    page = opened(open_page, '#helium&view=state&level=expert', lang)
+    assert page.locator('.phhe').count() == 1 and page.locator('.phhe .rf0 a').count() >= 8
+    assert page.evaluate("[...document.querySelectorAll('.phhe a')].every(a=>a.href.startsWith('https://'))")
+
+
+def test_other_elements_and_levels(open_page):
+    page = open_page('#iron&view=state&level=expert')
+    assert 'no phase diagram' in page.inner_text('.phx')
+    assert 'visible piece' in open_page('#oganesson&view=state&level=expert').inner_text('.phx')
+    assert open_page('#nitrogen&view=state&level=higher').locator('.phx').count() == 0
+    page = open_page('#nitrogen&view=cat&level=expert')
+    page.click('[data-pho]')
+    page.wait_for_selector('#phs')
+
+
+def test_the_diagram_fits_a_phone(open_page):
+    page = opened(open_page, '#helium&view=state&level=expert', 'hu', 390)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
