@@ -419,8 +419,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=e5fb3d6e"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=d32ddc1d"></script>
-<script src="about.js?v=9c1f4537"></script>
+<script src="hu.js?v=76e11fc8"></script>
+<script src="about.js?v=e69d48d3"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -449,7 +449,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=a110b1f6"></script>
 <script src="reactions.js?v=e97a6c23"></script>
-<script src="phases.js?v=947cb52e"></script>
+<script src="phases.js?v=865a72f6"></script>
 <script>
 {
 const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
@@ -982,7 +982,7 @@ function sizeFig(e){
 const QU=window.QUANTUM({level:()=>level,tr,E,dec,fmt,fill,plainFill,config,esc,info,sync:()=>sync(),again:()=>show()});
 const AN=window.ANALYSIS({bea:e=>{const i=isoBest(e);return !i?null:i.a===1?0:nucOf(e.z,i.a)[0]},NC:window.NUCLIDES({E,tr,ISO,DEC,dec,lang:()=>lang,sel:()=>sel,isoN:(z,a)=>isoN(z,a),isoT:s=>isoT(s),nuc:(z,a)=>nucOf(z,a),sync:()=>sync(),pickIso:(z,a)=>{pick(z);isoSel=[z,a];const n=secOf('iso');if(n){isoDraw(E[z-1]);toSec(n,'smooth')}}}),E,tr,shells:z=>shells(z),dec,esc,chem:f=>chem(f),pow10:n=>pow10(n),CATS,ORG,pt,lang:()=>lang,level:()=>level,mode:()=>mode,sel:()=>sel,state,dims:()=>{const D=(name,K,f,lab)=>[name,e=>f(e).map(k=>K.indexOf(k)),()=>K.map(lab)],ks=Object.keys;return{lt:D('Lattice type',ks(LTY),e=>[ltyOf(e)],k=>tr(LTY[k][0])),lat:D('Crystal structure',ks(LT.KIND),e=>{const l=lat0(e);return l?[LT.kind(l)]:[]},k=>tr(LT.KIND[k][0])),mag:D('Magnetism',ks(MAG),e=>[magAt(e,298)],k=>tr(MAG[k][0])),oxa:D('Oxide character',ks(OXK),e=>(OXD[e.s]||[]).map(x=>x[1]),k=>tr(OXK[k][0])),haz:D('Hazard',ks(HZ.K),e=>hz(e)?[hz(e).c]:[],k=>HZ.K[k][lang==='hu'?1:0]),rad:['Radioactivity',e=>[e.hl==null?0:1],()=>[tr('Has a stable isotope'),tr('Radioactive')]]}},est:(k,e)=>estV(k,e),enEst:(e,k)=>enEst(e,k),eta:e=>QU.eta(e),pol:e=>QU.pol(e),gap:e=>QU.gap(e),
   price:e=>pr(e)?pr(e)[0]:null,priceOld:e=>!!pr(e)&&!prNow(pr(e)),heat:t=>{const c=interp(HEAT,t);return{bg:rgb(c),cls:lum(c)<130?'lt':''}},pick:z=>pick(z),vol:e=>e.vol,at:e=>densAt(e),hz:e=>hz(e),hzK:HZ.K,find:n=>find(n),place:n=>place(n),save:(n,d,t)=>saveFile(n,d,t),url:()=>SITE+(lang==='hu'?'?lang=hu':'')+toHash(),redraw:()=>{drawKey();paint()}});
-const PHD=window.PHASES({tr,esc,dec,ln:e=>e.name.toLowerCase(),lang:()=>lang,T:()=>T,again:()=>show(),sync:()=>sync(),open:()=>{setMode('state');const n=document.querySelector('.phx');if(n)n.scrollIntoView({block:'nearest'})}}),phOn=()=>mode==='state'&&level>3;
+const PHD=window.PHASES({tr,esc,dec,ln:e=>e.name.toLowerCase(),lang:()=>lang,T:()=>T,E:()=>E,est:e=>estV('bp',e),again:()=>show(),sync:()=>sync(),open:()=>{setMode('state');const n=document.querySelector('.phx');if(n)n.scrollIntoView({block:'nearest'})}}),phOn=()=>mode==='state'&&level>3;
 const RX=window.REACTIONS({E,tr,esc,find:q=>find(q),lang:()=>lang,level:()=>level,mode:()=>mode,setMode:m=>setMode(m),pick:z=>pick(z),again:()=>{drawKey();paint();show();sync()}});
 const BLK={s:'s: spherical',p:'p: two lobes',d:'d: mostly four lobes',f:'f: up to eight lobes'};
 const MODES={
@@ -1007,7 +1007,7 @@ const MODES={
     col:e=>{const k=ltyOf(e);if(!k)return null;const B=LT2[e.s];return B?`linear-gradient(to top right,${LTY[B[0][1]][2]} 66%,${LTY[B[1][1]][2]} 66.5%)`:LTY[k][2]},val:e=>{const B=LT2[e.s];if(B)return B.slice(0,2).map(b=>tr(LTY[b[1]][0]).toLowerCase()).join(' / ');const k=ltyOf(e);return k?tr(LTY[k][0]).toLowerCase():'—'}},
   lat:{key:()=>`<h2>${tr('Crystal structure')}</h2><div class="chips">${Object.entries(LT.KIND).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${latF===k}" style="background:${v[2]}">${tr(v[0])}</button>`).join('')}</div><p class="note">${tr('Tap a type to pick it out; tap an element to turn its lattice around. Gases and liquids are shown frozen. A question mark means calculated, never measured.')}</p><p class="note">${tr('What holds the solid together (metallic, covalent, molecular) is shown in the {0} view.','<a href="#view=ltype'+(level>1?'&level='+LEVELS[level-1]:'')+'">'+tr('Lattice type')+'</a>')}</p>`,
     col:e=>{const l=lat0(e);return l?LT.KIND[LT.kind(l)][2]:null},val:e=>{const l=lat0(e);return l?tr(LT.KIND[LT.kind(l)][1])+(l.pred?'?':''):'—'},dim:e=>{const l=lat0(e);return latF&&(!l||LT.kind(l)!==latF)}},
-  state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>${level<2?`<p class="note">${tr('Drag the slider to warm or cool the whole table. Kelvin (K) counts from the coldest possible temperature, −273 °C.')}</p>`:`<p class="note">${tr('At a given temperature the state depends on how strongly the particles hold on to each other. Drag the slider and watch the elements melt and boil, all at 1 atm. Carbon and arsenic skip the liquid: they turn straight into gas. Striped: an estimate.')}</p>`}`+(level>3?`<p class="note">${tr('The pressure can change too: the panel shows a phase diagram for twelve elements, among them helium, nitrogen and carbon.')}</p>`:''),
+  state:{key:()=>tempKey(tTitle())+`<div class="chips" id="sc">${stateChips()}</div>${level<2?`<p class="note">${tr('Drag the slider to warm or cool the whole table. Kelvin (K) counts from the coldest possible temperature, −273 °C.')}</p>`:`<p class="note">${tr('At a given temperature the state depends on how strongly the particles hold on to each other. Drag the slider and watch the elements melt and boil, all at 1 atm. Carbon and arsenic skip the liquid: they turn straight into gas. Striped: an estimate.')}</p>`}`+(level>3?`<p class="note">${tr('The pressure can change too: the panel shows a phase diagram for most elements, among them iron, nitrogen and helium.')}</p>`:''),
     tile:e=>({bg:stateEst(e,T)?`repeating-linear-gradient(135deg,#fff9 0 4px,#fff0 4px 9px),${STATE[state(e,T)]}`:STATE[state(e,T)],cls:''}),val:e=>tr(state(e,T))+(stateEst(e,T)?'?':'')},
   story:{key:()=>`<h2>${tr('The story of each element')}</h2><p class="note">${tr('How it was born, how it found its first partners, and what people have done with it. Click any element to read its story.')}</p><button class="sm" id="stoB">${tr('Read: {0}',E[sel-1].name)}</button>`,
     tile:e=>PH[e.s]&&PH[e.s].some(p=>p.main)?{bg:`linear-gradient(#000a,#0003 32%,#0004 55%,#000d),url(img/t/${e.s}.webp) center/cover,#333`,cls:'lt'}:{bg:'repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px),var(--panel)',cls:'gas'},val:e=>e.name},

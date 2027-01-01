@@ -2,9 +2,9 @@
 import pytest
 
 NAMES = {'H': 'hydrogen', 'He': 'helium', 'C': 'carbon', 'N': 'nitrogen', 'O': 'oxygen', 'F': 'fluorine', 'Ne': 'neon', 'Cl': 'chlorine',
-         'Ar': 'argon', 'Kr': 'krypton', 'Xe': 'xenon', 'Hg': 'mercury'}
+         'Ar': 'argon', 'Kr': 'krypton', 'Xe': 'xenon', 'Hg': 'mercury', 'Fe': 'iron', 'Cs': 'caesium', 'W': 'tungsten', 'Y': 'yttrium', 'Pu': 'plutonium', 'Mg': 'magnesium'}
 ATM = 101325
-MAKE = 'const A=window.PHASES({tr:x=>x,esc:x=>x,dec:String,ln:e=>e.s,lang:()=>"en",T:()=>298,again(){},sync(){},open(){}});'
+MAKE = 'const A=window.PHASES({tr:x=>x,esc:x=>x,dec:String,ln:e=>e.s,lang:()=>"en",T:()=>298,E:()=>window.TEST.E,est:e=>/^(Fr|At|Pa|Np|Bk|Cf)$/.test(e.s),again(){},sync(){},open(){}});'
 
 
 def ask(page, body):
@@ -19,7 +19,9 @@ def test_known_states(open_page):
         ('He', 3, ATM, 'liquid'), ('He', 1.8, ATM, 'super'), ('He', 1.3, 3e6, 'solid'), ('He', 1.3, 2e6, 'super'), ('He', 5, ATM, 'gas'),
         ('He', 1.3, 50, 'gas'), ('He', 300, 2e10, 'solid'),
         ('C', 1600, ATM, 'graphite'), ('C', 1600, 6e9, 'diamond'), ('Hg', 298.2, ATM, 'liquid'), ('Hg', 700, ATM, 'gas'), ('Hg', 230, ATM, 'solid'),
-        ('Ar', 85, ATM, 'liquid'), ('Ar', 300, ATM, None), ('O', 90, ATM, 'liquid'), ('Cl', 298, ATM, 'gas'), ('Cl', 298, 9e5, 'liquid')]:
+        ('Ar', 85, ATM, 'liquid'), ('Ar', 300, ATM, None), ('O', 90, ATM, 'liquid'), ('Cl', 298, ATM, 'gas'), ('Cl', 298, 9e5, 'liquid'),
+        ('Fe', 298, ATM, 'solid'), ('Fe', 2000, ATM, 'liquid'), ('Fe', 3200, ATM, 'gas'), ('Fe', 1500, 1e-4, 'gas'), ('Cs', 310, ATM, 'liquid'),
+        ('Y', 3100, ATM, 'liquid'), ('Pu', 800, 1, 'solid'), ('Sm', 1500, 100, 'gas')]:
         got = ask(page, f"return A.at('{s}',{T},{p})")
         if (s, T) == ('Ar', 300):
             want = 'gas'
@@ -28,13 +30,14 @@ def test_known_states(open_page):
 
 def test_gaps_stay_gaps(open_page):
     page = open_page()
-    for s, T, p in [('C', 1000, 2e9), ('C', 2100, ATM), ('Cl', 250, 1e8), ('O', 100, 1e8), ('Hg', 260, .01), ('Ne', 22, 1000), ('Xe', 300, 1e9)]:
+    for s, T, p in [('C', 1000, 2e9), ('C', 2100, ATM), ('Cl', 250, 1e8), ('O', 100, 1e8), ('Hg', 260, .01), ('Ne', 22, 1000), ('Xe', 300, 1e9),
+                    ('Y', 3000, 1000), ('Sm', 1800, 5000), ('Fe', 3300, 5e5), ('Cs', 250, 1e-5)]:
         assert ask(page, f"return A.at('{s}',{T},{p})") is None, (s, T, p)
 
 
 def test_boiling_and_melting_points_agree_with_the_panel(open_page):
     page = open_page()
-    got = ask(page, f"return Object.keys(A.D).filter(s=>s!=='C').map(s=>{{const e=window.TEST.E.find(e=>e.s===s),d=A.D[s];return[s,A.tAt(d.lv,{ATM}),e.bp,d.sl&&A.tAt(d.sl,{ATM}),e.mp]}})")
+    got = ask(page, f"return Object.keys(A.D).filter(s=>s!=='C'&&!A.D[s].m).map(s=>{{const e=window.TEST.E.find(e=>e.s===s),d=A.D[s];return[s,A.tAt(d.lv,{ATM}),e.bp,d.sl&&A.tAt(d.sl,{ATM}),e.mp]}})")
     assert len(got) == 11
     for s, b, bp, m, mp in got:
         assert abs(b - bp) < .35, (s, b, bp)
@@ -45,8 +48,20 @@ def test_boiling_and_melting_points_agree_with_the_panel(open_page):
 
 def test_the_curves_rise_and_meet(open_page):
     bad = ask(open_page(), """const no=[];for(const[s,d]of Object.entries(A.D)){for(const k of['lv','sl','sv','ss'])if(d[k])d[k].forEach((q,i)=>{if(i&&!(q[0]>d[k][i-1][0]&&q[1]>d[k][i-1][1]))no.push([s,k,i])});
-      if(d.t&&s!=='Hg'&&!(d.lv[0][0]===d.t[0]))no.push([s,'triple']);if(d.sv&&d.sv[d.sv.length-1][0]!==d.t[0])no.push([s,'sv']);if(d.sl&&d.t&&d.sl[0][0]!==d.t[0])no.push([s,'sl'])}return no""")
+      if(d.t&&d.lv&&s!=='Hg'&&!(d.lv[0][0]===d.t[0]))no.push([s,'triple']);if(d.sv&&d.sv[d.sv.length-1][0]!==d.t[0])no.push([s,'sv']);if(d.sl&&d.t&&d.sl[0][0]!==d.t[0])no.push([s,'sl'])}return no""")
     assert not bad
+
+
+def test_the_vapour_pressure_of_metals(open_page):
+    page = open_page()
+    # temperatures of 1 Pa in the CRC Handbook: K 473, Zn 610, Ag 1283, Cu 1509, Fe 1728, Al 1482
+    for s, want in {'K': 473, 'Zn': 610, 'Ag': 1283, 'Cu': 1509, 'Fe': 1728, 'Al': 1482}.items():
+        got = ask(page, f"const d=A.D.{s};return A.tAt(d.sv,1)||A.tAt(d.lv,1)")
+        assert abs(got / want - 1) < .005, (s, got)
+    bad = ask(page, f"return Object.entries(A.D).filter(([s,d])=>d.m&&d.iv&&!(Math.abs(d.lv[d.lv.length-1][0]-d.bp)<.01&&Math.abs(d.lv[d.lv.length-1][1]/{ATM}-1)<1e-6)).map(x=>x[0])")
+    assert not bad
+    assert sorted(ask(page, "return Object.entries(A.D).filter(([s,d])=>d.m&&!d.iv).map(x=>x[0])")) == sorted('Ni Y Pr Sm Th Pa U Np Pu Cm'.split())
+    assert ask(page, 'return Object.keys(A.D).length') == 76
 
 
 def opened(open_page, address, lang='en', width=1440):
@@ -98,7 +113,7 @@ def test_superfluid_helium_is_explained(open_page, lang):
 
 
 def test_other_elements_and_levels(open_page):
-    page = open_page('#iron&view=state&level=expert')
+    page = open_page('#bismuth&view=state&level=expert')
     assert 'no phase diagram' in page.inner_text('.phx')
     assert 'visible piece' in open_page('#oganesson&view=state&level=expert').inner_text('.phx')
     assert open_page('#nitrogen&view=state&level=higher').locator('.phx').count() == 0
