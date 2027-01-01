@@ -1443,7 +1443,7 @@ const kjump=()=>ojump(1),cajump=()=>ojump(2);
 const OL={vol:[7,30,[0,10,20,30],'Atomic volume','cm³/mol','Two metals take up far more space than their neighbours.'],
  mp:[0,2000,[0,1000,2000],'Melting point','K','From lanthanum to lutetium the melting point tends to rise. Europium and ytterbium fall far below the line; cerium is a little low too.'],
  bp:[1,4000,[0,2000,4000],'Boiling point','K','The boiling points are more ragged. Europium and ytterbium are the lowest here too, but samarium and thulium are also low: more than this one cause is at work.']};
-const OLT={La:[1193,3737],Ce:[1072,3716],Pr:[1204,3403],Nd:[1289,3347],Pm:[1315,3273],Sm:[1345,2173],Eu:[1095,1802],Gd:[1586,3546],Tb:[1632,3396],Dy:[1685,2840],Ho:[1745,2873],Er:[1802,3141],Tm:[1818,2223],Yb:[1097,1469],Lu:[1936,3675]};
+const OLT={La:[1193,3737],Ce:[1072,3716],Pr:[1204,3793],Nd:[1289,3347],Pm:[1315,3273],Sm:[1345,2067],Eu:[1095,1802],Gd:[1586,3546],Tb:[1632,3396],Dy:[1685,2840],Ho:[1745,2873],Er:[1802,3141],Tm:[1818,2223],Yb:[1097,1469],Lu:[1936,3675]};
 function lnout(){
   const[i,m,ts,,u,note]=OL[olv],Y=v=>146-v/m*118,val=r=>olv==='vol'?r[6]:OLT[r[0]][i],v=r=>A.num(olv==='vol'?val(r).toFixed(1):val(r));
   return out(`viewBox="0 0 354 172" aria-hidden="true" focusable="false">${ts.map(t=>`<path d="M38 ${f1(Y(t))}H352" class="g"/><text x="34" y="${f1(Y(t)+4)}" text-anchor="end" class="k">${A.num(t)}</text>`).join('')}<text x="4" y="12" class="k">${u}</text>
@@ -1460,7 +1460,7 @@ function hgcause(){
    alt:tr('Melting point')+', K: '+OH.map(r=>r.join(' ')).join('; ')+'. '+tr('Melting points in pairs: a metal of group 11 and its right-hand neighbour in group 12. Hatched: by how much mercury would melt higher without the effect of relativity, by the larger of two calculations (105 and 160 degrees).')});
 }
 // groups 4 to 10 of the three rows: melting point, boiling point (K), thermal conductivity (W/(m·K))
-const OR=[['#c2410c',[['Ti',1943,3560,21.9],['V',2183,3680,30.7],['Cr',2180,2944,93.7],['Mn',1519,2334,7.82],['Fe',1811,3134,80.2],['Co',1768,3200,100],['Ni',1728,3003,90.7]]],
+const OR=[['#c2410c',[['Ti',1943,3560,21.9],['V',2183,3680,30.7],['Cr',2180,2944,93.7],['Mn',1519,2334,7.82],['Fe',1811,3134,80.2],['Co',1768,3200,100],['Ni',1728,3186,90.7]]],
  ['#15803d',[['Zr',2127,4650,22.7],['Nb',2750,5014,53.7],['Mo',2895,4912,138],['Tc',2430,4535,50.6],['Ru',2606,4420,117],['Rh',2236,3968,150],['Pd',1828,3236,71.8]]],
  ['#1d4ed8',[['Hf',2506,4873,23],['Ta',3290,5728,57.5],['W',3687,6203,174],['Re',3458,5863,47.9],['Os',3306,5281,87.6],['Ir',2719,4403,147],['Pt',2041,4098,71.6]]]];
 const OP={mp:[1,[1000,4000],[1000,2000,3000,4000],'Melting point','K',['Manganese melts lower than both its neighbours.','A dip at manganese, a smaller one at technetium, none at rhenium.']],

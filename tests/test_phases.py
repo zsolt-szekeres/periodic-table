@@ -2,7 +2,7 @@
 import pytest
 
 NAMES = {'H': 'hydrogen', 'He': 'helium', 'C': 'carbon', 'N': 'nitrogen', 'O': 'oxygen', 'F': 'fluorine', 'Ne': 'neon', 'Cl': 'chlorine',
-         'Ar': 'argon', 'Kr': 'krypton', 'Xe': 'xenon', 'Hg': 'mercury', 'Fe': 'iron', 'Cs': 'caesium', 'W': 'tungsten', 'Y': 'yttrium', 'Pu': 'plutonium', 'Mg': 'magnesium'}
+         'Ar': 'argon', 'Kr': 'krypton', 'Xe': 'xenon', 'Hg': 'mercury', 'Fe': 'iron', 'Cs': 'caesium', 'W': 'tungsten', 'U': 'uranium', 'Pu': 'plutonium', 'Mg': 'magnesium'}
 ATM = 101325
 MAKE = 'const A=window.PHASES({tr:x=>x,esc:x=>x,dec:String,ln:e=>e.s,lang:()=>"en",T:()=>298,E:()=>window.TEST.E,est:e=>/^(Fr|At|Pa|Np|Bk|Cf)$/.test(e.s),again(){},sync(){},open(){}});'
 
@@ -31,7 +31,7 @@ def test_known_states(open_page):
 def test_gaps_stay_gaps(open_page):
     page = open_page()
     for s, T, p in [('C', 1000, 2e9), ('C', 2100, ATM), ('Cl', 250, 1e8), ('O', 100, 1e8), ('Hg', 260, .01), ('Ne', 22, 1000), ('Xe', 300, 1e9),
-                    ('Y', 3000, 1000), ('Sm', 1800, 5000), ('Fe', 3300, 5e5), ('Cs', 250, 1e-5)]:
+                    ('U', 3000, 1000), ('Th', 3000, 5000), ('Fe', 3300, 5e5), ('Cs', 250, 1e-5)]:
         assert ask(page, f"return A.at('{s}',{T},{p})") is None, (s, T, p)
 
 
@@ -60,7 +60,7 @@ def test_the_vapour_pressure_of_metals(open_page):
         assert abs(got / want - 1) < .005, (s, got)
     bad = ask(page, f"return Object.entries(A.D).filter(([s,d])=>d.m&&d.iv&&!(Math.abs(d.lv[d.lv.length-1][0]-d.bp)<.01&&Math.abs(d.lv[d.lv.length-1][1]/{ATM}-1)<1e-6)).map(x=>x[0])")
     assert not bad
-    assert sorted(ask(page, "return Object.entries(A.D).filter(([s,d])=>d.m&&!d.iv).map(x=>x[0])")) == sorted('Ni Y Pr Sm Th Pa U Np Pu Cm'.split())
+    assert sorted(ask(page, "return Object.entries(A.D).filter(([s,d])=>d.m&&!d.iv).map(x=>x[0])")) == sorted('Th Pa U Np Pu Cm'.split())
     assert ask(page, 'return Object.keys(A.D).length') == 76
 
 

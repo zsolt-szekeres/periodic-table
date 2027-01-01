@@ -53,7 +53,6 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Tours: electrolysis step 4, the NO₂ step of the rates tour and its step 6, the σ/π order in the molecular orbital tour, the reason given for Hund's rule, the "2" of t₂g, Δ against the pairing energy, the energy steps of MgO, the iron–pH figure, the numbers of the Nernst tour, the conflicting sources on the colour of copper.
 - Typical reactions: the three rows on lead (water, air, oxygen) rest mainly on the WebElements page, which could not be opened at the review.
 - Phase diagrams: the λ line of helium is continued by us from 1.770 K and 3.0 MPa to the melting curve (1.763 K, 3.01 MPa); the constants of hydrogen, xenon and mercury in NBS Technical Note 183 were read from its machine-read text, and agree with other curves where they meet.
-- Data: the boiling points of Ni (3003 K), Y (3203 K), Pr (3403 K) and Sm (2173 K), all from Zhang, Evans, Yang 2011, do not fit the vapour pressures of Alcock 1984, which lead to about 3120, 3585, 3810 and 2045 K; the CRC Handbook has 3186, 3618, 3793 and 2067 K. Their phase diagrams leave that stretch open until this is settled.
 - Wikipedia is still a source of these data (see `about.js` and `sources.csv`): some densities (S, As, Se), Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view.
 
 ## Style of the texts

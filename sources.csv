@@ -735,7 +735,7 @@ Z,symbol,property,value,unit,status,source,note
 28,Ni,relative atomic mass,58.693,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 28,Ni,electronegativity,1.91,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 28,Ni,melting point,1728.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
-28,Ni,boiling point,3003,K,,"Zhang, Evans, Yang 2011, https://doi.org/10.1021/je1011086",CRC: 3186 K
+28,Ni,boiling point,3186.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0","fits the vapour pressures of Alcock, Itkin, Horrigan 1984; Zhang, Evans, Yang 2011: 3003 K"
 28,Ni,density,8.908,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 28,Ni,first ionisation energy,737.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 28,Ni,covalent radius,124,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
@@ -1035,7 +1035,7 @@ Z,symbol,property,value,unit,status,source,note
 39,Y,relative atomic mass,88.906,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 39,Y,electronegativity,1.22,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 39,Y,melting point,1795.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
-39,Y,boiling point,3203,K,,"Zhang, Evans, Yang 2011, https://doi.org/10.1021/je1011086",CRC: 3618 K
+39,Y,boiling point,3618.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0","fits the vapour pressures of Alcock, Itkin, Horrigan 1984; Zhang, Evans, Yang 2011: 3203 K"
 39,Y,density,4.472,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 39,Y,first ionisation energy,599.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 39,Y,covalent radius,190,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
@@ -1604,7 +1604,7 @@ Z,symbol,property,value,unit,status,source,note
 59,Pr,relative atomic mass,140.91,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 59,Pr,electronegativity,1.13,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 59,Pr,melting point,1204.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
-59,Pr,boiling point,3403,K,,"Zhang, Evans, Yang 2011, https://doi.org/10.1021/je1011086",CRC: 3793 K
+59,Pr,boiling point,3793.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0","fits the vapour pressures of Alcock, Itkin, Horrigan 1984; Zhang, Evans, Yang 2011: 3403 K"
 59,Pr,density,6.77,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 59,Pr,first ionisation energy,527.8,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 59,Pr,covalent radius,203,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
@@ -1676,7 +1676,7 @@ Z,symbol,property,value,unit,status,source,note
 62,Sm,relative atomic mass,150.36,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 62,Sm,electronegativity,1.17,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 62,Sm,melting point,1345.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
-62,Sm,boiling point,2173,K,,"Zhang, Evans, Yang 2011, https://doi.org/10.1021/je1011086",CRC: 2067 K
+62,Sm,boiling point,2067.15,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0","fits the vapour pressures of Alcock, Itkin, Horrigan 1984; Zhang, Evans, Yang 2011: 2173 K"
 62,Sm,density,7.52,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 62,Sm,first ionisation energy,544.5,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 62,Sm,covalent radius,198,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
