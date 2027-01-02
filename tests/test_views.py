@@ -548,3 +548,14 @@ def test_the_activity_series_fades_the_rest(open_page):
     assert page.evaluate(lit) == 'Ag Al Au Ca Cu Fe H K Mg Na Ni Pb Sn Zn'
     page.click('#level [data-lv="2"]')
     assert page.locator('#pt .tile.dim').count() == 0
+
+
+@pytest.mark.parametrize('lang, what', [('en', 'Interactive periodic table'), ('hu', 'Interaktív periódusos rendszer')])
+@pytest.mark.parametrize('width', [1440, 1280, 900, 390])
+def test_the_name_and_what_it_is_stand_together(open_page, lang, what, width):
+    """Elementography and “periodic table” are both at the top and in the title of the tab; on a phone the second line is left out."""
+    page = open_page('', lang, width)
+    assert page.inner_text('#home') == 'Elementography' and page.inner_text('.h1s') == what
+    assert page.title().lower() == f'elementography – {what.lower()}'
+    assert page.is_visible('header p:not(.made)') == (width > 1400)
+    assert page.evaluate('document.documentElement.scrollWidth') <= width

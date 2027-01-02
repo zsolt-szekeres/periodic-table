@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive periodic table</title>
-<meta name="claude:search" content="An interactive periodic table of all 118 chemical elements. Click an element for its photos and drawings as a solid, liquid and gas, its standard reduction potential with a galvanic cell builder, an animated Bohr shell diagram, and properties such as ionisation energy, radius, abundance, half-life and cosmic origin. Recolour the table by category, state or appearance at any temperature, redox potential, electronegativity, density, melting point, abundance, radioactivity, origin or discovery year. A colourful classroom-poster style chemistry reference.">
+<title>Elementography – interactive periodic table</title>
+<meta name="description" content="Elementography is an interactive periodic table in English and Hungarian. 118 elements: data, tours and puzzles, from your first chemistry lesson to university.">
+<meta name="claude:search" content="Elementography: an interactive periodic table of all 118 chemical elements. Click an element for its photos and drawings as a solid, liquid and gas, its standard reduction potential with a galvanic cell builder, an animated Bohr shell diagram, and properties such as ionisation energy, radius, abundance, half-life and cosmic origin. Recolour the table by category, state or appearance at any temperature, redox potential, electronegativity, density, melting point, abundance, radioactivity, origin or discovery year. A colourful classroom-poster style chemistry reference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -19,7 +20,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 header{padding:12px max(16px,3vw) 6px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;max-width:1640px;margin:0 auto}
-h1{font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}h1 button{all:unset;cursor:pointer;border-radius:6px}h1 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.pick{padding:8px 0}.pick h2{margin:0 0 6px;font-size:22px}.pick p{margin:0;color:var(--mute);line-height:1.5}
+h1{font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}h1 .h1s{font-size:.56em;font-weight:500;letter-spacing:0;color:var(--mute);margin-left:.35em;white-space:nowrap}h1 button{all:unset;cursor:pointer;border-radius:6px}h1 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.pick{padding:8px 0}.pick h2{margin:0 0 6px;font-size:22px}.pick p{margin:0;color:var(--mute);line-height:1.5}
 header p{margin:4px 0 0;color:var(--mute)}
 header .made{font-size:14px}
 .bar0{max-width:1640px;margin:0 auto;padding:4px max(16px,3vw) 6px}
@@ -32,7 +33,7 @@ header .made{font-size:14px}
 @media(pointer:coarse){.ens select{min-height:44px;font-size:16px}}
 #modepick{display:none;align-items:center;gap:10px;font-weight:500}
 #modepick select{flex:1;font:500 16px Figtree,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-@media(max-width:700px){#modes{display:none}#modepick{display:flex}#nores{order:3}}
+@media(max-width:700px){h1 .h1s{display:block;font-size:16px;line-height:1.3;margin:2px 0 0}header p:not(.made){display:none}#modes{display:none}#modepick{display:flex}#nores{order:3}}
 #share{min-height:44px;border-radius:12px;font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
 #tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
@@ -328,7 +329,7 @@ main{padding:6px 16px 28px;gap:16px}#pt,#trend{min-width:680px}.tile{padding:3px
 /* wide screens: the same two rows as on tablets, main groups as tabs and the chosen group's views below */
 @media(min-width:1401px){#mgt{display:flex;flex-wrap:nowrap;justify-content:space-between;border-radius:12px 12px 0 0;padding-bottom:0}#mgt button{flex:1 1 auto;white-space:nowrap;padding:0 5px;color:var(--mute);border-radius:0;border-bottom:2px solid var(--line)}#mgt button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 #modes{display:block;padding:4px;border-radius:0 0 12px 12px}.mg{display:none;padding:0;margin:0;border:0}.mg.on{display:block}.mg>span{display:none}.mg>div{flex-wrap:wrap}.mg button{flex:none;white-space:nowrap}}
-@media(min-width:1080px) and (max-width:1400px){main{grid-template-columns:minmax(0,1fr) clamp(320px,30vw,400px)}aside{padding:16px}.sn{top:-16px;margin:0 -16px;padding:2px 6px}.sn button{padding:0 3px}header .made{order:3;width:100%}.tools{justify-content:flex-end}.tools #q{flex:0 1 230px}}
+@media(min-width:1080px) and (max-width:1400px){main{grid-template-columns:minmax(0,1fr) clamp(320px,30vw,400px)}aside{padding:16px}.sn{top:-16px;margin:0 -16px;padding:2px 6px}.sn button{padding:0 3px}h1 .h1s{display:block;font-size:14px;line-height:1.3;margin:2px 0 0}header .made{order:3;width:100%}.tools{justify-content:flex-end}.tools #q{flex:0 1 230px}}
 @media(min-width:701px) and (max-width:1079px){header .made{flex:1 1 300px}.tools{width:100%;flex-wrap:wrap}.tools #q{flex:1 1 200px}.wrap{display:contents}#ana{order:0;margin:0}#pt{order:1}#trend{order:3;margin-top:4px}#pt.words~#trend{order:1}
 aside{order:2;position:sticky;top:8px;height:max(460px,calc(100vh - 56vw - 60px));height:max(460px,calc(100dvh - 56vw - 60px));max-height:none;overscroll-behavior:auto;align-content:start;grid-auto-rows:max-content}
 #info>section:nth-child(3){grid-area:3/1}#info>section:has(>.phases){grid-area:4/1}#info>.props{grid-area:3/2/span 2}#info:not(:has(>.lattice))>.props{grid-row:3/span 3}#info>.atom{grid-area:5/1}#info>.lattice{grid-area:5/2}
@@ -340,8 +341,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <body>
 <header>
   <div>
-    <h1><button type="button" id="home" data-i>Periodic table</button></h1>
-    <p data-i>118 elements. Click one for its details, or recolour the table to see a trend.</p>
+    <h1><button type="button" id="home">Elementography</button> <span class="h1s" data-i>Interactive periodic table</span></h1>
+    <p data-i>118 elements: data, tours and puzzles, from your first chemistry lesson to university.</p>
     <p class="made"><button type="button" class="lk" id="abb" data-i>About and sources</button></p>
   </div>
   <div class="tools"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fuk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button data-l="hu" lang="hu" aria-label="Magyar" title="Magyar"><svg viewBox="0 0 6 3" aria-hidden="true"><rect width="6" height="1" fill="#CD2A3E"/><rect y="1" width="6" height="1" fill="#fff"/><rect y="2" width="6" height="1" fill="#436F4D"/></svg></button></div>
@@ -419,7 +420,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=2f3a89ba"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=3be8c2a7"></script>
+<script src="hu.js?v=2aaee8dc"></script>
 <script src="about.js?v=f9fd377e"></script>
 <script src="isotopes.js?v=7defaa2d"></script>
 <script src="compounds.js?v=6bd7f29c"></script>
@@ -998,8 +999,8 @@ const MODES={
   rel:H({t:'Relativistic shrinking of the outermost s orbital, %',get:e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)},f:v=>Math.sqrt(v/QRM),lo:'0 light atoms',get hi(){return`${Math.round(QRM)} ${QRT.name.toLowerCase()}`},note:'Near a heavy nucleus the innermost electrons move very fast, in gold at more than half the speed of light. The s orbitals shrink, while the outer d orbitals spread and rise in energy. In gold this narrows the gap between 5d and 6s: it absorbs blue light and looks yellow. In mercury it helps to keep the metal liquid. Shown: the change in the mean radius, calculated for this page (LDA). Other methods give somewhat different values, for gold about 17%. Palladium has no outermost s electron in its ground state; its value is for one electron moved from 4d to 5s.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   pol:H({t:'Polarisability, atomic units (log scale)',get:e=>QU.pol(e),f:v=>(Math.log10(v)-.14)/2.47,lo:'1.4 helium',hi:'401 caesium',note:'How easily an electric field distorts the electron cloud. Large, loosely held atoms are the softest, which strengthens the weak attraction between molecules.',fmt:v=>v<10?dec(v.toFixed(1)):Math.round(v)}),
   cat:{key:()=>{const seg=level<2?`<div class="row" role="group" aria-label="${tr('Group by')}"><button class="sm" data-cf="0" aria-pressed="${cat3()}">${tr('Three big groups')}</button><button class="sm" data-cf="1" aria-pressed="${!cat3()}">${tr('Ten families')}</button></div>`:'';
-    if(cat3())return`<div class="hd"><h2>${tr('Metals, metalloids and nonmetals')}</h2>${seg}</div><div class="chips">${Object.entries(G3).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)} ${E.filter(e=>g3(e)===k).length}</span>`).join('')}</div><p class="note">${tr('Most elements are metals. The metalloids, a little like both, lie along the staircase line that runs from boron to tellurium: metals to its left, nonmetals to its right. Hydrogen is a nonmetal, although it stands on the left.')}</p>`;
-    return`${seg?'<div class="hd">':''}<h2>${tr('Element categories')}</h2>${seg?seg+'</div>':''}<div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${level<2?tr(catF?FAM[catF]:'Elements of the same family behave alike. Tap a family to pick it out and read about it.'):tr('The metalloids, from boron to tellurium, lie along the staircase line: metals to its left, nonmetals to its right. The line itself runs on below them, between polonium and astatine.')+' '+tr('Tap a category to pick it out.')+(level>2?' '+tr('The borders are a convention: books differ on the metalloids, on zinc, cadmium and mercury, and on polonium and astatine.'):'')}</p>`},
+    if(cat3())return`<div class="hd"><h2>${tr('Metals, metalloids and nonmetals')}</h2>${seg}</div><div class="chips">${Object.entries(G3).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)} ${E.filter(e=>g3(e)===k).length}</span>`).join('')}</div><p class="note">${tr('Most elements are metals. The metalloids, a little like both, lie along the staircase line that runs from boron to tellurium: metals to its left, nonmetals to its right. Hydrogen is a nonmetal, although it stands on the left.')} ${tr('Click an element for its details, or recolour the table with the menu above it.')}</p>`;
+    return`${seg?'<div class="hd">':''}<h2>${tr('Element categories')}</h2>${seg?seg+'</div>':''}<div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catF===k}" style="background:var(--${k})">${tr(v)}</button>`).join('')}</div><p class="note">${level<2?tr(catF?FAM[catF]:'Elements of the same family behave alike. Tap a family to pick it out and read about it.'):tr('The metalloids, from boron to tellurium, lie along the staircase line: metals to its left, nonmetals to its right. The line itself runs on below them, between polonium and astatine.')+' '+tr('Tap a category to pick it out.')+(level>2?' '+tr('The borders are a convention: books differ on the metalloids, on zinc, cadmium and mercury, and on polonium and astatine.'):'')} ${tr('Click an element for its details, or recolour the table with the menu above it.')}</p>`},
     col:e=>cat3()?G3[g3(e)][1]:`var(--${e.cat})`,val:e=>e.name},
   lewis:{key:()=>`<h2>${tr('Lewis symbols')}</h2><p class="note">${tr('Each dot stands for an outer electron. Put one dot on each of the four sides before pairing them up. A single dot can form one covalent bond, so carbon usually forms four bonds, nitrogen three, oxygen two, fluorine one; a pair can sometimes form a bond too, as when ammonia reacts with BF₃. Every column looks the same, because the elements of a main group have the same number of outer electrons; helium is the exception, with just one pair. Lewis symbols are drawn for the main groups only.')}</p>`,
     col:e=>{const n=outerN(e);return n==null?null:LWC[n-1]},val:e=>{const n=outerN(e);return n==null?'—':tr('{0} e⁻',n)}},
@@ -2213,6 +2214,10 @@ function tourPlace(){
 addEventListener('resize',tourPlace);
 // on a phone the card takes most of the window: after a step the page scrolls until the chosen tile stands above it
 function tourClear(){
+  // a step about a chart: the page scrolls until the chart stands above the card
+  {const c=$('tour'),v=['scat','bond','sim','nuc'].includes(mode)&&$('ana')&&$('ana').querySelector('svg');
+    if(v&&!c.hidden&&!tourPos&&matchMedia('(max-width:700px)').matches){c.style.top='auto';c.style.bottom='16px';const g=v.getBoundingClientRect(),b=c.getBoundingClientRect();
+      if(g.height&&g.bottom>b.top-10&&g.top<b.bottom)scrollBy(0,Math.max(0,Math.min(g.bottom-b.top+10,g.top-8)));return}}
   // a step about a whole family names no single element: then the lit tiles are brought above the card
   {const c=$('tour'),st=!sel&&tour&&tour[0]>=0&&window.TOURS[tour[0]].steps[tour[1]];
     if(st&&(st.on||/only=/.test(st.h))&&!c.hidden&&!tourPos&&matchMedia('(max-width:700px)').matches){
@@ -2704,7 +2709,7 @@ document.addEventListener('keydown',v=>{if(v.key==='Escape'&&tour&&$('tour').con
 $('abb').addEventListener('click',()=>{$('about').open=true;$('about').scrollIntoView({block:'start'});$('about').querySelector('summary').focus({preventScroll:true})});
 const I18N=[...document.querySelectorAll('[data-i]')].map(n=>[n,n.textContent]);
 function setLang(l){
-  lang=l;document.documentElement.lang=l;document.title=tr('Interactive periodic table');
+  lang=l;document.documentElement.lang=l;document.title=tr('Elementography – interactive periodic table');
   E.forEach((e,i)=>{
     e.lookEn??=e.look;e.useEn??=e.use;
     const h=lang==='hu'&&HEL[i]||[];
