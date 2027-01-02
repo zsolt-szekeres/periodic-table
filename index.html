@@ -1231,7 +1231,8 @@ function setT(v){
   paint();show();
 }
 // source line under the legend: entry of the About list, and a direct link where one paper gives the values
-const SRCI={rx:66,make:66,nuc:1,ltype:30,oxa:31,lewis:32,flame:33,life:34,aq:35,mass:0,iso:1,hl:1,mp:2,bp:2,dens:3,en:4,ie:5,ea:6,rad:8,ion:9,vdw:10,met:11,vol:11,crust:12,redox:13,ox:14,year:15,cp:16,cond:16,tc:37,price:17,mohs:18,eta:7,mag:19,lat:20,spin:21,blk:21,exc:21,rel:21,pol:21,bond:22,sim:23,org:24,haz:29,look:26,story:26};
+// the heading in the About text that belongs to a view: by its English name, so that a new paragraph cannot shift it
+const SRCT=Object.fromEntries(Object.entries({"Typical reactions and preparation": "rx make", "Isotopes and half-lives": "nuc iso hl", "Lattice type": "ltype", "Oxide character": "oxa", "Lewis symbols": "lewis", "Flame colour": "flame", "Elements of life": "life", "Ions in water": "aq", "Relative atomic mass": "mass", "Melting and boiling points": "mp bp", "Density": "dens", "Electronegativity": "en", "Ionisation energy": "ie", "Electron affinity": "ea", "Covalent radius": "rad", "Ionic radius": "ion", "Van der Waals radius": "vdw", "Metallic radius and atomic volume": "met vol", "Abundance in the crust": "crust", "Redox potentials": "redox", "Oxidation states": "ox", "Discovery dates": "year", "Specific heat, electrical resistivity": "cp cond", "Thermal conductivity": "tc", "Prices and economy": "price", "Mohs hardness": "mohs", "Chemical hardness": "eta", "Magnetism": "mag", "Crystal structures": "lat", "Quantum section": "spin blk exc rel pol", "Bond map": "bond", "Similar elements": "sim", "Cosmic origins": "org", "Hazard": "haz", "Appearance": "look", "Stories and descriptions": "story"}).flatMap(([t,m])=>m.split(' ').map(k=>[k,t]))),srcI=m=>[...window.ABOUT.en.matchAll(/<dt>(.*?)<\/dt>/g)].findIndex(d=>d[1]===SRCT[m]);
 const SRCL={rad:['Cordero 2008','10.1039/b801115j'],ion:['Shannon 1976','10.1107/S0567739476001551'],vdw:['Alvarez 2013','10.1039/c3dt50599e'],tc:['Ho, Powell & Liley 1972','10.1063/1.3253100']};
 // other shapes of the same table: 32 columns with the f block in place, or Charles Janet's left-step table ordered by n + l
 let shape='18';
@@ -1271,7 +1272,7 @@ addEventListener('scroll',()=>{if(!$('shape').hidden)shapeOpen(false)},{passive:
 $('shapeB').onclick=ev=>{ev.stopPropagation();shapeOpen($('shape').hidden)};
 document.addEventListener('click',ev=>{if(!$('shape').hidden&&!ev.target.closest('#shapeW'))shapeOpen(false)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('shape').hidden){shapeOpen(false);$('shapeB').focus()}});
-const srcLine=()=>SRCI[mode]==null?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
+const srcLine=()=>!SRCT[mode]?'':`<p class="note srcl">${SRCL[mode]?`${tr('Source')}: <a href="https://doi.org/${SRCL[mode][1]}" target="_blank" rel="noopener">${SRCL[mode][0]}</a> · `:mode==='met'||mode==='vol'?tr('Calculated on this page')+' · ':''}<button class="lk" id="srcb">${tr(SRCL[mode]?'Details':'Source and method')}</button></p>`;
 // The legend has the room of three rows of tiles. What does not fit moves under the table, explanations first, so that the rows never drift apart.
 let keyAll=[];
 // A sample tile that says what stands where: a copy of a real tile, with only the lines that the tiles of this view, level and shape show.
@@ -1313,7 +1314,7 @@ function drawKey(){
   if(!sel)sel={story:1,bond:26,sim:26}[mode]||0; // these views are about one element
   key.innerHTML=MODES[mode].key()+lensLine()+qLink()+tourLine()+srcLine();keyAll=[...key.children];key2.textContent='';
   const kt=$('keyT');if(kt)kt.onclick=()=>tourGo(tourOf(),0);
-  const sb=$('srcb');if(sb)sb.onclick=()=>{$('about').open=true;const d=$('abt').querySelectorAll('dt')[SRCI[mode]];d.tabIndex=-1;d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
+  const sb=$('srcb');if(sb)sb.onclick=()=>{$('about').open=true;const d=$('abt').querySelectorAll('dt')[srcI(mode)];d.tabIndex=-1;d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
   const t=$('t');if(t){t.oninput=()=>setT(+t.value);key.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t))}
   const y=$('y');if(y){const up=()=>{$('yy').textContent=YEAR;$('yc').textContent=E.filter(e=>e.yr<=YEAR).length;y.value=YEAR;paint()};y.oninput=()=>{YEAR=+y.value;up()};$('mend').onclick=()=>{YEAR=1869;up()}}
   key.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{oxF=oxF===+b.dataset.o?null:+b.dataset.o;drawKey();paint()});

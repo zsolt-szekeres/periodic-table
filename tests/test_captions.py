@@ -79,3 +79,14 @@ def test_every_kind_of_magnetism_in_the_legend_is_explained(open_page):
         note = text[text.index('a magnet strongly'):][:600]
         for kind in ('ferro-', 'para-', 'diamagnets', 'antiferromagnets', 'ferrimagnets'):
             assert kind in note, (level, kind)
+
+
+def test_the_source_link_of_every_view_leads_to_its_own_paragraph(open_page):
+    """Both languages have the same paragraphs in the same order, and each view finds the one named for it."""
+    page = open_page('#level=expert')
+    en, hu = (page.evaluate("l=>[...ABOUT[l].matchAll(/<dt>(.*?)<\\/dt>/g)].map(m=>m[1])", l) for l in ('en', 'hu'))
+    assert len(en) == len(hu) and len(set(en)) == len(en)
+    got = page.evaluate("""()=>{const o={};for(const b of document.querySelectorAll('.mg [data-m]')){b.click();const s=document.getElementById('srcb');if(!s)continue;s.click();o[b.dataset.m]=document.activeElement.textContent}return o}""")
+    assert len(got) > 35 and set(got.values()) <= set(en)
+    for view, title in (('rx', 'Typical reactions and preparation'), ('look', 'Appearance'), ('lat', 'Crystal structures'), ('tc', 'Thermal conductivity')):
+        assert got[view] == title
