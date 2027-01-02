@@ -417,42 +417,42 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=4335cbcd"></script>
+<script src="data.js?v=2f3a89ba"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=1c59e2ad"></script>
-<script src="about.js?v=bc12a7ae"></script>
+<script src="hu.js?v=3be8c2a7"></script>
+<script src="about.js?v=f9fd377e"></script>
 <script src="isotopes.js?v=7defaa2d"></script>
 <script src="compounds.js?v=6bd7f29c"></script>
-<script src="structures.js?v=2805467e"></script>
-<script src="stories-en.js?v=6eff4c61"></script>
+<script src="structures.js?v=d8373070"></script>
+<script src="stories-en.js?v=779806b5"></script>
 <script src="economy.js?v=45dbbc34"></script>
 <script src="history.js?v=9c030154"></script>
 <script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=96fc8dca"></script>
 <script src="health.js?v=bc4e384e"></script>
 <script src="biology.js?v=0bc6b842"></script>
-<script src="stories-hu.js?v=3e19bea4"></script>
+<script src="stories-hu.js?v=e62305eb"></script>
 <script src="cells.js?v=59c459cd"></script>
-<script src="lattice.js?v=b7e7dbe0"></script>
+<script src="lattice.js?v=45c59aed"></script>
 <script src="quantum-data.js?v=63425b6f"></script>
-<script src="quantum.js?v=d35724e7"></script>
+<script src="quantum.js?v=12a9fc10"></script>
 <script src="enscales.js?v=a9b7e0af"></script>
 <script src="radii.js?v=72f41f6e"></script>
-<script src="hazard.js?v=21963263"></script>
+<script src="hazard.js?v=c6688f2f"></script>
 <script src="room.js?v=e5d0affa"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=02a06cb4"></script>
 <script src="tourmap.js?v=0fe52800"></script>
-<script src="tours.js?v=107b42ea"></script>
-<script src="tourfigs.js?v=5db4d79d"></script>
+<script src="tours.js?v=165cccf5"></script>
+<script src="tourfigs.js?v=09a5f109"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=66f2b6d9"></script>
-<script src="reactions.js?v=0801e47c"></script>
+<script src="reactions.js?v=658d4263"></script>
 <script src="phases.js?v=1cf91872"></script>
 <script>
 {
-const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.27,0.00008988,1766
+const RAW=`H,Hydrogen,1.008,n,2.20,13.99,20.37,0.00008988,1766
 He,Helium,4.0026,g,,,4.22,0.0001785,1868
 Li,Lithium,6.94,a,0.98,453.65,1617,0.534,1817
 Be,Beryllium,9.0122,e,1.57,1560.15,2741.15,1.85,1798
@@ -468,7 +468,7 @@ Al,Aluminium,26.982,p,1.61,933.47,2743,2.70,1825
 Si,Silicon,28.085,m,1.90,1687.15,3538.15,2.329,1824
 P,Phosphorus,30.974,n,2.19,317.3,553.65,1.823,1669
 S,Sulfur,32.06,n,2.58,388.36,717.76,2.07,0
-Cl,Chlorine,35.45,h,3.16,171.65,239.11,0.003214,1774
+Cl,Chlorine,35.45,h,3.16,172.17,239.11,0.003214,1774
 Ar,Argon,39.95,g,,83.81,87.30,0.001784,1894
 K,Potassium,39.098,a,0.82,336.65,1032.15,0.862,1807
 Ca,Calcium,40.078,e,1.00,1115.15,1757.15,1.55,1808
@@ -974,7 +974,8 @@ const xvN=e=>e.xvol==null?'no measured crystal structure':XVN[e.s]||(['H','N','O
 // electronegativity depends on the oxidation state: state of the value shown, another state, its value
 const ENX={Sn:['+4','+2','1.80'],Tl:['+1','+3','2.04'],Pb:['+2','+4','2.33']};
 // positive charges that only describe how bond lengths are shared out
-const FORMAL=['B','C','Si','P'];
+// cations that are only a way of counting: nonmetals and semimetals, and every charge from +5 up
+const FORMAL='B C Si P S Ge As Se Te I'.split(' '),formal=(e,q)=>q>4||q>0&&FORMAL.includes(e.s);
 // metals whose nearest neighbours are much closer than the rest
 const METN=['Mn','Ga','Sn','Bi','U','Np','Pu'];
 function sizeFig(e){
@@ -1383,7 +1384,7 @@ function cellNote(an,cat){
 function plate(an,cat){
   const A=ionOf(an),C=ionOf(cat);if(!A||!C||an.E0<-1.7)return'';
   const ma=parseFloat(an.mass),mc=parseFloat(cat.mass),k=A.n/C.n,d=k*mc-ma,f=v=>dec(v.toFixed(2)),f1=v=>dec(v.toFixed(1));if(isNaN(ma)||isNaN(mc))return'';
-  return`<p class="cell">${tr('A plate of {0} in a solution of {1} ions, by the potentials: {0} dissolves and {2} is deposited on the plate. If all of it sticks, per mole of {0} dissolved: −{3} g + {4} × {5} g ≈ {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f1(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
+  return`<p class="cell">${tr(an.s==='Hg'?'Liquid {0} in a solution of {1} ions, by the potentials: {0} dissolves and {2} is deposited. If all of it stays in the metal, per mole of {0} dissolved: −{3} g + {4} × {5} g ≈ {6} g, so the metal gets {7}.':'A plate of {0} in a solution of {1} ions, by the potentials: {0} dissolves and {2} is deposited on the plate. If all of it sticks, per mole of {0} dissolved: −{3} g + {4} × {5} g ≈ {6} g, so the plate gets {7}.',an.s,C.ion,cat.s,f(ma),dec(+k.toFixed(2)),f(mc),(d>0?'+':'−')+f1(Math.abs(d)),tr(d>0?'heavier':'lighter'))}</p>`;
 }
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-rxd]'))RX.open('d')});
 // the activity series of school books, in the order of the potentials on this page, with the chosen element picked out
@@ -1415,9 +1416,9 @@ function redoxNote(e){
   if(e.z===1)return tr('The zero of the scale: the standard hydrogen electrode.');
   const [l,r]=e.couple.split('→');
   if('aetplc'.includes(e.cat)&&new RegExp(`(^|[\\s\\d])${e.s}(\\s|$)`).test(r.trim()))
-    return e.E0<-1?tr('The element gives up electrons very readily: a strong reducing agent.'):e.E0<0?tr('On paper it displaces hydrogen from acids.'):e.E0<1?tr('Resists oxidation better than hydrogen; its ions are mild oxidising agents.'):tr('Very hard to oxidise; its ions are strong oxidising agents.');
+    return e.E0<-1?tr('The element gives up electrons very readily: a strong reducing agent.'):e.E0<0?tr('On paper it displaces hydrogen from acids.'):e.E0<1?ionOf(e)?tr('Resists oxidation better than hydrogen; its ions are mild oxidising agents.'):tr('Resists oxidation better than hydrogen. The value belongs to its oxide, {0}, not to a simple ion.',l.trim().split(' ')[0]):tr('Very hard to oxidise; its ions are strong oxidising agents.');
   if(new RegExp(`^${e.s}(₂| )`).test(l.trim()))return e.E0>1?tr('A strong oxidising agent: it pulls electrons from most metals.'):e.E0>0?tr('A mild oxidising agent.'):tr('A weak oxidiser; its hydride is a reducing agent.');
-  return tr('Shown for a common compound of the element.');
+  return ionOf(e)?tr('Shown for the simple ion of the element, {0}.',ionOf(e).ion):tr('Shown for a common compound of the element.');
 }
 
 // photo caption in the current language
@@ -1708,7 +1709,7 @@ function latFig(e){
   ${M.length>1?`<div class="row">${M.map(([k,n])=>`<button class="sm" id="lf${k}" data-f="${k}" aria-pressed="${md===k}">${tr(e.s==='B'&&k===2?'One cage':n)}</button>`).join('')}</div>`:''}`:''}
   <p style="margin:0">${[T0&&T0.n,o.note].filter(Boolean).map(t=>tr(t)).join(' ')}</p>
   ${f?`<dl><dt>${tr('Cell edges')}</dt><dd>a = ${pm(f.a)}${f.b!==f.a?`, b = ${pm(f.b)}`:''}${f.c!==f.a?`, c = ${pm(f.c)}`:''}</dd>
-   <dt>${tr('Closest neighbours')}</dt><dd>${/^\d+$/.test(f.cn)?`${f.cn} × ${pm(f.nn)}`:`${f.cn}, ${tr('from {0}',pm(f.nn))}`}</dd>
+   <dt>${tr('Closest neighbours')}</dt><dd>${f.sh?f.sh.map(([n,d])=>`<span style="white-space:nowrap">${n} × ${pm(d)}</span>`).join(' + '):/^\d+$/.test(f.cn)?`${f.cn} × ${pm(f.nn)}`:`${f.cn}, ${tr('from {0}',pm(f.nn))}`}</dd>
    <dt>${tr('Atoms in the cell')}</dt><dd>${f.n}</dd>
    ${f.pack&&LT.kind(o)!=='mol'?`<dt>${tr('Space filled')}</dt><dd>${Math.round(f.pack*100)}%</dd>`:''}</dl>
   <p class="note">${f.hex?tr('The prism shows three cells side by side, so the symmetry is visible.')+' ':''}${(o.x&&o.x!=='Mn')||(T0&&T0.alt&&T0.alt(1)+T0.alt(2)+T0.alt(4)===0)?'':tr('Both colours are the same element; they only mark different positions.')}</p>`:draw?`<p class="note">${tr('The drawing shows a single molecule.')}</p>`:''}</section>`;
@@ -1815,7 +1816,7 @@ function show(){
     ${level>2&&Object.keys(ENK).some(k=>k!=='pauling'&&e[ENK[k][0]]!=null)?`<dt>${tr('On other scales')}</dt><dd class="ensl">${Object.keys(ENK).slice(1).filter(k=>e[ENK[k][0]]!=null).map(k=>`<span>${ENK[k][1]}: ${enNum(e,k)}${ENK[k][2]||` <span style="color:var(--mute)">(${tr(k==='oganov'?'no unit':'Pauling units')})</span>`}${enEst(e,k)?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</span>`).join('')}</dd>`:''}
     <dt>${tr("Covalent radius")}</dt><dd>${e.rad==null?'—':e.rad+' pm'}${['Mn','Fe','Co'].includes(e.s)?`<small>${tr('low spin')}</small>`:''}</dd>
     ${level<3||e.met==null?'':`<dt>${tr("Metallic radius")}</dt><dd>${e.met} pm${METN.includes(e.s)?`<small>${tr('some neighbours sit unusually close, so this is smaller than in most tables')}</small>`:''}</dd>`}
-    ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>{const l=(RD.low[e.s]||{})[q];return`${ionT(e,q)} ${dec(r)} pm${l?`<small>${tr(e.s==='Co'&&q===3?'high spin; low spin, its usual state: {0} pm':'high spin; low spin: {0} pm',dec(l))}</small>`:FORMAL.includes(e.s)&&q>0?`<small>${tr('formal value: no bare ion like this exists in compounds')}</small>`:'<br>'}`}).join('').replace(/<br>$/,'')}</dd>`}
+    ${e.ion==null?'':`<dt>${tr("Ionic radius")}</dt><dd>${IONS(e).map(([q,r])=>{const l=(RD.low[e.s]||{})[q];return`${ionT(e,q)} ${dec(r)} pm${l?`<small>${tr(e.s==='Co'&&q===3?'high spin; low spin, its usual state: {0} pm':'high spin; low spin: {0} pm',dec(l))}</small>`:formal(e,q)?`<small>${tr('formal value: no bare ion like this exists in compounds')}</small>`:'<br>'}`}).join('').replace(/<br>$/,'')}</dd>`}
     ${level<3||e.vdw==null?'':`<dt>${tr("Van der Waals radius")}</dt><dd>${e.vdw} pm${e.vdwF?` <span style="color:var(--mute)">${tr('estimate')}</span>`:''}</dd>`}
     <dt>${tr("Atomic volume")}</dt><dd>${e.vol==null?'—':dec(e.vol.toFixed(1))+' cm³/mol'}${level>2?`<small>${tr('atomic mass divided by density')}</small>`:''}</dd>
     ${level>2?`<dt>${tr('Atomic volume from the crystal')}</dt><dd>${e.xvol==null?'—':dec(e.xvol.toFixed(1))+' cm³/mol'}${small(xvN(e)&&tr(xvN(e)))}</dd>`:''}`],
@@ -2463,7 +2464,7 @@ const PZ={
    [1,()=>top(e=>e.yr<1800),'Which element with the highest atomic number was already known before 1800?','Melyik a legnagyobb rendszámú elem, amelyet 1800 előtt már ismertek?',null,null,'year'],
    [1,()=>top(e=>e.org.includes('B')),'Which element with the highest atomic number is marked here as made in the Big Bang?','A táblázat szerint melyik a legnagyobb rendszámú elem az ősrobbanásban keletkezettek közül?','Lithium. Heavier elements formed later, in stars and their explosions, and some, such as boron, when cosmic rays break up larger nuclei.','A lítium. A nehezebb elemek később keletkeztek, a csillagokban és robbanásaikban, egyesek, például a bór, pedig úgy, hogy a kozmikus sugárzás nagyobb atommagokat hasított szét.','org'],
    [3,()=>E[3],'Which element with the highest atomic number has only s electrons in its atoms?','Melyik a legnagyobb rendszámú elem, amelynek atomjaiban csak s-elektronok vannak?','Beryllium, 1s² 2s². In boron the next electron goes into a 2p orbital.','A berillium, 1s² 2s². A bórban a következő elektron már 2p-pályára kerül.','blk'],
-   [2,()=>E[52],'Which halogen with at least one stable isotope has the highest atomic number?','A legalább egy stabil izotóppal rendelkező halogének közül melyiknek a legnagyobb a rendszáma?','Iodine. Astatine, below it, is so radioactive that less than a gram of it exists in the Earth\'s crust at any time.','A jód. Az alatta álló asztácium olyan radioaktív, hogy egyszerre egy grammnál kevesebb van belőle a földkéregben.','cat'],
+   [2,()=>E[52],'Which halogen with at least one stable isotope has the highest atomic number?','A legalább egy stabil izotóppal rendelkező halogének közül melyiknek a legnagyobb a rendszáma?','Iodine. Astatine, below it, is so radioactive that less than 30 grams of it exist in the Earth\'s crust at any time.','A jód. Az alatta álló asztácium olyan radioaktív, hogy egyszerre 30 grammnál kevesebb van belőle a földkéregben.','cat'],
    [2,()=>E[91],'Of the elements mined commercially for nuclear fuel, which has the highest atomic number?','Az atomreaktorok fűtőanyagához ipari méretekben bányászott elemek közül melyiknek a legnagyobb a rendszáma?','Uranium. Plutonium also forms in uranium ores, but only in traces.','Az urán. Plutónium is keletkezik az uránércekben, de csak nyomokban.','crust'],
    [1,()=>E[3],'Which metal in period 2 has the highest atomic number?','A 2. periódus fémei közül melyiknek a legnagyobb a rendszáma?','Beryllium. Boron, the next one, is a metalloid.','A berillium. A következő, a bór, félfém.','cat']];
   const[lv,f,en,hu,we,wh,view]=rp(L.filter(x=>x[0]<=L4())),e=f();
@@ -2494,7 +2495,7 @@ const PZ={
   const uq=(xs,r)=>{const m=new Map;xs.forEach((x,i)=>{const q=Math.round(r(x));if(!m.has(q))m.set(q,[x,i?0:1])});return[...m.values()]},vo=shuf(uq([v,Math.abs(an.E0)+Math.abs(ca.E0),-v,v*fc,v*fa,an.E0+ca.E0],x=>100*x).slice(0,4));
   const st=[{t:'tile',z:ca.z,p:tr('Step 1: click the metal that is the cathode, where reduction happens.'),w:tr('The cathode is {0}: its standard potential, {1}, is the higher one, so its ions take up electrons.',nm(ca),V(ca.E0))},
     {t:'ch',p:tr('Step 2: which way do electrons flow in the outer wire?'),o:[tr('from {0} to {1}',an.s,ca.s),tr('from {0} to {1}',ca.s,an.s),tr('through the salt bridge'),tr('no current flows')],a:0,w:tr('From {0} to {1}: {0} is oxidised, {2}, and gives up the electrons.',an.s,ca.s,`${an.s} → ${ia.ion} + ${ia.n>1?ia.n:''}e⁻`)},
-    {t:'ch',p:tr('Step 3: what is the standard voltage of the cell? The cell reaction is {0}.',eq),o:vo.map(([x])=>V(x)),a:vo.findIndex(([,k])=>k),w:tr('E° = {0} − ({1}) = {2}. The potentials are not multiplied by the numbers in the equation.',V(ca.E0),V(an.E0),V(v))}];
+    {t:'ch',p:tr('Step 3: what is the standard voltage of the cell? The cell reaction is {0}.',eq),o:vo.map(([x])=>V(x)),a:vo.findIndex(([,k])=>k),w:tr('E° = {0} − ({1}) = {2}. The potentials are not multiplied by the numbers in the equation.',V(ca.E0),V(an.E0),V(v))+[['Al','In a real cell aluminium gives less, because a thin layer of oxide covers it.'],['Mg','In a real cell magnesium gives less, because it also reacts with the water itself.']].filter(([s])=>[an.s,ca.s].includes(s)).map(([,t])=>' '+tr(t)).join('')}];
   if(L4()>3){const G=x=>`${String(dec(Math.round(x))).replace('-','−')} kJ/mol`,go=shuf(uq([-n*96.485*v,n*96.485*v,-96.485*v,-2*n*96.485*v,-96.485*v/n],x=>x).slice(0,4));
     st.push({t:'ch',p:tr('Step 4: what is ΔG° for the reaction as written ({0} electrons change hands)?',n),o:go.map(([x])=>G(x)),a:go.findIndex(([,k])=>k),w:tr('ΔG° = −nFE° = −{0} × 96.485 kJ/(V·mol) × {1} = {2}.',n,V(v),G(-n*96.485*v))})}
   return{steps:st,k:0,log:[],mark:[A.z,B.z],view:'redox',text:tr('A galvanic cell is built from two half-cells: {0} metal in a solution of {1} ions, and {2} metal in a solution of {3} ions, joined by a salt bridge.',A.name.toLowerCase(),ionOf(A).ion,B.name.toLowerCase(),ionOf(B).ion),why:''};

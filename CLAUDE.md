@@ -68,6 +68,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Hazard: barium follows one supplier (Merck); others give milder classes.
 - Phase diagrams: the λ line of helium is continued by us from 1.770 K and 3.0 MPa to the melting curve (1.763 K, 3.01 MPa); the constants of hydrogen, xenon and mercury in NBS Technical Note 183 were read from its machine-read text, and agree with other curves where they meet.
 - Phase diagram of iron: the sources disagree on its triple points (α–γ–ε 7.3–12 GPa and 678–820 K; γ–ε–liquid 82–110 GPa), shown as dotted frames; the lines of α, γ and δ are straight ones by us, and so is the shape of the band of α and ε.
+- The breakdown of iron(III) bromide above 200 °C (Typical reactions of iron and bromine) rests on Wikipedia.
 - Wikipedia is still a source of these data (see `about.js` and `sources.csv`): some densities (S, As, Se), Mohs hardness, Curie temperature, oxide character, ions in water, parts of the Appearance view.
 
 ## Style of the texts

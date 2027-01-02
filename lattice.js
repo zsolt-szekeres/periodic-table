@@ -86,8 +86,9 @@ function facts(o){
     return{nn:near(c.fcc?ints(c.mol):ints(c.p)),cn:o.cn,n:c.n,vol,a:l(u),b:l(v),c:l(w)}}
   const g=cell(o),p=at(g.V,g.B[0]),ds=[];
   for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)for(let k=-3;k<=3;k++)for(const b of g.B){const d=dist(p,at(g.V,[b[0]+i,b[1]+j,b[2]+k]));if(d>.01)ds.push(d)}
-  const nn=Math.min(...ds);
-  return{nn,cn:g.t.cn||String(ds.filter(d=>d<nn*1.12).length),n:g.B.length,pack:g.B.length*4/3*Math.PI*(nn/2)**3/g.vol,vol:g.vol,hex:g.h,a:g.a,b:g.b,c:g.c};
+  const nn=Math.min(...ds),cl=ds.filter(d=>d<nn*1.12).sort((x,y)=>x-y),cut=cl.findIndex((d,i)=>i&&d-cl[i-1]>nn*.03);
+  // sh: two groups of neighbours when more than 3% lies between them (zinc, cadmium, indium)
+  return{nn,cn:g.t.cn||String(cl.length),sh:!g.t.cn&&cut>0?[[cut,nn],[cl.length-cut,cl[cut]]]:null,n:g.B.length,pack:g.B.length*4/3*Math.PI*(nn/2)**3/g.vol,vol:g.vol,hex:g.h,a:g.a,b:g.b,c:g.c};
 }
 function model(o,single){
   if(single||o.m){const M=molecule(o),bonds=[];M.forEach((p,i)=>{for(let j=0;j<i;j++)if(dist(p,M[j])<o.cut)bonds.push([i,j])});

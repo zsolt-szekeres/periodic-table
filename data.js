@@ -78,7 +78,7 @@ Yb|603.4|187|3.2||+2, +3|N L|Yb³⁺ + 3e⁻ → Yb|-2.19||#cbcbc6|||1|Soft silv
 Lu|523.5|187|0.8||+3|N|Lu³⁺ + 3e⁻ → Lu|-2.28||#c3c4c5|||1|Dense silvery-white metal.|PET scanner crystals, catalysts
 Hf|658.5|175|3||+4|L N|Hf⁴⁺ + 4e⁻ → Hf|-1.55||#b8b8b4|||1|Lustrous silvery-grey metal.|Reactor control rods, chip gate insulators
 Ta|728.4|170|2||+5|L N|Ta₂O₅ + 10H⁺ + 10e⁻ → 2Ta + 5H₂O|-0.75||#a4a9b4|||1|Blue-grey metal that shrugs off almost all acids.|Phone capacitors, surgical implants
-W|758.8|162|1.25||+4, +6|L N|WO₂ + 4H⁺ + 4e⁻ → W + 2H₂O|-0.12||#9b9c9e|||1|Steel-grey metal with the highest melting point of any element.|Lamp filaments, drill bits, armour
+W|758.8|162|1.25||+4, +6|L N|WO₂ + 4H⁺ + 4e⁻ → W + 2H₂O|-0.12||#9b9c9e|||1|Steel-grey metal with the highest melting point of all metals.|Lamp filaments, drill bits, armour
 Re|755.8|151|0.0007||+4, +7|N|Re³⁺ + 3e⁻ → Re|0.30||#b1b3b6|||1|Silvery-grey, dense, very high-melting metal.|Jet-engine superalloys
 Os|814.2|144|0.0015||+4, +8|N|OsO₄ + 8H⁺ + 8e⁻ → Os + 4H₂O|0.84||#a3aebf|||1|Bluish-white metal, the densest element.|Fountain-pen tips, microscopy stain
 Ir|865.2|141|0.001||+3, +4|N|Ir³⁺ + 3e⁻ → Ir|1.16||#d1d3d5|||1|Hard, brittle silvery metal, the most corrosion-resistant.|Spark plugs, crucibles

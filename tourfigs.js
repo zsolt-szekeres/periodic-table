@@ -507,7 +507,7 @@ function hundred(){
    alt:BH.map(([t,L])=>tr(t)+': '+L.map(([k,n])=>nm(k)+' '+n).join(', ')).join('; ')+'.'});
 }
 // ----- hydrogen: beside lithium and fluorine (first ionisation energy in kJ/mol, electronegativity, boiling point in K: the values of the page), giving and taking a proton, its isotopes
-const HQ=[['Li',520.2,.98,1617],['H',1312,2.2,20.27],['F',1681,3.98,85.04]];
+const HQ=[['Li',520.2,.98,1617],['H',1312,2.2,20.37],['F',1681,3.98,85.04]];
 const HOP={ie:[1,1800,[0,600,1200,1800],'Ionisation energy','kJ/mol','Hydrogen holds its electron far more tightly than lithium: here it is nearer to fluorine.'],
  en:[2,4,[0,1,2,3,4],'Electronegativity','','Hydrogen stands between the two: it can take an electron from some elements and lose its hold on one to others.'],
  bp:[3,1700,[0,500,1000,1500],'Boiling point','K','As a substance hydrogen is a gas made of molecules, like fluorine, and not a metal. 273 K is 0 °C.']};
@@ -550,7 +550,7 @@ function hisotopes(){
    alt:n?K.map(([t,s,L,w])=>`${tr(t)}: ${tr(w)}, ${tr('neutrons in the nucleus')}: ${L.length-1}`).join('; ')+'.':tr('Two glasses of water. The piece of ordinary ice floats at the top, the piece of heavy ice lies at the bottom.')});
 }
 // ----- period 3. Covalent radius in pm, electronegativity, first ionisation energy in kJ/mol, melting point in °C, conductivity in MS/m (0: does not conduct): the values of the page
-const P3=[['Na',166,.93,495.8,97.8,21],['Mg',141,1.31,737.7,650,22.8],['Al',121,1.61,577.5,660.3,37.7],['Si',111,1.9,786.5,1414,0],['P',107,2.19,1011.8,44.15,0],['S',105,2.58,999.6,115.2,0],['Cl',102,3.16,1251.2,-101.5,0],['Ar',106,null,1520.6,-189.3,0]];
+const P3=[['Na',166,.93,495.8,97.8,21],['Mg',141,1.31,737.7,650,22.8],['Al',121,1.61,577.5,660.3,37.7],['Si',111,1.9,786.5,1414,0],['P',107,2.19,1011.8,44.15,0],['S',105,2.58,999.6,115.2,0],['Cl',102,3.16,1251.2,-101,0],['Ar',106,null,1520.6,-189.3,0]];
 const P3O={rad:[1,180,[0,60,120,180],'Covalent radius','pm','The atoms shrink step by step. The value of argon (pale) is an estimate and does not fit the series: argon forms no ordinary bonds.'],
  en:[2,4,[0,1,2,3,4],'Electronegativity','','It grows at every step. Argon has no value here.'],
  ie:[3,1700,[0,500,1000,1500],'Ionisation energy','kJ/mol','It rises, with two dips (orange): aluminium begins the 3p subshell, and in sulfur two electrons have to share an orbital for the first time.'],

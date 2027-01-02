@@ -2,7 +2,7 @@ Z,symbol,property,value,unit,status,source,note
 1,H,relative atomic mass,1.008,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 1,H,electronegativity,2.2,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
 1,H,melting point,13.99,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
-1,H,boiling point,20.27,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
+1,H,boiling point,20.37,K,,"Leachman et al. 2009, https://doi.org/10.1063/1.3160306, through CoolProp 8.2",normal hydrogen; the CRC Handbook gives 20.27 K (parahydrogen)
 1,H,density,0.00008988,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 8.994e-05
 1,H,first ionisation energy,1312,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 1,H,covalent radius,31,pm,,"Cordero et al. 2008, https://doi.org/10.1039/b801115j",
@@ -279,7 +279,7 @@ Z,symbol,property,value,unit,status,source,note
 12,Mg,thermal conductivity,156,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
 12,Mg,year of discovery,1755,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419",recognised by Black; isolated by Davy in 1808; Jefferson Lab: 1808
 12,Mg,standard reduction potential,-2.37,V,,"CRC Handbook, Electrochemical Series (Vanýsek)",Mg²⁺ + 2e⁻ → Mg
-12,Mg,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H228 H261 (powder only)
+12,Mg,hazard class,not classified,,,"CLP Regulation (EC) 1272/2008, Annex VI, with later adaptations",H228 H252 H261 (powder only)
 12,Mg,electronegativity (Allred-Rochow),1.23,,,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 12,Mg,electronegativity (Allen),1.293,,,"Mann, Meek & Allen 2000, https://doi.org/10.1021/ja992866e and https://doi.org/10.1021/ja9928677; as listed by https://www.knowledgedoor.com/2/elements_handbook/configuration_energy.html",
 12,Mg,electronegativity (Rahm-Zeng-Hoffmann),7.6,eV,,"Rahm, Zeng & Hoffmann 2019, Fig. 3, https://doi.org/10.1021/jacs.8b10246",
@@ -407,7 +407,7 @@ Z,symbol,property,value,unit,status,source,note
 16,S,oxidation state +6,common,,,"Greenwood & Earnshaw 1997, Chemistry of the Elements, 2nd ed., as listed in https://arxiv.org/abs/2608.28492, Table S1",4908 of 19914 entries in ICSD 2024 (25%)
 17,Cl,relative atomic mass,35.45,,,"CIAAW, Abridged standard atomic weights 2024, https://ciaaw.org/abridged-atomic-weights.htm",
 17,Cl,electronegativity,3.16,Pauling,,"Allred 1961, https://doi.org/10.1016/0022-1902(61)80142-5; as listed by https://knowledgedoor.com/2/elements_handbook/allred_electronegativity.html",
-17,Cl,melting point,171.65,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
+17,Cl,melting point,172.17,K,,"triple point, CoolProp 8.2, https://coolprop.org/; the same in https://www.knowledgedoor.com/2/elements_handbook/triple_point.html",the CRC Handbook gives 171.65 K
 17,Cl,boiling point,239.11,K,,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 17,Cl,density,0.003214,g/cm3,,"gas density at 0 °C, 101.325 kPa; checked against the ideal-gas value",gas at 0 °C and 101.325 kPa; ideal-gas value 0.003163
 17,Cl,first ionisation energy,1251.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",

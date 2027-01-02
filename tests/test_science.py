@@ -229,3 +229,33 @@ def test_statements_corrected_after_the_second_round_of_neon(open_page):
     assert 'H361fd' in text and 'unborn child' in text
     assert 'superconductors' in open_page('#view=mag&level=higher').inner_text('main')
     assert '5H' in open_page('#copper&level=starter').text_content('#info')
+
+
+def test_melting_and_boiling_points_agree_with_the_phase_diagrams(open_page):
+    """The State view and the phase diagram may not show two different phases over more than a tenth of a kelvin."""
+    import json
+    import math
+    page = open_page('')
+    data = {e['s']: e for e in page.evaluate('TEST.E.map(e=>({...e}))')}
+    text = (ROOT / 'phases.js').read_text(encoding='utf-8')
+    for s in ('H', 'N', 'O', 'F', 'Ne', 'Cl', 'Ar', 'Kr', 'Xe', 'Hg'):
+        row = re.search(r'"%s":\{"t":(\[[^]]*\]).*?"lv":(\[\[.*?\]\])' % s, text)
+        t, lv = json.loads(row[1])[0], json.loads(row[2])
+        a, b = next((a, b) for a, b in zip(lv, lv[1:]) if a[1] <= 101325 <= b[1])
+        f = (math.log(101325) - math.log(a[1])) / (math.log(b[1]) - math.log(a[1]))
+        boil = 1 / (1 / a[0] + f * (1 / b[0] - 1 / a[0]))
+        assert abs(data[s]['mp'] - t) < .1, (s, data[s]['mp'], t)
+        assert abs(data[s]['bp'] - boil) < .1, (s, data[s]['bp'], boil)
+
+
+def test_statements_corrected_after_the_third_round_of_neon(open_page):
+    """Two groups of neighbours, ions past a closed shell, oxides that are not ions, formal charges."""
+    for el, want in (('zinc', '6 × 267 pm + 6 × 291 pm'), ('cadmium', '6 × 298 pm + 6 × 329 pm'), ('indium', '4 × 325 pm + 8 × 338 pm'), ('magnesium', '12 × 320 pm')):
+        assert want in open_page(f'#{el}&view=lat&level=higher').text_content('section.lattice')
+    for el, q, bad in (('sodium', 3, True), ('lithium', 3, True), ('helium', -2, True), ('fluorine', -2, True), ('oxygen', -3, True), ('aluminium', 2, False), ('hydrogen', 1, False), ('iron', 1, False), ('chlorine', 1, False)):
+        text = open_page(f'#{el}&view=spin&level=higher&charge={q}').inner_text('.qi')
+        assert ('not a stable ion' in text) == bad, (el, q, text)
+    for el, want in (('technetium', 'its oxide, TcO₂'), ('osmium', 'its oxide, OsO₄'), ('germanium', 'simple ion of the element, Ge²⁺'), ('copper', 'its ions are mild')):
+        assert want in open_page(f'#{el}&view=redox&level=expert').inner_text('#info')
+    for el, n in (('sulfur', 2), ('chromium', 2), ('manganese', 1), ('iron', 0)):
+        assert open_page(f'#{el}&view=rad&level=expert').inner_text('#info').count('formal value') == n, el

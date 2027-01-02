@@ -2900,12 +2900,13 @@ window.TOURS=[
    },
    {
     "h": "#calcium&view=oxa&level=core",
-    "en": "Heat given off spreads too: it makes the particles of the surroundings move more, so their entropy grows. The rule is that a change runs by itself if the entropy of the substances and the surroundings together grows.[1] Take limestone, CaCO₃ → CaO + CO₂. The gas that forms adds entropy, but the reaction draws heat out of the surroundings, and that takes entropy away. The same heat counts for less in hot surroundings. At 25 °C the loss wins, and mountains of limestone stand firm. Above roughly 840 °C the gain wins, and the stone falls apart into quicklime.[2]",
-    "hu": "A leadott hő is szétterjed: a környezet részecskéi élénkebben mozognak tőle, így az ő entrópiájuk nő. A szabály: egy változás akkor megy magától, ha az anyagok és a környezet entrópiája együttvéve nő.[1] Nézd a mészkövet: CaCO₃ → CaO + CO₂. A keletkező gáz növeli az entrópiát, a reakció viszont hőt von el a környezettől, és ez csökkenti. Ugyanannyi hő forró környezetben kevesebbet számít. 25 °C-on a veszteség győz, és a mészkőhegyek szilárdan állnak. Nagyjából 840 °C fölött a nyereség győz, és a kő égetett mészre és gázra esik szét.[2]",
+    "en": "Heat given off spreads too: it makes the particles of the surroundings move more, so their entropy grows. The rule is that a change runs by itself if the entropy of the substances and the surroundings together grows.[1] Take limestone, CaCO₃ → CaO + CO₂. The gas that forms adds entropy, but the reaction draws heat out of the surroundings, and that takes entropy away. The same heat counts for less in hot surroundings. At 25 °C the loss wins, and mountains of limestone stand firm. Above roughly 900 °C the gain wins, and the stone falls apart into quicklime.[2,3]",
+    "hu": "A leadott hő is szétterjed: a környezet részecskéi élénkebben mozognak tőle, így az ő entrópiájuk nő. A szabály: egy változás akkor megy magától, ha az anyagok és a környezet entrópiája együttvéve nő.[1] Nézd a mészkövet: CaCO₃ → CaO + CO₂. A keletkező gáz növeli az entrópiát, a reakció viszont hőt von el a környezettől, és ez csökkenti. Ugyanannyi hő forró környezetben kevesebbet számít. 25 °C-on a veszteség győz, és a mészkőhegyek szilárdan állnak. Nagyjából 900 °C fölött a nyereség győz, és a kő égetett mészre és gázra esik szét.[2,3]",
     "fig": "wlime",
     "src": [
      "https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics",
-     "https://www2.chem.wisc.edu/deptfiles/genchem/netorial/modules/thermodynamics/entropy/entropy09.htm"
+     "https://www2.chem.wisc.edu/deptfiles/genchem/netorial/modules/thermodynamics/entropy/entropy09.htm",
+      "https://www.taylorfrancis.com/books/9780429181498/chapters/10.1201/9781482277425-18"
     ]
    },
    {
@@ -2979,8 +2980,8 @@ window.TOURS=[
      "hu": "A mészkő szétesik a forró kemencében, a hegyen viszont nem. Min változtat a hőmérséklet?"
     },
     "a": {
-     "en": "The entropy that the surroundings lose. The same heat counts for less when they are hot, so above roughly 840 °C the gain from the gas that forms is greater.",
-     "hu": "Azon az entrópián, amelyet a környezet veszít. Ugyanannyi hő kevesebbet számít, ha a környezet forró, ezért nagyjából 840 °C fölött a keletkező gáz nyeresége nagyobb."
+     "en": "The entropy that the surroundings lose. The same heat counts for less when they are hot, so above roughly 900 °C the gain from the gas that forms is greater.",
+     "hu": "Azon az entrópián, amelyet a környezet veszít. Ugyanannyi hő kevesebbet számít, ha a környezet forró, ezért nagyjából 900 °C fölött a keletkező gáz nyeresége nagyobb."
     }
    }
   ]
