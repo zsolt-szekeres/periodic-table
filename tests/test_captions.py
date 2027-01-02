@@ -70,3 +70,12 @@ def test_the_mark_of_air_is_described_without_a_colour(open_page):
         assert 'line across the scale marks' in note and 'black' not in note and 'white' not in note
     text = (ROOT / 'hu.js').read_text(encoding='utf-8')
     assert 'A fekete vonás' not in text and text.count('A skálát keresztező vonal a') == 2
+
+
+def test_every_kind_of_magnetism_in_the_legend_is_explained(open_page):
+    """Each type that a chip names is described in the caption (the ferrimagnet was missing)."""
+    for level in ('core', 'higher', 'expert'):
+        text = open_page(f'#view=mag&level={level}').inner_text('main').lower()
+        note = text[text.index('a magnet strongly'):][:600]
+        for kind in ('ferro-', 'para-', 'diamagnets', 'antiferromagnets', 'ferrimagnets'):
+            assert kind in note, (level, kind)
