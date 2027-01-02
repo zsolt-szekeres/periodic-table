@@ -74,6 +74,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 ## Style of the texts
 
 - Plain, exact sentences a school student can follow; no exaggeration. Prefer "usually" over "always" unless it is always.
+- Glassy carbon is “üvegszén” in Hungarian (the word of the universities); never “amorf szén”, which is another material (IUPAC Gold Book, G02639).
 - Say what a model or rule of thumb is, and where it fails.
 - Do not write as if this page were the reader's primary source (“taken from this page”): say how a value was measured or worked out.
 - Safety: describe what is seen, not steps to try at home; name poisonous or dangerous materials.

@@ -11,7 +11,7 @@ B|A brown powder.|Barna por.|amorphous boron|amorf bór
 C|Black, soft and slippery; it leaves a mark on paper and conducts electricity.|Fekete, puha és síkos; nyomot hagy a papíron, és vezeti az áramot.|graphite|grafit
 C|Transparent, sparkling crystals, the hardest natural material.|Átlátszó, csillogó kristályok, a legkeményebb természetes anyag.|diamond|gyémánt
 C|A black powder of football-shaped molecules.|Fekete por, futball-labda alakú molekulákból.|fullerene (C₆₀)|fullerén (C₆₀)
-C|Black, shiny and hard; it breaks like glass.|Fekete, fényes és kemény; úgy törik, mint az üveg.|glassy carbon|üvegszén
+C|A man-made carbon, black, shiny and hard; it breaks like glass. Electrodes and crucibles are made of it.|Mesterséges szén, fekete, fényes és kemény; úgy törik, mint az üveg. Elektródokat és tégelyeket készítenek belőle.|glassy carbon|üvegszén
 N|A colourless, odourless gas that does not burn. Most of the air is nitrogen.|Színtelen, szagtalan gáz, amely nem ég. A levegő nagy része nitrogén.
 O|A colourless, odourless gas. We breathe it, and it keeps fires burning.|Színtelen, szagtalan gáz. Ezt lélegezzük be, és ez táplálja a tüzet.|oxygen (O₂)|oxigén (O₂)
 O|A poisonous gas with a sharp smell, pale blue when there is much of it.|Szúrós szagú, mérgező gáz, nagy mennyiségben halványkék.|ozone (O₃)|ózon (O₃)
