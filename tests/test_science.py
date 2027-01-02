@@ -196,3 +196,36 @@ def test_lead_has_its_term_symbol_and_single_charged_ions_keep_their_electrons(o
     boxes = page.get_attribute('.qb[aria-label^="e_g"]', 'aria-label')
     assert sum(map(int, re.findall(r'(?<= )\d', boxes))) == 26 - 1 - 18, boxes
     assert 'raise the 4s orbital' in page.text_content('#info')
+
+
+def test_carbon_twelve_weighs_twelve(open_page):
+    """The sentence on real isotope masses never says that carbon is bound less tightly than carbon-12."""
+    text = open_page('#carbon&view=iso&level=higher').text_content('#iso')
+    assert 'weighs exactly 12' in text and 'less tightly' not in text
+    assert 'less tightly' in open_page('#boron&view=iso&level=higher').text_content('#iso')
+
+
+def test_a_second_form_ends_where_it_turns_into_the_first(open_page):
+    """Appearance: diamond, amorphous boron, red selenium and yellow arsenic are gone well below the melting point."""
+    page = open_page('#view=look&level=core')
+    tip = "([z,t])=>{const s=document.getElementById('t');s.value=t;s.dispatchEvent(new Event('input',{bubbles:true}));return document.querySelector(`.tile[data-z='${z}']`).style.background+document.querySelector(`.tile[data-z='${z}']`).getAttribute('style')}"
+    for z, below, above in ((6, 1400, 1550), (5, 1200, 1350), (34, 300, 400), (33, 200, 298)):
+        assert page.evaluate(tip, [z, below]).count('gradient') > page.evaluate(tip, [z, above]).count('gradient'), z
+
+
+def test_estimated_triple_points_are_marked(open_page):
+    """Ten metals are still solid where their equation ends: the slope changes by the heat of melting, and the dot is hollow."""
+    page = open_page('#tungsten&view=state&level=expert')
+    page.wait_for_selector('#phs')
+    assert page.locator('#phs circle[fill="#fff"][r="4"]').count() == 1
+    assert 'only an estimate' in page.text_content('#info')
+    page = open_page('#copper&view=state&level=expert')
+    page.wait_for_selector('#phs')
+    assert page.locator('#phs circle[fill="#fff"][r="4"]').count() == 0
+
+
+def test_statements_corrected_after_the_second_round_of_neon(open_page):
+    text = open_page('#cadmium&view=haz&level=core').text_content('#info')
+    assert 'H361fd' in text and 'unborn child' in text
+    assert 'superconductors' in open_page('#view=mag&level=higher').inner_text('main')
+    assert '5H' in open_page('#copper&level=starter').text_content('#info')

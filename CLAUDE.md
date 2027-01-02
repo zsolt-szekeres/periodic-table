@@ -62,6 +62,9 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Redox potentials of Bk to Lr (CRC Handbook, all marked as estimates): that of berkelium (−2.00 V) is worked out by us from two steps; Bratsch and others give −1.98 to −2.01 V.
 - Solid oxygen: diffraction on the crystal gives about 130 pm between the two atoms (Meier and Helmholdt 1984: 129 pm), the gas 121 pm; both are named in the note, without a reason for the difference.
 - Flame of lead: the sources differ (pale green after Brush and Penfield, pale blue, greyish white); the page keeps pale green and says so.
+- Appearance: the temperatures at which diamond (1200 °C), amorphous boron (1000 °C), red selenium (100 °C) and yellow arsenic (0 °C) leave the corner of the tile are our choice from studies of the change, which has no sharp temperature.
+- Phase diagrams of Cr, Nb, Mo, Tm, Yb, Ta, W, Re, Os, Ir: the triple point is an estimate (heat of melting after Richard's rule); for tungsten it gives 2.8 Pa, while the equation measured by Szwarc 1965 gives about 5 Pa.
+- Stories, left alone on purpose: zirconium (“over 90%” holds for the metal only), bismuth (English “fire extinguishers”, better sprinklers), osmium (the English sentence on the oxide can be misread).
 - Hazard: barium follows one supplier (Merck); others give milder classes.
 - Phase diagrams: the λ line of helium is continued by us from 1.770 K and 3.0 MPa to the melting curve (1.763 K, 3.01 MPa); the constants of hydrogen, xenon and mercury in NBS Technical Note 183 were read from its machine-read text, and agree with other curves where they meet.
 - Phase diagram of iron: the sources disagree on its triple points (α–γ–ε 7.3–12 GPa and 678–820 K; γ–ε–liquid 82–110 GPa), shown as dotted frames; the lines of α, γ and δ are straight ones by us, and so is the shape of the band of α and ε.
