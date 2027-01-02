@@ -11,7 +11,7 @@ const HBP={C:111.7,Si:161,Ge:185,Sn:221,N:239.8,P:185.4,As:210.7,Sb:256,O:373.15
 const PR={
  z:['Atomic number','',e=>e.z],
  per:['Period','',e=>e.per],
- en:['Electronegativity','√eV',e=>e.en,0,e=>A.est('en',e)],
+ en:['Electronegativity','',e=>e.en,0,e=>A.est('en',e)],
  enm:['Electronegativity (Mulliken)','eV',e=>e.enM,0,e=>A.enEst(e,'mulliken'),['ie','ea']],
  enar:['Electronegativity (Allred–Rochow)','',e=>e.enAR,0,e=>A.enEst(e,'allred')],
  enal:['Electronegativity (Allen)','',e=>e.enAL,0],

@@ -417,10 +417,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <div id="tip" role="tooltip" hidden></div>
 <details id="about"><summary data-i>About this page: sources, methods and limits</summary><div id="abt"></div></details>
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
-<script src="data.js?v=e5fb3d6e"></script>
+<script src="data.js?v=4335cbcd"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=8f3b1833"></script>
-<script src="about.js?v=cc2d5f89"></script>
+<script src="hu.js?v=ce31c0a0"></script>
+<script src="about.js?v=275174ac"></script>
 <script src="isotopes.js?v=e50f5cd4"></script>
 <script src="compounds.js?v=6133bfa7"></script>
 <script src="structures.js?v=3130862b"></script>
@@ -438,7 +438,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="enscales.js?v=a9b7e0af"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=dac1d50e"></script>
-<script src="room.js?v=3782e9be"></script>
+<script src="room.js?v=e5d0affa"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=02a06cb4"></script>
@@ -447,7 +447,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="tourfigs.js?v=5db4d79d"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
-<script src="analysis.js?v=a110b1f6"></script>
+<script src="analysis.js?v=66f2b6d9"></script>
 <script src="reactions.js?v=0801e47c"></script>
 <script src="phases.js?v=f9cf206f"></script>
 <script>
@@ -890,7 +890,7 @@ const twoForms=(L,_,b)=>{const S=L.match(/[A-Z][a-z]?/g),cut=(a,c)=>`linear-grad
 const ENS=window.ENSC,ENT=Object.fromEntries(Object.entries(ENS.D).map(([k,t])=>[k,Object.fromEntries(t.split(' ').map(x=>x.split(':')).map(([s,v])=>[s,+v]))]));
 E.forEach(e=>{e.enM=e.ie==null||e.ea==null?null:(e.ie+Math.max(0,e.ea))/2/96.48533;for(const[k,f]of[['ar','enAR'],['al','enAL'],['ra','enRA'],['to','enTO']])e[f]=ENT[k][e.s]??null});
 const ENK={ // name in links: [field, name, unit, decimals, low end and high end of the colours, their labels, note]
- pauling:['en','Pauling',' √eV',2,.7,4,'0.79 caesium','3.98 fluorine','From the energies of bonds: a bond between two different atoms is usually stronger than the average of the bonds between like atoms, and the surplus gives the difference of the two electronegativities. This is the scale of most textbooks (Pauling 1932, revised by Allred in 1961). An energy is the square of a difference here, so the unit is the square root of the electronvolt, √eV; most tables leave it out. Grey means no value.'],
+ pauling:['en','Pauling','',2,.7,4,'0.79 caesium','3.98 fluorine','From the energies of bonds: a bond between two different atoms is usually stronger than the average of the bonds between like atoms, and the surplus gives the difference of the two electronegativities. This is the scale of most textbooks (Pauling 1932, revised by Allred in 1961). Here an energy is the square of a difference; the definition of IUPAC divides the unit of energy out, so the numbers have no unit. Grey means no value.'],
  mulliken:['enM','Mulliken',' eV',2,2,12.4,'2.18 caesium','12.29 helium','The average of the ionisation energy and the electron affinity: how firmly an atom holds its own electron and how gladly it takes another (Mulliken 1934). The unit is the electronvolt, so these numbers cannot be compared directly with those of Pauling. Calculated here from the two values on this page, for single atoms in their ground state; an electron affinity below zero counts as 0.'],
  allred:['enAR','Allred–Rochow','',2,.7,4.9,'0.86 caesium','5.50 helium','The pull of the nucleus on an outer electron at the distance of the covalent radius, weakened by the other electrons (Allred and Rochow 1958). The numbers were fitted to the range of the Pauling scale. No bond energy is needed, so helium, neon and argon have values too.'],
  allen:['enAL','Allen','',2,.65,4.8,'0.66 caesium','4.79 neon','The average energy that holds the valence electrons in a free atom, measured from its spectrum (Allen 1989; Mann, Meek and Allen 2000). The numbers were fitted to the range of the Pauling scale. Neon stands highest, before fluorine. Of the lanthanides only lutetium has a value, and the actinides have none.'],
@@ -1064,9 +1064,9 @@ const MODES={
     return{key:()=>seg()+B().key(),col:e=>B().col(e),val:e=>e.crust==null&&TRACE.test(e.s)?tr('trace'):B().val(e)}})(),
   iso:{key:()=>{const N=E.map(e=>isoAll?ISO[e.z-1].length:stab(e));return`<h2>${tr(isoAll?'Number of isotopes in this dataset':'Number of stable isotopes')}</h2><div class="bar" style="background:${grad(HEAT)}"></div><div class="scale"><span>${isoAll?`${Math.min(...N)} ${E[N.indexOf(Math.min(...N))].name}`:tr('1, such as fluorine')}</span><span>${Math.max(...N)} ${E[N.indexOf(Math.max(...N))].name}</span></div><div class="chips"><button class="chip sm" data-iso="0" aria-pressed="${!isoAll}">${tr('Stable')}</button><button class="chip sm" data-iso="1" aria-pressed="${isoAll}">${tr('All in dataset')}</button>${isoAll?'':`<span class="chip" style="background:#c9ccd3">${tr('none stable')} ${N.filter(n=>!n).length}</span>`}</div><p class="note">${tr(isoAll?'Isotopes with a measured half-life, however short, after NUBASE2020; for the longest-lived ones of radioactive elements newer values are used. Other later discoveries, such as oxygen-28 in 2023, are not included.':'Elements with an even atomic number have far more. Click an element to explore its isotopes.')}${level>2&&!isoAll?' '+tr('Nuclei with 2, 8, 20, 28, 50 or 82 protons are especially stable: tin, with 50, has the most stable isotopes.'):''}</p>`},
     col:e=>isoAll?heat(ISO[e.z-1].length/42):stab(e)?heat(.05+(stab(e)-1)/9.5):'#c9ccd3',val:e=>String(isoAll?ISO[e.z-1].length:stab(e))},
-  hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Stable')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('Radioactive')} ${E.filter(e=>e.hl!=null).length}</span></div><p class="note">${tr('Half-life: the time after which half of the nuclei in a large sample have decayed. Each tile shows the longest-lived isotope of an element that has no stable one: technetium, promethium and every element from bismuth on.')}${level>2?' '+tr('Bismuth is only just radioactive: its half-life is about a billion times the age of the universe.'):''}</p>`,
+  hl:{key:()=>`<h2>${tr('Half-life of the longest-lived isotope (log scale)')}</h2><div class="bar" style="background:${grad([...HEAT].reverse())}"></div><div class="scale"><span>${tr('under 1 ms')}</span><span>${tr("longer than the universe's age")}</span></div><div class="chips"><span class="chip" style="background:#dfe7dc">${tr('Has a stable isotope')} ${E.filter(e=>e.hl==null).length}</span><span class="chip" style="background:${heat(.5)}">${tr('No stable isotope')} ${E.filter(e=>e.hl!=null).length}</span></div><p class="note">${tr('Half-life: the time after which half of the nuclei in a large sample have decayed. Each tile shows the longest-lived isotope of an element that has no stable one: technetium, promethium and every element from bismuth on.')}${' '+tr('Some elements with stable isotopes contain a radioactive one in nature too, such as potassium, rubidium and indium; their panels say how much.')}${level>2?' '+tr('Bismuth is only just radioactive: its half-life is about a billion times the age of the universe.'):''}</p>`,
     col:e=>e.hl==null?'#dfe7dc':heat(1-(Math.log10(e.hl)+3.5)/30.5),val:e=>plain(timeS(e.hl))+(HLQ(e)?'?':'')},
-  org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Radioactive decay only: the traces found on Earth today; whatever stars made of these elements decayed long ago. Simplified from J. A. Johnson (2019).')}</p>`,
+  org:{key:()=>`<h2>${tr("Where the Solar System's supply was made")}</h2><div class="chips">${Object.entries(ORG).map(([k,[n,c]])=>`<span class="chip" style="background:${c}">${tr(n)}</span>`).join('')}</div><p class="note">${tr('Split tiles have several main sources. Radioactive decay only: the traces found on Earth today; whatever stars made of these elements decayed long ago. Simplified from J. A. Johnson (2019).')} ${tr('Made by people: nearly all of it; traces of neptunium and plutonium are found in nature too.')}</p>`,
     col:e=>{const c=e.org.map(o=>ORG[o][1]),n=c.length;return n<2?c[0]:`linear-gradient(135deg,${c.map((x,i)=>`${x} ${i/n*100}% ${(i+1)/n*100}%`).join(',')})`},val:e=>tr(ORG[e.org[0]][0])},
   year:{key:()=>`<h2>${tr('Known by {0}: {1} elements',`<span id="yy">${YEAR}</span>`,`<span id="yc">${E.filter(e=>e.yr<=YEAR).length}</span>`)}</h2><div class="range"><input id="y" type="range" min="1600" max="2026" value="${YEAR}" aria-label="${tr('Year')}"><button class="sm" id="mend">${tr('Mendeleev, 1869')}</button></div><p class="note">${tr('Drag the slider through time: each element appears in the year it was found. Those known since ancient times are shown from the start; the colour runs from early to recent finds.')}</p>`,
     col:e=>e.yr<=YEAR?(e.yr===0?heat(0):heat((e.yr-1600)/426)):null,val:e=>yrS(e.yr),dim:e=>e.yr>YEAR}
@@ -1172,7 +1172,7 @@ function econFig(e){
 }
 const massN=e=>parseFloat(String(e.mass).replace('[',''));
 // values that are estimates, besides everything from fermium on
-const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,redox:/^(Ti|Ge|Mo|Ru|Pm|Re|Ir|Au|Fr|Ra|Ac)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
+const ESTV={crust:/^(At|Fr|Np|Pu)$/,mp:/^(Fr|At)$/,bp:/^(Fr|At|Pa|Np|Bk|Cf)$/,redox:/^(Ti|Ge|Mo|Ru|Pm|Re|Ir|Au|Fr|Ra|Ac|Bk|Cf|Es|Fm|Md|No|Lr)$/,en:/^(Pm|Eu|Tb|Yb|Po|At|Rn|Fr|Ra|Ac|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr)$/},estV=(k,e)=>(k==='mp'&&e.z>=100)||!!(ESTV[k]&&ESTV[k].test(e.s));
 const TREND={vol:[e=>e.vol],met:[e=>e.met],ion:[e=>e.ion],vdw:[e=>e.vdw,0,e=>e.vdwF],price:[e=>pr(e)?pr(e)[0]:null,1,e=>pr(e)&&!prNow(pr(e))],mass:[massN,0,e=>String(e.mass)[0]==='['],eta:[e=>QU.eta(e),0,e=>e.eaEst],mohs:[e=>e.mohs],spin:[e=>QU.unp(e)],exc:[e=>QU.gap(e),1],rel:[e=>{const c=QU.contr(e);return c==null?null:Math.max(0,-c)}],pol:[e=>QU.pol(e),1],redox:[e=>e.E0,0,e=>estV('redox',e)],en:[enV,0,e=>enEst(e)],ie:[e=>e.ie],ea:[e=>e.ea==null?null:Math.max(0,e.ea),0,e=>e.eaEst],rad:[e=>e.rad],dens:[e=>densS&&!solidE(e)?null:e.d,1],mp:[e=>e.mp,0,e=>estV('mp',e)],bp:[e=>e.bp,0,e=>estV('bp',e)],cp:[e=>e.cp,1],cond:[e=>e.rho?1000/e.rho:null,1,e=>e.rhoF==='~'],tc:[e=>e.tc,1,e=>!!e.tcF],
  crust:[e=>e.crust||null,1,e=>estV('crust',e)],hl:[e=>e.hl,1],iso:[e=>isoAll?ISO[e.z-1].length:stab(e)],year:[e=>e.yr||null]};
 const pow10=n=>'10'+String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
@@ -1393,7 +1393,7 @@ function series(e){
 function redox(e){
   if(level<2)return mode!=='redox'?'':`<section class="full redox"><h3>${tr('Giving electrons away')}</h3>${inSer(e)?`<p>${cap1(tr(rxW(e)[1]))}.</p>${ladder(e)}${series(e)}`:`<p class="note">${tr('This element is not in the series of school books.')}</p>`}</section>`;
   if(e.E0==null){
-    const why=e.cat==='g'?tr('noble gases hardly react'):e.z>=97?tr('too little has ever been made to measure'):tr('no well-established standard value');
+    const why=e.cat==='g'?tr('noble gases hardly react'):e.z>=104?tr('too few atoms have ever been made to measure it'):tr('no well-established standard value');
     return`<section><h3>${tr('Redox')}</h3><p class="note">${tr('No standard reduction potential listed: {0}.',why)}</p></section>`;
   }
   const head=`<section class="full redox"><h3>${tr('Redox')} <small>${tr('standard reduction potential')}</small></h3>
@@ -1557,14 +1557,14 @@ const FORMS={
  C:[['graphite',{s:'e'},null,'e'],['diamond','turns into graphite when strongly heated without air',null,3.51],['fullerene C₆₀ (solid)',null,null,1.65],['glassy carbon',null,null,'about 1.4–1.5 g/cm³']],
  O:[['oxygen (O₂)','e','e','gas: 1.43 g/L at 0 °C and 1 atm'],['ozone (O₃)',81,161,'gas: 2.14 g/L at 0 °C and 1 atm']],
  P:[['white phosphorus','e','e','e'],['red phosphorus',{s:689},null,'about 2.2–2.34 g/cm³, depending on the form'],['violet phosphorus',null,null,2.36],['black phosphorus',null,null,2.69]],
- S:[['rhombic sulfur','turns monoclinic at 95 °C, or melts at about 113 °C if heated quickly','=','e'],['monoclinic sulfur',392.75,'e',1.96]],
+ S:[['rhombic sulfur','turns monoclinic at 95 °C, or melts at about 113 °C if heated quickly','=','e'],['monoclinic sulfur',{v:392.75,n:'ideally; it starts to break down first, so about 388 K (115 °C) is usually measured'},'e',1.96]],
  Fe:[['α iron','turns into γ iron at 912 °C',null,'e'],['γ iron','turns into δ iron at 1394 °C',null,null],['δ iron','e','e',null]],
  As:[['grey arsenic',{s:'e',p:1},null,'e'],['yellow arsenic','turns grey quickly, especially in light',null,1.97]],
  Se:[['grey selenium','e','e','e'],['red selenium (α, monoclinic)','turns grey when heated','=',4.39],['glassy selenium','softens, then turns grey when heated','=',4.28]],
  Sn:[['white tin (β)','e','e','e'],['grey tin (α)','above about 13 °C white tin is the stable form, and grey tin slowly turns white','=',5.77]]};
 // one cell of the forms table: a temperature, a density, a note, or how the form changes
 const formKc=v=>level<2?`${degC(v)} °C`:`${fmt(v,0)} K <span class="mu">(${fmt(v-273.15,0).replace('-','−')} °C)</span>`;
-function formCell(e,v,k){const Kc=formKc;return v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v)}
+function formCell(e,v,k){const Kc=formKc;return v==null?'—':v==='='?tr('same liquid'):v==='e'?(k==='d'?fmtD(e.d)+' g/cm³':Kc(e[k])):v.n?`${Kc(v.v)} ${tr(v.n)}`:typeof v==='object'?tr(v.p?'sublimes at {0}; melts only under pressure':'sublimes at {0}',Kc(v.s==='e'?e.mp:v.s)):typeof v==='number'?(k==='d'?fmtD(v)+' g/cm³':Kc(v)):tr(v)}
 // hover card on a split tile: what the corner shows and every form's value
 const HATCH={mp:['C','S','Se','Sn'],bp:['C']};
 function formsInfo(e,m){
@@ -1608,6 +1608,8 @@ const condN=e=>CONDF[e.s]?small([e.rho?tr('resistivity {0} nΩ·m',sig3(e.rho))+
 const magN=e=>{const s=MAGS[e.s],f=FORM2.mag[e.s],kc=t=>`${dec(t)} K (${String(Math.round(t-273.15)).replace('-','−')} °C)`,L=s?s.map(([t,k],i)=>{const n={F:'ferromagnetic',A:'antiferromagnetic',I:'ferrimagnetic'}[k];return i?tr(n+' from {0} to {1}',kc(s[i-1][0]),kc(t)):tr(n+' below about {0}',kc(t))}).join(', ')+', '+tr('paramagnetic above'):'';return small([f&&tr(f),L].filter(Boolean).join(f&&f.endsWith(':')?' ':'; '))};
 // conditions a density belongs to
 const densAt=e=>e.d<.02?dec('0 °C, 1 atm'):'20–25 °C, 1 atm';
+// carbon and arsenic have no melting and no boiling point at ordinary pressure
+const SUBN={C:'graphite, at 1 atm: it turns straight into gas and melts only under high pressure; diamond turns into graphite when strongly heated without air',As:'grey arsenic, at 1 atm: it turns straight into gas and melts only under pressure'};
 const formN=(e,i)=>FORM[e.s]&&FORM[e.s][i]?`<small>${tr(FORM[e.s][i])}</small>`:'';
 // isotopes: a chart of all of them, and a card for the one picked
 const sup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
@@ -1665,7 +1667,7 @@ function isoDraw(e){
   <p class="note">${tr('Bar height: half-life. Tap a bar or use the arrow keys.')} ${tr(stab(e)?'Source: NUBASE2020.':'Source: NUBASE2020; longest-lived isotopes: NUBASE2026, via CIAAW.')}</p>
   <div class="ic"><div class="in"><b><sup>${s.a}</sup>${e.s}</b><span>${cap1(isoN(e.z,s.a))}</span></div><dl>
    <dt>${tr('Nucleus')}</dt><dd>${tr('{0} protons, {1} neutrons',e.z,s.a-e.z).replace(/\b1 (proton|neutron)s/g,'1 $1')}</dd>
-   <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}${HLQ(e)&&s.a===295?` (${tr('not confirmed')})`:''}</dd>
+   <dt>${tr('Half-life')}</dt><dd>${isoT(s.t)}${e.z===73&&s.a===180?`<small>${tr('it could decay, but no one has ever seen it happen')}</small>`:''}${HLQ(e)&&s.a===295?` (${tr('not confirmed')})`:''}</dd>
    ${(u=>u?`<dt>${tr('Uncertainty')}</dt><dd>± ${isoT(u)}<small>${tr('measured on only a few atoms')}</small></dd>`:'')((window.ISO_U||{})[`${e.s}-${s.a}`])}
    ${(([B,sp])=>`${level>2&&B!=null&&s.a>1?`<dt>${tr('Binding energy per nucleon')}</dt><dd>${dec(B.toFixed(2))} MeV${MAGICN.includes(e.z)||MAGICN.includes(s.a-e.z)?`<small>${tr(MAGICN.includes(e.z)&&MAGICN.includes(s.a-e.z)?'doubly magic: both the protons and the neutrons fill a shell':MAGICN.includes(e.z)?'magic number of protons: a closed shell':'magic number of neutrons: a closed shell')}</small>`:''}</dd>`:''}${level>3&&sp?`<dt>${tr('Nuclear spin')}</dt><dd>${sp}${(s.t==null||s.n)&&sp!=='0'?`<small>${tr('not zero, so this nucleus is NMR-active')}</small>`:''}${e.z===73&&s.a===180?`<small>${tr('This is the long-lived excited state ¹⁸⁰ᵐTa found in nature; the ground state has spin 1 and a half-life of about 8 hours.')}</small>`:''}</dd>`:''}`)(nucOf(e.z,s.a))}
    ${s.d.length?`<dt>${tr('Decay')}</dt><dd>${dec1}</dd>`:''}
@@ -1735,6 +1737,11 @@ const mohsS=e=>e.s==='C'?`1–2 (${tr('graphite')}), 10 (${tr('diamond')})`:dec(
 const rockS=g=>g>=1?tr('{0} grams in a tonne of rock',fmt(+g.toPrecision(2),g<10?1:0)):g>=1e-3?tr('{0} milligrams in a tonne of rock',dec(+(g*1000).toPrecision(2))):tr('only traces');
 // what the outer electrons usually do, in the words of the tour on why atoms join
 const outW=e=>e.z===2?'its only shell is full, so it stays alone':e.cat==='g'?'a very stable arrangement, so it hardly reacts':e.z>103?'too few atoms have been made to know its reactions well':'aetplc'.includes(e.cat)?'it tends to give them away':e.z===1?'it usually shares it with another atom':e.grp===14||e.cat==='m'?'it usually shares them with other atoms':'it tends to take or share what is missing to eight';
+// natural radioactive isotopes of an element that has stable ones too: [percent of its atoms, their names], or null
+const natRad=e=>{if(e.hl!=null)return null;const L=ISO[e.z-1].filter(i=>i.n&&i.t!=null);return L.length?[L.reduce((s,i)=>s+i.n,0),L.map(i=>isoN(e.z,i.a)).join(', ')]:null};
+const natRadT=e=>{const r=natRad(e);return r?tr('{0}% of its natural atoms are radioactive ({1}), but they decay extremely slowly: at least a billion years pass before half of them are gone',dec(String(+r[0].toPrecision(3))),r[1]):''};
+// what the one-word origin leaves out
+const ORGN={Np:'nearly all of it comes from nuclear reactors; traces form in uranium ores too',Pu:'nearly all of it comes from nuclear reactors; traces form in uranium ores too, and violent events in space made plutonium-244, of which a few dozen atoms were found in the ocean crust'};
 // beginner's facts: everyday comparisons instead of bare numbers
 function plainProps(e){
   const C=v=>`${Math.round(v-273.15).toString().replace('-','−')} °C`,B=[[],[],[]];let k=0;const add=(a,b,c)=>B[k].push(`<dt>${tr(a)}</dt><dd>${b}${c?`<small>${c}</small>`:''}</dd>`);
@@ -1749,11 +1756,11 @@ function plainProps(e){
   if(e.mag)add('Magnet',tr(e.mag==='F'?'a magnet attracts it strongly':'no visible effect'));
   k=1;String(e.mass)[0]==='['?add('Mass number',String(e.mass).slice(1,-1),tr('of its longest-lived isotope')):add('Average mass of one atom',dec(e.mass)+' u',tr(ISO[e.z-1].filter(i=>i.n).length===1?'the mass of its only natural isotope; hydrogen weighs 1':'averaged over the natural isotopes; hydrogen weighs 1'));
   if(e.en!=null)add('Pull on shared electrons',tr(e.en>=3?'very strong':e.en>=2.3?'strong':e.en>=1.6?'medium':'only weakly')+` (${dec(e.en)}${estV('en',e)?', '+tr('estimate'):''})`,tr('fluorine pulls hardest (3.98), caesium among the least (0.79)'));
-  add('Radioactive',e.hl==null?tr('no'):tr('yes'),e.hl==null?'':tr('half of its longest-lived form is gone after {0}',hlT(e)));
+  add('Radioactive',e.hl==null?tr(natRad(e)?natRad(e)[0]>50?'mostly':natRad(e)[0]>=1?'partly':'only a trace of it':'no'):tr('yes'),e.hl==null?natRadT(e):tr('half of its longest-lived form is gone after {0}',hlT(e)));
   k=2;
   {const D=DAILY[e.s],c=[...new Set((e.oxC.some(v=>v)?e.oxC:e.oxA).filter(v=>v).flatMap((v,i,a)=>oxEx(e.s,v).slice(0,a.length>2?1:2)))].slice(0,3);if(D)add('Some of its compounds',daily(e));else if(c.length)add('Some of its compounds',c.map(chem).join(', '));else if(e.cat==='g'&&e.z<118)add('Some of its compounds',tr('none under normal conditions'))}
   if(e.crust!=null||TRACE.test(e.s))add("Earth's crust",/pp[mb]$/.test(crustS(e.crust,null,1))?rockS(e.crust):crustS(e.crust,e));
-  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '),e.org.includes('R')?tr('the traces on Earth today; whatever stars made of it decayed long ago'):'');add('Discovered',yrS(e.yr));
+  add('Made in',e.org.map(o=>tr(ORG[o][0])).join(', '),e.org.includes('R')?tr('the traces on Earth today; whatever stars made of it decayed long ago'):ORGN[e.s]?tr(ORGN[e.s]):'');add('Discovered',yrS(e.yr));
   return`<section class="props"><h3>${tr('Quick facts')}</h3>${['What kind of substance it is','What its atom is like','Where you meet it'].map((h,i)=>B[i].length?`<h4>${tr(h)}</h4><dl>${B[i].join('')}</dl>`:'').join('')}${formsTable(e)}</section>`;
 }
 const daily=e=>DAILY[e.s].map(([f,a,b])=>`${chem(f)} (${lang==='hu'?b:a})`).join('<br>');
@@ -1761,7 +1768,7 @@ const daily=e=>DAILY[e.s].map(([f,a,b])=>`${chem(f)} (${lang==='hu'?b:a})`).join
 const propShut=new Set();
 const propGroups=G=>G.filter(([,h])=>h.includes('<dt>')).map(([n,h])=>`<details class="pg" data-pg="${n}"${propShut.has(n)?'':' open'}><summary>${tr(n)}</summary><dl>${h}</dl></details>`).join('');
 // everyday compounds: formula, English, Hungarian
-const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"],["Na2CO3","washing soda","szóda (sziksó)"],["Na2SO4","Glauber’s salt","glaubersó"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"],["MgSO4","Epsom salt","keserűsó"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"],["Al2O3","alumina, for making aluminium","timföld, az alumíniumgyártás alapanyaga"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","kálisalétrom"],["K2CO3","potash","hamuzsír"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"],["CaO","quicklime","égetett mész"],["Ca(OH)2","slaked lime","oltott mész"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","rust","rozsda"],["FeS2","fool's gold","bolondok aranya"],["FeSO4","green vitriol","vasgálic"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue vitriol","rézgálic"]],"Zn":[["ZnO","in sun cream","naptejben"],["ZnSO4","white vitriol","cinkgálic"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
+const DAILY={"H":[["H2O","water","víz"],["NH3","ammonia","ammónia"]],"Li":[["Li2CO3","a medicine","gyógyszer"],["LiCoO2","in batteries","akkumulátorban"]],"B":[["Na2B4O7","borax","bórax"]],"C":[["CO2","in fizzy drinks","a szénsavas italokban"],["CH4","natural gas","földgáz"]],"N":[["NH3","ammonia","ammónia"],["N2O","laughing gas","kéjgáz"]],"O":[["H2O","water","víz"],["SiO2","sand","homok"]],"F":[["NaF","in toothpaste","fogkrémben"]],"Na":[["NaCl","table salt","konyhasó"],["NaHCO3","baking soda","szódabikarbóna"],["Na2CO3","washing soda","szóda (sziksó)"],["Na2SO4","Glauber’s salt","glaubersó"]],"Mg":[["MgCO3","climbers' chalk","tornászok magnéziája"],["MgO","heat-proof bricks","tűzálló tégla"],["MgSO4","Epsom salt","keserűsó"]],"Al":[["Al2O3","ruby and sapphire","rubin és zafír"],["Al2O3","alumina, for making aluminium","timföld, az alumíniumgyártás alapanyaga"]],"Si":[["SiO2","sand and quartz","homok és kvarc"],["SiC","sandpaper","csiszolópapír"]],"P":[["H3PO4","in cola","a kólában"]],"S":[["H2SO4","battery acid","akkumulátorsav"],["H2S","smell of rotten eggs","záptojásszag"]],"Cl":[["NaCl","table salt","konyhasó"],["HCl","stomach acid","gyomorsav"]],"K":[["KNO3","saltpetre","kálisalétrom"],["K2CO3","potash","hamuzsír"],["KCl","salt substitute","sópótló"]],"Ca":[["CaCO3","limestone and eggshell","mészkő és tojáshéj"],["CaSO4","plaster","gipsz"],["CaO","quicklime","égetett mész"],["Ca(OH)2","slaked lime","oltott mész"]],"Ti":[["TiO2","white paint","fehér festék"]],"Cr":[["Cr2O3","green pigment","zöld festék"]],"Mn":[["KMnO4","purple disinfectant","hipermangán"]],"Fe":[["Fe2O3","red iron ore","vörösvasérc"],["Fe2O3·xH2O","rust, roughly","rozsda, közelítőleg"],["FeS2","fool's gold","bolondok aranya"],["FeSO4","green vitriol","vasgálic"]],"Co":[["CoAl2O4","cobalt blue","kobaltkék"]],"Cu":[["CuSO4","blue vitriol","rézgálic"]],"Zn":[["ZnO","in sun cream","naptejben"],["ZnSO4","white vitriol","cinkgálic"]],"Sr":[["SrCO3","red fireworks","piros tűzijáték"]],"Ag":[["AgBr","photographic film","fényképészeti film"],["Ag2S","tarnish on silver","az ezüst fekete bevonata"]],"Cd":[["CdS","yellow pigment","sárga festék"]],"Sn":[["SnF2","in toothpaste","fogkrémben"]],"I":[["KI","in iodised salt","jódozott sóban"]],"Ba":[["BaSO4","for stomach X-rays","gyomorröntgenhez"]],"W":[["WC","drill tips","fúróhegyek"]],"Hg":[["HgS","cinnabar, a red mineral","cinóber, vörös ásvány"]],"Pb":[["PbS","galena, a shiny ore","galenit, fényes érc"]],"Ce":[["CeO2","glass polish","üvegcsiszoló por"]],"U":[["UO2","reactor fuel","atomerőművek üzemanyaga"]],"Am":[["AmO2","in smoke detectors","füstérzékelőkben"]]};
 const MORE=['Want to go deeper? The core level adds ions, Lewis symbols, the bond map, subshells, oxidation states, redox potentials and galvanic cells, isotopes and trend graphs.','Want to go deeper? The advanced level adds orbital clouds, unpaired electrons, crystal structures, electron affinity, similar elements and the chart of nuclides.','Want to go deeper? The expert level adds measured excited states, term symbols, relativistic effects, crystal-field splitting and Frost diagrams, and lets you choose the axes of the charts in Patterns.'];
 const moreBox=()=>level>3?'':`<section class="full more"><p>${tr(MORE[level-1])}</p><button type="button" class="sm" id="lvup">${tr(['Switch to core','Switch to advanced','Switch to expert'][level-1])}</button></section>`;
 // links out: the element's film, its Wikipedia article in the language of the page, and the Royal Society of Chemistry's page
@@ -1793,8 +1800,8 @@ function show(){
   ${mode==='ox'||level<2?'':oxFig(e)}
   ${redox(e)}
   ${mode==='iso'||level<2?'':isoFig(e)}
-  ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3>${propGroups([['The substance',`<dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
-    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>
+  ${level<2?plainProps(e):`<section class="props"><h3>${tr('Properties')}</h3>${propGroups([['The substance',`${e.mp!=null&&e.mp===e.bp?`<dt>${tr('Sublimation point')}</dt><dd>${K(e.mp)}<small>${tr(SUBN[e.s])}</small></dd>`:`<dt>${tr("Melting point")}</dt><dd>${K(e.mp)}${e.mp!=null?estT('mp'):''}${formN(e,1)}</dd>
+    <dt>${tr("Boiling point")}</dt><dd>${K(e.bp)}${e.bp!=null?estT('bp'):''}${formN(e,2)}</dd>`}
     <dt>${tr("Density")}</dt><dd>${e.d==null?'—':fmtD(e.d)+' g/cm³'}${e.d==null?'':`<small>${densAt(e)}</small>`}${airRow(e)}${formN(e,3)}</dd>
     <dt>${tr('Mohs hardness')}</dt><dd>${e.mohs==null?'—':mohsS(e)}</dd>
     <dt>${tr('Magnetism')}</dt><dd>${e.mag?tr(MAG[magAt(e)][0]).toLowerCase()+' '+tr('at {0} K',dec(Math.round(T))):'—'}${magN(e)}</dd>
@@ -1818,9 +1825,9 @@ function show(){
     ${level>1&&(aqIons(e.s).length||aq0(e.s))?`<dt>${tr('Ions in water')}</dt><dd>${aqIons(e.s).length?aqIons(e.s).map(([i,n,c,,m,cf,no])=>`<span class="sw" style="background:${c}"></span>${i} ${tr(n)}${level>2?` · ${cf}, ${tr(AQM[m])}`:''}${no?`<br><small>${tr(no)}</small>`:''}`).join('<br>'):`${aq0(e.s)} ${tr('colourless')}`}</dd>`:''}
     ${flameOK(e.s)?`<dt>${tr('Flame colour')}</dt><dd>${tr(FLAME[e.s][1])}${level>1&&FLAME[e.s][3]?` · ${tr(FLAME[e.s][3])}, ${tr(FLAME[e.s][4])}`:''}${FLAME[e.s][5]?`<br><small>${tr(FLAME[e.s][5])}</small>`:''}</dd>`:''}
     <dt>${tr('Hazard')}</dt><dd>${hazT(e)}</dd>`],
-   ['Nucleus',`<dt>${tr("Half-life")}</dt><dd>${hlT(e)}</dd>`],
+   ['Nucleus',`<dt>${tr("Half-life")}</dt><dd>${e.hl==null?tr('has a stable isotope'):hlT(e)}${natRad(e)?`<small>${natRadT(e)}</small>`:''}</dd>`],
    ['Nature and people',`<dt>${tr("Earth's crust")}</dt><dd>${crustS(e.crust,e)}</dd>
-    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}${e.org.includes('R')?`<small>${tr('the traces on Earth today; whatever stars made of it decayed long ago')}</small>`:''}</dd>
+    <dt>${tr("Made in")}</dt><dd>${e.org.map(o=>tr(ORG[o][0])).join(', ')}${e.org.includes('R')?`<small>${tr('the traces on Earth today; whatever stars made of it decayed long ago')}</small>`:ORGN[e.s]?`<small>${tr(ORGN[e.s])}</small>`:''}</dd>
     <dt>${tr("Discovered")}</dt><dd>${yrS(e.yr)}</dd>
     ${level>2?`<dt>${tr('Price')}</dt><dd>${priceRow(e)}</dd>`:''}`]])}${formsTable(e)}</section>`}
   ${moreBox()}
@@ -2054,7 +2061,7 @@ function prCard(blank){
   const e=E[sel-1];if(!e)return false;const t0=T;T=298;
   const row=(l,v)=>`<tr><th>${l}</th><td>${blank?'':v}</td></tr>`,mv=m=>{try{const v=MODES[m].val(e);return v==null||v==='—'?'':v}catch(x){return''}};
   const R=[[tr('Atomic number'),e.z],[tr('Relative atomic mass'),lang==='hu'?String(e.mass).replace('.',','):e.mass],[tr('Category'),tr(CATS[e.cat])],[tr('State at 25 °C'),mv('state')],[tr('Appearance'),e.look],
-    [tr('Melting point'),e.mp?fmt(e.mp-273.15,0)+' °C':''],[tr('Boiling point'),e.bp?fmt(e.bp-273.15,0)+' °C':''],[tr('Density'),!e.d?'':state(e,298)==='gas'?fmt(e.d*1000,2)+' g/dm³ (0 °C)':fmt(e.d,2)+' g/cm³'],[tr('Electrical conductivity'),(()=>{try{return condT(e).replace(/<[^>]*>/g,'')}catch(x){return''}})()],[tr('Thermal conductivity'),e.tc==null?'':tcT(e)],[tr('Lattice type'),mv('ltype')],
+    ...(e.mp&&e.mp===e.bp?[[tr('Sublimation point'),fmt(e.mp-273.15,0)+' °C']]:[[tr('Melting point'),e.mp?fmt(e.mp-273.15,0)+' °C':''],[tr('Boiling point'),e.bp?fmt(e.bp-273.15,0)+' °C':'']]),[tr('Density'),!e.d?'':state(e,298)==='gas'?fmt(e.d*1000,2)+' g/dm³ (0 °C)':fmt(e.d,2)+' g/cm³'],[tr('Electrical conductivity'),(()=>{try{return condT(e).replace(/<[^>]*>/g,'')}catch(x){return''}})()],[tr('Thermal conductivity'),e.tc==null?'':tcT(e)],[tr('Lattice type'),mv('ltype')],
     [tr('Abundance in the crust'),mv('crust')],[tr('Reactions (burning, with water, with acids)'),blank?'':RX.card(e,'rx')],[tr('Where it is found'),''],[tr('How it is made'),blank?'':RX.card(e,'make')],[tr('Uses'),e.use],[tr('Hazards'),mv('haz')]];
   T=t0;
   $('prC').className=blank?'ponly':'ponly full';$('prC').innerHTML=`<h1>${blank?'____':e.s} · ${blank?'______________':e.name}</h1><p>${tr('Study card')} — ${tr('Name')}: ______________________</p><table>${R.map(([l,v])=>row(l,v)).join('')}</table>`;return true}
@@ -2518,7 +2525,7 @@ const PZ={
   const raw=L.map(i=>i.n/tot*1e4),P=raw.map(Math.floor);let left=1e4-P.reduce((s,x)=>s+x,0);raw.map((x,k)=>[x-P[k],k]).sort((a,b)=>b[0]-a[0]).forEach(([,k])=>{if(left>0){P[k]++;left--}});
   const ar=L.reduce((s,i,k)=>s+i.a*P[k],0)/1e4,pc=x=>dec((x/100).toFixed(2)),list=L.map((i,k)=>tr('{0}% with mass number {1}',pc(P[k]),i.a)).join(', ');
   return{z:e.z,view:'iso',text:tr('In a sample of an element, the atoms are: {0}. Estimate the relative atomic mass from the mass numbers, then click the element.',list),
-   why:tr('{0}: {1} ≈ {2}; the table gives {3}. The estimate uses mass numbers, not the real isotope masses, and the table’s standard value stands for natural samples, whose make-up can differ from this one.',nm(e),L.map((i,k)=>`${i.a}·${dec((P[k]/1e4).toFixed(4))}`).join(' + '),dec(ar.toFixed(2)),dec(String(e.mass)))};
+   why:tr('{0}: {1} ≈ {2}; the table gives {3}. The estimate uses mass numbers, not the real isotope masses; that is where nearly all of the difference comes from.',nm(e),L.map((i,k)=>`${i.a}·${dec((P[k]/1e4).toFixed(4))}`).join(' + '),dec(ar.toFixed(2)),dec(String(e.mass)))};
  },
  iej(){
   // eight successive ionisation energies; an element is used only if the largest step (ratio ≥ 2, at least 15 % above the next largest) falls after its outer electrons

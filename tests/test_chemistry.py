@@ -426,3 +426,23 @@ def test_ions_beyond_krypton(open_page):
     label = open_page('#iodine&view=spin&level=core&charge=-1').locator('.qb').first.get_attribute('aria-label')
     assert '5p: 6' in label
     assert 'up to krypton' in open_page('#gold&view=spin&level=higher').inner_text('#info')
+
+
+def test_natural_radioactive_isotopes_are_named(open_page):
+    """An element with stable isotopes is not simply "not radioactive" when nature mixes a radioactive one in."""
+    row = lambda a, k: open_page(a).evaluate("k=>{const d=[...document.querySelectorAll('#info dt')].filter(d=>d.textContent===k).at(-1);return d?d.nextElementSibling.textContent:''}", k)
+    assert row('#indium', 'Radioactive').startswith('mostly95.7%') and 'Indium-115' in row('#indium', 'Radioactive')
+    assert row('#rubidium', 'Radioactive').startswith('partly27.8%')
+    assert row('#potassium', 'Radioactive').startswith('only a trace of it0.0117%')
+    assert row('#gold', 'Radioactive') == 'no' and row('#uranium', 'Radioactive').startswith('yes')
+    assert 'Rhenium-187' in row('#rhenium&level=expert', 'Half-life')
+    assert row('#carbon&level=core', 'Sublimation point').startswith('4098 K') and row('#carbon&level=core', 'Melting point') == ''
+    assert row('#iron&level=core', 'Sublimation point') == ''
+    assert 'ocean crust' in row('#plutonium&level=core', 'Made in') and 'uranium ores' in row('#neptunium', 'Made in')
+
+
+def test_heavy_actinides_have_estimated_potentials(open_page):
+    page = open_page('#californium&view=redox&level=expert')
+    assert '−1.94 V' in page.inner_text('.redox') and 'estimate' in page.inner_text('.redox')
+    assert 'too few atoms' in open_page('#dubnium&view=redox&level=expert').inner_text('#info')
+    assert '√eV' not in open_page('#oxygen&view=en&level=expert').inner_text('body')

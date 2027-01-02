@@ -99,7 +99,7 @@ Tl|A soft, bluish-grey, very poisonous metal.|Puha, kékesszürke, erősen mérg
 Pb|A soft, dull blue-grey, heavy metal, harmful to health.|Puha, fakó kékesszürke, nehéz fém, árt az egészségnek.
 Bi|A brittle, silvery metal with a pink tinge.|Rideg, ezüstös fém rózsaszínes árnyalattal.
 Po|A silvery, strongly radioactive metal, extremely dangerous even in tiny amounts.|Ezüstös, erősen radioaktív fém, parányi mennyiségben is rendkívül veszélyes.
-At|Strongly radioactive. No one has seen it: its own heat would turn any visible piece into vapour.|Erősen radioaktív. Még senki sem látta: a saját hője minden látható darabját elpárologtatná.
+At|Strongly radioactive. No one has seen it: its own heat would probably turn any visible piece into vapour.|Erősen radioaktív. Még senki sem látta: a saját hője valószínűleg minden látható darabját elpárologtatná.
 Rn|A colourless, odourless, radioactive gas, far heavier than air.|Színtelen, szagtalan, radioaktív gáz, sokkal nehezebb a levegőnél.
 Fr|Strongly radioactive. No one has seen a piece of it, because it decays within minutes.|Erősen radioaktív. Még senki sem látott belőle egy darabkát sem, mert percek alatt elbomlik.
 Ra|A white, strongly radioactive metal that blackens in air.|Fehér, erősen radioaktív fém, amely levegőn megfeketedik.

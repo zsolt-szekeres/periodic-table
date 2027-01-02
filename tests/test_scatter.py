@@ -343,7 +343,7 @@ def test_every_filter_group_draws(open_page):
 def test_electronegativity_names_its_scale_and_unit(open_page):
     page = open_page('#gold&view=en&level=higher')
     value = "()=>[...document.querySelectorAll('dt')].filter(d=>!d.closest('#about')).filter(d=>d.textContent.startsWith('Electronegativity')).map(d=>[d.textContent,d.nextElementSibling.textContent])"
-    assert page.evaluate(value) == [['Electronegativity (Pauling)', '2.54 √eV']]
+    assert page.evaluate(value) == [['Electronegativity (Pauling)', '2.54']]
     text = page.text_content('.ensl')
     assert text.count('Pauling units') == 2 and text.count('no unit') == 1 and text.count(' eV') == 2
     assert open_page('#gold&view=en&level=core').evaluate(value) == [['Electronegativity', '2.54']]

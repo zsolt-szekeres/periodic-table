@@ -89,7 +89,7 @@ Tl|589.4|145|0.85||+1, +3|L|Tl⁺ + e⁻ → Tl|-0.34|Tl³⁺ + 2e⁻ → Tl⁺:
 Pb|715.6|146|14||+2, +4|L|Pb²⁺ + 2e⁻ → Pb|-0.13|PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O:1.69|#8e939b|||1|Soft, dull blue-grey heavy metal.|Car batteries, radiation shielding
 Bi|702.9|148|0.0085||+3|N L|Bi³⁺ + 3e⁻ → Bi|0.31||#c9b9bf|||1|Silvery-pink metal that grows iridescent stair-step crystals.|Stomach remedies, lead-free solder
 Po|812.2|140|2e-10||−2, +2, +4|R|Po⁴⁺ + 4e⁻ → Po|0.76||#b8b8b8|||1|Silvery radioactive metal that glows blue from its own radiation.|Static eliminators, space heat sources
-At|899|150|3e-20||−1, +1|R||||?|||0|Never seen in bulk: any visible amount would vaporise from its own radioactive heat.|Research into targeted alpha cancer therapy
+At|899|150|3e-20||−1, +1|R||||?|||0|Never seen in bulk: any visible amount would probably vaporise from its own radioactive heat.|Research into targeted alpha cancer therapy
 Rn|1037.1|150|4e-13||0, +2|R||||#f0c93a|#f3f5f7||0|Colourless gas; the clear liquid and the solid glow from their own radiation, the solid steel-blue, then yellow, then orange-red as it is cooled.|Radiotherapy; a lung-cancer hazard in homes
 Fr|393|260|1e-18||+1|R|Fr⁺ + e⁻ → Fr|-2.9||?|||1|Never seen in bulk: at most a few hundred thousand atoms have been held at once.|Research only
 Ra|509.3|221|9e-7||+2|R|Ra²⁺ + 2e⁻ → Ra|-2.80||#e6e8ea|||1|Pure white metal that blackens in air; its compounds glow faintly blue.|Cancer therapy (Ra-223); once luminous dials
@@ -101,13 +101,13 @@ Np|604.5|190|3e-12||+6, +5, +4|H|Np³⁺ + 3e⁻ → Np|-1.77||#a9aaab|||1|Silve
 Pu|581.4|187|3e-11||+4, +3|H|Pu³⁺ + 3e⁻ → Pu|-1.98||#9c9a96|||1|Silvery metal that tarnishes yellow-olive and feels warm from its own decay.|Nuclear weapons, spacecraft power (Pu-238)
 Am|576.4|180|||+3|H|Am³⁺ + 3e⁻ → Am|-2.05||#c2c4c6|||1|Soft silvery-white radioactive metal.|Smoke detectors
 Cm|578.2|169|||+3|H|Cm³⁺ + 3e⁻ → Cm|-2.04||#b9babc|||1|Silvery metal that glows purple-red from its own radiation.|X-ray spectrometers on Mars rovers
-Bk|598||||+3, +4|H||||#bfc0c2|||1|Silvery radioactive metal, made a few milligrams at a time.|Target for making heavier elements
-Cf|606.1||||+3|H||||#c3c4c5|||1|Silvery metal; only milligrams have ever been isolated.|Neutron sources for reactor start-up and ore analysis
-Es|614.46||||+3|H||||#c9cacc|||1|Silvery metal that glows blue and damages its own crystal lattice with radiation.|Research only
-Fm|627.2||||+3|H||||?|||1||
-Md|634.9||||+2, +3|H||||?|||1||
-No|639.3||||+2|H||||?|||1||
-Lr|478.6||||+3|H||||?|||1||
+Bk|598||||+3, +4|H|Bk³⁺ + 3e⁻ → Bk|-2.00||#bfc0c2|||1|Silvery radioactive metal, made a few milligrams at a time.|Target for making heavier elements
+Cf|606.1||||+3|H|Cf³⁺ + 3e⁻ → Cf|-1.94||#c3c4c5|||1|Silvery metal; only milligrams have ever been isolated.|Neutron sources for reactor start-up and ore analysis
+Es|614.46||||+3|H|Es³⁺ + 3e⁻ → Es|-1.91||#c9cacc|||1|Silvery metal that glows blue and damages its own crystal lattice with radiation.|Research only
+Fm|627.2||||+3|H|Fm³⁺ + 3e⁻ → Fm|-1.89||?|||1||
+Md|634.9||||+2, +3|H|Md³⁺ + 3e⁻ → Md|-1.65||?|||1||
+No|639.3||||+2|H|No²⁺ + 2e⁻ → No|-2.50||?|||1||
+Lr|478.6||||+3|H|Lr³⁺ + 3e⁻ → Lr|-1.96||?|||1||
 Rf|||||+4|H||||?|||1||
 Db|||||+5|H||||?|||1||
 Sg|||||+6|H||||?|||1||

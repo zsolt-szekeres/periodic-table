@@ -2616,6 +2616,7 @@ Z,symbol,property,value,unit,status,source,note
 97,Bk,first ionisation energy,598,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 97,Bk,electron affinity,3.0,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 97,Bk,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
+97,Bk,standard reduction potential,-2.00,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)","Bk³⁺ + 3e⁻ → Bk; calculated from the two steps of the handbook, −2.8 V and −1.6 V"
 97,Bk,year of discovery,1949,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 97,Bk,hazard class,radioactive,,,no stable isotope,
 97,Bk,metallic radius,170,pm,calculated,half the nearest-neighbour distance in lattice.js,
@@ -2636,6 +2637,7 @@ Z,symbol,property,value,unit,status,source,note
 98,Cf,first ionisation energy,606.1,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 98,Cf,electron affinity,1.7,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 98,Cf,thermal conductivity,10,W/(m·K),rough estimate (about ±50%),"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K
+98,Cf,standard reduction potential,-1.94,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Cf³⁺ + 3e⁻ → Cf
 98,Cf,year of discovery,1950,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 98,Cf,hazard class,radioactive,,,no stable isotope,
 98,Cf,metallic radius,169,pm,calculated,half the nearest-neighbour distance in lattice.js,
@@ -2655,6 +2657,7 @@ Z,symbol,property,value,unit,status,source,note
 99,Es,density,8.84,g/cm3,,"CRC Handbook of Chemistry and Physics, 95th ed. (2014), via the Python library mendeleev 1.4.0",
 99,Es,first ionisation energy,614.46,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 99,Es,electron affinity,0.2,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
+99,Es,standard reduction potential,-1.91,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Es³⁺ + 3e⁻ → Es
 99,Es,year of discovery,1952,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",
 99,Es,hazard class,radioactive,,,no stable isotope,
 99,Es,van der Waals radius,270,pm,estimate,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",very few data
@@ -2669,6 +2672,7 @@ Z,symbol,property,value,unit,status,source,note
 100,Fm,melting point,1800.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 100,Fm,first ionisation energy,627.2,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 100,Fm,electron affinity,<0,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",no stable negative ion
+100,Fm,standard reduction potential,-1.89,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Fm³⁺ + 3e⁻ → Fm
 100,Fm,year of discovery,1952,,,"Holden 2019, History of the Origin of the Chemical Elements and Their Discoverers, Brookhaven National Laboratory, https://www.osti.gov/servlets/purl/1543419; Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",made in the test of 1 November 1952
 100,Fm,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 100,Fm,electronegativity (Tantardini-Oganov),2.38,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
@@ -2679,6 +2683,7 @@ Z,symbol,property,value,unit,status,source,note
 101,Md,melting point,1100.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 101,Md,first ionisation energy,634.9,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 101,Md,electron affinity,16.3,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
+101,Md,standard reduction potential,-1.65,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Md³⁺ + 3e⁻ → Md
 101,Md,year of discovery,1955,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1958
 101,Md,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
 101,Md,electronegativity (Tantardini-Oganov),2.47,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
@@ -2689,6 +2694,7 @@ Z,symbol,property,value,unit,status,source,note
 102,No,melting point,1100.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 102,No,first ionisation energy,639.3,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 102,No,electron affinity,<0,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",no stable negative ion
+102,No,standard reduction potential,-2.50,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",No²⁺ + 2e⁻ → No
 102,No,year of discovery,1965,,,"IUPAC/IUPAP Transfermium Working Group 1993, https://joomla.iupac.org/publications/pac/1993/pdf/6508x1757.pdf","Dubna papers submitted in 1965, published in 1966; earlier claims judged unconvincing"
 102,No,ionic radius +2,110,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 102,No,electronegativity (Allred-Rochow),1.2,,estimate,"Allred & Rochow 1958, https://doi.org/10.1016/0022-1902(58)80003-2; Little & Jones 1960, https://doi.org/10.1021/ed037p231; as listed by https://www.knowledgedoor.com/2/elements_handbook/allred-rochow_electronegativity.html",
@@ -2700,6 +2706,7 @@ Z,symbol,property,value,unit,status,source,note
 103,Lr,melting point,1900.15,K,estimate,"CRC Handbook of Chemistry and Physics, 97th ed. (2016), via the Python library mendeleev 1.4.0",
 103,Lr,first ionisation energy,478.6,kJ/mol,,"NIST Atomic Spectra Database, https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html, via mendeleev 1.4.0",
 103,Lr,electron affinity,44.9,kJ/mol,calculated or estimated,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
+103,Lr,standard reduction potential,-1.96,V,estimate,"CRC Handbook, Electrochemical Series (Vanýsek)",Lr³⁺ + 3e⁻ → Lr
 103,Lr,year of discovery,1961,,,"Jefferson Lab, https://education.jlab.org/qa/discover_ele.html",Holden: 1971
 103,Lr,electronegativity (Tantardini-Oganov),2.10,,,"Tantardini & Oganov 2021, Fig. 1, https://doi.org/10.1038/s41467-021-22429-0",
 103,Lr,oxidation state +3,common,,,"Survey of actinide oxidation states, https://radiochemistry.org/periodictable/la_series/A7.html",
