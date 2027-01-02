@@ -37,7 +37,7 @@ header .made{font-size:14px}
 #tourB{min-height:44px;border-radius:12px;font-size:14px}
 #tour{position:fixed;left:16px;bottom:16px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
 #pz{position:fixed;right:16px;top:76px;z-index:60;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:light-dark(#e8f7ee,#12301e);color:var(--ink);border:2px solid #15803d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 32px #0004}
-#pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:84px}.lnk svg{vertical-align:-2px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px;color:var(--mute)}#pz .pzt select{font-size:15px;padding:8px 10px;max-width:100%}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
+#pz p{margin:6px 0;line-height:1.5}#pz .tn{font-size:12px;color:var(--mute);margin:0;padding-right:128px}#pz .grip,#pz>p.tn{cursor:move;touch-action:none;user-select:none}@media(max-width:700px){#pz .grip{display:none}#pz>p.tn{cursor:auto;touch-action:auto}#pz .tn{padding-right:84px}}.lnk svg{vertical-align:-2px}#pz .tx{position:absolute;top:8px;right:8px}#pz .tr{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}#pz .pzt{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px;color:var(--mute)}#pz .pzt select{font-size:15px;padding:8px 10px;max-width:100%}#pz .pzq{font-weight:600}#pz .pzc{margin:4px 0;padding-left:20px;line-height:1.5}#pz .pzf{min-height:1.5em}
 .tile.pzm{outline:3px dashed #15803d;outline-offset:1px}.tile.pzok{outline:4px solid #15803d;outline-offset:1px}.tile.pzno{outline:4px solid #c0392b;outline-offset:1px}.tile[data-pzn]::after{content:attr(data-pzn);position:absolute;top:1px;right:4px;font-weight:800;font-size:15px;color:#15803d}
 @media(max-width:700px){#pz{top:auto!important;bottom:16px!important;left:16px!important;right:16px!important;width:auto;max-height:42vh}}
 #tour h2{font-size:17px;margin:0 0 6px;padding-right:28px}#tour>p.tn:first-of-type{padding-right:146px;min-height:28px}#tour p{margin:6px 0;line-height:1.5}#tour .pre{margin:2px 0 6px!important;padding-right:104px}#tour.min .pre{display:none}#tour h2.tt{font-size:23px;line-height:1.2;margin:16px 0 8px;padding:0;text-wrap:balance}#tour h2.tt+.pre{padding-right:0}#tour>.tr{position:sticky;bottom:-14px;margin:10px -16px -14px!important;padding:6px 16px 12px;background:inherit}#tour .tgo{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}#tour .ret{margin:2px 0 6px!important}#tour .ret .lk{font-size:inherit;min-height:24px}#tour.min .ret{display:none}#tour .pre .lk{font-size:inherit;font-weight:600;min-height:24px;padding:0}#tour .tn{font-size:12px;color:var(--mute);margin:0}#tour .tl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}#tour .tl button{width:100%;text-align:left}
@@ -442,7 +442,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
 <script src="toursearch.js?v=02a06cb4"></script>
-<script src="tourmap.js?v=39eac0ee"></script>
+<script src="tourmap.js?v=7e7ead95"></script>
 <script src="tours.js?v=2cf0971e"></script>
 <script src="tourfigs.js?v=5db4d79d"></script>
 <script src="nucdata.js?v=acd46973"></script>
@@ -2660,7 +2660,7 @@ function pzClick(z){
   pzDraw();return true}
 function pzDraw(){
   const c=$('pz');sync();if(!pz){c.hidden=true;pzTiles();return}c.hidden=false;try{sessionStorage.setItem('pt-pz',JSON.stringify(pz.score))}catch(x){}const q=pz.q,foc=c.contains(document.activeElement)?document.activeElement.id:null;
-  c.innerHTML=`<span class="tx"><button class="sm lnk" id="pzL" aria-label="${tr('Copy a link to this kind of puzzle')}" title="${tr('Copy a link to this kind of puzzle')}">${LNKI}</button> <button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}${pz.score[1]?` · <button class="lk" id="pzZ">${tr('Start from zero')}</button>`:''}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
+  c.innerHTML=`<span class="tx"><button class="sm grip" id="pzG" aria-label="${tr('Move the card')}" title="${tr('Drag to move; double-click or press Home to put it back')}">⠿</button> <button class="sm lnk" id="pzL" aria-label="${tr('Copy a link to this kind of puzzle')}" title="${tr('Copy a link to this kind of puzzle')}">${LNKI}</button> <button class="sm" id="pzX" aria-label="${tr('Close')}">✕</button></span><p class="tn">${tr('Puzzles')} · ${tr('{0} of {1} right',pz.score[0],pz.score[1])}${pz.score[1]?` · <button class="lk" id="pzZ">${tr('Start from zero')}</button>`:''}</p><h2 id="pzH" class="sr">${tr('Puzzles')}</h2>
   <label class="pzt"><span>${tr('Kind of puzzle')}</span><select id="pzK">${[1,2,3,4].map(v=>[v,PZT.filter(p=>p[2]===v&&pzOK(p[0]))]).filter(g=>g[1].length).map(([v,L])=>`<optgroup label="${tr(LVN[v-1])}">${L.map(([k,n])=>`<option value="${k}"${pz.t===k?' selected':''}>${tr(n)}</option>`).join('')}</optgroup>`).join('')}</select></label>${PZT.some(p=>!pzOK(p[0]))?`<p class="note">${tr('More kinds at higher levels.')}</p>`:''}
   <p class="pzq">${q.text}</p>${q.steps?`${q.log.map(l=>`<p class="note">${l}</p>`).join('')}${!q.done?`<p class="pzq"><b>${q.steps[q.k].p}</b></p>${q.steps[q.k].t==='ch'?`<div class="tr" style="justify-content:flex-start;flex-wrap:wrap">${q.steps[q.k].o.map((o,i)=>`<button class="sm" data-ch="${i}">${o}</button>`).join('')}</div>`:''}`:''}`:''}${q.clues?`<ol class="pzc">${q.clues.slice(0,q.done?undefined:q.shown).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
   ${q.ab!=null&&!q.done?`<div class="tr" style="justify-content:flex-start;flex-wrap:wrap">${['A','B',tr('Both'),tr('Neither')].map((l,i)=>`<button class="sm" data-ab="${i}">${l}</button>`).join('')}</div>`:''}${q.tf!=null&&!q.done?`<div class="tr" style="justify-content:flex-start"><button class="sm" id="pzT">${tr('True')}</button><button class="sm" id="pzF">${tr('False')}</button></div>`:''}<p class="pzf" role="status">${pz.msg}</p>
@@ -2675,14 +2675,25 @@ function pzDraw(){
   $('pzN').onclick=()=>{if(!q.done)pz.score[1]++;pzNew()};
   pzTiles();if(foc&&$(foc))$(foc).focus({preventScroll:true});else if(!foc)($('pzN')).focus({preventScroll:true});pzPlace();
 }
+let pzPos=null; // where the reader has put the card, in pixels; it stays there for the next puzzles
 function pzPlace(){
   // like the tour card: the corner that hides the fewest of the marked tiles, then the least of the table
-  const c=$('pz');if(c.hidden)return;const M=[...document.querySelectorAll('.tile.pzm,.tile.pzok')].map(t=>t.getBoundingClientRect()),T=$('pt').getBoundingClientRect(),
+  const c=$('pz');if(c.hidden)return;
+  if(pzPos&&matchMedia('(min-width:701px)').matches){const b=c.getBoundingClientRect();c.style.right=c.style.bottom='auto';c.style.left=clamp(pzPos[0],4,Math.max(4,innerWidth-b.width-4))+'px';c.style.top=clamp(pzPos[1],4,Math.max(4,innerHeight-Math.min(b.height,innerHeight*.5)-4))+'px';return}
+  const M=[...document.querySelectorAll('.tile.pzm,.tile.pzok')].map(t=>t.getBoundingClientRect()),T=$('pt').getBoundingClientRect(),
     ov=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)),
     put=(x,y)=>{c.style.left=c.style.right=c.style.top=c.style.bottom='auto';c.style[x]='16px';c.style[y]=y==='top'?'76px':'16px'};let best=null;
   for(const[x,y]of[['right','top'],['right','bottom'],['left','bottom'],['left','top']]){put(x,y);const b=c.getBoundingClientRect(),s=M.reduce((a,m)=>a+ov(m,b)*100,0)+ov(T,b);if(!best||s<best[0])best=[s,x,y];if(!s)break}
   put(best[1],best[2]);
 }
+// drag the card by its grip or its top line; the arrow keys on the grip move it too
+{const c=$('pz'),grab=t=>t.closest('#pzG')||(t.closest('#pz>p.tn')&&!t.closest('button'));
+ c.addEventListener('pointerdown',ev=>{if(ev.button||!grab(ev.target)||matchMedia('(max-width:700px)').matches)return;ev.preventDefault();const b=c.getBoundingClientRect(),dx=ev.clientX-b.left,dy=ev.clientY-b.top;
+  const mv=e=>{pzPos=[e.clientX-dx,e.clientY-dy];pzPlace()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ c.addEventListener('dblclick',ev=>{if(grab(ev.target)){pzPos=null;pzPlace()}});
+ c.addEventListener('keydown',ev=>{if(!ev.target.closest('#pzG'))return;const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];
+  if(ev.key==='Home'){pzPos=null;pzPlace();ev.preventDefault();return}if(!d)return;ev.preventDefault();const b=c.getBoundingClientRect();pzPos=[b.left+d[0],b.top+d[1]];pzPlace()});}
 addEventListener('resize',pzPlace);addEventListener('scroll',()=>requestAnimationFrame(pzPlace),{passive:true});
 $('pzB').addEventListener('click',()=>{if(pz){pz=null;pzDraw();return}tour=null;tourDraw();pz={t:'mix',score:pzScore()};pzNew()});
 $('tourB').addEventListener('click',()=>{if(pz){pz=null;pzDraw()}tour=tour?null:[-1,0];tourDraw();if(tour)$('tour').querySelector('[data-t]').focus()});

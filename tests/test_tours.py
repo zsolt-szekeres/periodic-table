@@ -136,6 +136,27 @@ def test_the_card_can_be_dragged_and_put_back(open_page):
     assert page.evaluate("document.body.classList.contains('tdock')||(s=>s.left==='16px'||s.right==='16px')(document.getElementById('tour').style)")
 
 
+def test_the_puzzle_card_can_be_dragged_and_put_back(open_page):
+    page = open_page('', width=1400, height=900)
+    page.click('#pzB')
+    home = page.locator('#pz').bounding_box()
+    g = page.locator('#pzG').bounding_box()
+    page.mouse.move(g['x'] + 5, g['y'] + 5)
+    page.mouse.down()
+    page.mouse.move(700, 300, steps=5)
+    page.mouse.up()
+    b = page.locator('#pz').bounding_box()
+    assert abs(b['y'] - 300) < 60 and abs(b['x'] - home['x']) > 100
+    page.click('#pzN')  # the next puzzle stays where the reader has put the card
+    n = page.locator('#pz').bounding_box()
+    assert abs(n['x'] - b['x']) < 2 and abs(n['y'] - b['y']) < 2
+    page.focus('#pzG')
+    page.keyboard.press('ArrowLeft')
+    assert abs(page.locator('#pz').bounding_box()['x'] - b['x'] + 24) < 2
+    page.keyboard.press('Home')
+    assert page.evaluate("(s=>s.left==='16px'||s.right==='16px')(document.getElementById('pz').style)")
+
+
 def test_the_story_window_can_be_moved(open_page):
     page = open_page('#gold&view=story', width=1500, height=900)
     if page.locator('#sto').is_hidden():
@@ -1154,6 +1175,17 @@ def test_what_follows_a_tour_comes_from_the_map(open_page):
         for n in nxt:
             assert n not in behind and n != k, (k, n)
             assert all(p in behind or p == k or lv[p] < lv[k] for p in pre[n]), (k, n)
+
+
+def test_no_line_of_the_map_seems_to_start_from_a_tour_it_only_passes(open_page):
+    page = open_page('', 'hu', width=1440, height=950)
+    page.click('#tourB')
+    page.click('#tourMap')
+    bad = page.evaluate("""()=>{const w=document.querySelector('.tkw'),N=[...w.querySelectorAll('.tkn')].map(b=>[b.dataset.n,b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight]),o=[];
+      w.querySelectorAll('path.s').forEach(q=>{const{a,b}=q.dataset,L=q.getTotalLength(),h={};if(b==='box')return;
+        for(let s=0;s<=L;s+=3){const c=q.getPointAtLength(s);N.forEach(([k,x,y,W,H])=>{if(k!==a&&k!==b&&c.x>x+2&&c.x<x+W-2&&c.y>y+2&&c.y<y+H-2)h[k]=(h[k]||0)+3})}
+        for(const k in h)if(h[k]>60)o.push([a,b,k,h[k]])});return o}""")
+    assert not bad, bad
 
 
 def test_the_map_opens_shows_the_way_and_remembers(open_page):

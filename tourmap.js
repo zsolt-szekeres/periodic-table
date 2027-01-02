@@ -49,10 +49,18 @@ const node=(k,st='')=>{const s=state(k);return`<button type="button" class="tkn 
 function canvas(){
   const Y={};let y=44;M.threads.forEach(([k,,,,r])=>{Y[k]=y;y+=r*PY+22});const W=X(17)+NW+18,H=y,pos=k=>{const[t,r,c]=M.at[k];return[X(c),Y[t]+10+r*PY]};
   const cur=(x,y0,u,v)=>{const d=Math.max(20,Math.min(100,(u-x)/2));return`M${x} ${y0}C${x+d} ${y0} ${u-d} ${v} ${u-7} ${v}`};
+  // a line that would run behind another tour looks as if it came from there: it goes round, in the gap between two rows
+  const P=ID.map(k=>[k,...pos(k)]),used={};
+  const hid=(a,b,x,y0,u,v)=>{const d=Math.max(20,Math.min(100,(u-x)/2));let n=0;for(let i=1;i<60;i++){const t=i/60,q=1-t,c=(a,b,c,d)=>q*q*q*a+3*q*q*t*b+3*q*t*t*c+t*t*t*d,X0=c(x,x+d,u-7-d,u-7),Y0=c(y0,y0,v,v);if(P.some(([k,l,t0])=>k!==a&&k!==b&&X0>l&&X0<l+NW&&Y0>t0&&Y0<t0+NH))n++}return n*(u-x)/60};
+  const way=(a,b,x,y0,u,v)=>{if(u-x<60||hid(a,b,x,y0,u,v)<45)return cur(x,y0,u,v);
+    const L=[];for(const y1 of[y0,v])for(const o of[-PY/2,PY/2])L.push(y1+o);
+    const free=y1=>!P.some(([k,l,t0])=>k!==a&&k!==b&&l+NW>x+4&&l<u-4&&y1>t0-2&&y1<t0+NH+2),l=L.filter(free).sort((p,q)=>(used[p]||0)-(used[q]||0)||Math.abs(p-y0)+Math.abs(p-v)-Math.abs(q-y0)-Math.abs(q-v))[0];
+    if(l==null)return cur(x,y0,u,v);const n=used[l]=(used[l]||0)+1,y=l+[0,3,-3][(n-1)%3],e=u-7;
+    return`M${x} ${y0}C${x+15} ${y0} ${x+9} ${y} ${x+24} ${y}H${u-26}C${u-13} ${y} ${u-20} ${v} ${e} ${v}`};
   const B=M.box.filter(k=>N[k]).map(pos),bx=Math.min(...B.map(p=>p[0]))-8,by0=Math.min(...B.map(p=>p[1]))-8,bw=Math.max(...B.map(p=>p[0]))+NW+8-bx,bh=Math.max(...B.map(p=>p[1]))+NH+8-by0;
   let g='';
   REL.forEach(([a,b])=>{let[p,q]=[pos(a),pos(b)];if(p[0]>q[0])[p,q]=[q,p];g+=`<path class="w" data-a="${a}" data-b="${b}" d="${p[0]===q[0]?`M${p[0]+NW} ${p[1]+NH/2}C${p[0]+NW+24} ${p[1]+NH/2} ${q[0]+NW+24} ${q[1]+NH/2} ${q[0]+NW} ${q[1]+NH/2}`:cur(p[0]+NW,p[1]+NH/2,q[0]+7,q[1]+NH/2)}"/>`});
-  ID.forEach(k=>N[k].pre.forEach(p=>{if(M.box.includes(k)&&M.gates.includes(p)&&k!=='nobles')return;const a=pos(p),b=pos(k);g+=`<path class="s" data-a="${p}" data-b="${k}" style="--c:${col(p)}" marker-end="url(#tka)" d="${cur(a[0]+NW,a[1]+NH/2,b[0],b[1]+NH/2)}"/>`}));
+  ID.forEach(k=>N[k].pre.forEach(p=>{if(M.box.includes(k)&&M.gates.includes(p)&&k!=='nobles')return;const a=pos(p),b=pos(k);g+=`<path class="s" data-a="${p}" data-b="${k}" style="--c:${col(p)}" marker-end="url(#tka)" d="${way(p,k,a[0]+NW,a[1]+NH/2,b[0],b[1]+NH/2)}"/>`}));
   M.gates.forEach((p,i)=>{const a=pos(p);g+=`<path class="s gate" data-a="${p}" data-b="box" style="--c:${col(p)}" marker-end="url(#tka)" d="${cur(a[0]+NW,a[1]+NH/2,bx,by0+90+i*22)}"/>`});
   return`<div class="tkv" tabindex="-1"><div class="tkw" style="width:${W}px;height:${H}px">
   <div class="tkh" style="width:${W}px">${A.LV.map((n,i)=>{const a=X(M.cols[i])-6,b=X(M.cols[i+1]-1)+NW+6;return`<span style="left:${a}px;width:${b-a}px"><b>${tr(n)}</b></span>`}).join('')}</div>
