@@ -1894,7 +1894,7 @@ def test_the_tour_on_avogadros_number(open_page):
     off = {s: abs(v['xvol'] / v['vol'] - 1) * 100 for s, v in e.items() if v['vol'] and v['xvol']}
     c = [sum(a < x <= b for x in off.values()) for a, b in ((-1, .1), (.1, .5), (.5, 1), (1, 2), (2, 99))]
     assert [int(x) for x in re.findall(r'%: (\d+)', label())] == c and len(off) == 86
-    assert ', '.join(sorted((s for s in off if off[s] > 2), key=lambda s: -off[s])) == 'Br, B, Hg, P, Pu, Ba, Sr'
+    assert ', '.join(sorted((s for s in off if off[s] > 2), key=lambda s: -off[s])) == 'Br, Hg, B, P, Pu, Ba, Sr'
     # the silicon ball
     fig(7)
     V = 1000 / 2.329

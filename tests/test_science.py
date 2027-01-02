@@ -140,3 +140,59 @@ def test_both_languages_give_the_same_numbers(open_page):
     known = {'acids 2': '100 000 in words in Hungarian', 'uncertain 1': 'ITS-90 named in Hungarian only', 'story Pu': '1941 against 41'}
     left = [d for d in differ if d[0] not in known and not d[0].startswith('The panels of 14 elements')]
     assert not left, left
+
+
+def test_branches_of_a_decay_never_exceed_the_whole():
+    """Two branches of one isotope: a tiny second one is left out, not rounded up to 1%."""
+    both = 0
+    for z, line in enumerate(block('isotopes.js', 'ISO'), 1):
+        for t in line.split():
+            m = re.match(r'\d+:[\d.e+-]*[a-z]([\d.]+)[a-z]([\d.]+)', t)
+            if m:
+                both += 1
+                assert float(m[1]) + float(m[2]) <= 100.01, (z, t)
+    assert both > 180
+
+
+def test_coordination_numbers_follow_from_the_cells(open_page):
+    """Boron: five neighbours in the cage and one or two outside, counted in the cell that is drawn."""
+    import itertools
+    import math
+    b = open_page('').evaluate('CELLS.B')
+    p = [[v / 100 for v in map(int, b['p'].split()[i:i + 3])] for i in range(0, 36, 3)]
+    cell = b['V']
+    near = [sum(.1 < math.dist(a, [q[j] + sum(n[m] * cell[m][j] for m in range(3)) for j in range(3)]) < 2.1
+                for q in p for n in itertools.product((-1, 0, 1), repeat=3)) for a in p]
+    assert sorted(near) == [6] * 6 + [7] * 6
+
+
+def test_a_forbidden_level_is_not_called_allowed(open_page):
+    """The rule for light belongs to the level whose energy is shown: 0 to 0 never, and J changes by at most 1."""
+    page = open_page('#mercury&view=ie&level=expert')
+    f = lambda j: int(j.split('/')[0]) / 2 if '/' in j else float(j)
+    data = page.evaluate('QDATA.L')
+    for s in ('Hg', 'Ne', 'Pb', 'C', 'He', 'Cu', 'Na'):
+        page.evaluate('s=>document.querySelector(`.tile[data-z="${TEST.E.find(e=>e.s===s).z}"]`).click()', s)
+        page.evaluate("[...document.querySelectorAll('#quantum button,section.quantum button')].find(b=>b.textContent.includes('Excited')).click()")
+        j0 = f(data[s][0][2][0][0])
+        for i in range(1, len(data[s])):
+            page.select_option('#qls', str(i))
+            j = f(data[s][i][2][0][0])
+            verdict = page.inner_text('.qk')
+            if abs(j - j0) > 1 or j + j0 == 0:
+                assert verdict == 'forbidden', (s, i, verdict)
+    page.evaluate("document.querySelector('.tile[data-z=\"80\"]').click()")
+    page.select_option('#qls', '1')
+    text = page.inner_text('section.quantum')
+    assert 'never from 0 to 0' in text and 'J = 1, at 4.886 eV, can be reached by light, but only weakly' in text
+
+
+def test_lead_has_its_term_symbol_and_single_charged_ions_keep_their_electrons(open_page):
+    page = open_page('#lead&view=ie&level=expert')
+    text = page.text_content('section.quantum')
+    assert 'No term symbol' not in text and 'its own j = 1/2' in text
+    page = open_page('#iron&view=spin&level=expert&charge=1')
+    page.click('#cfweak')
+    boxes = page.get_attribute('.qb[aria-label^="e_g"]', 'aria-label')
+    assert sum(map(int, re.findall(r'(?<= )\d', boxes))) == 26 - 1 - 18, boxes
+    assert 'raise the 4s orbital' in page.text_content('#info')

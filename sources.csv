@@ -97,7 +97,7 @@ Z,symbol,property,value,unit,status,source,note
 5,B,ionic radius +3,27,pm,,"Shannon 1976, https://doi.org/10.1107/S0567739476001551",six neighbours
 5,B,van der Waals radius,191,pm,,"Alvarez 2013, https://doi.org/10.1039/c3dt50599e",
 5,B,atomic volume,4.62,cm3/mol,calculated,relative atomic mass / density,
-5,B,atomic volume from the crystal,4.29,cm3/mol,,"cell volume / atoms in the cell, from lattice.js",α-boron
+5,B,atomic volume from the crystal,4.39,cm3/mol,,"cell volume / atoms in the cell, from lattice.js","α-boron; cell from Decker & Kasper 1959, https://doi.org/10.1107/S0365110X59001529, as listed in https://arxiv.org/abs/2010.03837"
 5,B,crustal abundance,10,mg/kg,,"CRC Handbook, Abundance of elements in the Earth's crust, via mendeleev 1.4.0",
 5,B,electron affinity,27.0,kJ/mol,,"Yan, Lu, Zhang & Ning 2023, https://doi.org/10.1063/1674-0068/cjcp2307071, Fig. 7, from the review of Ning & Lu 2022, https://doi.org/10.1063/5.0080243",
 5,B,thermal conductivity,27.0,W/(m·K),,"Ho, Powell & Liley 1972, https://doi.org/10.1063/1.3253100",at 300 K

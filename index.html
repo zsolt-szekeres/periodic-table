@@ -419,22 +419,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=4335cbcd"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=ce31c0a0"></script>
+<script src="hu.js?v=93bad37f"></script>
 <script src="about.js?v=275174ac"></script>
-<script src="isotopes.js?v=e50f5cd4"></script>
-<script src="compounds.js?v=6133bfa7"></script>
-<script src="structures.js?v=3130862b"></script>
+<script src="isotopes.js?v=7defaa2d"></script>
+<script src="compounds.js?v=6bd7f29c"></script>
+<script src="structures.js?v=2805467e"></script>
 <script src="stories-en.js?v=6eff4c61"></script>
-<script src="economy.js?v=399a572d"></script>
+<script src="economy.js?v=45dbbc34"></script>
 <script src="history.js?v=9c030154"></script>
 <script src="birth.js?v=eec5ddec"></script><script src="bonds.js?v=31ee7b6c"></script><script src="today.js?v=96fc8dca"></script>
 <script src="health.js?v=bc4e384e"></script>
 <script src="biology.js?v=0bc6b842"></script>
 <script src="stories-hu.js?v=3e19bea4"></script>
-<script src="cells.js?v=3b541360"></script>
-<script src="lattice.js?v=1d88161d"></script>
+<script src="cells.js?v=59c459cd"></script>
+<script src="lattice.js?v=b7e7dbe0"></script>
 <script src="quantum-data.js?v=63425b6f"></script>
-<script src="quantum.js?v=64f86a2f"></script>
+<script src="quantum.js?v=0d09b921"></script>
 <script src="enscales.js?v=a9b7e0af"></script>
 <script src="radii.js?v=72f41f6e"></script>
 <script src="hazard.js?v=dac1d50e"></script>
@@ -577,11 +577,11 @@ Og,Oganesson,[294],g,,,,,2002`;
 const FLAME={Li:['#d01c3c','crimson',1,'lithium atoms','670.8 nm',''],Na:['#f2a20c','yellow',1,'sodium atoms','589.0 and 589.6 nm','so strong that a trace of sodium hides the other colours'],
   K:['#a27ad6','lilac',1,'potassium atoms','violet near 404 nm, deep red 766–770 nm','view it through cobalt-blue glass, which holds back the yellow of sodium'],Rb:['#b5326e','red-violet',1,'rubidium atoms','violet near 420 nm; the strong lines at 780 and 795 nm lie at the very edge of sight and in the near infrared',''],
   Cs:['#6a5acd','blue-violet',1,'caesium atoms','455.5 and 459.3 nm',''],Ca:['#e2542a','brick red',1,'calcium atoms and CaOH, CaCl molecules','orange-red, 600–650 nm','clearer after dipping in hydrochloric acid'],
-  Sr:['#e0102f','crimson',1,'strontium atoms and SrOH, SrCl molecules','red, 600–690 nm','the red of fireworks'],Ba:['#8fc43a','pale green',1,'barium ions (Ba⁺), atoms and BaCl molecules','green, 505–535 nm',''],
-  Cu:['#16a89a','green, blue with chloride',1,'copper atoms and CuOH molecules (green); CuCl molecules (blue)','green 510–522 nm; blue 420–490 nm','with chloride, from hydrochloric acid or in the Beilstein test for organic halogen compounds, the flame turns blue'],
+  Sr:['#e0102f','crimson',1,'strontium atoms and SrOH, SrCl molecules','red, 600–690 nm','the red of fireworks'],Ba:['#8fc43a','pale green',1,'BaOH and BaCl molecules, barium atoms','green bands, 488–532 nm; atoms at 553.5 nm',''],
+  Cu:['#16a89a','green, blue with chloride',1,'CuOH molecules (green); CuCl molecules (blue)','green 505–546 nm; blue 420–490 nm','with chloride, from hydrochloric acid or in the Beilstein test for organic halogen compounds, the flame turns blue'],
   B:['#2fbf4a','bright green',1,'BO₂ molecules','bands near 518 and 546 nm','needs a volatile borate: boric acid with methanol and a drop of sulfuric acid; methanol catches fire easily'],
   In:['#3d4fd0','indigo blue',2,'indium atoms','451.1 nm','the element is named after this line'],Tl:['#2eb84a','pure green',2,'thallium atoms','535.0 nm','named after this line (Greek thallos, green shoot); thallium salts are very poisonous'],
-  Pb:['#cfe3b8','pale green',3,'','','weak, not decisive; lead spoils a platinum wire'],As:['#8fb4e8','blue',3,'','','with a garlic smell; arsenic fumes are poisonous'],Sb:['#cfe3b8','pale green',3,'','','weak, not decisive'],
+  Pb:['#cfe3b8','pale green',3,'','','weak, not decisive: other sources call it pale blue or greyish white; lead spoils a platinum wire'],As:['#8fb4e8','blue',3,'','','with a garlic smell; arsenic fumes are poisonous'],Sb:['#cfe3b8','pale green',3,'','','weak, not decisive'],
   Se:['#4aa3e0','azure blue',3,'','','with a smell of rotten radish; poisonous'],Te:['#cfe3b8','pale green',3,'','','weak, not decisive'],Mo:['#c8d86a','yellowish green',3,'','','from the oxide or sulfide'],P:['#9fd6c4','pale bluish green',3,'','','from phosphates; not decisive']};
 let flameAll=false;const flameOK=s=>{const f=FLAME[s];return!!f&&(f[2]===1||f[2]===2&&level>1||f[2]===3&&level>2&&flameAll)};
 

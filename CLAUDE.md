@@ -44,7 +44,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Four levels: Starter, Core, Advanced, Expert, in Hungarian Alap, Közép, Haladó, Profi (`level=starter|core|higher|expert` in links; the older `beginner`, `intermediate`, `advanced` and `university` still open 1, 3, 4 and 4). Keep each level's text at its level.
 - Captions: every view explains itself at every level (`byLv`, `pre`/`post` in `H`: definition first, more from the Advanced level on), says what its value belongs to (`LENS`: atom, substance, nucleus, reaction) and names the tour that fits it best (`TOURV`, one id per level). A new view needs all three; `tests/test_captions.py` checks them.
 - The sample tile beside the legend (`drawSmp` in `index.html`) is copied from a real tile, so it shows what the tiles of the view show; a view whose third line is not the property named in the menu gets its label in `smpLabel`.
-- `tests/test_science.py` holds the rules that the numbers obey among themselves (electrons, isotopes and atomic weights, spins, electrode reactions, oxidation states, the same numbers in both languages). When an error is found that a rule could have caught, add the rule.
+- `tests/test_science.py` holds the rules that the numbers obey among themselves (electrons, isotopes and atomic weights, spins, decay branches, selection rules of light, electrode reactions, oxidation states, the same numbers in both languages). When an error is found that a rule could have caught, add the rule.
 - Mark estimates as estimates (hatching, "?", hollow dots) and say which source a value comes from.
 
 ## Waiting for Zsolt's check (he will come back to these; do not settle them without him)
@@ -60,6 +60,8 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Typical reactions: the three rows on lead (water, air, oxygen) rest mainly on the WebElements page, which could not be opened at the review.
 - Typical reactions: that hot concentrated sulfuric acid attacks iron and aluminium rests on a general sentence of an Austrian school book (öbv, Elemente, p. 177); the equation of aluminium is the usual one, without a source of its own. Most equations are molecular, about a quarter ionic, none has state symbols: a decision for Zsolt.
 - Redox potentials of Bk to Lr (CRC Handbook, all marked as estimates): that of berkelium (−2.00 V) is worked out by us from two steps; Bratsch and others give −1.98 to −2.01 V.
+- Solid oxygen: diffraction on the crystal gives about 130 pm between the two atoms (Meier and Helmholdt 1984: 129 pm), the gas 121 pm; both are named in the note, without a reason for the difference.
+- Flame of lead: the sources differ (pale green after Brush and Penfield, pale blue, greyish white); the page keeps pale green and says so.
 - Hazard: barium follows one supplier (Merck); others give milder classes.
 - Phase diagrams: the λ line of helium is continued by us from 1.770 K and 3.0 MPa to the melting curve (1.763 K, 3.01 MPa); the constants of hydrogen, xenon and mercury in NBS Technical Note 183 were read from its machine-read text, and agree with other curves where they meet.
 - Phase diagram of iron: the sources disagree on its triple points (α–γ–ε 7.3–12 GPa and 678–820 K; γ–ε–liquid 82–110 GPa), shown as dotted frames; the lines of α, γ and δ are straight ones by us, and so is the shape of the band of α and ε.
