@@ -2729,7 +2729,8 @@ window.TOURS=[
   "hu": "Redoxpotenciál és galvánelem",
   "pre": [
    "Ions: atoms with a charge",
-   "Who gives, who takes: the activity series"
+   "Who gives, who takes: the activity series",
+   "How much is a mole?"
   ],
   "steps": [
    {
@@ -3159,7 +3160,6 @@ window.TOURS=[
   "en": "Electrolysis: when the current does the chemistry",
   "hu": "Elektrolízis: amikor az áram végzi a kémiát",
   "pre": [
-   "How much is a mole?",
    "Redox potentials and the galvanic cell"
   ],
   "steps": [
