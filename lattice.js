@@ -22,7 +22,7 @@ const TYPE={
  chain:{ext:1,hex:1,rz:2,kind:'oth',sys:'Trigonal, chains',b:o=>[[o.u,0,T],[0,o.u,2*T],[-o.u,-o.u,0]],alt:()=>0,n:'Endless spiral chains of atoms run side by side.'},
  hgr:{hex:1,kind:'oth',sys:'Rhombohedral',b:()=>[[0,0,0],[2*T,T,T],[T,2*T,2*T]],n:'A cube pulled out of shape along one diagonal.'},
  blackp:{ext:1,kind:'oth',sys:'Orthorhombic, layered',b:o=>cmce(o.y,o.z),alt:()=>0,n:'Puckered sheets stacked like those of graphite.'},
- ga:{ext:1,kind:'oth',sys:'Orthorhombic',cn:'1 + 6',b:o=>cmce(o.y,o.z),alt:()=>0,n:'Atoms pair up, which helps explain the very low melting point.'},
+ ga:{ext:1,kind:'oth',sys:'Orthorhombic',cn:'1 + 6',b:o=>cmce(o.y,o.z),alt:()=>0,n:'Each atom has one close partner and six others only a little farther away.'},
  i2:{ext:1,kind:'mol',sys:'Orthorhombic, I₂ molecules',cn:'1',b:o=>cmce(o.y,o.z),alt:()=>0,n:'I₂ molecules held together only by weak forces, so iodine vaporises easily.'},
  u:{ext:1,kind:'oth',sys:'Orthorhombic',cn:'4 + 8',b:o=>[[0,o.y,Q],[0,-o.y,3*Q],[.5,.5+o.y,Q],[.5,.5-o.y,3*Q]],alt:()=>0,n:'Corrugated layers, unusual for a metal.'}};
 const D={};

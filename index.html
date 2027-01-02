@@ -420,8 +420,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <details id="credits"><summary data-i>Photo credits</summary><ul id="cl"></ul></details>
 <script src="data.js?v=2f3a89ba"></script>
 <script src="photos.js?v=2071dfa2"></script>
-<script src="hu.js?v=2b825460"></script>
-<script src="about.js?v=f9fd377e"></script>
+<script src="hu.js?v=5ee34176"></script>
+<script src="about.js?v=f1c0fc79"></script>
 <script src="isotopes.js?v=7defaa2d"></script>
 <script src="compounds.js?v=6bd7f29c"></script>
 <script src="structures.js?v=d8373070"></script>
@@ -433,7 +433,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="biology.js?v=0bc6b842"></script>
 <script src="stories-hu.js?v=e62305eb"></script>
 <script src="cells.js?v=59c459cd"></script>
-<script src="lattice.js?v=45c59aed"></script>
+<script src="lattice.js?v=e25bb475"></script>
 <script src="quantum-data.js?v=63425b6f"></script>
 <script src="quantum.js?v=12a9fc10"></script>
 <script src="enscales.js?v=a9b7e0af"></script>
@@ -442,10 +442,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select
 <script src="room.js?v=ecad1d9c"></script>
 <script src="similar.js?v=d152d789"></script>
 <script src="links.js?v=0e22c9fb"></script>
-<script src="toursearch.js?v=02a06cb4"></script>
-<script src="tourmap.js?v=0fe52800"></script>
-<script src="tours.js?v=6b7a5211"></script>
-<script src="tourfigs.js?v=09a5f109"></script>
+<script src="toursearch.js?v=19bf439e"></script>
+<script src="tourmap.js?v=64c1ac59"></script>
+<script src="tours.js?v=a652d054"></script>
+<script src="tourfigs.js?v=c6d31b5c"></script>
 <script src="nucdata.js?v=acd46973"></script>
 <script src="nuclides.js?v=01f1a4f1"></script>
 <script src="analysis.js?v=66f2b6d9"></script>
@@ -704,7 +704,7 @@ const LENST={a:'A property of a single atom',b:'A property of the element as a s
 const lens=()=>mode==='redox'&&level>1?'r':LENS[mode],lensLine=()=>!lens()?'':`<p class="lens lens-${lens()}">${tr(LENST[lens()])}</p>`;
 // the tour that fits the view best at each of the four levels (ids of tours.js); null: none does
 const TOURV={cat:'metals shape shape wrong',story:'origin origin origin origin',scat:'- shape shape shape',look:'ident colours light light',state:'states states forces phases',mp:'states period3 outliers outliers',bp:'states nobles forces forces',dens:'ident forms outliers uncertain',mohs:'ident ident ident ident',mag:'ident dmetals magnets magnets',cond:'metals metals conductors conductors',tc:'- nobles outliers uncertain',mass:'atom mole isotopes uncertain',
-  en:'join bonds electroneg electroneg',rad:'- sizes radii radii',met:'- - radii radii',ion:'- ions ions ions',vdw:'- - forces forces',vol:'- mole xray xray',blk:'- shape spdf orbitals',ie:'- shells jumps jumps',spin:'- - halffull halffull',ea:'- - jumps inout',exc:'- - - spectra',rel:'- - - relativity',eta:'- - - inout',pol:'- - - inout',lewis:'- octet octet octet',bond:'- bonds mos mos',ltype:'- bonds crystals crystals',lat:'- - crystals crystals',
+  en:'join bonds electroneg electroneg',rad:'- sizes radii radii',met:'- - radii radii',ion:'- ions ions ions',vdw:'- - forces forces',vol:'- mole xray xray',blk:'- shape spdf orbitals',ie:'- shells jumps jumps',spin:'- - halffull halffull',ea:'- - jumps inout',exc:'- - - spectra',rel:'- - - relativity',eta:'- - - inout',pol:'- - - inout',lewis:'- octet octet octet',bond:'- bonds mos mos',ltype:'- bonds border border',lat:'- - crystals crystals',
   rx:'activity whyreact whyreact whyreact',make:'activity electrolysis electrolysis electrolysis',flame:'ident colours light spectra',haz:'ident ident ident ident',ox:'- oxstates oxstates oxstates',oxa:'- acids acids acids',redox:'activity redox potential potential',aq:'- colours ioncolours whycolour',iso:'- isotopes chains nucleus',hl:'- isotopes isotopes isotopes',nuc:'- - chains nucleus',crust:'body body body body',life:'body body body complexes',org:'origin origin origin origin',year:'disc tablehist tablehist wrong'};
 const tourOf=()=>{const id=(TOURV[mode]||'').split(' ')[level-1];return id&&id!=='-'?(window.TOURS||[]).findIndex(t=>t.id===id):-1};
 const tourLine=()=>{const i=tourOf();return i<0?'':`<p class="tol">${tr('Tour')}: <button class="lk" id="keyT">${esc(lang==='hu'?window.TOURS[i].hu:window.TOURS[i].en)} →</button></p>`};

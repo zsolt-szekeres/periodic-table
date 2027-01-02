@@ -7577,6 +7577,133 @@ window.TOURS=[
   ]
  },
  {
+  "id": "border",
+  "lv": 3,
+  "en": "Molecule or metal? Elements on the border",
+  "hu": "Molekula vagy fém? Elemek a határon",
+  "pre": [
+   "Conductors and semiconductors"
+  ],
+  "steps": [
+   {
+    "h": "#view=ltype&level=higher",
+    "en": "The colours sort the solid elements into boxes. Some cases are clear. In copper the outer electrons are shared by the whole piece. In diamond covalent bonds run through the whole crystal. In frozen oxygen small molecules stand side by side, held only by weak forces.[1] But what about an element whose molecules stand so close that their electrons begin to mix? Is it still made of molecules, or already a metal? This tour looks for elements between the boxes, and for a way to measure where they stand.",
+    "hu": "A színek dobozokba rendezik a szilárd elemeket. Vannak tiszta esetek. A rézben a külső elektronok az egész darabhoz tartoznak. A gyémántban kovalens kötések futnak végig a teljes kristályon. A fagyott oxigénben kis molekulák állnak egymás mellett, és csak gyenge erők tartják össze őket.[1] De mi a helyzet az olyan elemmel, amelynek a molekulái annyira közel állnak, hogy az elektronjaik keveredni kezdenek? Molekulákból áll még, vagy már fém? Ez a túra a dobozok között álló elemeket keresi, és azt, hogyan lehet megmérni, hol állnak.",
+    "src": [
+     "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+    ]
+   },
+   {
+    "h": "#iodine&view=lat&level=higher",
+    "sec": "lattice",
+    "fig": "gapmol",
+    "en": "Here is a simple measure. In solid iodine every atom has a partner 273 pm away: together they are an I₂ molecule. The nearest atom of another molecule is 353 pm away, 1.29 times as far. In copper there is no such step: all twelve neighbours stand at the same distance, so the ratio is 1. A large ratio means separate groups of atoms, a ratio near 1 means that the groups have no edge. It is a rule of thumb. It works where the close neighbours form a closed group, such as a molecule, a chain or a layer. In diamond the bonds never end, so there is nothing to compare.",
+    "hu": "Íme egy egyszerű mérőszám. A szilárd jódban minden atomnak van egy társa 273 pm-re: ketten együtt egy I₂-molekula. A legközelebbi atom egy másik molekulában 353 pm-re van, 1,29-szer olyan messze. A rézben nincs ilyen ugrás: mind a tizenkét szomszéd egyforma távol áll, az arány tehát 1. A nagy arány különálló atomcsoportokat jelent, az 1-hez közeli pedig azt, hogy a csoportoknak nincs határuk. Ez ökölszabály. Ott használható, ahol a közeli szomszédok zárt csoportot alkotnak: molekulát, láncot vagy réteget. A gyémántban a kötéseknek sosincs végük, ezért ott nincs mit összehasonlítani."
+   },
+   {
+    "h": "#tellurium&view=lat&level=higher",
+    "sec": "lattice",
+    "fig": "gapchain",
+    "en": "Go down group 16. In grey selenium and in tellurium the atoms form long spiral chains. In selenium the next chain is 1.45 times as far as the next atom of the chain, in tellurium only 1.23 times. In polonium the chains are gone: each atom has six equal neighbours, and the ratio is 1.[1] Look at what changes. The bonds within the chain grow longer with the size of the atoms, while the distance between the chains hardly changes. The properties follow: selenium conducts very poorly, tellurium better, and polonium is a metal.",
+    "hu": "Menj végig lefelé a 16. csoporton! A szürke szelénben és a tellúrban az atomok hosszú, csavarodó láncokat alkotnak. A szelénben a szomszédos lánc 1,45-szor olyan messze van, mint a láncban a következő atom, a tellúrban már csak 1,23-szor. A polóniumban eltűnnek a láncok: minden atomnak hat szomszédja van, egyforma távolságra, és az arány 1.[1] Figyeld meg, mi változik! A láncon belüli kötések az atomok méretével együtt hosszabbak lesznek, a láncok közötti távolság viszont alig változik. A tulajdonságok követik ezt: a szelén nagyon rosszul vezeti az áramot, a tellúr jobban, a polónium pedig fém.",
+    "src": [
+     "https://arxiv.org/pdf/cond-mat/0512168"
+    ]
+   },
+   {
+    "h": "#bismuth&view=lat&level=higher",
+    "sec": "lattice",
+    "fig": "gaplayer",
+    "en": "In group 15 the groups of atoms are layers. Each atom of grey arsenic, antimony and bismuth has three close neighbours in its own puckered layer and three farther ones in the next. The ratio is 1.24 in arsenic and 1.15 in antimony. If the six became equal, the lattice would be that of polonium. Pressure can do this: strongly squeezed arsenic really takes up the simple cubic lattice.[1] Bismuth shows the limits of our measure. It is more metallic than antimony, yet its ratio is 1.15 too. Distances tell much about the bonds, but not everything.",
+    "hu": "A 15. csoportban az atomcsoportok rétegek. A szürke arzén, az antimon és a bizmut minden atomjának három közeli szomszédja van a saját hullámos rétegében, és három távolabbi a szomszéd rétegben. Az arány az arzénnál 1,24, az antimonnál 1,15. Ha a hat szomszéd egyforma távolra kerülne, a polónium rácsát kapnánk. A nyomás képes erre: az erősen összenyomott arzén valóban felveszi az egyszerű köbös rácsot.[1] A bizmut a mérőszámunk határát mutatja meg. Fémesebb az antimonnál, az aránya mégis szintén 1,15. A távolságok sokat elárulnak a kötésekről, de nem mindent.",
+    "src": [
+     "https://arxiv.org/pdf/0909.5356"
+    ]
+   },
+   {
+    "h": "#gallium&view=lat&level=higher",
+    "sec": "lattice",
+    "fig": "gappair",
+    "en": "Gallium looks like a crystal of molecules. Each atom has one close partner, 247 pm away, and the bond between the two is covalent.[1] So why is it not in the same box as iodine? Six more neighbours follow at 270 to 279 pm, only 1.09 times as far. The pairs have no edge, and the other electrons are shared by the whole crystal: gallium shines and conducts like a metal. The pairs still leave a mark. Along one axis of the crystal gallium conducts about seven times as well as along another, an unusually large difference for a metal.[2]",
+    "hu": "A gallium ránézésre molekulákból álló kristály. Minden atomnak van egy közeli társa 247 pm-re, és kettejüket kovalens kötés kapcsolja össze.[1] Miért nincs mégis egy dobozban a jóddal? Mert további hat szomszéd következik 270–279 pm-re, vagyis csak 1,09-szer olyan messze. A pároknak nincs határuk, és a többi elektronon az egész kristály osztozik: a gallium fémként csillog és vezet. A szerkezet azért nyomot hagy. A kristály egyik tengelye mentén a gallium nagyjából hétszer olyan jól vezeti az áramot, mint egy másik mentén; fémek között ez szokatlanul nagy különbség.[2]",
+    "src": [
+     "https://arxiv.org/pdf/physics/0312110",
+     "https://royalsocietypublishing.org/doi/10.1098/rspa.1951.0223"
+    ]
+   },
+   {
+    "h": "#iodine&view=cond&level=higher",
+    "fig": "squeeze",
+    "en": "Can molecules be turned into a metal? Push them closer. In iodine the molecules are already nearer to each other than two iodine atoms that merely touch: 353 pm instead of about 408. Under pressure the electron clouds overlap more, the bands widen, and the gap between them closes. Somewhere between 14 and 24 GPa iodine becomes a metal.[1] The molecules do not break at a single point. They begin to dissolve at 16 GPa, and the last trace of them disappears only at 29 GPa.[2] On the way there is a range where iodine is metal and molecule at once.",
+    "hu": "Lehet-e a molekulákból fémet csinálni? Nyomjuk őket közelebb egymáshoz! A jódban a molekulák már eleve közelebb vannak, mint két olyan jódatom, amely csak összeér: 353 pm-re a kb. 408 helyett. Nyomás alatt az elektronfelhők jobban átfednek, a sávok kiszélesednek, és a köztük lévő tiltott sáv bezárul. A jód valahol 14 és 24 GPa között válik fémmé.[1] A molekulák nem egyetlen ponton esnek szét. 16 GPa-nál kezdenek felbomlani, és az utolsó nyomuk csak 29 GPa-nál tűnik el.[2] Közben van egy tartomány, ahol a jód egyszerre fém és molekula.",
+    "src": [
+     "https://arxiv.org/pdf/2301.05657",
+     "https://doaj.org/article/d95b2f13760843b8b1d48d70909f842b"
+    ]
+   },
+   {
+    "h": "#hydrogen&view=ltype&level=higher",
+    "en": "Would this work with hydrogen too? Wigner Jenő (Eugene Wigner) and Hillard Huntington asked this in 1935, and estimated that 25 GPa would be enough.[1] It was far too little. In 2020 a French group saw that solid hydrogen suddenly stops letting infrared light through near 425 GPa, and called this a probable transition to a metal.[2] Others dispute it: a dark sample is not yet a metal, and its conductivity was not measured.[3] More than the pressure at the centre of the Earth is needed, in a speck of a few thousandths of a millimetre. Whether solid metallic hydrogen has been made is still an open question.",
+    "hu": "Működne ez a hidrogénnel is? Wigner Jenő és Hillard Huntington 1935-ben tette fel ezt a kérdést, és úgy becsülték, hogy 25 GPa elég lesz.[1] Ez messze kevésnek bizonyult. 2020-ban egy francia csoport azt látta, hogy a szilárd hidrogén 425 GPa körül hirtelen nem engedi át az infravörös fényt, és ezt valószínű fémes átalakulásnak nevezte.[2] Mások vitatják: a sötét minta még nem fém, és a vezetését nem mérték meg.[3] A Föld középpontjában uralkodónál is nagyobb nyomás kell hozzá, egy néhány ezredmilliméteres szemcsében. Nyitott kérdés, hogy szilárd fémes hidrogént sikerült-e már előállítani.",
+    "src": [
+     "https://inference-review.com/assets/pdf/articles/metallic-hydrogen.pdf",
+     "https://www.nature.com/articles/s41586-019-1927-3",
+     "https://arxiv.org/pdf/1907.03198"
+    ]
+   },
+   {
+    "h": "#antimony&view=ltype&level=higher",
+    "en": "Now look at two neighbours in the table. Antimony is in the covalent box, bismuth below it in the metallic one, although their lattices are alike and their ratios equal. Who drew the line there? We did, as most schoolbooks do: antimony is usually counted as a metalloid, bismuth as a metal. Nature draws no such line. Physicists have a strict test: a metal still conducts close to absolute zero, a non-metal does not.[1] But a test of conduction says nothing about the bonds, and a name for the bonds says nothing about conduction. When somebody asks whether an element is a metal, ask back: measured by what, in which form and at what pressure?",
+    "hu": "Nézz most meg két szomszédot a táblázatban! Az antimon a kovalens dobozban van, alatta a bizmut a fémesben, pedig a rácsuk hasonló, és az arányuk egyforma. Ki húzta oda a vonalat? Mi, a legtöbb tankönyvhöz hasonlóan: az antimont általában félfémnek, a bizmutot fémnek számítják. A természet nem húz ilyen vonalat. A fizikusoknak van egy szigorú próbájuk: a fém az abszolút nulla közelében is vezeti az áramot, a nemfém nem.[1] A vezetés próbája azonban nem mond semmit a kötésekről, a kötések neve pedig a vezetésről. Ha valaki azt kérdezi, fém-e egy elem, kérdezz vissza: mivel mérve, melyik formában és mekkora nyomáson?",
+    "src": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7435143"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": {
+     "en": "In a solid the nearest atom is 200 pm away and the next one 340 pm. What does this suggest, and what should you check?",
+     "hu": "Egy szilárd anyagban a legközelebbi atom 200 pm-re van, a következő 340 pm-re. Mire utal ez, és mit kell még megnézni?"
+    },
+    "a": {
+     "en": "The ratio is 1.7, so the atoms probably form separate groups: molecules, chains or layers. Check whether the group is closed: in diamond the bonds never end, and the ratio means nothing there.",
+     "hu": "Az arány 1,7, ezért az atomok valószínűleg különálló csoportokat alkotnak: molekulákat, láncokat vagy rétegeket. Nézd meg, zárt-e a csoport: a gyémántban a kötéseknek sosincs végük, ott az arány nem mond semmit."
+    }
+   },
+   {
+    "q": {
+     "en": "Selenium, tellurium, polonium: which distance changes more, the one within the chains or the one between them?",
+     "hu": "Szelén, tellúr, polónium: melyik távolság változik jobban, a láncon belüli vagy a láncok közötti?"
+    },
+    "a": {
+     "en": "The one within the chains: 237, 284 and 336 pm. Between the chains it is 344, 349 and 336 pm.",
+     "hu": "A láncon belüli: 237, 284 és 336 pm. A láncok között 344, 349 és 336 pm."
+    }
+   },
+   {
+    "q": {
+     "en": "Gallium has pairs of atoms, and so does iodine. Why is only iodine called a molecular crystal?",
+     "hu": "A galliumban is párokban állnak az atomok, a jódban is. Miért csak a jódot nevezzük molekularácsosnak?"
+    },
+    "a": {
+     "en": "In iodine the next atom is much farther than the partner (1.29 times), in gallium hardly (1.09 times), and the electrons that do not hold the pair together are shared by the whole crystal.",
+     "hu": "A jódban a következő atom jóval messzebb van a társnál (1,29-szer), a galliumban alig (1,09-szer), és azokon az elektronokon, amelyek nem a párt tartják össze, az egész kristály osztozik."
+    }
+   },
+   {
+    "q": {
+     "en": "Why does pressure turn iodine into a metal?",
+     "hu": "Miért válik fémmé a jód nyomás alatt?"
+    },
+    "a": {
+     "en": "The molecules come closer, their electron clouds overlap more, the bands widen and the gap closes. The electrons can then move through the whole crystal.",
+     "hu": "A molekulák közelebb kerülnek, az elektronfelhőik jobban átfednek, a sávok kiszélesednek, és a tiltott sáv bezárul. Az elektronok ezután az egész kristályban mozoghatnak."
+    }
+   }
+  ]
+ },
+ {
   "id": "outliers",
   "lv": 3,
   "en": "Outliers: one cause or several?",

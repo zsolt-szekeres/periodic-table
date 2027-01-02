@@ -312,7 +312,7 @@ def test_crystal_tour_quotes_the_lattices_on_the_page(open_page):
 def test_the_tours_of_the_plan_are_all_there(open_page):
     page = open_page('')
     levels = page.evaluate('window.TOURS.map(t=>t.lv)')
-    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 19, 9]
+    assert [levels.count(v) for v in (1, 2, 3, 4)] == [12, 30, 20, 9]
 
 
 def test_starter_steps_stay_short_and_free_of_later_words(open_page):
@@ -543,7 +543,7 @@ def test_the_numbers_in_a_tour_lead_to_its_sources(open_page):
                 page.evaluate('([i,k])=>tourGo(i,k)', [i, k])
                 got = page.evaluate("[...document.querySelectorAll('#tour .rf0 a')].map(a=>[a.getAttribute('href'),a.textContent,a.target,a.getAttribute('aria-label')])")
                 assert got == [[src[n - 1], str(n), '_blank', f'Forrás {n}'] for n in used]
-    assert seen == 501
+    assert seen == 508
     # the family tours have them, but for three steps that argue from the values of the page or open a question
     assert sum(not s.get('src') for t in page.evaluate("window.TOURS.filter(t=>t.th==='Families of elements')") for s in t['steps']) == 3
 
@@ -1927,3 +1927,40 @@ def test_the_progress_can_be_cleared_with_a_tour_chosen(open_page):
         page.screenshot(path=f'/tmp/map{w}.png')
         page.click('#tmR')
         assert not page.query_selector('#tmR') and page.evaluate("localStorage.getItem('pt-tours')") is None
+
+
+def test_the_figures_of_molecule_or_metal(open_page):
+    """The distances of the figures follow from the lattices of the page, and the ratios in the text from the distances."""
+    page = open_page('', width=1440, height=950)
+    import itertools
+    from math import dist, sqrt
+    near = {'I': (273, 353), 'Cu': (256, 256), 'Se': (237, 344), 'Te': (284, 349), 'Po': (336, 336), 'As': (252, 312), 'Sb': (291, 335), 'Bi': (307, 353), 'Ga': (247, 270)}
+    cells = page.evaluate("Object.fromEntries('I Se Te As Sb Bi Ga'.split(' ').map(s=>[s,LATTICE.D[s][0]]))")
+    for s, c in cells.items():
+        a = c['a']
+        if c['t'] in ('as', 'chain'):
+            v = [[a, 0, 0], [-a / 2, a * sqrt(3) / 2, 0], [0, 0, c['c']]]
+            atoms = [[x, y, w + k * c['z']] for k in (1, -1) for x, y, w in ((0, 0, 0), (2 / 3, 1 / 3, 1 / 3), (1 / 3, 2 / 3, 2 / 3))] if c['t'] == 'as' else \
+                [[c['u'], 0, 0], [0, c['u'], 1 / 3], [-c['u'], -c['u'], 2 / 3]]
+        else:
+            v, y, z = [[a, 0, 0], [0, c['b'], 0], [0, 0, c['c']]], c['y'], c['z']
+            atoms = [[0, y, z], [0, -y, -z], [0, .5 - y, z + .5], [0, y + .5, .5 - z]]
+            atoms += [[.5, q[1] + .5, q[2]] for q in atoms]
+        at = lambda q: [sum(q[m] * v[m][j] for m in range(3)) for j in range(3)]
+        d = sorted(100 * dist(at(atoms[0]), at([q[k] + n[k] for k in range(3)])) for q in atoms for n in itertools.product(range(-2, 3), repeat=3))[1:]
+        assert abs(d[0] - near[s][0]) <= 1 and abs(next(x for x in d if x > d[0] * 1.03) - near[s][1]) <= 1, (s, d[:5])
+    step = lambda f: page.evaluate("f=>{const i=TOURS.findIndex(t=>t.id==='border');tourGo(i,TOURS[i].steps.findIndex(s=>s.fig===f))}", f)
+    for fig, names in (('gapmol', 'I Cu'), ('gapchain', 'Se Te Po'), ('gaplayer', 'As Sb Bi'), ('gappair', 'I Ga Cu')):
+        step(fig)
+        page.wait_for_timeout(300)
+        label = page.get_attribute('#tourF', 'aria-label')
+        for s in names.split():
+            a, b = near[s]
+            assert f'{s}: {a} pm, {b} pm, ratio {b / a:.2f}' in label
+    text = page.evaluate("TOURS.find(t=>t.id==='border').steps.map(s=>s.en).join(' ')")
+    for s in ('I', 'Se', 'Te', 'As', 'Sb', 'Ga'):
+        assert f'{near[s][1] / near[s][0]:.2f}' in text, s
+    assert near['Bi'][1] / near['Bi'][0] - near['Sb'][1] / near['Sb'][0] < .005
+    step('squeeze')
+    page.wait_for_timeout(300)
+    assert '14–24 GPa' in page.get_attribute('#tourF', 'aria-label')
