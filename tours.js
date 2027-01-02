@@ -2729,8 +2729,7 @@ window.TOURS=[
   "hu": "Redoxpotenciál és galvánelem",
   "pre": [
    "Ions: atoms with a charge",
-   "Who gives, who takes: the activity series",
-   "How much is a mole?"
+   "Who gives, who takes: the activity series"
   ],
   "steps": [
    {
@@ -3160,6 +3159,7 @@ window.TOURS=[
   "en": "Electrolysis: when the current does the chemistry",
   "hu": "Elektrolízis: amikor az áram végzi a kémiát",
   "pre": [
+   "How much is a mole?",
    "Redox potentials and the galvanic cell"
   ],
   "steps": [
@@ -4736,8 +4736,7 @@ window.TOURS=[
   "en": "The noble gases: not quite so idle",
   "hu": "A nemesgázok: nem is olyan tétlenek",
   "pre": [
-   "The octet rule and its limits",
-   "How much is a mole?"
+   "The octet rule and its limits"
   ],
   "steps": [
    {
@@ -6073,6 +6072,7 @@ window.TOURS=[
   "en": "Lanthanides and actinides",
   "hu": "Lantanoidák és aktinoidák",
   "pre": [
+   "Oxidation states",
    "Half-filled and filled subshells"
   ],
   "steps": [
@@ -8848,7 +8848,8 @@ window.TOURS=[
   "en": "Phase diagrams: a map of temperature and pressure",
   "hu": "Fázisdiagramok: a hőmérséklet és a nyomás térképe",
   "pre": [
-   "Forces between molecules"
+   "Solid, liquid or gas",
+   "How are the atoms of a crystal arranged?"
   ],
   "steps": [
    {

@@ -44,6 +44,7 @@ An interactive periodic table in English and Hungarian, for school and universit
 - Four levels: Starter, Core, Advanced, Expert, in Hungarian Alap, Közép, Haladó, Profi (`level=starter|core|higher|expert` in links; the older `beginner`, `intermediate`, `advanced` and `university` still open 1, 3, 4 and 4). Keep each level's text at its level.
 - Captions: every view explains itself at every level (`byLv`, `pre`/`post` in `H`: definition first, more from the Advanced level on), says what its value belongs to (`LENS`: atom, substance, nucleus, reaction) and names the tour that fits it best (`TOURV`, one id per level). A new view needs all three; `tests/test_captions.py` checks them.
 - The sample tile beside the legend (`drawSmp` in `index.html`) is copied from a real tile, so it shows what the tiles of the view show; a view whose third line is not the property named in the menu gets its label in `smpLabel`.
+- `tests/test_science.py` holds the rules that the numbers obey among themselves (electrons, isotopes and atomic weights, spins, electrode reactions, oxidation states, the same numbers in both languages). When an error is found that a rule could have caught, add the rule.
 - Mark estimates as estimates (hatching, "?", hollow dots) and say which source a value comes from.
 
 ## Waiting for Zsolt's check (he will come back to these; do not settle them without him)
