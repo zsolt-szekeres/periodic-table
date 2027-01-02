@@ -201,7 +201,7 @@ def test_lead_has_its_term_symbol_and_single_charged_ions_keep_their_electrons(o
 def test_carbon_twelve_weighs_twelve(open_page):
     """The sentence on real isotope masses never says that carbon is bound less tightly than carbon-12."""
     text = open_page('#carbon&view=iso&level=higher').text_content('#iso')
-    assert 'weighs exactly 12' in text and 'less tightly' not in text
+    assert 'one atom of carbon-12 weighs exactly 12 of them' in text and 'less tightly' not in text
     assert 'less tightly' in open_page('#boron&view=iso&level=higher').text_content('#iso')
 
 
