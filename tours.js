@@ -7597,8 +7597,8 @@ window.TOURS=[
    {
     "h": "#potassium&view=dens&level=higher",
     "on": "Li Na K Rb Cs",
-    "en": "The alkali metals get denser down the column, except for potassium: 0.86 g/cm³ after 0.97 for sodium. Do its atoms take up more room? That explains nothing if the room was worked out from the density, as the atomic volume is: it only says the same thing twice. The room has to come from another measurement. X-rays give it. In both metals a cube of the crystal holds two atoms; its edge is 429 pm in sodium[1] and 533 pm in potassium.[2] So a potassium atom takes up 1.91 times the room but is only 1.70 times as heavy, and the metal is less dense. Why just here? The first two steps, 8 elements long, each add 16 units of mass and nearly double the room. Added to lithium's 7, those 16 are a lot; added to sodium's 23, much less.",
-    "hu": "Az alkálifémek lefelé egyre sűrűbbek, kivéve a káliumot: 0,86 g/cm³ a nátrium 0,97-e után. Több helyet foglalnak el az atomjai? Ez semmit sem magyaráz, ha a helyet a sűrűségből számoltuk, ahogy az atomtérfogatot: csak kétszer mondja ugyanazt. A helyet egy másik mérésből kell venni. A röntgensugárzás megadja. Mindkét fémben egy kockányi kristályban két atom van; a kocka éle a nátriumban 429 pm,[1] a káliumban 533 pm.[2] Egy káliumatom tehát 1,91-szer annyi helyet foglal el, de csak 1,70-szer olyan nehéz, ezért kisebb a fém sűrűsége. Miért éppen itt? Az első két lépés 8-8 elem hosszú, mindkettő 16 egységnyi tömeget ad hozzá, és majdnem megduplázza a helyet. A lítium 7-éhez képest ez a 16 sok, a nátrium 23-ához képest jóval kevesebb.",
+    "en": "The alkali metals get denser down the column, except for potassium: 0.86 g/cm³ after 0.97 for sodium. Do its atoms take up more room? That explains nothing if the room was worked out from the density, as the atomic volume often is: it only says the same thing twice. The room has to come from another measurement. X-rays give it. In both metals a cube of the crystal holds two atoms; its edge is 429 pm in sodium[1] and 533 pm in potassium.[2] So a potassium atom takes up 1.91 times the room but is only 1.70 times as heavy, and the metal is less dense. Why just here? The first two steps, 8 elements long, each add 16 units of mass and nearly double the room. Added to lithium's 7, those 16 are a lot; added to sodium's 23, much less.",
+    "hu": "Az alkálifémek lefelé egyre sűrűbbek, kivéve a káliumot: 0,86 g/cm³ a nátrium 0,97-e után. Több helyet foglalnak el az atomjai? Ez semmit sem magyaráz, ha a helyet a sűrűségből számoltuk, ahogy az atomtérfogatot gyakran: csak kétszer mondja ugyanazt. A helyet egy másik mérésből kell venni. A röntgensugárzás megadja. Mindkét fémben egy kockányi kristályban két atom van; a kocka éle a nátriumban 429 pm,[1] a káliumban 533 pm.[2] Egy káliumatom tehát 1,91-szer annyi helyet foglal el, de csak 1,70-szer olyan nehéz, ezért kisebb a fém sűrűsége. Miért éppen itt? Az első két lépés 8-8 elem hosszú, mindkettő 16 egységnyi tömeget ad hozzá, és majdnem megduplázza a helyet. A lítium 7-éhez képest ez a 16 sok, a nátrium 23-ához képest jóval kevesebb.",
     "fig": "kjump",
     "src": [
      "https://webelements.co.uk/sodium/crystal_structure.html",
@@ -7722,12 +7722,12 @@ window.TOURS=[
    },
    {
     "q": {
-     "en": "Someone says: potassium has a low density because its atomic volume is large. What is wrong with this, if the atomic volume was taken from this page?",
-     "hu": "Valaki azt mondja: a kálium sűrűsége azért kicsi, mert nagy az atomtérfogata. Mi a baj ezzel, ha az atomtérfogatot erről az oldalról vette?"
+     "en": "Someone says: potassium has a low density because its atomic volume is large. Does this explain anything? It depends on how the atomic volume was found.",
+     "hu": "Valaki azt mondja: a kálium sűrűsége azért kicsi, mert nagy az atomtérfogata. Megmagyaráz ez valamit? Azon múlik, hogyan kapták meg az atomtérfogatot."
     },
     "a": {
-     "en": "It runs in a circle: the atomic volume was itself worked out from the density. The distance between the atoms, measured with X-rays, breaks the circle.",
-     "hu": "Körbejár: az atomtérfogatot magát is a sűrűségből számoltuk. A körből az atomok röntgennel mért távolsága vezet ki."
+     "en": "If it was worked out from the density, it explains nothing: the reasoning runs in a circle. If it comes from the crystal, measured with X-rays, it is a real reason, but only half of it. The mass counts too: compared with sodium, the room taken up by an atom grows more than its mass.",
+     "hu": "Ha a sűrűségből számolták, nem magyaráz meg semmit: a gondolatmenet körbejár. Ha a kristály röntgenes méréséből származik, akkor valódi ok, de csak a fele. A tömeg is számít: a nátriumhoz képest az egy atomra jutó hely jobban nő, mint az atom tömege."
     }
    }
   ]

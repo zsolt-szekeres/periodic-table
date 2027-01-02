@@ -75,4 +75,5 @@ An interactive periodic table in English and Hungarian, for school and universit
 
 - Plain, exact sentences a school student can follow; no exaggeration. Prefer "usually" over "always" unless it is always.
 - Say what a model or rule of thumb is, and where it fails.
+- Do not write as if this page were the reader's primary source (“taken from this page”): say how a value was measured or worked out.
 - Safety: describe what is seen, not steps to try at home; name poisonous or dangerous materials.
